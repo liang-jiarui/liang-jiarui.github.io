@@ -4,7 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skeie et al. 2020 · Historical ozone radiative forcing · Paper Replicates</title>
-  <link rel="stylesheet" href="../../../hub-nav.css?v=78de6d35c99c">
+  <style data-research-nav>
+.research-nav {
+  --nav-accent: #344354;
+  --nav-selected: #e9eef4;
+  --nav-selected-border: #d4dde8;
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid #dce2e9;
+  color: #233140;
+  font: .875rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.research-nav[data-page="obshub"] {
+  --nav-accent: #225c89;
+  --nav-selected: #eaf3fc;
+  --nav-selected-border: #d4e4f3;
+}
+
+.research-nav[data-page="mlhub"] {
+  --nav-accent: #583b84;
+  --nav-selected: #f1ebf9;
+  --nav-selected-border: #e2d8ef;
+}
+
+.research-nav[data-page="paper-replicates"] {
+  --nav-accent: #754a24;
+  --nav-selected: #f7eee2;
+  --nav-selected-border: #e9dac7;
+}
+
+.research-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: .3125rem clamp(.5rem, 2vw, 1.25rem);
+}
+
+.research-nav__hubs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .125rem;
+}
+
+.research-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: .25rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #455366;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.research-nav .research-nav__home {
+  color: #233140;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.research-nav a:hover {
+  color: var(--nav-accent);
+  text-decoration: underline;
+}
+
+.research-nav a[aria-current="page"] {
+  border-color: var(--nav-selected-border);
+  background: var(--nav-selected);
+  color: var(--nav-accent);
+  font-weight: 700;
+}
+
+.research-nav a:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 1px;
+}
+
+.research-nav ~ header #hubs {
+  display: none;
+}
+
+@media (max-width: 25rem) {
+  .research-nav {
+    font-size: .75rem;
+  }
+
+  .research-nav a {
+    padding-inline: .25rem;
+  }
+}
+</style>
   <link rel="stylesheet" href="../../../gallery.css?v=02f5fb75389b">
   <link rel="stylesheet" href="../../paper-replicates.css?v=ba7860b757da">
 </head>

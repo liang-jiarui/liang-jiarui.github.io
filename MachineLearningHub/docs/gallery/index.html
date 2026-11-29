@@ -36,7 +36,7 @@
     </div>
     <section class="workspace" aria-labelledby="view-title">
       <button type="button" class="filter-toggle" id="filter-toggle" aria-controls="catalog-filters" aria-expanded="false">
-        <span>Filters <span class="filter-count" id="filter-count" hidden></span></span>
+        <span><span aria-hidden="true">☷</span> Filters <span class="filter-count" id="filter-count" hidden></span></span>
       </button>
       <div class="navs" id="catalog-filters">
         <aside class="tree" aria-labelledby="group-label">
@@ -46,6 +46,10 @@
         <aside class="tree secondary" aria-labelledby="filter-label">
           <h2 class="treehead" id="filter-label">By task</h2>
           <div id="filters" class="tree-options"></div>
+        </aside>
+        <aside class="tree tertiary" aria-labelledby="detail-filter-label">
+          <h2 class="treehead" id="detail-filter-label">By evidence</h2>
+          <div id="detail-filters" class="tree-options"></div>
         </aside>
       </div>
       <div class="sheet">

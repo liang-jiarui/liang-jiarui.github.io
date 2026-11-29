@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC-adjoint v35n · 正向一致性与伴随梯度验证 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>GC-adjoint v35n 两小时正向一致性与伴随梯度验证</h1>
+<p>2026 年 11 月 29 日完成。对照结果显示，纯正向与伴随作业正向阶段的最大浓度差为 <strong>1.78 × 10⁻⁶ ppbv</strong>。初始 NOₓ 的伴随方向导数与两组中心有限差分同号，差异为 <strong>3.05%–4.43%</strong>。两项均通过本次短测的验收阈值。</p>
+<h2>实验设置</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模拟时段</td>
+<td>2020 年 11 月 1 日 02:00–04:00 UTC</td>
+</tr>
+<tr>
+<td>网格与气象</td>
+<td>全球 2° × 2.5°、47 层，GEOS-FP</td>
+</tr>
+<tr>
+<td>化学与排放</td>
+<td>v35n 对流层化学，离线土壤 NO</td>
+</tr>
+<tr>
+<td>初始场</td>
+<td>同一个 02:00 UTC 正向预热重启 <code>restart.2020110102</code></td>
+</tr>
+<tr>
+<td>正向对照</td>
+<td>同一个 <code>geos</code>，纯正向用 <code>LADJ=F</code>，伴随基准用 <code>LADJ=T</code> 并保存检查点</td>
+</tr>
+<tr>
+<td>运行耗时</td>
+<td>新增纯正向及逐格比较约 30 秒。有限差分组约 143 秒，包括未扰动和四个扰动成员。伴随基准来自此前完成的同配置短测</td>
+</tr>
+</tbody>
+</table>
+<h2>正向一致性</h2>
+<p>用纯正向与伴随基准的正向阶段逐格比较。终点重启的 43 个示踪物中，20 个逐格相同。其余 23 个合计有 2,855 个示踪物–格点值存在差异，占全部 26,483,184 个终点值的约 0.011%。全体终点值的最大绝对差低于本次 <strong>0.0001 ppbv</strong> 阈值。</p>
+<table>
+<thead>
+<tr>
+<th>比较量</th>
+<th style="text-align:right">非零差异值数</th>
+<th style="text-align:right">最大绝对差（ppbv）</th>
+<th style="text-align:right">RMSE（ppbv）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>终点重启，43 个示踪物</td>
+<td style="text-align:right">2,855</td>
+<td style="text-align:right">1.78 × 10⁻⁶</td>
+<td style="text-align:right">见逐示踪物记录</td>
+</tr>
+<tr>
+<td>时段均值 NOₓ</td>
+<td style="text-align:right">430</td>
+<td style="text-align:right">1.11 × 10⁻⁷</td>
+<td style="text-align:right">3.95 × 10⁻¹⁰</td>
+</tr>
+<tr>
+<td>时段均值 Ox</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.78 × 10⁻⁶</td>
+<td style="text-align:right">2.26 × 10⁻⁹</td>
+</tr>
+<tr>
+<td>时段均值 O₃</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.78 × 10⁻⁶</td>
+<td style="text-align:right">2.26 × 10⁻⁹</td>
+</tr>
+</tbody>
+</table>
+<p>时段均值的误差均在原生三维网格上计算。<a href="../../library/case-benchmark-learning-forward-4dc8006a5eec/report.html">逐示踪物记录与 JSON</a></p>
+<h2>伴随梯度与有限差分</h2>
+<p>在 115–122.5°E、28–34°N 的最底三层，对 <strong>48 个格点</strong>的初始 NOₓ 同时乘以 <code>1 + ε</code> 或 <code>1 − ε</code>。其余初值、气象和过程开关保持一致。目标函数 J 是 <strong>02:00 与 03:00 UTC 两次全球 Ox 质量之和</strong>。用模式的 Ox 采样重算未扰动 J，与伴随作业的原生 J 仅相差 <strong>0.10 kg</strong>，原生 J 为 <strong>6.839 × 10¹² kg</strong>。</p>
+<p>把控制区域内对初始 NOₓ 缩放因子的伴随梯度求和，得到同一扰动方向的导数。有限差分用 <code>[J(1 + ε) − J(1 − ε)] / (2ε)</code>，误差以伴随方向导数的绝对值为分母。</p>
+<table>
+<thead>
+<tr>
+<th>初始 NOₓ 扰动</th>
+<th style="text-align:right">中心有限差分（kg／单位缩放因子）</th>
+<th style="text-align:right">伴随方向导数（kg／单位缩放因子）</th>
+<th style="text-align:right">相对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>±2%</td>
+<td style="text-align:right">2,336,028</td>
+<td style="text-align:right">2,237,020</td>
+<td style="text-align:right">4.43%</td>
+</tr>
+<tr>
+<td>±5%</td>
+<td style="text-align:right">2,305,157</td>
+<td style="text-align:right">2,237,020</td>
+<td style="text-align:right">3.05%</td>
+</tr>
+</tbody>
+</table>
+<p>两档中心差分均为正，并略高于伴随值。该方向上，提高初始 NOₓ 会增加本实验定义的全球 Ox 质量指标。两档误差均低于本次 <strong>5%</strong> 阈值。<a href="../../library/case-benchmark-learning-gradient-0dc5d275009b/report.html">逐时 Ox 采样与 JSON</a> · <a href="https://acp.copernicus.org/articles/7/2413/2007/">Henze 等的伴随验证方法</a></p>
+<h2>适用范围</h2>
+<p>这组结果验证了指定两小时窗口内的正向一致性，以及一个局地初始 NOₓ 扰动方向上的伴随灵敏度。整月积分、东亚嵌套、排放缩放因子，以及长三角地表 MDA8 O₃ 或 PM₂.₅ 受体指标需要各自的对照试验。</p>
+</article></main></body></html>

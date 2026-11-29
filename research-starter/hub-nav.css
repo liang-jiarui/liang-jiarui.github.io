@@ -1,9 +1,30 @@
 .research-nav {
+  --nav-accent: #344354;
+  --nav-selected: #e9eef4;
+  --nav-selected-border: #d4dde8;
   flex: none;
-  background: #eef2eb;
-  border-bottom: 1px solid #d5e0d6;
-  color: #1b2e29;
+  background: #fbfcfe;
+  border-bottom: 1px solid #dce2e9;
+  color: #233140;
   font: .875rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.research-nav[data-page="obshub"] {
+  --nav-accent: #225c89;
+  --nav-selected: #eaf3fc;
+  --nav-selected-border: #d4e4f3;
+}
+
+.research-nav[data-page="mlhub"] {
+  --nav-accent: #583b84;
+  --nav-selected: #f1ebf9;
+  --nav-selected-border: #e2d8ef;
+}
+
+.research-nav[data-page="paper-replicates"] {
+  --nav-accent: #754a24;
+  --nav-selected: #f7eee2;
+  --nav-selected-border: #e9dac7;
 }
 
 .research-nav__inner {
@@ -31,32 +52,32 @@
   padding: .25rem .5rem;
   border: 1px solid transparent;
   border-radius: 7px;
-  color: #425b51;
+  color: #455366;
   font-weight: 600;
   text-decoration: none;
   text-underline-offset: .2em;
 }
 
 .research-nav .research-nav__home {
-  color: #1b2e29;
+  color: #233140;
   font-weight: 700;
   letter-spacing: -.01em;
 }
 
 .research-nav a:hover {
-  color: #0f604c;
+  color: var(--nav-accent);
   text-decoration: underline;
 }
 
 .research-nav a[aria-current="page"] {
-  border-color: #b9d5c5;
-  background: #e5f3ec;
-  color: #0f604c;
+  border-color: var(--nav-selected-border);
+  background: var(--nav-selected);
+  color: var(--nav-accent);
   font-weight: 700;
 }
 
 .research-nav a:focus-visible {
-  outline: 2px solid #267a65;
+  outline: 2px solid var(--nav-accent);
   outline-offset: 1px;
 }
 

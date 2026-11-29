@@ -17,6 +17,7 @@
     .nav-title{font-weight:750;font-size:16px;margin:2px 7px 10px}.model-list{display:grid;gap:3px}.model-list button{border:1px solid transparent;background:transparent;color:var(--ink);text-align:left;display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:7px}
     .model-list button:hover{background:#f1f6f7}.model-list button[aria-pressed="true"]{color:#103b4e;background:#e5f2f5;border-color:#c0dce4;font-weight:750}
     .model-list .model-total{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}.model-list .model-dot{height:8px;width:8px;border-radius:50%;background:var(--model-color,#42677b)}
+    .mobile-filter{display:none}.mobile-filter select{min-width:0;width:100%;padding:6px 8px;border:1px solid #b7cad2;border-radius:6px;background:#fff;color:var(--ink);font:inherit}
     .intro{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:0 0 17px;border-bottom:1px solid #cad8de;margin-bottom:20px}
     h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.03}.scope-text{display:block;margin-top:7px;color:var(--muted);font-size:13px}
     .controls{display:flex;align-items:end;gap:10px}.search{display:block;width:clamp(160px,23vw,320px)}.search span,.dialog-filter span{display:block;font-size:12px;font-weight:700;color:#405866;margin-bottom:4px}
@@ -48,6 +49,7 @@
     .cards[data-view="list"] .report-card:hover{background:#f6fafb}
     .cards[data-view="list"] :is(.cover,.case-summary,.open-report,.time-label){display:none}
     .cards[data-view="list"] .document-heading h3{font-size:14px;line-height:1.4}
+    .cards[data-view="list"] .document-title{color:#154d62}
     .cards[data-view="list"] .document-kind{padding:0;background:none;color:var(--muted);font-size:11px;font-weight:500}
     .cards[data-view="list"] .document-time{white-space:nowrap}
     .cards[data-view="list"] .card-actions{margin:0;padding:0;gap:2px 9px}
@@ -57,7 +59,12 @@
     dialog{width:min(960px,calc(100vw - 24px));max-height:88vh;padding:0;border:1px solid #c7d8de;border-radius:12px;color:var(--ink);background:#fff;overflow:auto}dialog::backdrop{background:#132f3e90}
     .dialog-head{position:sticky;top:0;background:#fff;padding:17px 19px 12px;border-bottom:1px solid var(--line);z-index:1}.dialog-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.dialog-top h2{font-size:20px;line-height:1.2}.dialog-top p{color:var(--muted);margin:4px 0}.dialog-top button{color:var(--ink);background:#f0f5f7;border:1px solid var(--line);border-radius:6px;padding:4px 9px}
     .dialog-filter{display:block;max-width:350px;margin-top:8px}.dialog-bottom{padding:0 19px 16px}.case-count{padding:8px 0;color:var(--muted);font-size:12px}.case-list{list-style:none;padding:0;margin:0}.case-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}.case-row a{font-weight:700;overflow-wrap:anywhere}.case-row small{display:block;color:var(--muted);overflow-wrap:anywhere}.case-row .status{display:inline-flex;align-items:center;gap:5px;color:#405866;font-size:12px}.task-link{margin-top:12px;display:inline-block}
-    @media(max-width:780px){.layout{grid-template-columns:1fr;gap:17px;padding-top:16px}.model-nav{position:static}.model-list{grid-template-columns:repeat(auto-fit,minmax(144px,1fr))}}
+    @media(max-width:780px){
+      .layout{grid-template-columns:1fr;gap:17px;padding-top:16px}.model-nav{position:static}
+      .model-list{grid-template-columns:repeat(auto-fit,minmax(144px,1fr))}
+      .model-nav:has(.mobile-filter:not([hidden])) :is(.nav-title,.model-list){display:none}
+      .mobile-filter{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-size:12px;font-weight:650}
+    }
     @container (max-width:580px){
       .cards[data-view="list"] .list-heading{display:none}
       .cards[data-view="list"] .card-body{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "model time" "actions actions";gap:4px 10px}
@@ -79,11 +86,13 @@
   <header class="top"><div class="top-inner"><a class="brand" href="../index.html">EarthModelHub</a><a class="back" href="../index.html">Simulation Gallery <span aria-hidden="true">↗</span></a></div></header>
   <div class="layout">
     <nav class="model-nav" aria-label="Report groups"><p class="nav-title">Report groups</p><div class="model-list"><button type="button" data-model-filter="" aria-pressed="true"><i class="model-dot"></i><span>All reports</span><span class="model-total">28</span></button><!-- PAPER_REPLICATES --><button type="button" data-model-filter="paper-replicates" data-label="Paper Replicates" aria-pressed="false"><i class="model-dot" style="--model-color:#247967"></i><span>Paper Replicates</span><span class="model-total">1</span></button><!-- /PAPER_REPLICATES -->
-<button type="button" style="--model-color:#247967" data-model-filter="gcadj" data-label="GEOS-Chem Adjoint" aria-pressed="false"><i class="model-dot"></i><span>GEOS-Chem Adjoint</span><span class="model-total">9</span></button><button type="button" style="--model-color:#397b9f" data-model-filter="geoschem" data-label="GEOS-Chem" aria-pressed="false"><i class="model-dot"></i><span>GEOS-Chem</span><span class="model-total">2</span></button><button type="button" style="--model-color:#5273a1" data-model-filter="geoschem_rrtmg" data-label="GEOS-Chem RRTMG" aria-pressed="false"><i class="model-dot"></i><span>GEOS-Chem RRTMG</span><span class="model-total">2</span></button><button type="button" style="--model-color:#285b90" data-model-filter="cesm" data-label="CESM2" aria-pressed="false"><i class="model-dot"></i><span>CESM2</span><span class="model-total">5</span></button><button type="button" style="--model-color:#635f9b" data-model-filter="e3sm" data-label="E3SM" aria-pressed="false"><i class="model-dot"></i><span>E3SM</span><span class="model-total">8</span></button><button type="button" style="--model-color:#7263a6" data-model-filter="noresm" data-label="NorESM2" aria-pressed="false"><i class="model-dot"></i><span>NorESM2</span><span class="model-total">1</span></button><button type="button" style="--model-color:#437798" data-model-filter="uvic" data-label="UVic ESCM" aria-pressed="false"><i class="model-dot"></i><span>UVic ESCM</span><span class="model-total">1</span></button><button type="button" style="--model-color:#976c35" data-model-filter="fair" data-label="FaIR" aria-pressed="false"><i class="model-dot"></i><span>FaIR</span><span class="model-total">1</span></button><button type="button" style="--model-color:#8a577a" data-model-filter="oscar" data-label="OSCAR" aria-pressed="false"><i class="model-dot"></i><span>OSCAR</span><span class="model-total">1</span></button></div></nav>
+<button type="button" style="--model-color:#247967" data-model-filter="gcadj" data-label="GEOS-Chem Adjoint" aria-pressed="false"><i class="model-dot"></i><span>GEOS-Chem Adjoint</span><span class="model-total">9</span></button><button type="button" style="--model-color:#397b9f" data-model-filter="geoschem" data-label="GEOS-Chem" aria-pressed="false"><i class="model-dot"></i><span>GEOS-Chem</span><span class="model-total">2</span></button><button type="button" style="--model-color:#5273a1" data-model-filter="geoschem_rrtmg" data-label="GEOS-Chem RRTMG" aria-pressed="false"><i class="model-dot"></i><span>GEOS-Chem RRTMG</span><span class="model-total">2</span></button><button type="button" style="--model-color:#285b90" data-model-filter="cesm" data-label="CESM2" aria-pressed="false"><i class="model-dot"></i><span>CESM2</span><span class="model-total">5</span></button><button type="button" style="--model-color:#635f9b" data-model-filter="e3sm" data-label="E3SM" aria-pressed="false"><i class="model-dot"></i><span>E3SM</span><span class="model-total">8</span></button><button type="button" style="--model-color:#7263a6" data-model-filter="noresm" data-label="NorESM2" aria-pressed="false"><i class="model-dot"></i><span>NorESM2</span><span class="model-total">1</span></button><button type="button" style="--model-color:#437798" data-model-filter="uvic" data-label="UVic ESCM" aria-pressed="false"><i class="model-dot"></i><span>UVic ESCM</span><span class="model-total">1</span></button><button type="button" style="--model-color:#976c35" data-model-filter="fair" data-label="FaIR" aria-pressed="false"><i class="model-dot"></i><span>FaIR</span><span class="model-total">1</span></button><button type="button" style="--model-color:#8a577a" data-model-filter="oscar" data-label="OSCAR" aria-pressed="false"><i class="model-dot"></i><span>OSCAR</span><span class="model-total">1</span></button></div>
+      <label class="mobile-filter" hidden>Report group<select id="model-select"></select></label>
+    </nav>
     <main>
       <div class="intro"><div><h1>Simulation reports</h1><output id="scope" class="scope-text" aria-live="polite"></output></div>
         <div class="controls">
-          <label class="search"><span>Search reports and cases</span><input type="search" id="search" placeholder="Case name, model version, grid…"></label>
+          <label class="search"><span>Search reports and cases</span><input type="search" id="search" placeholder="Title, case, version…"></label>
           <div class="view-switch" role="group" aria-label="Report view">
             <button type="button" data-report-view="list" aria-controls="reports" aria-pressed="true">List</button>
             <button type="button" data-report-view="cards" aria-controls="reports" aria-pressed="false">Cards</button>
@@ -116,6 +125,13 @@
   </dialog>
   <script>
   const modelButtons = Array.from(document.querySelectorAll('[data-model-filter]'));
+  const modelSelect = document.getElementById('model-select');
+  for (const button of modelButtons) {
+    const label = button.querySelector('span').textContent;
+    const count = button.querySelector('.model-total').textContent;
+    modelSelect.add(new Option(`${label} (${count})`, button.dataset.modelFilter));
+  }
+  modelSelect.closest('label').hidden = false;
   const viewButtons = Array.from(document.querySelectorAll('[data-report-view]'));
   const reports = document.getElementById('reports');
   const cards = Array.from(reports.querySelectorAll('.report-card'));
@@ -149,6 +165,7 @@
       }
     }
     for (const button of modelButtons) button.setAttribute('aria-pressed', String(model === button.dataset.modelFilter));
+    modelSelect.value = model;
     const selected = modelButtons.find(button => button.dataset.modelFilter === model);
     scope.textContent = model ? `${selected?.dataset.label || model} · ${countLabel(displayed.size, 'report')}` : `${countLabel(displayed.size, 'report')} across ${countLabel(displayedModels.size, 'group')}`;
     reports.hidden = displayed.size === 0;
@@ -166,7 +183,13 @@
     reports.dataset.view = reportView;
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(reportView === button.dataset.reportView));
   }
-  for (const button of modelButtons) button.addEventListener('click', () => { model = button.dataset.modelFilter; filterReports(); updateUrl(); });
+  function selectModel(value) {
+    model = value;
+    filterReports();
+    updateUrl();
+  }
+  for (const button of modelButtons) button.addEventListener('click', () => selectModel(button.dataset.modelFilter));
+  modelSelect.addEventListener('change', () => selectModel(modelSelect.value));
   for (const button of viewButtons) button.addEventListener('click', () => { reportView = button.dataset.reportView; renderView(); updateUrl(); });
   search.addEventListener('input', () => { filterReports(); updateUrl(); });
   function filterCases() {

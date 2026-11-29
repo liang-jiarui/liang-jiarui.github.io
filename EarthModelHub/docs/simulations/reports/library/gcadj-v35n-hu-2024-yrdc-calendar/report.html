@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GC-adjoint v35n · hu_2024_yrdc 整月正向与伴随结果 · EarthModelHub</title><style>
+<title>GC-adjoint v35n 入门 · hu_2024_yrdc 整月实验与梯度验证 · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
   header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
@@ -15,9 +15,62 @@
   [hidden]{display:none}code{overflow-wrap:anywhere}
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
-<main><p class="tag">Benchmark evidence</p><article><h1>hu_2024_yrdc 整月正向预热与 GC-adjoint 梯度报告</h1>
-<p><strong>运行于 2026 年 11 月 29 日 12:10:53（北京时间）正常结束。</strong> GC-adjoint v35n 完成了 2020 年 11 月预热，以及 12 月整月正向和反向积分。反向回到模拟时间 <strong>2020 年 12 月 1 日 00:00 UTC</strong>，写出的初始 NOₓ 梯度在 <strong>615,888 个格点全部有限且非零</strong>。本报告从原始 BPCH 文件和运行日志复核时段与记录，给出正向状态、目标函数累积过程和梯度空间结构。</p>
-<h2>1. 运行设计</h2>
+<main><p class="tag">Benchmark evidence</p><article><h1>用 hu_2024_yrdc 学习 GC-adjoint · 从正向运行到梯度验证</h1>
+<p>这组实验问的是：<strong>如果把 12 月 1 日某个格点的初始 NOₓ 略微调高，整个 12 月的全球 Ox 指标会变多少？</strong> 先用正向模式算出一个基准月，再用伴随模式求这个问题对所有格点的局部导数。2020 年 11 月和 12 月是<strong>模式模拟的日期</strong>，这次计算实际于 **2026 年 11 月 29 日 12:10:53（北京时间）**在 <code>comput16</code> 结束。</p>
+<p>刚接触伴随模式，可以先顺着图 1 看运行顺序，再跳到第 4 节看“把一个格点的初始 NOₓ 增加 1%”的例子。第 5 节用真正跑过的短测讲怎样检验这个预测。月均浓度、完整梯度统计和复算命令可以留到第二遍。</p>
+<h2>1. 正向与伴随各算什么</h2>
+<p><strong>正向计算状态。</strong> 给模式一份起点浓度及每个时刻的气象和排放，它向前更新各格点的浓度。以 12 月为例，平流搬运空气，化学改变物种，沉降移除一部分物质。从 12 月 1 日往 1 月 1 日推进，模式最后给出浓度场、月均诊断等结果。</p>
+<p><strong>伴随计算导数。</strong> 先把感兴趣的输出定义成一个标量 J。这里规定每小时把全球所有格点的 Ox 质量相加，再把一个月的小时样本加起来。反向阶段沿正向计算的相反顺序传递“J 对状态的导数”，在每个采样时刻加入该时刻对 J 的贡献。最后得到每个初始 NOₓ 格点的敏感性。反向仍使用基准正向轨迹，它传回的是敏感性信息。</p>
+<p>一个只有两步的例子可以帮助理解顺序。设第一次计算是 <code>y = 2 × x</code>，第二次是 <code>J = 3 × y</code>。正向给定 <code>x</code>，先算 <code>y</code> 再算 <code>J</code>。伴随从 J 开始，先得到 J 对 y 的导数 3，再乘 y 对 x 的导数 2，得到 J 对 x 的导数 6。化学输送模式用同样的链式法则，对整个网格、每一时刻和各个物理化学过程做计算。</p>
+<p><img src="figures/learning_workflow.png" alt="Forward spin-up, checkpointing and reverse propagation on the model calendar" loading="lazy" /></p>
+<p><strong>图 1　如何读这次流程。</strong> 上方蓝箭头是正向，12 月 1 日的重启把两个月接起来。下方橙箭头是 12 月伴随，最后停在同一个 12 月 1 日。它回答的是“从这个起点扰动，后面一个月的指标会怎么变”。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>初学时把它理解成什么</th>
+<th>本次怎么看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input.geos</code></td>
+<td>正向运行的配置</td>
+<td>看模拟日期、气象、输送、化学与排放开关</td>
+</tr>
+<tr>
+<td><code>input.gcadj</code></td>
+<td>敏感性问题的定义</td>
+<td>看控制变量 <code>LICS</code>、目标示踪物 Ox 和采样频率</td>
+</tr>
+<tr>
+<td><code>restart.2020120100</code></td>
+<td>某一时刻的起跑浓度快照</td>
+<td>11 月结束的浓度，交给 12 月正向当初值</td>
+</tr>
+<tr>
+<td><code>ctm.bpch</code></td>
+<td>正向诊断输出</td>
+<td>画月均 O₃、NOₓ 和土壤通量</td>
+</tr>
+<tr>
+<td><code>adjtmp/gctm.chk.*</code></td>
+<td>为反向保存的一串正向中间状态</td>
+<td>供伴随恢复每个时刻所需的浓度和过程量</td>
+</tr>
+<tr>
+<td><code>OptData/cfn.01</code></td>
+<td>J 的最终标量值</td>
+<td>对照逐时累加是否完整</td>
+</tr>
+<tr>
+<td><code>OptData/gctm.gdt.01</code></td>
+<td>一张以初始时刻格点为坐标的导数表</td>
+<td>读取 <code>IJ-GDT-$</code> 第 1 条记录，即初始 NOₓ 缩放因子的敏感性</td>
+</tr>
+</tbody>
+</table>
+<h3>本次运行的配置</h3>
 <table>
 <thead>
 <tr>
@@ -48,7 +101,7 @@
 </tr>
 <tr>
 <td>目标量与采样</td>
-<td>全球各层 Ox 质量，按小时采样，区域掩膜关闭。目标使用 Ox 示踪族，图 1 则使用纯 O₃ 浓度诊断</td>
+<td>全球各层 Ox 质量，按小时采样，区域掩膜关闭。目标使用 Ox 示踪族，图 3 则使用纯 O₃ 浓度诊断</td>
 </tr>
 </tbody>
 </table>
@@ -82,8 +135,14 @@
 </tr>
 </tbody>
 </table>
-<p>预热从北京时间 11 月 28 日 09:14:32 开始。模型与串联脚本均返回 <code>0</code>，全流程历时 <strong>26 小时 56 分</strong>。12 月正反向由同一进程完成，反向读取正向写出的 <strong>744 个化学检查点和 2,976 个动力检查点</strong>。检查点的逻辑文件大小为 <strong>796.60 GB（741.89 GiB）</strong>，是复跑时主要的磁盘开销。</p>
+<p>预热从北京时间 11 月 28 日 09:14:32 开始。模型与串联脚本均返回 <code>0</code>，全流程历时 <strong>26 小时 56 分</strong>。12 月正反向由同一次 <code>geos</code> 调用完成。</p>
+<h3>796 GB 在哪里，为什么反向用了 24 小时</h3>
+<p><img src="figures/learning_resources.png" alt="Wall time by phase and measured checkpoint and gradient size" loading="lazy" /></p>
+<p><strong>图 2　左边看时间，右边看磁盘。</strong> 左图是实际经过的墙钟时间，右图的横轴是对数刻度。正向写出的 <strong>744 个化学检查点合计 738.41 GB</strong>，<strong>2,976 个动力检查点合计 58.19 GB</strong>。最终梯度文件只有 <strong>105.94 MB</strong>。本次保留检查点的设置为 <code>LDEL_CHKPT=F</code>，所以结束后 <code>adjtmp/</code> 还有 <strong>796.60 GB（741.89 GiB）</strong>。</p>
+<p>化学每模拟小时存一次，动力每 15 个模拟分钟存一次。每份化学检查点接近 1 GB，保存了正向化学前后的三维浓度及中间量。一个月有 744 个化学时间步和 2,976 个动力时间步，这也是反向日志里对应的读取次数。单个终点重启保存的是起跑状态，逐时检查点保存的是反向传播会用到的轨迹信息。</p>
+<p>反向每到一个化学步，会恢复正向状态，再用 KPP 化学求解器重算该步内部的小步轨迹，最后沿这些小步传回梯度。输送、对流、混合和沉降也有对应的反向过程。按 744 个模拟小时平均，本次 12 月正向用 <strong>7.5 秒／模拟小时</strong>，反向用 <strong>116 秒／模拟小时</strong>，约 <strong>15.5 倍</strong>。本次只有阶段总时间和读取次数，读盘、化学重算与输送各耗多少还需要分模块计时。图中两个 12 月阶段的分界用正向 <code>ctm.bpch</code> 的最后写入时间估计。<a href="https://gmd.copernicus.org/articles/17/5689/2024/#section2">GEOS-Chem 伴随的检查点与重算方法</a></p>
 <h2>2. 正向浓度和排放</h2>
+<p>先区分三个名词。<strong>O₃</strong> 是臭氧。<strong>NOₓ</strong> 是该模式配置中的氮氧化物示踪族。<strong>Ox</strong> 是模式把臭氧和部分氧化态含氮物种合在一起定义的示踪族，本次作为目标函数的输入。图 3 的臭氧图取的是纯 O₃，因此它回答“近地面臭氧怎么分布”。后面的 J 则用全球所有层的 Ox 回答另一个问题。</p>
 <p>从月均诊断 <code>IJ-AVG-$</code> 提取最底模式层。纯 O₃ 对应第 44 号诊断，NOₓ 对应第 1 号。两者按 <code>tracerinfo.dat</code> 由体积混合比换算为 ppbv。全球均值对经纬网格按面积加权，包含两个半宽极区格带。表中的空间最大值先在时间上取月均，再在最底层上找最大值。</p>
 <table>
 <thead>
@@ -134,16 +193,39 @@
 </tbody>
 </table>
 <p><img src="figures/forward_composition.png" alt="Monthly mean surface ozone and NOx for November, December, and their difference" loading="lazy" /></p>
-<p><strong>图 1　最底层月均 O₃ 和 NOₓ。</strong> 前两列共用各自物种的色标，第三列为 12 月减 11 月。近地面 O₃ 全球均值下降约 3.81 ppbv，局地仍有升有降。两个月的气象、预报初始状态及土壤通量都有变化，因此月际差场反映整套模式条件的共同作用。色标两端的箭头表示超出绘图范围的值，实测极值见表。</p>
+<p><strong>图 3　最底层月均 O₃ 和 NOₓ。</strong> 先在同一行的前两列比同一个位置，再看第三列差值。右上图蓝色表示 O₃ 在该处减少，红色表示增加。近地面 O₃ 全球均值下降约 3.81 ppbv，局地仍有升有降。两个月的气象、预报初始状态及土壤通量都有变化，因此月际差场反映整套模式条件的共同作用。下面一行的 NOₓ 主图用对数色标，相邻的 0.01 和 0.1 ppbv 是十倍关系。色标两端的箭头表示超出绘图范围的值，极值见表。</p>
 <p><img src="figures/soil_flux.png" alt="Prescribed monthly soil NOx flux for November and December" loading="lazy" /></p>
-<p><strong>图 2　正向输出的土壤 NOₓ 通量。</strong> 灰色表示零通量。12 月的全球平均通量较低，但最大格点通量从 7.00 × 10¹⁰ 增至 7.13 × 10¹⁰ molecules cm⁻² s⁻¹。人为 NOₓ 诊断 <code>NOX-AN-$</code> 在两个月、全部输出层的记录均为零，符合本算例的排放配置。</p>
+<p><strong>图 4　正向输出的土壤 NOₓ 通量。</strong> 浓度表示一份空气里有多少 NOₓ，通量表示单位面积每秒进入大气多少分子。灰色表示零通量。12 月的全球平均通量较低，但最大格点通量从 7.00 × 10¹⁰ 增至 7.13 × 10¹⁰ molecules cm⁻² s⁻¹。人为 NOₓ 诊断 <code>NOX-AN-$</code> 在两个月、全部输出层的记录均为零，符合本算例的排放配置。</p>
 <h2>3. 12 月 Ox 目标函数</h2>
 <p>目标函数 J 是 12 月内 744 个小时样本的全球 Ox 质量逐项相加。每次对所有格点和模式层求和，所有采样权重为 1。最后一个样本的模拟时间为 12 月 31 日 23:00 UTC。反向从该样本开始累加，在 12 月 1 日 00:00 UTC 得到 <strong>J = 2.419513580961944 × 10¹⁵ kg</strong>，与 <code>cfn.01</code> 一致。</p>
-<p>从相邻的反向累计值作差，得到每个时刻贡献的全球 Ox 质量。它在 <strong>3,214–3,295 Tg</strong> 之间，月内 744 次采样均值为 <strong>3,252 Tg</strong>。图 3 按模拟日历正序绘制，因此下图左端对应反向已经累加完整个月的 J。该累计量使用逐时质量之和的定义，月均质量等于 J 除以 744。</p>
+<p>从相邻的反向累计值作差，得到每个时刻贡献的全球 Ox 质量。比如反向的第一个样本是 12 月 31 日 23:00，累计值约为 <code>3.21431 × 10¹² kg</code>。读到 22:00 的样本后，累计值约为 <code>6.42872 × 10¹² kg</code>，两者之差就是 22:00 的贡献。质量在 <strong>3,214–3,295 Tg</strong> 之间，月内 744 次采样均值为 <strong>3,252 Tg</strong>。1 Tg 等于 10⁹ kg。该累计量使用逐时质量之和的定义，月均质量等于 J 除以 744。</p>
 <p><img src="figures/ox_objective.png" alt="Hourly global Ox mass and the December reverse running objective" loading="lazy" /></p>
-<p><strong>图 3　逐时 Ox 质量与反向累计目标函数。</strong> 上图取相邻累计值之差，下图保留模式记录的累计值。<a href="tables/ox_objective_hourly.csv">744 个小时样本（CSV）</a></p>
+<p><strong>图 5　逐时 Ox 质量与反向累计目标函数。</strong> 上图可从左往右看模拟月内变化。下图应从右往左读，反向每收回一个小时就加一次该时刻的质量，所以越往左累计量越大。你可以下载 CSV，将 <code>ox_mass_kg</code> 一列求和，再除以 744，重现 J 和月均质量。<a href="tables/ox_objective_hourly.csv">744 个小时样本（CSV）</a></p>
 <h2>4. NOₓ 梯度的空间结构</h2>
 <p>梯度表示在基准状态附近，一个格点的初始 NOₓ 缩放因子增加时，J 的一阶响应。格点梯度为正意味着增加该格点的初始 NOₓ 会提高这个全球 Ox 目标量，负值意味着相反响应。缩放因子为无量纲，图中单位写作 kg／单位缩放因子。</p>
+<p><strong>把色标上的值换成一句话。</strong> 设某格点的初始 NOₓ 在基准中乘以 1.00，将它增加 1% 就把这个因子改成 1.01。在小扰动近似下，J 的变化约为 <code>该格点梯度 × 0.01</code>。用这轮最底层实测梯度举两个例子。</p>
+<table>
+<thead>
+<tr>
+<th>最底层格点</th>
+<th style="text-align:right">该格点梯度（kg／单位缩放因子）</th>
+<th style="text-align:right">初始 NOₓ 增加 1% 时，J 的线性预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>75°E、32°N</td>
+<td style="text-align:right">+16,038,305</td>
+<td style="text-align:right">约增加 160,383 kg</td>
+</tr>
+<tr>
+<td>17.5°E、60°N</td>
+<td style="text-align:right">−87,670</td>
+<td style="text-align:right">约减少 877 kg</td>
+</tr>
+</tbody>
+</table>
+<p>两个例子只改变 12 月初单个格点的浓度。预测的单位和 J 相同，表示整个 12 月采样和的变化。要知道目标区域地面臭氧或整月排放如何变化，需要把目标量或控制变量重新定义。这里的 1% 预测来自梯度乘法，整月没有为这两个格点做独立扰动正向。</p>
 <table>
 <thead>
 <tr>
@@ -179,16 +261,59 @@
 </tbody>
 </table>
 <p><img src="figures/nox_gradient.png" alt="December NOx gradient at the surface, East Asia zoom, total column, and vertical profile" loading="lazy" /></p>
-<p><strong>图 4　初始 NOₓ 梯度。</strong> a、b 使用同一色标，b 是全球网格在东亚的放大。c 将同一柱内 47 层的<strong>有符号梯度</strong>相加，对应各层初始 NOₓ 同时施加同一缩放因子。d 对每层梯度先取绝对值再作水平求和，并以全场绝对值之和归一化。第 33 层占 <strong>22.0%</strong>，第 25–37 层合计占 <strong>89.9%</strong>，最底三层占 <strong>1.10%</strong>。这些比例描述本算例的灵敏度分布。由于目标涵盖所有模式层，解释地表受体响应时需要另设受体和目标函数。</p>
-<h2>5. 验收与适用范围</h2>
+<p><strong>图 6　初始 NOₓ 梯度的四种视图。</strong></p>
+<ul>
+<li><strong>a、b 看地表附近的初值。</strong> 用同一色标，在全球和东亚放大图上找红色和蓝色格点。红色对应正导数，蓝色对应负导数。b 延续全球粗网格，每个色块仍是 2° × 2.5°。</li>
+<li><strong>c 看整柱一起变。</strong> 对同一列中的 47 层施加同一个小比例，再把对应的有符号梯度加起来。正负贡献可以相互抵消，c 的色标独立于 a、b。</li>
+<li><strong>d 看哪些层的导数幅度最大。</strong> 对每层先取绝对值，再按水平格点求和，最后除以全场的绝对值总和。第 33 层占 <strong>22.0%</strong>，第 25–37 层合计占 <strong>89.9%</strong>，最底三层占 <strong>1.10%</strong>。纵轴是模式层编号，d 中的比例是在全层 Ox 目标函数下算出的梯度幅度占比。</li>
+</ul>
+<h2>5. 怎么知道梯度算得对</h2>
+<p>可以<strong>另跑两次正向</strong>。设要扰动同一组格点，第一遍的初始 NOₓ 乘以 <code>1 + ε</code>，第二遍乘以 <code>1 − ε</code>。每遍都用相同的目标函数得到 J。两次 J 相减再除以 <code>2ε</code>，便是这组格点方向上的中心有限差分。然后把伴随给出的这组格点梯度相加，比较两种独立算法的斜率。</p>
+<p><img src="figures/learning_finite_difference.png" alt="Finite-difference perturbations and corresponding adjoint and forward slopes" loading="lazy" /></p>
+<p><strong>图 7　独立的两小时验证。</strong> 左图的点来自真实正向扰动，虚线是基准伴随给出的线性预测。右图将正、负扰动换算成中心差分斜率，再与伴随斜率比较。短测扰动东亚最底三层共 <strong>48 个初始 NOₓ 格点</strong>，目标是两次小时采样的全球 Ox 质量和。它另用 <code>LADJ=F</code> 做过两小时纯正向对照，浓度的最大差异为 <strong>1.78 × 10⁻⁶ ppbv</strong>。<a href="../../library/gcadj-v35n-short-validation/report.html">两小时验证完整报告</a></p>
+<table>
+<thead>
+<tr>
+<th>扰动</th>
+<th style="text-align:right">中心差分（kg／单位缩放因子）</th>
+<th style="text-align:right">伴随斜率（kg／单位缩放因子）</th>
+<th style="text-align:right">相对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>±2%</td>
+<td style="text-align:right">2,336,028</td>
+<td style="text-align:right">2,237,020</td>
+<td style="text-align:right">4.43%</td>
+</tr>
+<tr>
+<td>±5%</td>
+<td style="text-align:right">2,305,157</td>
+<td style="text-align:right">2,237,020</td>
+<td style="text-align:right">3.05%</td>
+</tr>
+</tbody>
+</table>
+<p>以 ±2% 为例，正、负扰动给出的两个 J 相差约 <strong>93,441 kg</strong>。除以 <code>0.04</code>，得到约 <strong>2.336 × 10⁶ kg／单位缩放因子</strong>。与伴随相差约 4.43%，两者同号，且低于这项短测设定的 5% 阈值。这个比例比较的是<strong>同一个扰动方向、同一个目标、同一时段</strong>。文件验收能告诉我们整月输出是否完整，有限差分才检验梯度在给定设置下能否预测扰动响应。<a href="https://acp.copernicus.org/articles/7/2413/2007/">Henze 等的伴随验证方法</a></p>
+<h2>6. 数据验收与论文复现范围</h2>
 <ul>
 <li><strong>积分与文件验收。</strong> 11 月和 12 月的正向诊断各含 228 条记录，两个重启各含 43 个示踪物。报告生成脚本核对了 BPCH 时间窗口、网格和所有记录的有限值。梯度文件的时间戳为 12 月 1 日 00:00 UTC，日志中化学检查点与目标函数采样逐小时对应。<a href="tables/validation.json">完整统计与验收数据（JSON）</a></li>
 <li><strong>梯度数值验证。</strong> 独立两小时短测中，初始 NOₓ 的两档有限差分相对伴随值误差为 4.43% 与 3.05%。本次整月结果提供完成、采样和输出一致性的证据。长窗口梯度的数值精度仍需在相同窗口和目标函数下做有限差分检验。<a href="../../library/gcadj-v35n-short-validation/report.html">两小时验证报告</a> · <a href="https://acp.copernicus.org/articles/7/2413/2007/">Henze 等的伴随验证方法</a></li>
 <li><strong>论文复现范围。</strong> 本报告对应全球粗网格、离线土壤 NO 和全球 Ox 初值敏感性的整月验证。论文中的长三角 PM₂.₅ 与 MDA8 O₃ 分源排放敏感性，需要东亚嵌套网格、论文排放清单、受体掩膜及评价指标。当前日志还记录了硫酸盐、硝酸盐重力沉降和海盐的伴随实现警告，应用到气溶胶梯度时需要单独核对过程实现。<a href="https://doi.org/10.1021/acs.est.3c05049">Hu 等（2024）</a></li>
 </ul>
-<h2>6. 图表复算</h2>
-<p>从 EarthModelHub 根目录运行以下命令。绘图环境需要 NumPy、Matplotlib、Cartopy 和 Natural Earth 110m 海岸线。脚本读取已完成的模型输出并生成上述四张英文图、统计 JSON 和逐时 CSV。</p>
+<h2>7. 图表复算与练习</h2>
+<p>首次学习可以从三件小事入手。</p>
+<ol>
+<li><strong>沿着文件找日期。</strong> 找到 <code>restart.2020120100</code> 和 <code>gctm.gdt.01</code>。两者都对应 12 月 1 日 00:00 UTC，分别回答起点浓度和这个起点的敏感性。</li>
+<li><strong>从小时值复算目标。</strong> 下载图 5 的 CSV，检查首尾时刻和 744 行记录。对 <code>ox_mass_kg</code> 求和应得到约 <code>2.420 × 10¹⁵ kg</code>，除以 744 得到约 <code>3.252 × 10¹² kg</code>。</li>
+<li><strong>用梯度预测一个小改动。</strong> 用第 4 节任意一个格点，把 1% 改成 0.5%。线性预测变为原来的一半。再对照图 7，观察真实正向点与虚线之间仍有多少差距。</li>
+</ol>
+<p>从 EarthModelHub 根目录运行以下命令。绘图环境需要 NumPy、Matplotlib、Cartopy 和 Natural Earth 110m 海岸线。脚本读取已完成的整月和短测输出，生成七张英文图、统计 JSON 和逐时 CSV。</p>
 <pre><code class="language-bash">python -m docs.papers.models.geoschem.paper_replicates.gcadj.v35n_hu_2024_yrdc_calendar.plot_results \
     cases/gcadj/gcadj_v35n/hu_2024_yrdc/spinup_test
+python -m docs.papers.models.geoschem.paper_replicates.gcadj.v35n_hu_2024_yrdc_calendar.plot_learning \
+    cases/gcadj/gcadj_v35n/hu_2024_yrdc/spinup_test \
+    config/model/gcadj/experiments/gcadj_v35n/benchmark_learning_gradient/validation.json
 </code></pre>
 </article></main></body></html>

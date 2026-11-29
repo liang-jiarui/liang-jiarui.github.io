@@ -1433,6 +1433,17 @@
     "external_summary": true,
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james/cesm/cesm2_1_5/e01_jra_smoke_000101_GOMIPECOIAF_JRA-1p4-2018_TL319_g17_00010101-00010101"
+    },
+    "result_paths": {
+      "runs": [
+        "Clow_2025_JAMES/run/model/cesm/cesm2_1_5/scratch/clow2025_GOMIP_JRA_smoke/run"
+      ],
+      "cases": [
+        "Clow_2025_JAMES/cases/cesm/cesm2_1_5/clow2025_GOMIP_JRA_smoke"
+      ],
+      "archives": [
+        "Clow_2025_JAMES/archive/cesm/cesm2_1_5/clow2025_GOMIP_JRA_smoke"
+      ]
     }
   },
   {
@@ -1462,6 +1473,17 @@
     "external_summary": true,
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james/cesm/cesm2_1_5/e02_jra_1yr_0001_GOMIPECOIAF_JRA-1p4-2018_TL319_g17_0001-0001"
+    },
+    "result_paths": {
+      "runs": [
+        "Clow_2025_JAMES/run/model/cesm/cesm2_1_5/scratch/clow2025_GOMIP_JRA_1yr/run"
+      ],
+      "cases": [
+        "Clow_2025_JAMES/cases/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr"
+      ],
+      "archives": [
+        "Clow_2025_JAMES/archive/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr"
+      ]
     }
   },
   {
@@ -1520,6 +1542,17 @@
     "external_summary": true,
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james/cesm/cesm2_1_5/e04_g37_smoke_000101_G1850ECO_T62_g37_00010101-00010101"
+    },
+    "result_paths": {
+      "runs": [
+        "Clow_2025_JAMES/run/model/cesm/cesm2_1_5/scratch/clow2025_G1850ECO_g37_smoke/run"
+      ],
+      "cases": [
+        "Clow_2025_JAMES/cases/cesm/cesm2_1_5/clow2025_G1850ECO_g37_smoke"
+      ],
+      "archives": [
+        "Clow_2025_JAMES/archive/cesm/cesm2_1_5/clow2025_G1850ECO_g37_smoke"
+      ]
     }
   },
   {
@@ -1607,6 +1640,14 @@
     "external_summary": true,
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james/e3sm/E3SM_v3_0_2/e07_jra_smoke_000101_GMPAS-OIECO-JRA1p4_TL319_EC30to60E2r2_00010101-00010101"
+    },
+    "result_paths": {
+      "runs": [
+        "Clow_2025_JAMES/run/model/e3sm/E3SM_v3_0_2/scratch/clow2025_GMPAS_OIECO_JRA_smoke/run"
+      ],
+      "cases": [
+        "Clow_2025_JAMES/cases/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_smoke"
+      ]
     }
   },
   {
@@ -1636,6 +1677,14 @@
     "external_summary": true,
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james/e3sm/E3SM_v3_0_2/e08_jra_1yr_0001_GMPAS-OIECO-JRA1p4_TL319_EC30to60E2r2_0001-0001"
+    },
+    "result_paths": {
+      "runs": [
+        "Clow_2025_JAMES/run/model/e3sm/E3SM_v3_0_2/scratch/clow2025_GMPAS_OIECO_JRA_1yr/run"
+      ],
+      "cases": [
+        "Clow_2025_JAMES/cases/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_1yr"
+      ]
     }
   },
   {
@@ -1694,6 +1743,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/clm50_23_crujra_f19_e70867640e",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/clm50_23_crujra_f19_e70867640e --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/clm50_23_crujra_f19"
+      ]
     }
   },
   {
@@ -1723,6 +1777,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f09_8f48c62951",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f09_8f48c62951 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/clm50_f09"
+      ]
     }
   },
   {
@@ -1752,6 +1811,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f19_8e5d3276ea",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f19_8e5d3276ea --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/clm50_f19"
+      ]
     }
   },
   {
@@ -1781,6 +1845,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_74a3a77914",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_74a3a77914 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/elm_cnp_ad_f19"
+      ]
     }
   },
   {
@@ -1810,6 +1879,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_postad_f19_09a972d83d",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_postad_f19_09a972d83d --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/elm_cnp_postad_f19"
+      ]
     }
   },
   {
@@ -1839,6 +1913,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/f2000climo_1af5319b8f",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/f2000climo_1af5319b8f --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/f2000climo"
+      ]
     }
   },
   {
@@ -1868,6 +1947,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/f2010_eam_ne4_efaa28dd20",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/f2010_eam_ne4_efaa28dd20 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/f2010_eam_ne4"
+      ]
     }
   },
   {
@@ -1897,6 +1981,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/fchist_215_ec397e93d6",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/fchist_215_ec397e93d6 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/fchist_215"
+      ]
     }
   },
   {
@@ -1926,6 +2015,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_23_63cb05c3af",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_23_63cb05c3af --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/fchist_23"
+      ]
     }
   },
   {
@@ -1955,6 +2049,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_gc_ac83911536",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_gc_ac83911536 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/fchist_gc"
+      ]
     }
   },
   {
@@ -1984,6 +2083,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_hco_33d4b6f797",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_hco_33d4b6f797 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/fchist_hco"
+      ]
     }
   },
   {
@@ -2013,6 +2117,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_7ed8efafe4",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_7ed8efafe4 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/fcsd"
+      ]
     }
   },
   {
@@ -2042,6 +2151,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_hco_0fa652914a",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_hco_0fa652914a --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/fcsd_hco"
+      ]
     }
   },
   {
@@ -2071,6 +2185,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/mpas_o_bgc_99c8030816",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/mpas_o_bgc_99c8030816 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/mpas_o_bgc"
+      ]
     }
   },
   {
@@ -2100,6 +2219,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/noresm/noresm2.1.3/noresm_fchist_f7a4407360",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/noresm/noresm2.1.3/noresm_fchist_f7a4407360 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/amd64_20261117/noresm_fchist"
+      ]
     }
   },
   {
@@ -2129,6 +2253,14 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_G1850ECO_g37_smoke_43871472fd",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_G1850ECO_g37_smoke_43871472fd --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/cesm/cesm2_1_5/clow2025_G1850ECO_g37_smoke"
+      ],
+      "archives": [
+        "Clow_2025_JAMES/archive/cesm/cesm2_1_5/clow2025_G1850ECO_g37_smoke"
+      ]
     }
   },
   {
@@ -2158,6 +2290,14 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_554a5dbc87",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_554a5dbc87 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr"
+      ],
+      "archives": [
+        "Clow_2025_JAMES/archive/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr"
+      ]
     }
   },
   {
@@ -2187,6 +2327,14 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_GOMIP_JRA_smoke_4aa2ae1e7d",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_GOMIP_JRA_smoke_4aa2ae1e7d --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/cesm/cesm2_1_5/clow2025_GOMIP_JRA_smoke"
+      ],
+      "archives": [
+        "Clow_2025_JAMES/archive/cesm/cesm2_1_5/clow2025_GOMIP_JRA_smoke"
+      ]
     }
   },
   {
@@ -2216,6 +2364,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_1yr_7a8c20fb7f",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_1yr_7a8c20fb7f --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_1yr"
+      ]
     }
   },
   {
@@ -2245,6 +2398,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_smoke_6507780901",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_smoke_6507780901 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/e3sm/E3SM_v3_0_2/clow2025_GMPAS_OIECO_JRA_smoke"
+      ]
     }
   },
   {
@@ -2274,6 +2432,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/clm50_23_crujra_f19_6430_part_d7f6607cc1",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/clm50_23_crujra_f19_6430_part_d7f6607cc1 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/clm50_23_crujra_f19_6430_part"
+      ]
     }
   },
   {
@@ -2303,6 +2466,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/clm50_23_crujra_f19_amd_part_8cc57f53a4",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/clm50_23_crujra_f19_amd_part_8cc57f53a4 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/clm50_23_crujra_f19_amd_part"
+      ]
     }
   },
   {
@@ -2332,6 +2500,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f09_6430_part_1ee033fd8b",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f09_6430_part_1ee033fd8b --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/clm50_f09_6430_part"
+      ]
     }
   },
   {
@@ -2361,6 +2534,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f19_6430_part_2f94a873df",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clm50_f19_6430_part_2f94a873df --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/clm50_f19_6430_part"
+      ]
     }
   },
   {
@@ -2390,6 +2568,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_6430_part_f909019f98",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_6430_part_f909019f98 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/elm_cnp_ad_f19_6430_part"
+      ]
     }
   },
   {
@@ -2419,6 +2602,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_postad_f19_6430_part_b2fb6a014b",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_postad_f19_6430_part_b2fb6a014b --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/elm_cnp_postad_f19_6430_part"
+      ]
     }
   },
   {
@@ -2448,6 +2636,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/f2000climo_6430_part_ca060d0686",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/f2000climo_6430_part_ca060d0686 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/f2000climo_6430_part"
+      ]
     }
   },
   {
@@ -2477,6 +2670,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/f2010_eam_ne4_6430_part_3bcd467ada",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/f2010_eam_ne4_6430_part_3bcd467ada --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/f2010_eam_ne4_6430_part"
+      ]
     }
   },
   {
@@ -2506,6 +2704,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/fchist_215_6430_part_7957c7c027",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/fchist_215_6430_part_7957c7c027 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_215_6430_part"
+      ]
     }
   },
   {
@@ -2535,6 +2738,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_23_6430_part_db76223030",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_23_6430_part_db76223030 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_23_6430_part"
+      ]
     }
   },
   {
@@ -2564,6 +2772,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_23_amd_part_6dae3c630a",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_23_amd_part_6dae3c630a --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_23_amd_part"
+      ]
     }
   },
   {
@@ -2593,6 +2806,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_gc_6430_part_9b163b9261",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_gc_6430_part_9b163b9261 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_gc_6430_part"
+      ]
     }
   },
   {
@@ -2622,6 +2840,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_gc_amd_part_5f9b20c5b5",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_gc_amd_part_5f9b20c5b5 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_gc_amd_part"
+      ]
     }
   },
   {
@@ -2651,6 +2874,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_hco_6430_part_0e108ecac3",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_hco_6430_part_0e108ecac3 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_hco_6430_part"
+      ]
     }
   },
   {
@@ -2680,6 +2908,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_hco_amd_part_b1d555767e",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fchist_hco_amd_part_b1d555767e --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fchist_hco_amd_part"
+      ]
     }
   },
   {
@@ -2709,6 +2942,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_6430_part_51b544bf3f",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_6430_part_51b544bf3f --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fcsd_6430_part"
+      ]
     }
   },
   {
@@ -2738,6 +2976,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_amd_part_046cb738e8",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_amd_part_046cb738e8 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fcsd_amd_part"
+      ]
     }
   },
   {
@@ -2767,6 +3010,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_hco_6430_part_a964235b65",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_hco_6430_part_a964235b65 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fcsd_hco_6430_part"
+      ]
     }
   },
   {
@@ -2796,6 +3044,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_hco_amd_part_b7b8d9cab9",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_3_alpha17e/fcsd_hco_amd_part_b7b8d9cab9 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/fcsd_hco_amd_part"
+      ]
     }
   },
   {
@@ -2825,6 +3078,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_part_9df63ffdc7",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_part_9df63ffdc7 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/mpas_o_bgc_6430_part"
+      ]
     }
   },
   {
@@ -2854,6 +3112,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/noresm/noresm2.1.3/noresm_fchist_6430_part_1fa5b56391",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/noresm/noresm2.1.3/noresm_fchist_6430_part_1fa5b56391 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/noresm_fchist_6430_part"
+      ]
     }
   },
   {
@@ -2883,6 +3146,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/pop2_jra_6430_part_2f420e10e0",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/pop2_jra_6430_part_2f420e10e0 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/pop2_jra_6430_part"
+      ]
     }
   },
   {
@@ -2912,6 +3180,11 @@
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/pop2_jra_amd_part_ba37895a76",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/pop2_jra_amd_part_ba37895a76 --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "Clow_2025_JAMES/cases/partition64_20261118/pop2_jra_amd_part"
+      ]
     }
   },
   {
@@ -13531,6 +13804,14 @@
     "commands": {
       "check": "python -m src.simulations check @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad",
       "preview": "python -m src.simulations reproduce @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/cesm2_3_alpha17e/scratch/fireearth_clm50_f19_ad360/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/fireearth_clm50_f19_ad360"
+      ]
     }
   },
   {
@@ -13560,6 +13841,14 @@
     "commands": {
       "check": "python -m src.simulations check @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/postad",
       "preview": "python -m src.simulations reproduce @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/postad --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/cesm2_3_alpha17e/scratch/fireearth_clm50_f19_postad600/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/fireearth_clm50_f19_postad600"
+      ]
     }
   },
   {
@@ -14053,6 +14342,14 @@
     "commands": {
       "check": "python -m src.simulations check @fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/ad",
       "preview": "python -m src.simulations reproduce @fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/ad --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/fireearth_elm_cn_crop_f19_ad/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/fireearth_elm_cn_crop_f19_ad"
+      ]
     }
   },
   {
@@ -21394,6 +21691,14 @@
     "commands": {
       "check": "python -m src.simulations check @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_spinup_all",
       "preview": "python -m src.simulations reproduce @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_spinup_all --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/gfed5_eam_ne4_spinup_all_199607/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed5_eam_ne4_spinup_all_199607"
+      ]
     }
   },
   {
@@ -21423,6 +21728,11 @@
     "commands": {
       "check": "python -m src.simulations check @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_all",
       "preview": "python -m src.simulations reproduce @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_all --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed5_eam_ne4_all_1997_2025"
+      ]
     }
   },
   {
@@ -21452,6 +21762,14 @@
     "commands": {
       "check": "python -m src.simulations check @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_spinup_nofire",
       "preview": "python -m src.simulations reproduce @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_spinup_nofire --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/gfed5_eam_ne4_spinup_nofire_199607/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed5_eam_ne4_spinup_nofire_199607"
+      ]
     }
   },
   {
@@ -21481,6 +21799,11 @@
     "commands": {
       "check": "python -m src.simulations check @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_nofire",
       "preview": "python -m src.simulations reproduce @gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_nofire --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed5_eam_ne4_nofire_1997_2025"
+      ]
     }
   },
   {
@@ -23457,6 +23780,14 @@
     "commands": {
       "check": "python -m src.simulations check @hub_classic/geoschem/gc_13_2_0/cases__gc_13_2_0__gc_merra2_fullchem",
       "preview": "python -m src.simulations reproduce @hub_classic/geoschem/gc_13_2_0/cases__gc_13_2_0__gc_merra2_fullchem --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/geoschem/gc_13_2_0/gc_merra2_fullchem"
+      ],
+      "archives": [
+        "EarthModelHub/archive/geoschem/gc_13_2_0/gc_merra2_fullchem/20190701_000000-20190702_000000"
+      ]
     }
   },
   {
@@ -23527,6 +23858,11 @@
     "commands": {
       "check": "python -m src.simulations check @hub_classic/geoschem/gc_14_1_1/cases__gc_14_1_1__smoke",
       "preview": "python -m src.simulations reproduce @hub_classic/geoschem/gc_14_1_1/cases__gc_14_1_1__smoke --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/geoschem/gc_14_1_1/smoke"
+      ]
     }
   },
   {
@@ -23630,6 +23966,11 @@
     "commands": {
       "check": "python -m src.simulations check @hub_classic/geoschem/gc_13_2_0/archive__gc_13_2_0__gc_merra2_fullchem__20190701_000000-20190702_000000",
       "preview": "python -m src.simulations reproduce @hub_classic/geoschem/gc_13_2_0/archive__gc_13_2_0__gc_merra2_fullchem__20190701_000000-20190702_000000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/geoschem/gc_13_2_0/gc_merra2_fullchem/20190701_000000-20190702_000000"
+      ]
     }
   },
   {
@@ -23960,6 +24301,17 @@
     "commands": {
       "check": "python -m src.simulations check @lawrence_2019_clm5/cesm/cesm2_1_5/e23_i1850_clm50_bgccrop_gswp3_f19_smoke_I1850Clm50BgcCrop_f19_g17_00010101-00010101",
       "preview": "python -m src.simulations reproduce @lawrence_2019_clm5/cesm/cesm2_1_5/e23_i1850_clm50_bgccrop_gswp3_f19_smoke_I1850Clm50BgcCrop_f19_g17_00010101-00010101 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/cesm2_1_5/scratch/lawrence2019_I1850Clm50BgcCrop_f19_smoke/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_1_5/lawrence2019_I1850Clm50BgcCrop_f19_smoke"
+      ],
+      "archives": [
+        "EarthModelHub/archive/cesm/cesm2_1_5/lawrence2019_I1850Clm50BgcCrop_f19_smoke"
+      ]
     }
   },
   {
@@ -23996,6 +24348,17 @@
     "commands": {
       "check": "python -m src.simulations check @lawrence_2019_clm5/cesm/cesm2_1_5/e24_i1850_clm50_bgccrop_gswp3_f09_smoke_I1850Clm50BgcCrop_f09_g17_00010101-00010101",
       "preview": "python -m src.simulations reproduce @lawrence_2019_clm5/cesm/cesm2_1_5/e24_i1850_clm50_bgccrop_gswp3_f09_smoke_I1850Clm50BgcCrop_f09_g17_00010101-00010101 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/cesm2_1_5/scratch/lawrence2019_I1850Clm50BgcCrop_f09_smoke/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_1_5/lawrence2019_I1850Clm50BgcCrop_f09_smoke"
+      ],
+      "archives": [
+        "EarthModelHub/archive/cesm/cesm2_1_5/lawrence2019_I1850Clm50BgcCrop_f09_smoke"
+      ]
     }
   },
   {
@@ -25955,6 +26318,15 @@
     "commands": {
       "check": "python -m src.simulations check @leach_2021_fair_v2/fair/fair_v2.0.0-alpha/e01_1pctCO2_box_0d_0000-0140",
       "preview": "python -m src.simulations reproduce @leach_2021_fair_v2/fair/fair_v2.0.0-alpha/e01_1pctCO2_box_0d_0000-0140 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/leach_alpha_1pctCO2",
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/leach_alpha_1pctCO2/runs/0e0e07bc8f6b411186462e37a3f3c5a6"
+      ],
+      "cases": [
+        "EarthModelHub/cases/fair/fair_v2.0.0-alpha/leach_alpha_1pctCO2"
+      ]
     }
   },
   {
@@ -25990,6 +26362,15 @@
     "commands": {
       "check": "python -m src.simulations check @leach_2021_fair_v2/fair/fair_v2.0.0-alpha/e02_co2_pulse_box_0d_0000-0100",
       "preview": "python -m src.simulations reproduce @leach_2021_fair_v2/fair/fair_v2.0.0-alpha/e02_co2_pulse_box_0d_0000-0100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/leach_alpha_co2_pulse",
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/leach_alpha_co2_pulse/runs/85aafd28405a4e3190dd58198ba395a8"
+      ],
+      "cases": [
+        "EarthModelHub/cases/fair/fair_v2.0.0-alpha/leach_alpha_co2_pulse"
+      ]
     }
   },
   {
@@ -26025,6 +26406,15 @@
     "commands": {
       "check": "python -m src.simulations check @leach_2021_fair_v2/fair/fair_v2.0.0-alpha/e03_co2_pulse_tcr25_box_0d_0000-0100",
       "preview": "python -m src.simulations reproduce @leach_2021_fair_v2/fair/fair_v2.0.0-alpha/e03_co2_pulse_tcr25_box_0d_0000-0100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/leach_alpha_co2_pulse_tcr25",
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/leach_alpha_co2_pulse_tcr25/runs/2ed2f7e6b0c644aa9199d50aec5318fe"
+      ],
+      "cases": [
+        "EarthModelHub/cases/fair/fair_v2.0.0-alpha/leach_alpha_co2_pulse_tcr25"
+      ]
     }
   },
   {
@@ -26384,6 +26774,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e001_1pctCO2_box_0d_1750-1890",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e001_1pctCO2_box_0d_1750-1890 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_1pctCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_1pctCO2/runs/7e245990da164148914ba9a38931ae50"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/quilcaille_1pctCO2"
+      ]
     }
   },
   {
@@ -26419,6 +26818,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e002_abrupt-4xCO2_box_0d_1750-1900",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e002_abrupt-4xCO2_box_0d_1750-1900 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_abrupt4xCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_abrupt4xCO2/runs/5cae93c6c75f4852881cc8db2b5f46bb"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/quilcaille_abrupt4xCO2"
+      ]
     }
   },
   {
@@ -26454,6 +26862,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e003_1pctCO2-feedback_box_0d_1750-1890",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e003_1pctCO2-feedback_box_0d_1750-1890 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_1pctCO2_feedback",
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_1pctCO2_feedback/runs/3be5ff36a32741b29b8a45ab4cc8965e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/quilcaille_1pctCO2_feedback"
+      ]
     }
   },
   {
@@ -26489,6 +26906,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e004_historical_box_0d_1750-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e004_historical_box_0d_1750-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_historical",
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_historical/runs/3af6236d48a44dc3b9bca7f9d70d12ce"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/quilcaille_historical"
+      ]
     }
   },
   {
@@ -26524,6 +26950,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e005_esm-hist_box_0d_1750-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e005_esm-hist_box_0d_1750-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_esm_hist",
+        "EarthModelHub/archive/oscar/oscar_v3.1/quilcaille_esm_hist/runs/90d3b64b7eae480ebeb9d52a47414ed8"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/quilcaille_esm_hist"
+      ]
     }
   },
   {
@@ -26559,6 +26994,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e006_paper-spinup_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e006_paper-spinup_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_spinup",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_spinup/runs/8c98c14048a44e7eafdc286a4b6a06d0"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_spinup"
+      ]
     }
   },
   {
@@ -26594,6 +27038,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e007_paper-1pctCO2_box_0d_1850-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e007_paper-1pctCO2_box_0d_1850-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2/runs/56ac80b20f8542bb8d47b15e1be195a0"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_1pctCO2"
+      ]
     }
   },
   {
@@ -26629,6 +27082,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e008_paper-1pctCO2-4xext_box_0d_1850-2990",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e008_paper-1pctCO2-4xext_box_0d_1850-2990 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-4xext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-4xext/runs/6448ca2d8bda4ed8b88462bb63c11af1"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_1pctCO2-4xext"
+      ]
     }
   },
   {
@@ -26664,6 +27126,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e009_paper-1pctCO2-bgc_box_0d_1850-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e009_paper-1pctCO2-bgc_box_0d_1850-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-bgc",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-bgc/runs/a5c1d7411ce3482790c22de182fa8f05"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_1pctCO2-bgc"
+      ]
     }
   },
   {
@@ -26699,6 +27170,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e010_paper-1pctCO2-cdr_box_0d_1850-3130",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e010_paper-1pctCO2-cdr_box_0d_1850-3130 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-cdr",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-cdr/runs/c418a907d9e947c388de30d8e53655b0"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_1pctCO2-cdr"
+      ]
     }
   },
   {
@@ -26734,6 +27214,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e011_paper-1pctCO2-rad_box_0d_1850-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e011_paper-1pctCO2-rad_box_0d_1850-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-rad",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_1pctCO2-rad/runs/684fe31d9636485ca091f3e3bafbe62d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_1pctCO2-rad"
+      ]
     }
   },
   {
@@ -26769,6 +27258,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e012_paper-G1_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e012_paper-G1_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_G1",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_G1/runs/69d2c5c57cc74363994be735db61883a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_G1"
+      ]
     }
   },
   {
@@ -26804,6 +27302,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e013_paper-G2_box_0d_1850-2000",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e013_paper-G2_box_0d_1850-2000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_G2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_G2/runs/c77bf8c2ab0e4c36a623c075abd3094c"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_G2"
+      ]
     }
   },
   {
@@ -26839,6 +27346,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e014_paper-abrupt-0p5xCO2_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e014_paper-abrupt-0p5xCO2_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_abrupt-0p5xCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_abrupt-0p5xCO2/runs/cca149b746ea4f01a3c1def70003a52d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_abrupt-0p5xCO2"
+      ]
     }
   },
   {
@@ -26874,6 +27390,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e015_paper-abrupt-2xCO2_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e015_paper-abrupt-2xCO2_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_abrupt-2xCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_abrupt-2xCO2/runs/430d6d1b0e9d48dda938cb102cc93765"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_abrupt-2xCO2"
+      ]
     }
   },
   {
@@ -26909,6 +27434,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e016_paper-abrupt-4xCO2_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e016_paper-abrupt-4xCO2_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_abrupt-4xCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_abrupt-4xCO2/runs/2fe5c23b41ae46b195ecfe925bc80095"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_abrupt-4xCO2"
+      ]
     }
   },
   {
@@ -26944,6 +27478,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e017_paper-esm-spinup_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e017_paper-esm-spinup_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-spinup",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-spinup/runs/db12525d3f6c49818fe7ec13a65e5208"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-spinup"
+      ]
     }
   },
   {
@@ -26979,6 +27522,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e018_paper-esm-spinup-CMIP5_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e018_paper-esm-spinup-CMIP5_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-spinup-CMIP5",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-spinup-CMIP5/runs/7fc2e21e28674e11a84c6b2652dac540"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-spinup-CMIP5"
+      ]
     }
   },
   {
@@ -27014,6 +27566,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e019_paper-hist-CO2_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e019_paper-hist-CO2_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-CO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-CO2/runs/0b3b2505a01348ea9cce46085af4a309"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-CO2"
+      ]
     }
   },
   {
@@ -27049,6 +27610,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e020_paper-hist-GHG_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e020_paper-hist-GHG_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-GHG",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-GHG/runs/d036a34879924eedab8c01ad02b9dedf"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-GHG"
+      ]
     }
   },
   {
@@ -27084,6 +27654,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e021_paper-hist-aer_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e021_paper-hist-aer_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-aer",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-aer/runs/378a8ba3bfc244a5b965cef9543161cc"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-aer"
+      ]
     }
   },
   {
@@ -27119,6 +27698,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e022_paper-hist-bgc_box_0d_1850-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e022_paper-hist-bgc_box_0d_1850-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-bgc",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-bgc/runs/04e89d4f2e3a4d7ebf3990633c81932a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-bgc"
+      ]
     }
   },
   {
@@ -27154,6 +27742,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e023_paper-hist-nat_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e023_paper-hist-nat_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-nat",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-nat/runs/9fde6848e2904699b6c6bd1bab593bb8"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-nat"
+      ]
     }
   },
   {
@@ -27189,6 +27786,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e024_paper-hist-noLu_box_0d_1850-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e024_paper-hist-noLu_box_0d_1850-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-noLu",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-noLu/runs/3d1181baeecf499d8086ed9e4ee1e7ed"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-noLu"
+      ]
     }
   },
   {
@@ -27224,6 +27830,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e025_paper-hist-piAer_box_0d_1850-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e025_paper-hist-piAer_box_0d_1850-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-piAer",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-piAer/runs/0dcb22731a03498a8e11afb6ed887804"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-piAer"
+      ]
     }
   },
   {
@@ -27259,6 +27874,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e026_paper-hist-piNTCF_box_0d_1850-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e026_paper-hist-piNTCF_box_0d_1850-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-piNTCF",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-piNTCF/runs/b385a9f6539f4a9ba567dbcbd635e7dd"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-piNTCF"
+      ]
     }
   },
   {
@@ -27294,6 +27918,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e027_paper-hist-sol_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e027_paper-hist-sol_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-sol",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-sol/runs/35a9e558ded74ebdbe6a739b6dd84fb9"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-sol"
+      ]
     }
   },
   {
@@ -27329,6 +27962,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e028_paper-hist-volc_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e028_paper-hist-volc_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-volc",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-volc/runs/cd44ab61be5b4fbeb467190bc57b2c48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-volc"
+      ]
     }
   },
   {
@@ -27364,6 +28006,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e029_paper-historical_box_0d_1850-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e029_paper-historical_box_0d_1850-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_historical",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_historical/runs/5a4e6c0b4d494eb68b9fb1a701777b21"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_historical"
+      ]
     }
   },
   {
@@ -27399,6 +28050,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e030_paper-land-spinup_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e030_paper-land-spinup_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup/runs/1fdeff8d03c14fa2a2e9b93ac68bcceb"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-spinup"
+      ]
     }
   },
   {
@@ -27434,6 +28094,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e031_paper-land-spinup-altLu1_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e031_paper-land-spinup-altLu1_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup-altLu1",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup-altLu1/runs/f870c38bdea94b649de3a15d625c7967"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-spinup-altLu1"
+      ]
     }
   },
   {
@@ -27469,6 +28138,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e032_paper-land-spinup-altLu2_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e032_paper-land-spinup-altLu2_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup-altLu2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup-altLu2/runs/1e81318d59e647e28591b2bb4cc42551"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-spinup-altLu2"
+      ]
     }
   },
   {
@@ -27504,6 +28182,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e033_paper-land-spinup-altStartYear_box_0d_1700-2700",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e033_paper-land-spinup-altStartYear_box_0d_1700-2700 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup-altStartYear",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-spinup-altStartYear/runs/51a8726be4a34e83b3f109c47a53410d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-spinup-altStartYear"
+      ]
     }
   },
   {
@@ -27539,6 +28226,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e034_paper-piControl_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e034_paper-piControl_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_piControl",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_piControl/runs/3914e9a1d028440bad652cdf65068964"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_piControl"
+      ]
     }
   },
   {
@@ -27574,6 +28270,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e035_paper-spinup-CMIP5_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e035_paper-spinup-CMIP5_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_spinup-CMIP5",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_spinup-CMIP5/runs/31b372e898cf4291bed5443c5d3b0cf0"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_spinup-CMIP5"
+      ]
     }
   },
   {
@@ -27609,6 +28314,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e036_paper-yr2010CO2_box_0d_1850-3010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e036_paper-yr2010CO2_box_0d_1850-3010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_yr2010CO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_yr2010CO2/runs/6415e6872e574da3bb159edba83f48af"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_yr2010CO2"
+      ]
     }
   },
   {
@@ -27644,6 +28358,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e037_paper-esm-1pct-brch-1000PgC_box_0d_1850-3000",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e037_paper-esm-1pct-brch-1000PgC_box_0d_1850-3000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pct-brch-1000PgC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pct-brch-1000PgC/runs/9b941b46ee334f41b7a20ed31075973d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-1pct-brch-1000PgC"
+      ]
     }
   },
   {
@@ -27679,6 +28402,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e038_paper-esm-1pct-brch-2000PgC_box_0d_1850-3000",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e038_paper-esm-1pct-brch-2000PgC_box_0d_1850-3000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pct-brch-2000PgC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pct-brch-2000PgC/runs/37dcc440694f4e9497e573820ee2c769"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-1pct-brch-2000PgC"
+      ]
     }
   },
   {
@@ -27714,6 +28446,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e039_paper-esm-1pct-brch-750PgC_box_0d_1850-3000",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e039_paper-esm-1pct-brch-750PgC_box_0d_1850-3000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pct-brch-750PgC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pct-brch-750PgC/runs/f4db6ef033904a5eaa677ce9ba4439dc"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-1pct-brch-750PgC"
+      ]
     }
   },
   {
@@ -27749,6 +28490,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e040_paper-esm-bell-750PgC_box_0d_1850-2950",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e040_paper-esm-bell-750PgC_box_0d_1850-2950 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-bell-750PgC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-bell-750PgC/runs/f2917b7826ed4ac4a3056c2349b4f606"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-bell-750PgC"
+      ]
     }
   },
   {
@@ -27784,6 +28534,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e041_paper-esm-bell-1000PgC_box_0d_1850-2950",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e041_paper-esm-bell-1000PgC_box_0d_1850-2950 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-bell-1000PgC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-bell-1000PgC/runs/4e9010191b8d44ac8bd6ff9cecdfe5aa"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-bell-1000PgC"
+      ]
     }
   },
   {
@@ -27819,6 +28578,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e042_paper-esm-bell-2000PgC_box_0d_1850-2950",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e042_paper-esm-bell-2000PgC_box_0d_1850-2950 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-bell-2000PgC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-bell-2000PgC/runs/fbcdcc1093d743a4a27a27c5cbb2e24a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-bell-2000PgC"
+      ]
     }
   },
   {
@@ -27854,6 +28622,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e043_paper-esm-1pctCO2_box_0d_1850-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e043_paper-esm-1pctCO2_box_0d_1850-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pctCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-1pctCO2/runs/8574611cf906458aaf4dc3d789abd7e9"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-1pctCO2"
+      ]
     }
   },
   {
@@ -27889,6 +28666,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e044_paper-esm-abrupt-4xCO2_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e044_paper-esm-abrupt-4xCO2_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-abrupt-4xCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-abrupt-4xCO2/runs/d9fb5918319e4f338064ed1ca950a705"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-abrupt-4xCO2"
+      ]
     }
   },
   {
@@ -27924,6 +28710,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e045_paper-esm-hist_box_0d_1850-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e045_paper-esm-hist_box_0d_1850-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-hist",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-hist/runs/83c36bccf99842689620a946621503c7"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-hist"
+      ]
     }
   },
   {
@@ -27959,6 +28754,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e046_paper-esm-histcmip5_box_0d_1850-2000",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e046_paper-esm-histcmip5_box_0d_1850-2000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-histcmip5",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-histcmip5/runs/d40e7c978c674248b0f424178acb71bb"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-histcmip5"
+      ]
     }
   },
   {
@@ -27994,6 +28798,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e047_paper-esm-pi-CO2pulse_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e047_paper-esm-pi-CO2pulse_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-pi-CO2pulse",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-pi-CO2pulse/runs/0112c85fd01d483d8d0bc88a21b9c635"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-pi-CO2pulse"
+      ]
     }
   },
   {
@@ -28029,6 +28842,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e048_paper-esm-pi-cdr-pulse_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e048_paper-esm-pi-cdr-pulse_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-pi-cdr-pulse",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-pi-cdr-pulse/runs/85567bc957de438f9a6171d5da1158d2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-pi-cdr-pulse"
+      ]
     }
   },
   {
@@ -28064,6 +28886,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e049_paper-esm-piControl_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e049_paper-esm-piControl_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-piControl",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-piControl/runs/08fe1fe20e3d4df19d91fa83635ba620"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-piControl"
+      ]
     }
   },
   {
@@ -28099,6 +28930,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e050_paper-esm-piControl-CMIP5_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e050_paper-esm-piControl-CMIP5_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-piControl-CMIP5",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-piControl-CMIP5/runs/60dc1418847f4d189201d2ce1fe0f288"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-piControl-CMIP5"
+      ]
     }
   },
   {
@@ -28134,6 +28974,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e051_paper-esm-yr2010CO2-CO2pulse_box_0d_1850-3010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e051_paper-esm-yr2010CO2-CO2pulse_box_0d_1850-3010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-CO2pulse",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-CO2pulse/runs/24a086997e3c44d597259534aebc3396"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-yr2010CO2-CO2pulse"
+      ]
     }
   },
   {
@@ -28169,6 +29018,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e052_paper-esm-yr2010CO2-cdr-pulse_box_0d_1850-3010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e052_paper-esm-yr2010CO2-cdr-pulse_box_0d_1850-3010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-cdr-pulse",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-cdr-pulse/runs/c858fd0dc6ea4b53b23d7bf55739c3ab"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-yr2010CO2-cdr-pulse"
+      ]
     }
   },
   {
@@ -28204,6 +29062,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e053_paper-esm-yr2010CO2-control_box_0d_1850-3010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e053_paper-esm-yr2010CO2-control_box_0d_1850-3010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-control",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-control/runs/62b56f66eec24ff2ab8f9aef8e5d03ac"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-yr2010CO2-control"
+      ]
     }
   },
   {
@@ -28239,6 +29106,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e054_paper-esm-yr2010CO2-noemit_box_0d_1850-3010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e054_paper-esm-yr2010CO2-noemit_box_0d_1850-3010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-noemit",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-yr2010CO2-noemit/runs/7ee18ba29bd84c33ba3af590dad112f2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-yr2010CO2-noemit"
+      ]
     }
   },
   {
@@ -28274,6 +29150,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e055_paper-hist-1950HC_box_0d_1950-2014",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e055_paper-hist-1950HC_box_0d_1950-2014 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-1950HC",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-1950HC/runs/75d7115bcb4e4552b11b2a1ef1aba00a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-1950HC"
+      ]
     }
   },
   {
@@ -28309,6 +29194,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e056_paper-historical-CMIP5_box_0d_1850-2000",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e056_paper-historical-CMIP5_box_0d_1850-2000 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_historical-CMIP5",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_historical-CMIP5/runs/40a935deb48545b289e69aac3ee325c2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_historical-CMIP5"
+      ]
     }
   },
   {
@@ -28344,6 +29238,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e057_paper-land-cCO2_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e057_paper-land-cCO2_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-cCO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-cCO2/runs/18657d1059ac4adebb8590739fd3764f"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-cCO2"
+      ]
     }
   },
   {
@@ -28379,6 +29282,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e058_paper-land-cClim_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e058_paper-land-cClim_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-cClim",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-cClim/runs/90de32eb15b14f0dbc114aa233486937"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-cClim"
+      ]
     }
   },
   {
@@ -28414,6 +29326,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e059_paper-land-crop-grass_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e059_paper-land-crop-grass_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-crop-grass",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-crop-grass/runs/de7ef35b9b0241e2a9ab9b9ae8407e0d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-crop-grass"
+      ]
     }
   },
   {
@@ -28449,6 +29370,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e060_paper-land-hist_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e060_paper-land-hist_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist/runs/4df29a24c3f64663b60c77a5bcde5b42"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-hist"
+      ]
     }
   },
   {
@@ -28484,6 +29414,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e061_paper-land-hist-altLu1_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e061_paper-land-hist-altLu1_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist-altLu1",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist-altLu1/runs/f2e81a7c725640fda96bdcc2e4919670"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-hist-altLu1"
+      ]
     }
   },
   {
@@ -28519,6 +29458,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e062_paper-land-hist-altLu2_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e062_paper-land-hist-altLu2_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist-altLu2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist-altLu2/runs/fa8f1eed86ce413eb277525783b4acac"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-hist-altLu2"
+      ]
     }
   },
   {
@@ -28554,6 +29502,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e063_paper-land-hist-altStartYear_box_0d_1700-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e063_paper-land-hist-altStartYear_box_0d_1700-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist-altStartYear",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-hist-altStartYear/runs/5de9587056b944ea80d696a4c93b6bc4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-hist-altStartYear"
+      ]
     }
   },
   {
@@ -28589,6 +29546,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e064_paper-land-noLu_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e064_paper-land-noLu_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-noLu",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-noLu/runs/ebd7fd90c3ca4a85b5a524931cb30f45"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-noLu"
+      ]
     }
   },
   {
@@ -28624,6 +29590,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e065_paper-land-noShiftcultivate_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e065_paper-land-noShiftcultivate_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-noShiftcultivate",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-noShiftcultivate/runs/0f224a5abf7b46dc80cfe52f741d319e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-noShiftcultivate"
+      ]
     }
   },
   {
@@ -28659,6 +29634,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e066_paper-land-noWoodHarv_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e066_paper-land-noWoodHarv_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-noWoodHarv",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-noWoodHarv/runs/d48a0c0b25e049269663314ee70e1c9f"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-noWoodHarv"
+      ]
     }
   },
   {
@@ -28694,6 +29678,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e067_paper-land-piControl_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e067_paper-land-piControl_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl/runs/b981eaf31f4a4963bc874204b17af273"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-piControl"
+      ]
     }
   },
   {
@@ -28729,6 +29722,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e068_paper-land-piControl-altLu1_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e068_paper-land-piControl-altLu1_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl-altLu1",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl-altLu1/runs/46c7ab05ceac4b5b8103fc0ec1250974"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-piControl-altLu1"
+      ]
     }
   },
   {
@@ -28764,6 +29766,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e069_paper-land-piControl-altLu2_box_0d_1850-2010",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e069_paper-land-piControl-altLu2_box_0d_1850-2010 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl-altLu2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl-altLu2/runs/9e81b00476b740bfb9a80482eb79c394"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-piControl-altLu2"
+      ]
     }
   },
   {
@@ -28799,6 +29810,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e070_paper-land-piControl-altStartYear_box_0d_1700-2700",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e070_paper-land-piControl-altStartYear_box_0d_1700-2700 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl-altStartYear",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_land-piControl-altStartYear/runs/d0faf69afc3a46e3853c09d39b12706f"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_land-piControl-altStartYear"
+      ]
     }
   },
   {
@@ -28834,6 +29854,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e071_paper-piControl-CMIP5_box_0d_1850-2850",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e071_paper-piControl-CMIP5_box_0d_1850-2850 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_piControl-CMIP5",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_piControl-CMIP5/runs/9be3038845ea474588718293c21eea7a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_piControl-CMIP5"
+      ]
     }
   },
   {
@@ -28869,6 +29898,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e072_paper-ssp119_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e072_paper-ssp119_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp119",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp119/runs/af48fe42b6df4c8fbac5ab51753a57f4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp119"
+      ]
     }
   },
   {
@@ -28904,6 +29942,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e073_paper-ssp126_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e073_paper-ssp126_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp126",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp126/runs/1d3cb8efa61c4ecc8641396ceaa986c8"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp126"
+      ]
     }
   },
   {
@@ -28939,6 +29986,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e074_paper-ssp126-ssp370Lu_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e074_paper-ssp126-ssp370Lu_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp126-ssp370Lu",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp126-ssp370Lu/runs/7d122a8a92f14851a207f5328c0ea6a9"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp126-ssp370Lu"
+      ]
     }
   },
   {
@@ -28974,6 +30030,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e075_paper-ssp245_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e075_paper-ssp245_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245/runs/3128998bdf4242dca09489a2449e061d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245"
+      ]
     }
   },
   {
@@ -29009,6 +30074,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e076_paper-ssp245-CO2_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e076_paper-ssp245-CO2_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-CO2",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-CO2/runs/eb23ffcfefd64fbb9a15c49884297704"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-CO2"
+      ]
     }
   },
   {
@@ -29044,6 +30118,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e077_paper-ssp245-GHG_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e077_paper-ssp245-GHG_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-GHG",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-GHG/runs/a347422af2b540528ea10967b7b6e6f6"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-GHG"
+      ]
     }
   },
   {
@@ -29079,6 +30162,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e078_paper-ssp245-aer_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e078_paper-ssp245-aer_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-aer",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-aer/runs/4c3939b390144f4784198a567eb1c4fc"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-aer"
+      ]
     }
   },
   {
@@ -29114,6 +30206,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e079_paper-ssp245-nat_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e079_paper-ssp245-nat_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-nat",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-nat/runs/cf61d9ddac084e44bfef04a559acf9e1"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-nat"
+      ]
     }
   },
   {
@@ -29149,6 +30250,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e080_paper-ssp245-sol_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e080_paper-ssp245-sol_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-sol",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-sol/runs/cbd42c523d944c58ae9fd3c64c4a8253"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-sol"
+      ]
     }
   },
   {
@@ -29184,6 +30294,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e081_paper-ssp245-volc_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e081_paper-ssp245-volc_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-volc",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-volc/runs/75ad2e4f31604bc8bbfd6d85655579e8"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-volc"
+      ]
     }
   },
   {
@@ -29219,6 +30338,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e082_paper-ssp370_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e082_paper-ssp370_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370/runs/097b61f779544e3e80d90351b26d08a9"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp370"
+      ]
     }
   },
   {
@@ -29254,6 +30382,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e083_paper-ssp370-lowNTCF_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e083_paper-ssp370-lowNTCF_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370-lowNTCF",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370-lowNTCF/runs/ddea03db55534c569c3404831ef66c8e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp370-lowNTCF"
+      ]
     }
   },
   {
@@ -29289,6 +30426,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e084_paper-ssp370-ssp126Lu_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e084_paper-ssp370-ssp126Lu_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370-ssp126Lu",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370-ssp126Lu/runs/43b3d218195d42f1a28b1c2fb12149d8"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp370-ssp126Lu"
+      ]
     }
   },
   {
@@ -29324,6 +30470,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e085_paper-ssp434_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e085_paper-ssp434_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp434",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp434/runs/05b748ea4f93432181f4a1c59339f82f"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp434"
+      ]
     }
   },
   {
@@ -29359,6 +30514,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e086_paper-ssp460_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e086_paper-ssp460_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp460",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp460/runs/a10385fd41af4ce58184e183ce598ba2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp460"
+      ]
     }
   },
   {
@@ -29394,6 +30558,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e087_paper-ssp534-over_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e087_paper-ssp534-over_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over/runs/d4bad64a07b046e7b209d69b9999d95e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp534-over"
+      ]
     }
   },
   {
@@ -29429,6 +30602,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e088_paper-ssp534-over-bgc_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e088_paper-ssp534-over-bgc_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over-bgc",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over-bgc/runs/2b79f972191141879712c13c1dfed828"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp534-over-bgc"
+      ]
     }
   },
   {
@@ -29464,6 +30646,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e089_paper-ssp585_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e089_paper-ssp585_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585/runs/778f2d2c2cc44f058ba761ec6c06102e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp585"
+      ]
     }
   },
   {
@@ -29499,6 +30690,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e090_paper-ssp585-bgc_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e090_paper-ssp585-bgc_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585-bgc",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585-bgc/runs/7cf8021eceee453aa584a70f86e63f1e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp585-bgc"
+      ]
     }
   },
   {
@@ -29534,6 +30734,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e091_paper-ssp585-ssp126Lu_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e091_paper-ssp585-ssp126Lu_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585-ssp126Lu",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585-ssp126Lu/runs/d4eedac61cb94acaab8d99d61db46b68"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp585-ssp126Lu"
+      ]
     }
   },
   {
@@ -29569,6 +30778,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e092_paper-G6solar_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e092_paper-G6solar_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_G6solar",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_G6solar/runs/dfa3926f34b74a85b615cdf3b14683f1"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_G6solar"
+      ]
     }
   },
   {
@@ -29604,6 +30822,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e093_paper-esm-rcp26_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e093_paper-esm-rcp26_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp26",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp26/runs/fe22ba5d780b424ba4464b08e0380f00"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-rcp26"
+      ]
     }
   },
   {
@@ -29639,6 +30866,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e094_paper-esm-rcp45_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e094_paper-esm-rcp45_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp45",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp45/runs/a42fbf615f11422bb4a8a050e3c5dc4d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-rcp45"
+      ]
     }
   },
   {
@@ -29674,6 +30910,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e095_paper-esm-rcp60_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e095_paper-esm-rcp60_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp60",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp60/runs/82446106ade44bf9bd91bfcae19e027e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-rcp60"
+      ]
     }
   },
   {
@@ -29709,6 +30954,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e096_paper-esm-rcp85_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e096_paper-esm-rcp85_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp85",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-rcp85/runs/8d725fcbc16949a4b787e26d1e77b39f"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-rcp85"
+      ]
     }
   },
   {
@@ -29744,6 +30998,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e097_paper-esm-ssp119_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e097_paper-esm-ssp119_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp119",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp119/runs/e7811d85712f4661aa031f7902ffb418"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp119"
+      ]
     }
   },
   {
@@ -29779,6 +31042,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e098_paper-esm-ssp126_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e098_paper-esm-ssp126_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp126",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp126/runs/e747273023db414dbcb2e5f41b49655a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp126"
+      ]
     }
   },
   {
@@ -29814,6 +31086,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e099_paper-esm-ssp245_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e099_paper-esm-ssp245_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp245",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp245/runs/9ce8b9db011647bbab999f91c0139338"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp245"
+      ]
     }
   },
   {
@@ -29849,6 +31130,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e100_paper-esm-ssp370_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e100_paper-esm-ssp370_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370/runs/7e93dbec085242c59c3fe124aa4ebc27"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp370"
+      ]
     }
   },
   {
@@ -29884,6 +31174,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e101_paper-esm-ssp370-lowNTCF_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e101_paper-esm-ssp370-lowNTCF_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370-lowNTCF",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370-lowNTCF/runs/da91dc20dca648888cdc182964009460"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp370-lowNTCF"
+      ]
     }
   },
   {
@@ -29919,6 +31218,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e102_paper-esm-ssp434_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e102_paper-esm-ssp434_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp434",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp434/runs/09b1f0fb64814baaafa1632c5986cfae"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp434"
+      ]
     }
   },
   {
@@ -29954,6 +31262,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e103_paper-esm-ssp460_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e103_paper-esm-ssp460_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp460",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp460/runs/4d73bd03bab9476a91a9cf34ef7a2c86"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp460"
+      ]
     }
   },
   {
@@ -29989,6 +31306,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e104_paper-esm-ssp534-over_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e104_paper-esm-ssp534-over_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp534-over",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp534-over/runs/f1bfefe6419e475b9e751a9e18e10996"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp534-over"
+      ]
     }
   },
   {
@@ -30024,6 +31350,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e105_paper-esm-ssp585_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e105_paper-esm-ssp585_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585/runs/c4c85f9e7b8b4b75bd6ab06d2709a43e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp585"
+      ]
     }
   },
   {
@@ -30059,6 +31394,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e106_paper-esm-ssp585-ssp126Lu_box_0d_2014-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e106_paper-esm-ssp585-ssp126Lu_box_0d_2014-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585-ssp126Lu",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585-ssp126Lu/runs/cb741c5e324c4260a5b3ed2842cf7356"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp585-ssp126Lu"
+      ]
     }
   },
   {
@@ -30094,6 +31438,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e107_paper-hist-stratO3_box_0d_1850-2020",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e107_paper-hist-stratO3_box_0d_1850-2020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-stratO3",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_hist-stratO3/runs/28be47671b2145cb969ad1207e42f0a2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_hist-stratO3"
+      ]
     }
   },
   {
@@ -30129,6 +31482,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e108_paper-rcp26_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e108_paper-rcp26_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp26",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp26/runs/4ad7e582c0a14bc5a7b34a4d0103df95"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_rcp26"
+      ]
     }
   },
   {
@@ -30164,6 +31526,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e109_paper-rcp45_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e109_paper-rcp45_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp45",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp45/runs/504f5588f4df4e2db1f55dea03129717"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_rcp45"
+      ]
     }
   },
   {
@@ -30199,6 +31570,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e110_paper-rcp60_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e110_paper-rcp60_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp60",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp60/runs/8e6256e9b1584756b47337f25c0ecedf"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_rcp60"
+      ]
     }
   },
   {
@@ -30234,6 +31614,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e111_paper-rcp85_box_0d_2000-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e111_paper-rcp85_box_0d_2000-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp85",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_rcp85/runs/38b979e5b4404b14922b5134593f9167"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_rcp85"
+      ]
     }
   },
   {
@@ -30269,6 +31658,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e112_paper-ssp119ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e112_paper-ssp119ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp119ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp119ext/runs/a2042c244f1e4b89b23e5d4162c4038b"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp119ext"
+      ]
     }
   },
   {
@@ -30304,6 +31702,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e113_paper-ssp126ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e113_paper-ssp126ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp126ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp126ext/runs/18429c9e9aed46138bde87b39548484a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp126ext"
+      ]
     }
   },
   {
@@ -30339,6 +31746,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e114_paper-ssp245ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e114_paper-ssp245ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245ext/runs/3272b81c70f344c9a223ddadde088767"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245ext"
+      ]
     }
   },
   {
@@ -30374,6 +31790,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e115_paper-ssp370-lowNTCFext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e115_paper-ssp370-lowNTCFext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370-lowNTCFext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370-lowNTCFext/runs/505fc26fe3ed42399602c62819050f06"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp370-lowNTCFext"
+      ]
     }
   },
   {
@@ -30409,6 +31834,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e116_paper-ssp370ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e116_paper-ssp370ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp370ext/runs/563a3ed1f380412b88c04a03ba5dc281"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp370ext"
+      ]
     }
   },
   {
@@ -30444,6 +31878,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e117_paper-ssp434ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e117_paper-ssp434ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp434ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp434ext/runs/0ac0955c4d564fbd941734c579f0fa7d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp434ext"
+      ]
     }
   },
   {
@@ -30479,6 +31922,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e118_paper-ssp460ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e118_paper-ssp460ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp460ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp460ext/runs/7fbca70c00b941538c00e0020ff22c1e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp460ext"
+      ]
     }
   },
   {
@@ -30514,6 +31966,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e119_paper-ssp534-over-bgcExt_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e119_paper-ssp534-over-bgcExt_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over-bgcExt",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over-bgcExt/runs/9053380a194f485d9e478cddf01b7eca"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp534-over-bgcExt"
+      ]
     }
   },
   {
@@ -30549,6 +32010,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e120_paper-ssp534-over-ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e120_paper-ssp534-over-ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over-ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp534-over-ext/runs/f26fa88171b748d2978bb7608e346bd3"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp534-over-ext"
+      ]
     }
   },
   {
@@ -30584,6 +32054,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e121_paper-ssp585-bgcExt_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e121_paper-ssp585-bgcExt_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585-bgcExt",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585-bgcExt/runs/7e25b08f94394653919136676cb892c9"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp585-bgcExt"
+      ]
     }
   },
   {
@@ -30619,6 +32098,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e122_paper-ssp585ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e122_paper-ssp585ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp585ext/runs/0304f11bf1e049e5b25d66d18d8c7eed"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp585ext"
+      ]
     }
   },
   {
@@ -30654,6 +32142,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e123_paper-esm-ssp119ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e123_paper-esm-ssp119ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp119ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp119ext/runs/9a178555ad3042d191db8112ef1fa74d"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp119ext"
+      ]
     }
   },
   {
@@ -30689,6 +32186,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e124_paper-esm-ssp126ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e124_paper-esm-ssp126ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp126ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp126ext/runs/280f115e4ff94c68963dce709d1a4d25"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp126ext"
+      ]
     }
   },
   {
@@ -30724,6 +32230,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e125_paper-esm-ssp245ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e125_paper-esm-ssp245ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp245ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp245ext/runs/b56a63b08c91496ebf198a45986eef22"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp245ext"
+      ]
     }
   },
   {
@@ -30759,6 +32274,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e126_paper-esm-ssp370-lowNTCFext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e126_paper-esm-ssp370-lowNTCFext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370-lowNTCFext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370-lowNTCFext/runs/5721f1a4eda2460d8e01c4c1de0846e9"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp370-lowNTCFext"
+      ]
     }
   },
   {
@@ -30794,6 +32318,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e127_paper-esm-ssp370ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e127_paper-esm-ssp370ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp370ext/runs/ebee65e094b144f39c509500dec3e2fb"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp370ext"
+      ]
     }
   },
   {
@@ -30829,6 +32362,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e128_paper-esm-ssp434ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e128_paper-esm-ssp434ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp434ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp434ext/runs/d9b0f263f18847ac8d7de91e40017bbc"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp434ext"
+      ]
     }
   },
   {
@@ -30864,6 +32406,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e129_paper-esm-ssp460ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e129_paper-esm-ssp460ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp460ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp460ext/runs/dbbb5bf0d98948f7a8b39df26c4cfa2a"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp460ext"
+      ]
     }
   },
   {
@@ -30899,6 +32450,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e130_paper-esm-ssp534-over-ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e130_paper-esm-ssp534-over-ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp534-over-ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp534-over-ext/runs/35f65eacf1324c348762168f91594c0b"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp534-over-ext"
+      ]
     }
   },
   {
@@ -30934,6 +32494,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e131_paper-esm-ssp585-ssp126Lu-ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e131_paper-esm-ssp585-ssp126Lu-ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585-ssp126Lu-ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585-ssp126Lu-ext/runs/5422f609f2c94bed857b0bffc5fe90cb"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp585-ssp126Lu-ext"
+      ]
     }
   },
   {
@@ -30969,6 +32538,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e132_paper-esm-ssp585ext_box_0d_2100-2500",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e132_paper-esm-ssp585ext_box_0d_2100-2500 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585ext",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_esm-ssp585ext/runs/68942ce21bbd4a34a14272e84f5f3e35"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_esm-ssp585ext"
+      ]
     }
   },
   {
@@ -31004,6 +32582,15 @@
     "commands": {
       "check": "python -m src.simulations check @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e133_paper-ssp245-stratO3_box_0d_2020-2100",
       "preview": "python -m src.simulations reproduce @quilcaille_2023_oscar_cmip6/oscar/oscar_v3.1/e133_paper-ssp245-stratO3_box_0d_2020-2100 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-stratO3",
+        "EarthModelHub/archive/oscar/oscar_v3.1/paper_ssp245-stratO3/runs/ffdf7df93f814b87a354486b6cdf583e"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/paper_ssp245-stratO3"
+      ]
     }
   },
   {
@@ -31994,6 +33581,15 @@
     "commands": {
       "check": "python -m src.simulations check @simple_esm_learning/fair/fair_v2.2.5/e01_smoke_box_0d_0000-0020",
       "preview": "python -m src.simulations reproduce @simple_esm_learning/fair/fair_v2.2.5/e01_smoke_box_0d_0000-0020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/fair/fair_v2.2.5/learning_fair_smoke",
+        "EarthModelHub/archive/fair/fair_v2.2.5/learning_fair_smoke/runs/899ab7c34fc14c689c0569817d9f0cbc"
+      ],
+      "cases": [
+        "EarthModelHub/cases/fair/fair_v2.2.5/learning_fair_smoke"
+      ]
     }
   },
   {
@@ -32022,6 +33618,16 @@
     "commands": {
       "check": "python -m src.simulations check @simple_esm_learning/oscar/oscar_v3.1/e02_smoke_box_0d_0000-1755",
       "preview": "python -m src.simulations reproduce @simple_esm_learning/oscar/oscar_v3.1/e02_smoke_box_0d_0000-1755 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v3.1/learning_oscar_smoke",
+        "EarthModelHub/archive/oscar/oscar_v3.1/learning_oscar_smoke/runs/fc49a4657248449eac6710933456d1ec",
+        "EarthModelHub/archive/oscar/oscar_v3.1/learning_oscar_smoke/runs/d841dc3d80ce4ff6944f2e3276bb54dc"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v3.1/learning_oscar_smoke"
+      ]
     }
   },
   {
@@ -32078,6 +33684,15 @@
     "commands": {
       "check": "python -m src.simulations check @simple_esm_learning/fair/fair_v2.0.0-alpha/e04_smoke_box_0d_0000-0020",
       "preview": "python -m src.simulations reproduce @simple_esm_learning/fair/fair_v2.0.0-alpha/e04_smoke_box_0d_0000-0020 --dry-run"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/learning_fair_alpha_smoke",
+        "EarthModelHub/archive/fair/fair_v2.0.0-alpha/learning_fair_alpha_smoke/runs/86565f6ff35c4e5787c82c46cc861443"
+      ],
+      "cases": [
+        "EarthModelHub/cases/fair/fair_v2.0.0-alpha/learning_fair_alpha_smoke"
+      ]
     }
   },
   {
@@ -33716,6 +35331,17 @@
     "commands": {
       "check": "python -m src.simulations check @xu_2026_fire_2023/noresm/noresm2.1.3/e03_noresm_all_FCHIST_f19_f19_mg17_202212-202312",
       "preview": "python -m src.simulations reproduce @xu_2026_fire_2023/noresm/noresm2.1.3/e03_noresm_all_FCHIST_f19_f19_mg17_202212-202312 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/noresm/noresm2.1.3/scratch/paper_Xu2026_FCHIST_f19_RF_ALL_2023/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/noresm/noresm2.1.3/paper_Xu2026_FCHIST_f19_RF_ALL_2023"
+      ],
+      "archives": [
+        "EarthModelHub/archive/noresm/noresm2.1.3/paper_Xu2026_FCHIST_f19_RF_ALL_2023"
+      ]
     }
   },
   {
@@ -33746,6 +35372,17 @@
     "commands": {
       "check": "python -m src.simulations check @xu_2026_fire_2023/noresm/noresm2.1.3/e04_noresm_nofire_FCHIST_f19_f19_mg17_202212-202312",
       "preview": "python -m src.simulations reproduce @xu_2026_fire_2023/noresm/noresm2.1.3/e04_noresm_nofire_FCHIST_f19_f19_mg17_202212-202312 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/noresm/noresm2.1.3/scratch/paper_Xu2026_FCHIST_f19_RF_NoFIRE_2023/run"
+      ],
+      "cases": [
+        "EarthModelHub/cases/noresm/noresm2.1.3/paper_Xu2026_FCHIST_f19_RF_NoFIRE_2023"
+      ],
+      "archives": [
+        "EarthModelHub/archive/noresm/noresm2.1.3/paper_Xu2026_FCHIST_f19_RF_NoFIRE_2023"
+      ]
     }
   },
   {
@@ -36128,6 +37765,14 @@
     "links": [],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/gchp/gchp_14_1_1/smoke"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gchp/gchp_14_1_1/smoke"
+      ],
+      "archives": [
+        "EarthModelHub/archive/gchp/gchp_14_1_1/smoke/20190701_000000-20190701_030000"
+      ]
     }
   },
   {
@@ -36155,6 +37800,14 @@
     "links": [],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/wrfchem/WRF_v4.8.0/smoke"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/wrfchem/WRF_v4.8.0/smoke/20240101_0000-20240101_0600"
+      ],
+      "cases": [
+        "EarthModelHub/cases/wrfchem/WRF_v4.8.0/smoke"
+      ]
     }
   },
   {
@@ -36182,6 +37835,14 @@
     "links": [],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/wrfgc/WRF_v4.4/smoke"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/wrfgc/WRF_v4.4/smoke/20190701_0000-20190701_0600"
+      ],
+      "cases": [
+        "EarthModelHub/cases/wrfgc/WRF_v4.4/smoke"
+      ]
     }
   },
   {
@@ -36209,6 +37870,14 @@
     "links": [],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/wrfcamx/WRF_v4.8.0/smoke"
+    },
+    "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/wrfcamx/WRF_v4.8.0/smoke/20240101_0000-20240101_0600"
+      ],
+      "cases": [
+        "EarthModelHub/cases/wrfcamx/WRF_v4.8.0/smoke"
+      ]
     }
   },
   {
@@ -36262,6 +37931,11 @@
     "links": [],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/uvic/v2.10/smoke"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/uvic/v2.10/smoke"
+      ]
     }
   },
   {
@@ -36393,6 +38067,11 @@
     "commands": {
       "check": "python -m src.simulations check @install_smoke/gcadj/gcadj_v36/smoke_2x25_geosfp_original",
       "preview": "python -m src.simulations check @install_smoke/gcadj/gcadj_v36/smoke_2x25_geosfp_original"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v36/smoke_2x25_geosfp_original"
+      ]
     }
   },
   {
@@ -36427,6 +38106,11 @@
     "commands": {
       "check": "python -m src.simulations check @install_smoke/gcadj/gcadj_v36/smoke_2x25_merra2_original",
       "preview": "python -m src.simulations check @install_smoke/gcadj/gcadj_v36/smoke_2x25_merra2_original"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v36/smoke_2x25_merra2_original"
+      ]
     }
   },
   {
@@ -36460,6 +38144,11 @@
     "commands": {
       "check": "python -m src.simulations check @install_smoke/gcadj/gcadj_v36/smoke_geosfp_transport_6h_i3_psc",
       "preview": "python -m src.simulations check @install_smoke/gcadj/gcadj_v36/smoke_geosfp_transport_6h_i3_psc"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v36/smoke_geosfp_transport_6h_i3_psc"
+      ]
     }
   },
   {
@@ -36600,6 +38289,11 @@
     ],
     "commands": {
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl"
+      ]
     }
   },
   {
@@ -36642,6 +38336,11 @@
     ],
     "commands": {
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v35n/benchmark_learning_forward"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/gcadj/gcadj_v35n/learning_2h/20261129-IyNzyN"
+      ]
     }
   },
   {
@@ -36684,6 +38383,11 @@
     ],
     "commands": {
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v35n/benchmark_learning_gradient"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/gcadj/gcadj_v35n/learning_2h/20261129-IyNzyN"
+      ]
     }
   },
   {
@@ -36760,6 +38464,17 @@
     ],
     "commands": {
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v36/benchmark_geosfp_2x25_7d"
+    },
+    "result_paths": {
+      "runs": [
+        "GC_adjoint_GEOSFP_2x25/run/20261127_long_geosfp/7d/columns_minus",
+        "GC_adjoint_GEOSFP_2x25/run/20261127_long_geosfp/7d/columns_base",
+        "GC_adjoint_GEOSFP_2x25/run/guard-clock.ipZkIZ/7d/columns_adjoint",
+        "GC_adjoint_GEOSFP_2x25/run/20261127_long_geosfp/7d/columns_plus"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v36/benchmark_geosfp_2x25_7d"
+      ]
     }
   },
   {
@@ -36802,6 +38517,17 @@
     ],
     "commands": {
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v36/benchmark_geosfp_2x25_month"
+    },
+    "result_paths": {
+      "runs": [
+        "GC_adjoint_GEOSFP_2x25/run/20261127_long_geosfp/month/columns_base",
+        "GC_adjoint_GEOSFP_2x25/run/20261127_long_geosfp/month/columns_minus",
+        "GC_adjoint_GEOSFP_2x25/run/20261127_long_geosfp/month/columns_plus",
+        "GC_adjoint_GEOSFP_2x25/run/guard-clock.ipZkIZ/month/columns_adjoint"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v36/benchmark_geosfp_2x25_month"
+      ]
     }
   },
   {
@@ -36836,6 +38562,13 @@
     ],
     "commands": {
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v36/benchmark_geosfp_2x25_pbl"
+    },
+    "result_paths": {
+      "runs": [
+        "GC_adjoint_GEOSFP_2x25/run/20261127_paper_probes/columns_plus",
+        "GC_adjoint_GEOSFP_2x25/run/20261127_paper_probes/columns_base",
+        "GC_adjoint_GEOSFP_2x25/run/20261127_paper_probes/columns_minus"
+      ]
     }
   }
 ]

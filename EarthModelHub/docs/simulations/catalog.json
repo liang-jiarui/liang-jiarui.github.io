@@ -46194,6 +46194,58 @@
     }
   },
   {
+    "id": "@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
+    "task": "benchmark",
+    "name": "hu_2024_yrdc",
+    "model": "gcadj",
+    "version": "gcadj_v35n",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "GC-adjoint v35n · hu_2024_yrdc 整月正向与伴随",
+    "description": "2020 年 11 月正向预热，12 月保留检查点后反向积分，输出全球 Ox 目标函数对 12 月初 NOₓ 缩放因子的敏感性。",
+    "compset": "对流层化学、离线土壤 NO、初始 NOₓ 敏感性",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2020-11-01T00:00:00Z",
+      "end": "2021-01-01T00:00:00Z"
+    },
+    "source_actual_period": {
+      "start": "2020-11-01T00:00:00Z",
+      "end": "2021-01-01T00:00:00Z"
+    },
+    "source_success": true,
+    "result_time": "2026-11-29T04:10:53Z",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu et al. (2024)",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GC-adjoint v35n · hu_2024_yrdc 整月正向与伴随结果",
+        "path": "reports/library/gcadj-v35n-hu-2024-yrdc-calendar/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v35n/hu_2024_yrdc/spinup_test",
+        "EarthModelHub/cases/gcadj/gcadj_v35n/hu_2024_yrdc"
+      ],
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_v35n"
+      ]
+    }
+  },
+  {
     "id": "@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
     "task": "benchmark",
     "name": "benchmark_learning_forward",

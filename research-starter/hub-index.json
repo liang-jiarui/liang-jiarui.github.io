@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T00:50:30Z",
+  "updated_at": "2026-11-29T06:00:28Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -23,6 +23,28 @@
         "被动 CO 初值敏感度 · 仅 PBL 混合"
       ],
       "description": "24 小时被动 CO 边界层混合。全球 3312 个近地面格点的伴随与二阶有限差分最大相对误差 0.001094%，独立复跑与本地基线逐字节一致。这里扰动的是初始 CO，论文 Fig. 6(b) 扰动的是 CO 排放。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · hu_2024_yrdc 整月正向与伴随",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n%2Fbenchmark_hu_2024_yrdc_calendar",
+      "keywords": [
+        "2020-11-01T00:00:00Z",
+        "2021-01-01T00:00:00Z",
+        "@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
+        "Benchmark experiments",
+        "benchmark",
+        "completed",
+        "gcadj",
+        "gcadj_v35n",
+        "hu_2024_yrdc",
+        "validation",
+        "全球 2°×2.5°，47 层",
+        "对流层化学、离线土壤 NO、初始 NOₓ 敏感性"
+      ],
+      "description": "2020 年 11 月正向预热，12 月保留检查点后反向积分，输出全球 Ox 目标函数对 12 月初 NOₓ 缩放因子的敏感性。"
     },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
@@ -31128,6 +31150,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · hu_2024_yrdc 整月正向与伴随",
+      "description": "2020 年 11 月正向预热，12 月保留检查点后反向积分，输出全球 Ox 目标函数对 12 月初 NOₓ 缩放因子的敏感性。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n%2Fbenchmark_hu_2024_yrdc_calendar",
+      "date": "2026-11-29T06:00:28Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
       "hub": "EMH",
       "type": "Simulation",
@@ -31705,16 +31737,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40mengis_2020_uvic_escm%2Fuvic%2Fv2.10%2Fspinup_10000yrs",
       "date": "2026-11-24T04:10:19Z",
       "change": "added"
-    },
-    {
-      "id": "emh:task:mengis_2020_uvic_escm",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "UVic ESCM v2.10 论文实验",
-      "description": "Mengis 等（2020）评估全球气候与碳循环的六组 GEOMAR 归档实验。",
-      "url": "../EarthModelHub/docs/simulations/?task=mengis_2020_uvic_escm",
-      "date": "2026-11-24T04:10:19Z",
-      "change": "updated"
     },
     {
       "id": "mlhub:inference variable:cam_emis_ndep:Fire_NH3_as_N_kgN_ha_month",

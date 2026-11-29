@@ -1,0 +1,88 @@
+{
+  "simulation_utc": {
+    "start": "2020-11-01T00:00:00Z",
+    "adjoint_start": "2020-12-01T00:00:00Z",
+    "end": "2021-01-01T00:00:00Z"
+  },
+  "completed_at": "2026-11-29T12:10:53+08:00",
+  "forward": {
+    "november": {
+      "o3": {
+        "area_weighted_mean": 24.614640373043123,
+        "minimum": 6.095733695588024,
+        "maximum": 61.49129205823556
+      },
+      "nox": {
+        "area_weighted_mean": 0.054718457113249755,
+        "minimum": 0.001066709546214406,
+        "maximum": 2.7572739647041544
+      },
+      "soil": {
+        "area_weighted_mean": 1772069485.609795,
+        "minimum": 0.0,
+        "maximum": 70034563072.0
+      },
+      "anthropogenic_nox_nonzero": 0,
+      "mass_weighted_oh_molec_cm3": 1017623.8511184801
+    },
+    "december": {
+      "o3": {
+        "area_weighted_mean": 20.806370110032635,
+        "minimum": 3.8646463806912834,
+        "maximum": 44.01032782652692
+      },
+      "nox": {
+        "area_weighted_mean": 0.05099064280507383,
+        "minimum": 0.0005594144396846301,
+        "maximum": 2.0971706593542194
+      },
+      "soil": {
+        "area_weighted_mean": 1507132189.4672008,
+        "minimum": 0.0,
+        "maximum": 71344521216.0
+      },
+      "anthropogenic_nox_nonzero": 0,
+      "mass_weighted_oh_molec_cm3": 885994.7890170399
+    }
+  },
+  "nox_gradient": {
+    "shape_level_latitude_longitude": [
+      47,
+      91,
+      144
+    ],
+    "sign_counts": {
+      "positive": 555309,
+      "negative": 60579,
+      "zero": 0
+    },
+    "min": -246716.390625,
+    "max": 116222472.0,
+    "surface_min": -87670.203125,
+    "surface_max": 16038305.0,
+    "column_min": -201740.3287008628,
+    "column_max": 418033759.1504789,
+    "peak_absolute_layer": 33,
+    "absolute_share_at_peak": 0.2196828244719492,
+    "absolute_share_bottom_three": 0.011032929883127483,
+    "absolute_share_layers_25_to_37": 0.8991331775901547,
+    "absolute_percentiles": {
+      "50": 68896.03125,
+      "95": 4294516.075000003,
+      "99": 37230909.80000001,
+      "99.9": 67367598.40000015
+    }
+  },
+  "ox_objective": {
+    "final_kg": 2419513580961944.0,
+    "samples": 744,
+    "hourly_mass_min_kg": 3214306566973.21,
+    "hourly_mass_max_kg": 3295357017612.0,
+    "hourly_mass_mean_kg": 3252034383013.3657
+  },
+  "checkpoint_count": {
+    "dynamics": 2976,
+    "chemistry": 744,
+    "bytes": 796601582052
+  }
+}

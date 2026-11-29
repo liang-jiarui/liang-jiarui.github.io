@@ -3,24 +3,28 @@
 (() => {
   const form = document.querySelector("#replicate-controls");
   const query = document.querySelector("#replicate-query");
-  const status = document.querySelector("#replicate-status");
-  const source = document.querySelector("#replicate-source");
+  const controls = Object.fromEntries(["status", "source", "topic"].map(field =>
+    [field, document.querySelector(`#replicate-${field}`)]));
   const count = document.querySelector("#replicate-count");
   const empty = document.querySelector("#replicate-empty");
   const clear = document.querySelector("#replicate-clear");
   const views = document.querySelector("#replicate-views");
   const sidebar = document.querySelector("#replicate-facets");
   const tabs = Array.from(views.querySelectorAll("[data-gallery-view]"));
-  const facets = Array.from(sidebar.querySelectorAll("[data-status-filter]"));
+  const facets = Array.from(sidebar.querySelectorAll("[data-filter]"));
   const normalize = text => text.normalize("NFKC").toLocaleLowerCase().trim();
   const projects = Array.from(document.querySelectorAll("#replicate-grid .replicate-card"), card => ({
     card,
-    status: card.dataset.status,
-    sources: card.dataset.sources.split(" "),
+    filters: {
+      status: [card.dataset.status],
+      source: card.dataset.sources.split(" "),
+      topic: JSON.parse(card.dataset.topics),
+    },
     figure: card.dataset.figure === "true",
     text: normalize([card.id, card.textContent].join(" ")),
   }));
   let view = "projects";
+  const selections = () => Object.entries(controls).map(([field, control]) => [field, control.value]);
 
   function anchorProject(hash) {
     try {
@@ -33,8 +37,8 @@
 
   function route(nextView) {
     const url = new URL(window.location.href);
-    const params = { view: nextView === "figures" ? nextView : "", q: query.value.trim(), status: status.value, source: source.value };
-    for (const [key, value] of Object.entries(params)) {
+    const params = [["view", nextView === "figures" ? nextView : ""], ["q", query.value.trim()], ...selections()];
+    for (const [key, value] of params) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -47,24 +51,22 @@
     document.body.dataset.view = view;
     const inView = projects.filter(project => view === "projects" || project.figure);
     const words = normalize(query.value).split(/\s+/).filter(Boolean);
-    const scope = inView.filter(project => (!source.value || project.sources.includes(source.value))
-      && words.every(word => project.text.includes(word)));
-    const scoped = new Set(scope);
-    const totals = new Map();
-    let visible = 0;
+    const scope = inView.filter(project => words.every(word => project.text.includes(word)));
+    const selected = selections();
+    const matches = (project, omit) => selected.every(([key, value]) => key === omit || !value || project.filters[key].includes(value));
+    const matching = new Set(scope.filter(project => matches(project)));
+    const visible = matching.size;
     for (const project of projects) {
-      const included = scoped.has(project);
-      if (included) totals.set(project.status, (totals.get(project.status) || 0) + 1);
-      const matches = included && (!status.value || status.value === project.status);
-      project.card.hidden = !matches;
-      if (matches) visible += 1;
+      project.card.hidden = !matching.has(project);
     }
+    const counts = Object.fromEntries(Object.keys(controls).map(field => [field, scope.filter(project => matches(project, field))]));
     for (const facet of facets) {
-      const key = facet.dataset.statusFilter;
-      const total = key ? totals.get(key) || 0 : scope.length;
-      facet.setAttribute("aria-pressed", String(key === status.value));
+      const {filter, value} = facet.dataset;
+      const available = counts[filter];
+      const total = value ? available.filter(project => project.filters[filter].includes(value)).length : available.length;
+      facet.setAttribute("aria-pressed", String(value === controls[filter].value));
       facet.querySelector(".rep-facet-count").textContent = total;
-      facet.querySelector(".rep-facet-bar").style.setProperty("--fill", `${scope.length ? total * 100 / scope.length : 0}%`);
+      facet.querySelector(".rep-facet-bar")?.style.setProperty("--fill", `${available.length ? total * 100 / available.length : 0}%`);
     }
     for (const tab of tabs) {
       if (tab.dataset.galleryView === view) tab.setAttribute("aria-current", "page");
@@ -76,7 +78,9 @@
     empty.textContent = inView.length ? "No projects match these filters."
       : view === "figures" ? "No figures are available yet." : "No projects are available yet.";
     empty.hidden = visible !== 0;
-    clear.hidden = !query.value.trim() && !status.value && !source.value;
+    const active = selected.filter(([, value]) => value).length;
+    clear.hidden = !query.value.trim() && !active;
+    document.querySelector("#replicate-mobile-count").textContent = active ? `(${active})` : "";
 
     if (historyMethod) {
       const url = route(view);
@@ -92,21 +96,20 @@
     const params = new URLSearchParams(window.location.search);
     view = params.get("view") === "figures" ? "figures" : "projects";
     query.value = params.get("q") || "";
-    status.value = params.get("status") || "";
-    if (status.selectedIndex < 0) status.value = "";
-    source.value = params.get("source") || "";
-    if (source.selectedIndex < 0) source.value = "";
+    for (const [field, control] of Object.entries(controls)) {
+      control.value = params.get(field) || "";
+      if (control.selectedIndex < 0) control.value = "";
+    }
     update({ followHash: true });
   }
 
   const replace = () => update({ historyMethod: "replaceState" });
   form.addEventListener("submit", event => event.preventDefault());
   query.addEventListener("input", replace);
-  source.addEventListener("change", replace);
-  status.addEventListener("change", replace);
+  for (const control of Object.values(controls)) control.addEventListener("change", replace);
   for (const facet of facets) {
     facet.addEventListener("click", () => {
-      status.value = facet.dataset.statusFilter;
+      controls[facet.dataset.filter].value = facet.dataset.value;
       replace();
     });
   }

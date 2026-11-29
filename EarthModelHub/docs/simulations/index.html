@@ -125,7 +125,11 @@ button:disabled{cursor:not-allowed;opacity:.45;filter:none}
 .chip{border:1px solid #d0ddd2;background:#f7faf7;border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;gap:6px;font-size:12px}
 .chip b{font-weight:650}
 .chip span{color:var(--muted)}
+.result-summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
 .resultbar{font-size:12px;color:var(--muted)}
+.status-key{font-size:12px;color:var(--muted)}
+.status-key summary{cursor:pointer}
+.status-key-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .tablewrap{flex:1;min-height:0;overflow:auto}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
 caption.sr,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -148,12 +152,12 @@ thead th.sticky,thead th.sticky2,thead th.sticky3{z-index:4;background:var(--hea
 .project-group-count{color:var(--muted);font-size:12px;font-weight:400}
 tr.data td{background:var(--row-bg,#fff)}
 tr.data:nth-child(even) td{background:var(--row-bg,var(--zebra))}
-tr.data.local-completed,tr.data.local-run_success_recorded{--row-bg:#edf7ef}
-tr.data.local-archived{--row-bg:#e8f4ef}
-tr.data.local-failed,tr.data.local-submission_failed{--row-bg:#fceeee}
-tr.data.local-running{--row-bg:#edf4fc}
-tr.data.local-built{--row-bg:#f2effb}
-tr.data.local-queued{--row-bg:#fff7e8}
+tr.data.tone-ok{--row-bg:#edf7ef}
+tr.data.tone-archived{--row-bg:#e8f4ef}
+tr.data.tone-failed{--row-bg:#fceeee}
+tr.data.tone-info{--row-bg:#edf4fc}
+tr.data.tone-built{--row-bg:#f2effb}
+tr.data.tone-queued,tr.data.tone-warn{--row-bg:#fff7e8}
 tr.data:hover td{background:color-mix(in srgb,var(--row-bg,var(--hover)) 94%,var(--teal) 6%)}
 tr.data.open td{border-bottom-color:#8ab69c}
 tr.data.blocked td.sticky2{box-shadow:inset 3px 0 0 #e2c48a}
@@ -180,6 +184,8 @@ tr.data.blocked td.sticky2{box-shadow:inset 3px 0 0 #e2c48a}
 .ops .pad{display:flex;gap:4px;padding-right:8px}
 .ops button{padding:3px 8px;font-size:12px}
 .ops button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.result-cell{display:flex;align-items:center;gap:8px}
+.result-cell .mini{padding:3px 6px;font-size:12px}
 .empty td{text-align:center;color:var(--muted);padding:48px 16px;white-space:normal}
 footer{flex:none;color:var(--muted);font-size:12px;display:flex;gap:16px;flex-wrap:wrap;padding:0 4px}
 #popover{position:fixed;z-index:30;width:280px;background:#fff;border:1px solid #d5e0d6;border-radius:10px;box-shadow:0 16px 40px #16342f2e;padding:8px;display:flex;flex-direction:column;gap:6px}
@@ -317,7 +323,17 @@ body:not([data-gallery-scope=public]) .public-only,body[data-gallery-scope=publi
         </div>
         <div class="projectbar" id="projectbar" hidden></div>
         <div class="chips" id="chips" hidden></div>
-        <div class="resultbar" id="resultcount" aria-live="polite"></div>
+        <div class="result-summary">
+          <div class="resultbar" id="resultcount" aria-live="polite"></div>
+          <details class="status-key">
+            <summary>Status colors</summary>
+            <div class="status-key-items">
+              <span class="pill ok">Completed</span><span class="pill archived local-only">Archived</span><span class="pill failed">Failed</span>
+              <span class="pill info local-only">Running</span><span class="pill built local-only">Built</span><span class="pill queued local-only">Queued</span>
+              <span class="pill warn">Period mismatch</span>
+            </div>
+          </details>
+        </div>
       </div>
       <div class="tablewrap" id="tablewrap">
         <table>
@@ -576,6 +592,14 @@ function localTone(state) {
   if (state === 'running') return 'info';
   return 'mute';
 }
+function localStatus(row) {
+  return localTone(row.local_state) === 'mute' && row.local_result_status ? row.local_result_status : row.local_state;
+}
+function sourceTone(row) {
+  const status = sourceValue(row);
+  if (status === 'period_mismatch') return 'warn';
+  return localTone(status === 'true' ? 'completed' : status);
+}
 function period(row) {
   const item = row.period || {};
   if (item.start && item.end) return `${item.start} → ${item.end}`;
@@ -748,7 +772,7 @@ function fieldValue(row, key) {
   if (key === 'res') return row.res || '';
   if (key === 'preflight') return (row.preflight || {}).status || '';
   if (key === 'source') return sourceValue(row);
-  if (key === 'local') return row.local_state || '';
+  if (key === 'local') return localStatus(row) || '';
   return '';
 }
 function labelFor(key, value) {
@@ -827,7 +851,7 @@ function sortValue(row) {
   }
   if (state.sort === 'preflight') return labelFor('preflight', (row.preflight || {}).status || '');
   if (state.sort === 'source') return sourceLabel(row);
-  if (state.sort === 'local') return localLabel(row.local_state);
+  if (state.sort === 'local') return localLabel(localStatus(row));
   if (state.sort === 'group') return row.group || '';
   return fieldValue(row, state.sort);
 }
@@ -1056,15 +1080,21 @@ function cell(row, column, index) {
   if (column.key === 'role') return `<td><div class="cell clip" title="${esc(row.role || '')}">${esc(row.role || '—')}</div></td>`;
   if (column.key === 'compset') return `<td><div class="cell mono clip" title="${esc(row.compset || '')}">${row.compset ? esc(row.compset) : '<span class="muted">—</span>'}</div></td>`;
   if (column.key === 'res') return `<td><div class="cell mono clip" title="${esc(row.res || '')}">${row.res ? esc(row.res) : '<span class="muted">—</span>'}</div></td>`;
-  if (column.key === 'result_time') return `<td><div class="cell mono">${renderResultTime(row)}</div></td>`;
+  if (column.key === 'result_time') {
+    const paths = !publicGallery && row.local_result_paths ? `<button type="button" class="mini" data-open-paths="${esc(row.id)}" aria-label="Paths for ${esc(row.title)}">Paths</button>` : '';
+    return `<td><div class="cell result-cell"><span class="mono">${renderResultTime(row)}</span>${paths}</div></td>`;
+  }
   if (column.key === 'period') return `<td><div class="cell mono">${esc(period(row))}</div></td>`;
   if (column.key === 'preflight') {
     const errors = ((row.preflight || {}).errors || []).length;
     const pill = kind === 'ready' ? '<span class="pill ok">Ready</span>' : (kind === 'record' ? '<span class="pill ok">Run recorded</span>' : `<span class="pill warn">Blocked${errors ? ` ${errors}` : ''}</span>`);
     return `<td><div class="cell">${pill}</div></td>`;
   }
-  if (column.key === 'source') return `<td><div class="cell"><span class="pill ${row.source_success ? 'ok' : 'mute'}">${esc(sourceLabel(row))}</span></div></td>`;
-  if (column.key === 'local') return `<td class="status sticky3"><div class="cell"><span class="pill ${localTone(row.local_state)}">${esc(localLabel(row.local_state))}</span></div></td>`;
+  if (column.key === 'source') return `<td><div class="cell"><span class="pill ${sourceTone(row)}">${esc(sourceLabel(row))}</span></div></td>`;
+  if (column.key === 'local') {
+    const status = localStatus(row);
+    return `<td class="status sticky3"><div class="cell"><span class="pill ${localTone(status)}">${esc(localLabel(status))}</span></div></td>`;
+  }
   if (row.role === 'reference') return '<td class="ops"><div class="pad muted">Reference</div></td>';
   if (row.category === 'benchmark') {
     return `<td class="ops"><div class="pad"><button type="button" data-copy="check" data-id="${esc(row.id)}">Check</button></div></td>`;
@@ -1098,8 +1128,10 @@ function projectGroups(rows) {
 }
 function experimentRow(row, index) {
   const kind = publicGallery ? '' : (row.preflight || {}).status || 'blocked';
-  const status = Object.hasOwn(LOCAL_LABEL, row.local_state) ? row.local_state : 'unknown';
-  return `<tr class="data ${kind} local-${status}${state.detail === row.id ? ' open' : ''}" data-id="${esc(row.id)}">${COLUMNS.map(column => cell(row, column, index)).join('')}</tr>`;
+  const current = publicGallery ? 'mute' : localTone(localStatus(row));
+  const tone = current === 'mute' ? sourceTone(row) : current;
+  const hint = !publicGallery && current === 'mute' && tone !== 'mute' ? ` title="Source run: ${esc(sourceLabel(row))}"` : '';
+  return `<tr class="data ${kind} tone-${tone}${state.detail === row.id ? ' open' : ''}" data-id="${esc(row.id)}"${hint}>${COLUMNS.map(column => cell(row, column, index)).join('')}</tr>`;
 }
 function paintBody(grouped) {
   if (!shown.length) {
@@ -1262,18 +1294,20 @@ function fileBody(row, file) {
   const full = `${row.config_dir || ''}/${file.name}`.replace(/\/{2,}/g, '/');
   return `<div class="filegap"><p>${esc(sizeLabel(file.bytes))}; full contents are available in the file.</p><a href="${esc(fileHref(row, file.name))}">Open ${esc(file.name)}</a><p class="path">${esc(full)}</p></div>`;
 }
-function pathRows(row) {
-  const items = [
+function pathRows(items) {
+  return `<div class="paths">${items.filter(([, value]) => value).map(([label, value]) => `<div class="pathrow"><div class="pathlab">${esc(label)}</div><div class="pathval">${esc(value)}</div><button type="button" class="mini" data-path="${esc(value)}">Copy</button></div>`).join('')}</div>`;
+}
+function configurationPaths(row) {
+  const recordedCases = row.local_result_paths?.cases || [];
+  return pathRows([
     ['Config directory', row.config_dir || ''],
     ['case.yaml', row.config || ''],
     ['Task config', taskYaml(row)],
     ['Experiment ID', row.id || ''],
-    ['Case directory', row.runtime || ''],
+    ['Case directory', row.local_state === 'not_created' || recordedCases.includes(row.runtime) ? '' : row.runtime],
     ['Smoke report', row.smoke_report || ''],
-    ['Archive', row.archive || ''],
-    ['Source directory', row.source_runtime || '']
-  ].filter(item => item[1]);
-  return `<div class="paths">${items.map(([label, value]) => `<div class="pathrow"><div class="pathlab">${esc(label)}</div><div class="pathval">${esc(value)}</div><button type="button" class="mini" data-path="${esc(value)}">Copy</button></div>`).join('')}</div>`;
+    ['Source directory', recordedCases.includes(row.source_runtime) ? '' : row.source_runtime]
+  ]);
 }
 function paintFiles(row) {
   const files = sortedFiles(row);
@@ -1299,6 +1333,13 @@ function detail(id) {
   const files = row.files || [];
   const links = (row.links || []).filter(link => link.label && /^https?:\/\//.test(link.url || ''));
   const reports = experimentReports(row);
+  const status = localStatus(row);
+  const paths = publicGallery ? {} : row.local_result_paths || {};
+  const resultPaths = [
+    ...(paths.cases || []).map(path => ['Case directory', path]),
+    ...(paths.runs || []).map(path => ['Run directory', path]),
+    ...(paths.archives || []).map(path => ['Archive', path]),
+  ];
   const kind = (row.preflight || {}).status || '';
   const about = row.task_about ? `<p class="desc">${esc(row.task_about)}</p>` : '';
   const desc = row.description && row.description !== row.task_about ? `<p class="desc">${esc(row.description)}</p>` : (row.task_about ? '' : `<p class="desc">${esc(row.task_title || '')}</p>`);
@@ -1308,7 +1349,8 @@ function detail(id) {
     ${about}${desc}
     ${reports.length ? `<div class="report-panel"><div class="section-title">Reports and comparison material</div><div class="report-actions">${reports.map(report => reportLink(report, report.label)).join('')}</div></div>` : ''}
     ${links.length ? `<div class="section-title">References</div><ul class="notes">${links.map(link => `<li><a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join('')}</ul>` : ''}
-    <div class="statusline">${publicGallery ? '' : pill}<span class="pill ${row.source_success ? 'ok' : 'mute'}">Source run: ${esc(sourceLabel(row))}</span>${publicGallery ? '' : `<span class="pill ${localTone(row.local_state)}">${esc(localLabel(row.local_state))}</span>`}</div>
+    <div class="statusline">${publicGallery ? '' : pill}<span class="pill ${sourceTone(row)}">Source run: ${esc(sourceLabel(row))}</span>${publicGallery ? '' : `<span class="pill ${localTone(status)}">${esc(localLabel(status))}</span>`}</div>
+    ${resultPaths.length ? `<div class="section-title">Result paths</div>${pathRows(resultPaths)}` : ''}
     ${publicGallery ? '' : row.external_summary ? `<div class="section-title">External project configuration</div>
     <p class="notes"><a href="${esc(row.config_link)}">Task registration</a></p>` : `<div class="section-title">Configuration files · ${files.length}${files.some(file => file.name.startsWith('original/')) ? ' · Original ' + files.filter(file => file.name.startsWith('original/')).length : ''}</div>${paintFiles(row)}`}
     <dl class="meta">
@@ -1325,11 +1367,11 @@ function detail(id) {
       <dt>Emission controls</dt><dd>${esc(Object.entries(row.controls_summary || {}).map(([key,value]) => key+'='+value).join(', ') || '—')}</dd>
     </dl>
     ${publicGallery ? `<div class="section-title">Local validation</div>
-    ${pathRows(row)}
+    ${pathRows([['Experiment ID', row.id]])}
     <pre class="command">${esc(row.commands.check)}</pre>
     <button type="button" class="mini" data-copy="check" data-id="${esc(row.id)}">Copy check command</button>
-    ${row.commands.preview && row.commands.preview !== row.commands.check ? `<button type="button" class="mini" data-copy="preview" data-id="${esc(row.id)}">Copy preview command</button>` : ''}` : `<div class="section-title">Paths</div>
-    ${pathRows(row)}
+    ${row.commands.preview && row.commands.preview !== row.commands.check ? `<button type="button" class="mini" data-copy="preview" data-id="${esc(row.id)}">Copy preview command</button>` : ''}` : `<div class="section-title">Configuration paths</div>
+    ${configurationPaths(row)}
     <div class="section-title">Source evidence</div>
     <p class="notes">${esc(evidence || 'No successful run evidence')}</p>
     ${(row.source_notes || []).length ? `<ul class="notes">${row.source_notes.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
@@ -1649,6 +1691,8 @@ document.addEventListener('click', event => {
   }
   const clear = event.target.closest('[data-clear]');
   if (clear) { clearKey(clear.dataset.clear, clear.dataset.value); return; }
+  const openPaths = event.target.closest('[data-open-paths]');
+  if (openPaths) { detail(openPaths.dataset.openPaths); return; }
   const pathButton = event.target.closest('[data-path]');
   if (pathButton) { copyText(pathButton.dataset.path, 'Path copied'); return; }
   const fileButton = event.target.closest('[data-file]');

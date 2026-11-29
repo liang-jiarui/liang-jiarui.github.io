@@ -71,6 +71,7 @@
 </tbody>
 </table>
 <h3>本次运行的配置</h3>
+<p>在 <code>input.geos</code> 先找开始日期、结束日期和输入重启路径，再到 <code>input.gcadj</code> 找三项开关。<code>LADJ</code> 控制是否启用伴随模式，<code>LSENS</code> 选择灵敏度计算，<code>LICS</code> 把初始条件设为控制变量。本次启用了 <code>LICS</code>，控制示踪物为 NOₓ。独立两小时纯正向对照沿用了同一个 <code>geos</code>，将 <code>LADJ</code> 设为 <code>F</code>，并将 <code>ITER</code> 写为两行 <code>0</code>、<code>1</code>。</p>
 <table>
 <thead>
 <tr>
@@ -299,7 +300,7 @@
 <h2>6. 数据验收与论文复现范围</h2>
 <ul>
 <li><strong>积分与文件验收。</strong> 11 月和 12 月的正向诊断各含 228 条记录，两个重启各含 43 个示踪物。报告生成脚本核对了 BPCH 时间窗口、网格和所有记录的有限值。梯度文件的时间戳为 12 月 1 日 00:00 UTC，日志中化学检查点与目标函数采样逐小时对应。<a href="tables/validation.json">完整统计与验收数据（JSON）</a></li>
-<li><strong>梯度数值验证。</strong> 独立两小时短测中，初始 NOₓ 的两档有限差分相对伴随值误差为 4.43% 与 3.05%。本次整月结果提供完成、采样和输出一致性的证据。长窗口梯度的数值精度仍需在相同窗口和目标函数下做有限差分检验。<a href="../../library/gcadj-v35n-short-validation/report.html">两小时验证报告</a> · <a href="https://acp.copernicus.org/articles/7/2413/2007/">Henze 等的伴随验证方法</a></li>
+<li><strong>梯度数值验证。</strong> 第 5 节的有限差分验收适用于两小时窗口和指定扰动区域。整月梯度的数值精度仍需在相同整月窗口、同一目标函数下做独立扰动检验。</li>
 <li><strong>论文复现范围。</strong> 本报告对应全球粗网格、离线土壤 NO 和全球 Ox 初值敏感性的整月验证。论文中的长三角 PM₂.₅ 与 MDA8 O₃ 分源排放敏感性，需要东亚嵌套网格、论文排放清单、受体掩膜及评价指标。当前日志还记录了硫酸盐、硝酸盐重力沉降和海盐的伴随实现警告，应用到气溶胶梯度时需要单独核对过程实现。<a href="https://doi.org/10.1021/acs.est.3c05049">Hu 等（2024）</a></li>
 </ul>
 <h2>7. 图表复算与练习</h2>

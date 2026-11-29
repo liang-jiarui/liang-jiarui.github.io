@@ -36349,6 +36349,69 @@
     }
   },
   {
+    "id": "@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
+    "task": "benchmark",
+    "name": "benchmark_learning_forward",
+    "model": "gcadj",
+    "version": "gcadj_v35n",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "GC-adjoint v35n · 2 小时纯正向对照",
+    "description": "使用同一可执行文件、初值和气象，比较纯正向与伴随作业正向阶段的浓度。",
+    "compset": "对流层化学、离线土壤 NO",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2020-11-01T02:00:00Z",
+      "end": "2020-11-01T04:00:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "source_run_status": "failed",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint v35n · 2 小时纯正向对照",
+        "path": "reports/library/case-benchmark-learning-forward-4dc8006a5eec/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v35n/benchmark_learning_forward"
+    }
+  },
+  {
+    "id": "@benchmark/gcadj/gcadj_v35n/benchmark_learning_gradient",
+    "task": "benchmark",
+    "name": "benchmark_learning_gradient",
+    "model": "gcadj",
+    "version": "gcadj_v35n",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "GC-adjoint v35n · 初始 NOₓ 梯度有限差分",
+    "description": "在同一两小时窗口内扰动东亚局地初始 NOₓ，将 Ox 目标函数的中心差分与伴随梯度对照。",
+    "compset": "Ox 对初始 NOₓ 的敏感性",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2020-11-01T02:00:00Z",
+      "end": "2020-11-01T04:00:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "source_run_status": "configuration_only",
+    "controls_summary": {},
+    "links": [],
+    "reports": [],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/gcadj/gcadj_v35n/benchmark_learning_gradient"
+    }
+  },
+  {
     "id": "@benchmark/gcadj/gcadj_v36/benchmark_36_001",
     "task": "benchmark",
     "name": "benchmark_36_001",

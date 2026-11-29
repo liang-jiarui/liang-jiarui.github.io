@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T00:55:42Z",
+  "updated_at": "2026-11-29T00:45:21Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -23,6 +23,50 @@
         "被动 CO 初值敏感度 · 仅 PBL 混合"
       ],
       "description": "24 小时被动 CO 边界层混合。全球 3312 个近地面格点的伴随与二阶有限差分最大相对误差 0.001094%，独立复跑与本地基线逐字节一致。这里扰动的是初始 CO，论文 Fig. 6(b) 扰动的是 CO 排放。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 2 小时纯正向对照",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n%2Fbenchmark_learning_forward",
+      "keywords": [
+        "2020-11-01T02:00:00Z",
+        "2020-11-01T04:00:00Z",
+        "@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
+        "Benchmark experiments",
+        "benchmark",
+        "benchmark_learning_forward",
+        "failed",
+        "gcadj",
+        "gcadj_v35n",
+        "validation",
+        "全球 2°×2.5°，47 层",
+        "对流层化学、离线土壤 NO"
+      ],
+      "description": "使用同一可执行文件、初值和气象，比较纯正向与伴随作业正向阶段的浓度。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_learning_gradient",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 初始 NOₓ 梯度有限差分",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n%2Fbenchmark_learning_gradient",
+      "keywords": [
+        "2020-11-01T02:00:00Z",
+        "2020-11-01T04:00:00Z",
+        "@benchmark/gcadj/gcadj_v35n/benchmark_learning_gradient",
+        "Benchmark experiments",
+        "Ox 对初始 NOₓ 的敏感性",
+        "benchmark",
+        "benchmark_learning_gradient",
+        "configuration_only",
+        "gcadj",
+        "gcadj_v35n",
+        "validation",
+        "全球 2°×2.5°，47 层"
+      ],
+      "description": "在同一两小时窗口内扰动东亚局地初始 NOₓ，将 Ox 目标函数的中心差分与伴随梯度对照。"
     },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v36/benchmark_36_001",
@@ -31084,6 +31128,26 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_learning_forward",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 2 小时纯正向对照",
+      "description": "使用同一可执行文件、初值和气象，比较纯正向与伴随作业正向阶段的浓度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n%2Fbenchmark_learning_forward",
+      "date": "2026-11-29T00:45:21Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_learning_gradient",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 初始 NOₓ 梯度有限差分",
+      "description": "在同一两小时窗口内扰动东亚局地初始 NOₓ，将 Ox 目标函数的中心差分与伴随梯度对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n%2Fbenchmark_learning_gradient",
+      "date": "2026-11-29T00:45:21Z",
+      "change": "added"
+    },
+    {
       "id": "obshub:analysis:gfed5_fireearth",
       "hub": "ObsHub",
       "type": "Analysis",
@@ -31651,26 +31715,6 @@
       "url": "../EarthModelHub/docs/simulations/?task=mengis_2020_uvic_escm",
       "date": "2026-11-24T04:10:19Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@mengis_2020_uvic_escm/uvic/v2.10/historical_co2emit",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Mengis 2020 · UVic ESCM v2.10 · 历史排放驱动",
-      "description": "复现 GEOMAR 归档的 5_2p10_co2emit，使用 1500 年预工业漂移积分末的重启场， 按化石 CO₂ 排放驱动，模型诊断土地利用变化排放。1850 年初 10 日短测已通过，完整历史积分和论文对照待执行。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40mengis_2020_uvic_escm%2Fuvic%2Fv2.10%2Fhistorical_co2emit",
-      "date": "2026-11-24T04:10:19Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@install_smoke/uvic/v2.10/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "UVic ESCM v2.10 安装短测",
-      "description": "从官方预工业重启场复跑 10 个模拟日，检查耦合、诊断与重启输出。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40install_smoke%2Fuvic%2Fv2.10%2Fsmoke",
-      "date": "2026-11-24T03:50:29Z",
-      "change": "added"
     },
     {
       "id": "mlhub:inference variable:cam_emis_ndep:Fire_NH3_as_N_kgN_ha_month",

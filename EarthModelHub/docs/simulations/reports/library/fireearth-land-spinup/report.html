@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FireEarth · CLM 与 ELM 自旋对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Experiment protocol</p><article><h1>FireEarth 和 TRENDY 陆面自旋对照</h1>
+<table>
+<thead>
+<tr>
+<th>自旋 case</th>
+<th>养分</th>
+<th>作物</th>
+<th>灌溉</th>
+<th>气象与循环</th>
+<th>陆面网格</th>
+<th>AD＋后续自旋（模拟年）</th>
+<th>核实状态（2026-12-01）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FireEarth ELM 雨养 · <code>fireearth_elm_cn_crop_rainfed_f19_ad</code> / <code>…_postad</code></td>
+<td>CN</td>
+<td>开</td>
+<td>关</td>
+<td>CRU-JRA v2.5，1901–1920</td>
+<td><code>f19_f19</code></td>
+<td>360＋300</td>
+<td>新链从第 1 年冷启动。AD 末重启 <code>0361-01-01</code>，post-AD 末重启 <code>0661-01-01</code></td>
+</tr>
+<tr>
+<td>FireEarth ELM 灌溉 · <code>fireearth_elm_cn_crop_f19_ad</code> / <code>…_postad</code></td>
+<td>CN</td>
+<td>开</td>
+<td>开</td>
+<td>CRU-JRA v2.5，1901–1920</td>
+<td><code>f19_f19</code></td>
+<td>360＋600（配置）</td>
+<td>AD 已停止。保留已归档的 <code>0221-01-01</code> 重启，相当于完成 220 年 AD</td>
+</tr>
+<tr>
+<td>FireEarth CLM5.0 · <code>fireearth_clm50_f19_ad360</code> / <code>…_postad600</code></td>
+<td>CN</td>
+<td>开</td>
+<td>关</td>
+<td>CRU-JRA v2.5，1901–1920</td>
+<td><code>f19_f19_mg17</code></td>
+<td>360＋600</td>
+<td>AD 从第 350 年末恢复并完成。post-AD 已有 <code>0561-01-01</code>，相当于完成 200 年 post-AD，后续运行中</td>
+</tr>
+<tr>
+<td>FireEarth 原 ELM · <code>I1850CRUELMBGC_spinup_*_CRUJRA_f19_20261001</code> / <code>…_20261014</code></td>
+<td>CN（ELM 默认补磷）</td>
+<td>关</td>
+<td>关</td>
+<td>CRU-JRA v2.5，1901–1920</td>
+<td><code>f19_f19</code></td>
+<td>200＋1200、400＋1400 两个分支</td>
+<td>AD 归档到 <code>0401-01-01</code>。较早分支从 <code>0201</code> 接至 <code>1401</code>，较晚分支从 <code>0401</code> 接至 <code>1801</code></td>
+</tr>
+<tr>
+<td>FireEarth ELM-CNP 磷沉降 · <code>I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105</code> / <code>test_e20261110_elm_cnp_pdep_postAD</code></td>
+<td>CNP（RD，CTC）</td>
+<td>关</td>
+<td>关</td>
+<td>CRU-JRA v2.5，1901–1920</td>
+<td><code>f19_f19</code></td>
+<td>AD 400，post-AD 已归档 950</td>
+<td>AD 末重启 <code>0401-01-01</code>，post-AD 最后归档 <code>1351-01-01</code>。后续作业 351164 已停</td>
+</tr>
+<tr>
+<td>Clow ELM-CNP f19 短测 · <code>elm_cnp_ad_f19*</code> / <code>elm_cnp_postad_f19*</code></td>
+<td>CNP（RD，CTC）</td>
+<td>关</td>
+<td>关</td>
+<td>CRU-JRA v2.5，1901–1920</td>
+<td><code>f19_f19</code></td>
+<td>AD 和 post-AD 各配置 30 年</td>
+<td>两组为不同分区的短测，post-AD 设在 <code>0401</code> 启动</td>
+</tr>
+<tr>
+<td>本地 TRENDY v15 ELM · <code>gcb2026_elm_f19_spin</code> / <code>…_spin_postad</code></td>
+<td>CN（ELM 默认补磷）</td>
+<td>开</td>
+<td>开</td>
+<td>GCB2026 CRU–JRA-3Q，1901–1920，已重网格到 f19</td>
+<td><code>f19_f19</code></td>
+<td>360＋600（现配置）</td>
+<td>之前 400＋1400 提交已取消，未确认完整 AD 归档</td>
+</tr>
+<tr>
+<td>本地 TRENDY v15 ELM · <code>gcb2026_elm_spin</code> / <code>…_spin_postad</code></td>
+<td>CN（ELM 默认补磷）</td>
+<td>开</td>
+<td>开</td>
+<td>GCB2026 CRU–JRA-3Q，1901–1920</td>
+<td><code>f09_f09</code></td>
+<td>360＋600（配置）</td>
+<td>AD 作业已取消，未确认完整 AD 归档</td>
+</tr>
+<tr>
+<td>GCB2026 CLM6.0 · <code>gcb2026_clm6_ad</code> / <code>…_sasu</code> / <code>…_post_sasu</code></td>
+<td>CN</td>
+<td>开</td>
+<td>自旋沿用关闭默认值</td>
+<td>GCB2026 CRU–JRA-3Q，1901–1920</td>
+<td><code>f09_g17</code></td>
+<td>AD 360，SASU 320，post-SASU 280</td>
+<td>原始配置和本地移植。SASU 是半解析自旋，单独列时长</td>
+</tr>
+<tr>
+<td>Yang ELMv1 · <code>yang2023_AD</code> / <code>yang2023_RG</code></td>
+<td>CNP（RD，CENTURY）</td>
+<td>关</td>
+<td>关</td>
+<td>本地 GSWP3 v1，1901–1920</td>
+<td><code>r05_r05</code></td>
+<td>250＋600（配置）</td>
+<td>两段案例已创建、编译。另有 AD 五天短测。论文记录的 GSWP3 v2 与本地 v1 对应关系待核实</td>
+</tr>
+<tr>
+<td>Lawrence CLM5.0 · GSWP3 E01 AD / RG</td>
+<td>CN</td>
+<td>开</td>
+<td>默认关</td>
+<td>GSWP3 v1，1901–1920</td>
+<td><code>f09_g17</code></td>
+<td>400＋800（复现方案）</td>
+<td>长自旋是方案。独立的 f19 和 f09 冷启动案例各跑通 1 天</td>
+</tr>
+</tbody>
+</table>
+<p>气象按实际 DATM 流和域文件区分。FireEarth 的 CRU-JRA v2.5 从 0.5° DATM 文件读入。TRENDY v15 的 ELM case 也使用 <code>DATM_MODE=CLMCRUJRA2024</code>，但其自定义流指向 GCB2026 的 CRU–JRA-3Q。CLM5.0 的 <code>LND_TUNING_MODE=clm5_0_GSWP3v1</code> 是参数调优配置，实际气象仍由 DATM 流决定。</p>
+<p>ELM 只写 <code>-bgc bgc</code> 时，本版本的默认 <code>suplphos=ALL</code> 对应这里列的 CN。显式 CNP 的案例使用 <code>-nutrient cnp</code>，生成的 namelist 为 <code>suplphos=NONE</code>。作物关闭时，灌溉随模型默认关闭。</p>
+<p>比较火源氮沉降效应时，每个模型内的 ALL 与 NoFire Ndep 从同一个自旋重启分支，统一作物和灌溉，仅更换氮沉降强迫。现在 CLM 和雨养 ELM 的气象与灌溉一致，post-AD 长度分别为 600 和 300 年。比较历史结果前可以检查两者各自自旋末段的土壤碳、氮与净碳通量漂移。</p>
+<p>运行链 <code>fireearth_elm_cn_crop/elm_cn_f19_rainfed_spinup</code> 先跑 360 年 AD，再从其 <code>0361-01-01</code> 归档接入 300 年常规自旋。AD 每 10 年归档，post-AD 每 20 年归档。这条链结束于自旋重启，历史分支另行提交。</p>
+</article></main></body></html>

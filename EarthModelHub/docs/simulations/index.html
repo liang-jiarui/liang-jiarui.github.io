@@ -8,7 +8,7 @@
 :root{
   --ink:#1b2e29;--muted:#5d7268;--paper:#eef2eb;--line:#d5e0d6;--teal:#0f6b54;
   --head:#f4f7f2;--hover:#eef6f2;--zebra:#f8fbf8;--green:#e5f2e8;--amber:#9a5e24;
-  --amber-bg:#faf0df;--info:#e7eef6;--info-ink:#2c5278;--shadow:0 10px 30px #16342f14;
+  --amber-bg:#faf0df;--shadow:0 10px 30px #16342f14;
   --models:#0f6b54;--applications:#2c5278;--projects:#946720;--work:#706b55;--learning:#5c4d86;--smoke:#0f6b54;--other:#66786f;
 }
 *{box-sizing:border-box}
@@ -156,7 +156,7 @@ tr.data:nth-child(even) td{background:var(--row-bg,var(--zebra))}
 tr.data.tone-ok{--row-bg:#edf7ef}
 tr.data.tone-archived{--row-bg:#e8f4ef}
 tr.data.tone-failed{--row-bg:#fceeee}
-tr.data.tone-info{--row-bg:#edf4fc}
+tr.data.tone-running{--row-bg:#e1efff}
 tr.data.tone-built{--row-bg:#f2effb}
 tr.data.tone-queued,tr.data.tone-warn{--row-bg:#fff7e8}
 tr.data:hover td{background:color-mix(in srgb,var(--row-bg,var(--hover)) 94%,var(--teal) 6%)}
@@ -174,7 +174,7 @@ tr.data.blocked td.sticky2{box-shadow:inset 3px 0 0 #e2c48a}
 .pill{display:inline-flex;align-items:center;border-radius:999px;padding:1px 7px;font-size:12px;background:#eef1ec;color:#3e534a}
 .pill.ok{background:var(--green);color:#1d6b45}
 .pill.warn{background:var(--amber-bg);color:var(--amber)}
-.pill.info{background:var(--info);color:var(--info-ink)}
+.pill.running{background:#c8e1ff;color:#174677}
 .pill.mute{background:#eef1ec;color:#66786f}
 .pill.failed{background:#f8dcdc;color:#963b3b}
 .pill.built{background:#e8e1f7;color:#654b8e}
@@ -425,7 +425,7 @@ body:not([data-gallery-scope=public]) .public-only,body[data-gallery-scope=publi
             <summary>Status colors</summary>
             <div class="status-key-items">
               <span class="pill ok">Completed</span><span class="pill archived local-only">Archived</span><span class="pill failed">Failed</span>
-              <span class="pill info local-only">Running</span><span class="pill built local-only">Built</span><span class="pill queued local-only">Queued</span>
+              <span class="pill running local-only">Running</span><span class="pill built local-only">Built</span><span class="pill queued local-only">Queued</span>
               <span class="pill warn">Period mismatch</span>
             </div>
           </details>
@@ -692,11 +692,14 @@ function localTone(state) {
   if (['failed','submission_failed'].includes(state)) return 'failed';
   if (state === 'built') return 'built';
   if (state === 'queued') return 'queued';
-  if (state === 'running') return 'info';
+  if (state === 'running') return 'running';
   return 'mute';
 }
 function localStatus(row) {
   return localTone(row.local_state) === 'mute' && row.local_result_status ? row.local_result_status : row.local_state;
+}
+function isRunning(row) {
+  return !publicGallery && row.local_state === 'running';
 }
 function sourceTone(row) {
   const status = sourceValue(row);
@@ -931,6 +934,8 @@ function filtersActive() {
   return !!queryNorm() || FILTERS.some(key => state.picked[key]);
 }
 function compare(a, b) {
+  const runningFirst = Number(isRunning(b)) - Number(isRunning(a));
+  if (runningFirst) return runningFirst;
   const sort = state.sort || 'created_at';
   const dir = state.sort ? state.dir : -1;
   const timeKey = sort === 'created_at' ? '_createdTime' : sort === 'result_time' ? '_resultTime' : '';
@@ -1143,7 +1148,7 @@ function paintChips() {
   $('chips').innerHTML = chips.join('');
   $('chips').hidden = !chips.length;
 }
-function paintHead() {
+function paintHead(runningFirst) {
   $('thead').innerHTML = `<tr>${COLUMNS.map(column => {
     const bits = [];
     const active = (state.sort || 'created_at') === column.key;
@@ -1159,7 +1164,7 @@ function paintHead() {
       const expanded = state.open === column.key;
       bits.push(`<button type="button" class="funnel${on}" data-filter="${column.key}" aria-expanded="${expanded}" aria-label="Filter ${esc(column.label)}">${FUNNEL}</button>`);
     }
-    const aria = column.sort ? ` aria-sort="${active ? direction : 'none'}"` : '';
+    const aria = column.sort ? ` aria-sort="${active ? (runningFirst ? 'other' : direction) : 'none'}"` : '';
     return `<th class="${column.cls || ''}" scope="col"${aria}><div class="thbox">${bits.join('')}</div></th>`;
   }).join('')}</tr>`;
 }
@@ -1221,6 +1226,11 @@ function cell(row, column, index) {
 }
 function projectGroups(rows) {
   const groups = [];
+  const running = rows.filter(isRunning);
+  if (running.length) {
+    groups.push({name:'Running', rows:running});
+    rows = rows.filter(row => !isRunning(row));
+  }
   for (const {id, name} of projectIndex.children.get('') || []) {
     const coverage = projectIndex.coverage.get(id);
     const members = rows.filter(row => coverage.has(row.id));
@@ -1339,15 +1349,16 @@ function render() {
   if (state.browse === 'papers') paintTaskTree();
   paintProjects();
   paintChips();
-  paintHead();
+  const hasRunning = shown.some(isRunning);
+  paintHead(hasRunning && shown.some(row => !isRunning(row)));
   const grouped = state.browse === 'projects' && !state.folder && projectIndex.children.has('');
   paintBody(grouped);
   const column = COLUMNS.find(item => item.key === state.sort);
   const order = column ? `${column.label}${state.dir > 0 ? ' ascending' : ' descending'}` : 'Case created descending';
-  const displayOrder = grouped ? `Grouped by project · ${order} within projects` : order;
+  const displayOrder = grouped ? `Grouped by project · ${order} within groups` : order;
   const ready = shown.filter(row => (row.preflight || {}).status === 'ready').length;
   const total = state.folder ? projectIndex.coverage.get(state.folder).size : data.length;
-  $('resultcount').textContent = `${shown.length} / ${total} ${grouped ? 'experiments' : 'rows'} · ${publicGallery ? '' : `Ready ${ready} · `}${displayOrder}`;
+  $('resultcount').textContent = `${shown.length} / ${total} ${grouped ? 'experiments' : 'rows'} · ${publicGallery ? '' : `Ready ${ready} · `}${hasRunning ? 'Running first · ' : ''}${displayOrder}`;
   $('reset').disabled = !filtersActive();
   saveState();
   syncUrl();

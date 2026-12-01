@@ -127,10 +127,14 @@ button:disabled{cursor:not-allowed;opacity:.45;filter:none}
 .chip b{font-weight:650}
 .chip span{color:var(--muted)}
 .result-summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
-.run-notice{margin:0}
+.run-notice{margin:0;display:grid;gap:4px;max-height:min(32vh,280px);overflow:auto}
 .run-notice:empty{display:none}
-.run-notice button{width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#f7faf7;color:var(--ink);text-align:left}
-.run-notice time,.run-notice .notice-count{color:var(--muted);font-size:12px}
+.run-notice-row{display:flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#f7faf7}
+.run-notice-open{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 2px;border:0;background:transparent;color:var(--ink);text-align:left}
+.run-notice-open:hover strong{text-decoration:underline}
+.run-notice-open strong{overflow-wrap:anywhere}
+.run-notice time{color:var(--muted);font-size:12px;white-space:nowrap}
+.run-notice-row .ghost{flex:none;padding:4px 8px;font-size:12px}
 .resultbar{font-size:12px;color:var(--muted)}
 .status-key{font-size:12px;color:var(--muted)}
 .status-key summary{cursor:pointer}
@@ -543,6 +547,7 @@ const COLUMNS = [
   {key:'index', label:'#', cls:'idx sticky'},
   {key:'title', label:'Experiment', sort:true, cls:'name sticky2'},
   {key:'local', label:'Status', sort:true, filter:true, cls:'status sticky3'},
+  {key:'estimated_finish_at', label:'Estimated finish'},
   {key:'created_at', label:'Case created', sort:true, firstDir:-1},
   {key:'result_time', label:'Result time', sort:true, firstDir:-1},
   {key:'ops', label:'Actions', cls:'ops'},
@@ -1197,50 +1202,94 @@ function renderTime(stamp, source = '') {
   return `<time datetime="${new Date(stamp).toISOString()}" title="${esc(description)}">${esc(time)}</time>`;
 }
 
-const noticeStorageKey = 'emh-gallery-run-notices-v1';
-const noticeAge = 7 * 86400 * 1000;
-let runNotices = data.filter(row => row.run_notice).map(row => ({id:row.id, title:row.title, ...row.run_notice}));
-let readRunNotices = new Map();
+const noticeStoragePrefix = 'emh-gallery-run-notice-v2:';
+const runNotices = new Map();
+const dismissedRunNotices = new Set();
+let previouslyReadNotices = new Map();
 try {
-  readRunNotices = new Map(Object.entries(JSON.parse(localStorage.getItem(noticeStorageKey) || '{}')));
+  previouslyReadNotices = new Map(Object.entries(JSON.parse(localStorage.getItem('emh-gallery-run-notices-v1') || '{}')));
 } catch (error) {}
-let visibleRunNotice = null;
 let pollingRunNotices = false;
 
-function paintRunNotice() {
-  const since = Date.now() - noticeAge;
-  const unread = runNotices.map(notice => ({...notice, time:Date.parse(notice.finished_at)})).filter(notice =>
-    typeof notice.id === 'string' && ['completed', 'failed'].includes(notice.status) &&
-    notice.time >= since && !(readRunNotices.get(notice.id) >= notice.time)
-  ).sort((a, b) => b.time - a.time || a.id.localeCompare(b.id));
-  const notice = visibleRunNotice = unread[0] || null;
-  const title = notice && (rowsById.get(notice.id)?.title || notice.title || notice.id);
-  $('run-notice').innerHTML = notice ? `<button type="button" title="Open experiment and mark notification as read"><span class="pill ${localTone(notice.status)}">${localLabel(notice.status)}</span><strong>${esc(title)}</strong>${renderTime(notice.time)}${unread.length > 1 ? `<span class="notice-count">${unread.length} unread</span>` : ''}</button>` : '';
+function rememberRunNotice(notice) {
+  const time = Date.parse(notice?.finished_at);
+  if (!Number.isFinite(time) || typeof notice.id !== 'string' ||
+      !['completed', 'failed'].includes(notice.status) || previouslyReadNotices.get(notice.id) >= time) return;
+  const key = JSON.stringify([notice.id, notice.status, time]);
+  if (dismissedRunNotices.has(key)) return;
+  const storageKey = noticeStoragePrefix + key;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === 'dismissed') {
+      runNotices.delete(key);
+      return;
+    }
+    if (saved == null) localStorage.setItem(storageKey, JSON.stringify(notice));
+  } catch (error) {}
+  runNotices.set(key, {...notice, time});
 }
 
-function openRunNotice() {
-  const notice = visibleRunNotice;
-  if (!notice) return;
-  readRunNotices.set(notice.id, notice.time);
-  const since = Date.now() - noticeAge;
+function readStoredRunNotice(value) {
+  try { rememberRunNotice(JSON.parse(value)); } catch (error) {}
+}
+
+function restoreRunNotices() {
   try {
-    localStorage.setItem(noticeStorageKey, JSON.stringify(Object.fromEntries(
-      [...readRunNotices].filter(([, time]) => time >= since)
-    )));
-  } catch (error) {}
-  paintRunNotice();
-  const row = rowsById.get(notice.id);
-  if (row) {
-    if (publicGallery) {
-      row.run_notice = {status:notice.status, finished_at:notice.finished_at};
-      row.running = false;
-      row.failed = notice.status === 'failed';
-      render();
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(noticeStoragePrefix)) readStoredRunNotice(localStorage.getItem(key));
     }
-    detail(notice.id);
-  } else {
-    location.assign(`?case=${encodeURIComponent(notice.id)}`);
+  } catch (error) {}
+  data.filter(row => row.run_notice).forEach(row => rememberRunNotice({id:row.id, title:row.title, ...row.run_notice}));
+}
+
+function paintRunNotices() {
+  const pending = [...runNotices].sort(([, a], [, b]) => b.time - a.time || a.id.localeCompare(b.id));
+  $('run-notice').innerHTML = pending.map(([key, notice]) => {
+    const title = rowsById.get(notice.id)?.title || notice.title || notice.id;
+    return `<div class="run-notice-row"><button type="button" class="run-notice-open" data-notice-key="${esc(key)}" title="Open experiment"><span class="pill ${localTone(notice.status)}">${localLabel(notice.status)}</span><strong>${esc(title)}</strong>${renderTime(notice.time)}</button><button type="button" class="ghost" data-notice-key="${esc(key)}" data-dismiss-notice aria-label="Dismiss notification for ${esc(title)}">Dismiss</button></div>`;
+  }).join('');
+}
+
+function onRunNoticeClick(event) {
+  const button = event.target.closest('[data-notice-key]');
+  if (!button) return;
+  const key = button.dataset.noticeKey;
+  const notice = runNotices.get(key);
+  if (!notice) return;
+  if (button.hasAttribute('data-dismiss-notice')) {
+    dismissedRunNotices.add(key);
+    runNotices.delete(key);
+    try { localStorage.setItem(noticeStoragePrefix + key, 'dismissed'); } catch (error) {}
+    paintRunNotices();
+    return;
   }
+  if (rowsById.has(notice.id)) detail(notice.id);
+  else location.assign(`?case=${encodeURIComponent(notice.id)}`);
+}
+
+function updateRunningCases(active, notices) {
+  const estimates = new Map(active.map(row => [row.id, row.estimated_finish_at || '']));
+  const endings = new Map(notices.filter(notice => notice && ['completed', 'failed'].includes(notice.status))
+    .map(notice => [notice.id, notice]));
+  let changed = false;
+  for (const row of data) {
+    const running = estimates.has(row.id);
+    const estimate = estimates.get(row.id) || '';
+    const end = !running && endings.get(row.id);
+    if (Boolean(row.running) !== running || (row.estimated_finish_at || '') !== estimate) {
+      row.running = running;
+      row.estimated_finish_at = estimate;
+      if (running) row.failed = false;
+      changed = true;
+    }
+    if (end && end.finished_at !== row.run_notice?.finished_at) {
+      row.run_notice = {status:end.status, finished_at:end.finished_at};
+      row.failed = end.status === 'failed';
+      changed = true;
+    }
+  }
+  if (changed) render();
 }
 
 async function refreshRunNotices() {
@@ -1249,19 +1298,28 @@ async function refreshRunNotices() {
   try {
     const response = await fetch('run-notices.json', {cache:'no-cache'});
     if (!response.ok) return;
-    const notices = await response.json();
+    const snapshot = await response.json();
+    const notices = Array.isArray(snapshot) ? snapshot : snapshot?.notices;
     if (!Array.isArray(notices)) return;
-    runNotices = notices.filter(notice => notice && typeof notice === 'object');
-    paintRunNotice();
+    notices.forEach(rememberRunNotice);
+    if (Array.isArray(snapshot.running)) updateRunningCases(snapshot.running, notices);
+    paintRunNotices();
   } catch (error) {
   } finally {
     pollingRunNotices = false;
   }
 }
+function renderEstimatedFinish(row) {
+  if (currentTone(row) !== 'running') return '<span class="muted">—</span>';
+  const estimate = Date.parse(row.estimated_finish_at);
+  return estimate > Date.now() ? `≈ ${renderTime(estimate, 'Based on recent model progress')}`
+    : '<span class="muted">Unavailable</span>';
+}
 function cell(row, column, index) {
   const kind = (row.preflight || {}).status || '';
   const ready = kind === 'ready';
   if (column.key === 'index') return `<td class="idx sticky"><div class="pad">${index}</div></td>`;
+  if (column.key === 'estimated_finish_at') return `<td><div class="cell mono">${renderEstimatedFinish(row)}</div></td>`;
   if (column.key === 'title') {
     const [report] = experimentReports(row);
     const status = publicGallery ? publicStatusPill(row) : '';
@@ -1757,8 +1815,15 @@ $('total').textContent = data.length;
 const successfulCases = data.filter(row => row.source_success);
 $('sources').textContent = publicGallery ? successfulCases.length : new Set(successfulCases.map(row => row.source_runtime)).size;
 $('ready').textContent = data.filter(row => (row.preflight || {}).status === 'ready').length;
-$('run-notice').addEventListener('click', openRunNotice);
-paintRunNotice();
+$('run-notice').addEventListener('click', onRunNoticeClick);
+restoreRunNotices();
+paintRunNotices();
+window.addEventListener('storage', event => {
+  if (!event.key?.startsWith(noticeStoragePrefix)) return;
+  if (event.newValue === 'dismissed') runNotices.delete(event.key.slice(noticeStoragePrefix.length));
+  else readStoredRunNotice(event.newValue);
+  paintRunNotices();
+});
 if (publicGallery && /^https?:$/.test(location.protocol)) {
   window.addEventListener('focus', refreshRunNotices);
   setInterval(refreshRunNotices, 300000);

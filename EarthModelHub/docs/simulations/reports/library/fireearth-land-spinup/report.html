@@ -89,101 +89,260 @@
 </table>
 <p>The CRU-JRA v2.5 cases above cycle 1901–1920 with fixed preindustrial land boundary conditions. The ELM crop pair uses the same 1850 crop surface and parameter files, the same CN formulation, and fixed CO₂ at 284.7 ppm. Their crop and irrigation switches are in the generated <code>lnd_in</code>, with <code>use_crop=.true.</code> in both and <code>irrigate</code> toggled. The post-AD lengths differ. To measure an irrigation effect, compare cases with matched spinup lengths and evaluate drift at the end of each run.</p>
 <h3>FireEarth configuration and handoffs</h3>
+<h4>Run configuration</h4>
 <table>
 <thead>
 <tr>
-<th>Case or stage</th>
+<th>Case</th>
+<th>Stage</th>
 <th>Compset</th>
-<th>Start and parent restart</th>
-<th>Stage lengths</th>
-<th>Restart dates</th>
-<th>Run evidence</th>
+<th>Run type</th>
+<th>Start date</th>
+<th>Runs</th>
+<th>Years per run</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_ad&amp;project=fireearth%2Fland-spinup">Rainfed AD</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_ad&amp;project=fireearth%2Fland-spinup">ELM rainfed</a></td>
+<td>AD</td>
 <td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
-<td><code>startup</code> at <code>0001-01-01</code>, cold start</td>
-<td>36 × 10 yr</td>
+<td><code>startup</code></td>
+<td><code>0001-01-01</code></td>
+<td>36</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad&amp;project=fireearth%2Fland-spinup">ELM rainfed</a></td>
+<td>Post-AD</td>
+<td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td><code>hybrid</code></td>
 <td><code>0361-01-01</code></td>
-<td>Configured AD endpoint.</td>
+<td>15</td>
+<td>20</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad&amp;project=fireearth%2Fland-spinup">Rainfed post-AD</a></td>
-<td>Same ELM crop compset</td>
-<td><code>hybrid</code> at <code>0361-01-01</code> from <code>fireearth_elm_cn_crop_rainfed_f19_ad.elm.r.0361-01-01-00000.nc</code></td>
-<td>15 × 20 yr</td>
-<td><code>0661-01-01</code></td>
-<td>Planned post-AD endpoint.</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fad&amp;project=fireearth%2Fland-spinup">ELM irrigated</a></td>
+<td>AD</td>
+<td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td><code>startup</code></td>
+<td><code>0001-01-01</code></td>
+<td>36</td>
+<td>10</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fad&amp;project=fireearth%2Fland-spinup">Irrigated AD</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fpostad&amp;project=fireearth%2Fland-spinup">post-AD</a></td>
-<td>Same ELM crop compset</td>
-<td>AD cold starts at <code>0001-01-01</code>. Post-AD would use <code>fireearth_elm_cn_crop_f19_ad.elm.r.0361-01-01-00000.nc</code></td>
-<td>AD 36 × 10 yr · post-AD 12 × 50 yr</td>
-<td>AD <code>0361-01-01</code> · post-AD <code>0961-01-01</code></td>
-<td>Stopped during AD. Last archive <code>0221-01-01</code>.</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fpostad&amp;project=fireearth%2Fland-spinup">ELM irrigated</a></td>
+<td>Post-AD</td>
+<td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td><code>hybrid</code></td>
+<td><code>0361-01-01</code></td>
+<td>12</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe01_spinup_AD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0001-0050&amp;project=fireearth%2Fland-spinup">Legacy ELM AD</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe01_spinup_AD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0001-0050&amp;project=fireearth%2Fland-spinup">Legacy ELM</a></td>
+<td>AD</td>
 <td><code>I1850CRUELMBGC</code></td>
-<td><code>startup</code> at <code>0001-01-01</code></td>
-<td>AD 400 yr archived</td>
-<td><code>0201-01-01</code>, <code>0401-01-01</code></td>
-<td>Both dates are archived.</td>
+<td><code>startup</code></td>
+<td><code>0001-01-01</code></td>
+<td>1</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250&amp;project=fireearth%2Fland-spinup">Legacy ELM post-AD, earlier branch</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250&amp;project=fireearth%2Fland-spinup">Legacy ELM (early)</a></td>
+<td>Post-AD</td>
 <td><code>I1850CRUELMBGC</code></td>
-<td><code>I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001</code> at <code>0201-01-01</code></td>
-<td>1,200 yr archived</td>
-<td><code>1201-01-01</code>, <code>1401-01-01</code></td>
-<td>Historical cases use the intermediate <code>1201-01-01</code> restart.</td>
+<td><code>hybrid</code></td>
+<td><code>0201-01-01</code></td>
+<td>1</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe03_spinup_postAD_CRUJRA_f19_20261014_I1850CRUELMBGC_f19_f19_0401-0450&amp;project=fireearth%2Fland-spinup">Legacy ELM post-AD, later branch</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe03_spinup_postAD_CRUJRA_f19_20261014_I1850CRUELMBGC_f19_f19_0401-0450&amp;project=fireearth%2Fland-spinup">Legacy ELM (late)</a></td>
+<td>Post-AD</td>
 <td><code>I1850CRUELMBGC</code></td>
-<td>Same AD case at <code>0401-01-01</code></td>
-<td>1,400 yr archived</td>
-<td><code>1801-01-01</code></td>
-<td>Later historical branches use this restart.</td>
+<td><code>hybrid</code></td>
+<td><code>0401-01-01</code></td>
+<td>1</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2FI1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105_246c2007c9&amp;project=fireearth%2Fland-spinup">ELM-CNP AD</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Ftest_e20261110_elm_cnp_pdep_postAD_3e57b92e1f&amp;project=fireearth%2Fland-spinup">post-AD</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2FI1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105_246c2007c9&amp;project=fireearth%2Fland-spinup">ELM-CNP</a></td>
+<td>AD</td>
 <td><code>I1850CRUCNPRDCTCBC</code></td>
-<td>CNP post-AD starts from <code>I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105.elm.r.0401-01-01-00000.nc</code></td>
-<td>AD 400 yr · post-AD 950 yr archived</td>
-<td>AD <code>0401-01-01</code> · post-AD <code>1351-01-01</code></td>
-<td>Both dates are archived.</td>
+<td><code>startup</code></td>
+<td><code>0001-01-01</code></td>
+<td>1</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fad&amp;project=fireearth%2Fland-spinup">CLM5 AD continuation</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Ftest_e20261110_elm_cnp_pdep_postAD_3e57b92e1f&amp;project=fireearth%2Fland-spinup">ELM-CNP</a></td>
+<td>Post-AD</td>
+<td><code>I1850CRUCNPRDCTCBC</code></td>
+<td><code>hybrid</code></td>
+<td><code>0401-01-01</code></td>
+<td>1</td>
+<td>50</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fad&amp;project=fireearth%2Fland-spinup">CLM5 rainfed</a></td>
+<td>AD</td>
 <td><code>I1850Clm50BgcCrop</code></td>
-<td><code>branch</code> from <code>e_X_lnd_spinup_AD_crujra.clm2.r.0351-01-01-00000.nc</code></td>
-<td>1 × 10 yr</td>
+<td><code>branch</code></td>
+<td><code>0351-01-01</code></td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad&amp;project=fireearth%2Fland-spinup">CLM5 rainfed</a></td>
+<td>Post-AD</td>
+<td><code>I1850Clm50BgcCrop</code></td>
+<td><code>hybrid</code></td>
 <td><code>0361-01-01</code></td>
-<td>AD continuation completed.</td>
+<td>12</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad&amp;project=fireearth%2Fland-spinup">CLM5 rainfed post-AD</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup_AD_crujra_88f16dcffa&amp;project=fireearth%2Fland-spinup">Legacy CLM5</a></td>
+<td>AD</td>
 <td><code>I1850Clm50BgcCrop</code></td>
-<td><code>hybrid</code> from <code>fireearth_clm50_f19_ad360.clm2.r.0361-01-01-00000.nc</code></td>
-<td>12 × 50 yr</td>
-<td><code>0961-01-01</code></td>
-<td>Last checked archive <code>0561-01-01</code>.</td>
+<td><code>branch</code></td>
+<td><code>0301-01-01</code></td>
+<td>1</td>
+<td>50</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup_AD_crujra_88f16dcffa&amp;project=fireearth%2Fland-spinup">Legacy CLM5 AD</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup1850_crujra_AD400years_aa5871001d&amp;project=fireearth%2Fland-spinup">post-AD</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup1850_crujra_AD400years_aa5871001d&amp;project=fireearth%2Fland-spinup">Legacy CLM5</a></td>
+<td>Post-AD</td>
 <td><code>I1850Clm50BgcCrop</code></td>
-<td>The archived AD source supplies <code>0351-01-01</code> for the current CLM chain. The legacy post-AD source is <code>e_X_lnd_spinup1850_crujra_AD400years</code></td>
-<td>50 yr per imported segment</td>
-<td>AD <code>0351-01-01</code> · post-AD <code>1401-01-01</code></td>
-<td>Archived restart dates used by the current AD continuation and earlier historical runs, respectively.</td>
+<td><code>hybrid</code></td>
+<td><code>1001-01-01</code></td>
+<td>1</td>
+<td>50</td>
 </tr>
 </tbody>
 </table>
-<p>The legacy ELM archive spans more years than the individual imported Gallery cases. The case page records the imported segment, and the table above identifies the restart used by the historical chain. Archive positions were checked on 1 December 2026. Planned endpoints do not imply a completed archive.</p>
+<p>The legacy and ELM-CNP case records contain individual 50-year segments. Their parent archives cover longer periods.</p>
+<h4>Restart handoffs</h4>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Stage</th>
+<th>Parent case</th>
+<th>Input restart date</th>
+<th>Configured end date</th>
+<th>Verified archive dates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_ad&amp;project=fireearth%2Fland-spinup">ELM rainfed</a></td>
+<td>AD</td>
+<td>—</td>
+<td>—</td>
+<td><code>0361-01-01</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad&amp;project=fireearth%2Fland-spinup">ELM rainfed</a></td>
+<td>Post-AD</td>
+<td><code>fireearth_elm_cn_crop_rainfed_f19_ad</code></td>
+<td><code>0361-01-01</code></td>
+<td><code>0661-01-01</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fad&amp;project=fireearth%2Fland-spinup">ELM irrigated</a></td>
+<td>AD</td>
+<td>—</td>
+<td>—</td>
+<td><code>0361-01-01</code></td>
+<td><code>0221-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fpostad&amp;project=fireearth%2Fland-spinup">ELM irrigated</a></td>
+<td>Post-AD</td>
+<td><code>fireearth_elm_cn_crop_f19_ad</code></td>
+<td><code>0361-01-01</code></td>
+<td><code>0961-01-01</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe01_spinup_AD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0001-0050&amp;project=fireearth%2Fland-spinup">Legacy ELM</a></td>
+<td>AD</td>
+<td>—</td>
+<td>—</td>
+<td><code>0051-01-01</code></td>
+<td><code>0201-01-01</code>, <code>0401-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250&amp;project=fireearth%2Fland-spinup">Legacy ELM (early)</a></td>
+<td>Post-AD</td>
+<td><code>I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001</code></td>
+<td><code>0201-01-01</code></td>
+<td><code>0251-01-01</code></td>
+<td><code>1201-01-01</code>, <code>1401-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe03_spinup_postAD_CRUJRA_f19_20261014_I1850CRUELMBGC_f19_f19_0401-0450&amp;project=fireearth%2Fland-spinup">Legacy ELM (late)</a></td>
+<td>Post-AD</td>
+<td><code>I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001</code></td>
+<td><code>0401-01-01</code></td>
+<td><code>0451-01-01</code></td>
+<td><code>1801-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2FI1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105_246c2007c9&amp;project=fireearth%2Fland-spinup">ELM-CNP</a></td>
+<td>AD</td>
+<td>—</td>
+<td>—</td>
+<td><code>0051-01-01</code></td>
+<td><code>0401-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Ftest_e20261110_elm_cnp_pdep_postAD_3e57b92e1f&amp;project=fireearth%2Fland-spinup">ELM-CNP</a></td>
+<td>Post-AD</td>
+<td><code>I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105</code></td>
+<td><code>0401-01-01</code></td>
+<td><code>0451-01-01</code></td>
+<td><code>1351-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fad&amp;project=fireearth%2Fland-spinup">CLM5 rainfed</a></td>
+<td>AD</td>
+<td><code>e_X_lnd_spinup_AD_crujra</code></td>
+<td><code>0351-01-01</code></td>
+<td><code>0361-01-01</code></td>
+<td><code>0361-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad&amp;project=fireearth%2Fland-spinup">CLM5 rainfed</a></td>
+<td>Post-AD</td>
+<td><code>fireearth_clm50_f19_ad360</code></td>
+<td><code>0361-01-01</code></td>
+<td><code>0961-01-01</code></td>
+<td><code>0561-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup_AD_crujra_88f16dcffa&amp;project=fireearth%2Fland-spinup">Legacy CLM5</a></td>
+<td>AD</td>
+<td><code>e_X_lnd_spinup_AD_crujra</code></td>
+<td><code>0301-01-01</code></td>
+<td><code>0351-01-01</code></td>
+<td><code>0351-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup1850_crujra_AD400years_aa5871001d&amp;project=fireearth%2Fland-spinup">Legacy CLM5</a></td>
+<td>Post-AD</td>
+<td><code>e_X_lnd_spinup1850_crujra_AD400years</code></td>
+<td><code>1001-01-01</code></td>
+<td><code>1051-01-01</code></td>
+<td><code>1401-01-01</code></td>
+</tr>
+</tbody>
+</table>
+<p>Land restart filenames use <code>&lt;parent&gt;.elm.r.&lt;date&gt;-00000.nc</code> for ELM and <code>&lt;parent&gt;.clm2.r.&lt;date&gt;-00000.nc</code> for CLM. The configured date comes from the linked case. The archive column lists checkpoints from the wider chain, checked on 1 December 2026. See <a href="../../library/fireearth-land-transient/report.html">Land Transient</a> for the archive selected by each historical branch.</p>
 <h2>TRENDY and GSWP3 configurations</h2>
 <table>
 <thead>
@@ -269,62 +428,166 @@
 <thead>
 <tr>
 <th>Chain</th>
-<th>Stage lengths</th>
-<th>Restart dates</th>
+<th>Stage</th>
+<th>Start date</th>
+<th>Input restart date</th>
+<th>Stage length</th>
+<th>Configured end date</th>
 <th>Run evidence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f19">TRENDY v15 ELM f19</a></td>
-<td>AD 360 yr · post-AD 600 yr</td>
-<td>AD <code>0361-01-01</code> · post-AD <code>0601-01-01</code></td>
-<td>Earlier 400 + 1,400 yr submission cancelled. Complete AD archive unverified.</td>
+<td>AD</td>
+<td><code>0001-01-01</code></td>
+<td>—</td>
+<td>360 yr</td>
+<td><code>0361-01-01</code></td>
+<td>Archive unverified</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f19">TRENDY v15 ELM f19</a></td>
+<td>Post-AD</td>
+<td><code>0001-01-01</code></td>
+<td><code>0361-01-01</code></td>
+<td>600 yr</td>
+<td><code>0601-01-01</code></td>
+<td>Planned</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f09">TRENDY v15 ELM f09</a></td>
-<td>AD 360 yr · post-AD 600 yr</td>
-<td>AD <code>0361-01-01</code> · post-AD <code>0601-01-01</code></td>
-<td>Complete AD archive unverified.</td>
+<td>AD</td>
+<td><code>0001-01-01</code></td>
+<td>—</td>
+<td>360 yr</td>
+<td><code>0361-01-01</code></td>
+<td>Archive unverified</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f09">TRENDY v15 ELM f09</a></td>
+<td>Post-AD</td>
+<td><code>0001-01-01</code></td>
+<td><code>0361-01-01</code></td>
+<td>600 yr</td>
+<td><code>0601-01-01</code></td>
+<td>Planned</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-clm6">TRENDY v15 CLM6</a></td>
-<td>AD 360 yr · SASU 320 yr · post-SASU 280 yr</td>
-<td>AD <code>0361-01-01</code> · SASU <code>0321-01-01</code> · post-SASU <code>0281-01-01</code></td>
-<td>Registered TRENDY configuration.</td>
+<td>AD</td>
+<td><code>0001-01-01</code></td>
+<td>—</td>
+<td>360 yr</td>
+<td><code>0361-01-01</code></td>
+<td>Registered</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-clm6">TRENDY v15 CLM6</a></td>
+<td>SASU</td>
+<td><code>0001-01-01</code></td>
+<td><code>0361-01-01</code></td>
+<td>320 yr</td>
+<td><code>0321-01-01</code></td>
+<td>Registered</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-clm6">TRENDY v15 CLM6</a></td>
+<td>Post-SASU</td>
+<td><code>0001-01-01</code></td>
+<td><code>0321-01-01</code></td>
+<td>280 yr</td>
+<td><code>0281-01-01</code></td>
+<td>Registered</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fyang-elm">Yang ELMv1</a></td>
-<td>AD 250 yr · regular 600 yr</td>
-<td>AD <code>0251-01-01</code> · regular <code>0851-01-01</code></td>
-<td>Configuration and short-test evidence.</td>
+<td>AD</td>
+<td><code>0001-01-01</code></td>
+<td>—</td>
+<td>250 yr</td>
+<td><code>0251-01-01</code></td>
+<td>Short-test evidence</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fyang-elm">Yang ELMv1</a></td>
+<td>Regular</td>
+<td><code>0251-01-01</code></td>
+<td><code>0251-01-01</code></td>
+<td>600 yr</td>
+<td><code>0851-01-01</code></td>
+<td>Planned</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Flawrence-clm">Lawrence CLM5</a></td>
-<td>AD 400 yr · regular 800 yr</td>
-<td>AD <code>0401-01-01</code> · regular <code>1201-01-01</code></td>
-<td>Reproduction plan.</td>
+<td>AD</td>
+<td><code>0001-01-01</code></td>
+<td>—</td>
+<td>400 yr</td>
+<td><code>0401-01-01</code></td>
+<td>Planned</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Flawrence-clm">Lawrence CLM5</a></td>
+<td>Regular</td>
+<td><code>0401-01-01</code></td>
+<td><code>0401-01-01</code></td>
+<td>800 yr</td>
+<td><code>1201-01-01</code></td>
+<td>Planned</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Clow ELM-CNP short tests</a></td>
-<td>AD 30 yr · post-AD 30 yr</td>
+<td>AD</td>
+<td><code>0001-01-01</code></td>
 <td>—</td>
-<td>Short-test configuration.</td>
+<td>30 days</td>
+<td>—</td>
+<td>Short test completed</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Clow ELM-CNP short tests</a></td>
+<td>Post-AD</td>
+<td><code>0401-01-01</code></td>
+<td><code>0401-01-01</code></td>
+<td>30 days</td>
+<td>—</td>
+<td>Short test completed</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Lawrence CLM5 short tests</a></td>
+<td>Cold start</td>
+<td><code>0001-01-01</code></td>
+<td>—</td>
 <td>1 day per grid</td>
 <td>—</td>
-<td>Both cold starts completed.</td>
+<td>Both grids completed</td>
 </tr>
 </tbody>
 </table>
-<p>Restart dates are configured stage endpoints unless the evidence column confirms completion. TRENDY ELM post-AD starts its clock at year 1. TRENDY CLM6 starts a new clock for SASU and post-SASU.</p>
-<p>SASU is a separate soil equilibration stage. ELM CN here means nitrogen limitation is active with supplemental phosphorus enabled (<code>suplphos=ALL</code>). Explicit ELM-CNP uses <code>suplphos=NONE</code>. The GSWP3 v1 used by the local Yang cases has not been matched to the v2 forcing documented for the publication.</p>
-<h3>Identifying the exact input</h3>
-<ul>
-<li>For ELM files, inspect <code>user_nl_elm</code> and the DATM stream descriptors. The FireEarth rainfed chain uses <code>surfdata_f19_1850_ELM_CROP.nc</code>, <code>clm_params_c220224.nc</code> and the CRU-JRA v2.5 three-stream bundle <code>atm_forcing.datm7.CRUJRA.0.5d.c20241231</code>.</li>
-<li>TRENDY v15 and FireEarth can both show <code>DATM_MODE=CLMCRUJRA2024</code>. The TRENDY stream file paths point to CRU–JRA-3Q. CLM5 <code>LND_TUNING_MODE=clm5_0_GSWP3v1</code> identifies a parameter tuning and the corresponding FireEarth cases actually use v2.5 forcing.</li>
-<li>Restart dates are model dates. Use the stage's <code>RUN_REFCASE</code>, <code>RUN_REFDATE</code>, and <code>RUN_REFTOD</code> together, and validate all pointers before using a restart. See the <a href="../../library/fireearth-land-transient/report.html">Land Transient protocol</a> for historical branches.</li>
-</ul>
+<p>TRENDY ELM resets the model clock for post-AD. TRENDY CLM6 resets it for SASU and post-SASU. SASU is a separate soil equilibration stage. The local Yang runs use GSWP3 v1. The publication specifies v2.</p>
+<h3>Where to check inputs</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>File or field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface and parameters</td>
+<td><code>user_nl_elm</code> or <code>user_nl_clm</code></td>
+</tr>
+<tr>
+<td>Weather data and year mapping</td>
+<td>DATM stream descriptors</td>
+</tr>
+<tr>
+<td>Parent restart</td>
+<td><code>RUN_REFCASE</code>, <code>RUN_REFDATE</code>, <code>RUN_REFTOD</code> and the restart pointers</td>
+</tr>
+</tbody>
+</table>
+<p>The FireEarth rainfed ELM case uses <code>surfdata_f19_1850_ELM_CROP.nc</code>, <code>clm_params_c220224.nc</code> and the CRU-JRA v2.5 bundle <code>atm_forcing.datm7.CRUJRA.0.5d.c20241231</code>. TRENDY points its DATM streams at CRU–JRA-3Q. In FireEarth CLM5, <code>clm5_0_GSWP3v1</code> selects land parameter tuning and the weather remains CRU-JRA v2.5. ELM-CN uses supplemental phosphorus (<code>suplphos=ALL</code>). ELM-CNP uses <code>suplphos=NONE</code>.</p>
 </article></main></body></html>

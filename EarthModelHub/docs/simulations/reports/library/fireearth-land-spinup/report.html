@@ -22,68 +22,68 @@
 <thead>
 <tr>
 <th>Chain</th>
-<th>Land model and grid</th>
+<th>Model</th>
+<th>Grid</th>
 <th>Nutrients</th>
 <th>Crop</th>
 <th>Irrigation</th>
-<th>Atmosphere forcing</th>
-<th>Configured or archived spinup</th>
+<th>Forcing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cn-rainfed">ELM rainfed crop</a></td>
-<td>ELM v3.0.2 · <code>f19_f19</code></td>
+<td>ELM v3.0.2</td>
+<td><code>f19_f19</code></td>
 <td>CN</td>
 <td>On</td>
 <td>Off</td>
 <td>CRU-JRA v2.5</td>
-<td>360 yr AD + 300 yr post-AD</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cn-irrigated">ELM irrigated crop</a></td>
-<td>ELM v3.0.2 · <code>f19_f19</code></td>
+<td>ELM v3.0.2</td>
+<td><code>f19_f19</code></td>
 <td>CN</td>
 <td>On</td>
 <td>On</td>
 <td>CRU-JRA v2.5</td>
-<td>360 + 600 yr planned. Stopped after 220 yr AD</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cn-no-crop">ELM legacy no-crop</a></td>
-<td>ELM v3.0.2 · <code>f19_f19</code></td>
+<td>ELM v3.0.2</td>
+<td><code>f19_f19</code></td>
 <td>CN</td>
 <td>Off</td>
 <td>Off</td>
 <td>CRU-JRA v2.5</td>
-<td>200 + 1,200 yr and 400 + 1,400 yr archived</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cnp">ELM phosphorus deposition</a></td>
-<td>ELM v3.0.2 · <code>f19_f19</code></td>
+<td>ELM v3.0.2</td>
+<td><code>f19_f19</code></td>
 <td>CNP, RD, CTC</td>
 <td>Off</td>
 <td>Off</td>
 <td>CRU-JRA v2.5</td>
-<td>400 yr AD + 950 yr post-AD archived</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fclm5">CLM5 rainfed crop</a></td>
-<td>CLM5.0 · <code>f19_f19_mg17</code></td>
+<td>CLM5.0</td>
+<td><code>f19_f19_mg17</code></td>
 <td>CN</td>
 <td>On</td>
 <td>Off</td>
 <td>CRU-JRA v2.5</td>
-<td>360 + 600 yr planned. AD used a 350-yr restart and ran the last 10 yr</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fclm5-legacy">CLM5 legacy source</a></td>
-<td>CLM5.0 · <code>f19_f19_mg17</code></td>
+<td>CLM5.0</td>
+<td><code>f19_f19_mg17</code></td>
 <td>CN</td>
 <td>On</td>
 <td>See case record</td>
 <td>CRU-JRA v2.5</td>
-<td>Earlier AD source and post-AD restart used by the old historical chain</td>
 </tr>
 </tbody>
 </table>
@@ -189,50 +189,81 @@
 <thead>
 <tr>
 <th>Chain</th>
-<th>Grid and compset</th>
-<th>Nutrients and crop management</th>
-<th>Actual forcing</th>
+<th>Grid</th>
+<th>Compset</th>
+<th>Nutrients</th>
+<th>Crop</th>
+<th>Irrigation</th>
+<th>Forcing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f19">TRENDY v15 ELM f19</a></td>
-<td><code>f19_f19</code> · <code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
-<td>CN, crop on, irrigation on in this local configuration</td>
-<td>CRU–JRA-3Q, 1901–1920, regridded to f19</td>
+<td><code>f19_f19</code></td>
+<td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td>CN</td>
+<td>On</td>
+<td>On</td>
+<td>CRU–JRA-3Q (f19)</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f09">TRENDY v15 ELM f09</a></td>
-<td><code>f09_f09</code> · same ELM crop compset</td>
-<td>CN, crop on, irrigation on in this local configuration</td>
-<td>CRU–JRA-3Q, 1901–1920</td>
+<td><code>f09_f09</code></td>
+<td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td>CN</td>
+<td>On</td>
+<td>On</td>
+<td>CRU–JRA-3Q</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-clm6">TRENDY v15 CLM6</a></td>
-<td><code>f09_g17</code> · <code>I1850Clm60BgcCropCrujra</code></td>
-<td>CN, crop on, irrigation off by the fixed-year spinup default</td>
-<td>CRU–JRA-3Q, 1901–1920</td>
+<td><code>f09_g17</code></td>
+<td><code>I1850Clm60BgcCropCrujra</code></td>
+<td>CN</td>
+<td>On</td>
+<td>Off (default)</td>
+<td>CRU–JRA-3Q</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fyang-elm">Yang ELMv1</a></td>
-<td><code>hcru_hcru</code> (0.5°) · <code>I1850GSWCNPRDCTCBC</code></td>
-<td>CNP, RD, CENTURY; crop and irrigation off</td>
-<td>Local GSWP3 v1, 1901–1920</td>
+<td><code>hcru_hcru</code> (0.5°)</td>
+<td><code>I1850GSWCNPRDCTCBC</code></td>
+<td>CNP (RD, CENTURY)</td>
+<td>Off</td>
+<td>Off</td>
+<td>GSWP3 v1</td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Flawrence-clm">Lawrence CLM5</a></td>
-<td><code>f09_g17</code> · <code>I1850Clm50BgcCrop</code></td>
-<td>CN, crop on, irrigation off by default</td>
-<td>GSWP3 v1, 1901–1920</td>
+<td><code>f09_g17</code></td>
+<td><code>I1850Clm50BgcCrop</code></td>
+<td>CN</td>
+<td>On</td>
+<td>Off (default)</td>
+<td>GSWP3 v1</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Short tests</a></td>
-<td>Clow ELM-CNP <code>f19_f19</code> and Lawrence CLM5 <code>f19_g17</code> / <code>f09_g17</code></td>
-<td>Clow crop/irrigation off, Lawrence crop on and irrigation off</td>
-<td>Clow CRU-JRA v2.5, Lawrence GSWP3 v1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Clow ELM-CNP short tests</a></td>
+<td><code>f19_f19</code></td>
+<td><code>I1850CRUCNPRDCTCBC</code></td>
+<td>CNP (RD, CTC)</td>
+<td>Off</td>
+<td>Off</td>
+<td>CRU-JRA v2.5</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Lawrence CLM5 short tests</a></td>
+<td><code>f19_g17</code>, <code>f09_g17</code></td>
+<td><code>I1850Clm50BgcCrop</code></td>
+<td>CN</td>
+<td>On</td>
+<td>Off</td>
+<td>GSWP3 v1</td>
 </tr>
 </tbody>
 </table>
+<p>Spinup chains cycle 1901–1920. The TRENDY ELM f19 forcing is already on the f19 grid.</p>
 <h3>Stage schedule</h3>
 <table>
 <thead>
@@ -275,10 +306,16 @@
 <td>Reproduction plan.</td>
 </tr>
 <tr>
-<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Short tests</a></td>
-<td>Clow AD 30 yr and post-AD 30 yr · Lawrence 1 day each</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Clow ELM-CNP short tests</a></td>
+<td>AD 30 yr · post-AD 30 yr</td>
 <td>—</td>
-<td>Lawrence cold starts completed one day each.</td>
+<td>Short-test configuration.</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Lawrence CLM5 short tests</a></td>
+<td>1 day per grid</td>
+<td>—</td>
+<td>Both cold starts completed.</td>
 </tr>
 </tbody>
 </table>

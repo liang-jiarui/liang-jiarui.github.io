@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FireEarth · CLM 与 ELM 自旋对照 · EarthModelHub</title><style>
+<title>FireEarth · Land Spinup · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
   header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
@@ -15,135 +15,214 @@
   [hidden]{display:none}code{overflow-wrap:anywhere}
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
-<main><p class="tag">Experiment protocol</p><article><h1>FireEarth 和 TRENDY 陆面自旋对照</h1>
+<main><p class="tag">Experiment protocol</p><article><h1>Land Spinup</h1>
+<p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup">Browse Land Spinup</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments">By Experiment</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fforcing">By Forcing</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fstages">By Stage</a> · <a href="../../library/fireearth-land-transient/report.html">Land Transient protocol</a></p>
+<h2>FireEarth cases at a glance</h2>
 <table>
 <thead>
 <tr>
-<th>自旋 case</th>
-<th>养分</th>
-<th>作物</th>
-<th>灌溉</th>
-<th>气象与循环</th>
-<th>陆面网格</th>
-<th>AD＋后续自旋（模拟年）</th>
-<th>核实状态（2026-12-01）</th>
+<th>Chain</th>
+<th>Land model and grid</th>
+<th>Nutrients</th>
+<th>Crop</th>
+<th>Irrigation</th>
+<th>Atmosphere forcing</th>
+<th>Configured or archived spinup</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>FireEarth ELM 雨养 · <code>fireearth_elm_cn_crop_rainfed_f19_ad</code> / <code>…_postad</code></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cn-rainfed">ELM rainfed crop</a></td>
+<td>ELM v3.0.2 · <code>f19_f19</code></td>
 <td>CN</td>
-<td>开</td>
-<td>关</td>
-<td>CRU-JRA v2.5，1901–1920</td>
-<td><code>f19_f19</code></td>
-<td>360＋300</td>
-<td>新链从第 1 年冷启动。AD 末重启 <code>0361-01-01</code>，post-AD 末重启 <code>0661-01-01</code></td>
+<td>On</td>
+<td>Off</td>
+<td>CRU-JRA v2.5</td>
+<td>360 yr AD + 300 yr post-AD</td>
 </tr>
 <tr>
-<td>FireEarth ELM 灌溉 · <code>fireearth_elm_cn_crop_f19_ad</code> / <code>…_postad</code></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cn-irrigated">ELM irrigated crop</a></td>
+<td>ELM v3.0.2 · <code>f19_f19</code></td>
 <td>CN</td>
-<td>开</td>
-<td>开</td>
-<td>CRU-JRA v2.5，1901–1920</td>
-<td><code>f19_f19</code></td>
-<td>360＋600（配置）</td>
-<td>AD 已停止。保留已归档的 <code>0221-01-01</code> 重启，相当于完成 220 年 AD</td>
+<td>On</td>
+<td>On</td>
+<td>CRU-JRA v2.5</td>
+<td>360 + 600 yr planned. Stopped after 220 yr AD</td>
 </tr>
 <tr>
-<td>FireEarth CLM5.0 · <code>fireearth_clm50_f19_ad360</code> / <code>…_postad600</code></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cn-no-crop">ELM legacy no-crop</a></td>
+<td>ELM v3.0.2 · <code>f19_f19</code></td>
 <td>CN</td>
-<td>开</td>
-<td>关</td>
-<td>CRU-JRA v2.5，1901–1920</td>
-<td><code>f19_f19_mg17</code></td>
-<td>360＋600</td>
-<td>AD 从第 350 年末恢复并完成。post-AD 已有 <code>0561-01-01</code>，相当于完成 200 年 post-AD，后续运行中</td>
+<td>Off</td>
+<td>Off</td>
+<td>CRU-JRA v2.5</td>
+<td>200 + 1,200 yr and 400 + 1,400 yr archived</td>
 </tr>
 <tr>
-<td>FireEarth 原 ELM · <code>I1850CRUELMBGC_spinup_*_CRUJRA_f19_20261001</code> / <code>…_20261014</code></td>
-<td>CN（ELM 默认补磷）</td>
-<td>关</td>
-<td>关</td>
-<td>CRU-JRA v2.5，1901–1920</td>
-<td><code>f19_f19</code></td>
-<td>200＋1200、400＋1400 两个分支</td>
-<td>AD 归档到 <code>0401-01-01</code>。较早分支从 <code>0201</code> 接至 <code>1401</code>，较晚分支从 <code>0401</code> 接至 <code>1801</code></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Felm-cnp">ELM phosphorus deposition</a></td>
+<td>ELM v3.0.2 · <code>f19_f19</code></td>
+<td>CNP, RD, CTC</td>
+<td>Off</td>
+<td>Off</td>
+<td>CRU-JRA v2.5</td>
+<td>400 yr AD + 950 yr post-AD archived</td>
 </tr>
 <tr>
-<td>FireEarth ELM-CNP 磷沉降 · <code>I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105</code> / <code>test_e20261110_elm_cnp_pdep_postAD</code></td>
-<td>CNP（RD，CTC）</td>
-<td>关</td>
-<td>关</td>
-<td>CRU-JRA v2.5，1901–1920</td>
-<td><code>f19_f19</code></td>
-<td>AD 400，post-AD 已归档 950</td>
-<td>AD 末重启 <code>0401-01-01</code>，post-AD 最后归档 <code>1351-01-01</code>。后续自旋已停止</td>
-</tr>
-<tr>
-<td>Clow ELM-CNP f19 短测 · <code>elm_cnp_ad_f19*</code> / <code>elm_cnp_postad_f19*</code></td>
-<td>CNP（RD，CTC）</td>
-<td>关</td>
-<td>关</td>
-<td>CRU-JRA v2.5，1901–1920</td>
-<td><code>f19_f19</code></td>
-<td>AD 和 post-AD 各配置 30 年</td>
-<td>两组为不同分区的短测，post-AD 设在 <code>0401</code> 启动</td>
-</tr>
-<tr>
-<td>本地 TRENDY v15 ELM · <code>gcb2026_elm_f19_spin</code> / <code>…_spin_postad</code></td>
-<td>CN（ELM 默认补磷）</td>
-<td>开</td>
-<td>开</td>
-<td>GCB2026 CRU–JRA-3Q，1901–1920，已重网格到 f19</td>
-<td><code>f19_f19</code></td>
-<td>360＋600（现配置）</td>
-<td>之前 400＋1400 提交已取消，未确认完整 AD 归档</td>
-</tr>
-<tr>
-<td>本地 TRENDY v15 ELM · <code>gcb2026_elm_spin</code> / <code>…_spin_postad</code></td>
-<td>CN（ELM 默认补磷）</td>
-<td>开</td>
-<td>开</td>
-<td>GCB2026 CRU–JRA-3Q，1901–1920</td>
-<td><code>f09_f09</code></td>
-<td>360＋600（配置）</td>
-<td>AD 作业已取消，未确认完整 AD 归档</td>
-</tr>
-<tr>
-<td>GCB2026 CLM6.0 · <code>gcb2026_clm6_ad</code> / <code>…_sasu</code> / <code>…_post_sasu</code></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fclm5">CLM5 rainfed crop</a></td>
+<td>CLM5.0 · <code>f19_f19_mg17</code></td>
 <td>CN</td>
-<td>开</td>
-<td>自旋沿用关闭默认值</td>
-<td>GCB2026 CRU–JRA-3Q，1901–1920</td>
-<td><code>f09_g17</code></td>
-<td>AD 360，SASU 320，post-SASU 280</td>
-<td>原始配置和本地移植。SASU 是半解析自旋，单独列时长</td>
+<td>On</td>
+<td>Off</td>
+<td>CRU-JRA v2.5</td>
+<td>360 + 600 yr planned. AD used a 350-yr restart and ran the last 10 yr</td>
 </tr>
 <tr>
-<td>Yang ELMv1 · <code>yang2023_AD</code> / <code>yang2023_RG</code></td>
-<td>CNP（RD，CENTURY）</td>
-<td>关</td>
-<td>关</td>
-<td>本地 GSWP3 v1，1901–1920</td>
-<td><code>r05_r05</code></td>
-<td>250＋600（配置）</td>
-<td>两段案例已创建、编译。另有 AD 五天短测。论文记录的 GSWP3 v2 与本地 v1 对应关系待核实</td>
-</tr>
-<tr>
-<td>Lawrence CLM5.0 · GSWP3 E01 AD / RG</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fclm5-legacy">CLM5 legacy source</a></td>
+<td>CLM5.0 · <code>f19_f19_mg17</code></td>
 <td>CN</td>
-<td>开</td>
-<td>默认关</td>
-<td>GSWP3 v1，1901–1920</td>
-<td><code>f09_g17</code></td>
-<td>400＋800（复现方案）</td>
-<td>长自旋是方案。独立的 f19 和 f09 冷启动案例各跑通 1 天</td>
+<td>On</td>
+<td>See case record</td>
+<td>CRU-JRA v2.5</td>
+<td>Earlier AD source and post-AD restart used by the old historical chain</td>
 </tr>
 </tbody>
 </table>
-<p>气象按实际 DATM 流和域文件区分。FireEarth 的 CRU-JRA v2.5 从 0.5° DATM 文件读入。TRENDY v15 的 ELM case 也使用 <code>DATM_MODE=CLMCRUJRA2024</code>，但其自定义流指向 GCB2026 的 CRU–JRA-3Q。CLM5.0 的 <code>LND_TUNING_MODE=clm5_0_GSWP3v1</code> 是参数调优配置，实际气象仍由 DATM 流决定。</p>
-<p>ELM 只写 <code>-bgc bgc</code> 时，本版本的默认 <code>suplphos=ALL</code> 对应这里列的 CN。显式 CNP 的案例使用 <code>-nutrient cnp</code>，生成的 namelist 为 <code>suplphos=NONE</code>。作物关闭时，灌溉随模型默认关闭。</p>
-<p>比较火源氮沉降效应时，每个模型内的 ALL 与 NoFire Ndep 从同一个自旋重启分支，统一作物和灌溉，仅更换氮沉降强迫。现在 CLM 和雨养 ELM 的气象与灌溉一致，post-AD 长度分别为 600 和 300 年。比较历史结果前可以检查两者各自自旋末段的土壤碳、氮与净碳通量漂移。</p>
-<p>运行链 <code>fireearth_elm_cn_crop/elm_cn_f19_rainfed_spinup</code> 先跑 360 年 AD，再从其 <code>0361-01-01</code> 归档接入 300 年常规自旋。AD 每 10 年归档，post-AD 每 20 年归档。这条链结束于自旋重启，历史分支另行提交。</p>
+<p>The CRU-JRA v2.5 cases above cycle 1901–1920 with fixed preindustrial land boundary conditions. The ELM crop pair uses the same 1850 crop surface and parameter files, the same CN formulation, and fixed CO₂ at 284.7 ppm. Their crop and irrigation switches are in the generated <code>lnd_in</code>, with <code>use_crop=.true.</code> in both and <code>irrigate</code> toggled. The post-AD lengths differ. To measure an irrigation effect, compare cases with matched spinup lengths and evaluate drift at the end of each run.</p>
+<h3>FireEarth configuration and handoffs</h3>
+<table>
+<thead>
+<tr>
+<th>Case or stage</th>
+<th>Compset</th>
+<th>Start and parent restart</th>
+<th>Stop cadence and handoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_ad&amp;project=fireearth%2Fland-spinup">Rainfed AD</a></td>
+<td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td><code>startup</code> at <code>0001-01-01</code>, cold start</td>
+<td>36 × 10 yr → <code>0361-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad&amp;project=fireearth%2Fland-spinup">Rainfed post-AD</a></td>
+<td>Same ELM crop compset</td>
+<td><code>hybrid</code> at <code>0361-01-01</code> from <code>fireearth_elm_cn_crop_rainfed_f19_ad.elm.r.0361-01-01-00000.nc</code></td>
+<td>15 × 20 yr → <code>0661-01-01</code> (planned)</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fad&amp;project=fireearth%2Fland-spinup">Irrigated AD</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fpostad&amp;project=fireearth%2Fland-spinup">post-AD</a></td>
+<td>Same ELM crop compset</td>
+<td>AD cold starts at <code>0001-01-01</code>. Post-AD would use <code>fireearth_elm_cn_crop_f19_ad.elm.r.0361-01-01-00000.nc</code></td>
+<td>AD 36 × 10 yr and post-AD 12 × 50 yr configured. Last verified AD restart is <code>0221-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe01_spinup_AD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0001-0050&amp;project=fireearth%2Fland-spinup">Legacy ELM AD</a></td>
+<td><code>I1850CRUELMBGC</code></td>
+<td><code>startup</code> at <code>0001-01-01</code></td>
+<td>The historical archive contains <code>0201-01-01</code> and <code>0401-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250&amp;project=fireearth%2Fland-spinup">Legacy ELM post-AD, earlier branch</a></td>
+<td><code>I1850CRUELMBGC</code></td>
+<td><code>I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001</code> at <code>0201-01-01</code></td>
+<td>Older historical tests use a <code>1201-01-01</code> intermediate restart. Archive reaches <code>1401-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe03_spinup_postAD_CRUJRA_f19_20261014_I1850CRUELMBGC_f19_f19_0401-0450&amp;project=fireearth%2Fland-spinup">Legacy ELM post-AD, later branch</a></td>
+<td><code>I1850CRUELMBGC</code></td>
+<td>Same AD case at <code>0401-01-01</code></td>
+<td>Archive reaches <code>1801-01-01</code>, used by later historical branches</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2FI1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105_246c2007c9&amp;project=fireearth%2Fland-spinup">ELM-CNP AD</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Ftest_e20261110_elm_cnp_pdep_postAD_3e57b92e1f&amp;project=fireearth%2Fland-spinup">post-AD</a></td>
+<td><code>I1850CRUCNPRDCTCBC</code></td>
+<td>CNP post-AD starts from <code>I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105.elm.r.0401-01-01-00000.nc</code></td>
+<td>Last confirmed post-AD restart is <code>1351-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fad&amp;project=fireearth%2Fland-spinup">CLM5 AD continuation</a></td>
+<td><code>I1850Clm50BgcCrop</code></td>
+<td><code>branch</code> from <code>e_X_lnd_spinup_AD_crujra.clm2.r.0351-01-01-00000.nc</code></td>
+<td>1 × 10 yr → <code>0361-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad&amp;project=fireearth%2Fland-spinup">CLM5 rainfed post-AD</a></td>
+<td><code>I1850Clm50BgcCrop</code></td>
+<td><code>hybrid</code> from <code>fireearth_clm50_f19_ad360.clm2.r.0361-01-01-00000.nc</code></td>
+<td>12 × 50 yr → <code>0961-01-01</code> (planned). Last checked archive is <code>0561-01-01</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup_AD_crujra_88f16dcffa&amp;project=fireearth%2Fland-spinup">Legacy CLM5 AD</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup1850_crujra_AD400years_aa5871001d&amp;project=fireearth%2Fland-spinup">post-AD</a></td>
+<td><code>I1850Clm50BgcCrop</code></td>
+<td>The archived AD source supplies <code>0351-01-01</code> for the current CLM chain. The legacy post-AD source is <code>e_X_lnd_spinup1850_crujra_AD400years</code></td>
+<td>Old historical runs used its <code>1401-01-01</code> restart. Gallery snapshots record individual 50-yr segments</td>
+</tr>
+</tbody>
+</table>
+<p>The legacy ELM archive spans more years than the individual imported Gallery cases. The case page records the imported segment, and the table above identifies the restart used by the historical chain. Archive positions were checked on 1 December 2026. Planned endpoints do not imply a completed archive.</p>
+<h2>TRENDY and GSWP3 configurations</h2>
+<table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Grid and compset</th>
+<th>Nutrients and crop management</th>
+<th>Actual forcing</th>
+<th>Stage lengths and restart dates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f19">TRENDY v15 ELM f19</a></td>
+<td><code>f19_f19</code> · <code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
+<td>CN, crop on, irrigation on in this local configuration</td>
+<td>CRU–JRA-3Q, 1901–1920, regridded to f19</td>
+<td>360 yr AD → <code>0361-01-01</code>. 600 yr post-AD starts its clock at year 1 → <code>0601-01-01</code>. Earlier 400 + 1,400 yr submission was cancelled</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-elm-f09">TRENDY v15 ELM f09</a></td>
+<td><code>f09_f09</code> · same ELM crop compset</td>
+<td>CN, crop on, irrigation on in this local configuration</td>
+<td>CRU–JRA-3Q, 1901–1920</td>
+<td>Same 360 + 600 yr design and restart dates. Neither ELM resolution has a verified complete AD archive</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Ftrendy-clm6">TRENDY v15 CLM6</a></td>
+<td><code>f09_g17</code> · <code>I1850Clm60BgcCropCrujra</code></td>
+<td>CN, crop on, irrigation off by the fixed-year spinup default</td>
+<td>CRU–JRA-3Q, 1901–1920</td>
+<td>360 yr AD → <code>0361</code>; 320 yr SASU → <code>0321</code>; 280 yr post-SASU → <code>0281</code>. The year counter resets at each hybrid stage</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fyang-elm">Yang ELMv1</a></td>
+<td><code>hcru_hcru</code> (0.5°) · <code>I1850GSWCNPRDCTCBC</code></td>
+<td>CNP, RD, CENTURY; crop and irrigation off</td>
+<td>Local GSWP3 v1, 1901–1920</td>
+<td>250 yr AD → <code>0251</code>, 600 yr regular → <code>0851</code>. Configuration and short-test evidence only</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Flawrence-clm">Lawrence CLM5</a></td>
+<td><code>f09_g17</code> · <code>I1850Clm50BgcCrop</code></td>
+<td>CN, crop on, irrigation off by default</td>
+<td>GSWP3 v1, 1901–1920</td>
+<td>400 yr AD → <code>0401</code>, 800 yr regular → <code>1201</code>. Reproduction plan</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup%2Fexperiments%2Fshort-tests">Short tests</a></td>
+<td>Clow ELM-CNP <code>f19_f19</code> and Lawrence CLM5 <code>f19_g17</code> / <code>f09_g17</code></td>
+<td>Clow crop/irrigation off, Lawrence crop on and irrigation off</td>
+<td>Clow CRU-JRA v2.5, Lawrence GSWP3 v1</td>
+<td>Clow AD and post-AD configure 30 yr each. Lawrence cold starts completed one day each</td>
+</tr>
+</tbody>
+</table>
+<p>SASU is a separate soil equilibration stage. ELM CN here means nitrogen limitation is active with supplemental phosphorus enabled (<code>suplphos=ALL</code>). Explicit ELM-CNP uses <code>suplphos=NONE</code>. The GSWP3 v1 used by the local Yang cases has not been matched to the v2 forcing documented for the publication.</p>
+<h3>Identifying the exact input</h3>
+<ul>
+<li>For ELM files, inspect <code>user_nl_elm</code> and the DATM stream descriptors. The FireEarth rainfed chain uses <code>surfdata_f19_1850_ELM_CROP.nc</code>, <code>clm_params_c220224.nc</code> and the CRU-JRA v2.5 three-stream bundle <code>atm_forcing.datm7.CRUJRA.0.5d.c20241231</code>.</li>
+<li>TRENDY v15 and FireEarth can both show <code>DATM_MODE=CLMCRUJRA2024</code>. The TRENDY stream file paths point to CRU–JRA-3Q. CLM5 <code>LND_TUNING_MODE=clm5_0_GSWP3v1</code> identifies a parameter tuning and the corresponding FireEarth cases actually use v2.5 forcing.</li>
+<li>Restart dates are model dates. Use the stage's <code>RUN_REFCASE</code>, <code>RUN_REFDATE</code>, and <code>RUN_REFTOD</code> together, and validate all pointers before using a restart. See the <a href="../../library/fireearth-land-transient/report.html">Land Transient protocol</a> for historical branches.</li>
+</ul>
 </article></main></body></html>

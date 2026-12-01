@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FireEarth · Land Transient · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Experiment protocol</p><article><h1>Land Transient</h1>
+<p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient">Browse Land Transient</a> · <a href="../../library/fireearth-land-spinup/report.html">Land Spinup protocol</a></p>
+<p>Use <strong>FireEarth ELM · Historical N deposition</strong> for the ALL versus NoFire Ndep comparison. The <strong>2026-11-04</strong> branch uses the revised annual N deposition forcing and its accompanying ELM stream interpolation change. The rainfed crop baseline and the new CLM5 spinup are separate chains whose future historical branches are listed below.</p>
+<h2>FireEarth historical N deposition</h2>
+<h3>ELM-CN without prognostic crop</h3>
+<p>The three ELM experiment revisions use v3.0.2, <code>I20TRCRUELMBGC</code>, <code>f19_f19</code>, default supplemental P, crop off and irrigation off. DATM uses CRU-JRA v2.5. The 1850–1900 case loops 1901–1920 and the 1901–2023 case reads the corresponding historical weather years. Both stages use <code>20thC_transient</code> and the diagnostic <code>20tr</code> CO₂ stream. The surface and land-use files in the original run are <code>surfdata_1.9x2.5_simyr1850_c180306.nc</code> and <code>landuse.timeseries_1.9x2.5_hist_simyr1850-2015_c180306.nc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Experiment revision</th>
+<th>Exact ELM spinup file used at 1850-01-01</th>
+<th>N deposition stream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient%2Ffireearth-elm%2Fv20261104">2026-11-04 · Plateau</a></td>
+<td><code>I1850CRUELMBGC_spinup_postAD_CRUJRA_f19_20261014.elm.r.1801-01-01-00000.nc</code></td>
+<td><code>*_from_cesm_fndep_plateau.nc</code> with <code>ndepStreamMod</code> set to <code>tintalgo=lower</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient%2Ffireearth-elm%2Fv20261030">2026-10-30 · Original</a></td>
+<td><code>I1850CRUELMBGC_spinup_postAD_CRUJRA_f19_20261014.elm.r.1801-01-01-00000.nc</code></td>
+<td><code>*_from_cesm_fndep.nc</code>; original time interpolation</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient%2Ffireearth-elm%2Fv20260919">2026-09-19 · Earlier restart</a></td>
+<td><code>I1850CRUELMBGC_spinup_postAD_CRUJRA_f19_20261001.elm.r.1201-01-01-00000.nc</code></td>
+<td><code>*_from_cesm_fndep.nc</code>; original time interpolation</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>N deposition treatment</th>
+<th>2026-09-19 case pair</th>
+<th>2026-10-30 case pair</th>
+<th>2026-11-04 case pair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALL</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe13_v20260919_e1_elm_all_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe16_v20260919_e1_elm_all_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023">1901–2023</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe19_v20261030_e1_elm_all_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe22_v20261030_e1_elm_all_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023">1901–2023</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261104_e1_elm_all_1850_1900_f5a72e5919">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261104_e1_elm_all_1901_2023_5034027799">1901–2023</a></td>
+</tr>
+<tr>
+<td>1850Fire</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe14_v20260919_e2_elm_1850fire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe17_v20260919_e2_elm_1850fire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023">1901–2023</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe20_v20261030_e2_elm_1850fire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe23_v20261030_e2_elm_1850fire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023">1901–2023</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261104_e2_elm_1850fire_1850_1900_ebe9afe18e">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261104_e2_elm_1850fire_1901_2023_c94f67beef">1901–2023</a></td>
+</tr>
+<tr>
+<td>NoFire Ndep</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe15_v20260919_e3_elm_nofire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe18_v20260919_e3_elm_nofire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023">1901–2023</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe21_v20261030_e3_elm_nofire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261030_e3_elm_nofire_1901_2023_c479db1959">1901–2023</a></td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261104_e3_elm_nofire_1850_1900_4a6a5f9e16">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261104_e3_elm_nofire_1901_2023_4513dd1b99">1901–2023</a></td>
+</tr>
+<tr>
+<td>1850 Ndep</td>
+<td>—</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261030_e4_elm_1850ndep_1850_1900_b8086c78e0">1850–1900</a> → <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Fv20261030_e4_elm_1850ndep_1901_2023_d06c3fdc4c">1901–2023</a></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Each row uses the same revision and treatment through both stages. The 1850 hybrid integrates 51 years and supplies <code>&lt;case_1850_1900&gt;.elm.r.1901-01-01-00000.nc</code> to the 1901 hybrid, which integrates 123 years. Use the original reference case name in <code>RUN_REFCASE</code>; imported Gallery case names may carry a prefix or hash. The revised cases combine the plateau-formatted input with the code change. Use both when reproducing the revised forcing. The NoFire treatment changes the atmospheric N deposition input; the land fire module uses the same settings across these treatments.</p>
+<h3>CLM5 with prognostic crop and irrigation</h3>
+<p>The earlier CLM5 historical cases use CESM2.3 alpha17e, <code>IHistClm50BgcCrop</code>, <code>f19_f19_mg17</code>, CN, crop on and irrigation on as verified in the source <code>lnd_in</code>. They use CRU-JRA v2.5, diagnostic <code>20tr</code> CO₂, <code>surfdata_1.9x2.5_hist_1850_78pfts_c240216.nc</code>, and <code>landuse.timeseries_1.9x2.5_SSP2-4.5_1850-2100_78pfts_c240216.nc</code>.</p>
+<p>The original July FireEarth run records show the 1850 start using <strong><code>e_X_lnd_spinup1850_crujra_AD400years.clm2.r.1401-01-01-00000.nc</code></strong>. That archive is from the legacy CLM5 chain. The imported Gallery snapshots contain later continuation settings and stage a <code>2024-01-01</code> bundle for each treatment. Their XML retains a <code>RUN_REFDATE</code> of <code>2000-01-01</code> alongside <code>CONTINUE_RUN=TRUE</code>. For a fresh 1850 reproduction, use the legacy spinup file and the initial settings from the source run, then follow the treatment's own pointers for continued runs.</p>
+<table>
+<thead>
+<tr>
+<th>FireEarth treatment</th>
+<th>Land file listed in the imported continuation bundle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873">ALL</a></td>
+<td><code>e1_lnd_all_20260724.clm2.r.2024-01-01-00000.nc</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873">1850Fire</a></td>
+<td><code>e2_lnd_1850fire_20260724.clm2.r.2024-01-01-00000.nc</code></td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873">NoFire Ndep</a></td>
+<td><code>e3_lnd_nofire_20260724.clm2.r.2024-01-01-00000.nc</code></td>
+</tr>
+</tbody>
+</table>
+<p>The separate Fire_Ndep reference records include <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_hist1850_1900_crujra_a73f810392">1850–1900 hybrid from the 1401 spinup file</a> and <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_hist1901_crujra_7ad588faac">2020–2023 continuation from its 2020 restart</a>. The latter is a continuation of the case named <code>e_X_lnd_hist1901_crujra</code>. Read the staged <code>restart</code> entries and original pointers for any restart reproduction.</p>
+<h3>Rainfed historical branches awaiting spinup</h3>
+<table>
+<thead>
+<tr>
+<th>Intended branch</th>
+<th>Planned first land restart</th>
+<th>Historical cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FireEarth rainfed ELM-CN</td>
+<td><code>fireearth_elm_cn_crop_rainfed_f19_postad.elm.r.0661-01-01-00000.nc</code></td>
+<td>Awaiting completion of 360 + 300 yr spinup. Separate ALL and NoFire Ndep cases are to be configured from the same archive</td>
+</tr>
+<tr>
+<td>FireEarth rainfed CLM5</td>
+<td><code>fireearth_clm50_f19_postad600.clm2.r.0961-01-01-00000.nc</code></td>
+<td>Awaiting completion of 360 + 600 yr spinup. Separate ALL and NoFire Ndep cases are to be configured from the same archive</td>
+</tr>
+</tbody>
+</table>
+<p>For these prospective pairs, keep crop on and irrigation off, retain the spinup-compatible surface structure at initialization, and use the same historical climate, CO₂ and land management in both treatments. Record the full restart bundle and Ndep source per case once the branches are created.</p>
+<h2>FireEarth ELM-CN with irrigated crop</h2>
+<p>These cases use ELM v3.0.2, <code>f19_f19</code>, <code>20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code>, explicit CN, crop and irrigation on, and <code>RUN_TYPE=hybrid</code>. They use CRU-JRA v2.5 and the ALL Ndep file <code>fndep_1.9x2.5_e1_all_from_cesm_fndep.nc</code>. The crop surface and land-use files are <code>surfdata_f19_1850_ELM_CROP.nc</code> and <code>landuse_f19_1850-2100_ELM_CROP.nc</code>. Historical diagnostic CO₂ uses <code>fco2_datm_global_simyr_1750-2023_TRENDY_c260328.nc</code>. The scenario extension uses <code>fco2_datm_global_simyr_1750-2100_TRENDY2023_lin2030_SSP245_c260923.nc</code> and cycles observed weather.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Exact parent land restart</th>
+<th>DATM climate years</th>
+<th>Segments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fhist_1850_1900">1850–1900</a></td>
+<td><code>fireearth_elm_cn_crop_f19_postad.elm.r.0961-01-01-00000.nc</code></td>
+<td>Cycle 1901–1920</td>
+<td>3 × 17 yr</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fhist_1901_2023">1901–2023</a></td>
+<td><code>fireearth_elm_cn_crop_f19_hist_1850_1900.elm.r.1901-01-01-00000.nc</code></td>
+<td>Read actual 1901–2023</td>
+<td>3 × 41 yr</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Fssp245_2024_2100">2024–2100</a></td>
+<td><code>fireearth_elm_cn_crop_f19_hist_1901_2023.elm.r.2024-01-01-00000.nc</code></td>
+<td>Cycle 2001–2023</td>
+<td>7 × 11 yr</td>
+</tr>
+</tbody>
+</table>
+<p>These configurations depend on the 360 + 600 yr <strong>irrigated</strong> spinup. That spinup was stopped during AD, so its expected <code>0961-01-01</code> checkpoint is pending. Leave these cases associated with their configured irrigated parent when comparing branches.</p>
+<h2>TRENDY v15 S3</h2>
+<h3>ELM f19 and f09</h3>
+<p>Both local chains use ELM v3.0.2, <code>20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code>, CN, crop and irrigation on, CRU–JRA-3Q, historical CO₂ and historical N deposition. The f19 DATM input is regridded to f19. CO₂ uses <code>TRENDYv15_CO2_1700-2025.nc</code>. N deposition uses <code>TRENDYv15_ELM_NDEP_year_1850-2024.nc</code>. Land use is grid-specific, using <code>landuse_f19_1850-2100_ELM_CROP.nc</code> or <code>landuse_f09_1850-2025_ELM_CROP.nc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Grid and model years</th>
+<th>Exact parent land restart</th>
+<th>CIME start</th>
+<th>DATM climate years</th>
+<th>Segments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f19_f19</code> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fe3sm%2Felm%2Ff19%2Fs3">1700–1849</a></td>
+<td><code>gcb2026_elm_f19_spin_postad.elm.r.0601-01-01-00000.nc</code></td>
+<td><code>hybrid</code></td>
+<td>1901–1920</td>
+<td>3 × 50 yr</td>
+</tr>
+<tr>
+<td><code>f19_f19</code> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fe3sm%2Felm%2Ff19%2Fs3_1850_1900">1850–1900</a></td>
+<td><code>gcb2026_elm_f19_s3.elm.r.1850-01-01-00000.nc</code></td>
+<td><code>branch</code></td>
+<td>1901–1920</td>
+<td>3 × 17 yr</td>
+</tr>
+<tr>
+<td><code>f19_f19</code> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fe3sm%2Felm%2Ff19%2Fs3_1901_2025">1901–2025</a></td>
+<td><code>gcb2026_elm_f19_s3_1850_1900.elm.r.1901-01-01-00000.nc</code></td>
+<td><code>branch</code></td>
+<td>1901–2025</td>
+<td>5 × 25 yr</td>
+</tr>
+<tr>
+<td><code>f09_f09</code> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fe3sm%2Felm%2Fs3">1700–1849</a></td>
+<td><code>gcb2026_elm_spin_postad.elm.r.0601-01-01-00000.nc</code></td>
+<td><code>hybrid</code></td>
+<td>1901–1920</td>
+<td>3 × 50 yr</td>
+</tr>
+<tr>
+<td><code>f09_f09</code> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fe3sm%2Felm%2Fs3_1850_1900">1850–1900</a></td>
+<td><code>gcb2026_elm_s3.elm.r.1850-01-01-00000.nc</code></td>
+<td><code>branch</code></td>
+<td>1901–1920</td>
+<td>3 × 17 yr</td>
+</tr>
+<tr>
+<td><code>f09_f09</code> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fe3sm%2Felm%2Fs3_1901_2025">1901–2025</a></td>
+<td><code>gcb2026_elm_s3_1850_1900.elm.r.1901-01-01-00000.nc</code></td>
+<td><code>branch</code></td>
+<td>1901–2025</td>
+<td>5 × 25 yr</td>
+</tr>
+</tbody>
+</table>
+<p>The 1700 stage is the lead-in to the 1850 historical branch. Its <code>0601-01-01</code> parent is the configured post-AD endpoint because that stage resets the model clock. An archived endpoint has yet to be verified for either ELM S3 chain.</p>
+<h3>CLM6 f09</h3>
+<p>The registered <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient&amp;case=%40trendy_v15_gcb2026%2Fcesm%2Fclm6_0%2Fs3">CLM6 S3 lead-in</a> uses <code>f09_g17</code>, <code>HIST_DATM%CRUJRA2024_CLM60%BGC-CROP_SICE_SOCN_MOSART_CISM2%NOEVOLVE_SWAV</code>, CRU–JRA-3Q years 1901–1920, historical CO₂, crop and irrigation on. It uses <code>hybrid</code> at 1700 with <strong><code>gcb2026_clm6_post_sasu.clm2.r.0281-01-01-00000.nc</code></strong> from post-SASU and runs 3 × 50 years. The registered CLM6 S3 configuration covers 1700–1849; the post-1850 CLM6 stages are not registered in this chain.</p>
+<h2>Yang ELMv1 historical reference</h2>
+<p>The <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-transient%2Fyang">Yang ALL cases</a> use ELMv1, <code>hcru_hcru</code> (0.5°), and compset <code>20TR_DATM%GSWP3v1_CLM45%CNPRDCTCBC_SICE_SOCN_MOSART_SGLC_SWAV</code>. CN and CNP are selected through the nutrient build options, with prognostic crop and irrigation off. Each 1850 hybrid uses <code>yang2023_RG.clm2.r.0851-01-01-00000.nc</code>. The 1901 runs read the matching CN or CNP 1850-stage <code>1901-01-01</code> restart, and the CNP 2001–2010 case continues from its own <code>2001-01-01</code> file. The local GSWP3 v1 climate cycles 1901–1920 for 1850–1900 and uses historical years thereafter. These are registered reproduction configurations.</p>
+<h2>Before reproducing a branch</h2>
+<ol>
+<li>Open the exact case in its row and read the version, compset, grid, <code>RUN_TYPE</code>, <code>RUN_REFCASE</code>, <code>RUN_REFDATE</code> and <code>RUN_REFTOD</code> from the configuration.</li>
+<li>Stage the land, driver, atmosphere and runoff files required by that branch, along with the associated <code>rpointer</code> files. Check the generated namelists for actual input paths and restart selection.</li>
+<li>Record the DATM stream files, year mapping, CO₂, land use, crop settings and Ndep input for each treatment. For an ALL versus NoFire Ndep pair, keep the same initialization and other settings within each model.</li>
+</ol>
+</article></main></body></html>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T07:25:52Z",
+  "updated_at": "2026-12-01T23:50:33Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -14786,6 +14786,50 @@
       "description": "归档 1997-01-01 restart 供同一组正式期使用。"
     },
     {
+      "id": "emh:simulation:@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM ne4 · 2026 GFED5 ALL 试跑",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fall",
+      "keywords": [
+        "2026-01-01",
+        "2027-01-01",
+        "@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all",
+        "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
+        "E3SM_v3_0_2",
+        "F20TR",
+        "all",
+        "e3sm",
+        "eam_ne4",
+        "gfed5_eam_ne4_2026_provisional",
+        "gfed5_eam_ne4_all_1997_2025",
+        "ne4pg2_oQU480"
+      ],
+      "description": "2026 年续跑，ALL 使用 GFED5.1NRT 月火排放及 12 月代理值。"
+    },
+    {
+      "id": "emh:simulation:@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM ne4 · 2026 GFED5 NoFIRE 试跑",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fnofire",
+      "keywords": [
+        "2026-01-01",
+        "2027-01-01",
+        "@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire",
+        "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
+        "E3SM_v3_0_2",
+        "F20TR",
+        "e3sm",
+        "eam_ne4",
+        "gfed5_eam_ne4_2026_provisional",
+        "gfed5_eam_ne4_nofire_1997_2025",
+        "ne4pg2_oQU480",
+        "nofire"
+      ],
+      "description": "2026 年续跑，NoFIRE 关闭清单火源并使用共同的 SST、海冰和非火排放。"
+    },
+    {
       "id": "emh:simulation:@gfed5_fire_1997_2026/cesm/cesm2_3_alpha17e/camchem_fchist_all",
       "hub": "EMH",
       "type": "Simulation",
@@ -24952,6 +24996,17 @@
       "description": "按 Xu Fire 2023 的 9 个模式、compset 和分辨率组合扩展，多年运行使用独立 ALL 和 NoFIRE spinup。"
     },
     {
+      "id": "emh:task:gfed5_eam_ne4_2026_provisional",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
+      "url": "../EarthModelHub/docs/simulations/?task=gfed5_eam_ne4_2026_provisional",
+      "keywords": [
+        "gfed5_eam_ne4_2026_provisional"
+      ],
+      "description": "由 2026 年初的历史试验归档续跑。12 月海温、海冰及 ALL 火排放使用 2025 年同月代理值。"
+    },
+    {
       "id": "emh:task:gfed5_fire_1997_2026",
       "hub": "EMH",
       "type": "Task",
@@ -31194,6 +31249,36 @@
   ],
   "recent": [
     {
+      "id": "emh:task:gfed5_eam_ne4_2026_provisional",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
+      "description": "由 2026 年初的历史试验归档续跑。12 月海温、海冰及 ALL 火排放使用 2025 年同月代理值。",
+      "url": "../EarthModelHub/docs/simulations/?task=gfed5_eam_ne4_2026_provisional",
+      "date": "2026-12-01T23:50:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM ne4 · 2026 GFED5 ALL 试跑",
+      "description": "2026 年续跑，ALL 使用 GFED5.1NRT 月火排放及 12 月代理值。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fall",
+      "date": "2026-12-01T23:50:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM ne4 · 2026 GFED5 NoFIRE 试跑",
+      "description": "2026 年续跑，NoFIRE 关闭清单火源并使用共同的 SST、海冰和非火排放。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fnofire",
+      "date": "2026-12-01T23:50:33Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e03_test_GFED5NRT_202606_202609_ALL_FCHIST_HCO_f19_f19_mg17_202606-202609",
       "hub": "EMH",
       "type": "Simulation",
@@ -31432,36 +31517,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_ad",
       "date": "2026-11-30T23:45:57Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/rainfed_postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · ELM-CN · 300 年雨养作物常规自旋",
-      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动，360＋300 年。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad",
-      "date": "2026-11-30T23:45:57Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:fireearth_elm_cn_crop",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "FireEarth · ELM-CN 作物试验",
-      "description": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
-      "url": "../EarthModelHub/docs/simulations/?task=fireearth_elm_cn_crop",
-      "date": "2026-11-30T23:45:57Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · CLM5.0 · AD 最后 10 年",
-      "description": "从 CRU-JRA 的第 350 年 AD 归档续跑至 360 年。 CLM5.0 CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920）。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fad",
-      "date": "2026-11-30T23:45:57Z",
-      "change": "updated"
     },
     {
       "id": "obshub:analysis:gfed5_fireearth",

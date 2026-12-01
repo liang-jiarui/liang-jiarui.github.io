@@ -18036,9 +18036,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:47Z",
-    "model_date": "0024-08-03",
-    "model_date_observed_at": "2026-12-01T23:45:12Z",
+    "estimated_finish_at": "2026-12-02T04:43:02Z",
+    "model_date": "0024-09-11",
+    "model_date_observed_at": "2026-12-01T23:50:09Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18083,9 +18083,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:46:06Z",
-    "model_date": "0024-07-19",
-    "model_date_observed_at": "2026-12-01T23:45:14Z",
+    "estimated_finish_at": "2026-12-02T04:46:15Z",
+    "model_date": "0024-08-27",
+    "model_date_observed_at": "2026-12-01T23:50:12Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18177,9 +18177,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T11:25:42Z",
-    "model_date": "0650-01-12",
-    "model_date_observed_at": "2026-12-01T23:45:12Z",
+    "estimated_finish_at": "2026-12-07T11:25:36Z",
+    "model_date": "0650-03-27",
+    "model_date_observed_at": "2026-12-01T23:50:15Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18919,9 +18919,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:49:29Z",
-    "model_date": "0044-05-03",
-    "model_date_observed_at": "2026-12-01T23:45:15Z",
+    "estimated_finish_at": "2026-12-09T05:51:59Z",
+    "model_date": "0044-06-27",
+    "model_date_observed_at": "2026-12-01T23:50:16Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -27415,6 +27415,100 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed4_eam_ne16_nofire_1997_2025"
+      ]
+    }
+  },
+  {
+    "id": "@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all",
+    "task": "gfed5_eam_ne4_2026_provisional",
+    "name": "gfed5_eam_ne4_all_1997_2025",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
+    "task_about": "由 2026 年初的历史试验归档续跑。12 月海温、海冰及 ALL 火排放使用 2025 年同月代理值。",
+    "title": "E3SM ne4 · 2026 GFED5 ALL 试跑",
+    "description": "2026 年续跑，ALL 使用 GFED5.1NRT 月火排放及 12 月代理值。",
+    "compset": "F20TR",
+    "res": "ne4pg2_oQU480",
+    "group": "eam_ne4",
+    "role": "all",
+    "category": "work",
+    "period": {
+      "start": "2026-01-01",
+      "end": "2027-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "estimated_finish_at": "2026-12-02T00:20:58Z",
+    "model_date": "2026-05-03",
+    "model_date_observed_at": "2026-12-01T23:50:13Z",
+    "created_at": "2026-12-01T23:34:21Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all",
+      "preview": "python -m src.simulations reproduce @gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/gfed5_eam_ne4_2026_provisional/01/gfed5_eam_ne4_all_1997_2025/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed5_eam_ne4_2026_provisional/01/gfed5_eam_ne4_all_1997_2025"
+      ]
+    }
+  },
+  {
+    "id": "@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire",
+    "task": "gfed5_eam_ne4_2026_provisional",
+    "name": "gfed5_eam_ne4_nofire_1997_2025",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
+    "task_about": "由 2026 年初的历史试验归档续跑。12 月海温、海冰及 ALL 火排放使用 2025 年同月代理值。",
+    "title": "E3SM ne4 · 2026 GFED5 NoFIRE 试跑",
+    "description": "2026 年续跑，NoFIRE 关闭清单火源并使用共同的 SST、海冰和非火排放。",
+    "compset": "F20TR",
+    "res": "ne4pg2_oQU480",
+    "group": "eam_ne4",
+    "role": "nofire",
+    "category": "work",
+    "period": {
+      "start": "2026-01-01",
+      "end": "2027-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "estimated_finish_at": "2026-12-02T00:20:56Z",
+    "model_date": "2026-05-04",
+    "model_date_observed_at": "2026-12-01T23:50:18Z",
+    "created_at": "2026-12-01T23:34:19Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire",
+      "preview": "python -m src.simulations reproduce @gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/gfed5_eam_ne4_2026_provisional/01/gfed5_eam_ne4_nofire_1997_2025/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gfed5_eam_ne4_2026_provisional/01/gfed5_eam_ne4_nofire_1997_2025"
       ]
     }
   },
@@ -45609,9 +45703,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-05T22:05:40Z",
-    "model_date": "2002-08-19",
-    "model_date_observed_at": "2026-12-01T23:45:55Z",
+    "estimated_finish_at": "2026-12-05T22:44:16Z",
+    "model_date": "2002-08-24",
+    "model_date_observed_at": "2026-12-01T23:50:07Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -45653,9 +45747,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:45:51Z",
-    "model_date": "2011-11-30",
-    "model_date_observed_at": "2026-12-01T23:46:22Z",
+    "estimated_finish_at": "2026-12-02T17:47:03Z",
+    "model_date": "2011-12-16",
+    "model_date_observed_at": "2026-12-01T23:50:17Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},

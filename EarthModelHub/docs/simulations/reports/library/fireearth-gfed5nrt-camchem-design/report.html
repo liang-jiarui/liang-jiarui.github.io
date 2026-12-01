@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAM-chem · GFED5.1NRT 逐日 · 实验设计与分析 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Experiment protocol</p><article><h1>2026 年 7–9 月 GFED5 逐日火排放试验</h1>
+<p>这一份是只起转一个月的四个月试验。从 2025-06-01 起转一年之后的结果在 <a href="../../library/fireearth-gfed5nrt-camchem-one-year/report.html">spinup1year_分析.md</a>。</p>
+<p>两套自由大气积分，从 2026-06-01 走到 2026-10-01。6 月当作起转，分析只用 7 月 1 日到 9 月 30 日。差别只有火：ALL 读 GFED5.1NRT 逐日，NoFIRE 不读火。配置在 <code>config/cesm/experiment/liangjiarui/test/atm/20261022_gfed5nrt_202606_202609/</code>。</p>
+<ul>
+<li>ALL：<code>test_FCHIST_HCO_GFED5NRT_202606_202609_ALL</code>，作业 286221</li>
+<li>NoFIRE：<code>test_FCHIST_HCO_GFED5NRT_202606_202609_NoFIRE</code>，作业 286223</li>
+</ul>
+<p>可执行文件从一天的测试 <code>test_FCHIST_HCO_GFED5NRT_2026fire_2023_1d</code> 克隆，没有重编 CAM-chem。</p>
+<h2>实验设计</h2>
+<p>组件集是 <code>FCHIST_HCO</code>，CESM2.3 alpha17e。大气是 CAM6-chem，32 层，水平约 1.9°×2.5°（96×144）。FCHIST 不读 MERRA-2，气象自由发展。两套试验的天气因此会分开；这四个月里全球平均地面气温只差 0.04 K，地面气压差 0.005 hPa，局地云和辐射仍然可以不同。</p>
+<p>初始场是 <code>cami-mam3_0000-01-01_1.9x2.5_L32_c150407.nc</code>，不是一份已经转好的 2026 年化学重启。CO 的寿命是几周到几个月，6 月不够把它转到平衡。7–9 月的柱浓度还在爬。</p>
+<p>历史场 <code>nhtfrq = -24</code>，每天一份。化学和辐射在 <code>h1a</code>。文件名是平均窗的结束时刻，所以 <code>h1a.2026-07-02</code> 是 7 月 1 日的日平均，<code>h1a.2026-10-01</code> 是 9 月 30 日。合并后 6 月 1 日到 9 月 30 日共 122 天；分析丢掉前 30 天，留 92 天。</p>
+<p>每个试验 1 个节点、64 个 MPI 进程、无线程。积分墙钟时间取自 CaseStatus：ALL 从 2026-10-22 17:46 到 2026-10-23 01:18，<strong>7 小时 32 分</strong>；NoFIRE 从 17:46 到 01:13，<strong>7 小时 26 分</strong>。各约 480 核时。4 个月大约是 <strong>1.07 模拟年/天</strong>。</p>
+<p>辐射诊断和以前的 Xu 复现同一套：<code>_d1</code> 是基准，<code>_d2</code> 把 O3 置零，<code>_d3</code> 去掉气溶胶，<code>_d7</code> 去掉 mode4（初级碳）。闪电 NO 的产率系数是 5。</p>
+<h3>火</h3>
+<p>GFED4 扩展 111 关闭，QFED、GFAS、FINN、BB4CMIP 都不开。火写成 HEMCO 基础排放，时间标志 <code>C</code>，单位 kg m⁻² s⁻¹，年份范围 <code>2026/6-10</code>。源是 GFED5.1NRT Update 的逐日克/天，转成 HEMCO 后放在 <code>output/gfed5nrt/2026/hemco/</code>。</p>
+<p>读入的物种是 NO、CO、ALK4、ACET、MEK、ALD2、PRPE、C2H2、C2H4、C3H8、CH2O、C2H6、SO2、NH3、MTPA、BENZ、TOLU、XYLE、EOH、MOH，以及 BC→<code>bc_a4</code>、OC→<code>pom_a4</code>。OC 乘尺度 8931，系数 1.4，变成初级有机物质量。扩展 111 里的 POG、NAP、SOAP 没有写进这组基础排放。NoFIRE 的配置里没有这些 <code>GFED5_*</code> 行，其余排放与 ALL 相同。</p>
+<h3>其他排放和边界</h3>
+<p>模式时钟是 2026，清单自己的时间标志 <code>C</code> 会钳在该清单的最后一年。月、日仍用模式日期。</p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>清单范围</th>
+<th>2026 年实际用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CEDSv2 人为源，含船舶</td>
+<td>1750–2023，<code>C</code></td>
+<td>2023</td>
+</tr>
+<tr>
+<td>离线土壤 NO</td>
+<td>1980–2024，逐日，<code>C</code></td>
+<td>2024 年同月同日</td>
+</tr>
+<tr>
+<td>Yuan MODIS LAI</td>
+<td>2000–2020，<code>C</code></td>
+<td>2020</td>
+</tr>
+<tr>
+<td>NOAA GMD 地面 CH4</td>
+<td>1975–2022，<code>C</code></td>
+<td>2022</td>
+</tr>
+<tr>
+<td>飞机 AEIC2019</td>
+<td>2019 年月均，再按 1990–2019 的表缩放</td>
+<td>2019 清单，尺度用表的末端</td>
+</tr>
+<tr>
+<td>火山 SO2</td>
+<td>日表到 2021；没有日表时用去气气候态</td>
+<td>2026 用气候态，没有当年喷发</td>
+</tr>
+<tr>
+<td>卤代烃地面浓度</td>
+<td>CMIP6 到 2014，<code>C</code></td>
+<td>2014</td>
+</tr>
+<tr>
+<td>海温、海冰</td>
+<td>HadOIB，1850–2021，循环</td>
+<td>按 1850–2021 循环，不是 2026</td>
+</tr>
+<tr>
+<td>上边界</td>
+<td>CMIP6 SSP585，到 2500</td>
+<td>2026 的 SSP585</td>
+</tr>
+<tr>
+<td>太阳</td>
+<td>CMIP6，到 2300</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>平流层气溶胶</td>
+<td>文件到 2014，循环 2014</td>
+<td>2014</td>
+</tr>
+</tbody>
+</table>
+<p>HEMCO 的 MEGAN 扩展是关的。沙尘和海盐由 CAM 在线算。闪电 NO 也是在线的，不在 GFED 里。</p>
+<p>排放对比用清单本身：2000–2022 年是 GFED5.1 月文件，2023–2025 年是 GFED5.1NRT 再处理的月文件，2026 年 7–9 月是 NRT Update 逐日文件相加。7–9 月的大气诊断从合并后的逐日归档现算，不用已经写好的 6–9 月 zero_out 平均，那一份把起转月算进去了。</p>
+<p>诊断定义与 <code>analysis/paper_reproduce/20260925_reproduce_Xu_2026_Fire_RF_CESM</code> 相同：CO 柱用 <code>TMCO</code>，OH 从地面气压加权到 200 hPa，对流层 O3 用纬度气候对流层顶。那一次是 2023 年整年、气象向 MERRA-2 松弛。这一次是三个月的自由积分，数字不能当成那次年均值的复现。火贡献是 (ALL − NoFIRE) / ALL。排放距平是 2026 年 7–9 月减去 2000–2025 年同期平均。</p>
+<h2>排放</h2>
+<p>清单和模式对得上。GFED5.1NRT 逐日相加，7–9 月全球火的 CO 是 <strong>258.3 Tg</strong>。HEMCO 的 <code>HCO_CO</code> 在 ALL 与 NoFIRE 之间差 <strong>258.3 Tg</strong>。NO 是 8.00 Tg 对 7.99 Tg，BC 两边都是 0.933 Tg。OC 清单是 14.14 Tg，模式里的 <code>pom_a4</code> 差 19.80 Tg，等于清单乘 1.4。</p>
+<p>2000–2022 年用 GFED5.1 月文件。其中 2000 年是 1°，2001 年起是 0.25°，全球总和不受这个差别影响。2023–2025 年用 GFED5.1NRT 再处理月文件。2026 年用 NRT Update 逐日文件，92 天相加。2023 年 7 月的月文件等于该月逐日之和。2025 年的 NRT 回到 178 Tg，所以 2023–2024 的高值不全是换产品造成的。</p>
+<p><img src="figures/emis_co_jas_timeseries.png" alt="7–9 月全球火的 CO，2000–2026" loading="lazy" /></p>
+<p>2000–2025 年 7–9 月全球 CO 的平均是 <strong>211 ± 39 Tg</strong>。2026 年是 <strong>258 Tg</strong>，高 48 Tg，<strong>+23%</strong>，大约 +1.2 个标准差，在 27 年里排第 4。更高的三年是 2024（330 Tg）、2023（272 Tg）和 2019（262 Tg）。</p>
+<p>高出的部分几乎全在 8 月。</p>
+<table>
+<thead>
+<tr>
+<th>月</th>
+<th style="text-align:right">2000–2025</th>
+<th style="text-align:right">2026</th>
+<th style="text-align:right">距平</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月</td>
+<td style="text-align:right">67 ± 16</td>
+<td style="text-align:right">66.4</td>
+<td style="text-align:right">−1</td>
+</tr>
+<tr>
+<td>8 月</td>
+<td style="text-align:right">79 ± 18</td>
+<td style="text-align:right">117.9</td>
+<td style="text-align:right">+39</td>
+</tr>
+<tr>
+<td>9 月</td>
+<td style="text-align:right">65 ± 14</td>
+<td style="text-align:right">74.0</td>
+<td style="text-align:right">+9</td>
+</tr>
+<tr>
+<td>7–9 月</td>
+<td style="text-align:right">211 ± 39</td>
+<td style="text-align:right">258.3</td>
+<td style="text-align:right">+48</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/emis_co_month_profile.png" alt="7、8、9 月的全球火 CO" loading="lazy" /></p>
+<p>物种不是按同一个比例偏高。CO、OC、CH4、NH3 偏高，NOx 略低，BC 几乎就是平均。多出来的是北方森林和赤道亚洲，不是南美的那一类火。</p>
+<table>
+<thead>
+<tr>
+<th>物种</th>
+<th style="text-align:right">2000–2025</th>
+<th style="text-align:right">2026</th>
+<th style="text-align:right">距平</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO</td>
+<td style="text-align:right">210.8 ± 39.4</td>
+<td style="text-align:right">258.3</td>
+<td style="text-align:right">+23%</td>
+</tr>
+<tr>
+<td>OC</td>
+<td style="text-align:right">11.06 ± 2.04</td>
+<td style="text-align:right">14.14</td>
+<td style="text-align:right">+28%</td>
+</tr>
+<tr>
+<td>CH4</td>
+<td style="text-align:right">7.77 ± 1.72</td>
+<td style="text-align:right">10.21</td>
+<td style="text-align:right">+31%</td>
+</tr>
+<tr>
+<td>NH3</td>
+<td style="text-align:right">2.85 ± 0.58</td>
+<td style="text-align:right">3.87</td>
+<td style="text-align:right">+36%</td>
+</tr>
+<tr>
+<td>SO2</td>
+<td style="text-align:right">2.21 ± 0.23</td>
+<td style="text-align:right">2.42</td>
+<td style="text-align:right">+10%</td>
+</tr>
+<tr>
+<td>NOx</td>
+<td style="text-align:right">8.43 ± 0.80</td>
+<td style="text-align:right">8.00</td>
+<td style="text-align:right">−5%</td>
+</tr>
+<tr>
+<td>BC</td>
+<td style="text-align:right">0.926 ± 0.115</td>
+<td style="text-align:right">0.933</td>
+<td style="text-align:right">+0.7%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/emis_species_anomaly.png" alt="各物种 7–9 月排放距平" loading="lazy" /></p>
+<p>区域用 GFED 的 14 个基础区。下表是 7–9 月 CO，单位 Tg。2015 年赤道亚洲是这套记录里的最高值，和那一年的赤道亚洲火一致。</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align:right">2000–2025</th>
+<th style="text-align:right">2026</th>
+<th style="text-align:right">距平</th>
+<th style="text-align:right">名次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球</td>
+<td style="text-align:right">211 ± 39</td>
+<td style="text-align:right">258</td>
+<td style="text-align:right">+23%</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>南部非洲</td>
+<td style="text-align:right">81.2 ± 7.6</td>
+<td style="text-align:right">78.0</td>
+<td style="text-align:right">−4%</td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>亚洲北方</td>
+<td style="text-align:right">36.4 ± 21.9</td>
+<td style="text-align:right">67.0</td>
+<td style="text-align:right">+84%</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>赤道亚洲</td>
+<td style="text-align:right">15.8 ± 15.7</td>
+<td style="text-align:right">50.1</td>
+<td style="text-align:right">+217%</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>北美北方</td>
+<td style="text-align:right">18.3 ± 19.6</td>
+<td style="text-align:right">27.1</td>
+<td style="text-align:right">+48%</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>南美南部</td>
+<td style="text-align:right">44.5 ± 22.9</td>
+<td style="text-align:right">20.4</td>
+<td style="text-align:right">−54%</td>
+<td style="text-align:right">25</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/emis_co_regions.png" alt="各区 7–9 月 CO" loading="lazy" /></p>
+<p><img src="figures/emis_co_jas_maps.png" alt="CO 排放密度：气候态、2026、距平" loading="lazy" /></p>
+<p>气候态的高值在南部非洲、南美和北方森林。2026 年南部非洲还在，南美淡了，赤道亚洲和东南亚更连成一片。距平是南美整片偏负，亚洲北方和赤道亚洲偏正。</p>
+<h2>CO 柱</h2>
+<p>柱用 <code>TMCO</code>，单位 10¹⁷ molecules cm⁻²。7–9 月平均：ALL <strong>7.76</strong>，NoFIRE <strong>5.16</strong>，差 <strong>+2.60</strong>，全球火贡献 <strong>+33.5%</strong>。近地面 CO 是 63.4 ppb 对 29.6 ppb，贡献 +53%。</p>
+<p>这个百分数比 Xu 等（2026）的年贡献 +16±2% 大，也比 2023 年 CESM 整年的 +16.4% 大。分母还没转到平衡柱。NoFIRE 的全球柱从 7 月的 3.89 升到 9 月的 6.26，ALL 从 5.22 升到 10.13。绝对增量 +2.60×10¹⁷ 和 2023 年整年的 +2.05×10¹⁷ 同一量级。7 月排放就在气候态上，柱贡献已经有 +25%，那是背景太低，不是 7 月的火特别强。</p>
+<p><img src="figures/co_column_timeseries.png" alt="全球平均 CO 柱和逐日火 CO" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>月</th>
+<th style="text-align:right">ALL</th>
+<th style="text-align:right">NoFIRE</th>
+<th style="text-align:right">火贡献</th>
+<th style="text-align:right">火的 CO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月</td>
+<td style="text-align:right">5.22</td>
+<td style="text-align:right">3.89</td>
+<td style="text-align:right">+25%</td>
+<td style="text-align:right">66 Tg</td>
+</tr>
+<tr>
+<td>8 月</td>
+<td style="text-align:right">8.02</td>
+<td style="text-align:right">5.38</td>
+<td style="text-align:right">+33%</td>
+<td style="text-align:right">118 Tg</td>
+</tr>
+<tr>
+<td>9 月</td>
+<td style="text-align:right">10.13</td>
+<td style="text-align:right">6.26</td>
+<td style="text-align:right">+38%</td>
+<td style="text-align:right">74 Tg</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/co_column.png" alt="7–9 月平均 CO 柱" loading="lazy" /></p>
+<p>差值在中非、赤道亚洲和北方，并向热带大西洋延伸。</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align:right">ALL</th>
+<th style="text-align:right">NoFIRE</th>
+<th style="text-align:right">差</th>
+<th style="text-align:right">贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>南美亚马逊</td>
+<td style="text-align:right">10.0</td>
+<td style="text-align:right">6.2</td>
+<td style="text-align:right">+3.8</td>
+<td style="text-align:right">+38%</td>
+</tr>
+<tr>
+<td>中非</td>
+<td style="text-align:right">16.2</td>
+<td style="text-align:right">7.0</td>
+<td style="text-align:right">+9.2</td>
+<td style="text-align:right">+57%</td>
+</tr>
+<tr>
+<td>热带亚洲</td>
+<td style="text-align:right">14.2</td>
+<td style="text-align:right">6.5</td>
+<td style="text-align:right">+7.7</td>
+<td style="text-align:right">+54%</td>
+</tr>
+<tr>
+<td>50–70°N</td>
+<td style="text-align:right">12.7</td>
+<td style="text-align:right">5.5</td>
+<td style="text-align:right">+7.2</td>
+<td style="text-align:right">+56%</td>
+</tr>
+</tbody>
+</table>
+<p>中非排放接近气候态，柱贡献仍然最大，因为源就在框里、背景又低。南美排放只有气候态的一半，框里的柱贡献还有 +38%，同样受低背景放大。</p>
+<h2>OH</h2>
+<p>OH 从地面气压加权到 200 hPa，单位 10⁵ molecules cm⁻³。7–9 月平均：ALL <strong>15.65</strong>，NoFIRE <strong>16.19</strong>，全球 <strong>−3.4%</strong>。</p>
+<p><img src="figures/oh_trop.png" alt="对流层 OH" loading="lazy" /></p>
+<p>空间型和 Xu 等的图 1 同一方向。中非、赤道亚洲、澳大利亚是正贡献，海洋和北半球远程是负贡献。源区的 NOx 抬高 OH，远程的 CO 消耗 OH。−3.4% 落在论文的 −3.7±1.7% 里。绝对值 15.7 高于论文的 11.1，也高于 Zhao 等（2019）的 8.7–12.8。7–9 月日照比年均值高，而且柱还没转完。逐月贡献是 7 月 −3.2%、8 月 −2.9%、9 月 −4.3%。</p>
+<h2>O3、AOD 和辐射</h2>
+<p>对流层 O3 用纬度气候对流层顶（赤道 100 hPa，极地 300 hPa）。60°S–60°N：ALL <strong>23.1 DU</strong>，NoFIRE <strong>22.1 DU</strong>，差 <strong>+1.0 DU</strong>，贡献 <strong>+4.5%</strong>。绝对柱低于论文的约 30 DU 和 2023 年 CESM 的 35 DU，是短起转留下的。</p>
+<p><img src="figures/o3_trop.png" alt="对流层 O3" loading="lazy" /></p>
+<p>550 nm AOD：ALL <strong>0.143</strong>，NoFIRE <strong>0.131</strong>，贡献 <strong>+8.9%</strong>。BC 的 AOD 从 0.0015 到 0.0033（+54%），POM 从 0.0011 到 0.0085（+87%）。有机物占 AOD 增量的大部分，和 OC 排放偏高、BC 接近平均一致。</p>
+<p><img src="figures/aod.png" alt="AOD" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>论文，1997–2022</th>
+<th>CESM 2023 整年</th>
+<th>本次 7–9 月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>火的 CO</td>
+<td>530±74 Tg yr⁻¹</td>
+<td>511 Tg yr⁻¹</td>
+<td>258 Tg / 92 天；同期 211±39</td>
+</tr>
+<tr>
+<td>CO 柱火贡献</td>
+<td>+16±2%</td>
+<td>+16.4%</td>
+<td>+33.5%；增量 +2.60×10¹⁷</td>
+</tr>
+<tr>
+<td>OH 变化</td>
+<td>−3.7±1.7%</td>
+<td>−1.1%</td>
+<td>−3.4%</td>
+</tr>
+<tr>
+<td>O3 柱火贡献</td>
+<td>+6±1%</td>
+<td>+3.8%</td>
+<td>+4.5%</td>
+</tr>
+<tr>
+<td>AOD 火贡献</td>
+<td>+7±2%</td>
+<td>+4.9%</td>
+<td>+8.9%</td>
+</tr>
+<tr>
+<td>O3 净辐射，大气顶</td>
+<td>+0.05±0.04 W m⁻²</td>
+<td>+0.034</td>
+<td>+0.033</td>
+</tr>
+<tr>
+<td>气溶胶间接效应，大气顶</td>
+<td>−0.4±0.3 W m⁻²</td>
+<td>−0.31</td>
+<td>−1.11</td>
+</tr>
+</tbody>
+</table>
+<p>O3 的辐射是同一套大气里「有 O3」减「O3 置零」，再做 ALL−NoFIRE。短波 +0.037 W m⁻²，长波 −0.004，净 +0.033，和 2023 年 CESM 的 +0.034 一样。间接效应 −1.11 W m⁻² 比论文的 −0.4±0.3 更负。两套自由积分不共享天气，这块不能当成火的间接效应。晴空直接效应 −0.26 W m⁻²，全天直接效应 +0.10 W m⁻²。</p>
+<h2>小结</h2>
+<p>2026 年 7–9 月的火 CO 比 2000–2025 同期高约四分之一，高在 8 月。南部非洲正常，南美南部偏弱，亚洲北方和赤道亚洲偏强。CO、OC、CH4、NH3 一起偏高，NOx 略低。模式读进的火和清单一致。两套积分各约 7.5 小时、480 核时。</p>
+<p>大气里，火抬高 CO 柱、O3 柱和 AOD，压低全球 OH。OH 的源区正、远程负，和全年试验是同一个分布。CO 柱的百分贡献比全年试验大，因为 6 月起转没有把背景转完；绝对增量和 2023 年整年的 +2×10¹⁷ molecules cm⁻² 同一量级。</p>
+</article></main></body></html>

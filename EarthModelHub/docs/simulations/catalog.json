@@ -18036,7 +18036,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:37:33Z",
+    "estimated_finish_at": "2026-12-02T04:42:21Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18081,7 +18081,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:36:42Z",
+    "estimated_finish_at": "2026-12-02T04:44:06Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18173,7 +18173,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:40:07Z",
+    "estimated_finish_at": "2026-12-07T14:00:40Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18913,7 +18913,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T03:30:20Z",
+    "estimated_finish_at": "2026-12-09T03:24:07Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19720,7 +19720,7 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E03 · FCHIST_HCO",
+    "title": "E03 · CAM-chem · GFED5.1NRT 逐日 · ALL · 1 个月起转",
     "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_202606_202609_ALL。组 test/atm/20261022_gfed5nrt_202606_202609。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2026-06-01 至 2026-10-01（终点不含）。每段 4 个月，RESUBMIT 0，合计 4 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
     "compset": "FCHIST_HCO",
     "res": "f19_f19_mg17",
@@ -19739,6 +19739,16 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CAM-chem · GFED5.1NRT 逐日 · 一个月起转报告",
+        "path": "reports/library/fireearth-gfed5nrt-camchem-one-month/report.html"
+      },
+      {
+        "label": "CAM-chem · GFED5.1NRT 逐日 · 实验设计与分析",
+        "path": "reports/library/fireearth-gfed5nrt-camchem-design/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e03_test_GFED5NRT_202606_202609_ALL_FCHIST_HCO_f19_f19_mg17_202606-202609",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e03_test_GFED5NRT_202606_202609_ALL_FCHIST_HCO_f19_f19_mg17_202606-202609 --dry-run"
@@ -19760,7 +19770,7 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E04 · FCHIST_HCO",
+    "title": "E04 · CAM-chem · GFED5.1NRT 逐日 · NoFIRE · 1 个月起转",
     "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_202606_202609_NoFIRE。组 test/atm/20261022_gfed5nrt_202606_202609。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2026-06-01 至 2026-10-01（终点不含）。每段 4 个月，RESUBMIT 0，合计 4 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
     "compset": "FCHIST_HCO",
     "res": "f19_f19_mg17",
@@ -19779,6 +19789,16 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CAM-chem · GFED5.1NRT 逐日 · 一个月起转报告",
+        "path": "reports/library/fireearth-gfed5nrt-camchem-one-month/report.html"
+      },
+      {
+        "label": "CAM-chem · GFED5.1NRT 逐日 · 实验设计与分析",
+        "path": "reports/library/fireearth-gfed5nrt-camchem-design/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e04_test_GFED5NRT_202606_202609_NoFIRE_FCHIST_HCO_f19_f19_mg17_202606-202609",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e04_test_GFED5NRT_202606_202609_NoFIRE_FCHIST_HCO_f19_f19_mg17_202606-202609 --dry-run"
@@ -19800,7 +19820,7 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E05 · FCHIST_HCO",
+    "title": "E05 · CAM-chem · GFED5.1NRT 逐日 · ALL · 1 年起转",
     "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_ALL。组 test/atm/20261023_gfed5nrt_spinup1year。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2025-06-01 至 2026-10-01（终点不含）。每段 16 个月，RESUBMIT 0，合计 16 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
     "compset": "FCHIST_HCO",
     "res": "f19_f19_mg17",
@@ -19819,6 +19839,12 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CAM-chem · GFED5.1NRT 逐日 · 一年起转分析",
+        "path": "reports/library/fireearth-gfed5nrt-camchem-one-year/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e05_test_GFED5NRT_spinup1year_20261023_ALL_FCHIST_HCO_f19_f19_mg17_202506-202609",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e05_test_GFED5NRT_spinup1year_20261023_ALL_FCHIST_HCO_f19_f19_mg17_202506-202609 --dry-run"
@@ -19840,7 +19866,7 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E06 · FCHIST_HCO",
+    "title": "E06 · CAM-chem · GFED5.1NRT 逐日 · NoFIRE · 1 年起转",
     "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_NoFIRE。组 test/atm/20261023_gfed5nrt_spinup1year。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2025-06-01 至 2026-10-01（终点不含）。每段 16 个月，RESUBMIT 0，合计 16 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
     "compset": "FCHIST_HCO",
     "res": "f19_f19_mg17",
@@ -19859,6 +19885,12 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CAM-chem · GFED5.1NRT 逐日 · 一年起转分析",
+        "path": "reports/library/fireearth-gfed5nrt-camchem-one-year/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e06_test_GFED5NRT_spinup1year_20261023_NoFIRE_FCHIST_HCO_f19_f19_mg17_202506-202609",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e06_test_GFED5NRT_spinup1year_20261023_NoFIRE_FCHIST_HCO_f19_f19_mg17_202506-202609 --dry-run"
@@ -28875,7 +28907,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-01T10:00:40Z",
+    "estimated_finish_at": "2026-12-01T10:00:48Z",
     "created_at": "2026-11-22T05:51:46Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -45567,7 +45599,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T23:41:24Z",
+    "estimated_finish_at": "2026-12-07T11:52:33Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -45609,7 +45641,7 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:50:18Z",
+    "estimated_finish_at": "2026-12-02T17:52:35Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},

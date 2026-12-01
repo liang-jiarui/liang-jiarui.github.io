@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAM-chem · GFED5.1NRT 逐日 · 一年起转分析 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>一年起转后的 GFED5 逐日试验</h1>
+<p>两套自由大气积分，从 2025-06-01 走到 2026-10-01，共 487 天。前 12 个月是起转，分析窗口仍是 2026-07-01 到 2026-09-30。差别只有火：ALL 读 GFED5.1NRT 逐日，NoFIRE 不读火。配置在 <code>config/cesm/experiment/liangjiarui/test/atm/20261023_gfed5nrt_spinup1year/</code>。</p>
+<ul>
+<li>ALL：<code>test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_ALL</code>，作业 286262</li>
+<li>NoFIRE：<code>test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_NoFIRE</code>，作业 286264</li>
+</ul>
+<p>组件集、网格、排放清单和一个月起转的那对试验相同，见 <a href="../../library/fireearth-gfed5nrt-camchem-design/report.html">实验设计与分析.md</a>。初始场仍是 1 月的 MAM3 冷启动。这一次把冷启动放在分析窗口之前 12 个月。ALL 单独编译进自己的 <code>bld</code>，NoFIRE 共用这份可执行文件。每个作业 2 个节点、64 个 MPI 进程。墙钟时间取自 CaseStatus：ALL 从 2026-10-23 11:24 到 2026-10-25 07:47，<strong>44 小时 24 分</strong>；NoFIRE 从 11:24 到 07:34，<strong>44 小时 10 分</strong>。各约 2800 核时，大约 <strong>0.72 模拟年/天</strong>。</p>
+<p>GFED 逐日文件覆盖 2025-06-01 到 2026-10-01。2025-11-29 的源文件损坏，用前后两天的平均填上；模式里这一天的火源 CO 是 0.59 Tg，介于 28 日的 0.66 Tg 和 30 日的 0.52 Tg 之间。</p>
+<p>合并档案在 <code>output/v20260919/cesm/archive/</code>，时段 <code>202506_202609</code>（487 天）和 <code>202607_202609</code>（92 天）。7–9 月的 zero-out 在 <code>output/v20260919/cesm/zero_out/test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_ALL/netcdf/</code>，<code>nofire.202607_202609_{delta,reference,perturbation}.nc</code>。下面的数是档案上的面积加权平均，火的贡献是 (ALL − NoFIRE) / ALL。92 天的排放总量不按年折算。</p>
+<h2>1. 完整 16 个月</h2>
+<p>NoFIRE 的 CO 柱在 2026 年初已经离开冷启动。2025-06-01 全球平均只有 0.03×10¹⁷ molecules cm⁻²，2025-09-30 到 6.59，2026-01-01 到 7.91。此后跟着季节走：2026 年 1–2 月月均 8.0–8.1，5–6 月降到 7.5–7.6，7–9 月停在 7.60、7.78、7.83。分析窗口里 NoFIRE 从 7 月 1 日的 7.51 升到 9 月 30 日的 7.85，92 天只增加 0.34。只起转一个月的那次试验，7 月 NoFIRE 月均还是 3.89，9 月底到 6.56。</p>
+<p>2026 年 1–6 月，火对全球 CO 柱的贡献是 13%–15%。这和 Xu 等 2026 的全年贡献 +16% 同一量级。灰色阴影里的 7–9 月才升到约 30%，因为那是火季，而且 2026 年 8 月的排放偏高。</p>
+<p>对流层 OH（地面到 200 hPa）从 2025 年 6 月的 19.8×10⁵ molecules cm⁻³ 降到 2026 年 1 月的 12.3，之后是夏季升高、秋季回落。对流层臭氧从 2025 年 6 月的 8 DU 升到 2026 年 1 月的 26 DU、6 月的 29 DU；7、8、9 月 NoFIRE 是 29.7、30.2、30.2 DU，和 Xu 的全年约 30 DU 对齐。AOD 在非火季经常换号，两套自由积分的沙尘和海盐并不共享同一套天气。</p>
+<p><img src="figures/spinup1year/co_column_full.png" alt="全球 CO 柱，2025-06 到 2026-09。灰线是火源 CO，右轴。阴影是 2026 年 7–9 月。" loading="lazy" /></p>
+<p><img src="figures/spinup1year/monthly_full.png" alt="月平均。阴影是 2026 年 7–9 月。" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>月</th>
+<th style="text-align:right">NoFIRE CO</th>
+<th style="text-align:right">火的贡献</th>
+<th style="text-align:right">NoFIRE OH</th>
+<th style="text-align:right">NoFIRE O₃</th>
+<th style="text-align:right">火源 CO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-06</td>
+<td style="text-align:right">1.48</td>
+<td style="text-align:right">24%</td>
+<td style="text-align:right">19.8</td>
+<td style="text-align:right">8.1</td>
+<td style="text-align:right">35</td>
+</tr>
+<tr>
+<td>2025-09</td>
+<td style="text-align:right">6.26</td>
+<td style="text-align:right">26%</td>
+<td style="text-align:right">14.7</td>
+<td style="text-align:right">24.4</td>
+<td style="text-align:right">45</td>
+</tr>
+<tr>
+<td>2026-01</td>
+<td style="text-align:right">8.02</td>
+<td style="text-align:right">14%</td>
+<td style="text-align:right">12.3</td>
+<td style="text-align:right">26.0</td>
+<td style="text-align:right">30</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td style="text-align:right">7.48</td>
+<td style="text-align:right">13%</td>
+<td style="text-align:right">14.3</td>
+<td style="text-align:right">29.2</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td>2026-07</td>
+<td style="text-align:right">7.60</td>
+<td style="text-align:right">21%</td>
+<td style="text-align:right">14.5</td>
+<td style="text-align:right">29.7</td>
+<td style="text-align:right">66</td>
+</tr>
+<tr>
+<td>2026-08</td>
+<td style="text-align:right">7.78</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">14.0</td>
+<td style="text-align:right">30.2</td>
+<td style="text-align:right">118</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td style="text-align:right">7.83</td>
+<td style="text-align:right">37%</td>
+<td style="text-align:right">13.3</td>
+<td style="text-align:right">30.2</td>
+<td style="text-align:right">74</td>
+</tr>
+</tbody>
+</table>
+<p>CO 柱单位 10¹⁷ molecules cm⁻²，OH 是 10⁵ molecules cm⁻³，臭氧是 60°S–60°N 的 DU，火源 CO 是 Tg。2025 年 6 月和 9 月仍在爬升，不拿来和 2026 年 7–9 月比百分比。</p>
+<h2>2. 2026 年 7–9 月</h2>
+<h3>排放</h3>
+<p>HEMCO 读到的火和清单一致，也和只起转一个月的那次积分一致。7–9 月火源 CO <strong>258.30 Tg</strong>（清单 258.28 Tg），NO 8.00 Tg，BC 0.933 Tg，<code>pom_a4</code> 19.80 Tg（OC 14.14 Tg × 1.4）。7、8、9 月的火源 CO 是 66.4、118.0、73.9 Tg。相对 2000–2025 年 7–9 月平均，2026 年 CO 高 22.5%，8 月单月 117.9 Tg，气候态是 78.7±17.9 Tg。分区仍是北方亚洲、赤道亚洲和北方北美偏高，南部非洲和南美偏低。排放图沿用清单诊断，不随起转改变：</p>
+<p><img src="figures/emis_co_jas_timeseries.png" alt="2026 年 7–9 月火源 CO 相对 2000–2025" loading="lazy" /></p>
+<p><img src="figures/emis_co_month_profile.png" alt="月变化" loading="lazy" /></p>
+<p><img src="figures/emis_species_anomaly.png" alt="物种异常" loading="lazy" /></p>
+<p><img src="figures/emis_co_regions.png" alt="分区" loading="lazy" /></p>
+<h3>化学</h3>
+<p>背景抬上来之后，7–9 月平均是：</p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align:right">ALL</th>
+<th style="text-align:right">NoFIRE</th>
+<th style="text-align:right">差</th>
+<th style="text-align:right">贡献</th>
+<th style="text-align:right">只起转 1 个月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO 柱，10¹⁷ cm⁻²</td>
+<td style="text-align:right">11.03</td>
+<td style="text-align:right">7.74</td>
+<td style="text-align:right">+3.29</td>
+<td style="text-align:right"><strong>+29.9%</strong></td>
+<td style="text-align:right">7.76 / 5.16，+33.5%</td>
+</tr>
+<tr>
+<td>地面 CO，ppb</td>
+<td style="text-align:right">80.7</td>
+<td style="text-align:right">44.4</td>
+<td style="text-align:right">+36.3</td>
+<td style="text-align:right">+45.0%</td>
+<td style="text-align:right">63.4 / 29.6，+53%</td>
+</tr>
+<tr>
+<td>对流层 OH，10⁵ cm⁻³</td>
+<td style="text-align:right">13.42</td>
+<td style="text-align:right">13.93</td>
+<td style="text-align:right">−0.50</td>
+<td style="text-align:right"><strong>−3.75%</strong></td>
+<td style="text-align:right">15.65 / 16.19，−3.4%</td>
+</tr>
+<tr>
+<td>对流层 O₃，DU，60°S–60°N</td>
+<td style="text-align:right">31.76</td>
+<td style="text-align:right">30.02</td>
+<td style="text-align:right">+1.74</td>
+<td style="text-align:right"><strong>+5.5%</strong></td>
+<td style="text-align:right">23.12 / 22.08，+4.5%</td>
+</tr>
+<tr>
+<td>AOD 550 nm</td>
+<td style="text-align:right">0.134</td>
+<td style="text-align:right">0.118</td>
+<td style="text-align:right">+0.017</td>
+<td style="text-align:right">+12.3%</td>
+<td style="text-align:right">0.143 / 0.131，+8.9%</td>
+</tr>
+<tr>
+<td>AODBC</td>
+<td style="text-align:right">0.00345</td>
+<td style="text-align:right">0.00158</td>
+<td style="text-align:right">+0.00187</td>
+<td style="text-align:right">+54%</td>
+<td style="text-align:right">+54%</td>
+</tr>
+<tr>
+<td>AODPOM</td>
+<td style="text-align:right">0.00897</td>
+<td style="text-align:right">0.00112</td>
+<td style="text-align:right">+0.00785</td>
+<td style="text-align:right">+88%</td>
+<td style="text-align:right">+87%</td>
+</tr>
+</tbody>
+</table>
+<p>CO 的绝对增量从 +2.60 变成 +3.29×10¹⁷ cm⁻²。一个月起转结束时，火的柱增量还没有积累完。百分比从 +33.5% 降到 +29.9%，降幅不大，因为分母和分子一起升高了。29.9% 高于 Xu 的全年 +16%：全年平均把低火季算了进去，而这一窗口是火季。本试验自己的 2026 年 1–6 月就是 13%–15%。</p>
+<p>OH 的 −3.8% 和 Xu 的全年 −3.7% 一致。绝对浓度从上次的 16.2×10⁵ 降到 13.9×10⁵，上次的 OH 还停在冷启动后的高值。臭氧从上次的 22 DU 升到 30 DU，贡献 +5.5%，Xu 的全年是大约 +6%、30 DU。AOD 的 +12% 高于全年的 +7%，同样是因为 7–9 月、尤其 8 月的烟羽。BC 和 POM 的光学厚度几乎都来自火，百分比和上次一样。</p>
+<p>逐月：</p>
+<table>
+<thead>
+<tr>
+<th>月</th>
+<th style="text-align:right">火源 CO</th>
+<th style="text-align:right">CO 柱 ALL / NoFIRE</th>
+<th style="text-align:right">贡献</th>
+<th style="text-align:right">OH</th>
+<th style="text-align:right">O₃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月</td>
+<td style="text-align:right">66.4 Tg</td>
+<td style="text-align:right">9.58 / 7.60</td>
+<td style="text-align:right">+21%</td>
+<td style="text-align:right">−1.7%</td>
+<td style="text-align:right">+4.0%</td>
+</tr>
+<tr>
+<td>8 月</td>
+<td style="text-align:right">118.0 Tg</td>
+<td style="text-align:right">11.09 / 7.78</td>
+<td style="text-align:right">+30%</td>
+<td style="text-align:right">−3.8%</td>
+<td style="text-align:right">+5.0%</td>
+</tr>
+<tr>
+<td>9 月</td>
+<td style="text-align:right">73.9 Tg</td>
+<td style="text-align:right">12.47 / 7.83</td>
+<td style="text-align:right">+37%</td>
+<td style="text-align:right">−6.2%</td>
+<td style="text-align:right">+7.4%</td>
+</tr>
+</tbody>
+</table>
+<p>9 月的百分比最高，是 8 月那一股 CO 还留在柱里。NoFIRE 的柱浓度这 3 个月只从 7.60 到 7.83。上次试验的 9 月百分比也高，但当时 NoFIRE 自己还在以每个月 1×10¹⁷ 以上的速度往上爬。</p>
+<p>四个区域的 CO 柱（10¹⁷ molecules cm⁻²）：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align:right">ALL</th>
+<th style="text-align:right">NoFIRE</th>
+<th style="text-align:right">贡献</th>
+<th style="text-align:right">只起转 1 个月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>南美亚马逊，20°S–0°，70°W–50°W</td>
+<td style="text-align:right">12.6</td>
+<td style="text-align:right">8.4</td>
+<td style="text-align:right">+33%</td>
+<td style="text-align:right">+38%</td>
+</tr>
+<tr>
+<td>中非，10°S–10°N，15°E–35°E</td>
+<td style="text-align:right">20.4</td>
+<td style="text-align:right">9.2</td>
+<td style="text-align:right">+55%</td>
+<td style="text-align:right">+57%</td>
+</tr>
+<tr>
+<td>热带亚洲，10°S–10°N，95°E–115°E</td>
+<td style="text-align:right">16.3</td>
+<td style="text-align:right">8.6</td>
+<td style="text-align:right">+47%</td>
+<td style="text-align:right">+54%</td>
+</tr>
+<tr>
+<td>50°N–70°N</td>
+<td style="text-align:right">16.6</td>
+<td style="text-align:right">8.0</td>
+<td style="text-align:right">+52%</td>
+<td style="text-align:right">+56%</td>
+</tr>
+</tbody>
+</table>
+<p>中非和北方森林的绝对增量最大。贡献的空间分布和排放异常一致：赤道亚洲、中非和北方森林高，南美偏低。</p>
+<p><img src="figures/spinup1year/co_column_timeseries.png" alt="CO 柱，2026-07-01 至 09-30" loading="lazy" /></p>
+<p><img src="figures/spinup1year/co_column.png" alt="CO 柱平均" loading="lazy" /></p>
+<p><img src="figures/spinup1year/oh_trop.png" alt="对流层 OH" loading="lazy" /></p>
+<p><img src="figures/spinup1year/o3_trop.png" alt="对流层臭氧" loading="lazy" /></p>
+<p><img src="figures/spinup1year/aod.png" alt="550 nm AOD" loading="lazy" /></p>
+<p>zero-out 的逐日综合图在 <code>output/v20260919/cesm/zero_out/test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_ALL/plots/global/</code>，这一窗口画了 <code>TMCO</code>、<code>CO_SRF</code>、<code>AODVIS</code>、<code>AODBC</code>、<code>AODPOM</code> 和 <code>HCO_CO</code>。</p>
+<h2>结论</h2>
+<p>一年起转把 CO 背景从冷启动送到了季节循环上。2026 年 7–9 月，火使全球 CO 柱增加 3.29×10¹⁷ molecules cm⁻²，占 ALL 的 29.9%；OH 降低 3.8%；60°S–60°N 对流层臭氧增加 1.7 DU（+5.5%）；AOD 增加 0.017（+12%）。低火季的 CO 贡献大约 14%，和已有的全年估计相符。7–9 月更高，是 2026 年火季、尤其 8 月，而不是背景还没转完。</p>
+</article></main></body></html>

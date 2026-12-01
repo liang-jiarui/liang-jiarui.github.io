@@ -79,6 +79,15 @@
     .view-switch button{padding:4px 9px;border:0;border-radius:5px;background:transparent;font-weight:650}
     .view-switch button:hover{background:var(--head)}
     .view-switch button[aria-pressed="true"]{background:var(--selected);color:var(--accent)}
+    .report-notices{display:grid;gap:4px;max-height:min(32vh,280px);overflow:auto}
+    .report-notices:empty{display:none}
+    .report-notice-row{display:flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#f7faf7}
+    .report-notice-open{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 2px;color:var(--ink);text-decoration:none}
+    .report-notice-open:hover strong{text-decoration:underline}
+    .report-notice-open strong{overflow-wrap:anywhere}
+    .report-notice-status{padding:1px 6px;border-radius:5px;background:#e1f1e8;color:#245642;font-size:11px;font-weight:650}
+    .report-notice-row time{color:var(--muted);font-size:12px;white-space:nowrap}
+    .report-notice-row .ghost{padding:4px 8px;font-size:12px}
 
     .tablewrap{flex:1;min-height:0;overflow:auto}
     table{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;table-layout:fixed}
@@ -328,6 +337,7 @@
               <button type="button" data-report-view="cards" aria-controls="reports" aria-pressed="false">Cards</button>
             </div>
           </div>
+          <div class="report-notices" id="report-notices" aria-label="New report notifications" aria-live="polite"></div>
           <output id="scope" class="scope-text" aria-live="polite"></output>
         </div>
         <div class="tablewrap" id="report-table" role="region" aria-label="Report table" tabindex="0">
@@ -723,6 +733,98 @@
     if (button) openCases(button.closest('.report-card'));
   });
   filterReports();
+  </script>
+  <script type="application/json" id="report-notice-data">[{"path": "library/fireearth-gfed5nrt-camchem-design/report.html", "title": "CAM-chem · GFED5.1NRT 逐日 · 实验设计与分析", "published_at": "2026-12-01T07:35:26+00:00"}, {"path": "library/fireearth-gfed5nrt-camchem-one-month/report.html", "title": "CAM-chem · GFED5.1NRT 逐日 · 一个月起转报告", "published_at": "2026-12-01T07:35:26+00:00"}, {"path": "library/fireearth-gfed5nrt-camchem-one-year/report.html", "title": "CAM-chem · GFED5.1NRT 逐日 · 一年起转分析", "published_at": "2026-12-01T07:35:26+00:00"}, {"path": "library/fireearth-land-spinup/report.html", "title": "FireEarth · Land Spinup", "published_at": "2026-12-01T07:35:26+00:00"}, {"path": "library/fireearth-land-transient/report.html", "title": "FireEarth · Land Transient", "published_at": "2026-12-01T07:35:26+00:00"}]</script>
+  <script id="report-notice-script">
+  const noticePanel = document.getElementById('report-notices');
+  const reportNoticeStorage = 'emh-report-notice-v1:' + new URL('report-notices.json', location.href).pathname + ':';
+  const reportNotices = new Map();
+  const dismissedReports = new Set();
+  const reportNoticeTime = new Intl.DateTimeFormat('sv-SE', {
+    timeZone:'Asia/Shanghai', dateStyle:'short', timeStyle:'short',
+  });
+  let pollingReportNotices = false;
+
+  function rememberReportNotice(notice) {
+    if (!notice || typeof notice.path !== 'string' || !/^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:html|pdf)$/.test(notice.path) ||
+        typeof notice.title !== 'string' || typeof notice.published_at !== 'string') return false;
+    const {path, title, published_at} = notice;
+    const time = Date.parse(published_at);
+    if (!Number.isFinite(time) || dismissedReports.has(path)) return false;
+    const key = reportNoticeStorage + path;
+    const previous = reportNotices.get(path);
+    if (previous?.title === title && previous.time === time) return false;
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'dismissed') return false;
+      const record = JSON.stringify({path, title, published_at});
+      if (saved !== record) localStorage.setItem(key, record);
+    } catch (error) {}
+    reportNotices.set(path, {title, time});
+    return true;
+  }
+
+  function paintReportNotices() {
+    const escape = value => value.replace(/[&<>"]/g, character => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;',
+    })[character]);
+    const pending = [...reportNotices].sort(([a, first], [b, second]) =>
+      second.time - first.time || a.localeCompare(b));
+    noticePanel.innerHTML = pending.map(([path, {title, time}]) => {
+      const name = escape(title);
+      return `<div class="report-notice-row"><a class="report-notice-open" href="${path}"><span class="report-notice-status">New report</span><strong>${name}</strong><time datetime="${new Date(time).toISOString()}">${reportNoticeTime.format(time)} UTC+8</time></a><button type="button" class="ghost" data-dismiss-report="${path}" aria-label="Dismiss notification for ${name}">Dismiss</button></div>`;
+    }).join('');
+  }
+
+  async function refreshReportNotices() {
+    if (document.hidden || pollingReportNotices) return;
+    pollingReportNotices = true;
+    try {
+      const response = await fetch('report-notices.json', {cache:'no-cache'});
+      if (!response.ok) return;
+      const snapshot = await response.json();
+      if (!Array.isArray(snapshot)) return;
+      let changed = false;
+      for (const notice of snapshot) if (rememberReportNotice(notice)) changed = true;
+      if (changed) paintReportNotices();
+    } catch (error) {
+      // Keep the displayed notices if the next snapshot is unavailable.
+    } finally {
+      pollingReportNotices = false;
+    }
+  }
+
+  try {
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith(reportNoticeStorage)) continue;
+      const saved = localStorage.getItem(key);
+      if (saved !== 'dismissed') rememberReportNotice(JSON.parse(saved));
+    }
+  } catch (error) {}
+  JSON.parse(document.getElementById('report-notice-data').textContent).forEach(rememberReportNotice);
+  paintReportNotices();
+
+  noticePanel.addEventListener('click', event => {
+    const button = event.target.closest('[data-dismiss-report]');
+    if (!button) return;
+    const path = button.dataset.dismissReport;
+    dismissedReports.add(path);
+    reportNotices.delete(path);
+    try { localStorage.setItem(reportNoticeStorage + path, 'dismissed'); } catch (error) {}
+    paintReportNotices();
+    (noticePanel.querySelector('[data-dismiss-report]') || document.getElementById('search')).focus();
+  });
+  window.addEventListener('storage', event => {
+    if (!event.key?.startsWith(reportNoticeStorage) || event.newValue !== 'dismissed') return;
+    const path = event.key.slice(reportNoticeStorage.length);
+    dismissedReports.add(path);
+    if (reportNotices.delete(path)) paintReportNotices();
+  });
+  if (/^https?:$/.test(location.protocol)) {
+    window.addEventListener('focus', refreshReportNotices);
+    setInterval(refreshReportNotices, 300000);
+  }
   </script>
 </body>
 </html>

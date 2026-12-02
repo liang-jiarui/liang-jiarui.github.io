@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T00:40:43Z",
+  "updated_at": "2026-12-02T01:00:55Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -2288,6 +2288,358 @@
         "simulation"
       ],
       "description": "amd64_20261117"
+    },
+    {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-CH4",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-CH4",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4",
+        "AerChemMIP · EAM ne4",
+        "E3SM_v3_0_2",
+        "F1850",
+        "aerchemmip_timeslice",
+        "c6_ne4_aerchem_ch4",
+        "cmip6_aerchemmip_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "simulation"
+      ],
+      "description": "仅把甲烷改为 CMIP6 input4MIPs 的 2014 值 1831.471 ppb。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-NTCF",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-NTCF",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
+        "AerChemMIP · EAM ne4",
+        "E3SM_v3_0_2",
+        "F1850",
+        "aerchemmip_timeslice",
+        "c6_ne4_aerchem_ntcf",
+        "cmip6_aerchemmip_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "simulation"
+      ],
+      "description": "仅把规定的气溶胶及臭氧前体排放换为 2014，其余强迫匹配对照。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-control",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+        "AerChemMIP · EAM ne4",
+        "E3SM_v3_0_2",
+        "F1850",
+        "aerchemmip_timeslice",
+        "c6_ne4_aerchem_control",
+        "cmip6_aerchemmip_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "simulation"
+      ],
+      "description": "1850 固定强迫对照，编译使用 F1850 库存下边界。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · CDRMIP · 1pctCO2",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
+      "keywords": [
+        "0001-01-01",
+        "0151-01-01",
+        "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+        "CDRMIP · EAM ne4",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "c6_ne4_1pctCO2",
+        "cdr_reversibility",
+        "cmip6_cdrmip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "simulation"
+      ],
+      "description": "从 piControl 状态初始化并重置为模式年 1。CO₂ 每年增加 1%，到 4× 后封顶以便在 0141-01-01 分支。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · CDRMIP · 1pctCO2-cdr",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2-cdr",
+      "keywords": [
+        "0141-01-01",
+        "0341-01-01",
+        "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr",
+        "CDRMIP · EAM ne4",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "c6_ne4_1pctCO2_cdr",
+        "cdr_reversibility",
+        "cmip6_cdrmip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "simulation"
+      ],
+      "description": "从四倍 CO₂ 处分支，CO₂ 每年下降 1%，到 284.317 ppm 后保持，分支后积分 200 年。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · CDRMIP · piControl",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
+      "keywords": [
+        "0001-01-01",
+        "0501-01-01",
+        "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
+        "CDRMIP · EAM ne4",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "c6_ne4_piControl",
+        "cdr_reversibility",
+        "cmip6_cdrmip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "simulation"
+      ],
+      "description": "耦合 1850 控制，从 ne4 支持的冷启动开始，计划 500 年并检查末 100 年漂移。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · historical",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhistorical",
+      "keywords": [
+        "1850-01-01",
+        "2015-01-01",
+        "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
+        "E3SM_v3_0_2",
+        "ScenarioMIP · EAM ne4",
+        "WCYCL20TR",
+        "c6_ne4_historical",
+        "cmip6_scenariomip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "scenariomip_historical",
+        "simulation"
+      ],
+      "description": "耦合历史模拟 1850–2014，由 ne4 piControl 初始化，保留 2015-01-01 重启。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · ssp245",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp245",
+      "keywords": [
+        "2015-01-01",
+        "2101-01-01",
+        "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245",
+        "E3SM_v3_0_2",
+        "ScenarioMIP · EAM ne4",
+        "WCYCLSSP245",
+        "c6_ne4_ssp245",
+        "cmip6_scenariomip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "scenariomip_tier1",
+        "simulation"
+      ],
+      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP245 的 CMIP6 情景强迫。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · ssp370",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp370",
+      "keywords": [
+        "2015-01-01",
+        "2101-01-01",
+        "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370",
+        "E3SM_v3_0_2",
+        "ScenarioMIP · EAM ne4",
+        "WCYCLSSP370",
+        "c6_ne4_ssp370",
+        "cmip6_scenariomip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "scenariomip_tier1",
+        "simulation"
+      ],
+      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP370 的 CMIP6 情景强迫。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · ssp585",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp585",
+      "keywords": [
+        "2015-01-01",
+        "2101-01-01",
+        "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585",
+        "E3SM_v3_0_2",
+        "ScenarioMIP · EAM ne4",
+        "WCYCLSSP585",
+        "c6_ne4_ssp585",
+        "cmip6_scenariomip_ne4",
+        "e3sm",
+        "ne4pg2_r05_oQU480",
+        "scenariomip_tier1",
+        "simulation"
+      ],
+      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP585 的 CMIP6 情景强迫。"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-4xCO2",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+        "E3SM_v3_0_2",
+        "F1850",
+        "RFMIP2.0 · EAM ne4",
+        "c7_ne4_rfmip2_4xco2",
+        "cmip7_rfmip2_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "rfmip2_tier1",
+        "simulation"
+      ],
+      "description": "仅将 CO₂ 改为 CMIP7 1850 的四倍，约 1137.189 ppm。"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-aer",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-aer",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+        "E3SM_v3_0_2",
+        "F1850",
+        "RFMIP2.0 · EAM ne4",
+        "c7_ne4_rfmip2_aer",
+        "cmip7_rfmip2_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "rfmip2_tier1",
+        "simulation"
+      ],
+      "description": "仅使用 2021 人为气溶胶及前体排放。"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-anthro",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-anthro",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+        "E3SM_v3_0_2",
+        "F1850",
+        "RFMIP2.0 · EAM ne4",
+        "c7_ne4_rfmip2_anthro",
+        "cmip7_rfmip2_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "rfmip2_tier1",
+        "simulation"
+      ],
+      "description": "2021 GHG、臭氧、气溶胶和土地利用。"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-control",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+        "E3SM_v3_0_2",
+        "F1850",
+        "RFMIP2.0 · EAM ne4",
+        "c7_ne4_rfmip2_control",
+        "cmip7_rfmip2_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "rfmip2_tier1",
+        "simulation"
+      ],
+      "description": "1850 强迫对照。"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-ghg",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-ghg",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+        "E3SM_v3_0_2",
+        "F1850",
+        "RFMIP2.0 · EAM ne4",
+        "c7_ne4_rfmip2_ghg",
+        "cmip7_rfmip2_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "rfmip2_tier1",
+        "simulation"
+      ],
+      "description": "仅使用 2021 长寿命温室气体浓度。"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-lu",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-lu",
+      "keywords": [
+        "0001-01-01",
+        "0031-01-01",
+        "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+        "E3SM_v3_0_2",
+        "F1850",
+        "RFMIP2.0 · EAM ne4",
+        "c7_ne4_rfmip2_lu",
+        "cmip7_rfmip2_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "rfmip2_tier1",
+        "simulation"
+      ],
+      "description": "仅使用 2021 土地利用。"
     },
     {
       "id": "emh:simulation:@danabasoglu_2020_cesm2/cesm/cesm2_1_5/e01_picontrol_BW1850cmip6_f09_g17_0001-0500",
@@ -24741,6 +25093,50 @@
       ]
     },
     {
+      "id": "emh:task:cmip6_aerchemmip_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "AerChemMIP · EAM ne4",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_aerchemmip_ne4",
+      "keywords": [
+        "cmip6_aerchemmip_ne4"
+      ],
+      "description": "固定工业化前海洋边界的 Tier 1 对照、近时效强迫因子和甲烷试验。"
+    },
+    {
+      "id": "emh:task:cmip6_cdrmip_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CDRMIP · EAM ne4",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_cdrmip_ne4",
+      "keywords": [
+        "cmip6_cdrmip_ne4"
+      ],
+      "description": "CDR-reversibility 浓度驱动复现及其 DECK 母跑。"
+    },
+    {
+      "id": "emh:task:cmip6_scenariomip_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "ScenarioMIP · EAM ne4",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_scenariomip_ne4",
+      "keywords": [
+        "cmip6_scenariomip_ne4"
+      ],
+      "description": "EAM/ELM/MPAS 耦合历史母跑与 v3.0.2 提供的 SSP2-4.5、SSP3-7.0、SSP5-8.5。"
+    },
+    {
+      "id": "emh:task:cmip7_rfmip2_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "RFMIP2.0 · EAM ne4",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip7_rfmip2_ne4",
+      "keywords": [
+        "cmip7_rfmip2_ne4"
+      ],
+      "description": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。"
+    },
+    {
       "id": "emh:task:danabasoglu_2020_cesm2",
       "hub": "EMH",
       "type": "Task",
@@ -31249,6 +31645,206 @@
   ],
   "recent": [
     {
+      "id": "emh:task:cmip6_aerchemmip_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "AerChemMIP · EAM ne4",
+      "description": "固定工业化前海洋边界的 Tier 1 对照、近时效强迫因子和甲烷试验。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_aerchemmip_ne4",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:cmip6_cdrmip_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CDRMIP · EAM ne4",
+      "description": "CDR-reversibility 浓度驱动复现及其 DECK 母跑。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_cdrmip_ne4",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:cmip6_scenariomip_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "ScenarioMIP · EAM ne4",
+      "description": "EAM/ELM/MPAS 耦合历史母跑与 v3.0.2 提供的 SSP2-4.5、SSP3-7.0、SSP5-8.5。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_scenariomip_ne4",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:cmip7_rfmip2_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "RFMIP2.0 · EAM ne4",
+      "description": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip7_rfmip2_ne4",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-CH4",
+      "description": "仅把甲烷改为 CMIP6 input4MIPs 的 2014 值 1831.471 ppb。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-CH4",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-NTCF",
+      "description": "仅把规定的气溶胶及臭氧前体排放换为 2014，其余强迫匹配对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-NTCF",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-control",
+      "description": "1850 固定强迫对照，编译使用 F1850 库存下边界。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · CDRMIP · 1pctCO2",
+      "description": "从 piControl 状态初始化并重置为模式年 1。CO₂ 每年增加 1%，到 4× 后封顶以便在 0141-01-01 分支。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · CDRMIP · 1pctCO2-cdr",
+      "description": "从四倍 CO₂ 处分支，CO₂ 每年下降 1%，到 284.317 ppm 后保持，分支后积分 200 年。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2-cdr",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · CDRMIP · piControl",
+      "description": "耦合 1850 控制，从 ne4 支持的冷启动开始，计划 500 年并检查末 100 年漂移。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · historical",
+      "description": "耦合历史模拟 1850–2014，由 ne4 piControl 初始化，保留 2015-01-01 重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhistorical",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · ssp245",
+      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP245 的 CMIP6 情景强迫。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp245",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · ssp370",
+      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP370 的 CMIP6 情景强迫。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp370",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · ScenarioMIP · ssp585",
+      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP585 的 CMIP6 情景强迫。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp585",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2",
+      "description": "仅将 CO₂ 改为 CMIP7 1850 的四倍，约 1137.189 ppm。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-4xCO2",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-aer",
+      "description": "仅使用 2021 人为气溶胶及前体排放。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-aer",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-anthro",
+      "description": "2021 GHG、臭氧、气溶胶和土地利用。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-anthro",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-control",
+      "description": "1850 强迫对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-ghg",
+      "description": "仅使用 2021 长寿命温室气体浓度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-ghg",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP7 · RFMIP2.0 · piClim-lu",
+      "description": "仅使用 2021 土地利用。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-lu",
+      "date": "2026-12-02T01:00:55Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@hemco_history/hemco/hemco_3_12_0/ALL_025_03125_GEOSFP",
       "hub": "EMH",
       "type": "Simulation",
@@ -31299,96 +31895,6 @@
       "change": "updated"
     },
     {
-      "id": "emh:simulation:@hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2016",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ALL_HEMCO_2016",
-      "description": "MERRA2 · standalone_emissions；SoilNOx=off，GFED=on，FINN=off",
-      "url": "../EarthModelHub/docs/simulations/?q=%40hemco_history%2Fhemco%2Fhemco_3_6_2%2FALL_HEMCO_2016",
-      "date": "2026-12-02T00:40:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2023",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ALL_HEMCO_2023",
-      "description": "MERRA2 · standalone_emissions；SoilNOx=off，GFED=on，FINN=off",
-      "url": "../EarthModelHub/docs/simulations/?q=%40hemco_history%2Fhemco%2Fhemco_3_6_2%2FALL_HEMCO_2023",
-      "date": "2026-12-02T00:40:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:gfed5_eam_ne4_2026_provisional",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "E3SM ne4 · 2026 年 GFED5 火排放对照试跑",
-      "description": "由 2026 年初的历史试验归档续跑。12 月海温、海冰及 ALL 火排放使用 2025 年同月代理值。",
-      "url": "../EarthModelHub/docs/simulations/?task=gfed5_eam_ne4_2026_provisional",
-      "date": "2026-12-01T23:50:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/all",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM ne4 · 2026 GFED5 ALL 试跑",
-      "description": "2026 年续跑，ALL 使用 GFED5.1NRT 月火排放及 12 月代理值。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fall",
-      "date": "2026-12-01T23:50:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gfed5_eam_ne4_2026_provisional/e3sm/E3SM_v3_0_2/nofire",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM ne4 · 2026 GFED5 NoFIRE 试跑",
-      "description": "2026 年续跑，NoFIRE 关闭清单火源并使用共同的 SST、海冰和非火排放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fnofire",
-      "date": "2026-12-01T23:50:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e03_test_GFED5NRT_202606_202609_ALL_FCHIST_HCO_f19_f19_mg17_202606-202609",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E03 · CAM-chem · GFED5.1NRT 逐日 · ALL · 1 个月起转",
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_202606_202609_ALL。组 test/atm/20261022_gfed5nrt_202606_202609。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2026-06-01 至 2026-10-01（终点不含）。每段 4 个月，RESUBMIT 0，合计 4 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe03_test_GFED5NRT_202606_202609_ALL_FCHIST_HCO_f19_f19_mg17_202606-202609",
-      "date": "2026-12-01T07:25:52Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e04_test_GFED5NRT_202606_202609_NoFIRE_FCHIST_HCO_f19_f19_mg17_202606-202609",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E04 · CAM-chem · GFED5.1NRT 逐日 · NoFIRE · 1 个月起转",
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_202606_202609_NoFIRE。组 test/atm/20261022_gfed5nrt_202606_202609。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2026-06-01 至 2026-10-01（终点不含）。每段 4 个月，RESUBMIT 0，合计 4 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe04_test_GFED5NRT_202606_202609_NoFIRE_FCHIST_HCO_f19_f19_mg17_202606-202609",
-      "date": "2026-12-01T07:25:52Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e05_test_GFED5NRT_spinup1year_20261023_ALL_FCHIST_HCO_f19_f19_mg17_202506-202609",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E05 · CAM-chem · GFED5.1NRT 逐日 · ALL · 1 年起转",
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_ALL。组 test/atm/20261023_gfed5nrt_spinup1year。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2025-06-01 至 2026-10-01（终点不含）。每段 16 个月，RESUBMIT 0，合计 16 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe05_test_GFED5NRT_spinup1year_20261023_ALL_FCHIST_HCO_f19_f19_mg17_202506-202609",
-      "date": "2026-12-01T07:25:52Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e06_test_GFED5NRT_spinup1year_20261023_NoFIRE_FCHIST_HCO_f19_f19_mg17_202506-202609",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E06 · CAM-chem · GFED5.1NRT 逐日 · NoFIRE · 1 年起转",
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_test_FCHIST_HCO_GFED5NRT_spinup1year_20261023_NoFIRE。组 test/atm/20261023_gfed5nrt_spinup1year。配置 FCHIST_HCO / f19_f19_mg17。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。2025-06-01 至 2026-10-01（终点不含）。每段 16 个月，RESUBMIT 0，合计 16 个月。海温海冰年份 1850–2021。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe06_test_GFED5NRT_spinup1year_20261023_NoFIRE_FCHIST_HCO_f19_f19_mg17_202506-202609",
-      "date": "2026-12-01T07:25:52Z",
-      "change": "updated"
-    },
-    {
       "id": "paper-replicates:paper reproduction:clow-2025-james",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -31406,116 +31912,6 @@
       "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
       "url": "paper-replicates/#lawrence-2019-clm5",
       "date": "2026-12-01T01:11:13Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_6430_part_f909019f98",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "elm_cnp_ad_f19_6430_part",
-      "description": "ELM-CNP f19 短测，作物关闭、灌溉关闭，CRU-JRA v2.5。 partition64_20261118",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Felm_cnp_ad_f19_6430_part_f909019f98",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_74a3a77914",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "elm_cnp_ad_f19",
-      "description": "ELM-CNP f19 短测，作物关闭、灌溉关闭，CRU-JRA v2.5。 amd64_20261117",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Felm_cnp_ad_f19_74a3a77914",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_postad_f19_09a972d83d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "elm_cnp_postad_f19",
-      "description": "ELM-CNP f19 短测，作物关闭、灌溉关闭，CRU-JRA v2.5。 amd64_20261117",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Felm_cnp_postad_f19_09a972d83d",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_postad_f19_6430_part_b2fb6a014b",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "elm_cnp_postad_f19_6430_part",
-      "description": "ELM-CNP f19 短测，作物关闭、灌溉关闭，CRU-JRA v2.5。 partition64_20261118",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Felm_cnp_postad_f19_6430_part_b2fb6a014b",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_completed/e3sm/E3SM_v3_0_2/I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105_246c2007c9",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "I1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105",
-      "description": "ELM-CNP（RD、CTC）AD，作物关闭、灌溉关闭，CRU-JRA v2.5。 test/lnd/cnp_pdep_20261105",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2FI1850CRUCNPRDCTCBC_spinup_AD_CRUJRA_f19_20261105_246c2007c9",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_completed/e3sm/E3SM_v3_0_2/test_e20261110_elm_cnp_pdep_postAD_3e57b92e1f",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "test_e20261110_elm_cnp_pdep_postAD",
-      "description": "ELM-CNP（RD、CTC）post-AD，作物关闭、灌溉关闭，CRU-JRA v2.5。 test/lnd/cnp_pdep_20261105",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_completed%2Fe3sm%2FE3SM_v3_0_2%2Ftest_e20261110_elm_cnp_pdep_postAD_3e57b92e1f",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_utils/e3sm/E3SM_v3_0_2/e01_spinup_AD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0001-0050",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E01 · I1850CRUELMBGC",
-      "description": "ELM-CN（默认补磷），作物关闭、灌溉关闭，CRU-JRA v2.5。 FireEarth 工作案例，任务 fireearth_utils。案例 fe_I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001。组 utils/lnd/1850_spinup。配置 I1850CRUELMBGC / f19_f19。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。0001-01-01 至 0051-01-01（终点不含）。每段 50 年，RESUBMIT 0，合计 50 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe01_spinup_AD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0001-0050",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_utils/e3sm/E3SM_v3_0_2/e02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E02 · I1850CRUELMBGC",
-      "description": "ELM-CN（默认补磷），作物关闭、灌溉关闭，CRU-JRA v2.5。 FireEarth 工作案例，任务 fireearth_utils。案例 fe_I1850CRUELMBGC_spinup_postAD_CRUJRA_f19_20261001。组 utils/lnd/1850_spinup。配置 I1850CRUELMBGC / f19_f19。RUN_TYPE hybrid。参考案例 I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001，参考日期 0201-01-01。0201-01-01 至 0251-01-01（终点不含）。每段 50 年，RESUBMIT 0，合计 50 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@fireearth_utils/e3sm/E3SM_v3_0_2/e03_spinup_postAD_CRUJRA_f19_20261014_I1850CRUELMBGC_f19_f19_0401-0450",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E03 · I1850CRUELMBGC",
-      "description": "ELM-CN（默认补磷），作物关闭、灌溉关闭，CRU-JRA v2.5。 FireEarth 工作案例，任务 fireearth_utils。案例 fe_I1850CRUELMBGC_spinup_postAD_CRUJRA_f19_20261014。组 utils/lnd/1850_spinup。配置 I1850CRUELMBGC / f19_f19。RUN_TYPE hybrid。参考案例 I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001，参考日期 0401-01-01。0401-01-01 至 0451-01-01（终点不含）。每段 50 年，RESUBMIT 0，合计 50 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_utils%2Fe3sm%2FE3SM_v3_0_2%2Fe03_spinup_postAD_CRUJRA_f19_20261014_I1850CRUELMBGC_f19_f19_0401-0450",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@lawrence_2019_clm5/cesm/cesm2_1_5/e01_accelerated_I1850Clm50BgcCrop_f09_g17_0001-0400",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Lawrence 2019 E01 · CLM5 BGC-Crop · GSWP3v1 · 加速分解 400 年",
-      "description": "CLM5.0 CN，作物开启、灌溉默认关闭，GSWP3 v1。 E01/AD; 0001-01-01 至 0401-01-01（终点不含）。Table 5、Figure 3、14。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40lawrence_2019_clm5%2Fcesm%2Fcesm2_1_5%2Fe01_accelerated_I1850Clm50BgcCrop_f09_g17_0001-0400",
-      "date": "2026-11-30T23:50:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@lawrence_2019_clm5/cesm/cesm2_1_5/e01_regular_I1850Clm50BgcCrop_f09_g17_0401-1200",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Lawrence 2019 E01 · CLM5 BGC-Crop · GSWP3v1 · 常规自旋 800 年",
-      "description": "CLM5.0 CN，作物开启、灌溉默认关闭，GSWP3 v1。 E01/RG; 0401-01-01 至 1201-01-01（终点不含）。Table 5、Figure 3、14。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40lawrence_2019_clm5%2Fcesm%2Fcesm2_1_5%2Fe01_regular_I1850Clm50BgcCrop_f09_g17_0401-1200",
-      "date": "2026-11-30T23:50:33Z",
       "change": "updated"
     },
     {

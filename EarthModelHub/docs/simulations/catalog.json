@@ -3858,6 +3858,646 @@
     }
   },
   {
+    "id": "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+    "task": "cmip6_aerchemmip_ne4",
+    "name": "c6_ne4_aerchem_control",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "AerChemMIP · EAM ne4",
+    "task_about": "固定工业化前海洋边界的 Tier 1 对照、近时效强迫因子和甲烷试验。",
+    "title": "CMIP6 · AerChemMIP · piClim-control",
+    "description": "1850 固定强迫对照，编译使用 F1850 库存下边界。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "aerchemmip_timeslice",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "preview": "python -m src.simulations reproduce @cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/aerchemmip/eam-ne4/cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
+    "task": "cmip6_aerchemmip_ne4",
+    "name": "c6_ne4_aerchem_ntcf",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "AerChemMIP · EAM ne4",
+    "task_about": "固定工业化前海洋边界的 Tier 1 对照、近时效强迫因子和甲烷试验。",
+    "title": "CMIP6 · AerChemMIP · piClim-NTCF",
+    "description": "仅把规定的气溶胶及臭氧前体排放换为 2014，其余强迫匹配对照。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "aerchemmip_timeslice",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
+      "preview": "python -m src.simulations reproduce @cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/aerchemmip/eam-ne4/cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4",
+    "task": "cmip6_aerchemmip_ne4",
+    "name": "c6_ne4_aerchem_ch4",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "AerChemMIP · EAM ne4",
+    "task_about": "固定工业化前海洋边界的 Tier 1 对照、近时效强迫因子和甲烷试验。",
+    "title": "CMIP6 · AerChemMIP · piClim-CH4",
+    "description": "仅把甲烷改为 CMIP6 input4MIPs 的 2014 值 1831.471 ppb。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "aerchemmip_timeslice",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4",
+      "preview": "python -m src.simulations reproduce @cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/aerchemmip/eam-ne4/cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-CH4"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
+    "task": "cmip6_cdrmip_ne4",
+    "name": "c6_ne4_piControl",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CDRMIP · EAM ne4",
+    "task_about": "CDR-reversibility 浓度驱动复现及其 DECK 母跑。",
+    "title": "CMIP6 · CDRMIP · piControl",
+    "description": "耦合 1850 控制，从 ne4 支持的冷启动开始，计划 500 年并检查末 100 年漂移。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "cdr_reversibility",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0501-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
+      "preview": "python -m src.simulations reproduce @cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cdrmip/eam-ne4/cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+    "task": "cmip6_cdrmip_ne4",
+    "name": "c6_ne4_1pctCO2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CDRMIP · EAM ne4",
+    "task_about": "CDR-reversibility 浓度驱动复现及其 DECK 母跑。",
+    "title": "CMIP6 · CDRMIP · 1pctCO2",
+    "description": "从 piControl 状态初始化并重置为模式年 1。CO₂ 每年增加 1%，到 4× 后封顶以便在 0141-01-01 分支。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "cdr_reversibility",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0151-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cdrmip/eam-ne4/cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr",
+    "task": "cmip6_cdrmip_ne4",
+    "name": "c6_ne4_1pctCO2_cdr",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CDRMIP · EAM ne4",
+    "task_about": "CDR-reversibility 浓度驱动复现及其 DECK 母跑。",
+    "title": "CMIP6 · CDRMIP · 1pctCO2-cdr",
+    "description": "从四倍 CO₂ 处分支，CO₂ 每年下降 1%，到 284.317 ppm 后保持，分支后积分 200 年。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "cdr_reversibility",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0141-01-01",
+      "end": "0341-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr",
+      "preview": "python -m src.simulations reproduce @cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cdrmip/eam-ne4/cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
+    "task": "cmip6_scenariomip_ne4",
+    "name": "c6_ne4_historical",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ScenarioMIP · EAM ne4",
+    "task_about": "EAM/ELM/MPAS 耦合历史母跑与 v3.0.2 提供的 SSP2-4.5、SSP3-7.0、SSP5-8.5。",
+    "title": "CMIP6 · ScenarioMIP · historical",
+    "description": "耦合历史模拟 1850–2014，由 ne4 piControl 初始化，保留 2015-01-01 重启。",
+    "compset": "WCYCL20TR",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip_historical",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
+      "preview": "python -m src.simulations reproduce @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/scenariomip/eam-ne4/cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245",
+    "task": "cmip6_scenariomip_ne4",
+    "name": "c6_ne4_ssp245",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ScenarioMIP · EAM ne4",
+    "task_about": "EAM/ELM/MPAS 耦合历史母跑与 v3.0.2 提供的 SSP2-4.5、SSP3-7.0、SSP5-8.5。",
+    "title": "CMIP6 · ScenarioMIP · ssp245",
+    "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP245 的 CMIP6 情景强迫。",
+    "compset": "WCYCLSSP245",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245",
+      "preview": "python -m src.simulations reproduce @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/scenariomip/eam-ne4/cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370",
+    "task": "cmip6_scenariomip_ne4",
+    "name": "c6_ne4_ssp370",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ScenarioMIP · EAM ne4",
+    "task_about": "EAM/ELM/MPAS 耦合历史母跑与 v3.0.2 提供的 SSP2-4.5、SSP3-7.0、SSP5-8.5。",
+    "title": "CMIP6 · ScenarioMIP · ssp370",
+    "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP370 的 CMIP6 情景强迫。",
+    "compset": "WCYCLSSP370",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370",
+      "preview": "python -m src.simulations reproduce @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/scenariomip/eam-ne4/cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585",
+    "task": "cmip6_scenariomip_ne4",
+    "name": "c6_ne4_ssp585",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ScenarioMIP · EAM ne4",
+    "task_about": "EAM/ELM/MPAS 耦合历史母跑与 v3.0.2 提供的 SSP2-4.5、SSP3-7.0、SSP5-8.5。",
+    "title": "CMIP6 · ScenarioMIP · ssp585",
+    "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP585 的 CMIP6 情景强迫。",
+    "compset": "WCYCLSSP585",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585",
+      "preview": "python -m src.simulations reproduce @cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/scenariomip/eam-ne4/cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_control",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-control",
+    "description": "1850 强迫对照。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2",
+    "description": "仅将 CO₂ 改为 CMIP7 1850 的四倍，约 1137.189 ppm。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_anthro",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-anthro",
+    "description": "2021 GHG、臭氧、气溶胶和土地利用。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-aer",
+    "description": "仅使用 2021 人为气溶胶及前体排放。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_ghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-ghg",
+    "description": "仅使用 2021 长寿命温室气体浓度。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_lu",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-lu",
+    "description": "仅使用 2021 土地利用。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T00:59:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu"
+      ]
+    }
+  },
+  {
     "id": "@danabasoglu_2020_cesm2/cesm/cesm2_1_5/e01_picontrol_BW1850cmip6_f09_g17_0001-0500",
     "task": "danabasoglu_2020_cesm2",
     "name": "danabasoglu2020_E01_waccm_picontrol",
@@ -18036,9 +18676,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:22Z",
-    "model_date": "0026-02-06",
-    "model_date_observed_at": "2026-12-02T00:55:13Z",
+    "estimated_finish_at": "2026-12-02T04:42:00Z",
+    "model_date": "0026-03-17",
+    "model_date_observed_at": "2026-12-02T01:00:10Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18083,9 +18723,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:44:40Z",
-    "model_date": "0026-01-18",
-    "model_date_observed_at": "2026-12-02T00:55:14Z",
+    "estimated_finish_at": "2026-12-02T04:44:42Z",
+    "model_date": "0026-02-26",
+    "model_date_observed_at": "2026-12-02T01:00:13Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18177,9 +18817,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T12:30:53Z",
-    "model_date": "0652-10-06",
-    "model_date_observed_at": "2026-12-02T00:55:12Z",
+    "estimated_finish_at": "2026-12-07T11:58:19Z",
+    "model_date": "0652-12-19",
+    "model_date_observed_at": "2026-12-02T01:00:15Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18919,9 +19559,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T04:16:12Z",
-    "model_date": "0046-06-21",
-    "model_date_observed_at": "2026-12-02T00:55:15Z",
+    "estimated_finish_at": "2026-12-09T04:24:05Z",
+    "model_date": "0046-08-15",
+    "model_date_observed_at": "2026-12-02T01:00:12Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -31301,6 +31941,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_6_2/ALL_05_0625_MERRA2",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_6_2/ALL_05_0625_MERRA2 --dry-run"
@@ -31354,6 +32000,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO --dry-run"
@@ -31408,6 +32060,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2000",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2000 --dry-run"
@@ -31462,6 +32120,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2010",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2010 --dry-run"
@@ -31516,6 +32180,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2016",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2016 --dry-run"
@@ -31576,6 +32246,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2023",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2023 --dry-run"
@@ -31624,6 +32300,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "HEMCO Standalone 全球排放结果",
+        "path": "reports/library/hemco-standalone-emissions/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_12_0/ALL_025_03125_GEOSFP",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_12_0/ALL_025_03125_GEOSFP --dry-run"
@@ -45809,9 +46491,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T22:31:53Z",
-    "model_date": "2003-01-09",
-    "model_date_observed_at": "2026-12-02T00:55:55Z",
+    "estimated_finish_at": "2026-12-03T16:24:21Z",
+    "model_date": "2003-01-28",
+    "model_date_observed_at": "2026-12-02T01:00:36Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -45853,9 +46535,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:42:40Z",
-    "model_date": "2012-09-10",
-    "model_date_observed_at": "2026-12-02T00:55:51Z",
+    "estimated_finish_at": "2026-12-02T17:44:13Z",
+    "model_date": "2012-09-29",
+    "model_date_observed_at": "2026-12-02T01:00:33Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},

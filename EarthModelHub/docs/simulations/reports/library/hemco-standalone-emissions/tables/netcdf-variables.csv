@@ -1,0 +1,46 @@
+variable,dimensions,units,averaging_method,long_name
+AREA,"lat,lon",m2,,Grid box area
+EmisNH3_Anthro,"time,lev,lat,lon",kg/m2/s,mean,NH3_emission_flux_from_anthropogenic
+EmisNH3_BioBurn,"time,lat,lon",kg/m2/s,mean,NH3_emission_flux_from_biomass_burning
+EmisNH3_Natural,"time,lat,lon",kg/m2/s,mean,NH3_emission_flux_from_natural_sources
+EmisNH3_Seabirds,"time,lat,lon",kg/m2/s,mean,NH3_emission_flux_from_seabirds
+EmisNH3_Ship,"time,lat,lon",kg/m2/s,mean,NH3_emission_flux_from_ships
+EmisNH3_Total,"time,lev,lat,lon",kg/m2/s,mean,NH3_emission_flux_from_all_sectors
+EmisNO2_Aircraft,"time,lev,lat,lon",kg/m2/s,mean,NO2_emission_flux_from_aircraft
+EmisNO2_Ship,"time,lat,lon",kg/m2/s,mean,NO2_emission_flux_from_ships
+EmisNO2_Total,"time,lev,lat,lon",kg/m2/s,mean,NO2_emission_flux_from_all_sectors
+EmisNO_Aircraft,"time,lev,lat,lon",kg/m2/s,mean,NO_emission_flux_from_aircraft
+EmisNO_Anthro,"time,lev,lat,lon",kg/m2/s,mean,NO_emission_flux_from_anthropogenic
+EmisNO_BioBurn,"time,lat,lon",kg/m2/s,mean,NO_emission_flux_from_biomass_burning
+EmisNO_Lightning,"time,lev,lat,lon",kg/m2/s,mean,NO_emission_flux_from_lightning
+EmisNO_Ship,"time,lat,lon",kg/m2/s,mean,NO_emission_flux_from_ships
+EmisNO_Soil,"time,lat,lon",kg/m2/s,mean,NO_emission_flux_from_soil_including_fertilizer
+EmisNO_Total,"time,lev,lat,lon",kg/m2/s,mean,NO_emission_flux_from_all_sectors
+HcoConvectiveCloudTopHeight,"time,lat,lon",1,Instantaneous,HcoConvectiveCloudTopHeight
+HcoLightningFlashRate_Total,"time,lat,lon",flashes/min/km2,Instantaneous,HcoLightningFlashRate_Total
+InvMEGAN_AAXX,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_AAXX
+InvMEGAN_ACET_DIRECT,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_ACET_DIRECT
+InvMEGAN_ACET_MBOX,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_ACET_MBOX
+InvMEGAN_APIN,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_APIN
+InvMEGAN_BCAR,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_BCAR
+InvMEGAN_BPIN,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_BPIN
+InvMEGAN_CARE,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_CARE
+InvMEGAN_FARN,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_FARN
+InvMEGAN_FAXX,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_FAXX
+InvMEGAN_MBOX,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_MBOX
+InvMEGAN_MYRC,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_MYRC
+InvMEGAN_OCIM,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_OCIM
+InvMEGAN_OMON,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_OMON
+InvMEGAN_OSQT,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_OSQT
+InvMEGAN_SABI,"time,lat,lon",kg/m2/s,Instantaneous,InvMEGAN_SABI
+LIGHTNING_CLOUDGROUND_FLASHRATE,"time,lat,lon",flashes/min/km2,Mean,LIGHTNING_CLOUDGROUND_FLASHRATE
+LIGHTNING_CLOUD_TOP,"time,lat,lon",1,Mean,LIGHTNING_CLOUD_TOP
+LIGHTNING_INTRACLOUD_FLASHRATE,"time,lat,lon",flashes/min/km2,Mean,LIGHTNING_INTRACLOUD_FLASHRATE
+LIGHTNING_TOTAL_FLASHRATE,"time,lat,lon",flashes/min/km2,Mean,LIGHTNING_TOTAL_FLASHRATE
+P0,,Pa,,Reference pressure
+hyam,lev,Pa,,hybrid A coefficient at layer midpoints
+hybm,lev,1,,hybrid B coefficient at layer midpoints
+lat,lat,degrees_north,,Latitude
+lev,lev,level,,hybrid level at midpoints ((A/P0)+B)
+lon,lon,degrees_east,,Longitude
+time,time,hours since month start (UTC),,Time

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEMCO Standalone 全球排放结果 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>HEMCO Standalone 全球排放结果</h1>
+<p>Fire_Ndep 的 HEMCO 3.6.2 独立排放实验使用 MERRA-2 气象和 2° × 2.5° 网格，火源使用配置中的 GFED4（<code>v2020-02-zly</code>）。四个案例目录的七次成功作业拼接出 2000–2023 年的 288 个完整月份。另有 136 个月来自提前中止的长跑，可用于重叠核对。</p>
+<h2>2000–2023 年全球排放</h2>
+<p>图表表示归档排放通量在全球网格上的积分。NO、NO₂ 和 NH₃ 各按自身物种质量计量，年度值为当年 12 个月的质量之和。</p>
+<p>全球 NO 总量在 2007 年达这段序列最高值 129.54 Tg NO。全球 NH₃ 总量和火源 NH₃ 均在 2023 年达到序列最高值，分别为 88.95 和 7.40 Tg NH₃。</p>
+<p><img src="figures/annual-emissions.png" alt="2000–2023 年全球 NO、NO₂、NH₃ 总排放及部分来源年序列" loading="lazy" /></p>
+<p><a href="tables/annual-emissions.csv">下载 24 年全球年度排放 CSV</a> · <a href="tables/monthly-emissions.csv">下载 424 条月度排放及来源 CSV</a></p>
+<h2>2023 年按来源排放量</h2>
+<table>
+<thead>
+<tr>
+<th>归档诊断</th>
+<th style="text-align:right">NO（Tg NO）</th>
+<th style="text-align:right">NO₂（Tg NO₂）</th>
+<th style="text-align:right">NH₃（Tg NH₃）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型总量</td>
+<td style="text-align:right">114.914</td>
+<td style="text-align:right">0.5298</td>
+<td style="text-align:right">88.945</td>
+</tr>
+<tr>
+<td>人为源诊断</td>
+<td style="text-align:right">55.357</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">64.177</td>
+</tr>
+<tr>
+<td>生物质燃烧</td>
+<td style="text-align:right">13.764</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">7.400</td>
+</tr>
+<tr>
+<td>闪电</td>
+<td style="text-align:right">13.726</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>土壤（含施肥）</td>
+<td style="text-align:right">17.342</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>航空</td>
+<td style="text-align:right">2.520</td>
+<td style="text-align:right">0.5298</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>船舶诊断</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.01772</td>
+</tr>
+<tr>
+<td>自然源诊断</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">17.314</td>
+</tr>
+<tr>
+<td>海鸟</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.03555</td>
+</tr>
+</tbody>
+</table>
+<p>总量直接取对应的 <code>Emis*_Total</code> 场。来源列按原诊断定义列出，横线表示该物种未归档该来源字段，零表示归档诊断值为零。土壤 NO 使用已启用的 <code>OFFLINE_SOILNOX</code> 库存，Gallery 上的 <code>SoilNOx=off</code> 指在线扩展开关。2023 年火源 NO 在 8 月达到月峰值 2.183 Tg NO，火源 NH₃ 在 6 月达到月峰值 1.422 Tg NH₃。</p>
+<p><img src="figures/biomass-burning-2023.png" alt="2023 年火源 NO 和 NH₃ 年累计排放空间分布" loading="lazy" /></p>
+<h2>运行和文件来源</h2>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>月份覆盖</th>
+<th>来源作业和时段</th>
+<th style="text-align:right">月度文件数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALL_HEMCO_2000</code></td>
+<td>2000-01 至 2009-12</td>
+<td>71731（2000 年），72165（2001–2009 年）</td>
+<td style="text-align:right">120</td>
+</tr>
+<tr>
+<td><code>ALL_HEMCO_2010</code></td>
+<td>2010-01 至 2015-12</td>
+<td>71732（2010 年），72166（2011–2015 年）</td>
+<td style="text-align:right">72</td>
+</tr>
+<tr>
+<td><code>ALL_HEMCO_2016</code></td>
+<td>2016-01 至 2022-12</td>
+<td>71733（2016 年），72167（2017–2022 年）</td>
+<td style="text-align:right">84</td>
+</tr>
+<tr>
+<td><code>ALL_HEMCO_2023</code></td>
+<td>2023-01 至 2023-12</td>
+<td>71735（2023 年）</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td><code>ALL_HEMCO</code></td>
+<td>2000-01 至 2011-04</td>
+<td>73148（达到 100,000 步上限）</td>
+<td style="text-align:right">136</td>
+</tr>
+<tr>
+<td><code>ALL_05_0625_MERRA2</code></td>
+<td>—</td>
+<td>73408（<code>FRLAND</code> 扩展字段加载失败，随后 SIGSEGV）</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>ALL_025_03125_GEOSFP</code></td>
+<td>—</td>
+<td>73144（输入文件缺少 <code>FLASH_DENS</code> 字段）</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>月度 CSV 保留每条记录的案例、作业号、UTC 月份和原文件名。NetCDF 原文件位于各来源案例的 <code>OutputDir</code>。长跑在 136 个重叠月份的 16 项全球积分与分段案例逐月一致，其记录在月度表中保留来源标记。2023 年后续作业 71860 在起始时步失败，2023 年图表使用 71735 留存的完整输出。 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/?task=hemco_history">Gallery 案例列表</a></p>
+<h2>积分方法和数据质量</h2>
+<p>逐月核对文件名和 NetCDF 时间坐标。对单位为 kg m⁻² s⁻¹ 的 16 个 <code>Emis*</code> 月均通量，将三维场沿模式层求和，再按格点面积乘当月秒数，换算为 Tg 物种质量。空间图使用 2023 年 12 个月累计的单位面积排放。45 个归档变量的清单记录了维度、原单位和平均方式，包括瞬时 MEGAN 和辅助闪电诊断。 <a href="https://hemco.readthedocs.io/en/latest/hco-ref-guide/diagnostics.html">HEMCO 诊断定义</a> · <a href="tables/netcdf-variables.csv">下载 NetCDF 变量清单</a></p>
+<p>归档的 <code>AREA</code> 在最北 144 个格点为负值，全球网格面积合计为 4.400 × 10¹⁴ m²。积分采用名义网格边界和 HEMCO 地球半径重新计算的球面面积，合计为 5.101 × 10¹⁴ m²。对于非零月度积分，两种面积权重所得数值的最大相对差为 1.35%（以名义网格积分为分母）。该校正只改变后处理的面积权重，格点通量仍来自原运行。 <a href="tables/area-and-overlap-checks.json">下载面积和重叠核验 JSON</a></p>
+</article></main></body></html>

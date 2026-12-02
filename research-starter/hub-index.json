@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:11:42Z",
+  "updated_at": "2026-12-02T06:34:40Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -25059,6 +25059,50 @@
       "description": "以 06 UTC 正向短测重启为初值，验证两小时化学正反向、检查点回读和 Ox 对初始 NOx 的梯度输出。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_geosfp_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · GEOS-FP FullChem CEDS 排放正反向短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_ceds_geosfp_20150101",
+      "keywords": [
+        "2015-01-01T06:00:00Z",
+        "2015-01-01T08:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_geosfp_20150101",
+        "FullChem CEDS 排放正反向短测",
+        "FullChem · CEDS 陆地人为 NO · GEOS-FP",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "simulation",
+        "smoke_fullchem_ceds_geosfp_20150101",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "读取 CEDS 陆地人为 NO 排放，核对正反向逐小时通量、正向终点和 Ox 对排放缩放的伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_merra2_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · MERRA-2 FullChem CEDS 排放正反向短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_ceds_merra2_20150101",
+      "keywords": [
+        "2015-01-01T06:00:00Z",
+        "2015-01-01T08:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_merra2_20150101",
+        "FullChem CEDS 排放正反向短测",
+        "FullChem · CEDS 陆地人为 NO · MERRA-2",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "simulation",
+        "smoke_fullchem_ceds_merra2_20150101",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "读取 CEDS 陆地人为 NO 排放，核对正反向逐小时通量、正向终点和 Ox 对排放缩放的伴随梯度。"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
       "hub": "EMH",
       "type": "Simulation",
@@ -34948,6 +34992,26 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_geosfp_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · GEOS-FP FullChem CEDS 排放正反向短测",
+      "description": "读取 CEDS 陆地人为 NO 排放，核对正反向逐小时通量、正向终点和 Ox 对排放缩放的伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_ceds_geosfp_20150101",
+      "date": "2026-12-02T06:34:40Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_merra2_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · MERRA-2 FullChem CEDS 排放正反向短测",
+      "description": "读取 CEDS 陆地人为 NO 排放，核对正反向逐小时通量、正向终点和 Ox 对排放缩放的伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_ceds_merra2_20150101",
+      "date": "2026-12-02T06:34:40Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:cmip6_rfmip_ne4",
       "hub": "EMH",
       "type": "Task",
@@ -35394,26 +35458,6 @@
       "title": "CESM2 · faf-stress",
       "description": "对对照态海洋施加海表风应力扰动，研究海洋环流与海平面响应。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_esgf_reference%2Fcmip6%2FCESM2%2Ffaf-stress",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_esgf_reference/cmip6/CESM2/faf-water",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CESM2 · faf-water",
-      "description": "对对照态海洋施加海表淡水通量扰动，研究盐度与环流响应。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_esgf_reference%2Fcmip6%2FCESM2%2Ffaf-water",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_esgf_reference/cmip6/CESM2/historical-withism",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CESM2 · historical-withism",
-      "description": "耦合可演化格陵兰冰盖的 1850–2014 年历史模拟。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_esgf_reference%2Fcmip6%2FCESM2%2Fhistorical-withism",
       "date": "2026-12-02T05:52:47Z",
       "change": "added"
     },

@@ -6,13 +6,26 @@ const queryInput = byId("query");
 const dialog = byId("detail");
 const detailContent = byId("detail-content");
 const navLinks = [...document.querySelectorAll("[data-view]")];
-const layoutButtons = [...document.querySelectorAll("[data-layout]")];
+const figureTypes = new Map([
+  ["Data comparison", "Comparison"],
+  ["Inference time series", "Time series"],
+  ["Inference spatial", "Spatial"],
+  ["Scenario inference", "Spatial"],
+  ["Inference distribution", "Distribution"],
+  ["Inference coverage", "Diagnostics"],
+  ["Model evaluation", "Diagnostics"],
+  ["Model interpretation", "Diagnostics"],
+  ["Model uncertainty", "Diagnostics"],
+]);
 const roleLabels = {
   label: "Label", feature: "Feature", feature_and_label: "Feature & label", derived: "Derived",
 };
 const inferenceStatus = {
   profiled: "Profiled", partial: "Partially profiled", inspected: "Coverage available",
   native: "Native metadata only", registered: "Registry only", derived: "Derived",
+};
+const inferenceStatusShort = {
+  profiled: "Profiled", partial: "Partial", inspected: "Coverage", native: "Native only", registered: "Registry", derived: "Derived",
 };
 const inferenceProductKinds = {
   native_source: "Native file header", prepared_source: "Prepared source", experiment_source: "Experiment input",
@@ -40,6 +53,21 @@ function dateRange(start, end) {
   const first = dateLabel(start);
   const last = dateLabel(end);
   return first && last && first !== last ? `${first} – ${last}` : first || last;
+}
+
+function shortTitle(row) {
+  const folder = row.task_path && row.task_path !== "." ? row.task_path.split("/").at(-1) : "";
+  return row.short_title || folder || row.title;
+}
+
+function shortTopic(topic) {
+  return topic === "Experiment configurations" ? "Configurations" : topic;
+}
+
+function shortScenario(scenario) {
+  const codes = scenario?.split(/,\s*/) ?? [];
+  if (codes.length > 1 && codes.every(code => /^ssp\d+$/i.test(code))) return `${codes.length} SSPs`;
+  return scenario?.replace(/\bssp(?=\d)/gi, "SSP");
 }
 
 function coverageBounds(variable, prefix = "") {
@@ -112,59 +140,60 @@ function start(catalog) {
   const hubTitles = new Map(catalog.hubs.map((hub) => [hub.id, hub.short_name ?? hub.title]));
   const views = {
     gallery: {
-      title: "ML Gallery", unit: "figure", rows: catalog.gallery,
-      placeholder: "Search figures", groupLabel: "By result type",
-      groupAll: "All result types", filterLabel: "By task", facetAll: "All tasks",
-      facet: (row) => row.task_id, facetTitle: (id) => tasks.get(id)?.title ?? id,
-      detailLabel: "By evidence", detailAll: "All figures",
+      title: "Figures", unit: "figure", rows: catalog.gallery,
+      placeholder: "Search figures", groupLabel: "Type", filterLabel: "Task",
+      facet: (row) => row.task_id, facetTitle: (id) => tasks.has(id) ? shortTitle(tasks.get(id)) : id,
       detail: row => row.data?.length ? "With figure data" : "Figure only",
-      relatedText: (row) => tasks.get(row.task_id)?.title,
-      columns: [["title", "Figure"], ["category", "Result type"], ["task_id", "Task"],
-        ["period", "Period"], ["scenario", "Scenario"]],
+      relatedText: (row) => [tasks.get(row.task_id)?.title, tasks.get(row.task_id)?.short_title],
+      columns: [["title", "Figure"], ["category", "Type"], ["variable", "Variable"], ["period", "Period"],
+        ["scenario", "Scenario"], ["task_id", "Task"], ["status", "Status"], ["data", "Files"]],
     },
     data: {
-      title: "ML datasets", unit: "dataset", rows: catalog.datasets,
-      placeholder: "Search datasets", filterLabel: "By role", facetAll: "All roles",
+      title: "Datasets", unit: "dataset", rows: catalog.datasets,
+      placeholder: "Search datasets", filterLabel: "Role",
       facet: (row) => row.role, facetTitle: (id) => roleLabels[id] ?? id,
-      detailLabel: "By frequency", detailAll: "All frequencies", detail: row => row.temporal,
+      detail: row => row.temporal,
       columns: [
-        ["title", "Dataset"], ["role", "Role"], ["temporal", "Frequency"],
+        ["title", "Dataset"], ["category", "Topic"], ["role", "Role"], ["temporal", "Frequency"],
         ["spatial", "Resolution"], ["coverage", "Coverage"],
       ],
     },
     inference: {
-      title: "Inference Data", unit: "dataset", rows: inference,
-      placeholder: "Search by source, variable or scenario", filterLabel: "By availability", facetAll: "All availability",
-      facet: row => row.status, facetTitle: id => inferenceStatus[id],
-      detailLabel: "By frequency", detailAll: "All frequencies", detail: row => row.temporal,
+      title: "Inference", unit: "dataset", rows: inference,
+      placeholder: "Search sources or variables", filterLabel: "Status",
+      facet: row => row.status, facetTitle: id => inferenceStatusShort[id],
+      detail: row => row.temporal,
       relatedText: row => [
         row.features.map(({ native }) => [native.description, native.units]), inferenceStatus[row.status],
         row.products.map(product => [productName(product), productKind(product), product.sampling,
           product.variables?.map(field => [field.label, field.description, field.units, dateLabel(field.time_start), dateLabel(field.time_end)])]),
       ],
       columns: [
-        ["title", "Dataset"], ["status", "Availability"], ["variables", "Variables"], ["profiled", "Variables profiled"],
-        ["coverage", "Native time range"], ["spatial", "Native resolution"],
+        ["title", "Dataset"], ["status", "Status"], ["variables", "Variables"], ["profiled", "Profiled"],
+        ["coverage", "Coverage"], ["spatial", "Resolution"],
       ],
     },
     tasks: {
-      title: "ML tasks", unit: "task", rows: catalog.tasks,
-      placeholder: "Search tasks", filterLabel: "By status", facetAll: "All statuses",
-      facet: (row) => row.status, facetTitle: (id) => id,
-      detailLabel: "By target", detailAll: "All targets", detail: row => row.target,
+      title: "Tasks", unit: "task", rows: catalog.tasks,
+      placeholder: "Search tasks", filterLabel: "Status",
+      facet: (row) => row.status, facetTitle: (id) => id === "Partial reproduction" ? "Partial" : id,
+      detail: row => row.target,
       relatedText: (row) => row.dataset_ids.map((id) => datasets.get(id)?.title),
       columns: [
-        ["title", "Task"], ["category", "Topic"], ["target", "Target"],
-        ["status", "Status"], ["experiments", "Experiments"],
+        ["title", "Task"], ["folder", "Folder"], ["category", "Topic"], ["target", "Target"],
+        ["status", "Status"], ["experiments", "Runs"],
       ],
     },
   };
 
   const state = {};
-  const taskGroupPreferences = new Map();
   const filterToggle = byId("filter-toggle");
   const reset = byId("reset");
   let opener;
+
+  function categoryOf(row, view = state.view) {
+    return view === "gallery" ? figureTypes.get(row.category) ?? row.category : row.category;
+  }
 
   function hrefFor(view, item = "", variable = "", product = "") {
     const url = new URL(location.href);
@@ -184,7 +213,6 @@ function start(catalog) {
     for (const [key, value] of [["topic", state.topic], ["filter", state.facet], ["refine", state.refine], ["q", state.query]]) {
       if (value) url.searchParams.set(key, value);
     }
-    if (state.layout === "list") url.searchParams.set("layout", state.layout);
     if (state.sort) {
       url.searchParams.set("sort", state.sort);
       if (state.descending) url.searchParams.set("order", "desc");
@@ -206,25 +234,24 @@ function start(catalog) {
     const row = rows.find((entry) => entry.id === item);
     const variable = view === "inference" ? row?.features.find(feature => feature.name === params.get("variable")) : undefined;
     const variant = variable?.variants.find(({ product }) => product.id === params.get("product"));
-    const layout = view === "gallery" && params.get("layout") === "list" ? "list" : "cards";
     const sort = params.get("sort");
-    const sortable = (view !== "gallery" || layout === "list") && views[view].columns.some(([key]) => key === sort);
+    const sortable = views[view].columns.some(([key]) => key === sort);
     Object.assign(state, {
       view,
-      topic: rows.some((row) => row.category === topic) ? topic : "",
+      topic: rows.some(row => row.category === topic || categoryOf(row, view) === topic) ? topic : "",
       facet: (view === "gallery" ? tasks.has(facet) : rows.some((row) => views[view].facet(row) === facet)) ? facet : "",
       refine: rows.some(row => views[view].detail(row) === refine) ? refine : "",
       query: params.get("q") ?? "",
       item: row?.id ?? "",
       variable: variable?.name ?? "",
       product: variant?.product.id ?? "",
-      layout, sort: sortable ? sort : "", descending: sortable && params.get("order") === "desc",
+      sort: sortable ? sort : "", descending: sortable && params.get("order") === "desc",
     });
   }
 
   function navigate(view, item = "") {
     Object.assign(state, { view, item, variable: "", product: "", topic: "", facet: "", refine: "", query: "",
-      layout: "cards", sort: "", descending: false });
+      sort: "", descending: false });
     syncUrl(true);
     drawView();
     drawDetail();
@@ -239,7 +266,7 @@ function start(catalog) {
     return totals;
   }
 
-  function drawTree(container, rows, getKey, label, key, allLabel, options) {
+  function drawTree(container, rows, getKey, label, key, options) {
     const groupCounts = counts(rows, getKey);
     for (const value of options) {
       if (!value) continue;
@@ -247,10 +274,11 @@ function start(catalog) {
     }
     const sorted = [...groupCounts].sort(([a, aCount], [b, bCount]) =>
       Number(bCount > 0) - Number(aCount > 0) || label(a).localeCompare(label(b)));
-    function option(value, count) {
-      const title = value ? label(value) : allLabel;
+    const selected = key === "topic" && state.view === "gallery" ? figureTypes.get(state.topic) ?? state.topic : state[key];
+    container.replaceChildren(...[["", rows.length], ...sorted].map(([value, count]) => {
+      const title = value ? label(value) : "All";
       const button = element("button", { type: "button", "data-value": value, title,
-        class: count ? "" : "is-empty", "aria-pressed": String(state[key] === value),
+        class: count ? "" : "is-empty", "aria-pressed": String(selected === value),
         ...(key === "topic" && value ? { "data-topic": value } : {}) },
         ...(key === "topic" && value ? [element("span", { class: "facet-dot", "aria-hidden": "true" })] : []),
         element("span", { class: "label" }, title), element("span", { class: "n" }, String(count)));
@@ -261,29 +289,7 @@ function start(catalog) {
         [...container.querySelectorAll("button")].find(entry => entry.dataset.value === value)?.focus({ preventScroll: true });
       });
       return button;
-    }
-
-    const all = option("", rows.length);
-    if (key !== "facet" || state.view !== "gallery") {
-      container.replaceChildren(all, ...sorted.map(([value, count]) => option(value, count)));
-      return;
-    }
-    const byTopic = new Map();
-    for (const [id, count] of sorted) {
-      const topic = tasks.get(id).category;
-      if (!byTopic.has(topic)) byTopic.set(topic, []);
-      byTopic.get(topic).push([id, count]);
-    }
-    const groups = [...byTopic].map(([topic, entries]) => {
-      const selected = entries.some(([id]) => state.facet === id);
-      const open = selected || (taskGroupPreferences.get(topic) ?? entries.some(([, count]) => count > 0));
-      const summary = element("summary", { class: "tree-group-title" }, topic);
-      const group = element("details", { class: "tree-group", "data-topic": topic, ...(open ? { open: "" } : {}) },
-        summary, ...entries.map(([id, count]) => option(id, count)));
-      summary.addEventListener("click", () => taskGroupPreferences.set(topic, !group.open));
-      return group;
-    });
-    container.replaceChildren(all, ...groups);
+    }));
   }
 
   function drawView() {
@@ -294,12 +300,10 @@ function start(catalog) {
     }
     byId("view-title").textContent = view.title;
     document.title = `${view.title} · ${catalog.hub.title}`;
-    byId("group-label").textContent = view.groupLabel ?? "By topic";
+    byId("group-label").textContent = view.groupLabel ?? "Topic";
     byId("filter-label").textContent = view.filterLabel;
-    byId("detail-filter-label").textContent = view.detailLabel;
     queryInput.placeholder = view.placeholder;
     queryInput.value = state.query;
-    byId("figure-layout").hidden = state.view !== "gallery";
     drawResults(true);
   }
 
@@ -311,7 +315,7 @@ function start(catalog) {
   }
 
   function resultLink(row, className, ...children) {
-    const link = element("a", { href: hrefFor(state.view, row.id), class: className }, ...children);
+    const link = element("a", { href: hrefFor(state.view, row.id), class: className, title: row.title }, ...children);
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -321,51 +325,61 @@ function start(catalog) {
   }
 
   function topicLabel(topic) {
-    return element("span", { class: "topic-label", "data-topic": topic }, topic);
+    return element("span", { class: "topic-label", "data-topic": topic }, shortTopic(topic));
   }
 
-  function card(row) {
-    const image = element("img", { src: publishedAsset(row.image), alt: "", loading: "lazy", decoding: "async" });
-    const taskTitle = tasks.get(row.task_id)?.title ?? row.task_id;
-    return resultLink(row, "card",
-      element("span", { class: "card-media" }, image),
-      element("span", { class: "card-copy" },
-        element("span", { class: "card-labels" },
-          topicLabel(row.category),
-          ...(row.badge ? [element("span", { class: "card-badge" }, row.badge)] : [])),
-        element("strong", { class: "card-title" }, row.title),
-        ...(taskTitle && taskTitle !== row.title ? [element("span", { class: "card-task" }, taskTitle)] : [])));
-  }
-
-  function pill(value) {
+  function pill(value, label = roleLabels[value] ?? value) {
     const tone = value.toLowerCase().replace(/\s+/g, "-");
-    return element("span", { class: "pill", "data-tone": tone }, roleLabels[value] ?? value);
+    return element("span", { class: "pill", "data-tone": tone, ...(label !== value ? { title: value } : {}) }, label);
   }
 
   function tableValue(row, key) {
-    if (key === "task_id") return tasks.get(row.task_id)?.title ?? row.task_id;
-    if (key === "status" && state.view === "inference") return inferenceStatus[row.status];
+    if (key === "title") return shortTitle(row);
+    if (key === "category") return shortTopic(categoryOf(row));
+    if (key === "task_id") return views.gallery.facetTitle(row.task_id);
+    if (key === "folder") return row.task_path?.split("/").slice(0, -1).join("/");
+    if (key === "variable") return row.short_variable ?? row.variable?.split(" (", 1)[0];
+    if (key === "period") return row.short_period ?? row.period;
+    if (key === "scenario") return shortScenario(row.scenario);
+    if (key === "status" && state.view === "gallery") return row.badge === "Archived diagnostic" ? "Archived" : row.badge;
+    if (key === "status") return views[state.view].facetTitle(row.status);
+    if (key === "data") return row.data?.length ?? 0;
     if (key === "role") return roleLabels[row.role] ?? row.role;
     return Array.isArray(row[key]) ? row[key].length : row[key];
   }
 
   function cell(row, key) {
-    if (key === "title") {
-      const hint = state.view === "gallery" ? row.badge : row.task_path ?? row.id;
-      const hintClass = state.view === "gallery" ? "card-badge" : "table-id mono";
-      return element("th", { scope: "row" }, resultLink(row, "table-title", row.title),
-        ...(hint ? [element("span", { class: hintClass }, hint)] : []));
-    }
-    if (key === "role") return element("td", {}, pill(row.role));
+    const attrs = { "data-column": key };
     const value = tableValue(row, key);
-    if (key === "status") return element("td", {}, pill(value));
-    if (key === "category") return element("td", {}, topicLabel(value));
-    return element("td", {}, String(value ?? "—"));
+    if (key === "title") {
+      const preview = state.view === "gallery" ? [element("img", {
+        class: "figure-preview", src: publishedAsset(row.image), alt: "", loading: "lazy", decoding: "async",
+      })] : [];
+      return element("th", { ...attrs, scope: "row" }, resultLink(row, "table-title", ...preview,
+        element("span", {}, value)));
+    }
+    if (value == null || value === "" || (key === "data" && value === 0)) {
+      return element("td", { ...attrs, class: "missing" }, "—");
+    }
+    if (key === "role") return element("td", attrs, pill(row.role));
+    if (key === "status") {
+      const fullStatus = state.view === "inference" ? inferenceStatus[row.status] : row.status ?? value;
+      return element("td", attrs, pill(fullStatus, value));
+    }
+    if (key === "category") return element("td", attrs, topicLabel(categoryOf(row)));
+    if (key === "task_id") {
+      const task = tasks.get(row.task_id);
+      const link = detailLink(value, "tasks", row.task_id);
+      link.title = task?.title ?? value;
+      return element("td", attrs, link);
+    }
+    const full = typeof row[key] === "string" ? row[key] : "";
+    return element("td", { ...attrs, ...(full ? { title: full } : {}) }, element("span", { class: "cell-label" }, String(value)));
   }
 
   function table(rows, view) {
     const headers = view.columns.map(([key, title]) => {
-      const th = element("th", { scope: "col" });
+      const th = element("th", { scope: "col", "data-column": key });
       if (state.sort === key) th.setAttribute("aria-sort", state.descending ? "descending" : "ascending");
       const indicator = state.sort === key ? (state.descending ? "↓" : "↑") : "";
       const button = element("button", { type: "button", class: "sort", "data-sort": key },
@@ -380,7 +394,7 @@ function start(catalog) {
       th.append(button);
       return th;
     });
-    return element("table", { class: "catalog-table" },
+    return element("table", { class: state.view === "gallery" ? "catalog-table figure-table" : "catalog-table" },
       element("caption", { class: "sr" }, view.title),
       element("thead", {}, element("tr", {}, ...headers)),
       element("tbody", {}, ...rows.map((row) => element("tr", {}, ...view.columns.map(([key]) => cell(row, key))))));
@@ -388,8 +402,9 @@ function start(catalog) {
 
   function searchableText(row, view) {
     return [
-      row.id, row.title, row.category, row.description, row.target, row.status, row.coverage, row.run_id, row.scenario, row.badge,
-      row.variable, row.period, row.findings, row.data?.map((asset) => asset.label),
+      row.id, row.title, shortTitle(row), row.category, figureTypes.get(row.category), row.description, row.target,
+      row.status, row.coverage, row.run_id, row.scenario, shortScenario(row.scenario), row.badge,
+      row.variable, row.short_variable, row.period, row.short_period, row.findings, row.data?.map((asset) => asset.label),
       row.spatial, row.temporal, roleLabels[row.role], row.role, row.dataset_ids, row.variables, row.task_path,
       row.experiments?.map((entry) => [entry.id, entry.title, entry.description]), view.relatedText?.(row),
       row.related_resources?.map((resource) => [resource.id, resource.title, hubTitles.get(resource.hub_id)]),
@@ -399,8 +414,8 @@ function start(catalog) {
   function emptyResults(view, tokens) {
     const selectedTask = state.view === "gallery" && tasks.get(state.facet);
     if (selectedTask && !view.rows.some((row) => row.task_id === selectedTask.id)) {
-      return element("div", { class: "empty" }, element("p", {}, "This task has no registered figures yet."),
-        detailLink("View task and configurations", "tasks", selectedTask.id));
+      return element("div", { class: "empty" }, element("p", {}, "No figures"),
+        detailLink("Open task", "tasks", selectedTask.id));
     }
     if (state.view === "gallery" && !state.topic && !state.facet && !state.refine && tokens.length) {
       const matches = catalog.tasks.filter((task) => {
@@ -408,15 +423,15 @@ function start(catalog) {
         return tokens.every((token) => text.includes(token));
       });
       if (matches.length) {
-        return element("div", { class: "empty task-matches" }, element("p", {}, "No figures match. Matching ML tasks:"),
-          list(matches.map((task) => detailLink(task.title, "tasks", task.id))));
+        return element("div", { class: "empty task-matches" }, element("p", {}, "Matching tasks"),
+          list(matches.map((task) => detailLink(shortTitle(task), "tasks", task.id))));
       }
     }
-    return element("p", { class: "empty" }, "No results match these filters.");
+    return element("p", { class: "empty" }, "No matches");
   }
 
   function drawActiveFilters(view) {
-    const selected = [["topic", state.topic], ["facet", state.facet && view.facetTitle(state.facet)], ["refine", state.refine]];
+    const selected = [["topic", shortTopic(state.topic)], ["facet", state.facet && view.facetTitle(state.facet)], ["refine", state.refine]];
     const chips = selected.filter(([, label]) => label).map(([key, label]) => {
       const button = element("button", { type: "button", class: "chip", "aria-label": `Remove filter: ${label}` },
         label, element("span", { "aria-hidden": "true" }, "×"));
@@ -437,22 +452,22 @@ function start(catalog) {
 
   function drawResults(resetScroll = false) {
     const view = views[state.view];
-    for (const button of layoutButtons) button.setAttribute("aria-pressed", String(button.dataset.layout === state.layout));
     const tokens = state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const searched = view.rows.filter(row => {
+      if (state.refine && view.detail(row) !== state.refine) return false;
       const text = tokens.length ? searchableText(row, view) : "";
       return tokens.every((token) => text.includes(token));
     });
     const facets = [
-      ["topic", "groups", row => row.category, name => name, view.groupAll ?? "All topics"],
-      ["facet", "filters", view.facet, view.facetTitle, view.facetAll],
-      ["refine", "detail-filters", view.detail, name => name, view.detailAll],
+      ["topic", "groups", categoryOf, shortTopic],
+      ["facet", "filters", view.facet, view.facetTitle],
     ];
     const matches = (row, omit) => facets.every(([key, , value]) =>
-      key === omit || !state[key] || state[key] === value(row));
-    for (const [key, id, value, label, allLabel] of facets) {
-      const options = key === "facet" && state.view === "gallery" ? tasks.keys() : new Set(view.rows.map(value));
-      drawTree(byId(id), searched.filter(row => matches(row, key)), value, label, key, allLabel, options);
+      key === omit || !state[key] || state[key] === value(row) || (key === "topic" && row.category === state.topic));
+    for (const [key, id, value, label] of facets) {
+      const options = new Set(view.rows.map(row => value(row)));
+      if (key === "facet" && state.facet) options.add(state.facet);
+      drawTree(byId(id), searched.filter(row => matches(row, key)), value, label, key, options);
     }
     const rows = searched.filter(row => matches(row));
     if (state.sort) {
@@ -462,12 +477,7 @@ function start(catalog) {
     const filtered = rows.length === view.rows.length ? "" : ` of ${gridNumber.format(view.rows.length)}`;
     byId("resultcount").textContent = `${gridNumber.format(rows.length)}${filtered} ${view.unit}${view.rows.length === 1 ? "" : "s"}`;
     drawActiveFilters(view);
-    const content = !rows.length
-      ? emptyResults(view, tokens)
-      : state.view === "gallery" && state.layout === "cards"
-        ? element("div", { class: "cards" }, ...rows.map(card))
-        : table(rows, view);
-    results.replaceChildren(content);
+    results.replaceChildren(rows.length ? table(rows, view) : emptyResults(view, tokens));
     if (resetScroll) results.scrollTo(0, 0);
   }
 
@@ -777,8 +787,8 @@ function start(catalog) {
     const feature = state.view === "inference" ? row.features.find(item => item.name === state.variable) : undefined;
     dialog.classList.toggle("inference-dialog", state.view === "inference");
     byId("detail-heading").replaceChildren(
-      element("div", { class: "card-labels" }, topicLabel(row.category),
-        ...(row.badge ? [element("span", { class: "card-badge" }, row.badge)] : [])),
+      element("div", { class: "detail-labels" }, topicLabel(categoryOf(row)),
+        ...(row.badge ? [element("span", { class: "figure-badge" }, row.badge)] : [])),
       element("h2", { id: "detail-title", tabindex: "-1" }, feature ? `${row.title} · ${feature.name}` : row.title),
     );
     byId("detail-share").replaceChildren(copyButton("Copy link", hrefFor(state.view, row.id, state.variable, state.product).href));
@@ -826,21 +836,10 @@ function start(catalog) {
 
   for (const link of navLinks) {
     const view = link.dataset.view;
-    link.querySelector("span").textContent = String(views[view].rows.length);
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       navigate(view);
-    });
-  }
-
-  for (const button of layoutButtons) {
-    button.addEventListener("click", () => {
-      const layout = button.dataset.layout;
-      if (state.layout === layout) return;
-      Object.assign(state, { layout, sort: "", descending: false });
-      syncUrl(true);
-      drawResults(true);
     });
   }
 

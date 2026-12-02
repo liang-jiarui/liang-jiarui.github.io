@@ -4957,6 +4957,98 @@
     }
   },
   {
+    "id": "@cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-bgc",
+    "task": "cmip6_c4mip_ne4",
+    "name": "c6_ne4_c4mip_1pctco2-bgc",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 C4MIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · C4MIP · 1pctCO2-bgc",
+    "description": "陆地和海洋生地化模块读取增长的 CO₂，辐射 CO₂ 固定在 1850。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "c4mip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0151-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 C4MIP protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2853-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-bgc",
+      "preview": "python -m src.simulations reproduce @cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-bgc --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/c4mip/eam-ne4/cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-bgc"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-rad",
+    "task": "cmip6_c4mip_ne4",
+    "name": "c6_ne4_c4mip_1pctco2-rad",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 C4MIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · C4MIP · 1pctCO2-rad",
+    "description": "辐射方案读取增长的 CO₂，陆海生地化模块的 CO₂ 固定在 1850。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "c4mip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0151-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 C4MIP protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2853-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-rad",
+      "preview": "python -m src.simulations reproduce @cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-rad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/c4mip/eam-ne4/cmip6_c4mip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-rad"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
     "task": "cmip6_cdrmip_ne4",
     "name": "c6_ne4_piControl",
@@ -5166,6 +5258,98 @@
     }
   },
   {
+    "id": "@cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-4xCO2",
+    "task": "cmip6_cfmip_ne4",
+    "name": "c6_ne4_cfmip_amip-4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CFMIP · EAM ne4",
+    "task_about": "CMIP6 1979–2014 AMIP 云反馈对照与无冰海面 +4 K 低分辨率方法试验。",
+    "title": "CMIP6 · CFMIP · amip-4xCO2",
+    "description": "采用原 AMIP 的 SST/SIC 和历史背景，只把辐射方案看到的 CO₂ 浓度提高为四倍。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "cfmip",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1979-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 CFMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-10-359-2017"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cfmip/eam-ne4/cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-future4K",
+    "task": "cmip6_cfmip_ne4",
+    "name": "c6_ne4_cfmip_amip-future4k",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CFMIP · EAM ne4",
+    "task_about": "CMIP6 1979–2014 AMIP 云反馈对照与无冰海面 +4 K 低分辨率方法试验。",
+    "title": "CMIP6 · CFMIP · amip-future4K",
+    "description": "对 AMIP 海温加入按协议构造的非均匀增暖型，平均无冰海洋增暖为 4 K。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "cfmip",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1979-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 CFMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-10-359-2017"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-future4K",
+      "preview": "python -m src.simulations reproduce @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-future4K --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cfmip/eam-ne4/cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-future4K"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-GHG",
     "task": "cmip6_damip_ne4",
     "name": "c6_ne4_damip_ghg",
@@ -5282,6 +5466,98 @@
       ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/cmip6/damip/eam-ne4/cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-nat"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+    "task": "cmip6_deck_ne4",
+    "name": "c6_ne4_deck_abrupt-4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · DECK · abrupt-4xCO2",
+    "description": "耦合母跑分支，CO₂ 瞬时升为 1850 的四倍并保持 150 年。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850-4xCO2",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0151-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 DECK protocol",
+        "url": "https://doi.org/10.5194/gmd-9-1937-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/eam-ne4/cmip6_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+    "task": "cmip6_deck_ne4",
+    "name": "c6_ne4_deck_1pctco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · DECK · 1pctCO2",
+    "description": "从工业化前控制分支，规定 CO₂ 按每年 1% 复利增加，诊断瞬变响应。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850-1pctCO2",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0151-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 DECK protocol",
+        "url": "https://doi.org/10.5194/gmd-9-1937-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/eam-ne4/cmip6_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2"
       ]
     }
   },
@@ -6135,6 +6411,236 @@
     }
   },
   {
+    "id": "@cmip6_lumip_ne4/e3sm/E3SM_v3_0_2/hist-noLu",
+    "task": "cmip6_lumip_ne4",
+    "name": "c6_ne4_lumip_hist-nolu",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 LUMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · LUMIP · hist-noLu",
+    "description": "复用 historical 强迫和控制初值，陆面土地覆盖、用地与管理固定在工业化前。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "lumip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 LUMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2973-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_lumip_ne4/e3sm/E3SM_v3_0_2/hist-noLu",
+      "preview": "python -m src.simulations reproduce @cmip6_lumip_ne4/e3sm/E3SM_v3_0_2/hist-noLu --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/lumip/eam-ne4/cmip6_lumip_ne4/e3sm/E3SM_v3_0_2/hist-noLu"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-pdSIC",
+    "task": "cmip6_pamip_ne4",
+    "name": "c6_ne4_pamip_pdsst-pdsic",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 PAMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · PAMIP · pdSST-pdSIC",
+    "description": "现代 SST 和现代 SIC 的大气对照。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "pamip",
+    "role": "simulation",
+    "compset_candidate": "F2010",
+    "category": "projects",
+    "period": {
+      "start": "2000-04-01",
+      "end": "2001-06-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 PAMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-12-1139-2019"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-pdSIC",
+      "preview": "python -m src.simulations reproduce @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-pdSIC --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/pamip/eam-ne4/cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-pdSIC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-piArcSIC",
+    "task": "cmip6_pamip_ne4",
+    "name": "c6_ne4_pamip_pdsst-piarcsic",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 PAMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · PAMIP · pdSST-piArcSIC",
+    "description": "现代 SST 与工业化前北极 SIC，隔离北极海冰历史变化。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "pamip",
+    "role": "simulation",
+    "compset_candidate": "F2010",
+    "category": "projects",
+    "period": {
+      "start": "2000-04-01",
+      "end": "2001-06-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 PAMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-12-1139-2019"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-piArcSIC",
+      "preview": "python -m src.simulations reproduce @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-piArcSIC --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/pamip/eam-ne4/cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-piArcSIC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-futArcSIC",
+    "task": "cmip6_pamip_ne4",
+    "name": "c6_ne4_pamip_pdsst-futarcsic",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 PAMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · PAMIP · pdSST-futArcSIC",
+    "description": "现代 SST 与未来北极 SIC，隔离北极海冰减少。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "pamip",
+    "role": "simulation",
+    "compset_candidate": "F2010",
+    "category": "projects",
+    "period": {
+      "start": "2000-04-01",
+      "end": "2001-06-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 PAMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-12-1139-2019"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-futArcSIC",
+      "preview": "python -m src.simulations reproduce @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-futArcSIC --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/pamip/eam-ne4/cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/pdSST-futArcSIC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/piSST-piSIC",
+    "task": "cmip6_pamip_ne4",
+    "name": "c6_ne4_pamip_pisst-pisic",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 PAMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · PAMIP · piSST-piSIC",
+    "description": "工业化前 SST/SIC 与 2000 年固定辐射强迫的大气对照。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "pamip",
+    "role": "simulation",
+    "compset_candidate": "F2010",
+    "category": "projects",
+    "period": {
+      "start": "2000-04-01",
+      "end": "2001-06-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 PAMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-12-1139-2019"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/piSST-piSIC",
+      "preview": "python -m src.simulations reproduce @cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/piSST-piSIC --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/pamip/eam-ne4/cmip6_pamip_ne4/e3sm/E3SM_v3_0_2/piSST-piSIC"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
     "task": "cmip6_rfmip_ne4",
     "name": "c6_ne4_rfmip_anthro",
@@ -6924,6 +7430,425 @@
     }
   },
   {
+    "id": "@cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-full",
+    "task": "cmip6_volmip_ne4",
+    "name": "c6_ne4_volmip_volc-pinatubo-full",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 VolMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · VolMIP · volc-pinatubo-full",
+    "description": "施加 CMIP6 Pinatubo 1991 完整火山强迫。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "volmip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850",
+    "category": "projects",
+    "period": {
+      "length": "3 years",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 VolMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2701-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-full",
+      "preview": "python -m src.simulations reproduce @cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-full --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/volmip/eam-ne4/cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-full"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-surf",
+    "task": "cmip6_volmip_ne4",
+    "name": "c6_ne4_volmip_volc-pinatubo-surf",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 VolMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · VolMIP · volc-pinatubo-surf",
+    "description": "仅施加 Pinatubo 引起的地表短波通量扰动。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "volmip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850",
+    "category": "projects",
+    "period": {
+      "length": "3 years",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 VolMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2701-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-surf",
+      "preview": "python -m src.simulations reproduce @cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-surf --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/volmip/eam-ne4/cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-surf"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-strat",
+    "task": "cmip6_volmip_ne4",
+    "name": "c6_ne4_volmip_volc-pinatubo-strat",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 VolMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP6 · VolMIP · volc-pinatubo-strat",
+    "description": "仅施加 Pinatubo 引起的平流层长短波加热率扰动。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "volmip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850",
+    "category": "projects",
+    "period": {
+      "length": "3 years",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 VolMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2701-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-strat",
+      "preview": "python -m src.simulations reproduce @cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-strat --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/volmip/eam-ne4/cmip6_volmip_ne4/e3sm/E3SM_v3_0_2/volc-pinatubo-strat"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K",
+    "task": "cmip7_cfmip_ne4",
+    "name": "c7_ne4_cfmip_amip-p4k",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 CFMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · CFMIP · amip-p4K",
+    "description": "在 CMIP7 AMIP 海温边界上加 4 K，保持海冰与其他强迫相同。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "cfmip",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1979-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K",
+      "preview": "python -m src.simulations reproduce @cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/cfmip/eam-ne4/cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-piForcing",
+    "task": "cmip7_cfmip_ne4",
+    "name": "c7_ne4_cfmip_amip-piforcing",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 CFMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · CFMIP · amip-piForcing",
+    "description": "使用 1870–2021 AMIP SST/SIC，辐射和其他外加强迫固定为工业化前。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "cfmip",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "1870-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-piForcing",
+      "preview": "python -m src.simulations reproduce @cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-piForcing --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/cfmip/eam-ne4/cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-piForcing"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_deck_ne4/e3sm/E3SM_v3_0_2/piControl",
+    "task": "cmip7_deck_ne4",
+    "name": "c7_ne4_deck_picontrol",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · DECK · piControl",
+    "description": "CMIP7 规定浓度模式的 1850 年耦合控制，计划在 spin-up 后积分至少 500 年。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850NS",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0501-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/piControl",
+      "preview": "python -m src.simulations reproduce @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/piControl --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/deck/eam-ne4/cmip7_deck_ne4/e3sm/E3SM_v3_0_2/piControl"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_deck_ne4/e3sm/E3SM_v3_0_2/historical",
+    "task": "cmip7_deck_ne4",
+    "name": "c7_ne4_deck_historical",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · DECK · historical",
+    "description": "CMIP7 规定浓度模式的耦合历史实验，为 2022 年情景提供初值。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/historical",
+      "preview": "python -m src.simulations reproduce @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/historical --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/deck/eam-ne4/cmip7_deck_ne4/e3sm/E3SM_v3_0_2/historical"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+    "task": "cmip7_deck_ne4",
+    "name": "c7_ne4_deck_abrupt-4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · DECK · abrupt-4xCO2",
+    "description": "从 piControl 分支后瞬时把 CO₂ 改为工业化前的四倍并保持，至少 300 年。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850-4xCO2",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0301-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/deck/eam-ne4/cmip7_deck_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+    "task": "cmip7_deck_ne4",
+    "name": "c7_ne4_deck_1pctco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · DECK · 1pctCO2",
+    "description": "从 piControl 分支后规定 CO₂ 按每年 1% 增加，共 150 年。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850-1pctCO2",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0151-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/deck/eam-ne4/cmip7_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_deck_ne4/e3sm/E3SM_v3_0_2/amip",
+    "task": "cmip7_deck_ne4",
+    "name": "c7_ne4_deck_amip",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 DECK · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · DECK · amip",
+    "description": "使用 CMIP7 AMIP 历史 SST/SIC 的大气积分。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "deck",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1979-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/amip",
+      "preview": "python -m src.simulations reproduce @cmip7_deck_ne4/e3sm/E3SM_v3_0_2/amip --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/deck/eam-ne4/cmip7_deck_ne4/e3sm/E3SM_v3_0_2/amip"
+      ]
+    }
+  },
+  {
     "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
     "task": "cmip7_rfmip2_ne4",
     "name": "c7_ne4_rfmip2_control",
@@ -7178,6 +8103,129 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_lu"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-h",
+    "task": "cmip7_scenariomip_ne4",
+    "name": "c7_ne4_scenariomip_scen7-h",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 ScenarioMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · ScenarioMIP · scen7-h",
+    "description": "CMIP7 High 情景，规定 CO₂ 浓度的耦合积分。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "2022-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-h",
+      "preview": "python -m src.simulations reproduce @cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-h --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/scenariomip/eam-ne4/cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-h"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-m",
+    "task": "cmip7_scenariomip_ne4",
+    "name": "c7_ne4_scenariomip_scen7-m",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 ScenarioMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · ScenarioMIP · scen7-m",
+    "description": "CMIP7 Medium 情景，规定 CO₂ 浓度的耦合积分。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "2022-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-m",
+      "preview": "python -m src.simulations reproduce @cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-m --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/scenariomip/eam-ne4/cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-m"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-l",
+    "task": "cmip7_scenariomip_ne4",
+    "name": "c7_ne4_scenariomip_scen7-l",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 ScenarioMIP · EAM ne4",
+    "task_about": "按实验协议登记的大气或耦合 ne4 科学配置草案。",
+    "title": "CMIP7 · ScenarioMIP · scen7-l",
+    "description": "CMIP7 Low 情景，规定 CO₂ 浓度的耦合积分。配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "scenariomip",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "2022-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:45:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-l",
+      "preview": "python -m src.simulations reproduce @cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-l --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/scenariomip/eam-ne4/cmip7_scenariomip_ne4/e3sm/E3SM_v3_0_2/scen7-l"
       ]
     }
   },
@@ -25125,9 +26173,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:30:36Z",
-    "model_date": "0666-02-26",
-    "model_date_observed_at": "2026-12-02T06:40:37Z",
+    "estimated_finish_at": "2026-12-07T14:47:38Z",
+    "model_date": "0666-05-05",
+    "model_date_observed_at": "2026-12-02T06:45:26Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -26213,9 +27261,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:46:31Z",
-    "model_date": "0056-11-07",
-    "model_date_observed_at": "2026-12-02T06:40:37Z",
+    "estimated_finish_at": "2026-12-09T05:46:30Z",
+    "model_date": "0056-12-31",
+    "model_date_observed_at": "2026-12-02T06:45:29Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -54330,6 +55378,103 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_24h_merra2_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_ceds_24h_merra2_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · MERRA-2 FullChem CEDS 24 小时正反向",
+    "description": "从 06 UTC 已验证重启出发，核对跨日积分、24 份化学检查点、正反向逐小时 CEDS 陆地 NO 通量和排放梯度。",
+    "compset": "FullChem · CEDS 陆地人为 NO · MERRA-2",
+    "res": "全球 4°×5°，47 层",
+    "group": "FullChem CEDS 24 小时正反向短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2015-01-01T06:00:00Z",
+      "end": "2015-01-02T06:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "a6323eb91ec24b7f834c6f7b3b14b6c3",
+        "status": "running",
+        "started_at": "2026-12-02T06:45:12Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-02T06:45:12Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_24h_merra2_20150101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_24h_merra2_20150101"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_24h_geosfp_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_ceds_24h_geosfp_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · GEOS-FP FullChem CEDS 24 小时正反向",
+    "description": "从 06 UTC 已验证重启出发，核对跨日积分、24 份化学检查点、正反向逐小时 CEDS 陆地 NO 通量和排放梯度。",
+    "compset": "FullChem · CEDS 陆地人为 NO · GEOS-FP",
+    "res": "全球 4°×5°，47 层",
+    "group": "FullChem CEDS 24 小时正反向短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2015-01-01T06:00:00Z",
+      "end": "2015-01-02T06:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:43:34Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_24h_geosfp_20150101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_24h_geosfp_20150101"
+      ]
+    }
+  },
+  {
     "id": "@trendy_v15_gcb2026/cesm/clm6_0/ad",
     "task": "trendy_v15_gcb2026",
     "name": "gcb2026_clm6_ad",
@@ -57461,9 +58606,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:32:13Z",
-    "model_date": "2006-10-16",
-    "model_date_observed_at": "2026-12-02T06:41:38Z",
+    "estimated_finish_at": "2026-12-03T08:32:12Z",
+    "model_date": "2006-11-01",
+    "model_date_observed_at": "2026-12-02T06:45:34Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -57519,9 +58664,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T18:28:27Z",
-    "model_date": "2016-06-20",
-    "model_date_observed_at": "2026-12-02T06:41:36Z",
+    "estimated_finish_at": "2026-12-02T18:27:51Z",
+    "model_date": "2016-07-06",
+    "model_date_observed_at": "2026-12-02T06:45:30Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

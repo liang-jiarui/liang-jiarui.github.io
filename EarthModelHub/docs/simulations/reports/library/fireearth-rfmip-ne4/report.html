@@ -152,10 +152,62 @@
 <p>两组对照的全球入射短波接近（340.24 和 340.21 W/m²），由全球反射短波除以入射短波得到的行星反照率分别为 27.0% 和 29.0%。EAM ne4 的云短波反射效应较弱。其晴空向外长波也较少，因此应进一步检查大气温湿廓线以及地表辐射温度。云量、云光学厚度、海冰和地表反照率都可能影响云辐射效应，其中还包含云对晴空辐射差异的遮蔽。当前分解给出通量来源，物理归因需要进一步比较云性质、温湿廓线，或用同一 EAM 版本做分辨率和海温边界的受控对照。EAMv3 的物理开发主要面向约 100 km 的标准网格，ne4 的粗网格和不同的海温海冰边界都是待区分的因素。<a href="https://doi.org/10.1029/2025MS005120">Xie 等（2025），EAMv3 大气部分</a></p>
 <p><img src="figures/control-budget.png" alt="EAM ne4 减 CESM2 的对照辐射分量" loading="lazy" /></p>
 <p>图 3 · 对照差按晴空通量和云辐射效应分解。正值表示 EAM ne4 在大气顶的净向下通量更大。</p>
-<h2>空间分布</h2>
-<p>EAM ne4 的 30 年平均 ERF 在 384 个原生网格列上均为正，范围为 +0.59 至 +14.25 W/m²。CESM2 原生网格范围为 −1.47 至 +21.66 W/m²，正值覆盖全球面积的 99.92%。两图使用相同色标和各自的原生网格。网格尺度与下边界配置的差异限制了逐点比较。</p>
-<p><img src="figures/spatial-erf.png" alt="EAM ne4 与 CESM2 的全球 ERF 空间分布" loading="lazy" /></p>
-<p>图 4 · 30 年平均大气顶净辐射差（4×CO₂ 减对照），向下为正。海岸线来自 Natural Earth。</p>
+<h2>4×CO₂ 强迫的空间分布</h2>
+<p>将 EAM ne4 与 CESM2、IPSL-CM6A-LR、MIROC6 和 NorESM2-LM 的 30 年配对结果并排比较。四个 CMIP6 模式均取 ESGF 的 <code>piClim-4xCO2</code> 与 <code>piClim-control</code> 月通量，成员为 <code>r1i1p1f1</code>，各自按日历月天数加权。IPSL-CM6A-LR 使用其发布的 <code>gr</code> 网格，经纬边界由规则坐标中点推得，两极截于 ±90°。其余模式用发布的原生网格与网格面积或边界。这里的强迫包含固定海温和海冰条件下的快速调整，是有效辐射强迫（ERF）。单独估计瞬时辐射强迫（IRF）需要额外的辐射诊断。<a href="tables/cmip6-spatial-files.json">ESGF 空间比较文件清单</a> · <a href="https://acp.copernicus.org/articles/20/9591/2020/#section3">固定海温 ERF 与辐射调整的定义</a></p>
+<p><img src="figures/spatial-erf.png" alt="EAM ne4 与四个 CMIP6 RFMIP 模式的 4×CO₂ ERF 全球地图" loading="lazy" /></p>
+<p>图 4 · 五个模式共用一个色标。面板标题为各自面积加权的全球均值，通量向下为正。图采用各自发布网格，色标覆盖全部格点值。海岸线来自 Natural Earth。</p>
+<table>
+<thead>
+<tr>
+<th>30 年平均 ERF（W/m²）</th>
+<th style="text-align:right">全球</th>
+<th style="text-align:right">90°S–30°S</th>
+<th style="text-align:right">30°S–30°N</th>
+<th style="text-align:right">30°N–90°N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EAM ne4</td>
+<td style="text-align:right">7.81</td>
+<td style="text-align:right">6.94</td>
+<td style="text-align:right">8.92</td>
+<td style="text-align:right">6.32</td>
+</tr>
+<tr>
+<td>CESM2</td>
+<td style="text-align:right">8.90</td>
+<td style="text-align:right">6.85</td>
+<td style="text-align:right">10.37</td>
+<td style="text-align:right">7.97</td>
+</tr>
+<tr>
+<td>IPSL-CM6A-LR</td>
+<td style="text-align:right">8.01</td>
+<td style="text-align:right">6.72</td>
+<td style="text-align:right">9.07</td>
+<td style="text-align:right">7.21</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td style="text-align:right">7.33</td>
+<td style="text-align:right">6.25</td>
+<td style="text-align:right">8.36</td>
+<td style="text-align:right">6.43</td>
+</tr>
+<tr>
+<td>NorESM2-LM</td>
+<td style="text-align:right">8.17</td>
+<td style="text-align:right">6.10</td>
+<td style="text-align:right">9.53</td>
+<td style="text-align:right">7.48</td>
+</tr>
+</tbody>
+</table>
+<p>五个模式在 30°S–30°N 的带平均 ERF 都高于各自的两个中高纬带。EAM ne4 的热带平均为 8.92 W/m²，落在四个 CMIP6 模式的 8.36–10.37 W/m² 范围内。其南半球中高纬平均为 6.94 W/m²，略高于这四个模式的 6.10–6.85 W/m²。带平均按网格中心所属纬带和整格面积计算。EAM ne4 的 384 个格点均为正，范围为 0.59–14.25 W/m²，四个参考模式的正值面积均超过 99%。格点极值受空间分辨率和各自海温海冰边界影响。<a href="tables/spatial-erf.csv">纬带及长短波分量 CSV</a></p>
+<p><img src="figures/spatial-erf-components.png" alt="EAM ne4 和 CESM2 的 4×CO₂ 净长波与净短波变化" loading="lazy" /></p>
+<p>图 5 · 左列为净长波差，右列为净短波差，四幅图共用色标。两模式的热带强迫以长波为主。30°N 以北的 CESM2 净短波增加 3.70 W/m²，EAM ne4 增加 1.91 W/m²。在这一纬带，两者的净长波分别增加 4.27 和 4.41 W/m²，所以短波主导净强迫的模式差异。</p>
+<p>在全球尺度，三个新增模式的复算结果与 Smith 等（2020）表 2 所列 4×CO₂ 结果最多相差 0.024 W/m²。该研究将 4×CO₂ 结果缩放至 1.4×CO₂，在图 6a 给出多模式平均空间格局，在同图其余面板给出辐射调整分解。Forster 等（2016）图 5 给出了 HadGEM2 的 4×CO₂ 固定海温结果，两种海温边界下空间格局相近。<a href="https://acp.copernicus.org/articles/20/9591/2020/#Ch1.T2">Smith 等（2020）表 2</a> · <a href="https://acp.copernicus.org/articles/20/9591/2020/#Ch1.F6">Smith 等（2020）图 6</a> · <a href="https://doi.org/10.1002/2016JD025320">Forster 等（2016）图 5</a></p>
 <h2>CMIP6 RFMIP 实验与 ne4 配置</h2>
 <p>CMIP6 官方实验词表有 <strong>17 个 RFMIP 实验 ID</strong>。14 个固定海温／海冰案例使用 <code>ne4pg2_oQU480</code>，两个耦合草案考虑 <code>ne4pg2_r05_oQU480</code>，离线辐射部分提供 ESGF 参考入口。下表的年份取官方词表或协议设计。ESGF 部分发表结果的覆盖期较短，以各数据集为准。<a href="https://wcrp-cmip.github.io/CMIP6_CVs/docs/CMIP6_experiment_id.html">CMIP6 官方实验词表</a> · <a href="https://doi.org/10.5194/gmd-9-3447-2016">实验协议</a> · <a href="https://pcmdi.llnl.gov/CMIP6/ArchiveStatistics/esgf_data_holdings/RFMIP/index.html">ESGF 数据覆盖</a></p>
 <table>
@@ -258,8 +310,9 @@
 <p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip">完整 RFMIP 目录</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Feam-ne4">EAM ne4 固定海温</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Fe3sm-coupled-ne4">E3SM ne4 耦合</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Fradiation">离线辐射</a> · <a href="https://doi.org/10.1029/2020JD033483">rad-irf 基准论文</a></p>
 <h2>可复算数据</h2>
 <p><a href="tables/annual-global.csv">全球逐年辐射诊断 CSV</a> · <a href="tables/diagnostics.json">完整验收与统计量 JSON</a> · <a href="tables/cmip6-rfmip-smith2020.csv">CMIP6 多模型 ERF CSV</a></p>
-<p>从 EarthModelHub 根目录运行分析脚本，<code>CESM2_DIR</code> 为按清单下载的数据目录，<code>COASTLINE_GEOJSON</code> 为 Natural Earth 1:110m 海岸线文件。<a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a></p>
+<p>从 EarthModelHub 根目录运行分析脚本。按两份 ESGF 清单将 CESM2 数据放入 <code>CESM2_DIR</code>，将 IPSL-CM6A-LR、MIROC6 和 NorESM2-LM 数据放入 <code>CMIP6_SPATIAL_DIR</code>。<code>COASTLINE_GEOJSON</code> 为 Natural Earth 1:110m 海岸线文件。<a href="tables/cesm2-files.json">CESM2 文件清单</a> · <a href="tables/cmip6-spatial-files.json">其余模式文件清单</a> · <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a></p>
 <pre><code class="language-bash">python scripts/e3sm/analyze_rfmip_ne4.py \
-  --cesm2 &quot;$CESM2_DIR&quot; --coastline &quot;$COASTLINE_GEOJSON&quot;
+  --cesm2 &quot;$CESM2_DIR&quot; --cmip6-spatial &quot;$CMIP6_SPATIAL_DIR&quot; \
+  --coastline &quot;$COASTLINE_GEOJSON&quot;
 </code></pre>
 </article></main></body></html>

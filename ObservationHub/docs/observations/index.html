@@ -177,10 +177,10 @@ thead th { position: sticky; top: 0; z-index: 1; background: var(--head); color:
 #catalog-table { table-layout: fixed; min-width: 43rem; overflow-wrap: anywhere; }
 #catalog-workspace[data-view="tasks"] #catalog-table { min-width: 28rem; }
 #catalog-table > thead th { font-size: .875rem; }
-.column-variables { width: 25%; }
-.column-region { width: 15%; }
-.column-type { width: 14%; }
-.column-years { width: 7rem; }
+.column-variables { width: 22%; }
+.column-region { width: 13%; }
+.column-type { width: 12%; }
+.column-years { width: 6.5rem; }
 .column-charts { width: 7.25rem; }
 .column-task-type { width: 23%; }
 .column-inputs { width: 38%; }
@@ -225,6 +225,7 @@ thead th { position: sticky; top: 0; z-index: 1; background: var(--head); color:
 .record-row .column-type, .record-row .column-years { color: var(--muted); }
 .record-row .column-years { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .catalog-charts { display: flex; align-items: center; gap: .45rem; }
+.catalog-charts .report-link { padding: .125rem .25rem; font-size: .8125rem; }
 .pill { display: inline-block; border-radius: 999px; background: #e5f2e8; color: #1d6b45; padding: .0625rem .5rem; font-size: .875rem; }
 .pill.secondary { background: #e7eef6; color: #2c5278; }
 .empty { padding: 3rem 1rem; text-align: center; color: var(--muted); }
@@ -281,6 +282,7 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
   .tabs a, .gallery-actions > a { padding-inline: .5rem; }
   .bar .search { order: 1; flex-basis: 100%; }
   #catalog-workspace .bar .search { order: 0; flex: 1 0 100%; }
+  #catalog-workspace .resultbar { min-height: 1.45rem; line-height: 1.45rem; }
   .bar h1 { flex: 1; }
   th, td { padding-inline: .5rem; }
   #catalog-table .column-name { position: sticky; inset-inline-start: 0; box-shadow: 1px 0 var(--line); }
@@ -427,7 +429,7 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
           <thead><tr id="catalog-head"></tr></thead>
         </table>
       </div>
-      <div id="column-options" class="column-options" popover></div>
+      <div id="column-options" class="column-options" role="group" popover></div>
     </section>
   </div>
   <section class="analysis-panel" id="analysis-panel" aria-labelledby="analysis-title" hidden>
@@ -2847,7 +2849,7 @@ function refine(field, value) {
   const panel = inAnalysis ? analysisFilter(field) : columnOptions;
   const focusFilter = panel.contains(document.activeElement);
   const focusChip = byId("chips").contains(document.activeElement);
-  if (!inAnalysis) columnOptions.hidePopover();
+  if (!inAnalysis) closeColumnOptions();
   navigate({...state, [field]: value, open: "", profile: "", variable: ""});
   if (focusFilter) {
     const target = inAnalysis ? panel.querySelector('[aria-pressed="true"]') :
@@ -2886,14 +2888,20 @@ function filterGroup(container, field, allRows, matches) {
 }
 
 let columnAnchor;
+function closeColumnOptions() {
+  if (columnOptions.matches(":popover-open")) columnOptions.hidePopover();
+}
+
 columnOptions.addEventListener("beforetoggle", event => {
   if (event.newState !== "closed") return;
   columnAnchor?.setAttribute("aria-expanded", "false");
   columnAnchor = null;
 });
+byId("tablewrap").addEventListener("scroll", closeColumnOptions, {passive: true});
+window.addEventListener("resize", closeColumnOptions);
 
 function renderCatalogHead(view, rows, searched) {
-  columnOptions.hidePopover();
+  closeColumnOptions();
   const headers = view.columns.map(([label, name, field]) => {
     const cell = element("th", field ? null : label, "column-" + name);
     cell.scope = "col";
@@ -3003,8 +3011,7 @@ function previewButton(profile, tr) {
     bar.style.height = (100 * bin.count / maximum) + "%";
     bars.append(bar);
   }
-  if (bins.length) button.append(bars);
-  button.append(element("span", variable.name));
+  button.append(bins.length ? bars : element("span", "Plot"));
   button.addEventListener("click", () => {
     const toggleOff = inlineButton === button;
     clearInlineFigures();
@@ -3027,70 +3034,54 @@ function previewButton(profile, tr) {
   return button;
 }
 
-const narrowCatalog = window.matchMedia("(max-width: 600px)");
 function setCatalogSpan(cell) {
-  cell.dataset.fullRow = "";
-  cell.colSpan = narrowCatalog.matches ? 2 : 3;
+  cell.colSpan = views[state.view].columns.length;
 }
-
-narrowCatalog.addEventListener("change", () => {
-  for (const cell of catalogTable.querySelectorAll("[data-full-row]")) setCatalogSpan(cell);
-});
 
 function renderRows(rows) {
   clearInlineFigures();
   const isTask = state.view === "tasks";
-  const groups = new Map();
+  const body = element("tbody");
   for (const row of rows) {
-    if (!groups.has(row.category)) groups.set(row.category, []);
-    groups.get(row.category).push(row);
-  }
-  const sections = [];
-  for (const [category, entries] of groups) {
-    const group = element("tbody");
-    const header = element("tr", null, "record-group-heading");
-    header.dataset.group = category;
-    const heading = element("th");
-    heading.scope = "rowgroup";
-    setCatalogSpan(heading);
-    const label = element("span", null, "group-title");
-    label.append(element("span", category), element("span", entries.length, "group-count"));
-    heading.append(label);
-    header.append(heading);
-    group.append(header);
-    for (const row of entries) {
-      const tr = element("tr", null, "record-row");
-      const title = element("td");
-      const link = internalLink(row.title, state.view, row.id, "title");
-      link.dataset.entryId = row.id;
-      title.append(link, isTask ? element("span", row.id, "mono") : element("span", row.kind, "dataset-kind"));
-      if (row.figure_report) title.append(figureReportLink(row.figure_report, "Figures and data"));
-      tr.append(title);
-      if (isTask) {
-        const inputs = element("td", null, "input-count");
-        inputs.append(element("span", row.datasets.length, "pill secondary"));
-        tr.append(element("td", row.description), inputs);
-      } else {
-        const preview = element("td");
-        const profile = profilesByDataset.get(row.id);
-        preview.append(profile ? previewButton(profile, tr) : element("span", "Catalog only", "dataset-no-chart"));
-        tr.append(preview, element("td", row.coverage || "—", "dataset-coverage-cell"));
-      }
-      group.append(tr);
+    const tr = element("tr", null, "record-row");
+    const title = element("th", null, "column-name");
+    title.scope = "row";
+    const link = internalLink(shortTitle(row), state.view, row.id, "title");
+    link.dataset.entryId = row.id;
+    link.title = row.title;
+    title.append(link);
+    tr.append(title);
+    if (isTask) {
+      const inputs = row.datasets.map(id => shortTitle(views.datasets.index.get(id))).join(" · ");
+      tr.append(element("td", filterLabel("category", row.category), "column-task-type"), element("td", inputs || "—", "column-inputs"));
+    } else {
+      const listing = row.listing || {};
+      const years = element("td", listing.years || "—", "column-years");
+      if (row.coverage) years.title = row.coverage;
+      const preview = element("td", null, "column-charts");
+      const charts = element("div", null, "catalog-charts");
+      const profile = profilesByDataset.get(row.id);
+      if (profile) charts.append(previewButton(profile, tr));
+      if (row.figure_report) charts.append(figureReportLink(row.figure_report, "Figures"));
+      preview.append(charts.childElementCount ? charts : "—");
+      tr.append(
+        element("td", listing.variables?.join(" · ") || "—", "column-variables"),
+        element("td", listing.region || "—", "column-region"),
+        element("td", filterLabel("kind", row.kind), "column-type"),
+        years, preview,
+      );
     }
-    sections.push(group);
+    body.append(tr);
   }
-  if (!sections.length) {
-    const group = element("tbody");
+  if (!rows.length) {
     const row = element("tr");
-    const cell = element("td", "No records match your filters.", "empty");
+    const cell = element("td", "No matches", "empty");
     setCatalogSpan(cell);
     row.append(cell);
-    group.append(row);
-    sections.push(group);
+    body.append(row);
   }
-  for (const body of Array.from(catalogTable.tBodies)) body.remove();
-  catalogTable.append(...sections);
+  catalogTable.tBodies[0]?.remove();
+  catalogTable.append(body);
 }
 
 function listSection(parent, title, items) {
@@ -3182,7 +3173,9 @@ function renderDetail(row) {
       body.append(figures.block);
       requestAnimationFrame(() => { if (detail.open && detailGrid === figures.grid) figures.paint(); });
     }
-    metadata(body, [["Source ID", row.id, true], ["Publisher or archive", row.publisher], ["Coverage", row.coverage], ["Storage", row.storage], ["Repository path", row.path, true]]);
+    metadata(body, [["Source ID", row.id, true], ["Publisher or archive", row.publisher],
+      ["Variables", row.listing?.variables?.join(" · ")], ["Region", row.listing?.region],
+      ["Coverage", row.coverage || row.listing?.years], ["Storage", row.storage], ["Repository path", row.path, true]]);
     listSection(body, "Related tasks", (tasksByDataset.get(row.id) || []).map(task => internalLink(task.title, "tasks", task.id)));
   }
   listSection(body, "Sources and documentation", row.links.map(link => externalLink(link.label, link.url)));
@@ -3198,38 +3191,22 @@ function renderDetail(row) {
 
 let lastCatalogFilters;
 function renderCatalog() {
-  const isTask = state.view === "tasks";
-  const fields = isTask ? ["category", "input"] : ["category", "kind", "storage"];
-  const filters = JSON.stringify([state.view, state.q || "", ...fields.map(field => state[field] || "")]);
+  const view = views[state.view];
+  const filters = JSON.stringify([state.view, state.q || "", ...view.fields.map(field => state[field] || "")]);
   if (filters === lastCatalogFilters) return;
 
-  const view = views[state.view];
   const rows = data[state.view];
   const searched = searchRows(rows);
-  const matching = searched.filter(row => passesFilters(row, fields));
-  const filtered = Boolean(state.q || fields.some(field => state[field]));
+  const matching = searched.filter(row => passesFilters(row, view.fields));
+  const filtered = Boolean(state.q || view.fields.some(field => state[field]));
 
   byId("catalog-workspace").dataset.view = state.view;
-  byId("view-title").textContent = view.title;
   byId("table-caption").textContent = view.title;
-  byId("column-title").textContent = view.item;
-  byId("column-summary").textContent = isTask ? "Description" : "Coverage";
-  byId("column-context").hidden = !isTask;
-  byId("column-preview").hidden = isTask;
-  byId("category-heading").textContent = isTask ? "By category" : "By topic";
-  byId("storage-group").hidden = isTask;
-  byId("kind-heading").textContent = isTask ? "By input dataset" : "By data type";
-  query.placeholder = isTask ? "Search by task, model, or dataset" : "Search by name, ID, or source";
+  query.placeholder = state.view === "tasks" ? "CAMx, CNEMC, wet deposition" : "O3, PM2.5, China";
   if (query.value !== (state.q || "")) query.value = state.q || "";
-  byId("reset").disabled = !filtered;
-
-  renderFilterGroups(fields, rows, searched);
-  datasetOverview.hidden = isTask;
-  if (!isTask) window.renderDatasetOverview(datasetOverview, matching, {
-    allRows: rows, profileIds: profilesByDataset.keys(), selectedCategory: state.category,
-    filtered, onCategory: category => refine("category", category),
-  });
-  byId("result-count").textContent = matching.length + " of " + rows.length + " " + state.view;
+  byId("reset").hidden = !filtered;
+  byId("result-count").textContent = (filtered ? matching.length + " / " : "") + rows.length + " " + state.view;
+  renderCatalogHead(view, rows, searched);
   renderChips();
   renderRows(matching);
   byId("tablewrap").scrollTop = 0;
@@ -3246,6 +3223,7 @@ function render() {
   byId("catalog-workspace").hidden = isAnalysis;
   byId("analysis-panel").hidden = !isAnalysis;
   if (isAnalysis) {
+    closeColumnOptions();
     clearInlineFigures();
     if (detail.open) {
       detail.close();

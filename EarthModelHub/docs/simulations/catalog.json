@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:17:16Z",
-    "model_date": "0674-05-31",
-    "model_date_observed_at": "2026-12-02T10:15:40Z",
+    "estimated_finish_at": "2026-12-07T14:12:08Z",
+    "model_date": "0674-08-06",
+    "model_date_observed_at": "2026-12-02T10:20:32Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T02:03:30Z",
-    "model_date": "0063-04-19",
-    "model_date_observed_at": "2026-12-02T10:15:41Z",
+    "estimated_finish_at": "2026-12-09T01:58:10Z",
+    "model_date": "0063-06-13",
+    "model_date_observed_at": "2026-12-02T10:20:32Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -55675,6 +55675,174 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "benchmark_2015_mix_co",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 Table 1 · 2015 年 MIX 亚洲 CO",
+    "description": "MIX v2015-03 的 2010 月排放，沿用作者代码的年份截断与小时因子。论文参考值为 GC-Adjoint-HEMCO 321.71 Tg，GC-v12 321.18 Tg。",
+    "compset": "Tagged CO · MIX 亚洲 CO · 离线排放诊断",
+    "res": "全球 4°×5°",
+    "group": "排放与源汇",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:17:40Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Table 1",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "GC-Adjoint-HEMCO author source",
+        "url": "https://doi.org/10.5281/zenodo.7512111"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "benchmark_2015_apei_co",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 Table 1 · 2015 年 APEI 加拿大 CO",
+    "description": "APEI v2016-11 的 2014 年排放，核对原生积分及论文所述的 19% tagged-CO 修正。论文参考值为 GC-Adjoint-HEMCO 6.17 Tg，GC-v12 6.10 Tg。",
+    "compset": "Tagged CO · APEI 加拿大 CO · 离线排放诊断",
+    "res": "全球 4°×5°",
+    "group": "排放与源汇",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:17:40Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Table 1",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "GC-Adjoint-HEMCO author source",
+        "url": "https://doi.org/10.5281/zenodo.7512111"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "benchmark_2015_nei2011_co",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 Table 1 · 2015 年 NEI2011 美国 CO",
+    "description": "NEI2011 月度地面和高架源，沿用作者代码的年度、日变化和周末缩放。论文参考值为 GC-Adjoint-HEMCO 37.70 Tg，GC-v12 35.83 Tg。",
+    "compset": "Tagged CO · NEI2011 美国 CO · 离线排放诊断",
+    "res": "全球 4°×5°",
+    "group": "排放与源汇",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:17:40Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Table 1",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "GC-Adjoint-HEMCO author source",
+        "url": "https://doi.org/10.5281/zenodo.7512111"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co"
+      ]
+    }
+  },
+  {
     "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
     "task": "tang_2023_gcadj_hemco",
     "name": "forward_merra2_2015",
@@ -56040,8 +56208,21 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T10:15:56Z",
-    "created_at_kind": "configuration",
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T10:17:45Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "c2bab16db2504b4aa2cb79eaf130bb12",
+        "status": "completed",
+        "started_at": "2026-12-02T10:16:28Z",
+        "finished_at": "2026-12-02T10:17:45Z"
+      }
+    ],
+    "created_at": "2026-12-02T10:16:28Z",
+    "result_time": "2026-12-02T10:17:45Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [
       {
@@ -60634,9 +60815,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:29:58Z",
-    "model_date": "2009-03-06",
-    "model_date_observed_at": "2026-12-02T10:16:36Z",
+    "estimated_finish_at": "2026-12-03T08:30:00Z",
+    "model_date": "2009-03-25",
+    "model_date_observed_at": "2026-12-02T10:21:19Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -60692,9 +60873,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:55:24Z",
-    "model_date": "2018-11-14",
-    "model_date_observed_at": "2026-12-02T10:16:38Z",
+    "estimated_finish_at": "2026-12-02T17:55:56Z",
+    "model_date": "2018-12-03",
+    "model_date_observed_at": "2026-12-02T10:21:18Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

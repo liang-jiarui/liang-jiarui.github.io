@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:17:15Z",
-    "model_date": "0675-07-22",
-    "model_date_observed_at": "2026-12-02T10:45:19Z",
+    "estimated_finish_at": "2026-12-07T14:03:51Z",
+    "model_date": "0675-09-24",
+    "model_date_observed_at": "2026-12-02T10:49:54Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T02:10:25Z",
-    "model_date": "0064-03-21",
-    "model_date_observed_at": "2026-12-02T10:45:21Z",
+    "estimated_finish_at": "2026-12-09T02:03:30Z",
+    "model_date": "0064-05-12",
+    "model_date_observed_at": "2026-12-02T10:49:55Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -46223,6 +46223,1383 @@
     }
   },
   {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "forward_geos5_2010",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2010 正向 · GEOS-5 全球 PM₂.₅",
+    "description": "用 2010 年 GEOS-5 同化气象和 HTAP v2.2 人为排放驱动 v35 正向模拟，计算 PM₂.₅ 并给伴随积分提供正向状态。",
+    "compset": "正向 PM₂.₅ 化学输送",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "2010 年化学输送与伴随",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2010",
+      "length": "两月窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Methods",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "HTAP v2.2 排放清单",
+        "url": "https://doi.org/10.5194/acp-15-11411-2015"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "adjoint_pm25_168_countries_2010",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2010 伴随 · 168 个受体国 PM₂.₅ 灵敏度",
+    "description": "以卫星 PM₂.₅ 校正的人口加权暴露为目标函数，对 BC、OC、NH₃、NOₓ 和 SO₂ 的格点排放求一阶灵敏度。论文报告约 2,000 组正向与伴随配对窗口。",
+    "compset": "人口加权暴露伴随",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "2010 年化学输送与伴随",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2010",
+      "length": "两月窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Methods",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "Nawaz et al. 2023 · 两月窗口方法",
+        "url": "https://doi.org/10.1029/2022GH000713"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_baseline_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp3_baseline_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP3-Baseline 共同对照",
+    "description": "所有 2040 排放差值以当年 SSP3-Baseline 为参照。其相对于自身的排放差和避免死亡数均为零。",
+    "compset": "SSP–RCP 排放投影基线",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Methods",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_baseline_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_baseline_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_19_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp1_19_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP1-19",
+    "description": "SSP1 与 1.9 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_19_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_19_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_26_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp1_26_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP1-26",
+    "description": "SSP1 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_26_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_26_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_34_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp1_34_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP1-34",
+    "description": "SSP1 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_34_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_34_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_45_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp1_45_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP1-45",
+    "description": "SSP1 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_45_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_45_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_baseline_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp1_baseline_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP1-Baseline",
+    "description": "SSP1 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_baseline_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_baseline_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_19_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp2_19_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP2-19",
+    "description": "SSP2 与 1.9 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_19_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_19_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_26_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp2_26_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP2-26",
+    "description": "SSP2 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_26_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_26_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_34_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp2_34_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP2-34",
+    "description": "SSP2 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_34_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_34_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_45_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp2_45_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP2-45",
+    "description": "SSP2 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_45_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_45_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_60_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp2_60_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP2-60",
+    "description": "SSP2 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_60_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_60_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_baseline_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp2_baseline_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP2-Baseline",
+    "description": "SSP2 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_baseline_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_baseline_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_26_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp3_26_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP3-26",
+    "description": "SSP3 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_26_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_26_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp3_34_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP3-34",
+    "description": "SSP3 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_45_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp3_45_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP3-45",
+    "description": "SSP3 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_45_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_45_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_60_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp3_60_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP3-60",
+    "description": "SSP3 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_60_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_60_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_26_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp4_26_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP4-26",
+    "description": "SSP4 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_26_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_26_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_34_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp4_34_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP4-34",
+    "description": "SSP4 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_34_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_34_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_45_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp4_45_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP4-45",
+    "description": "SSP4 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_45_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_45_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_baseline_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp4_baseline_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP4-Baseline",
+    "description": "SSP4 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_baseline_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_baseline_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_26_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp5_26_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP5-26",
+    "description": "SSP5 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_26_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_26_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_34_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp5_34_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP5-34",
+    "description": "SSP5 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_34_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_34_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_45_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp5_45_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP5-45",
+    "description": "SSP5 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_45_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_45_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_60_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp5_60_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP5-60",
+    "description": "SSP5 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_60_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_60_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_baseline_2040",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "ssp5_baseline_2040",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2040 · SSP5-Baseline",
+    "description": "SSP5 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+    "compset": "SSP–RCP 排放与健康投影",
+    "res": "",
+    "group": "2040 年 SSP–RCP 情景",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2040"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Table 1",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      },
+      {
+        "label": "作者的分情景来源–受体数据",
+        "url": "https://zenodo.org/records/18008107"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_baseline_2040"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_baseline_2040"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/supplement_2030",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "supplement_2030",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2030 · SSP–RCP 补充分析",
+    "description": "用 2030 年 SSP3-Baseline 作当年对照，复算避免死亡数、跨境份额与双向交换。通过 SSP1-26 和 SSP3-26 比较 2030 与 2040。",
+    "compset": "补充排放与健康投影",
+    "res": "",
+    "group": "补充实验",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2030"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/supplement_2030"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/supplement_2030"
+      ]
+    }
+  },
+  {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/regional_tf_2050",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "regional_tf_2050",
+    "model": "gcadj",
+    "version": "gcadj_v35_nawaz_2026",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+    "title": "2050 · 区域跨境比例趋势",
+    "description": "在六个区域比较 2030、2040、2050 年的跨境份额，检验不同社会经济路径和减缓档位下区域 TF 的时间变化。",
+    "compset": "区域跨境份额趋势",
+    "res": "",
+    "group": "补充实验",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2030",
+      "end": "2050"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:48:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/regional_tf_2050"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/regional_tf_2050"
+      ]
+    }
+  },
+  {
     "id": "@nr_rf_classic/geoschem_rrtmg/gc_13_2_0/paper_replicates__gc_merra2_fullchem_RRTMG",
     "task": "nr_rf_classic",
     "name": "nr_rf_classic__paper_replicates__gc_merra2_fullchem_RRTMG",
@@ -60948,9 +62325,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:35:10Z",
-    "model_date": "2009-07-02",
-    "model_date_observed_at": "2026-12-02T10:45:47Z",
+    "estimated_finish_at": "2026-12-03T08:32:14Z",
+    "model_date": "2009-07-23",
+    "model_date_observed_at": "2026-12-02T10:50:57Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -61006,9 +62383,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:56:27Z",
-    "model_date": "2019-03-12",
-    "model_date_observed_at": "2026-12-02T10:45:37Z",
+    "estimated_finish_at": "2026-12-02T17:56:57Z",
+    "model_date": "2019-04-03",
+    "model_date_observed_at": "2026-12-02T10:51:03Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

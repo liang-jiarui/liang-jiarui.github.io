@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:30:49Z",
+  "updated_at": "2026-12-02T10:51:43Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -22528,6 +22528,591 @@
       "description": "按 CMIP6 预工业条件续跑 10000 模拟年，固定强迫参考年为 1849，诊断沉积物风化。 归档末态供随后浓度驱动实验和预工业漂移积分使用。"
     },
     {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2010 伴随 · 168 个受体国 PM₂.₅ 灵敏度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fadjoint_pm25_168_countries_2010",
+      "keywords": [
+        "2010",
+        "2010 年化学输送与伴随",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "adjoint_pm25_168_countries_2010",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "两月窗口",
+        "人口加权暴露伴随",
+        "全球 2°×2.5°，47 层"
+      ],
+      "description": "以卫星 PM₂.₅ 校正的人口加权暴露为目标函数，对 BC、OC、NH₃、NOₓ 和 SO₂ 的格点排放求一阶灵敏度。论文报告约 2,000 组正向与伴随配对窗口。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2010 正向 · GEOS-5 全球 PM₂.₅",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fforward_geos5_2010",
+      "keywords": [
+        "2010",
+        "2010 年化学输送与伴随",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "forward_geos5_2010",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "两月窗口",
+        "全球 2°×2.5°，47 层",
+        "正向 PM₂.₅ 化学输送"
+      ],
+      "description": "用 2010 年 GEOS-5 同化气象和 HTAP v2.2 人为排放驱动 v35 正向模拟，计算 PM₂.₅ 并给伴随积分提供正向状态。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/regional_tf_2050",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2050 · 区域跨境比例趋势",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fregional_tf_2050",
+      "keywords": [
+        "2030",
+        "2050",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/regional_tf_2050",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "regional_tf_2050",
+        "区域跨境份额趋势",
+        "补充实验"
+      ],
+      "description": "在六个区域比较 2030、2040、2050 年的跨境份额，检验不同社会经济路径和减缓档位下区域 TF 的时间变化。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_19_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-19",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_19_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_19_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp1_19_2040"
+      ],
+      "description": "SSP1 与 1.9 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-26",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_26_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_26_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp1_26_2040"
+      ],
+      "description": "SSP1 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_34_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_34_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp1_34_2040"
+      ],
+      "description": "SSP1 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-45",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_45_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_45_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp1_45_2040"
+      ],
+      "description": "SSP1 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-Baseline",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_baseline_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_baseline_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp1_baseline_2040"
+      ],
+      "description": "SSP1 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_19_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-19",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_19_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_19_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp2_19_2040"
+      ],
+      "description": "SSP2 与 1.9 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-26",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_26_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_26_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp2_26_2040"
+      ],
+      "description": "SSP2 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_34_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_34_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp2_34_2040"
+      ],
+      "description": "SSP2 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-45",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_45_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_45_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp2_45_2040"
+      ],
+      "description": "SSP2 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_60_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-60",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_60_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_60_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp2_60_2040"
+      ],
+      "description": "SSP2 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-Baseline",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_baseline_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_baseline_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp2_baseline_2040"
+      ],
+      "description": "SSP2 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-26",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_26_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_26_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp3_26_2040"
+      ],
+      "description": "SSP3 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_34_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp3_34_2040"
+      ],
+      "description": "SSP3 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-45",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_45_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_45_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp3_45_2040"
+      ],
+      "description": "SSP3 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_60_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-60",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_60_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_60_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp3_60_2040"
+      ],
+      "description": "SSP3 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-Baseline 共同对照",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_baseline_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_baseline_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放投影基线",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp3_baseline_2040"
+      ],
+      "description": "所有 2040 排放差值以当年 SSP3-Baseline 为参照。其相对于自身的排放差和避免死亡数均为零。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-26",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_26_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_26_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp4_26_2040"
+      ],
+      "description": "SSP4 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_34_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_34_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp4_34_2040"
+      ],
+      "description": "SSP4 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-45",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_45_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_45_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp4_45_2040"
+      ],
+      "description": "SSP4 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-Baseline",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_baseline_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_baseline_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp4_baseline_2040"
+      ],
+      "description": "SSP4 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP5-26",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp5_26_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_26_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp5_26_2040"
+      ],
+      "description": "SSP5 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP5-34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp5_34_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_34_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp5_34_2040"
+      ],
+      "description": "SSP5 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP5-45",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp5_45_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_45_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp5_45_2040"
+      ],
+      "description": "SSP5 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_60_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP5-60",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp5_60_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_60_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp5_60_2040"
+      ],
+      "description": "SSP5 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP5-Baseline",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp5_baseline_2040",
+      "keywords": [
+        "2040",
+        "2040 年 SSP–RCP 情景",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_baseline_2040",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP–RCP 排放与健康投影",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "ssp5_baseline_2040"
+      ],
+      "description": "SSP5 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/supplement_2030",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2030 · SSP–RCP 补充分析",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fsupplement_2030",
+      "keywords": [
+        "2030",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/supplement_2030",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "reference",
+        "supplement_2030",
+        "补充实验",
+        "补充排放与健康投影"
+      ],
+      "description": "用 2030 年 SSP3-Baseline 作当年对照，复算避免死亡数、跨境份额与双向交换。通过 SSP1-26 和 SSP3-26 比较 2030 与 2040。"
+    },
+    {
       "id": "emh:simulation:@nr_rf_classic/geoschem_rrtmg/gc_13_2_0/fireearth__gc_merra2_fullchem_RRTMG",
       "hub": "EMH",
       "type": "Simulation",
@@ -30156,6 +30741,17 @@
       "description": "Mengis 等（2020）评估全球气候与碳循环的六组 GEOMAR 归档实验。"
     },
     {
+      "id": "emh:task:nawaz_2026_air_pollution_inequality",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+      "url": "../EarthModelHub/docs/simulations/?task=nawaz_2026_air_pollution_inequality",
+      "keywords": [
+        "nawaz_2026_air_pollution_inequality"
+      ],
+      "description": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。"
+    },
+    {
       "id": "emh:task:nr_rf_classic",
       "hub": "EMH",
       "type": "Task",
@@ -36658,7 +37254,7 @@
         "2026",
         "Carbon cycle",
         "EGUsphere preprint",
-        "EMH public-ensemble replay",
+        "EMH rerun (public ensemble)",
         "GFED4.1s delayed CWD",
         "GFED4.1s instantaneous",
         "GFED5.1 delayed CWD",
@@ -36668,73 +37264,263 @@
         "Partial reproduction",
         "Preprint Tables 4–5",
         "Tg C yr⁻¹",
-        "Three EMH cases are archived. The report pairs all seven figures with new diagnostics and checks all five tables. The Zenodo archive matches all 30 modeled ins…",
+        "Three EMH cases are archived. Figure 2 plots all 256 OSCAR regions for each forcing using an independently rebuilt GFED crosswalk. The report separates Zenodo…",
         "Wildfire"
       ],
       "description": "Rerun the two GFED historical simulations and the analytical post-fire recovery experiment with the public OSCAR-fire v1.0 ensemble.",
-      "content_hash": "1da5376c064e5e49b558acb5413ce630c5c84a1a4d233c94079106ed64a99056"
+      "content_hash": "508454b2db04fa08f6d50dff77135964b3724723b6a4436edb9aeef6a3b688c0"
     }
   ],
   "recent": [
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
+      "id": "emh:task:nawaz_2026_air_pollution_inequality",
       "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 APEI 加拿大 CO",
-      "description": "APEI v2016-11 的 2014 年排放代表模拟年 2015。作者模块算得 6.172267 Tg CO，较论文 Table 1 同版的 6.17 Tg 高 0.0367%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_apei_co",
-      "date": "2026-12-02T10:30:49Z",
-      "change": "updated"
+      "type": "Task",
+      "title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+      "description": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 24 个 SSP–RCP 对照情景和共同基线，以及 2030 年和 2050 年补充分析。论文与作者数据均有公开链接。",
+      "url": "../EarthModelHub/docs/simulations/?task=nawaz_2026_air_pollution_inequality",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
     },
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 DICE Africa＋EDGARv43 CO",
-      "description": "作者模块合并非洲 DICE 和 EDGARv43 后为 86.504823 Tg CO，较论文 Table 1 同版的 83.02 Tg 高 4.1976%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_dice_edgar_co",
-      "date": "2026-12-02T10:30:49Z",
-      "change": "updated"
+      "title": "2010 伴随 · 168 个受体国 PM₂.₅ 灵敏度",
+      "description": "以卫星 PM₂.₅ 校正的人口加权暴露为目标函数，对 BC、OC、NH₃、NOₓ 和 SO₂ 的格点排放求一阶灵敏度。论文报告约 2,000 组正向与伴随配对窗口。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fadjoint_pm25_168_countries_2010",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
     },
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co",
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 MIX 亚洲 CO",
-      "description": "2010 年 MIX v2015-03 月排放代表模拟年 2015。作者模块算得 321.438928 Tg CO，较论文 Table 1 同版的 321.71 Tg 低 0.0843%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_mix_co",
-      "date": "2026-12-02T10:30:49Z",
-      "change": "updated"
+      "title": "2010 正向 · GEOS-5 全球 PM₂.₅",
+      "description": "用 2010 年 GEOS-5 同化气象和 HTAP v2.2 人为排放驱动 v35 正向模拟，计算 PM₂.₅ 并给伴随积分提供正向状态。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fforward_geos5_2010",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
     },
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/regional_tf_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 NEI2011 美国 CO",
-      "description": "沿用作者代码的年度、日变化和周末缩放，算得 37.546043 Tg CO，较论文 Table 1 同版的 37.70 Tg 低 0.4084%。报告列出日型映射的影响。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_nei2011_co",
-      "date": "2026-12-02T10:30:49Z",
-      "change": "updated"
+      "title": "2050 · 区域跨境比例趋势",
+      "description": "在六个区域比较 2030、2040、2050 年的跨境份额，检验不同社会经济路径和减缓档位下区域 TF 的时间变化。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fregional_tf_2050",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
     },
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_19_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
-      "description": "仅开平流，在同一个末步全球 CO 质量目标上比较伴随与中心差分。±10% 排放扰动下，第 1、5、15 层的相对差异分别为 +0.2087%、+0.6604%、−3.6540%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
-      "date": "2026-12-02T10:30:49Z",
-      "change": "updated"
+      "title": "2040 · SSP1-19",
+      "description": "SSP1 与 1.9 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_19_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
     },
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_26_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "2015 年 CO 排放与源汇诊断",
-      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。Table 1 的六项 GC-Adjoint-HEMCO 清单总量都有单项复算。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fco_inventory_2015",
-      "date": "2026-12-02T10:30:49Z",
-      "change": "updated"
+      "title": "2040 · SSP1-26",
+      "description": "SSP1 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_26_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-34",
+      "description": "SSP1 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_34_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-45",
+      "description": "SSP1 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_45_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp1_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP1-Baseline",
+      "description": "SSP1 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp1_baseline_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_19_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-19",
+      "description": "SSP2 与 1.9 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_19_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-26",
+      "description": "SSP2 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_26_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-34",
+      "description": "SSP2 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_34_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-45",
+      "description": "SSP2 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_45_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_60_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-60",
+      "description": "SSP2 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_60_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp2_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP2-Baseline",
+      "description": "SSP2 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp2_baseline_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-26",
+      "description": "SSP3 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_26_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-34",
+      "description": "SSP3 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_34_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-45",
+      "description": "SSP3 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_45_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_60_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-60",
+      "description": "SSP3 与 6.0 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_60_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP3-Baseline 共同对照",
+      "description": "所有 2040 排放差值以当年 SSP3-Baseline 为参照。其相对于自身的排放差和避免死亡数均为零。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_baseline_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-26",
+      "description": "SSP4 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_26_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_34_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-34",
+      "description": "SSP4 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_34_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_45_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-45",
+      "description": "SSP4 与 4.5 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_45_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp4_baseline_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP4-Baseline",
+      "description": "SSP4 基线路径。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp4_baseline_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp5_26_2040",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2040 · SSP5-26",
+      "description": "SSP5 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp5_26_2040",
+      "date": "2026-12-02T10:51:43Z",
+      "change": "added"
     },
     {
       "id": "paper-replicates:paper reproduction:zhang-2026-oscar-fire",
@@ -36743,198 +37529,8 @@
       "title": "Zhang et al. 2026 · OSCAR-fire v1.0",
       "description": "Rerun the two GFED historical simulations and the analytical post-fire recovery experiment with the public OSCAR-fire v1.0 ensemble.",
       "url": "paper-replicates/#zhang-2026-oscar-fire",
-      "date": "2026-12-02T10:26:46Z",
+      "date": "2026-12-02T10:51:43Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer-r2i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histaer · r2i1p1f1",
-      "description": "仅人为气溶胶及其前体物随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histaer-r2i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer-r3i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histaer · r3i1p1f1",
-      "description": "仅人为气溶胶及其前体物随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histaer-r3i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall-r2i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histall · r2i1p1f1",
-      "description": "所有外加强迫随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histall-r2i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall-r3i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histall · r3i1p1f1",
-      "description": "所有外加强迫随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histall-r3i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg-r2i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histghg · r2i1p1f1",
-      "description": "仅长寿命温室气体随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histghg-r2i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg-r3i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histghg · r3i1p1f1",
-      "description": "仅长寿命温室气体随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histghg-r3i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histnat-r2i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histnat · r2i1p1f1",
-      "description": "仅太阳和火山等自然外加强迫随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histnat-r2i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histnat-r3i1p1f1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-histnat · r3i1p1f1",
-      "description": "仅太阳和火山等自然外加强迫随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-histnat-r3i1p1f1",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:cmip6_rfmip_ne4",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-      "description": "CMIP6 RFMIP 的 16 个 ne4 气候试验 ID。四个瞬变试验各配置三成员，共 24 个积分案例，另附 rad-irf 参考。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmip6_rfmip_ne4",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 GFED4 火烧 CO",
-      "description": "作者 GFED4 模块离线计算 2015 年火烧 CO 为 437.133843 Tg，较论文 Table 1 的 GC-Adjoint-HEMCO（435.89 Tg）高 0.2854%，四舍五入与 GC-v12（437.13 Tg）一致。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_gfed4_co",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:zhang_2026_oscar_fire",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "Zhang 2026 · OSCAR-fire v1.0",
-      "description": "两套 GFED 历史强迫与 2002 年单次火后的解析恢复试验。复跑采用 Zenodo 公开的 1,000 个参数成员。",
-      "url": "../EarthModelHub/docs/simulations/?task=zhang_2026_oscar_fire",
-      "date": "2026-12-02T08:37:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed41s",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "OSCAR-fire · GFED4.1s 历史试验",
-      "description": "2001–2016 年，公开 1,000 成员。逐年火烧面积强迫、瞬时火排放、CWD 与 PyC 遗留通量。对应图 2–5 与表 4–5。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Fhistorical_gfed41s",
-      "date": "2026-12-02T08:37:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed51",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "OSCAR-fire · GFED5.1 历史试验",
-      "description": "2002–2022 年，公开 1,000 成员。逐年火烧面积强迫、瞬时火排放、CWD 与 PyC 遗留通量。对应图 2–5 与表 4–5。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Fhistorical_gfed51",
-      "date": "2026-12-02T08:37:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "OSCAR-fire · 2002 年单次火后解析恢复",
-      "description": "以 GFED5.1 的 2002 年为基准，计算 14 个 GFED 区域、300 年地上植被与土壤凋落物碳恢复，绘制前 150 年。对应图 6–7。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Frecovery_gfed51_2002",
-      "date": "2026-12-02T08:37:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Akinjole 2026 Fig. S1 · 船舶羽流一阶灵敏度",
-      "description": "NO 和 O₃ 初值扰动对应八个船舶化学通量面板。斜率和 R² 均匹配原图显示精度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s1",
-      "date": "2026-12-02T08:35:23Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Akinjole 2026 Fig. S2 · 船舶羽流二阶灵敏度",
-      "description": "NO 与 O₃ 初值的混合灵敏度采用四个原论文通量面板。斜率和 R² 均匹配原图显示精度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s2",
-      "date": "2026-12-02T08:35:23Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Akinjole 2026 Fig. S3 · ISORROPIA II 灵敏度",
-      "description": "原作者程序扫描 101×101 个总铵和总硝酸盐组合。气相 NH₃ 对总硫酸盐的一阶和二阶回归均匹配原图显示精度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s3",
-      "date": "2026-12-02T08:35:23Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-4xCO2",
-      "description": "1850 条件下，仅将 CO₂ 设为四倍。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-4xCO2",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-control",
-      "description": "1850 固定外加强迫的正式控制。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "added"
     },
     {
       "id": "mlhub:figure:ba-holdout-spatial-bias",

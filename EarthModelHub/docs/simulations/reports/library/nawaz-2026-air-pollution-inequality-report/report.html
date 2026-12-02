@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nawaz 2026 · 跨境 PM₂.₅ 健康收益 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Experiment protocol</p><article><h1>Nawaz &amp; Henze 2026 · 气候行动与跨境 PM₂.₅ 健康收益</h1>
+<p>M. Omar Nawaz 和 Daven K. Henze，<em>Nature Communications</em> 17, 1649 (2026)。论文用 GEOS-Chem Adjoint v35 估计各地排放变化对受体国人口加权 PM₂.₅ 的影响，再比较不同社会经济与气候减缓情景下的健康收益及其跨境分配。 <a href="https://doi.org/10.1038/s41467-026-68827-0">原论文</a> · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12909814.1/41467_2026_68827_MOESM1_ESM.pdf">补充材料</a> · <a href="https://zenodo.org/records/18008107">作者数据</a></p>
+<h2>2010 年正向与伴随积分</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>论文设置</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正向化学输送</td>
+<td>全球 2° 纬度 × 2.5° 经度，47 层。NASA GMAO 2010 年 GEOS-5 同化气象，HTAP v2.2 人为排放。</td>
+<td>PM₂.₅ 浓度和供伴随反向积分使用的正向状态。</td>
+</tr>
+<tr>
+<td>受体国暴露</td>
+<td>用 0.1° 卫星反演的 PM₂.₅ 做降尺度和幅值校正，再对每个受体国进行人口加权。</td>
+<td>年均人口加权 PM₂.₅ 暴露目标函数 <code>J(m)</code>。</td>
+</tr>
+<tr>
+<td>伴随灵敏度</td>
+<td>按受体国反向积分，求 <code>λ(I,k,m) = ∂J(m)/∂E(I,k)</code>。源格点为 <code>I</code>，受体国为 <code>m</code>，排放物种 <code>k</code> 包括 BC、OC、NH₃、NOₓ 和 SO₂。</td>
+<td>每个受体国对各源格点五种排放的一阶灵敏度场。</td>
+</tr>
+</tbody>
+</table>
+<p>论文对 <strong>168 个受体国</strong>进行正向与伴随配对计算，以两个月为窗口并行，总计约 2,000 组窗口。论文引用的 Nawaz et al. (2023) 方法用 12 个两月窗口，每个窗口前一个月提供自旋和上月排放影响，取后一个月浓度构建暴露。复建 2026 年案例时仍需核实作者的具体窗口、初值及配置。0.1° 数据用于暴露估计，伴随梯度保留在 2° × 2.5° 模式网格。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/#Sec6">论文 Methods</a> · <a href="https://doi.org/10.1029/2022GH000713">两月窗口方法</a> · <a href="https://doi.org/10.5194/acp-15-11411-2015">HTAP v2.2</a></p>
+<h2>未来情景与共同对照</h2>
+<ol>
+<li>取 Fujimori et al. 集成评估模型的 0.5° × 0.5° 格点排放。在原分辨率按 SEDAC CIESIN 国界掩膜拆分来源，用 xESMF 保守重网格到 2° × 2.5°。纳入农业、航空、住宅与商业、电力、工业、国际航运、溶剂、地面交通和废弃物，排除农业废弃物露天焚烧、毁林和稀树草原火等生物质燃烧来源。 <a href="https://doi.org/10.1038/sdata.2018.210">排放数据说明</a></li>
+<li>在同一目标年份，以 <strong>SSP3-Baseline</strong> 为共同排放对照。每个情景逐格计算 <code>ΔE = E(情景) − E(SSP3-Baseline)</code>，再以 2010 年灵敏度乘以差值并对五个物种求和。2040 年是主分析年，所有情景共用 2010 年气象和一阶化学响应。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">论文 Methods，式 1–3</a></li>
+<li>使用 GBD 2019 的 PM₂.₅ 相对风险表与 2010 年人口、基础疾病死亡率，以 GBD Foresight 将后两项投影到分析年份。按受体国、年龄和病因分别以 <code>基础死亡率 × 人口 × (1 − 1/RR)</code> 计算死亡数，对基线暴露及应用源格点暴露变化后的两次估计取差。汇总缺血性心脏病、卒中、慢阻肺、急性下呼吸道感染、肺癌和 2 型糖尿病的避免死亡数。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">论文 Methods，式 4</a> · <a href="https://vizhub.healthdata.org/gbd-results/">GBD 数据入口</a></li>
+</ol>
+<h3>2040 年 24 个对照情景</h3>
+<p>情景编号 19、26、34、45、60 对应 1.9、2.6、3.4、4.5、6.0 W/m²。Baseline 为各自 SSP 的基线。表中死亡数是相对于 2040 年 SSP3-Baseline 的变化。该共同对照的避免死亡数定义为零，另设 Gallery 条目。数值与健康不确定性范围引自论文表 1。 <a href="https://doi.org/10.1038/s41467-026-68827-0">论文表 1</a></p>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align:right">全球人为 NOₓ 排放 (Tg)</th>
+<th style="text-align:right">避免死亡数 (百万)</th>
+<th style="text-align:right">健康不确定性范围 (百万)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSP1-19</td>
+<td style="text-align:right">24.0</td>
+<td style="text-align:right">1.32</td>
+<td style="text-align:right">0.95–1.73</td>
+</tr>
+<tr>
+<td>SSP1-26</td>
+<td style="text-align:right">31.8</td>
+<td style="text-align:right">1.26</td>
+<td style="text-align:right">0.90–1.64</td>
+</tr>
+<tr>
+<td>SSP1-34</td>
+<td style="text-align:right">43.7</td>
+<td style="text-align:right">1.16</td>
+<td style="text-align:right">0.83–1.52</td>
+</tr>
+<tr>
+<td>SSP1-45</td>
+<td style="text-align:right">52.3</td>
+<td style="text-align:right">1.11</td>
+<td style="text-align:right">0.80–1.45</td>
+</tr>
+<tr>
+<td>SSP1-Baseline</td>
+<td style="text-align:right">55.4</td>
+<td style="text-align:right">1.08</td>
+<td style="text-align:right">0.78–1.42</td>
+</tr>
+<tr>
+<td>SSP2-19</td>
+<td style="text-align:right">33.7</td>
+<td style="text-align:right">1.22</td>
+<td style="text-align:right">0.88–1.59</td>
+</tr>
+<tr>
+<td>SSP2-26</td>
+<td style="text-align:right">45.8</td>
+<td style="text-align:right">1.13</td>
+<td style="text-align:right">0.81–1.47</td>
+</tr>
+<tr>
+<td>SSP2-34</td>
+<td style="text-align:right">62.8</td>
+<td style="text-align:right">0.98</td>
+<td style="text-align:right">0.71–1.28</td>
+</tr>
+<tr>
+<td>SSP2-45</td>
+<td style="text-align:right">85.1</td>
+<td style="text-align:right">0.79</td>
+<td style="text-align:right">0.58–1.04</td>
+</tr>
+<tr>
+<td>SSP2-60</td>
+<td style="text-align:right">90.5</td>
+<td style="text-align:right">0.75</td>
+<td style="text-align:right">0.55–0.99</td>
+</tr>
+<tr>
+<td>SSP2-Baseline</td>
+<td style="text-align:right">102.4</td>
+<td style="text-align:right">0.67</td>
+<td style="text-align:right">0.49–0.87</td>
+</tr>
+<tr>
+<td>SSP3-26</td>
+<td style="text-align:right">61.9</td>
+<td style="text-align:right">0.90</td>
+<td style="text-align:right">0.66–1.17</td>
+</tr>
+<tr>
+<td>SSP3-34</td>
+<td style="text-align:right">80.5</td>
+<td style="text-align:right">0.69</td>
+<td style="text-align:right">0.51–0.90</td>
+</tr>
+<tr>
+<td>SSP3-45</td>
+<td style="text-align:right">102.1</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">0.34–0.60</td>
+</tr>
+<tr>
+<td>SSP3-60</td>
+<td style="text-align:right">113.0</td>
+<td style="text-align:right">0.32</td>
+<td style="text-align:right">0.24–0.42</td>
+</tr>
+<tr>
+<td>SSP4-26</td>
+<td style="text-align:right">57.8</td>
+<td style="text-align:right">0.91</td>
+<td style="text-align:right">0.66–1.18</td>
+</tr>
+<tr>
+<td>SSP4-34</td>
+<td style="text-align:right">79.0</td>
+<td style="text-align:right">0.69</td>
+<td style="text-align:right">0.51–0.91</td>
+</tr>
+<tr>
+<td>SSP4-45</td>
+<td style="text-align:right">98.1</td>
+<td style="text-align:right">0.51</td>
+<td style="text-align:right">0.37–0.67</td>
+</tr>
+<tr>
+<td>SSP4-Baseline</td>
+<td style="text-align:right">107.1</td>
+<td style="text-align:right">0.42</td>
+<td style="text-align:right">0.30–0.55</td>
+</tr>
+<tr>
+<td>SSP5-26</td>
+<td style="text-align:right">33.2</td>
+<td style="text-align:right">1.26</td>
+<td style="text-align:right">0.91–1.64</td>
+</tr>
+<tr>
+<td>SSP5-34</td>
+<td style="text-align:right">47.0</td>
+<td style="text-align:right">1.14</td>
+<td style="text-align:right">0.82–1.48</td>
+</tr>
+<tr>
+<td>SSP5-45</td>
+<td style="text-align:right">58.3</td>
+<td style="text-align:right">1.03</td>
+<td style="text-align:right">0.75–1.35</td>
+</tr>
+<tr>
+<td>SSP5-60</td>
+<td style="text-align:right">62.0</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">0.72–1.30</td>
+</tr>
+<tr>
+<td>SSP5-Baseline</td>
+<td style="text-align:right">83.9</td>
+<td style="text-align:right">0.82</td>
+<td style="text-align:right">0.60–1.07</td>
+</tr>
+</tbody>
+</table>
+<h3>跨境诊断与补充实验</h3>
+<table>
+<thead>
+<tr>
+<th>对照</th>
+<th>变量与检测口径</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2040 年区域总量与跨境量</td>
+<td>对六个受体区域计算全部源的避免死亡总数、区外源贡献及比例 TF。跨区只统计来源与受体属于不同区域的贡献。</td>
+<td>Fig. 2</td>
+</tr>
+<tr>
+<td>2040 年国家 TF</td>
+<td>TF 为国外减排对该国避免死亡数的贡献除以所有来源贡献。以 SSP1-26 作地图比较基准，与 SSP1-45、SSP3-26、SSP3-45 比较，分别考察减缓强度、社会经济路径及两者同时变化。</td>
+<td>Fig. 3</td>
+</tr>
+<tr>
+<td>固定 2.6 W/m²，切换 SSP</td>
+<td>EXC 为来源国减排在受体国贡献的避免死亡数。以 SSP1-26 为参照比较 SSP2–5 的同档情景，展示欧洲、非洲和亚洲内部及跨区交换。净交换是双向 EXC 之差。</td>
+<td>Fig. 4、Figs. S7–S8</td>
+</tr>
+<tr>
+<td>固定 4.5 W/m²，切换 SSP</td>
+<td>TEC 为一方对另一方的 EXC 除以双向 EXC 之和，50% 对应双向平衡。固定减缓档位，比较 SSP3-45 与 SSP1-45、SSP2-45 与 SSP1-45，以两方中当前 GDP 较高者作为第一方。</td>
+<td>Fig. 5</td>
+</tr>
+<tr>
+<td>2030 年复算与 2040 年比较</td>
+<td>用 2030 年 SSP3-Baseline 作共同排放对照。比较 SSP1-26 与 SSP3-26 两条路径在 2030 和 2040 的 TF 和收益。2030 年 TF 对比用 SSP2 替代 SSP3，因为 SSP3-45 与当年基线相同。</td>
+<td>Figs. S4–S5、S10–S13</td>
+</tr>
+<tr>
+<td>2030、2040、2050 区域趋势</td>
+<td>比较六个区域的 TF。2030 年 SSP3-34、SSP3-45 和 SSP3-60 与基线非常接近，在该图中省略。2050 年在 Gallery 登记为此项区域趋势分析。</td>
+<td>Fig. S6</td>
+</tr>
+</tbody>
+</table>
+<h2>作者数据核算</h2>
+<p>Zenodo v1 的 <code>SSP_RCP_Source_Receptor_Contributions_Deaths_Avoided.csv</code> 有 721,275 条来源–受体–情景记录，涵盖 177 个来源、163 个受体和 25 个情景（含共同基线）。168 是论文的伴随积分受体数，163 是公开表的受体数。按 <code>ssp, rcp</code> 汇总 <code>deaths</code>，保留国内贡献和带符号的跨境贡献。24 个全球中心估计按论文精度取两位小数（单位为百万）后，与表 1 全部一致。SSP1-19 的全球合计为 1,322,799，SSP3-Baseline 为 0。对 <code>source_data.zip</code> 中 Fig. 2a 公布的六区中心结果求和，23 个绘图情景与 CSV 合计相差最多 198.6 人。SSP1-Baseline 的中心值通过表 1 核对。 <a href="https://zenodo.org/records/18008107">数据归档及校验值</a></p>
+<table>
+<thead>
+<tr>
+<th>抽查项目</th>
+<th style="text-align:right">CSV 核算</th>
+<th style="text-align:right">作者图表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSP1-26 阿富汗 TF</td>
+<td style="text-align:right">91.12%</td>
+<td style="text-align:right">Fig. 3a，91%</td>
+</tr>
+<tr>
+<td>SSP1-26 德国 TF</td>
+<td style="text-align:right">60.43%</td>
+<td style="text-align:right">Fig. 3a，60%</td>
+</tr>
+<tr>
+<td>SSP3-45 罗马尼亚对保加利亚的 TEC</td>
+<td style="text-align:right">39.62%</td>
+<td style="text-align:right">Fig. 5b，40%</td>
+</tr>
+<tr>
+<td>SSP1-45 罗马尼亚对保加利亚的 TEC</td>
+<td style="text-align:right">46.88%</td>
+<td style="text-align:right">Fig. 5b，47%</td>
+</tr>
+</tbody>
+</table>
+<p>公开 CSV 只保留到 0.1 人。避免死亡总量很小时，比例对这一精度较敏感。用同样的汇总方法，SSP1-26 冰岛的 TF 为 46.4%，Fig. 3a 为 41%。 <a href="https://zenodo.org/records/18008107">作者图表数据</a></p>
+<h2>Gallery 登记与复现范围</h2>
+<p>Gallery 共登记 <strong>29 条参考案例</strong>，包括 2010 年正向和伴随两项、2040 年 24 个情景与共同基线、2030 年补充分析和 2050 年区域 TF 分析。已核算作者归档中的中心结果。完整复跑仍需作者使用的 v35 源码修订、运行配置、正向初值以及 168 个受体国的原始灵敏度场。论文的数据可用性说明指出，原始灵敏度可向通讯作者索取。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">数据与代码可用性</a></p>
+<p>论文的一阶投影沿用 2010 年的化学与输送条件，模式配置省略人为逸散扬尘及二次有机气溶胶。一阶灵敏度无法描述二次无机气溶胶的高阶响应。表 1 的上下界来自 GBD 相对风险、人口和基础疾病死亡率的健康估计范围，未来排放与人口和疾病率投影的附加不确定性未纳入。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">论文 Uncertainty analysis</a></p>
+</article></main></body></html>

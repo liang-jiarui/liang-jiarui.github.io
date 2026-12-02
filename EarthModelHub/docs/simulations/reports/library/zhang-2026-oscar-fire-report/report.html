@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>OSCAR-fire v1.0 论文复现报告</h1>
-<p>复现范围为讨论稿正文图 1–7、表 1–5。按论文时段汇总 Zenodo 原输出，表 4 两套强迫的全球及 14 区域瞬时排放均值共 <strong>30/30 项</strong>复核到论文精度。用公开源码和 1,000 个参数成员独立复跑后，全球瞬时排放比论文低 15.3% 和 19.0%，CWD 产生与遗留排放差异更大。正文图表当前为部分复现。<a href="https://doi.org/10.5194/egusphere-2026-5536">Zhang 等，2026 年 EGUsphere 讨论稿</a> · <a href="https://doi.org/10.5281/zenodo.22701517">Zenodo 数据</a> · <a href="https://doi.org/10.5281/zenodo.22705355">v1.0 源码归档</a></p>
+<p>复现范围为讨论稿正文图 1–7、表 1–5。表 4 的瞬时排放均值，Zenodo 原输出有 <strong>30/30 项</strong>符合论文印刷精度，EMH 独立重跑有 <strong>1/30 项</strong>符合。EMH 使用公开源码和 1,000 个参数成员，两套强迫的全球瞬时排放分别比论文低 <strong>15.3% 和 19.0%</strong>。报告分列强迫输入、GFED 参考、归档输出和 EMH 重跑结果，整体状态为部分复现。<a href="https://doi.org/10.5194/egusphere-2026-5536">Zhang 等，2026 年 EGUsphere 讨论稿</a> · <a href="https://doi.org/10.5281/zenodo.22701517">Zenodo 数据</a> · <a href="https://doi.org/10.5281/zenodo.22705355">v1.0 源码归档</a></p>
 <h2>逐项验收</h2>
 <p>数值以正文印出的位数为准，恢复阈值按原图标注的整数年份核对。各区域的原始目标、计算值和判定均可下载。<a href="tables/manuscript-audit.json">逐项核验结果</a></p>
 <table>
@@ -35,7 +35,7 @@
 </tr>
 <tr>
 <td>图 2</td>
-<td>重建 14 个 GFED 基区地图及散点。原图的 256 区域参考聚合待核验。</td>
+<td>两套强迫均绘制公开归档中的全部 256 个 OSCAR 区域，分别显示 Zenodo 原输出和 EMH 重跑。GFED 横轴使用独立重建的区域映射。(c) 保留 14 个 GFED 基区。</td>
 </tr>
 <tr>
 <td>图 3</td>
@@ -71,7 +71,7 @@
 </tr>
 <tr>
 <td>表 4</td>
-<td>Zenodo 瞬时排放模式均值 30/30 匹配，烧毁面积 7/30 匹配。</td>
+<td>瞬时排放均值中，Zenodo 原输出 30/30 匹配，EMH 重跑 1/30 匹配。Zenodo 烧毁面积输入 7/30 匹配，独立汇总的 GFED 参考排放 0/30 匹配。</td>
 </tr>
 <tr>
 <td>表 5</td>
@@ -131,23 +131,25 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EarthModelHub 重跑</th>
+<th>EMH 重跑与 Zenodo 原输出</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="figures/paper/figure-2.webp"><img src="figures/paper/figure-2.webp" alt="论文图 2，256 个 OSCAR 区域的模拟与参考排放" loading="lazy" /></a></td>
-<td><a href="figures/replay/figure-2.png"><img src="figures/replay/figure-2.png" alt="重建图 2，14 个 GFED 基区散点与区域地图" loading="lazy" /></a></td>
+<td><a href="figures/paper/figure-2.webp"><img src="figures/paper/figure-2.webp" alt="论文图 2，OSCAR 区域的模拟与参考排放" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-2.png"><img src="figures/replay/figure-2.png" alt="重建图 2，每套强迫的 256 个 OSCAR 区域散点与 14 个 GFED 基区地图" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
-<p>论文图 2 标注的 MAE 为 0.002 和 0.005 Pg C/年。右栏按 14 个原生 GFED 基区复算，MAE 分别为 0.027 和 0.041 Pg C/年，两组相关系数约为 0.99。原图按 256 个 OSCAR 区域比较，需要对应的格点映射和参考排放序列。模式侧的 256 区域值可逐个核对。<a href="tables/figure-2-metrics.csv">原图指标与 14 基区复算</a> · <a href="tables/oscar-region-instantaneous.csv">256 区域模式值</a></p>
+<p>每个散点面板包含 <strong>256 个 OSCAR 区域</strong>。横轴为 GFED 原始格点排放的分区多年平均，实心点的纵轴为 EMH 重跑，空心点为 Zenodo <code>Out.nc</code>。颜色取自 <code>For.nc</code> 的 <code>gfed_reg_code</code>，零值保留，内嵌图放大近零区间。(c) 展示 14 个原生 GFED 基区。两套强迫的全部 512 行散点坐标</p>
+<p>论文使用的格点映射未公开。右栏以 Natural Earth 的国界、州省及命名地理要素重建区域边界，按每个 GFED 格点内 8×8 子格中心的覆盖比例分配排放。直布罗陀和梵蒂冈使用矢量相交面积。两套强迫分配到这些区域的碳排放均超过原始 GFED 总量的 99.999%。区域与边界对应关系 · 格点排放覆盖率 · <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/">Natural Earth 边界</a></p>
+<p>按重建边界计算，EMH 重跑的 MAE 依次为 0.00227 和 0.00317 Pg C/年，Zenodo 原输出为 0.00191 和 0.00235 Pg C/年。论文图 2 印出的 MAE 为 0.002 和 0.005 Pg C/年。各组指标使用各自的区域映射，原图的逐点数值复现仍需作者使用的映射和参考序列。<a href="tables/figure-2-metrics.csv">论文、256 区域与 14 基区指标</a></p>
 <h3>图 3　非森林瞬时排放与烧毁面积</h3>
 <table>
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EarthModelHub 重跑</th>
+<th>EMH 重跑、Zenodo 与 GFED</th>
 </tr>
 </thead>
 <tbody>
@@ -163,7 +165,7 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EarthModelHub 重跑</th>
+<th>EMH 重跑、Zenodo 与 GFED</th>
 </tr>
 </thead>
 <tbody>
@@ -179,7 +181,7 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EarthModelHub 重跑</th>
+<th>EMH 重跑与 Zenodo 原输出</th>
 </tr>
 </thead>
 <tbody>
@@ -189,7 +191,8 @@
 </tr>
 </tbody>
 </table>
-<p>2002–2016 年，公开成员的 CWD 产生均值按各基区和植被类型取最大值后相加，全球上限为 <strong>286.7 和 314.1 Tg C/年</strong>，归档均值为 <strong>460.6 和 758.8 Tg C/年</strong>。归档值在 28 个组合中分别有 25 个和 26 个超过公开成员的最大值。论文所用的非负、归一化似然权重只能得到成员范围内的均值，因此重新加权这 1,000 个成员无法得到归档的 CWD 产生结果。<a href="tables/figure-5-global-series.csv">四个通量的全球年序列</a> · <a href="tables/figure-5-cwd-likelihood-bound.csv">区域与植被类型的 CWD 上限</a></p>
+<p>2002–2016 年，按各基区和植被类型取 EMH 各成员的 CWD 产生均值最大值后相加，全球上限为 <strong>286.7 和 314.1 Tg C/年</strong>，Zenodo 原输出为 <strong>460.6 和 758.8 Tg C/年</strong>。28 个组合中分别有 25 个和 26 个归档值超过重跑成员的最大值。非负、归一化似然权重只能得到成员范围内的均值，因此改变这 1,000 条轨迹的权重无法消除差异。<a href="tables/figure-5-global-series.csv">四个通量的全球年序列</a> · <a href="tables/figure-5-cwd-likelihood-bound.csv">区域与植被类型的 CWD 上限</a></p>
+<p>CWD 产生由植被碳密度、烧毁面积、茎的碳分配比例、燃烧完备度及死亡率直接计算。用 <code>For.nc</code> 和 <code>Par.nc</code> 调用 v1.0 的同一公式，各成员在 14 基区及两类植被的多年均值与 EMH 归档一致。该通量的差异在积分之前就已出现。<a href="tables/manuscript-audit.json">逐项核验结果</a></p>
 <h3>图 6　森林地上植被碳恢复</h3>
 <table>
 <thead>
@@ -225,15 +228,17 @@
 <h2>表 1–3 的源码与参数</h2>
 <p>表 2 的完整对照包含单位、维度、时间属性及来源文件。归档 <code>Aland</code> 为常量，表 2 标记其随时间变化。基线温度 <code>T_pi</code> 未单独归档，发布代码用 <code>v_cwd_pi</code> 和 <code>D_tem</code> 计算有效 CWD 衰减率。表 3 在 v1.0 自带的 96 区 Finest 三角参数上按区域求均值。森林 CWD 燃烧完备度的最小值在论文中为 0.32，源码文件的区域均值为 0.3431。公开历史输入另有 256 区抽样参数，给出实际样本分布。<a href="tables/table-2-crosswalk.csv">表 2 全部 25 项</a> · <a href="tables/paper-table-3.csv">论文表 3</a> · <a href="tables/table-3-comparison.csv">表 3 全部 60 项对照</a> · <a href="tables/parameter-samples.csv">公开参数分位数</a></p>
 <h2>表 4 与表 5 的全球结果</h2>
-<p>排放与产生通量单位为 Tg C/年，烧毁面积单位为 Mha/年。瞬时排放和面积使用各强迫的完整分析期。遗留排放使用共同的 2002–2016 年。Zenodo 列由 <code>Out.nc</code> 聚合，面积直接读取同一归档的 <code>For.nc</code>。横线表示该项的重跑与 Zenodo 使用同一输入。<a href="tables/paper-table-4.csv">论文表 4</a> · <a href="tables/table-4-comparison.csv">表 4 完整对照</a> · <a href="tables/paper-table-5.csv">论文表 5</a> · <a href="tables/table-5-comparison.csv">表 5 完整对照</a></p>
+<p>排放与产生通量单位为 Tg C/年，烧毁面积单位为 Mha/年。瞬时排放和面积使用各强迫的完整分析期，遗留通量使用共同的 2002–2016 年。<code>For.nc</code> 中的 <code>Aburn</code> 逐区域、植被类型和年份与重跑读取的驱动一致。GFED 参考排放由原始产品独立汇总，也用于计算历史重跑的似然权重。横线表示该来源无此项。<a href="tables/paper-table-4.csv">论文表 4</a> · <a href="tables/table-4-comparison.csv">表 4 完整对照</a> · <a href="tables/paper-table-5.csv">论文表 5</a> · <a href="tables/table-5-comparison.csv">表 5 完整对照</a></p>
 <table>
 <thead>
 <tr>
 <th>强迫</th>
 <th>指标</th>
 <th style="text-align:right">论文</th>
-<th style="text-align:right">Zenodo</th>
-<th style="text-align:right">EMH 重跑或输入</th>
+<th style="text-align:right">Zenodo 输入（For.nc）</th>
+<th style="text-align:right">GFED 参考值</th>
+<th style="text-align:right">Zenodo 原输出（Out.nc）</th>
+<th style="text-align:right">EMH 重跑结果</th>
 </tr>
 </thead>
 <tbody>
@@ -241,20 +246,44 @@
 <td>GFED4.1s</td>
 <td>烧毁面积</td>
 <td style="text-align:right">397.4</td>
-<td style="text-align:right">—</td>
 <td style="text-align:right">400.9</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 </tr>
 <tr>
 <td>GFED5.1</td>
 <td>烧毁面积</td>
 <td style="text-align:right">694.8</td>
-<td style="text-align:right">—</td>
 <td style="text-align:right">670.9</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>参考排放</td>
+<td style="text-align:right">1,872.9</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,876.3</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>参考排放</td>
+<td style="text-align:right">3,116.9</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">3,130.2</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 </tr>
 <tr>
 <td>GFED4.1s</td>
 <td>瞬时排放</td>
 <td style="text-align:right">1,760.9</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">1,760.9</td>
 <td style="text-align:right">1,492.2</td>
 </tr>
@@ -262,6 +291,8 @@
 <td>GFED5.1</td>
 <td>瞬时排放</td>
 <td style="text-align:right">3,218.8</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">3,218.8</td>
 <td style="text-align:right">2,607.9</td>
 </tr>
@@ -269,6 +300,8 @@
 <td>GFED4.1s</td>
 <td>CWD 产生</td>
 <td style="text-align:right">575.7</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">460.6</td>
 <td style="text-align:right">83.1</td>
 </tr>
@@ -276,6 +309,8 @@
 <td>GFED5.1</td>
 <td>CWD 产生</td>
 <td style="text-align:right">856.2</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">758.8</td>
 <td style="text-align:right">110.2</td>
 </tr>
@@ -283,6 +318,8 @@
 <td>GFED4.1s</td>
 <td>PyC 产生</td>
 <td style="text-align:right">232.2</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">192.0</td>
 <td style="text-align:right">182.8</td>
 </tr>
@@ -290,6 +327,8 @@
 <td>GFED5.1</td>
 <td>PyC 产生</td>
 <td style="text-align:right">404.4</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">341.8</td>
 <td style="text-align:right">294.5</td>
 </tr>
@@ -297,6 +336,8 @@
 <td>GFED4.1s</td>
 <td>CWD 遗留排放</td>
 <td style="text-align:right">489.0</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">394.8</td>
 <td style="text-align:right">75.9</td>
 </tr>
@@ -304,6 +345,8 @@
 <td>GFED5.1</td>
 <td>CWD 遗留排放</td>
 <td style="text-align:right">653.6</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">597.1</td>
 <td style="text-align:right">99.6</td>
 </tr>
@@ -311,6 +354,8 @@
 <td>GFED4.1s</td>
 <td>PyC 遗留排放</td>
 <td style="text-align:right">61.4</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">50.7</td>
 <td style="text-align:right">47.3</td>
 </tr>
@@ -318,6 +363,8 @@
 <td>GFED5.1</td>
 <td>PyC 遗留排放</td>
 <td style="text-align:right">107.8</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
 <td style="text-align:right">91.0</td>
 <td style="text-align:right">77.8</td>
 </tr>
@@ -337,8 +384,10 @@ python -m src.simulations reproduce zhang_2026_oscar_fire --execute
   --only @zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002 \
   --steps create_case,case_submit -y
 </code></pre>
-<p>等三项运行归档后，复算 GFED 参考并重新生成报告右栏。<code>GFED51_ECOSYSTEM</code> 指向官方 GFED5.1 的 <code>Ecosystem</code> 目录。GFED4.1s 默认为 EMH 的原始归档目录，也可用 <code>--gfed41s</code> 指定。</p>
-<pre><code class="language-bash">prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_gfed.py --gfed51 &quot;$GFED51_ECOSYSTEM&quot;
+<p>等三项运行归档后，复算 GFED 参考并重新生成报告右栏。<code>GDAL_PYTHON</code> 指向带 GDAL Python 绑定的解释器，<code>GFED51_ECOSYSTEM</code> 指向官方 GFED5.1 的 <code>Ecosystem</code> 目录。GFED4.1s 默认为 EMH 的原始归档目录，也可用 <code>--gfed41s</code> 指定。区域映射脚本下载并校验所用的 Natural Earth 边界。</p>
+<pre><code class="language-bash">&quot;$GDAL_PYTHON&quot; scripts/papers/oscar_fire_regions.py
+prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_gfed.py --gfed51 &quot;$GFED51_ECOSYSTEM&quot; \
+  --oscar-mask input/papers/zhang_2026_oscar_fire/oscar-region-weights.npz
 prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_figures.py
 prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_audit.py
 </code></pre>

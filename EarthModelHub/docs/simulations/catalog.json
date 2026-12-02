@@ -26173,9 +26173,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:48:55Z",
-    "model_date": "0667-04-25",
-    "model_date_observed_at": "2026-12-02T07:10:36Z",
+    "estimated_finish_at": "2026-12-07T14:43:21Z",
+    "model_date": "0667-06-27",
+    "model_date_observed_at": "2026-12-02T07:15:15Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -27261,9 +27261,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T06:00:02Z",
-    "model_date": "0057-10-04",
-    "model_date_observed_at": "2026-12-02T07:10:33Z",
+    "estimated_finish_at": "2026-12-09T06:05:35Z",
+    "model_date": "0057-11-26",
+    "model_date_observed_at": "2026-12-02T07:15:19Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -55490,6 +55490,182 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_forward_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_2x25_1d_geosfp_forward_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · GEOS-FP FullChem 多源排放一日正向",
+    "description": "使用全球 2°×2.5° 逐小时排放场检验 2015 年 1 月 1 日的正向积分，输入来源及实际覆盖范围按运行记录核对。",
+    "compset": "FullChem · 多源排放 · GEOS-FP",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "FullChem 多源排放一日测试",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T07:14:30Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_forward_20150101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_forward_20150101"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_adjoint_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_2x25_1d_geosfp_adjoint_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · GEOS-FP FullChem 多源排放一日反向",
+    "description": "使用全球 2°×2.5° 逐小时排放场检验 2015 年 1 月 1 日的反向积分，输入来源及实际覆盖范围按运行记录核对。",
+    "compset": "FullChem · 多源排放 · GEOS-FP",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "FullChem 多源排放一日测试",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T07:14:30Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_adjoint_20150101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_adjoint_20150101"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_forward_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_2x25_1d_merra2_forward_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · MERRA-2 FullChem 多源排放一日正向",
+    "description": "使用全球 2°×2.5° 逐小时排放场检验 2015 年 1 月 1 日的正向积分，输入来源及实际覆盖范围按运行记录核对。",
+    "compset": "FullChem · 多源排放 · MERRA-2",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "FullChem 多源排放一日测试",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T07:14:30Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_forward_20150101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_forward_20150101"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_adjoint_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_2x25_1d_merra2_adjoint_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · MERRA-2 FullChem 多源排放一日反向",
+    "description": "使用全球 2°×2.5° 逐小时排放场检验 2015 年 1 月 1 日的反向积分，输入来源及实际覆盖范围按运行记录核对。",
+    "compset": "FullChem · 多源排放 · MERRA-2",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "FullChem 多源排放一日测试",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T07:14:30Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_adjoint_20150101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_adjoint_20150101"
+      ]
+    }
+  },
+  {
     "id": "@trendy_v15_gcb2026/cesm/clm6_0/ad",
     "task": "trendy_v15_gcb2026",
     "name": "gcb2026_clm6_ad",
@@ -58622,8 +58798,8 @@
     "source_success": false,
     "running": true,
     "estimated_finish_at": "2026-12-03T08:32:12Z",
-    "model_date": "2007-02-13",
-    "model_date_observed_at": "2026-12-02T07:11:14Z",
+    "model_date": "2007-03-02",
+    "model_date_observed_at": "2026-12-02T07:15:26Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -58679,9 +58855,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:52:20Z",
-    "model_date": "2016-10-19",
-    "model_date_observed_at": "2026-12-02T07:11:07Z",
+    "estimated_finish_at": "2026-12-02T17:52:55Z",
+    "model_date": "2016-11-06",
+    "model_date_observed_at": "2026-12-02T07:15:31Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

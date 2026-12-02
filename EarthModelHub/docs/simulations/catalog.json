@@ -6828,8 +6828,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T08:28:50Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-02T08:32:43Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -6837,11 +6837,14 @@
       "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c6_ne4_rfmip_control/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control"
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c6_ne4_rfmip_control"
       ]
     }
   },
@@ -8201,8 +8204,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T08:28:50Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-02T08:32:43Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -8210,11 +8213,14 @@
       "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histall --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_histall/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histall"
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_histall"
       ]
     }
   },
@@ -26930,9 +26936,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:05:37Z",
-    "model_date": "0670-05-21",
-    "model_date_observed_at": "2026-12-02T08:30:45Z",
+    "estimated_finish_at": "2026-12-07T15:15:25Z",
+    "model_date": "0670-06-26",
+    "model_date_observed_at": "2026-12-02T08:33:26Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28018,9 +28024,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T06:46:54Z",
-    "model_date": "0060-03-08",
-    "model_date_observed_at": "2026-12-02T08:30:44Z",
+    "estimated_finish_at": "2026-12-09T06:52:31Z",
+    "model_date": "0060-04-06",
+    "model_date_observed_at": "2026-12-02T08:33:26Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -55155,6 +55161,71 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "benchmark_2015_gfed4_co",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 Table 1 · 2015 年 GFED4 火烧 CO",
+    "description": "用作者的 GFED4 模块计算全球年度火烧 CO 排放，和论文中的 GC-Adjoint-HEMCO（435.89 Tg CO）及 GC-v12（437.13 Tg CO）对照。",
+    "compset": "Tagged CO · GFED4 火烧排放",
+    "res": "全球 4°×5°",
+    "group": "排放与源汇",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "d482d5ab27934febb0f71092f32068bf",
+        "status": "running",
+        "started_at": "2026-12-02T08:32:27Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-02T08:32:27Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Table 1",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "GC-Adjoint-HEMCO author source",
+        "url": "https://doi.org/10.5281/zenodo.7512111"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co"
+      ]
+    }
+  },
+  {
     "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
     "task": "tang_2023_gcadj_hemco",
     "name": "forward_merra2_2015",
@@ -56848,32 +56919,38 @@
     "running": true,
     "run_notices": [
       {
-        "run_id": "07e87e00fabb475a8abd464f1e32801d",
-        "status": "completed",
-        "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": "2026-12-02T08:30:02Z"
-      },
-      {
-        "run_id": "ec08b63092b9488cada7e874807f7bee",
+        "run_id": "3f6e43520a7940e988a5beebf4d00f70",
         "status": "running",
-        "started_at": "2026-12-02T08:12:23Z",
+        "started_at": "2026-12-02T08:32:16Z",
         "finished_at": ""
       },
       {
         "run_id": "227bc3c3ad514bbe84080febf69a86ca",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T08:31:44Z"
+      },
+      {
+        "run_id": "ec08b63092b9488cada7e874807f7bee",
+        "status": "completed",
+        "started_at": "2026-12-02T08:12:23Z",
+        "finished_at": "2026-12-02T08:31:40Z"
       },
       {
         "run_id": "226ba056b3f74b07bccc393a2f4137bd",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T08:31:34Z"
+      },
+      {
+        "run_id": "07e87e00fabb475a8abd464f1e32801d",
+        "status": "completed",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": "2026-12-02T08:30:02Z"
       }
     ],
     "created_at": "2026-12-02T08:12:21Z",
-    "result_time": "2026-12-02T08:30:02Z",
+    "result_time": "2026-12-02T08:31:44Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -60029,9 +60106,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:33:50Z",
-    "model_date": "2008-01-02",
-    "model_date_observed_at": "2026-12-02T08:30:59Z",
+    "estimated_finish_at": "2026-12-03T08:31:24Z",
+    "model_date": "2008-01-17",
+    "model_date_observed_at": "2026-12-02T08:34:40Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -60087,9 +60164,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:54:41Z",
-    "model_date": "2017-09-09",
-    "model_date_observed_at": "2026-12-02T08:30:58Z",
+    "estimated_finish_at": "2026-12-02T17:54:43Z",
+    "model_date": "2017-09-24",
+    "model_date_observed_at": "2026-12-02T08:34:40Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",
@@ -65630,6 +65707,217 @@
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_v36"
+      ]
+    }
+  },
+  {
+    "id": "@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
+    "task": "benchmark",
+    "name": "benchmark_akinjole_2026_s1",
+    "model": "geoschem",
+    "version": "gc_14_0_0_rc3_hyd_1_1_0",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "Akinjole 2026 Fig. S1 · 船舶羽流一阶灵敏度",
+    "description": "NO 和 O₃ 初值扰动对应八个船舶化学通量面板。斜率和 R² 均匹配原图显示精度。",
+    "compset": "GEOS-Chem-hyd 1.1.0 · MERRA-2",
+    "res": "全球 4°×5° · 72 层",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2019-07-01T00:00:00Z",
+      "end": "2019-07-01T00:20:00Z"
+    },
+    "source_actual_period": {
+      "start": "2019-07-01T00:00:00Z",
+      "end": "2019-07-01T00:20:00Z"
+    },
+    "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-11-27T00:29:52Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "akinjole-2026-s1-352830_0",
+        "status": "completed",
+        "started_at": "2026-11-27T00:19:43Z",
+        "finished_at": "2026-11-27T00:29:52Z"
+      },
+      {
+        "run_id": "akinjole-2026-s1-352819_0",
+        "status": "failed",
+        "started_at": "2026-11-27T00:17:43Z",
+        "finished_at": "2026-11-27T00:19:09Z"
+      }
+    ],
+    "created_at": "2026-11-27T00:17:43Z",
+    "result_time": "2026-11-27T00:29:52Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Akinjole et al. (2026) Fig. S1",
+        "url": "https://gmd.copernicus.org/articles/19/11243/2026/gmd-19-11243-2026-supplement.pdf"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GEOS-Chem paper comparisons",
+        "path": "reports/library/geoschem-paper-comparisons/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/tasks/akinjole_2026_geoschem_hyd/s1_s2/S1"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/model/geoschem/experiments/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1"
+      ]
+    }
+  },
+  {
+    "id": "@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2",
+    "task": "benchmark",
+    "name": "benchmark_akinjole_2026_s2",
+    "model": "geoschem",
+    "version": "gc_14_0_0_rc3_hyd_1_1_0",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "Akinjole 2026 Fig. S2 · 船舶羽流二阶灵敏度",
+    "description": "NO 与 O₃ 初值的混合灵敏度采用四个原论文通量面板。斜率和 R² 均匹配原图显示精度。",
+    "compset": "GEOS-Chem-hyd 1.1.0 · MERRA-2",
+    "res": "全球 4°×5° · 72 层",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2019-07-01T00:00:00Z",
+      "end": "2019-07-01T00:20:00Z"
+    },
+    "source_actual_period": {
+      "start": "2019-07-01T00:00:00Z",
+      "end": "2019-07-01T00:20:00Z"
+    },
+    "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-11-27T00:40:21Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "akinjole-2026-s2-352830_6",
+        "status": "completed",
+        "started_at": "2026-11-27T00:30:13Z",
+        "finished_at": "2026-11-27T00:40:21Z"
+      },
+      {
+        "run_id": "akinjole-2026-s2-352819_6",
+        "status": "failed",
+        "started_at": "2026-11-27T00:19:13Z",
+        "finished_at": "2026-11-27T00:19:37Z"
+      }
+    ],
+    "created_at": "2026-11-27T00:19:13Z",
+    "result_time": "2026-11-27T00:40:21Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Akinjole et al. (2026) Fig. S2",
+        "url": "https://gmd.copernicus.org/articles/19/11243/2026/gmd-19-11243-2026-supplement.pdf"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GEOS-Chem paper comparisons",
+        "path": "reports/library/geoschem-paper-comparisons/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/tasks/akinjole_2026_geoschem_hyd/s1_s2/S2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/model/geoschem/experiments/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2"
+      ]
+    }
+  },
+  {
+    "id": "@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3",
+    "task": "benchmark",
+    "name": "benchmark_akinjole_2026_s3",
+    "model": "geoschem",
+    "version": "gc_14_0_0_rc3_hyd_1_1_0",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "Akinjole 2026 Fig. S3 · ISORROPIA II 灵敏度",
+    "description": "原作者程序扫描 101×101 个总铵和总硝酸盐组合。气相 NH₃ 对总硫酸盐的一阶和二阶回归均匹配原图显示精度。",
+    "compset": "GEOS-Chem-hyd 1.1.0 · standalone ISORROPIA II",
+    "res": "101 × 101 个组合",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "length": "101 × 101 parameter sweep"
+    },
+    "source_actual_period": {
+      "length": "101 × 101 parameter sweep"
+    },
+    "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-11-27T00:07:46Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "akinjole-2026-s3-352811_0",
+        "status": "completed",
+        "started_at": "2026-11-27T00:07:13Z",
+        "finished_at": "2026-11-27T00:07:46Z"
+      },
+      {
+        "run_id": "akinjole-2026-s3-352809_0",
+        "status": "failed",
+        "started_at": "2026-11-27T00:06:47Z",
+        "finished_at": "2026-11-27T00:06:59Z"
+      }
+    ],
+    "created_at": "2026-11-27T00:06:47Z",
+    "result_time": "2026-11-27T00:07:46Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Akinjole et al. (2026) Fig. S3",
+        "url": "https://gmd.copernicus.org/articles/19/11243/2026/gmd-19-11243-2026-supplement.pdf"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GEOS-Chem paper comparisons",
+        "path": "reports/library/geoschem-paper-comparisons/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/tasks/akinjole_2026_geoschem_hyd/isorropia_s3"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/model/geoschem/experiments/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3"
       ]
     }
   },

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T08:31:43Z",
+  "updated_at": "2026-12-02T08:35:23Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -617,6 +617,71 @@
         "被动 CO 初值敏感度 · 仅 PBL 混合"
       ],
       "description": "后续拟采用的气象与网格。原版 v36 的 3 小时正向积分结束，PBL 伴随回算发生段错误，尚无完成的梯度对比。另有同气象与网格的已通过正向短测。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Akinjole 2026 Fig. S1 · 船舶羽流一阶灵敏度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s1",
+      "keywords": [
+        "2019-07-01T00:00:00Z",
+        "2019-07-01T00:20:00Z",
+        "@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
+        "Benchmark experiments",
+        "GEOS-Chem-hyd 1.1.0 · MERRA-2",
+        "benchmark",
+        "benchmark_akinjole_2026_s1",
+        "completed",
+        "gc_14_0_0_rc3_hyd_1_1_0",
+        "geoschem",
+        "validation",
+        "全球 4°×5° · 72 层"
+      ],
+      "description": "NO 和 O₃ 初值扰动对应八个船舶化学通量面板。斜率和 R² 均匹配原图显示精度。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Akinjole 2026 Fig. S2 · 船舶羽流二阶灵敏度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s2",
+      "keywords": [
+        "2019-07-01T00:00:00Z",
+        "2019-07-01T00:20:00Z",
+        "@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2",
+        "Benchmark experiments",
+        "GEOS-Chem-hyd 1.1.0 · MERRA-2",
+        "benchmark",
+        "benchmark_akinjole_2026_s2",
+        "completed",
+        "gc_14_0_0_rc3_hyd_1_1_0",
+        "geoschem",
+        "validation",
+        "全球 4°×5° · 72 层"
+      ],
+      "description": "NO 与 O₃ 初值的混合灵敏度采用四个原论文通量面板。斜率和 R² 均匹配原图显示精度。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Akinjole 2026 Fig. S3 · ISORROPIA II 灵敏度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s3",
+      "keywords": [
+        "101 × 101 parameter sweep",
+        "101 × 101 个组合",
+        "@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3",
+        "Benchmark experiments",
+        "GEOS-Chem-hyd 1.1.0 · standalone ISORROPIA II",
+        "benchmark",
+        "benchmark_akinjole_2026_s3",
+        "completed",
+        "gc_14_0_0_rc3_hyd_1_1_0",
+        "geoschem",
+        "validation"
+      ],
+      "description": "原作者程序扫描 101×101 个总铵和总硝酸盐组合。气相 NH₃ 对总硫酸盐的一阶和二阶回归均匹配原图显示精度。"
     },
     {
       "id": "emh:simulation:@bth_ozone_camx/wrfcamx/CAMx_v6.20/C01_Y2014_GC",
@@ -25645,6 +25710,28 @@
       "description": "简化模型流程验收，不是论文冻结参数。案例 learning_oscar_smoke。组 smoke。时段 0–1755（含首尾标签）。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 GFED4 火烧 CO",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_gfed4_co",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
+        "Tagged CO · GFED4 火烧排放",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "benchmark_2015_gfed4_co",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "tang_2023_gcadj_hemco",
+        "validation",
+        "全球 4°×5°",
+        "排放与源汇"
+      ],
+      "description": "用作者的 GFED4 模块计算全球年度火烧 CO 排放，和论文中的 GC-Adjoint-HEMCO（435.89 Tg CO）及 GC-v12（437.13 Tg CO）对照。"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
       "hub": "EMH",
       "type": "Simulation",
@@ -36195,6 +36282,46 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Akinjole 2026 Fig. S1 · 船舶羽流一阶灵敏度",
+      "description": "NO 和 O₃ 初值扰动对应八个船舶化学通量面板。斜率和 R² 均匹配原图显示精度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s1",
+      "date": "2026-12-02T08:35:23Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Akinjole 2026 Fig. S2 · 船舶羽流二阶灵敏度",
+      "description": "NO 与 O₃ 初值的混合灵敏度采用四个原论文通量面板。斜率和 R² 均匹配原图显示精度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s2",
+      "date": "2026-12-02T08:35:23Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s3",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Akinjole 2026 Fig. S3 · ISORROPIA II 灵敏度",
+      "description": "原作者程序扫描 101×101 个总铵和总硝酸盐组合。气相 NH₃ 对总硫酸盐的一阶和二阶回归均匹配原图显示精度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgeoschem%2Fgc_14_0_0_rc3_hyd_1_1_0%2Fbenchmark_akinjole_2026_s3",
+      "date": "2026-12-02T08:35:23Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 GFED4 火烧 CO",
+      "description": "用作者的 GFED4 模块计算全球年度火烧 CO 排放，和论文中的 GC-Adjoint-HEMCO（435.89 Tg CO）及 GC-v12（437.13 Tg CO）对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_gfed4_co",
+      "date": "2026-12-02T08:35:23Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
       "hub": "EMH",
       "type": "Simulation",
@@ -36401,46 +36528,6 @@
       "title": "RFMIP2.0 · EAM ne4",
       "description": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
       "url": "../EarthModelHub/docs/simulations/?task=cmip7_rfmip2_ne4",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · hist-spAer-aer",
-      "description": "耦合历史积分，仅 MACv2-SP 人为气溶胶随时间变化。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhist-spAer-aer",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · hist-spAer-all",
-      "description": "耦合历史积分，全部外加强迫随时间变化，人为气溶胶采用 MACv2-SP。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhist-spAer-all",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-aer",
-      "description": "2014 人为气溶胶及对应前体物。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-aer",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · RFMIP · piClim-anthro",
-      "description": "2014 人为温室气体、臭氧、气溶胶和土地利用。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-anthro",
       "date": "2026-12-02T08:31:43Z",
       "change": "updated"
     },

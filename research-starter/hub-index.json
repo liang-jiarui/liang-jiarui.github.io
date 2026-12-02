@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:42:43Z",
+  "updated_at": "2026-12-02T01:45:19Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -133,6 +133,28 @@
         "全球 2°×2.5°，47 层"
       ],
       "description": "在同一两小时窗口内扰动东亚局地初始 NOₓ，将 Ox 目标函数的中心差分与伴随梯度对照。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n_hemco_offline/benchmark_ceds_no_20201101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n + HEMCO Standalone · CEDS NOₓ 排放梯度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n_hemco_offline%2Fbenchmark_ceds_no_20201101",
+      "keywords": [
+        "2020-11-01T02:00:00Z",
+        "2020-11-01T04:00:00Z",
+        "@benchmark/gcadj/gcadj_v35n_hemco_offline/benchmark_ceds_no_20201101",
+        "Benchmark experiments",
+        "GEOS-FP、对流层化学、CEDS 陆地人为 NO",
+        "benchmark",
+        "benchmark_ceds_no_20201101",
+        "configuration_only",
+        "gcadj",
+        "gcadj_v35n_hemco_offline",
+        "validation",
+        "全球 2°×2.5°，47 层"
+      ],
+      "description": "验证 HEMCO Standalone 陆地人为 NO 通量在 v35n 全化学正反向中的回放，以及 Ox 对 CEDS 排放缩放因子的梯度。"
     },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v36/benchmark_36_001",
@@ -32234,6 +32256,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n_hemco_offline/benchmark_ceds_no_20201101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n + HEMCO Standalone · CEDS NOₓ 排放梯度",
+      "description": "验证 HEMCO Standalone 陆地人为 NO 通量在 v35n 全化学正反向中的回放，以及 Ox 对 CEDS 排放缩放因子的梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n_hemco_offline%2Fbenchmark_ceds_no_20201101",
+      "date": "2026-12-02T01:45:19Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
       "hub": "EMH",
       "type": "Simulation",
@@ -32470,16 +32502,6 @@
       "title": "OSSE-FullOBS",
       "description": "在每个格点、每层、每个模式时间步同化真值 CO。 人为 CO 先验缩放为 0.5，真值为 1.0。",
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_fullobs_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "OSSE-MOPITT",
-      "description": "按卫星足迹和时间采样模式真值，并用 MOPITT 先验和平均核生成伪观测。 人为 CO 先验缩放为 0.5，真值为 1.0。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_mopitt_2015",
       "date": "2026-12-02T01:32:29Z",
       "change": "added"
     },

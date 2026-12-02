@@ -26180,9 +26180,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:48:03Z",
-    "model_date": "0669-08-05",
-    "model_date_observed_at": "2026-12-02T08:10:22Z",
+    "estimated_finish_at": "2026-12-07T15:24:09Z",
+    "model_date": "0669-09-03",
+    "model_date_observed_at": "2026-12-02T08:12:28Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -27268,9 +27268,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:46:43Z",
-    "model_date": "0059-07-26",
-    "model_date_observed_at": "2026-12-02T08:10:19Z",
+    "estimated_finish_at": "2026-12-09T06:00:09Z",
+    "model_date": "0059-08-19",
+    "model_date_observed_at": "2026-12-02T08:12:31Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -55695,11 +55695,14 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T07:35:21Z"
-    },
+    "running": true,
     "run_notices": [
+      {
+        "run_id": "eddbf84ef1894255ae24d9c4f8894276",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
       {
         "run_id": "dbe4443d46e94a3ca64acc7299b7eee9",
         "status": "completed",
@@ -55774,11 +55777,14 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T07:50:32Z"
-    },
+    "running": true,
     "run_notices": [
+      {
+        "run_id": "25a925e1eec2497a87d9cd69bf56dbed",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
       {
         "run_id": "834da5c1797a4d76a7f9530bad3cc8a8",
         "status": "completed",
@@ -55841,11 +55847,14 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T07:35:18Z"
-    },
+    "running": true,
     "run_notices": [
+      {
+        "run_id": "d6c3ccbffdb740e1bbdbf2fdcc5b09a3",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
       {
         "run_id": "1b4cc8ae71fb45469391b9ef2ca212db",
         "status": "completed",
@@ -55926,11 +55935,14 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T07:50:13Z"
-    },
+    "running": true,
     "run_notices": [
+      {
+        "run_id": "32f2c093f26646f19887aeaabba1e341",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
       {
         "run_id": "f5054657489c4635aaf76648a8c4e7cd",
         "status": "completed",
@@ -55983,7 +55995,7 @@
     "description": "对全部格点的陆地人为 NO 同时缩放，沿一个方向用两个步长比较 Ox 目标函数中心差分与基准伴随梯度之和。",
     "compset": "FullChem · 多源排放 · GEOS-FP",
     "res": "全球 2°×2.5°，47 层",
-    "group": "FullChem 排放梯度有限差分",
+    "group": "FullChem 排放梯度有限差分短测",
     "role": "smoke",
     "category": "smoke",
     "period": {
@@ -55993,8 +56005,35 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T08:08:33Z",
-    "created_at_kind": "configuration",
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "f3b3c45776a54a70839c4794c4bd6308",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "cf8d12bbe5fe4aebb0fefd81ee668bf2",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "8dc6a1388a704e65966d6ad0f5f9d5f6",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "09eca006eff34b8680a0eb694448610e",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-02T08:12:21Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "reports": [
@@ -56010,8 +56049,8 @@
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_no_fd_20150101"
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_geosfp_no_fd_20150101"
       ]
     }
   },
@@ -56027,7 +56066,7 @@
     "description": "对全部格点的陆地人为 NO 同时缩放，沿一个方向用两个步长比较 Ox 目标函数中心差分与基准伴随梯度之和。",
     "compset": "FullChem · 多源排放 · MERRA-2",
     "res": "全球 2°×2.5°，47 层",
-    "group": "FullChem 排放梯度有限差分",
+    "group": "FullChem 排放梯度有限差分短测",
     "role": "smoke",
     "category": "smoke",
     "period": {
@@ -56037,8 +56076,35 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T08:08:33Z",
-    "created_at_kind": "configuration",
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "ec08b63092b9488cada7e874807f7bee",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:23Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "227bc3c3ad514bbe84080febf69a86ca",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "226ba056b3f74b07bccc393a2f4137bd",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "07e87e00fabb475a8abd464f1e32801d",
+        "status": "running",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-02T08:12:21Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "reports": [
@@ -56054,8 +56120,8 @@
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_no_fd_20150101"
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_2x25_1d_merra2_no_fd_20150101"
       ]
     }
   },
@@ -59193,9 +59259,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:30:36Z",
-    "model_date": "2007-10-11",
-    "model_date_observed_at": "2026-12-02T08:10:30Z",
+    "estimated_finish_at": "2026-12-03T08:31:26Z",
+    "model_date": "2007-10-19",
+    "model_date_observed_at": "2026-12-02T08:12:30Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -59251,9 +59317,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:59:14Z",
-    "model_date": "2017-06-17",
-    "model_date_observed_at": "2026-12-02T08:10:28Z",
+    "estimated_finish_at": "2026-12-02T17:58:34Z",
+    "model_date": "2017-06-26",
+    "model_date_observed_at": "2026-12-02T08:12:40Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

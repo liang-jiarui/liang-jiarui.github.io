@@ -1,0 +1,26 @@
+notation,paper_units,paper_dimensions,paper_time,source,variable,source_time,axes,shape,file_units,note
+r,—,—,index,For.nc,reg_code,index,reg_code,256,,OSCAR region
+r′,—,—,index,For.nc,gfed_reg_code,index,reg_code,256,,GFED parent basin of each OSCAR region
+b,—,—,index,For.nc,bio_land,index,bio_land,2,,Forest or non-forest
+i,—,—,index,Par.nc,pool_part,index,pool_part,5,,"Five fire pools, with veg_part for the three biomass components in For.nc"
+k,—,—,index,Par.nc,config,index,config,1000,,Paired member identifier shared by both input files
+"c_veg,0",Pg C/Mha,"r,b",constant,For.nc,cveg_0,constant,reg_code × bio_land × config,256 × 2 × 1000,PgC/Mha,Baseline vegetation carbon density
+"c_soil,0",Pg C/Mha,"r,b",constant,For.nc,csoil_0,constant,reg_code × bio_land × config,256 × 2 × 1000,PgC/Mha,Baseline soil carbon density
+Δc_veg,Pg C/Mha,"r,b",varying,For.nc,D_cveg,varying,reg_code × bio_land × year × config,256 × 2 × 323 × 1000,,Vegetation carbon density anomaly
+Δc_soil,Pg C/Mha,"r,b",varying,For.nc,D_csoil,varying,reg_code × bio_land × year × config,256 × 2 × 323 × 1000,,Soil carbon density anomaly
+μ_0,—,"r,b",constant,Par.nc,mu_0,constant,reg_code × bio_land × config,256 × 2 × 1000,,Vegetation turnover rate. Applied as yr^-1.
+ρ_0,—,"r,b",constant,Par.nc,rh_0,constant,reg_code × bio_land × config,256 × 2 × 1000,,Soil respiration rate. Applied as yr^-1.
+f_veg,—,"r,b,i",constant,For.nc,veg_frac,constant,reg_code × bio_land × veg_part × config,256 × 2 × 3 × 1000,,"Biomass shares in leaves, stems and roots"
+"f_soil,lit",—,"r,b",constant,For.nc,frac_litter,constant,reg_code × bio_land × config,256 × 2 × 1000,,Litter share of the soil carbon stock
+T_pi,K,r,constant,,,,,,,Absolute baseline temperature. Public integration starts from v_cwd_pi.
+ΔT,K,r,varying,For.nc,D_tem,varying,reg_code × year,256 × 323,,Temperature anomaly
+A_land,Mha,"r,b",varying,For.nc,Aland,constant,reg_code × bio_land,256 × 2,,Biome area. The archived variable is static.
+A_burn,Mha/yr,"r,b",varying,For.nc,Aburn,varying,reg_code × bio_land × year × BA_mod,256 × 2 × 323 × 2,,Annual prescribed area by GFED product
+CC,—,"r,b,i",constant,Par.nc,cc,constant,reg_code × bio_land × pool_part × config,256 × 2 × 5 × 1000,,"Fraction consumed, sampled by pool"
+M,—,"r,b,i",constant,Par.nc,mor,constant,reg_code × bio_land × pool_part × config,256 × 2 × 5 × 1000,,"Mortality fractions, sampled by pool"
+"v_CWD,pi",yr^-1,r,constant,Par.nc,v_cwd_pi,constant,reg_code × config,256 × 1000,,Baseline used before applying the archived temperature anomaly
+γ_CWD,°C^-1,r,constant,Par.nc,g_cwd,constant,config,1000,,Exponential temperature coefficient
+v_CWD,yr^-1,r,varying,v1.0 equation,,derived,,,,Derived as v_cwd_pi × exp(g_cwd × D_tem)
+α_PyC,—,—,constant,Par.nc,pyc_prop,constant,bio_land × veg_part × config,2 × 3 × 1000,,Share of combusted C becoming PyC
+f_PyC→soil,—,—,constant,land_fire__Finest.nc,f_pyc2soil,constant,,,1,Released value 0.74
+v_PyC,yr^-1,—,constant,Par.nc,v_pyc,constant,reg_code × config,256 × 1000,,Rate of PyC decomposition

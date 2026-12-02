@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:21:39Z",
+  "updated_at": "2026-12-02T10:26:46Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -25908,6 +25908,28 @@
       "description": "APEI v2016-11 的 2014 年排放，核对原生积分及论文所述的 19% tagged-CO 修正。论文参考值为 GC-Adjoint-HEMCO 6.17 Tg，GC-v12 6.10 Tg。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 DICE Africa＋EDGARv43 CO",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_dice_edgar_co",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+        "Tagged CO · 非洲人为及生物燃料排放 · 离线排放诊断",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "benchmark_2015_dice_edgar_co",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "tang_2023_gcadj_hemco",
+        "validation",
+        "全球 4°×5°",
+        "排放与源汇"
+      ],
+      "description": "用作者模块合并非洲 DICE 和 EDGARv43 排放，核对 Table 1 中 GC-Adjoint-HEMCO 的 83.02 Tg CO 和 GC-v12 的 83.42 Tg CO。"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
       "hub": "EMH",
       "type": "Simulation",
@@ -25987,6 +26009,7 @@
         "Tagged CO · CEDS 陆源 · 仅平流",
         "Tang 2023 · GC-Adjoint-HEMCO",
         "benchmark_fig6c_directional_20150101",
+        "completed",
         "gcadj",
         "gcadj_hemco_tang_2023",
         "tang_2023_gcadj_hemco",
@@ -36641,14 +36664,44 @@
         "Partial reproduction",
         "Preprint Tables 4–5",
         "Tg C yr⁻¹",
-        "Three EMH cases are archived. The report pairs all seven manuscript figures with regenerated diagrams or model diagnostics and compares the preprint, its Zenod…",
+        "Three EMH cases are archived. The report pairs all seven figures with new diagnostics and checks all five tables. The Zenodo archive matches all 30 modeled ins…",
         "Wildfire"
       ],
       "description": "Rerun the two GFED historical simulations and the analytical post-fire recovery experiment with the public OSCAR-fire v1.0 ensemble.",
-      "content_hash": "5a4da24fa8e73a7f6094db2697baae8646cf408cd14c4c6e07d557a31150e378"
+      "content_hash": "1da5376c064e5e49b558acb5413ce630c5c84a1a4d233c94079106ed64a99056"
     }
   ],
   "recent": [
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 DICE Africa＋EDGARv43 CO",
+      "description": "用作者模块合并非洲 DICE 和 EDGARv43 排放，核对 Table 1 中 GC-Adjoint-HEMCO 的 83.02 Tg CO 和 GC-v12 的 83.42 Tg CO。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_dice_edgar_co",
+      "date": "2026-12-02T10:26:46Z",
+      "change": "added"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:zhang-2026-oscar-fire",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Zhang et al. 2026 · OSCAR-fire v1.0",
+      "description": "Rerun the two GFED historical simulations and the analytical post-fire recovery experiment with the public OSCAR-fire v1.0 ensemble.",
+      "url": "paper-replicates/#zhang-2026-oscar-fire",
+      "date": "2026-12-02T10:26:46Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
+      "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
+      "date": "2026-12-02T10:26:46Z",
+      "change": "updated"
+    },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
       "hub": "EMH",
@@ -36678,26 +36731,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_nei2011_co",
       "date": "2026-12-02T10:21:39Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
-      "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
-      "date": "2026-12-02T10:17:00Z",
-      "change": "added"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:zhang-2026-oscar-fire",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Zhang et al. 2026 · OSCAR-fire v1.0",
-      "description": "Rerun the two GFED historical simulations and the analytical post-fire recovery experiment with the public OSCAR-fire v1.0 ensemble.",
-      "url": "paper-replicates/#zhang-2026-oscar-fire",
-      "date": "2026-12-02T08:58:39Z",
-      "change": "updated"
     },
     {
       "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer-r2i1p1f1",
@@ -36896,16 +36929,6 @@
       "title": "CMIP6 · RFMIP · piClim-control",
       "description": "1850 固定外加强迫的正式控制。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_rfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-0.5xCO2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-0.5xCO2",
-      "description": "气候控制的 CO₂ 减半。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-0.5xCO2",
       "date": "2026-12-02T08:31:43Z",
       "change": "added"
     },

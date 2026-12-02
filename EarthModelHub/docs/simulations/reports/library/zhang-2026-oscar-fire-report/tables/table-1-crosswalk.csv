@@ -1,0 +1,29 @@
+group,notation,definition,v1.0_process,v1.0_units,Out.nc_variable,Out.nc_axes
+pool,C_veg,Vegetation bookkeeping pool,D_Cveg_bkf,PgC,Cveg_bkf,year × reg_code × bio_land × BA_mod
+pool,C_soil,Soil bookkeeping pool,D_Csoil_bkf,PgC,Csoil_bkf,year × reg_code × bio_land × BA_mod
+pool,C_CWD,Fire-origin coarse woody debris pool,D_Ccwd,PgC,Ccwd,year × reg_code × bio_land × BA_mod
+pool,C_PyC,Pyrogenic carbon pool,D_Cpyc,PgC,Cpyc,year × reg_code × bio_land × BA_mod
+flux,"F_veg,emi",Biomass combustion before the PyC partition,D_Fvegemi_bkf,PgC yr-1,F_vegemi_bkf,year × reg_code × bio_land × BA_mod × veg_part
+flux,"F_soil,emi",Litter combustion before the PyC partition,D_Fsoilemi_bkf,PgC yr-1,F_soilemi_bkf,year × reg_code × bio_land × BA_mod
+flux,F_veg→PyC,PyC formed from biomass combustion,D_Fveg2pyc_bkf,PgC yr-1,F_veg2pyc_bkf,year × reg_code × bio_land × BA_mod
+flux,F_soil→PyC,PyC formed from litter combustion,D_Fsoil2pyc_bkf,PgC yr-1,F_soil2pyc_bkf,year × reg_code × bio_land × BA_mod
+flux,F_leaf→soil,Dead leaves entering soil,D_Fleaf2soil_bkf,PgC yr-1,F_leaf2soil_bkf,year × reg_code × bio_land × BA_mod
+flux,F_root→soil,Dead roots entering soil,D_Froot2soil_bkf,PgC yr-1,F_root2soil_bkf,year × reg_code × bio_land × BA_mod
+flux,F_stem→CWD,Dead stems entering CWD,D_Fstem2cwd_bkf,PgC yr-1,F_stem2cwd_bkf,year × reg_code × bio_land × BA_mod
+flux,F_veg→atm,Biomass combustion reaching the atmosphere,D_Fveg2atm_bkf,PgC yr-1,F_veg2atm_bkf,year × reg_code × bio_land × BA_mod
+flux,F_soil→atm,Litter combustion reaching the atmosphere,D_Fsoil2atm_bkf,PgC yr-1,F_soil2atm_bkf,year × reg_code × bio_land × BA_mod
+flux,"F_CWD→atm,inst",CWD emissions from reburning,D_Fcwd2atm_inst,PgC yr-1,F_cwd2atm_inst,year × reg_code × bio_land × BA_mod
+flux,"E_fire,inst",All immediate atmospheric fire emissions,D_Efire_inst,PgC yr-1,E_fire_inst,year × reg_code × bio_land × BA_mod
+flux,"F_CWD→atm,leg",CWD decomposition emissions,D_Fcwd2atm_leg,PgC yr-1,F_cwd2atm_leg,year × reg_code × bio_land × BA_mod
+flux,"F_PyC→atm,leg",PyC decomposition emissions,D_Fpyc2atm_leg,PgC yr-1,F_pyc2atm_leg,year × reg_code × bio_land × BA_mod
+flux,"E_fire,leg",Combined emissions from CWD and PyC decay,D_Efire_legacy,PgC yr-1,E_fire_legacy,year × reg_code × bio_land × BA_mod
+flux,E_fire,Immediate and delayed fire emissions combined,D_Efire,PgC yr-1,E_fire,year × reg_code × bio_land × BA_mod
+flux,ΔNPP,Bookkeeping NPP anomaly,D_NPP_bkf,PgC yr-1,,
+flux,ΔF_mort,Background transfer from vegetation to soil,D_Fmort_bkf,PgC yr-1,,
+flux,ΔRh,Background soil respiratory flux,D_Rh_bkf,PgC yr-1,,
+flux,"F_veg,rcv",Vegetation recovery component,D_Fveg_rcv_bkf,PgC yr-1,F_veg_rcv_bkf,year × reg_code × bio_land × BA_mod
+flux,"F_soil,rcv",Soil recovery component,D_Fsoil_rcv_bkf,PgC yr-1,F_soil_rcv_bkf,year × reg_code × bio_land × BA_mod
+flux,"F_land,rcv",Recovery of vegetation and soil together,D_Fland_rcv_bkf,PgC yr-1,F_land_rcv_bkf,year × reg_code × bio_land × BA_mod
+flux,F_net,"Net fire-related flux, positive toward the atmosphere in v1.0",D_Fnet,PgC yr-1,F_net,year × reg_code × bio_land × BA_mod
+flux,F_veg,Fire-induced vegetation pool loss,D_Fveg_bkf,PgC yr-1,F_veg_bkf,year × reg_code × bio_land × BA_mod
+flux,F_soil,Net fire-driven litter and soil transfers,D_Fsoil_bkf,PgC yr-1,F_soil_bkf,year × reg_code × bio_land × BA_mod

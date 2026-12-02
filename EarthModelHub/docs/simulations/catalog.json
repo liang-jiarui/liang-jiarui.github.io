@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:12:08Z",
-    "model_date": "0674-08-06",
-    "model_date_observed_at": "2026-12-02T10:20:32Z",
+    "estimated_finish_at": "2026-12-07T13:33:00Z",
+    "model_date": "0674-10-14",
+    "model_date_observed_at": "2026-12-02T10:25:26Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T01:58:10Z",
-    "model_date": "0063-06-13",
-    "model_date_observed_at": "2026-12-02T10:20:32Z",
+    "estimated_finish_at": "2026-12-09T02:10:28Z",
+    "model_date": "0063-08-08",
+    "model_date_observed_at": "2026-12-02T10:25:32Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -55697,8 +55697,21 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T10:17:40Z",
-    "created_at_kind": "configuration",
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T10:24:31Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "b1438344fb414fcd970505124ac64d96",
+        "status": "completed",
+        "started_at": "2026-12-02T10:20:28Z",
+        "finished_at": "2026-12-02T10:24:31Z"
+      }
+    ],
+    "created_at": "2026-12-02T10:20:28Z",
+    "result_time": "2026-12-02T10:24:31Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [
       {
@@ -55753,8 +55766,21 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T10:17:40Z",
-    "created_at_kind": "configuration",
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T10:24:30Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "80c2550fdc4246cfb70689e87d2d586d",
+        "status": "completed",
+        "started_at": "2026-12-02T10:20:28Z",
+        "finished_at": "2026-12-02T10:24:30Z"
+      }
+    ],
+    "created_at": "2026-12-02T10:20:28Z",
+    "result_time": "2026-12-02T10:24:30Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [
       {
@@ -55809,8 +55835,21 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T10:17:40Z",
-    "created_at_kind": "configuration",
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T10:24:34Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "e499babb50c4468ba3c02b473cedc626",
+        "status": "completed",
+        "started_at": "2026-12-02T10:20:31Z",
+        "finished_at": "2026-12-02T10:24:34Z"
+      }
+    ],
+    "created_at": "2026-12-02T10:20:31Z",
+    "result_time": "2026-12-02T10:24:34Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [
       {
@@ -55839,6 +55878,62 @@
       ],
       "cases": [
         "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "benchmark_2015_dice_edgar_co",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 Table 1 · 2015 年 DICE Africa＋EDGARv43 CO",
+    "description": "用作者模块合并非洲 DICE 和 EDGARv43 排放，核对 Table 1 中 GC-Adjoint-HEMCO 的 83.02 Tg CO 和 GC-v12 的 83.42 Tg CO。",
+    "compset": "Tagged CO · 非洲人为及生物燃料排放 · 离线排放诊断",
+    "res": "全球 4°×5°",
+    "group": "排放与源汇",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:23:36Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Table 1",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "GC-Adjoint-HEMCO author source",
+        "url": "https://doi.org/10.5281/zenodo.7512111"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co"
       ]
     }
   },
@@ -56206,13 +56301,23 @@
       "end": "2015-01-02T00:00:00Z",
       "end_exclusive": true
     },
-    "source_actual_period": {},
-    "source_success": false,
+    "source_actual_period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_success": true,
     "run_notice": {
       "status": "completed",
       "finished_at": "2026-12-02T10:17:45Z"
     },
     "run_notices": [
+      {
+        "run_id": "imported-0064993da7273125d4f9da21",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "2026-12-02T10:17:45Z"
+      },
       {
         "run_id": "c2bab16db2504b4aa2cb79eaf130bb12",
         "status": "completed",
@@ -56223,6 +56328,7 @@
     "created_at": "2026-12-02T10:16:28Z",
     "result_time": "2026-12-02T10:17:45Z",
     "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [
       {
@@ -60815,9 +60921,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:30:00Z",
-    "model_date": "2009-03-25",
-    "model_date_observed_at": "2026-12-02T10:21:19Z",
+    "estimated_finish_at": "2026-12-03T08:33:00Z",
+    "model_date": "2009-04-14",
+    "model_date_observed_at": "2026-12-02T10:26:17Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -60873,9 +60979,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:55:56Z",
-    "model_date": "2018-12-03",
-    "model_date_observed_at": "2026-12-02T10:21:18Z",
+    "estimated_finish_at": "2026-12-02T17:56:26Z",
+    "model_date": "2018-12-23",
+    "model_date_observed_at": "2026-12-02T10:26:13Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

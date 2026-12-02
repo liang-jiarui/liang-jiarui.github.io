@@ -287,6 +287,51 @@
 </tbody>
 </table>
 <p>公开 CSV 只保留到 0.1 人。避免死亡总量很小时，比例对这一精度较敏感。用同样的汇总方法，SSP1-26 冰岛的 TF 为 46.4%，Fig. 3a 为 41%。 <a href="https://zenodo.org/records/18008107">作者图表数据</a></p>
+<h2>2040 年跨境结果复算与 2030–2050 年参照</h2>
+<p>复算从作者发布的有向来源–受体死亡数矩阵出发。按补充表 1 聚合六个区域，给表中遗漏的 9 个 CSV 来源或受体按地理归区。区域内、国内和带符号的跨境贡献都保留。先汇总到受体再计算 TF，由有向的双向交换计算 TEC。 <a href="https://zenodo.org/records/18008107">作者数据</a> · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12909814.1/41467_2026_68827_MOESM1_ESM.pdf">补充表 1</a></p>
+<table>
+<thead>
+<tr>
+<th>论文对照</th>
+<th style="text-align:right">本地复算</th>
+<th style="text-align:right">发表值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig. 3a 日本 TF，SSP1-26</td>
+<td style="text-align:right">43.28%</td>
+<td style="text-align:right">43%</td>
+</tr>
+<tr>
+<td>Fig. 3b 日本 TF 相对变化，SSP1-45 对 SSP1-26</td>
+<td style="text-align:right">+1.913%</td>
+<td style="text-align:right">+1.91%</td>
+</tr>
+<tr>
+<td>Fig. 3c 日本 TF 相对变化，SSP3-26 对 SSP1-26</td>
+<td style="text-align:right">−3.629%</td>
+<td style="text-align:right">−3.63%</td>
+</tr>
+<tr>
+<td>Fig. 3d 日本 TF 相对变化，SSP3-45 对 SSP1-26</td>
+<td style="text-align:right">−11.550%</td>
+<td style="text-align:right">−11.55%</td>
+</tr>
+<tr>
+<td>Fig. 5a 欧洲在欧非双向收益交换中的贡献，SSP3-45</td>
+<td style="text-align:right">48.08%</td>
+<td style="text-align:right">48%</td>
+</tr>
+<tr>
+<td>Fig. 5a 欧洲在欧非双向收益交换中的贡献，SSP1-45</td>
+<td style="text-align:right">28.15%</td>
+<td style="text-align:right">28%</td>
+</tr>
+</tbody>
+</table>
+<p>Fig. 2a 的 138 个区域与情景组合平均绝对差为 25 人，最大 51.8 人。Fig. 2b 跨境死亡数平均绝对差为 62.5 人，最大 613.2 人。Fig. 2c–d 的 TF 最大绝对差为 0.102 个百分点。Fig. 5b、d 的 200 个国家对与情景组合平均绝对差约 0.25 个百分点。部分避免死亡数很小的受体在 Fig. 3 的相对变化上差异较大，汇总表保留了这些差异。</p>
+<p>从图 S6 读取了 SSP1-26、SSP3-26 下非洲和欧洲的 2030、2040、2050 年数值。非洲的 SSP1-26 跨境份额约为 12.2%、10.7%、10.7%，SSP3-26 约为 17.0%、17.9%、19.8%。用来源–受体矩阵独立得到的 2040 年对应值为 10.66% 和 17.84%。三年曲线的端点来自论文图面，2040 年还有 Fig. 2 工作簿数值和矩阵复算可交叉核对。</p>
 <h2>2010 年日本单受体 smoke</h2>
 <p>短测使用 Tang et al. (2023) v35n 的本地 FullChem 构建，在全球 2° × 2.5°、47 层上从 2010-01-01 00 UTC 正向积分到 02 UTC，再反向返回 00 UTC。采用 MERRA-2、HEMCO 3.6.2、2010 年 1 月 CEDS v2025-04 和 v2015-09 MERRA-2 气候态重启。WorldPop 2010 的日本 1 km 人口计数按像元中心归入模式网格，得到 43 个非零权重格点，保留约 1.281 亿人的总人口。 <a href="https://gmd.copernicus.org/articles/16/6377/2023/">Tang 2023</a> · <a href="https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2010/JPN/">WorldPop 2010 日本</a></p>
 <p>目标量为两个整点采样的日本人口加权近地层干 PM₂.₅ 分量，单位为 µg/m³。每格先用第一层空气体积将 SO₄、NH₄、NO₃、BC 和有机颗粒物质量转为浓度，有机颗粒物取 <code>1.8 × OC</code>，再按人口和采样时间平均。单独控制陆地人为亲水性黑碳（BCPI）的格点排放倍率。短测使用模式网格上的人口权重，省略卫星 PM₂.₅ 校正、自旋和未来情景投影。</p>

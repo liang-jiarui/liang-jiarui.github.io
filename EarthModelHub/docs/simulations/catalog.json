@@ -8026,6 +8026,328 @@
     }
   },
   {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_histSST",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · histSST",
+    "description": "采用同模式耦合历史试验的逐月海温和海冰，施加全历史强迫，作为大气单独积分的对照。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "fire_historical",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:47:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 6",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST-piFire",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_histSST-piFire",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · histSST-piFire",
+    "description": "共用 histSST 的历史海温和海冰，将火源短寿命气候强迫因子的排放设为工业化前水平。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "fire_historical",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:46:24Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 6",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST-piFire",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST-piFire --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/histSST-piFire"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/hist-piFire",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_hist-piFire",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · hist-piFire",
+    "description": "海气耦合历史敏感性试验。大气接收工业化前火源短寿命气候强迫因子排放，其余强迫沿历史演变。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "fire_historical",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2022-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:46:24Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 5",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/hist-piFire",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/hist-piFire --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/hist-piFire"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/piClim-O3",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_piClim-O3",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · piClim-O3",
+    "description": "工业化前背景下的人为臭氧前体扰动。化学模块采用 2021 年 CH₄，辐射传输采用 1850 年 CH₄。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "slcf_timeslice",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:47:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 1",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/piClim-O3",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/piClim-O3 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/piClim-O3"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-control",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_pdClim-control",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · pdClim-control",
+    "description": "2021 年强迫和现代 SST/SIC 月气候态，用于诊断 ERF 对背景态的敏感性。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "slcf_timeslice",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:46:24Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 2",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-control",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-control --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-control"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-O3",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_pdClim-O3",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · pdClim-O3",
+    "description": "现代背景下将人为臭氧前体排放设为 1850 年水平。化学模块采用 1850 年 CH₄，辐射传输采用 2021 年 CH₄。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "slcf_timeslice",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:47:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 2",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-O3",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-O3 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-O3"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-aer",
+    "task": "cmip7_aerchemmip2_ne4",
+    "name": "c7_ne4_aerchemmip2_pdClim-aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP7 AerChemMIP2 · EAM ne4",
+    "task_about": "按 AerChemMIP2 协议登记历史火排放归因及臭氧、气溶胶的固定海温 ERF 时间片。",
+    "title": "CMIP7 · AerChemMIP2 · pdClim-aer",
+    "description": "现代背景下将人为 BC、OC、NH₃ 和 SO₂ 排放设为 1850 年水平，以诊断气溶胶 ERF 的背景态依赖。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "slcf_timeslice",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:46:24Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "AerChemMIP2 protocol, Table 2",
+        "url": "https://gmd.copernicus.org/articles/19/3477/2026/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-aer",
+      "preview": "python -m src.simulations reproduce @cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/aerchemmip2/eam-ne4/cmip7_aerchemmip2_ne4/e3sm/E3SM_v3_0_2/pdClim-aer"
+      ]
+    }
+  },
+  {
     "id": "@cmip7_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K",
     "task": "cmip7_cfmip_ne4",
     "name": "c7_ne4_cfmip_amip-p4k",
@@ -27370,9 +27692,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:03:52Z",
-    "model_date": "0677-11-26",
-    "model_date_observed_at": "2026-12-02T11:46:14Z",
+    "estimated_finish_at": "2026-12-07T13:59:44Z",
+    "model_date": "0678-01-18",
+    "model_date_observed_at": "2026-12-02T11:49:56Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28780,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T02:26:16Z",
-    "model_date": "0066-02-09",
-    "model_date_observed_at": "2026-12-02T11:46:15Z",
+    "estimated_finish_at": "2026-12-09T02:15:38Z",
+    "model_date": "0066-03-23",
+    "model_date_observed_at": "2026-12-02T11:49:55Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -61468,6 +61790,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb --dry-run"
@@ -61508,6 +61836,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_ghg",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_ghg --dry-run"
@@ -61548,6 +61882,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_ghg_ice",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_ghg_ice --dry-run"
@@ -61587,6 +61927,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_nh",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_nh --dry-run"
@@ -61626,6 +61972,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_sh",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb_sh --dry-run"
@@ -61664,6 +62016,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/cesm1_cam4/cam_ctrl",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/cesm1_cam4/cam_ctrl --dry-run"
@@ -61699,6 +62057,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/cesm1_cam4/cam_ablow",
       "preview": "python -m src.simulations reproduce @wen_2026_south_asian_monsoon/cesm/cesm1_cam4/cam_ablow --dry-run"
@@ -61734,6 +62098,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/lbm/lbm_5p6_l20/south_africa"
     },
@@ -61768,6 +62138,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/lbm/lbm_5p6_l20/australia"
     },
@@ -61800,6 +62176,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/lbm/lbm_5p6_l20/indian_ocean"
     },
@@ -61834,6 +62216,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/cesm1_2/precession_1x"
     },
@@ -61868,6 +62256,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cesm/cesm1_2/precession_100x"
     },
@@ -61903,6 +62297,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cmip6/fig_s12/historical"
     },
@@ -61938,6 +62338,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Wen 2026 · 南亚夏季风 Fig. 1 公开数据复现",
+        "path": "reports/library/wen-2026-south-asian-monsoon-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @wen_2026_south_asian_monsoon/cmip6/fig_s12/ssp585"
     },
@@ -63266,9 +63672,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T09:05:05Z",
-    "model_date": "2010-02-25",
-    "model_date_observed_at": "2026-12-02T11:46:21Z",
+    "estimated_finish_at": "2026-12-03T08:30:35Z",
+    "model_date": "2010-03-12",
+    "model_date_observed_at": "2026-12-02T11:50:02Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -63324,9 +63730,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:55:51Z",
-    "model_date": "2019-11-14",
-    "model_date_observed_at": "2026-12-02T11:46:16Z",
+    "estimated_finish_at": "2026-12-02T17:56:16Z",
+    "model_date": "2019-11-29",
+    "model_date_observed_at": "2026-12-02T11:49:58Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

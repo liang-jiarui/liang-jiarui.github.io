@@ -22,8 +22,8 @@
 <p>更新排放下臭氧、短寿命强迫与空气质量如何演变？</p>
 <p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip7%2Faerchemmip2">在 Simulation Gallery 查看案例和参与模型</a></p>
 <h2>实验与比较口径</h2>
-<p><strong>推荐试验</strong>　按协议配对历史或情景化学试验。</p>
-<p>比较臭氧柱、地表臭氧、PM₂.₅ 和 TOA 通量。固定垂直积分方法、季节和反事实排放。</p>
+<p><strong>推荐试验</strong>　histSST 与 histSST-piFire 配对估计历史火排放变化的 ERF，historical 与 hist-piFire 配对评估耦合响应。piClim 与 pdClim 时间片用于比较人为臭氧前体和气溶胶 ERF 的背景态依赖。</p>
+<p>火排放 ERF 采用 histSST 减 histSST-piFire 的大气顶净辐射差，两组共用历史海温和海冰。结合三维 O₃、气溶胶光学和云辐射诊断，记录工业化前火排放的来源。</p>
 <h2>科学结果</h2>
 <h3>1850–2014 短寿命因子有效辐射强迫</h3>
 <p>甲烷强迫包含化学引起的臭氧及气溶胶变化。各试验使用可取得所需变量的模式子集，气溶胶合计来自 piClim-aer。</p>
@@ -102,7 +102,73 @@
 <ul>
 <li><a href="https://discovery.east.esgf.io/collections/CMIP7">Models with published CMIP7 ESGF output</a> 共 1 个模型。</li>
 </ul>
-<p>该 MIP 文件夹暂无本地模拟或公开数据案例登记。</p>
+<p>案例状态 · 配置或待核验 11</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>试验</th>
+<th>Gallery 状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhist-piFire&amp;model=e3sm">c7_ne4_aerchemmip2_hist-piFire</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FhistSST&amp;model=e3sm">c7_ne4_aerchemmip2_histSST</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FhistSST-piFire&amp;model=e3sm">c7_ne4_aerchemmip2_histSST-piFire</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpdClim-O3&amp;model=e3sm">c7_ne4_aerchemmip2_pdClim-O3</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpdClim-aer&amp;model=e3sm">c7_ne4_aerchemmip2_pdClim-aer</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpdClim-control&amp;model=e3sm">c7_ne4_aerchemmip2_pdClim-control</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-O3&amp;model=e3sm">c7_ne4_aerchemmip2_piClim-O3</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_deck_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhistorical&amp;model=e3sm">c7_ne4_deck_historical</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_deck_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiControl&amp;model=e3sm">c7_ne4_deck_picontrol</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-aer&amp;model=e3sm">c7_ne4_rfmip2_aer</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control&amp;model=e3sm">c7_ne4_rfmip2_control</a></td>
+<td>配置或待核验</td>
+</tr>
+</tbody>
+</table>
 <h2>来源与后续对照</h2>
 <ul>
 <li><a href="https://doi.org/10.5194/gmd-19-3477-2026">CMIP7 protocol paper</a></li>

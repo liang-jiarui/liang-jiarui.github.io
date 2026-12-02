@@ -325,7 +325,7 @@ dialog h2 { margin-top: .1875rem; font-size: 1.375rem; line-height: 1.3; letter-
   .masthead-inner { gap: .25rem .5rem; }
   .hubs { margin-inline-start: 0; }
   .tabs { flex-basis: 100%; }
-  .tabs a { gap: .25rem; min-height: 2rem; padding-inline: .375rem; }
+  .tabs a { gap: .25rem; min-height: 2rem; padding-inline: .375rem; white-space: nowrap; }
   .tabs span { font-size: .6875rem; }
   main { padding: .5rem .625rem; }
   .bar { flex-wrap: wrap; gap: .375rem .5rem; }
@@ -341,8 +341,11 @@ dialog h2 { margin-top: .1875rem; font-size: 1.375rem; line-height: 1.3; letter-
   .detail-header, #detail-content { padding: .75rem; }
   dialog h2 { font-size: 1.0625rem; }
 }
+@media (max-width: 420px) {
+  .tabs span { display: none; }
+}
 @media (max-width: 368px) {
-  .tabs a { padding-inline: .25rem; }
+  .tabs a { padding-inline: .25rem; font-size: .75rem; }
   .hubs { gap: .125rem; }
   .hubs a, .hubs > span { padding-inline: .1875rem; }
 }

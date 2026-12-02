@@ -550,18 +550,11 @@
       return node;
     }
 
-    const head = element("div", "dataset-overview-head");
-    head.append(element("h2", "dataset-overview-heading", "Datasets by topic"));
-    const totalProfiles = allRows.filter(row => profiles.has(row.id)).length;
-    const summary = element("p", "dataset-overview-summary",
-      `${number.format(allRows.length)} catalog datasets · ${number.format(totalProfiles)} with analysis`);
+    const head = element("summary", "dataset-overview-head");
+    head.append(element("span", "dataset-overview-heading", "Datasets by topic"));
     const showSelection = filtered || rows.length !== allRows.length;
-    if (showSelection) {
-      const matchingProfiles = rows.filter(row => profiles.has(row.id)).length;
-      summary.append(" ", element("span", "dataset-overview-selection",
-        `Showing ${number.format(rows.length)} of ${number.format(allRows.length)} · ${number.format(matchingProfiles)} with analysis`));
-    }
-    head.append(summary);
+    const withAnalysis = rows.filter(row => profiles.has(row.id)).length;
+    head.append(element("span", "dataset-overview-summary", number.format(withAnalysis) + " with analysis"));
 
     const groups = [...categories].sort(([left, a], [right, b]) => b.total - a.total || left.localeCompare(right, "en"));
     const bars = element("ul", "dataset-overview-bars");
@@ -573,6 +566,7 @@
       const selected = category === selectedCategory;
       button.type = "button";
       button.dataset.category = category;
+      button.dataset.group = category;
       button.setAttribute("aria-pressed", String(selected));
       const accessible = showSelection
         ? `${category}, ${count.matching} of ${count.total} datasets match, ${count.matchingProfiles} matching datasets have analysis`
@@ -597,7 +591,6 @@
       bars.append(item);
     }
 
-    container.dataset.filtered = String(showSelection);
     container.replaceChildren(head, bars);
     restoreFocus?.focus({preventScroll: true});
   }

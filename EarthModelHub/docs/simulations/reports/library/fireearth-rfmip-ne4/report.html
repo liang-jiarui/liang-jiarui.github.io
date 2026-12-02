@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3SM ne4 · 4×CO₂ 辐射强迫验证 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>E3SM ne4 · 4×CO₂ 辐射强迫验证</h1>
+<p>EAM ne4 的 30 年全球平均 4×CO₂ 有效辐射强迫为 <strong>+7.81 W/m²</strong>，五年分块估计的 95% 采样区间为 <strong>7.65–7.98 W/m²</strong>。CMIP6 RFMIP 的 17 模型均值为 <strong>7.98 W/m²</strong>，范围为 <strong>7.32–8.91 W/m²</strong>。两组运行完整，共用的海温和海冰逐月一致，晴空向外长波随 CO₂ 增加而减少。对照的绝对辐射收支仍为 <strong>+16.88 W/m²</strong>，应与配对强迫一起解读。<a href="https://acp.copernicus.org/articles/20/9591/2020/#Ch1.T2">Smith 等（2020）表 2</a></p>
+<h2>实验与验收</h2>
+<p>FireEarth 第 5 章的两组 E3SM v3.0.2 实验使用 <code>F1850 / ne4pg2_oQU480</code>、384 个大气物理网格列和无闰日历，从同一套初始大气状态开始。对照为 284.317 ppm，扰动为 1137.268 ppm。两组共用 F1850 内置的 1870–1879 年逐月海温和海冰浓度气候态。CMIP6 RFMIP 协议使用同一模型耦合 <code>piControl</code> 至少 30 年生成的边界气候态。本次验收的范围是 ne4 配对方法和辐射响应。<a href="https://gmd.copernicus.org/articles/9/3447/2016/">CMIP6 RFMIP 协议</a> · <a href="https://docs.e3sm.org/E3SM/EAM/user-guide/#oceansea-ice">EAM 用户指南</a></p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th style="text-align:right">归档的 EAM 月均文件</th>
+<th>分段重启</th>
+<th>最后一段运行成功（北京时间）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rfmip_ne4_control</code></td>
+<td style="text-align:right">360</td>
+<td>0011、0021、0031 年 1 月 1 日</td>
+<td>2026-12-02 12:42:35</td>
+</tr>
+<tr>
+<td><code>rfmip_ne4_4xco2</code></td>
+<td style="text-align:right">360</td>
+<td>0011、0021、0031 年 1 月 1 日</td>
+<td>2026-12-02 12:47:40</td>
+</tr>
+</tbody>
+</table>
+<p>两例均通过 SSH 直接执行 CIME，每次积分十年。核对了六次 <code>case.run success</code>、六次归档成功、各段耦合器结束步和 EAM、ELM、耦合器重启文件。每组 360 个文件的 <code>time_bnds</code> 从 0001-01-01 连续覆盖到 0031-01-01，每个月恰有一条记录。EAM 输出记录的源码版本为 <code>4412b3a</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Feam-ne4">两例与运行通知</a></p>
+<p>生成的 EAM namelist 仅 <code>co2vmr</code> 项有差异，两组 ELM 的 <code>co2_type</code> 均为 <code>diagnostic</code>。DOCN 和 MPAS-Seaice 边界配置一致。逐月逐列核对后，输出 <code>SST</code>、<code>ICEFRAC</code>、<code>LANDFRAC</code> 和入射短波 <code>SOLIN</code> 的两组最大绝对差均为零。720 个月的 CO₂ 输出均符合所设浓度，分析所用辐射字段无缺测。</p>
+<h2>计算方法</h2>
+<p>对照和扰动均用原网格的球面面积求全球平均，用 NetCDF 月边界之间的天数求时间平均。有效辐射强迫（ERF）是扰动减对照的大气顶净辐射差，向下为正。EAM 按既定验收定义用 <code>FSNTOA − FLNT</code>，晴空用 <code>FSNTOAC − FLNTC</code>。CESM2 用 <code>rsdt − rsut − rlut</code>，晴空用 <code>rsdt − rsutcs − rlutcs</code>。CESM2 的面积由网格经纬度边界计算。用六个五年平均值估算 95% t 区间，区间仅反映这对输出的有限年数采样误差。</p>
+<p>CESM2 比较使用从 ESGF 下载的 <code>r1i1p1f1 / Amon / gn</code> 两个实验，各 360 个月。各文件的版本、下载地址和 ESGF 校验和见数据清单。多模型比较使用 Smith 等（2020）表 2 中具有 4×CO₂ 固定海温结果的 17 个模型。<a href="https://doi.org/10.22033/ESGF/CMIP6.7721">CESM2 对照数据</a> · <a href="https://doi.org/10.22033/ESGF/CMIP6.7706">CESM2 扰动数据</a> · <a href="https://acp.copernicus.org/articles/20/9591/2020/#Ch1.T2">Smith 等（2020）表 2</a> · <a href="tables/cesm2-files.json">ESGF 文件清单</a></p>
+<h2>全球强迫与年际稳定性</h2>
+<p>EAM ne4 较 CMIP6 多模型均值低 0.17 W/m²，约 2%。用 ESGF 月通量复算的 CESM2 全球强迫为 8.90 W/m²，与论文表 2 的 8.91 W/m² 相差 0.012 W/m²。EAM ne4 比复算的 CESM2 低 1.08 W/m²，约 12%。</p>
+<p>EAM ne4 的 30 个年均 ERF 全部为正，范围为 7.03–8.62 W/m²，年际标准差为 0.41 W/m²。三个十年平均依次为 7.88、7.70 和 7.87 W/m²，去掉第 1 年后仍为 7.82 W/m²。CESM2 的年际标准差为 0.33 W/m²，五年分块区间为 8.71–9.09 W/m²。两个模型的年份分别是各自的积分年。</p>
+<p><img src="figures/cmip6-erf.png" alt="EAM ne4 与 17 个 CMIP6 RFMIP 模型的全球 ERF" loading="lazy" /></p>
+<p>图 1 · 灰带为 CMIP6 模型范围，虚线为多模型均值。EAM ne4 的误差条是五年分块估计的采样区间。论文表 2 的模型间标准差为 0.38 W/m²。</p>
+<h2>辐射分量与基线</h2>
+<table>
+<thead>
+<tr>
+<th>全球平均辐射量（W/m²，向下为正）</th>
+<th style="text-align:right">EAM ne4</th>
+<th style="text-align:right">CMIP6 CESM2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对照大气顶净辐射</td>
+<td style="text-align:right">+16.88</td>
+<td style="text-align:right">+1.28</td>
+</tr>
+<tr>
+<td>4×CO₂ 大气顶净辐射</td>
+<td style="text-align:right">+24.70</td>
+<td style="text-align:right">+10.18</td>
+</tr>
+<tr>
+<td>全天空净长波变化</td>
+<td style="text-align:right">+6.29</td>
+<td style="text-align:right">+6.65</td>
+</tr>
+<tr>
+<td>全天空净短波变化</td>
+<td style="text-align:right">+1.52</td>
+<td style="text-align:right">+2.25</td>
+</tr>
+<tr>
+<td><strong>全天空 ERF</strong></td>
+<td style="text-align:right"><strong>+7.81</strong></td>
+<td style="text-align:right"><strong>+8.90</strong></td>
+</tr>
+<tr>
+<td>晴空净长波变化</td>
+<td style="text-align:right">+7.77</td>
+<td style="text-align:right">+7.87</td>
+</tr>
+<tr>
+<td>晴空净短波变化</td>
+<td style="text-align:right">+0.49</td>
+<td style="text-align:right">+0.57</td>
+</tr>
+<tr>
+<td>晴空净辐射变化</td>
+<td style="text-align:right">+8.26</td>
+<td style="text-align:right">+8.44</td>
+</tr>
+<tr>
+<td>云辐射效应变化（全天空减晴空）</td>
+<td style="text-align:right">−0.44</td>
+<td style="text-align:right">+0.46</td>
+</tr>
+</tbody>
+</table>
+<p>EAM ne4 的强迫约 81% 来自向外长波减少，晴空向外长波减少 7.77 W/m²，符号与 CO₂ 的温室效应一致。与 CESM2 的全天空强迫差中，约三分之二来自净短波响应较小（0.73 W/m²），其余来自净长波响应较小（0.36 W/m²）。全天空与晴空之差可描述云辐射效应的变化。隔离云快速调整还需要辐射核等诊断。</p>
+<p>以 <code>SOLIN − FSUTOA</code> 复算 EAM 净短波，ERF 变化约 0.00001 W/m²。用向外长波 <code>FLUT</code> 替代模式顶净长波 <code>FLNT</code>，EAM ERF 为 7.77 W/m²，差 0.04 W/m²。</p>
+<p><img src="figures/annual-and-radiation.png" alt="EAM ne4 与 CESM2 的逐年 ERF 和辐射分量" loading="lazy" /></p>
+<p>图 2 · 上图为两个模型各自的年均 ERF 和 30 年均值，下图为扰动减对照的辐射分量。</p>
+<p>EAM 对照的三个十年净辐射平均为 +16.95、+16.94 和 +16.76 W/m²。与 CESM2 对照相比，EAM 对照多吸收 6.81 W/m² 短波，少向外发出 8.80 W/m² 长波，两项都贡献了偏高的净辐射。全球配对强迫落在多模型范围内，绝对辐射收支仍需用目标网格和同模式 <code>piControl</code> 边界单独评估。</p>
+<h2>空间分布</h2>
+<p>EAM ne4 的 30 年平均 ERF 在 384 个原生网格列上均为正，范围为 +0.59 至 +14.25 W/m²。CESM2 原生网格范围为 −1.47 至 +21.66 W/m²，正值覆盖全球面积的 99.92%。两图使用相同色标和各自的原生网格。网格尺度与下边界配置的差异限制了逐点比较。</p>
+<p><img src="figures/spatial-erf.png" alt="EAM ne4 与 CESM2 的全球 ERF 空间分布" loading="lazy" /></p>
+<p>图 3 · 30 年平均大气顶净辐射差（4×CO₂ 减对照），向下为正。海岸线来自 Natural Earth。</p>
+<h2>可复算数据</h2>
+<p><a href="tables/annual-global.csv">全球逐年辐射诊断 CSV</a> · <a href="tables/diagnostics.json">完整验收与统计量 JSON</a> · <a href="tables/cmip6-rfmip-smith2020.csv">CMIP6 多模型 ERF CSV</a></p>
+<p>从 EarthModelHub 根目录运行分析脚本，<code>CESM2_DIR</code> 为按清单下载的数据目录，<code>COASTLINE_GEOJSON</code> 为 Natural Earth 1:110m 海岸线文件。<a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a></p>
+<pre><code class="language-bash">python scripts/e3sm/analyze_rfmip_ne4.py \
+  --cesm2 &quot;$CESM2_DIR&quot; --coastline &quot;$COASTLINE_GEOJSON&quot;
+</code></pre>
+</article></main></body></html>

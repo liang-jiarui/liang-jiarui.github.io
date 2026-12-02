@@ -18,7 +18,10 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Simulation report</p><article><h1>E3SM ne4 1997–2026 年 GFED5 有火与无火对照</h1>
-<h2>GFED5 火排放分析</h2>
+<p><strong>目录</strong></p>
+<p><a href="#gfed5-%E7%81%AB%E6%8E%92%E6%94%BE%E5%88%86%E6%9E%90">GFED5 火排放</a> · <a href="#%E6%A8%A1%E5%BC%8F%E5%93%8D%E5%BA%94%E6%A6%82%E8%A7%88">模式响应</a> · <a href="#%E6%A1%88%E4%BE%8B%E5%BD%92%E6%A1%A3%E4%B8%8E%E8%BE%B9%E7%95%8C%E5%BC%BA%E8%BF%AB">案例与边界</a> · <a href="#%E6%B0%94%E4%BD%93%E6%9F%B1%E6%80%BB%E9%87%8F%E4%B8%8E%E5%9E%82%E7%9B%B4%E5%88%86%E5%B8%83">气体</a> · <a href="#%E6%B0%94%E6%BA%B6%E8%83%B6%E9%80%90%E7%89%A9%E7%A7%8D%E7%BB%93%E6%9E%9C">气溶胶</a> · <a href="#%E5%8C%BA%E5%9F%9F%E4%B8%8E%E5%85%B8%E5%9E%8B%E7%81%AB%E5%AD%A3">典型火季</a> · <a href="#%E6%B0%AE%E6%B2%89%E9%99%8D%E6%A8%A1%E5%BC%8F%E5%9C%B0%E8%A1%A8%E9%80%9A%E9%87%8F%E5%92%8C%E6%B0%94%E5%80%99%E8%83%8C%E6%99%AF">沉降与辐射</a></p>
+<p><a href="#%E8%BF%91-30-%E5%B9%B4%E7%9A%84%E7%A7%91%E5%AD%A6%E9%97%AE%E9%A2%98">近 30 年的科学问题</a> · <a href="#%E9%AB%98%E5%88%86%E8%BE%A8%E7%8E%87%E8%AF%95%E9%AA%8C%E8%AE%BE%E8%AE%A1">高分辨率试验设计</a> · <a href="#%E7%BB%9F%E8%AE%A1%E5%8F%A3%E5%BE%84%E4%B8%8E%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4">统计口径</a> · <a href="#%E6%95%B0%E6%8D%AE%E4%B8%8B%E8%BD%BD">数据下载</a></p>
+<h2 id="gfed5-火排放分析">GFED5 火排放分析</h2>
 <p>2026 年 1–11 月，全球 GFED5 清单中的 CO 和 OC 排放分别比 1997–2025 年同期均值高 <strong>4.3%</strong> 和 <strong>6.1%</strong>，NOₓ、BC 和 SO₂ 排放分别低 <strong>10.9%</strong>、<strong>8.7%</strong> 和 <strong>3.7%</strong>。</p>
 <p><img src="figures/fire-input-history.png" alt="主要输入物种的全球年火排放质量" loading="lazy" /></p>
 <p><strong>图 1</strong>　蓝底为 2023–2025 年 GFED5.1NRT 重处理月产品，浅褐底和空心点为含代理 12 月的 2026 年。各图纵轴独立。</p>
@@ -249,7 +252,7 @@
 </tbody>
 </table>
 <p>从续跑实际读取的 <code>emiss_bb</code> 重做时间插值和 EAM 的双线性水平插值，CO 与 NO 的全球归档月通量差均复现到 0.06% 以内。CO 从输入网格到 384 列模式网格后，1–11 月积分比原始清单低约 29%，其中水平插值是主要差异。对照时采用各自的模式诊断量，清单总量用于说明输入水平。<a href="tables/surface-flux-check.csv">CO 与 NO 的月通量核验表</a></p>
-<h2>模式响应概览</h2>
+<h2 id="模式响应概览">模式响应概览</h2>
 <p>E3SM v3.0.2 的 ALL 和 NoFIRE 两个物理分支已积分到 <strong>2026 年 12 月底</strong>。1997–2025 年正式段和 2026 年续跑各有独立的 Gallery 登记。本报告以两组的 720 个 EAM 月均文件为基础，计算全球、区域和垂直方向的物种响应。</p>
 <table>
 <thead>
@@ -324,7 +327,7 @@
 <p>1997–2025 年间，近地面 CO、近地面 O₃ 和总 AOD 的全球年均差在 29 年均为正。<strong>2023 年</strong>近地面 CO 和总 AOD 年差最大，分别为 <strong>+44.19 ppbv</strong> 和 <strong>+0.06170</strong>。<strong>2024 年</strong>近地面 O₃ 年差最大，为 <strong>+3.63 ppbv</strong>。在分物种 AOD 诊断中，SOA 的增量最大。2026 年 1–11 月的 CO、O₃ 和总 AOD 增量分别比历史同期均值低 39%、17% 和 37%。</p>
 <p><img src="figures/gas-history.png" alt="六种气体的全球近地面年均 ALL 和 NoFIRE" loading="lazy" /></p>
 <p><strong>图 4</strong>　两组全球近地面年均值。红实线为 ALL，蓝虚线为 NoFIRE，浅褐色标出含代理 12 月的 2026 年。各面板使用自己的纵轴范围。</p>
-<h2>案例、归档与边界强迫</h2>
+<h2 id="案例归档与边界强迫">案例、归档与边界强迫</h2>
 <table>
 <thead>
 <tr>
@@ -357,7 +360,7 @@
 <li>2026 年两组均为 SSH 直跑，各用 32 个 MPI 进程。耦合器日志和 <code>rpointer.drv</code> 指向 2027 年 1 月 1 日重启。按月检查每组 348 个正式段文件和 12 个续跑文件的 <code>time_bnds</code>。两个续跑目录额外存有与正式段逐字节相同的 2025 年 12 月文件，统计时每组只计一次。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fall">2026 ALL</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fnofire">2026 NoFIRE</a> · <a href="../../library/gfed5-eam-ne4-2026/report.html">2026 续跑记录</a></li>
 <li>两组共用 F20TR、<code>ne4pg2_oQU480</code>、80 层大气和无闰日历，采用 <code>chemuci_linozv3_mam5_vbs</code>。NoFIRE 移除两组所对照的 GFED 清单火源，保留其他来源。大气自由演变，海温和海冰为规定边界。历史边界采用共同的 COBE-SST2，2026 年 4–11 月转用 NOAA OISST v2.1，11 月海温月均使用 1–28 日，12 月复用上一年同月。2026 年非火背景沿用运行中的 2025 设置。月中插值使 12 月代理场从 11 月下半月开始参与。2026 年 1–10 月另作敏感性核对。<a href="https://docs.e3sm.org/E3SM/EAM/tech-guide/">EAM v3 技术指南</a> · <a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst">NOAA OISST v2.1</a></li>
 </ul>
-<h2>气体、柱总量与垂直分布</h2>
+<h2 id="气体柱总量与垂直分布">气体、柱总量与垂直分布</h2>
 <table>
 <thead>
 <tr>
@@ -467,7 +470,7 @@
 <p><strong>图 7</strong>　面积加权后的气体差值剖面，纵轴为混合坐标的标称压力，图中显示 1000 至 1 hPa。</p>
 <p><img src="figures/gas-columns.png" alt="五种有柱诊断气体的年际变化" loading="lazy" /></p>
 <p><strong>图 8</strong>　气体柱总量差的年际变化。O₃ 用 DU，CO、CH₄ 和 N₂O 用 mg m⁻²，辐射 CO₂ 柱用 kg m⁻²。</p>
-<h2>气溶胶逐物种结果</h2>
+<h2 id="气溶胶逐物种结果">气溶胶逐物种结果</h2>
 <p>柱质量由归档的 <code>TM*</code> 示踪量按所含模式求和，近地面质量混合比由相应最低层示踪量相加。二者使用归档的气溶胶质量示踪量，未合并云内组分或筛选 PM₂.₅ 粒径。AOD 为 550 nm 光学诊断，受吸湿和粒径状态影响。<a href="https://docs.e3sm.org/E3SM/EAM/tech-guide/mam/">EAM MAM5 技术文档</a></p>
 <table>
 <thead>
@@ -546,7 +549,7 @@
 <p><img src="figures/aerosol-burden.png" alt="七类气溶胶柱质量的全球年差" loading="lazy" /></p>
 <p><img src="figures/other-aod-maps.png" alt="吸收 AOD 与天然气溶胶的空间差" loading="lazy" /></p>
 <p><strong>图 12–13</strong>　柱质量和天然气溶胶空间差。吸收、沙尘、海盐和 MOM 四行分别使用适合其变化幅度的色标。</p>
-<h2>区域与典型火季</h2>
+<h2 id="区域与典型火季">区域与典型火季</h2>
 <p>区域均值按网格中心落入经纬度框选择并做面积加权，框内包括陆地与海洋。它们代表模式尺度的取样窗口。2026 年 1–11 月在七个框中，热带非洲南部的 CO、O₃ 和 AOD 增量均最大，分别为 +113.79 ppbv、+8.05 ppbv 和 +0.1562。该区 SOA AOD 增量为 +0.09674，高于 POM AOD 的 +0.03541。</p>
 <table>
 <thead>
@@ -647,7 +650,7 @@
 <p>2023 年北美北方林火季表现为强 CO 和 AOD 增量。2024 年热带南美火季的近地面 O₃ 增量高于所列另外两个火季。GFED5NRT 的资料也把北方北美（2023）和南美（2024）识别为显著的火排放极值区域。表中的 ppbv 和 AOD 是本模式配对的区域均值。<a href="https://essd.copernicus.org/articles/18/7535/2026/">GFED5NRT 区域极值论文</a></p>
 <p><img src="figures/regional-events.png" alt="三个典型火季的 CO、臭氧和 AOD 区域月差" loading="lazy" /></p>
 <p><strong>图 14</strong>　每行是一个区域与年份，黄色标出统计窗口，虚线是该区域其他历史年份的同月差值中位数。</p>
-<h2>氮沉降、模式地表通量和气候背景</h2>
+<h2 id="氮沉降模式地表通量和气候背景">氮沉降、模式地表通量和气候背景</h2>
 <ul>
 <li><strong>氧化态氮干沉降。</strong> <code>DF_NOY</code> 的全球面积积分在历史年均由 15.99 增至 22.00 Tg N yr⁻¹，差 +6.01 Tg N yr⁻¹。2026 年 1–11 月累计差 +4.00 Tg N，含代理 12 月则为 +4.25 Tg N。三个 <code>WD_NOY</code>、<code>DF_NHX</code>、<code>WD_NHX</code> 在两组各自的 360 个月均为零值，故这里只判读 <code>DF_NOY</code>，总氮沉降无法由这套归档闭合。</li>
 <li><strong>NO、NO₂、SO₂ 和 CO 通量。</strong> 历史 <code>SFNO</code> 全球面积积分年差为 +27.53 Tg NO yr⁻¹。<code>SFNO2</code> 两组均为零，<code>SFSO2</code> 两组逐月全球均值相同，GFED 的 SO₂ 扰动在高架源中。<code>SFCO</code> 历史年均积分差为 +573.48 Tg yr⁻¹。<code>h1</code> 缺少 NOₓ、SO₂ 和输入 VOC 的混合比诊断，以上结果覆盖清单源和可用通量。</li>
@@ -655,17 +658,177 @@
 </ul>
 <p><img src="figures/context.png" alt="氮干沉降、降水、TOA 辐射、NO 与 SO₂ 通量的年差" loading="lazy" /></p>
 <p><strong>图 15</strong>　背景诊断的全球年际对照。TOA 通量采用向下为正的净辐射定义。</p>
-<h2>统计口径与适用范围</h2>
+<h2 id="近-30-年的科学问题">近 30 年的科学问题</h2>
+<p>成对模拟覆盖 30 年。下面的年际比较以 <strong>1997–2025 年的 29 个完整年</strong>为主，并用 <strong>2002–2022 年的 21 年 GFED5.1 MODIS 核心期</strong>复算。早期延伸段与 2023 年后的 NRT 产品在观测与估算方法上有差异。2026 年续跑继续用于前文的同月对照，含代理 12 月的年均值不进入这里的趋势和极值排序。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12663091/">GFED5 核心期与历史延伸方法</a> · <a href="https://essd.copernicus.org/articles/18/7535/2026/">GFED5NRT 方法</a></p>
+<h3>全球 CO 响应更跟随清单总量还是模式实际通量</h3>
+<p>1997 年清单 CO 是 29 年中最高的 <strong>756.9 Tg</strong>，EAM 地表 <code>SFCO</code> 年积分差为 <strong>536.2 Tg</strong>，全球近地面 CO 增量为 <strong>17.72 ppbv</strong>。2023 年清单总量为 <strong>631.7 Tg</strong>，模式通量差却达到 <strong>899.0 Tg</strong>，近地面 CO 增量升至 <strong>44.19 ppbv</strong>。历史 <code>ΔSFCO / GFED5 CO</code> 的年值从 <strong>0.71 到 1.42</strong>。上文对 2026 年的插值重算已验证水平读入能造成明显质量差，1997–2025 年各年仍需在模式读入前后逐月核算。</p>
+<table>
+<thead>
+<tr>
+<th>年序列配对</th>
+<th style="text-align:right">1997–2025 的 Spearman ρ</th>
+<th style="text-align:right">2002–2022 的 Spearman ρ</th>
+<th style="text-align:right">1997–2025 去掉 2023 年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GFED5 CO → 近地面 ΔCO</td>
+<td style="text-align:right">0.50</td>
+<td style="text-align:right">0.43</td>
+<td style="text-align:right">0.46</td>
+</tr>
+<tr>
+<td>EAM ΔSFCO → 近地面 ΔCO</td>
+<td style="text-align:right">0.94</td>
+<td style="text-align:right">0.90</td>
+<td style="text-align:right">0.93</td>
+</tr>
+<tr>
+<td>GFED5 CO → 全柱 ΔCO</td>
+<td style="text-align:right">0.49</td>
+<td style="text-align:right">0.32</td>
+<td style="text-align:right">0.44</td>
+</tr>
+<tr>
+<td>EAM ΔSFCO → 全柱 ΔCO</td>
+<td style="text-align:right">0.87</td>
+<td style="text-align:right">0.78</td>
+<td style="text-align:right">0.86</td>
+</tr>
+<tr>
+<td>EAM ΔSFNO → 近地面 ΔO₃</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.48</td>
+<td style="text-align:right">0.57</td>
+</tr>
+<tr>
+<td>EAM ΔSFNO → ΔNOᵧ 干沉降</td>
+<td style="text-align:right">0.93</td>
+<td style="text-align:right">0.88</td>
+<td style="text-align:right">0.93</td>
+</tr>
+</tbody>
+</table>
+<p>核心期和去掉 2023 年的结果都保留了 CO 的相关差异。可以检验的假设是，火源在网格中的位置改变了实际输入的年际排序。先重建逐年 <code>emiss_bb</code> 的模式网格通量，再对同一清单做守恒与原双线性读入的配对比较。质量闭合后，结合风场、注入高度、边界层高度和 CO 化学损失率，检验输送与氧化是否解释剩余的柱量差。</p>
+<p><img src="figures/long-term-coupling.png" alt="GFED5 清单和 EAM 实际地表通量分别对应的年均气体响应" loading="lazy" /></p>
+<p><strong>图 16</strong>　每个点为一个历史年。清单总量与模式地表通量分别对比相同的浓度响应。颜色和形状区分资料时段。</p>
+<h3>清单排放下降时大气响应也会下降吗</h3>
+<p>用 Theil–Sen 斜率描述年际变化，以十年为单位。“逐一去掉一个年份”给出斜率对单年的敏感范围。这些是单组自由积分的描述统计，显著性和气候归因需要另行检验。</p>
+<table>
+<thead>
+<tr>
+<th>指标（括号内为每十年的单位）</th>
+<th style="text-align:right">1997–2025 斜率</th>
+<th style="text-align:right">2002–2022 斜率</th>
+<th style="text-align:right">核心期去掉单年后的斜率范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GFED5 CO（Tg yr⁻¹）</td>
+<td style="text-align:right">−16.25</td>
+<td style="text-align:right">−16.90</td>
+<td style="text-align:right">−26.78 至 −9.35</td>
+</tr>
+<tr>
+<td>EAM ΔSFCO（Tg yr⁻¹）</td>
+<td style="text-align:right">−14.96</td>
+<td style="text-align:right">+2.90</td>
+<td style="text-align:right">−7.88 至 +14.90</td>
+</tr>
+<tr>
+<td>近地面 ΔCO（ppbv）</td>
+<td style="text-align:right">−0.05</td>
+<td style="text-align:right">+0.80</td>
+<td style="text-align:right">+0.29 至 +1.20</td>
+</tr>
+<tr>
+<td>全柱 ΔCO（mg m⁻²）</td>
+<td style="text-align:right">+0.30</td>
+<td style="text-align:right">+5.18</td>
+<td style="text-align:right">+1.89 至 +9.95</td>
+</tr>
+<tr>
+<td>GFED5 NOₓ（Tg NO yr⁻¹）</td>
+<td style="text-align:right">−0.76</td>
+<td style="text-align:right">−0.79</td>
+<td style="text-align:right">−1.14 至 −0.44</td>
+</tr>
+<tr>
+<td>近地面 ΔO₃（ppbv）</td>
+<td style="text-align:right">−0.03</td>
+<td style="text-align:right">−0.12</td>
+<td style="text-align:right">−0.21 至 −0.06</td>
+</tr>
+<tr>
+<td>550 nm 总 AOD Δ（1）</td>
+<td style="text-align:right">+0.00019</td>
+<td style="text-align:right">+0.00050</td>
+<td style="text-align:right">−0.00040 至 +0.00246</td>
+</tr>
+</tbody>
+</table>
+<p>清单 CO 在两段都呈负斜率，近地面与全柱 CO 的火源响应对时间窗口更敏感。下一步可以在守恒输入下，把火源总量、季节与地理分布分开扰动，检验哪些变化足以重现浓度趋势。趋势分析可按年分块估计不确定性，并用配对集合检验符号是否跨成员一致。</p>
+<h3>同一地区最强的烟霾和臭氧是否发生在同一年</h3>
+<p>2023 年北美北方林框的全年 ΔCO 为 <strong>+286.33 ppbv</strong>，总 AOD Δ 为 <strong>+0.4513</strong>，分别是核心期中位数的 <strong>15.8 倍</strong>和 <strong>22.9 倍</strong>。两项都创该区域 29 年最高值，近地面臭氧的最高年则是 2019 年。2024 年热带南美框的全年 ΔCO、ΔO₃ 和总 AOD Δ 均为该框 29 年最高，分别为 <strong>+182.38 ppbv</strong>、<strong>+8.26 ppbv</strong> 和 <strong>+0.1599</strong>。这里比较的是受体区域年均响应，源区归属需要示踪或分区火源扰动。</p>
+<p>这一差异提出两个检验。其一，在固定气象下做火 NOₓ 与火 VOC 的二因子试验，比较近源与下风向的 O₃ 生成和损失、NO₂、PAN、OH 和 HO₂。其二，比较火季前降水、土壤水分和海温异常与区域排放及响应的关系。海洋东南亚可用 1997–1998 年与 2015 年火季研究干旱敏感性，按完整火季对齐。火源为给定清单，因此第二项可检验清单与模式响应的气候联系，自主点火和燃烧反馈仍需交互火模型。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8654285/">FIREX-AQ 烟羽臭氧化学</a> · <a href="https://www.giss.nasa.gov/pubs/abs/fi08200c.html">印尼火与干旱研究</a></p>
+<p><img src="figures/long-term-regional.png" alt="北美北方林与热带南美的历史 CO、臭氧和 AOD 年响应" loading="lazy" /></p>
+<p><strong>图 17</strong>　两地的区域年均结果与核心期第 10–90 百分位。红点标出 2023 年北美北方林与 2024 年热带南美。地理框沿用前文定义。</p>
+<h3>全柱 CO 与近地面 CO 和 AOD 的响应时序有何不同</h3>
+<p>对 2002–2022 年的 <strong>252 个月</strong>逐月减去各自历月的平均值，检验响应相对于 ΔSFCO 的 −2 至 +4 个月秩相关。近地面 ΔCO 与 ΔSFCO 的同月相关为 <strong>0.72</strong>，滞后一个月为 <strong>0.69</strong>。全柱 ΔCO 在同月为 <strong>0.57</strong>，滞后一个月升至所检验滞后中的最高值 <strong>0.75</strong>。总 AOD 则从同月 <strong>0.65</strong> 降至一个月后的 <strong>0.47</strong>。历史全段也出现全柱 CO 在滞后一个月时相关更强的模式。</p>
+<p>这为检验区域输送和垂直累积提供了对照。火源自身在核心期滞后一个月仍有 <strong>0.54</strong> 的自相关，月插值和连续火季都会影响相关峰。可在短期试验中输出逐日 CO 柱量、边界层内外的质量、平流和化学损失项，按火季做分块或重抽样，再检验延迟是否与独立的输送时间一致。</p>
+<p><img src="figures/long-term-lags.png" alt="去季节化后 CO 通量与浓度及 AOD 响应的月滞后关系" loading="lazy" /></p>
+<p><strong>图 18</strong>　横轴正值表示 CO 地表通量领先响应。灰虚线是 ΔSFCO 的自相关。相邻月份共享同一火季，图中相关用于描述时间结构。</p>
+<h3>二次有机气溶胶增量来自生成、输送还是清除变化</h3>
+<p>历史年序列中，ΔSFCO 与总 AOD Δ 的秩相关为 <strong>0.89</strong>，与 SOA AOD Δ 为 <strong>0.91</strong>。这两项在核心期仍分别达到 <strong>0.85</strong> 和 <strong>0.87</strong>。火源共同变化可能同时驱动 CO 和 SOA。用火源标记或 <code>SOAG0</code> 与火 VOC 的敏感性试验，配合 SOA 生成、蒸发、湿清除、气溶胶水和粒径诊断，才能检验 AOD 增量中有多少来自质量增长、吸湿或输送。氧化态氮的干沉降也有可检验信号，若要估计总氮沉降，需要补存可用的湿沉降与还原态氮通量。<a href="https://docs.e3sm.org/E3SM/EAM/tech-guide/mam/">EAM MAM5 技术文档</a></p>
+<h2 id="高分辨率试验设计">高分辨率试验设计</h2>
+<p>可先选 <strong>2004 年</strong>作参照，它是核心期全球近地面 ΔCO 的中位年。用 <strong>2023 年北美北方林</strong>和 <strong>2024 年热带南美</strong>作两种强事件。三个年份同时覆盖普通背景、CO 与烟霾极值、臭氧极值。区域结论可用完整火季做补充，跨年事件应使用连续月份。每种设置均做 ALL 和 NoFIRE，并在对应网格上使用配对的起转与初值。</p>
+<table>
+<thead>
+<tr>
+<th>要检验的差异</th>
+<th>控制设置</th>
+<th>诊断和判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>排放读入方法</td>
+<td>在 ne4 上比较现有月排放读入和来自同一 GFED5 场的守恒读入，保持边界强迫、气相化学和垂直注入方案一致。</td>
+<td>核对全球、源区和注入层的月质量，以及模式实际 <code>SFCO</code>、<code>SFNO</code> 和高架源积分。检验质量闭合后 CO 年度排序是否改变。</td>
+</tr>
+<tr>
+<td>水平分辨率</td>
+<td>在可比较的 F20TR 配置下从 ne4 过渡到 ne16 和约 100 km 的 ne30pg2，固定月清单、共同海温海冰和非火强迫。已有案例的海洋及海冰网格不同，应记录并核对边界的映射。</td>
+<td>把结果聚合到同一粗网格比较全球与区域预算，在各自原网格检查源区和下风向的峰值、烟羽面积、柱量及分位数。</td>
+</tr>
+<tr>
+<td>日尺度排放与注入高度</td>
+<td>在同一高分辨率网格上先对比月排放和逐日排放，使每月累计质量一致。另用独立试验改变注入高度。</td>
+<td>保存逐日排放、气象、CO 柱量和 AOD。对臭氧分析保存小时输出，以日最大 8 小时均值、峰值日期、输送方向与垂直梯度检验敏感性。</td>
+</tr>
+<tr>
+<td>内部天气变率和化学反馈</td>
+<td>在代表性火季用配对集合估计天气差异，并用共同气象约束的诊断试验研究输送和化学。</td>
+<td>按源区与下风向分别比较 O₃ 生成与损失、SOA 收支及氮沉降。检验信号是否在不同年份和集合成员中重现。</td>
+</tr>
+</tbody>
+</table>
+<p>2004 年可用 MOPITT 柱 CO 检验 ALL，2023 和 2024 年的火季可用 TROPOMI。AERONET 的 AOD 和地面站臭氧可补充受体区验证。卫星比较要采用同样的时空采样和检索平均核，站点比较要匹配时间统计量和代表性尺度。在已有 E3SM 试验中，区域加密也会改变气溶胶输送和清除，因此提高分辨率后应同时报告源质量、输出响应和观测偏差。先以代表年份定位机制，再决定哪些指标值得扩展到近 30 年高分辨率序列。<a href="https://docs.e3sm.org/E3SM/user-guide/">E3SM 网格说明</a> · <a href="https://gmd.copernicus.org/articles/17/1327/2024/">E3SM 加密网格气溶胶研究</a> · <a href="https://asdc.larc.nasa.gov/documents/mopitt/guide/v9_users_guide_20220203.pdf">MOPITT 检索指南</a> · <a href="https://www.tropomi.eu/data-products/carbon-monoxide">TROPOMI CO 产品</a> · <a href="https://data.nasa.gov/dataset/aeronet-level-2-0-aod">AERONET AOD</a></p>
+<h2 id="统计口径与适用范围">统计口径与适用范围</h2>
 <ul>
 <li>所有全球和区域量先在 384 个原始物理网格列上用面积加权，只使用同月两组共同有效的格点，然后按无闰月份长度加权。空间图展示共同有效格点的时段均值，采用模式配套的守恒映射绘制到 0.5° 经纬网。数值统计保留原始分辨率。色标两端覆盖两期合并后的第 98 百分位绝对值，超出端点的格点用饱和颜色显示。海岸线为 Natural Earth 1:110m。</li>
 <li>2026 年 1–10 月全球近地面 CO、O₃、AOD 差依次为 +13.48 ppbv、+2.265 ppbv、+0.02344，三项在去除 11 月和代理 12 月后保持正值。2026 年末是临时强迫续跑，年值标为 provisional。分支各自从历史重启续接，2026 年差包括之前的积累和当期响应。</li>
 <li>这是一对自由积分，各物种差值包括化学、气溶胶和气象反馈与两条天气轨迹的差异。月均场可以解释区域和季节变化，无法重建逐日峰值或站点暴露。柱臭氧、净辐射和零值沉降字段应使用上文注明的诊断范围。观测检验和集合不确定性未纳入本报告。</li>
 </ul>
-<h2>数据下载</h2>
+<h2 id="数据下载">数据下载</h2>
 <ul>
 <li>模式全球月值和年值含 ALL、NoFIRE、差值、有效面积比例和单位。年值同时提供全年及 1–11 月口径。<a href="tables/monthly-global.csv">全球逐月 CSV</a> · <a href="tables/annual-global.csv">全球逐年 CSV</a> · <a href="tables/history-fields.csv">变量与换算表</a></li>
 <li>垂直剖面、七个区域的年均及 2026 年 1–11 月结果、三个火季的逐月与窗口统计。<a href="tables/gas-vertical.csv">垂直剖面 CSV</a> · <a href="tables/regional.csv">区域 CSV</a> · <a href="tables/events.csv">火季 CSV</a></li>
 <li>火源逐月表含 19 个物种或模式源项，逐日表含 2026 年 1–11 月的 13 个原始物种和缺日标记。<a href="tables/fire-input-monthly.csv">逐月火源 CSV</a> · <a href="tables/fire-input-daily-2026.csv">2026 逐日火源 CSV</a></li>
+<li>长时间序列分析提供合并后的年序列、秩相关、趋势敏感范围、区域极值和逐月滞后，含样本数与单位。<a href="tables/long-term-annual.csv">年序列 CSV</a> · <a href="tables/long-term-correlations.csv">相关 CSV</a> · <a href="tables/long-term-trends.csv">趋势 CSV</a> · <a href="tables/long-term-regional.csv">区域极值 CSV</a> · <a href="tables/long-term-lags.csv">月滞后 CSV</a></li>
 </ul>
 <p>复算时在 EarthModelHub 根目录运行 <code>python -m scripts.e3sm.analyze_gfed5_ne4_pair &lt;报告目录&gt;</code>。脚本从成对归档、GFED 原始质量和 2026 年强迫清单生成表格与图件。</p>
+<p>长期分析直接读取已生成的 CSV，可用 <code>python -m scripts.e3sm.explore_gfed5_ne4_pair &lt;报告目录&gt;</code> 复算图 16–18 和相应数据表。</p>
 </article></main></body></html>

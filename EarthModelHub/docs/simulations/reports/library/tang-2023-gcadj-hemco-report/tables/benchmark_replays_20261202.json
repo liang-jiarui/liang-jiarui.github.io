@@ -1,0 +1,186 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.7512111",
+  "runs": [
+    {
+      "case_id": "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co",
+      "run_id": "f852f7bb013a4c29bfe1568ea246d62a",
+      "execution": "sbatch",
+      "status": "completed",
+      "job_ids": [
+        "355428"
+      ],
+      "started_at": "2026-12-02T16:28:21+08:00",
+      "finished_at": "2026-12-02T16:28:25+08:00",
+      "land_tg": 613.566418832,
+      "shipping_sector_tg": 0.688573276,
+      "land_plus_shipping_tg": 614.254992108,
+      "months": [
+        {
+          "month": 1,
+          "land_tg": 60.557764585,
+          "shipping_tg": 0.054625189
+        },
+        {
+          "month": 2,
+          "land_tg": 51.849213076,
+          "shipping_tg": 0.047322764
+        },
+        {
+          "month": 3,
+          "land_tg": 53.147691219,
+          "shipping_tg": 0.057569668
+        },
+        {
+          "month": 4,
+          "land_tg": 48.493964798,
+          "shipping_tg": 0.055579201
+        },
+        {
+          "month": 5,
+          "land_tg": 48.762724347,
+          "shipping_tg": 0.058435931
+        },
+        {
+          "month": 6,
+          "land_tg": 46.790210444,
+          "shipping_tg": 0.054644066
+        },
+        {
+          "month": 7,
+          "land_tg": 48.24265135,
+          "shipping_tg": 0.05969469
+        },
+        {
+          "month": 8,
+          "land_tg": 48.479110462,
+          "shipping_tg": 0.060485503
+        },
+        {
+          "month": 9,
+          "land_tg": 46.647451578,
+          "shipping_tg": 0.057895881
+        },
+        {
+          "month": 10,
+          "land_tg": 49.75919605,
+          "shipping_tg": 0.061921757
+        },
+        {
+          "month": 11,
+          "land_tg": 51.436238693,
+          "shipping_tg": 0.060039109
+        },
+        {
+          "month": 12,
+          "land_tg": 59.400202229,
+          "shipping_tg": 0.060359516
+        }
+      ],
+      "reference_tg": {
+        "GC-Adjoint-HEMCO": 613.85,
+        "GC-v12": 613.57
+      },
+      "relative_difference_vs_gcadj_hemco_percent": -0.04619714392768426,
+      "slurm_log_sha256": "77bf04926fb4274b124aa28b5daefa674306cd6d74da9e7e8df94eedd6436822",
+      "matches_previous_printed_masses": true
+    },
+    {
+      "case_id": "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
+      "run_id": "aa6b8c9ab38c4d47bc2b277b611610d2",
+      "execution": "ssh",
+      "status": "completed",
+      "job_ids": [],
+      "started_at": "2026-12-02T08:27:46.259036+00:00",
+      "finished_at": "2026-12-02T08:27:55.519559+00:00",
+      "meteorology": "MERRA-2",
+      "diagnostic_sha256": "cbb088ad76187f1b7fe2fe56031dd9ca65d71596c4023dc237ef1b02530e0e16",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.1,
+        0.9
+      ],
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 1201,
+          "cells_exceeding_10_percent": 18,
+          "max_relative_error_percent": 76.09020233154297,
+          "relative_l2_error_percent": 3.568688878943878e-05
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1134,
+          "cells_exceeding_10_percent": 0,
+          "max_relative_error_percent": 9.208320617675781,
+          "relative_l2_error_percent": 3.549818342839645e-05
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 1043,
+          "cells_exceeding_10_percent": 0,
+          "max_relative_error_percent": 0.7589437795239825,
+          "relative_l2_error_percent": 3.5258965869224865e-05
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 898,
+          "cells_exceeding_10_percent": 0,
+          "max_relative_error_percent": 0.08283686064004377,
+          "relative_l2_error_percent": 3.474175090543258e-05
+        }
+      ],
+      "model_elapsed_seconds": 8.71,
+      "matches_previous_diagnostic_sha256": true
+    },
+    {
+      "case_id": "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101",
+      "run_id": "ba2565338ae64151bfa4aace02562fff",
+      "execution": "ssh",
+      "status": "completed",
+      "job_ids": [],
+      "started_at": "2026-12-02T08:27:44.598571+00:00",
+      "finished_at": "2026-12-02T08:28:53.249961+00:00",
+      "meteorology": "MERRA-2",
+      "diagnostic_sha256": "6f4a7b246b14b4e6003c8979cd55f365b66dc08295cbf50e9211530c8bfb0150",
+      "model_end_utc": "2015-01-08T00:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.1,
+        0.9
+      ],
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 1225,
+          "cells_exceeding_10_percent": 16,
+          "max_relative_error_percent": 67.11586475372314,
+          "relative_l2_error_percent": 2.21893996031767e-05
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1182,
+          "cells_exceeding_10_percent": 0,
+          "max_relative_error_percent": 3.503548758370536,
+          "relative_l2_error_percent": 2.2150272614654825e-05
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 1098,
+          "cells_exceeding_10_percent": 0,
+          "max_relative_error_percent": 0.49828665597098215,
+          "relative_l2_error_percent": 2.210505573028648e-05
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 981,
+          "cells_exceeding_10_percent": 0,
+          "max_relative_error_percent": 0.15644862288135594,
+          "relative_l2_error_percent": 2.199702884267144e-05
+        }
+      ],
+      "model_elapsed_seconds": 68.04,
+      "matches_previous_diagnostic_sha256": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T08:35:23Z",
+  "updated_at": "2026-12-02T08:37:33Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -28678,6 +28678,72 @@
       "description": "ELMv1-CNP（RD、CENTURY），作物关闭、灌溉关闭，本地 GSWP3 v1。 §2.2 常规自旋；0251-01-01 至 0851-01-01；50 年 × 12 段。磷循环打开。平衡判据是 100 年平均全球 NEE 小于 0.1 Pg C/yr。候选复现设置，已建例并通过 Slurm 编译；尚未积分。"
     },
     {
+      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed41s",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR-fire · GFED4.1s 历史试验",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Fhistorical_gfed41s",
+      "keywords": [
+        "2001",
+        "2016",
+        "256 OSCAR regions",
+        "@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed41s",
+        "Zhang 2026 · OSCAR-fire v1.0",
+        "historical",
+        "historical_gfed41s",
+        "oscar",
+        "oscar_fire_v1.0",
+        "prescribed-burned-area",
+        "simulation",
+        "zhang_2026_oscar_fire"
+      ],
+      "description": "2001–2016 年，公开 1,000 成员。逐年火烧面积强迫、瞬时火排放、CWD 与 PyC 遗留通量。对应图 2–5 与表 4–5。"
+    },
+    {
+      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed51",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR-fire · GFED5.1 历史试验",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Fhistorical_gfed51",
+      "keywords": [
+        "2002",
+        "2022",
+        "256 OSCAR regions",
+        "@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed51",
+        "Zhang 2026 · OSCAR-fire v1.0",
+        "historical",
+        "historical_gfed51",
+        "oscar",
+        "oscar_fire_v1.0",
+        "prescribed-burned-area",
+        "simulation",
+        "zhang_2026_oscar_fire"
+      ],
+      "description": "2002–2022 年，公开 1,000 成员。逐年火烧面积强迫、瞬时火排放、CWD 与 PyC 遗留通量。对应图 2–5 与表 4–5。"
+    },
+    {
+      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR-fire · 2002 年单次火后解析恢复",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Frecovery_gfed51_2002",
+      "keywords": [
+        "14 GFED regions",
+        "2002",
+        "2302",
+        "@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002",
+        "Zhang 2026 · OSCAR-fire v1.0",
+        "analytical_recovery",
+        "oscar",
+        "oscar_fire_v1.0",
+        "recovery_gfed51_2002",
+        "simulation",
+        "single-fire-recovery",
+        "zhang_2026_oscar_fire"
+      ],
+      "description": "以 GFED5.1 的 2002 年为基准，计算 14 个 GFED 区域、300 年地上植被与土壤凋落物碳恢复，绘制前 150 年。对应图 6–7。"
+    },
+    {
       "id": "emh:simulation:@zhu_2019_elm/cesm/cesm2_1_5/e04_clm45bgc_accelerated_I1850Clm45BgcCruGs_f19_g17_0001-1000",
       "hub": "EMH",
       "type": "Simulation",
@@ -29938,6 +30004,17 @@
         "yang_2023_elm"
       ],
       "description": "评估 E3SM 陆面生物地球化学，看磷循环怎样影响历史时期的陆地碳收支。"
+    },
+    {
+      "id": "emh:task:zhang_2026_oscar_fire",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Zhang 2026 · OSCAR-fire v1.0",
+      "url": "../EarthModelHub/docs/simulations/?task=zhang_2026_oscar_fire",
+      "keywords": [
+        "zhang_2026_oscar_fire"
+      ],
+      "description": "两套 GFED 历史强迫与 2002 年单次火后的解析恢复试验。复跑采用 Zenodo 公开的 1,000 个参数成员。"
     },
     {
       "id": "emh:task:zhu_2019_elm",
@@ -36282,6 +36359,46 @@
   ],
   "recent": [
     {
+      "id": "emh:task:zhang_2026_oscar_fire",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Zhang 2026 · OSCAR-fire v1.0",
+      "description": "两套 GFED 历史强迫与 2002 年单次火后的解析恢复试验。复跑采用 Zenodo 公开的 1,000 个参数成员。",
+      "url": "../EarthModelHub/docs/simulations/?task=zhang_2026_oscar_fire",
+      "date": "2026-12-02T08:37:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed41s",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR-fire · GFED4.1s 历史试验",
+      "description": "2001–2016 年，公开 1,000 成员。逐年火烧面积强迫、瞬时火排放、CWD 与 PyC 遗留通量。对应图 2–5 与表 4–5。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Fhistorical_gfed41s",
+      "date": "2026-12-02T08:37:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed51",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR-fire · GFED5.1 历史试验",
+      "description": "2002–2022 年，公开 1,000 成员。逐年火烧面积强迫、瞬时火排放、CWD 与 PyC 遗留通量。对应图 2–5 与表 4–5。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Fhistorical_gfed51",
+      "date": "2026-12-02T08:37:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR-fire · 2002 年单次火后解析恢复",
+      "description": "以 GFED5.1 的 2002 年为基准，计算 14 个 GFED 区域、300 年地上植被与土壤凋落物碳恢复，绘制前 150 年。对应图 6–7。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhang_2026_oscar_fire%2Foscar%2Foscar_fire_v1.0%2Frecovery_gfed51_2002",
+      "date": "2026-12-02T08:37:33Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
       "hub": "EMH",
       "type": "Simulation",
@@ -36490,46 +36607,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-p4K",
       "date": "2026-12-02T08:31:43Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-4xCO2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-p4K-4xCO2",
-      "description": "海温加 4 K 配对控制上施加四倍 CO₂。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-p4K-4xCO2",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-aer",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-p4K-aer",
-      "description": "海温加 4 K 配对控制上施加 2021 人为气溶胶。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-p4K-aer",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:cmip6_rfmip_ne4",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-      "description": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmip6_rfmip_ne4",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:cmip7_rfmip2_ne4",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "RFMIP2.0 · EAM ne4",
-      "description": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmip7_rfmip2_ne4",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "updated"
     },
     {
       "id": "mlhub:figure:ba-holdout-spatial-bias",

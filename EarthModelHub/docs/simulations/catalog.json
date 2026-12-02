@@ -23531,8 +23531,8 @@
     "source_success": false,
     "running": true,
     "estimated_finish_at": "2026-12-02T04:42:45Z",
-    "model_date": "0028-10-19",
-    "model_date_observed_at": "2026-12-02T03:00:24Z",
+    "model_date": "0028-11-29",
+    "model_date_observed_at": "2026-12-02T03:05:34Z",
     "run_notices": [
       {
         "run_id": "legacy-07e69591886416075f10f68cf300b91c",
@@ -23585,9 +23585,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:48:09Z",
-    "model_date": "0028-09-08",
-    "model_date_observed_at": "2026-12-02T03:00:24Z",
+    "estimated_finish_at": "2026-12-02T04:48:14Z",
+    "model_date": "0028-10-19",
+    "model_date_observed_at": "2026-12-02T03:05:36Z",
     "run_notices": [
       {
         "run_id": "legacy-f83fb691069d785363f475910f24edfe",
@@ -23687,9 +23687,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T12:12:46Z",
-    "model_date": "0657-08-26",
-    "model_date_observed_at": "2026-12-02T03:00:26Z",
+    "estimated_finish_at": "2026-12-07T11:27:18Z",
+    "model_date": "0657-11-10",
+    "model_date_observed_at": "2026-12-02T03:05:40Z",
     "run_notices": [
       {
         "run_id": "legacy-68cea970c8c7544623baff8238f0715d",
@@ -24775,9 +24775,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T03:53:34Z",
-    "model_date": "0050-04-21",
-    "model_date_observed_at": "2026-12-02T03:00:28Z",
+    "estimated_finish_at": "2026-12-09T03:34:39Z",
+    "model_date": "0050-06-18",
+    "model_date_observed_at": "2026-12-02T03:05:38Z",
     "run_notices": [
       {
         "run_id": "legacy-f92ab59e10072cc3642bda7f91a3deed",
@@ -55601,9 +55601,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:34:24Z",
-    "model_date": "2004-05-11",
-    "model_date_observed_at": "2026-12-02T03:00:40Z",
+    "estimated_finish_at": "2026-12-03T08:37:22Z",
+    "model_date": "2004-06-03",
+    "model_date_observed_at": "2026-12-02T03:06:23Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -55659,9 +55659,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:55:20Z",
-    "model_date": "2014-01-11",
-    "model_date_observed_at": "2026-12-02T03:00:45Z",
+    "estimated_finish_at": "2026-12-02T17:52:48Z",
+    "model_date": "2014-02-03",
+    "model_date_observed_at": "2026-12-02T03:06:21Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",
@@ -59139,10 +59139,10 @@
     }
   },
   {
-    "id": "@install_smoke/cesm3/cesm3_0_beta06/smoke",
+    "id": "@install_smoke/cesm/cesm3_0_beta06/smoke",
     "task": "install_smoke",
     "name": "smoke_1day",
-    "model": "cesm3",
+    "model": "cesm",
     "version": "cesm3_0_beta06",
     "task_title": "安装短测",
     "task_about": "源码接入后的短测方案；缺项补齐并实际完成积分后才能记为跑通。",
@@ -59158,21 +59158,18 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-18T08:15:30Z",
+    "created_at": "2026-12-02T03:02:31Z",
     "created_at_kind": "configuration",
     "smoke_plan": true,
     "controls_summary": {},
     "links": [],
     "commands": {
-      "check": "python -m src.simulations check @install_smoke/cesm3/cesm3_0_beta06/smoke",
-      "preview": "python -m src.simulations check @install_smoke/cesm3/cesm3_0_beta06/smoke"
+      "check": "python -m src.simulations check @install_smoke/cesm/cesm3_0_beta06/smoke",
+      "preview": "python -m src.simulations check @install_smoke/cesm/cesm3_0_beta06/smoke"
     },
     "result_paths": {
       "case_configs": [
-        "EarthModelHub/config/model/cesm3/experiments/cesm3_0_beta06/smoke"
-      ],
-      "models": [
-        "EarthModelHub/model/cesm3/cesm3_0_beta06"
+        "EarthModelHub/config/model/cesm/experiments/cesm3_0_beta06/smoke"
       ]
     }
   },

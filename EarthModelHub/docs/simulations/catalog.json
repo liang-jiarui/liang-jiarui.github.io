@@ -6135,6 +6135,623 @@
     }
   },
   {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_anthro",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-anthro",
+    "description": "2014 年全部人为强迫。Tier 1，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "time-slice",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-aer",
+    "description": "2014 年人为气溶胶及前体物。Tier 1，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "time-slice",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-aer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_ghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-ghg",
+    "description": "2014 年长寿命温室气体，采用 input4MIPs 浓度。Tier 1，科学配置草案。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "time-slice",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-ghg --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-ghg"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_lu",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-lu",
+    "description": "2014 年土地利用。Tier 1，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "time-slice",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-lu --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-lu"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_histall",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-histall",
+    "description": "1850–2100 全部历史和情景强迫，固定 PI 海温海冰。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "transient",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_histaer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-histaer",
+    "description": "1850–2100 人为气溶胶及前体物随时间变化。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "transient",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_histghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-histghg",
+    "description": "1850–2100 非臭氧温室气体随时间变化。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "transient",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histnat",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_histnat",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-histnat",
+    "description": "1850–2100 自然强迫随时间变化。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "transient",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histnat",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histnat --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histnat"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-aer",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_spaer-aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-spAer-aer",
+    "description": "2014 年 MACv2-SP 人为气溶胶。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "specified-aerosol",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-aer",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-aer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-anthro",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_spaer-anthro",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-spAer-anthro",
+    "description": "2014 年人为强迫，以 MACv2-SP 规定人为气溶胶。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "specified-aerosol",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-anthro",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-anthro --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-anthro"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histaer",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_spaer-histaer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-spAer-histaer",
+    "description": "1850–2014 仅 MACv2-SP 人为气溶胶随时间变化。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "specified-aerosol",
+    "role": "simulation",
+    "compset_candidate": "F1850",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histaer",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histaer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histaer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histall",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_spaer-histall",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · piClim-spAer-histall",
+    "description": "1850–2014 全部历史强迫，以 MACv2-SP 规定人为气溶胶。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_oQU480",
+    "group": "specified-aerosol",
+    "role": "simulation",
+    "compset_candidate": "F20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histall",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histall --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-spAer-histall"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_hist-spaer-all",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · hist-spAer-all",
+    "description": "1850–2014 耦合积分，全部强迫随时间变化，人为气溶胶用 MACv2-SP。Tier 1，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "coupled",
+    "role": "simulation",
+    "compset_candidate": "WCYCL20TR",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_hist-spaer-aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · hist-spAer-aer",
+    "description": "1850–2014 耦合积分，仅 MACv2-SP 人为气溶胶随时间变化。Tier 2，科学配置草案。",
+    "compset": "",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "coupled",
+    "role": "simulation",
+    "compset_candidate": "WCYCL1850NS",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/cmip6/RTE-RRTMGP-181204/rad-irf",
+    "task": "cmip6_rfmip_ne4",
+    "name": "RTE-RRTMGP-181204_rad-irf",
+    "model": "cmip6",
+    "version": "RTE-RRTMGP-181204",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "title": "CMIP6 · RFMIP · rad-irf",
+    "description": "100 个标准晴空廓线的离线长短波辐射基准，独立于气候积分网格。",
+    "compset": "",
+    "res": "",
+    "group": "radiation-reference",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T06:09:51Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF · RTE-RRTMGP rad-irf",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.10124"
+      },
+      {
+        "label": "input4MIPs · rad-irf profiles",
+        "url": "https://doi.org/10.22033/ESGF/input4MIPs.10463"
+      },
+      {
+        "label": "RFMIP benchmark protocol",
+        "url": "https://doi.org/10.1029/2020JD033483"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/cmip6/RTE-RRTMGP-181204/rad-irf"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/cmip6/RTE-RRTMGP-181204/rad-irf"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
     "task": "cmip6_scenariomip_ne4",
     "name": "c6_ne4_historical",
@@ -24508,9 +25125,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:17:06Z",
-    "model_date": "0664-10-16",
-    "model_date_observed_at": "2026-12-02T06:05:19Z",
+    "estimated_finish_at": "2026-12-07T12:59:04Z",
+    "model_date": "0664-12-29",
+    "model_date_observed_at": "2026-12-02T06:10:25Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -25596,9 +26213,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T06:53:10Z",
-    "model_date": "0055-10-12",
-    "model_date_observed_at": "2026-12-02T06:05:21Z",
+    "estimated_finish_at": "2026-12-09T06:36:11Z",
+    "model_date": "0055-12-08",
+    "model_date_observed_at": "2026-12-02T06:10:26Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -53478,13 +54095,16 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T06:05:30Z"
+    },
     "run_notices": [
       {
         "run_id": "7550db65c4704e97a5f883c607dd0d64",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T06:03:59Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T06:05:30Z"
       },
       {
         "run_id": "051cafb6590c41e9a05e2e7eb09eec41",
@@ -53539,13 +54159,16 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T06:08:11Z"
+    },
     "run_notices": [
       {
         "run_id": "9bff918be63b4b4ab86845349beadeeb",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T06:04:58Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T06:08:11Z"
       },
       {
         "run_id": "1729db0f201648a784fdc7f9f0777d14",
@@ -56710,9 +57333,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T10:18:53Z",
-    "model_date": "2006-05-22",
-    "model_date_observed_at": "2026-12-02T06:05:21Z",
+    "estimated_finish_at": "2026-12-03T10:15:51Z",
+    "model_date": "2006-06-14",
+    "model_date_observed_at": "2026-12-02T06:11:00Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -56768,9 +57391,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T18:00:36Z",
-    "model_date": "2016-02-02",
-    "model_date_observed_at": "2026-12-02T06:05:22Z",
+    "estimated_finish_at": "2026-12-02T18:26:41Z",
+    "model_date": "2016-02-21",
+    "model_date_observed_at": "2026-12-02T06:11:03Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

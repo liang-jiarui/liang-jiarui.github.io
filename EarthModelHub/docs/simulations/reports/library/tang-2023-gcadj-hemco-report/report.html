@@ -514,7 +514,6 @@
 <p>区域排放诊断和整年正向比较仍需补齐作者的 1°×1° 区域清单、时段缩放、区域掩膜、原始初值及归档 OH 和 CO 化学生成场。OSSE 依赖真值正演的逐时间步输出，MOPITT 同化还需恢复原观测算子、样本处理、滤波误差参数与月初重启。现有本机构建关闭了 MOPITT/HDF4，须用具备该观测能力的构建复跑同化。<a href="../../library/gcadj-paper-comparisons/report.html">GC-adjoint 论文复现对比</a></p>
 <h2>梯度试验数值与耗时</h2>
 <p>相对 L₂ 误差按有限差分绝对值大于 10 kg/格的格点计算。平流开启时，全域同时扰动产生的逐格终点响应和全域目标的逐格排放伴随梯度有不同的空间汇总口径，图表保留实际差异。</p>
-<p>&lt;!-- tang-gradient-results:start --&gt;</p>
 <table>
 <thead>
 <tr>
@@ -652,13 +651,6 @@
 <td style="text-align:right">—</td>
 <td style="text-align:right">—</td>
 </tr>
-<tr>
-<td>&lt;!-- tang-gradient-results:end --&gt;</td>
-<td style="text-align:right"></td>
-<td></td>
-<td style="text-align:right"></td>
-<td style="text-align:right"></td>
-</tr>
 </tbody>
 </table>
 <h2>原配置输入核对</h2>
@@ -678,7 +670,7 @@
 </tr>
 <tr>
 <td>Figs. 4–5、Table 2、Figs. S7–S9</td>
-<td>GC-v12.8.1 发版源码、GC-adjoint v35n、归档 4°×5° OH、公开 4°×5° MERRA-2 和 GEOS-FP 日输入</td>
+<td>GC-v12.8.1 发版源码及编译通过的 tagged-CO 可执行文件、GC-adjoint v35n、归档 4°×5° OH、公开 4°×5° MERRA-2 和 GEOS-FP 日输入</td>
 <td>2013 年归档 <code>PCO_3Dglobal.geosfp.4x5.nc</code>、配套 <code>gmi.clim.CO.geos5.4x5.nc</code>、原月度 CH₄ 输入、区域排放包和三套初值。已从源码核对文件名，公共输入桶对应旧键返回 404。</td>
 </tr>
 <tr>

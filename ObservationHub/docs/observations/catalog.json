@@ -26,6 +26,15 @@
         }
       ],
       "coverage": "The station archive covers 2,040 dates across part of 2014, all of 2017, 2020 and 2023–2024, and 2025 through December 20. The city archive covers 1,827 days across all of 2017, 2020 and 2023–2025.",
+      "listing": {
+        "label": "CNEMC hourly",
+        "variables": [
+          "O₃",
+          "PM₂.₅"
+        ],
+        "region": "China",
+        "years": "2014–2025"
+      },
       "reference_state": "From 1 September 2018 (Beijing time), GB 3095–2012 uses 298.15 K and 101.325 kPa for gaseous pollutants and the temperature and pressure during monitoring for particles. Before that date, the standard used 273 K and 101.325 kPa for all pollutants."
     },
     {
@@ -47,7 +56,16 @@
           "url": "https://quotsoft.net/air/"
         }
       ],
-      "coverage": "PM₂.₅ starts in December 2013 and O₃ in April 2014. Both end October 11, 2025. Some years and days are missing."
+      "coverage": "PM₂.₅ starts in December 2013 and O₃ in April 2014. Both end October 11, 2025. Some years and days are missing.",
+      "listing": {
+        "label": "Beijing hourly",
+        "variables": [
+          "O₃",
+          "PM₂.₅"
+        ],
+        "region": "Beijing",
+        "years": "2013–2025"
+      }
     },
     {
       "id": "xu2023_pm25",
@@ -68,7 +86,15 @@
           "url": "https://osf.io/dn7ya/files/seybm"
         }
       ],
-      "coverage": "1,722 stations in the China region from November 27, 2013 to December 31, 2019."
+      "coverage": "1,722 stations in the China region from November 27, 2013 to December 31, 2019.",
+      "listing": {
+        "label": "Xu 2023 daily PM",
+        "variables": [
+          "PM₂.₅"
+        ],
+        "region": "China",
+        "years": "2013–2019"
+      }
     },
     {
       "id": "xu2023_o3",
@@ -89,7 +115,15 @@
           "url": "https://osf.io/dn7ya/files/3afcm"
         }
       ],
-      "coverage": "1,720 stations in the China region from May 13, 2014 to December 31, 2019."
+      "coverage": "1,720 stations in the China region from May 13, 2014 to December 31, 2019.",
+      "listing": {
+        "label": "Xu 2023 MDA8",
+        "variables": [
+          "O₃"
+        ],
+        "region": "China",
+        "years": "2014–2019"
+      }
     },
     {
       "id": "noaa_isd_lite_china",
@@ -114,7 +148,17 @@
           "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-lite/isd-lite-format.pdf"
         }
       ],
-      "coverage": "China, including Hong Kong, Macao and Taiwan. Annual archives for 2014, 2017, 2020 and 2023."
+      "coverage": "China, including Hong Kong, Macao and Taiwan. Annual archives for 2014, 2017, 2020 and 2023.",
+      "listing": {
+        "label": "NOAA ISD-Lite",
+        "variables": [
+          "Temperature",
+          "Wind",
+          "Precipitation"
+        ],
+        "region": "China",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "ndep",
@@ -131,7 +175,15 @@
           "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/docs/projects.md#fire_ndep_csink"
         }
       ],
-      "coverage": "Dates vary by network. The merged workbook reports monthly NH₄⁺ and NO₃⁻ wet deposition by station."
+      "coverage": "Dates vary by network. The merged workbook reports monthly NH₄⁺ and NO₃⁻ wet deposition by station.",
+      "listing": {
+        "label": "Wet deposition",
+        "variables": [
+          "NH₄⁺",
+          "NO₃⁻"
+        ],
+        "region": "Multi-region"
+      }
     },
     {
       "id": "tap_daily_o3",
@@ -143,7 +195,15 @@
       "description": "Extracted v1 and v2 files and original ZIP archives for daily O₃. The archive preserves the source directory structure by version and year.",
       "path": "data/air_quality/tap_daily_o3",
       "links": [],
-      "coverage": "Nationwide. V1 covers 2014, 2017 and 2020. V2 also includes 2023."
+      "coverage": "Nationwide. V1 covers 2014, 2017 and 2020. V2 also includes 2023.",
+      "listing": {
+        "label": "TAP daily",
+        "variables": [
+          "O₃"
+        ],
+        "region": "China",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "omi_total_column_o3",
@@ -155,7 +215,15 @@
       "description": "Daily global 1° grids whose file headers read OMI TO3 STD OZONE. The archive retains the original text files.",
       "path": "data/air_quality/omi_total_column_o3",
       "links": [],
-      "coverage": "Global 1° grids in 12 annual directories between 2012 and 2025."
+      "coverage": "Global 1° grids in 12 annual directories between 2012 and 2025.",
+      "listing": {
+        "label": "OMI L3",
+        "variables": [
+          "O₃"
+        ],
+        "region": "Global",
+        "years": "2012–2025"
+      }
     },
     {
       "id": "camx_station_metadata",
@@ -166,7 +234,14 @@
       "publisher": "CAMx project historical archive",
       "description": "National, Beijing and Jining station lists with records for merging station lists or mapping stations to model grids.",
       "path": "data/air_quality/camx_station_metadata/legacy",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx site lists",
+        "variables": [
+          "Site coordinates"
+        ],
+        "region": "China"
+      }
     },
     {
       "id": "camx_station_reference",
@@ -177,7 +252,14 @@
       "publisher": "CAMx project working archive",
       "description": "Monitoring network rosters, station crosswalks and project grid fields.",
       "path": "data/air_quality/camx_station_metadata/reference",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx site crosswalk",
+        "variables": [
+          "Site coordinates"
+        ],
+        "region": "China"
+      }
     },
     {
       "id": "global_carbon_budget",
@@ -188,7 +270,14 @@
       "publisher": "Global Carbon Project, FireEarth and Fire_Ndep",
       "description": "The workbooks compile multiple datasets and estimates. Includes the 2024 v1.1, 2025 v0.7 and 2026 v0.1 editions, along with project comparison tables.",
       "path": "data/carbon/global_carbon_budget",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "Global Carbon Budget",
+        "variables": [
+          "Carbon flux"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "ndep_csink_reference",
@@ -199,7 +288,14 @@
       "publisher": "FireEarth and Fire_Ndep",
       "description": "Project workbook dated April 12, 2026. The chart shows model estimates of net biome production.",
       "path": "data/carbon/ndep_csink_reference",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "Ndep carbon sink",
+        "variables": [
+          "Carbon flux"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "cropland_n2o_training",
@@ -215,7 +311,15 @@
           "label": "MLHub cropland N₂O experiment snapshot",
           "url": "https://github.com/liang-jiarui/MachineLearningHub/tree/main/examples/n2o_mitigation"
         }
-      ]
+      ],
+      "listing": {
+        "label": "Cropland studies",
+        "variables": [
+          "N₂O",
+          "NH₃"
+        ],
+        "region": "Multi-region"
+      }
     },
     {
       "id": "fertilizer_nh3_measurements",
@@ -226,7 +330,14 @@
       "publisher": "Fertilizer-Management-for-Global-Ammonia-Emission-Reduction",
       "description": "Supplementary Table 3-use2775.xlsx from the original study repository.",
       "path": "data/nitrogen/fertilizer_nh3_measurements",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "Fertilizer trials",
+        "variables": [
+          "NH₃"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "wrfgc_station_observations",
@@ -237,7 +348,14 @@
       "publisher": "lym_ml_wrfgc project station archive",
       "description": "Station O₃ and PM₂.₅ observation CSVs and matched tables containing model variables. The source time zone is unconfirmed.",
       "path": "data/air_quality/wrfgc_station_observations",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "WRF-GC D03",
+        "variables": [
+          "O₃",
+          "PM₂.₅"
+        ]
+      }
     },
     {
       "id": "huaihe_gnss_station",
@@ -248,7 +366,15 @@
       "publisher": "huaihe_ahqx project",
       "description": "Original GNSS/MET station XML archive. Use is subject to the source project's permissions.",
       "path": "data/meteorology/huaihe_gnss_station",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "GNSS stations",
+        "variables": [
+          "Temperature",
+          "Pressure"
+        ],
+        "region": "Huai River"
+      }
     },
     {
       "id": "huaihe_gnss_pwv",
@@ -260,7 +386,14 @@
       "description": "Station metadata, original compressed archives and extracted high-frequency text records. Use is subject to the source project's permissions.",
       "path": "data/meteorology/huaihe_gnss_pwv",
       "links": [],
-      "coverage": "The project configuration uses 20 stations in the Huai River basin."
+      "coverage": "The project configuration uses 20 stations in the Huai River basin.",
+      "listing": {
+        "label": "GNSS PWV",
+        "variables": [
+          "PWV"
+        ],
+        "region": "Huai River"
+      }
     },
     {
       "id": "huaihe_radiosonde",
@@ -272,7 +405,17 @@
       "description": "Radiosonde observations from Zhengzhou, Nanyang, Xuzhou, Sheyang and Fuyang. Use is subject to the source project's permissions.",
       "path": "data/meteorology/huaihe_radiosonde",
       "links": [],
-      "coverage": "Approximately October 2025 to March 2026. January 2026 is missing at Nanyang."
+      "coverage": "Approximately October 2025 to March 2026. January 2026 is missing at Nanyang.",
+      "listing": {
+        "label": "Radiosondes",
+        "variables": [
+          "Temperature",
+          "Water vapor",
+          "Wind"
+        ],
+        "region": "Huai River",
+        "years": "2025–2026"
+      }
     },
     {
       "id": "huaihe_water_vapor_tomography",
@@ -283,7 +426,14 @@
       "publisher": "huaihe_ahqx project",
       "description": "Original project grids of water vapor density derived from observations. The time series contains gaps.",
       "path": "data/meteorology/huaihe_water_vapor_tomography",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "Water vapor tomography",
+        "variables": [
+          "Water vapor"
+        ],
+        "region": "Huai River"
+      }
     },
     {
       "id": "cru_ts_4_08",
@@ -294,7 +444,16 @@
       "publisher": "Climatic Research Unit",
       "description": "Precipitation, air temperature and potential evapotranspiration data used by the project, including original downloads and extracted files.",
       "path": "data/meteorology/cru_ts_4_08",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CRU TS v4.08",
+        "variables": [
+          "Temperature",
+          "Precipitation",
+          "PET"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "cobe_sst2_jma",
@@ -306,7 +465,15 @@
       "description": "Original annual GRIB2 files archived by EarthModelHub.",
       "path": "data/ocean/cobe_sst2_jma",
       "links": [],
-      "coverage": "Annual files for 2022–2026."
+      "coverage": "Annual files for 2022–2026.",
+      "listing": {
+        "label": "COBE-SST2",
+        "variables": [
+          "SST"
+        ],
+        "region": "Global",
+        "years": "2022–2026"
+      }
     },
     {
       "id": "cobe_sst2_amip",
@@ -318,7 +485,15 @@
       "description": "Model boundary files derived from COBE-SST2, available at 1° and 1.9° × 2.5°.",
       "path": "data/ocean/cobe_sst2_amip",
       "links": [],
-      "coverage": "1850–2025 at 1° and 1.9° × 2.5°."
+      "coverage": "1850–2025 at 1° and 1.9° × 2.5°.",
+      "listing": {
+        "label": "COBE-SST2 AMIP",
+        "variables": [
+          "SST"
+        ],
+        "region": "Global",
+        "years": "1850–2025"
+      }
     },
     {
       "id": "gfed5_burned_area",
@@ -334,7 +509,14 @@
           "label": "MLHub GFED5 processing and comparisons",
           "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/docs/gfed5_burned_area.md"
         }
-      ]
+      ],
+      "listing": {
+        "label": "GFED5",
+        "variables": [
+          "Burned area"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "gfed5_fireearth",
@@ -351,7 +533,15 @@
           "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/docs/gfed5_burned_area.md"
         }
       ],
-      "coverage": "The file indicates 1997–2026 on a monthly 2° × 2.5° grid."
+      "coverage": "The file indicates 1997–2026 on a monthly 2° × 2.5° grid.",
+      "listing": {
+        "label": "GFED5 FireEarth",
+        "variables": [
+          "Burned area"
+        ],
+        "region": "Global",
+        "years": "1997–2026"
+      }
     },
     {
       "id": "sr_unet_nightlights",
@@ -362,7 +552,14 @@
       "publisher": "MachineLearningHub and Fire_Ndep project archives",
       "description": "Historical nighttime lights reconstruction and simulation products, including original compressed archives and extracted files.",
       "path": "data/remote_sensing/sr_unet_nightlights",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "SRUNet VIIRS",
+        "variables": [
+          "Night lights"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "camx_station_training",
@@ -373,7 +570,15 @@
       "publisher": "CAMx project archive",
       "description": "The day_sim_obs.csv and training_data_processed.csv tables contain national monitoring station observations, model output and meteorological variables.",
       "path": "data/air_quality/camx_station_training",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx station training",
+        "variables": [
+          "O₃",
+          "Weather"
+        ],
+        "region": "China"
+      }
     },
     {
       "id": "camx_bth_validation",
@@ -384,7 +589,15 @@
       "publisher": "BTH-Ozone-CAMx-OSAT",
       "description": "Includes the existing mda8_d01.csv.gz matchup table and four UTC days of example CAMx simulations. Source project file locations are listed in data/README.md.",
       "path": "data/air_quality/camx_bth",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx BTH archive",
+        "variables": [
+          "O₃"
+        ],
+        "region": "BTH",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "ghg_budget_inversions",
@@ -395,7 +608,16 @@
       "publisher": "GHG_budget project archive",
       "description": "Multiple versions of CO₂, CH₄ and N₂O flux inversion products, including priors, posteriors and some original releases.",
       "path": "data/carbon/ghg_budget_inversions",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "GHG inversions",
+        "variables": [
+          "CO₂",
+          "CH₄",
+          "N₂O"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "camx_acs_weather_validation",
@@ -406,7 +628,17 @@
       "publisher": "NOAA ISD-Lite and CAMx",
       "description": "Hourly temperature, relative humidity and wind speed matchups used in Supplementary Figure S6, with station metadata and validation notes. Covers 30 stations for the summers of 2014, 2017, 2020 and 2023.",
       "path": "data/meteorology/camx_acs_weather_validation",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx study weather",
+        "variables": [
+          "Temperature",
+          "Humidity",
+          "Wind"
+        ],
+        "region": "BTH",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "camx_acs_ozone_validation",
@@ -417,7 +649,15 @@
       "publisher": "China National Environmental Monitoring Centre (CNEMC) and CAMx",
       "description": "Station observations, station lists, grid-level observations, CAMx baseline indices and audit files for the summers of 2014, 2017, 2020 and 2023. Consult the audit files when using camx_acs_ozone_grid_hourly with this archive.",
       "path": "data/air_quality/camx_acs_ozone_validation",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx study stations",
+        "variables": [
+          "O₃"
+        ],
+        "region": "BTH",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "camx_yrd_station_daily",
@@ -428,7 +668,16 @@
       "publisher": "China National Environmental Monitoring Centre (CNEMC) and CAMx",
       "description": "Daily O₃ and PM₂.₅ statistics and pollution categories at 12 stations from May 1, 2024 to April 30, 2025. SHA-256 checksums agree across the Yangtze River Delta and Beijing project branches and the CAMx working copy.",
       "path": "data/air_quality/camx_yrd_station_daily",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "YRD daily",
+        "variables": [
+          "O₃",
+          "PM₂.₅"
+        ],
+        "region": "Yangtze Delta",
+        "years": "2024–2025"
+      }
     },
     {
       "id": "camx_merra2_station_training",
@@ -439,7 +688,16 @@
       "publisher": "CAMx project archive",
       "description": "Daily station ozone statistics and matched MERRA-2 meteorological and surface fields for the summers of 2014, 2017, 2020 and 2023. Includes the 0.625° × 0.5° and 0.1° × 0.1° matchup tables and their training inputs.",
       "path": "data/air_quality/camx_merra2_station_training",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx MERRA-2",
+        "variables": [
+          "O₃",
+          "Weather"
+        ],
+        "region": "BTH",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "camx_modis_lai_2008",
@@ -450,7 +708,14 @@
       "publisher": "MODIS and CAMx",
       "description": "46 NetCDF files on a 0.05° grid contain the LAIv variable and geographic coordinates for MEGAN. Source filenames follow eight-day intervals in 2008.",
       "path": "data/remote_sensing/camx_modis_lai_2008",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "MODIS MEGAN",
+        "variables": [
+          "LAI"
+        ],
+        "years": "2008"
+      }
     },
     {
       "id": "camx_acs_ozone_grid_hourly",
@@ -461,7 +726,14 @@
       "publisher": "China National Environmental Monitoring Centre (CNEMC) and CAMx",
       "description": "Two hourly gridded input tables with observed ozone, CAMx ozone and WRF meteorological fields. The audit files in camx_acs_ozone_validation record their input checksums.",
       "path": "data/air_quality/camx_acs_ozone_grid_hourly",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx study grid",
+        "variables": [
+          "O₃"
+        ],
+        "region": "BTH"
+      }
     },
     {
       "id": "tropomi_no2_east_asia",
@@ -472,7 +744,15 @@
       "publisher": "Sentinel-5P TROPOMI and class_zb",
       "description": "119 daily tables of satellite along-track samples and two 0.5° gridded arrays for January and February 2019 and 2020, between 10–60° N and 70–150° E.",
       "path": "data/remote_sensing/tropomi_no2_east_asia",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "TROPOMI coursework",
+        "variables": [
+          "NO₂"
+        ],
+        "region": "East Asia",
+        "years": "2019–2020"
+      }
     },
     {
       "id": "mopitt_co_course",
@@ -483,7 +763,14 @@
       "publisher": "Terra MOPITT and class_zb",
       "description": "Daily 0.5° total column carbon monoxide NetCDF files for January 2021 and seven carbon monoxide summary workbooks.",
       "path": "data/remote_sensing/mopitt_co_course",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "MOPITT coursework",
+        "variables": [
+          "CO"
+        ],
+        "years": "2021"
+      }
     },
     {
       "id": "tropomi_no2_l2",
@@ -495,7 +782,15 @@
       "description": "NetCDF orbital files, including reprocessed and offline products. Files ending in _reduced contain a subset of variables.",
       "path": "data/remote_sensing/tropomi_no2_l2",
       "links": [],
-      "coverage": "2018-05-01 – 2026-11-13"
+      "coverage": "2018-05-01 – 2026-11-13",
+      "listing": {
+        "label": "TROPOMI L2",
+        "variables": [
+          "NO₂"
+        ],
+        "region": "Global",
+        "years": "2018–2026"
+      }
     },
     {
       "id": "gosat_ch4_ocpr_v9",
@@ -507,7 +802,15 @@
       "description": "Level 2 methane NetCDF files for 2009–2025, including the 2021 data used in the course.",
       "path": "data/remote_sensing/gosat_ch4_ocpr_v9",
       "links": [],
-      "coverage": "2009-04-23 – 2025-12-18"
+      "coverage": "2009-04-23 – 2025-12-18",
+      "listing": {
+        "label": "GOSAT OCPR v9",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2009–2025"
+      }
     },
     {
       "id": "mopitt_co_l2_v9",
@@ -519,7 +822,15 @@
       "description": "Level 2 carbon monoxide HDF-EOS5 files for 2000–2024.",
       "path": "data/remote_sensing/mopitt_co_l2_v9",
       "links": [],
-      "coverage": "2000-03-03 – 2024-12-31"
+      "coverage": "2000-03-03 – 2024-12-31",
+      "listing": {
+        "label": "MOPITT v9",
+        "variables": [
+          "CO"
+        ],
+        "region": "Global",
+        "years": "2000–2024"
+      }
     },
     {
       "id": "blended_tropomi_gosat_ch4",
@@ -531,7 +842,15 @@
       "description": "Shared copy of the product associated with the blended_tropomi_gosat_methane repository, covering April 2018 through December 2025.",
       "path": "data/remote_sensing/blended_tropomi_gosat_ch4",
       "links": [],
-      "coverage": "2018-04-30 – 2025-12-31"
+      "coverage": "2018-04-30 – 2025-12-31",
+      "listing": {
+        "label": "TROPOMI–GOSAT",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2018–2025"
+      }
     },
     {
       "id": "airs_l3_daily_v7",
@@ -548,7 +867,16 @@
           "url": "https://airs.jpl.nasa.gov/data/guides-docs/climcaps-science/instruments-data-overview-1/airs-on-aqua/copy_of_airs-guide/products-and-filenames"
         }
       ],
-      "coverage": "2005-02-02 – 2026-11-12"
+      "coverage": "2005-02-02 – 2026-11-12",
+      "listing": {
+        "label": "AIRS v7",
+        "variables": [
+          "Temperature",
+          "Water vapor"
+        ],
+        "region": "Global",
+        "years": "2005–2026"
+      }
     },
     {
       "id": "gosat_ch4_ocpr_v10",
@@ -565,7 +893,15 @@
           "url": "https://doi.org/10.5285/94d6572a308e477c86e0ce7c4d771311"
         }
       ],
-      "coverage": "2009-04-23 – 2025-12-18"
+      "coverage": "2009-04-23 – 2025-12-18",
+      "listing": {
+        "label": "GOSAT OCPR v10",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2009–2025"
+      }
     },
     {
       "id": "gosat_ch4_ocpr_v11",
@@ -577,7 +913,15 @@
       "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
       "path": "data/remote_sensing/gosat_ch4_ocpr_v11",
       "links": [],
-      "coverage": "2009-04-23 – 2025-12-18"
+      "coverage": "2009-04-23 – 2025-12-18",
+      "listing": {
+        "label": "GOSAT OCPR v11",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2009–2025"
+      }
     },
     {
       "id": "gosat2_ch4_ocpr_v1",
@@ -594,7 +938,15 @@
           "url": "https://doi.org/10.5285/e7e4499f7f32493db96635026b95ded8"
         }
       ],
-      "coverage": "2019-02-05 – 2025-03-31"
+      "coverage": "2019-02-05 – 2025-03-31",
+      "listing": {
+        "label": "GOSAT-2 OCPR v1",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2019–2025"
+      }
     },
     {
       "id": "gosat2_ch4_ocpr_v2",
@@ -611,7 +963,15 @@
           "url": "https://doi.org/10.5285/8209b9acb92e4ba69188c9c8ff7a3b76"
         }
       ],
-      "coverage": "2019-02-05 – 2025-12-31"
+      "coverage": "2019-02-05 – 2025-12-31",
+      "listing": {
+        "label": "GOSAT-2 OCPR v2",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2019–2025"
+      }
     },
     {
       "id": "gosat2_ch4_ocpr_v3",
@@ -623,7 +983,15 @@
       "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
       "path": "data/remote_sensing/gosat2_ch4_ocpr_v3",
       "links": [],
-      "coverage": "2019-02-05 – 2025-12-31"
+      "coverage": "2019-02-05 – 2025-12-31",
+      "listing": {
+        "label": "GOSAT-2 OCPR v3",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2019–2025"
+      }
     },
     {
       "id": "modis_mcd12q1_land_cover",
@@ -640,7 +1008,15 @@
           "url": "https://doi.org/10.5067/MODIS/MCD12Q1.061"
         }
       ],
-      "coverage": "2001–2023"
+      "coverage": "2001–2023",
+      "listing": {
+        "label": "MODIS MCD12Q1",
+        "variables": [
+          "Land cover"
+        ],
+        "region": "Global",
+        "years": "2001–2023"
+      }
     },
     {
       "id": "modis_mcd14ml_active_fire",
@@ -657,7 +1033,15 @@
           "url": "https://www.earthdata.nasa.gov/s3fs-public/2023-09/MODIS_C6_C6.1_Fire_User_Guide_1.0.pdf"
         }
       ],
-      "coverage": "2000-11 – 2025-12"
+      "coverage": "2000-11 – 2025-12",
+      "listing": {
+        "label": "MODIS MCD14ML",
+        "variables": [
+          "Active fire"
+        ],
+        "region": "Global",
+        "years": "2000–2025"
+      }
     },
     {
       "id": "modis_mcd64a1_burned_area",
@@ -674,7 +1058,15 @@
           "url": "https://doi.org/10.5067/MODIS/MCD64A1.061"
         }
       ],
-      "coverage": "2000-11 – 2025-12"
+      "coverage": "2000-11 – 2025-12",
+      "listing": {
+        "label": "MODIS MCD64A1",
+        "variables": [
+          "Burned area"
+        ],
+        "region": "Global",
+        "years": "2000–2025"
+      }
     },
     {
       "id": "modis_mod13a3_vegetation_indices",
@@ -691,7 +1083,16 @@
           "url": "https://doi.org/10.5067/MODIS/MOD13A3.061"
         }
       ],
-      "coverage": "2000-02 – 2025-04"
+      "coverage": "2000-02 – 2025-04",
+      "listing": {
+        "label": "MODIS MOD13A3",
+        "variables": [
+          "NDVI",
+          "EVI"
+        ],
+        "region": "Global",
+        "years": "2000–2025"
+      }
     },
     {
       "id": "mopitt_co_l2_v10",
@@ -708,7 +1109,15 @@
           "url": "https://cmr.earthdata.nasa.gov/search/concepts/C4034041040-LARC_CLOUD.html"
         }
       ],
-      "coverage": "2000-03-03 – 2025-01-31"
+      "coverage": "2000-03-03 – 2025-01-31",
+      "listing": {
+        "label": "MOPITT v10",
+        "variables": [
+          "CO"
+        ],
+        "region": "Global",
+        "years": "2000–2025"
+      }
     },
     {
       "id": "oco2_xco2_l2_lite",
@@ -725,7 +1134,15 @@
           "url": "https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis"
         }
       ],
-      "coverage": "2014-09-06 – 2026-07-28"
+      "coverage": "2014-09-06 – 2026-07-28",
+      "listing": {
+        "label": "OCO-2 Lite",
+        "variables": [
+          "CO₂"
+        ],
+        "region": "Global",
+        "years": "2014–2026"
+      }
     },
     {
       "id": "oco3_xco2_l2_lite",
@@ -742,7 +1159,15 @@
           "url": "https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis"
         }
       ],
-      "coverage": "2019-08-06 – 2025-08-31"
+      "coverage": "2019-08-06 – 2025-08-31",
+      "listing": {
+        "label": "OCO-3 Lite",
+        "variables": [
+          "CO₂"
+        ],
+        "region": "Global",
+        "years": "2019–2025"
+      }
     },
     {
       "id": "omi_hcho_l2_v003",
@@ -759,7 +1184,15 @@
           "url": "https://cmr.earthdata.nasa.gov/search/concepts/C1239966779-GES_DISC.html"
         }
       ],
-      "coverage": "2004-10-01 – 2024-12-23"
+      "coverage": "2004-10-01 – 2024-12-23",
+      "listing": {
+        "label": "OMI L2 v003",
+        "variables": [
+          "HCHO"
+        ],
+        "region": "Global",
+        "years": "2004–2024"
+      }
     },
     {
       "id": "omi_no2_l2_v003",
@@ -771,7 +1204,15 @@
       "description": "OMNO2 V003 orbital HDF-EOS5 files with nitrogen dioxide column retrievals.",
       "path": "data/remote_sensing/omi_no2_l2_v003",
       "links": [],
-      "coverage": "2004-10-01 – 2023-12-31"
+      "coverage": "2004-10-01 – 2023-12-31",
+      "listing": {
+        "label": "OMI L2 v003",
+        "variables": [
+          "NO₂"
+        ],
+        "region": "Global",
+        "years": "2004–2023"
+      }
     },
     {
       "id": "pomino_tropomi_no2",
@@ -788,7 +1229,15 @@
           "url": "https://www.pku-atmos-acm.org/product/"
         }
       ],
-      "coverage": "2018-05 – 2023-12"
+      "coverage": "2018-05 – 2023-12",
+      "listing": {
+        "label": "POMINO–TROPOMI",
+        "variables": [
+          "NO₂"
+        ],
+        "region": "East Asia",
+        "years": "2018–2023"
+      }
     },
     {
       "id": "tropomi_co_l2",
@@ -805,7 +1254,15 @@
           "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html"
         }
       ],
-      "coverage": "2018-12-31 – 2026-11-27"
+      "coverage": "2018-12-31 – 2026-11-27",
+      "listing": {
+        "label": "TROPOMI L2",
+        "variables": [
+          "CO"
+        ],
+        "region": "Global",
+        "years": "2018–2026"
+      }
     },
     {
       "id": "tropomi_hcho_l2",
@@ -822,7 +1279,15 @@
           "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html"
         }
       ],
-      "coverage": "2018-12-31 – 2021-12-31"
+      "coverage": "2018-12-31 – 2021-12-31",
+      "listing": {
+        "label": "TROPOMI L2",
+        "variables": [
+          "HCHO"
+        ],
+        "region": "Global",
+        "years": "2018–2021"
+      }
     },
     {
       "id": "tropomi_so2_l2",
@@ -839,7 +1304,15 @@
           "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html"
         }
       ],
-      "coverage": "2019-01-01 – 2025-12-31"
+      "coverage": "2019-01-01 – 2025-12-31",
+      "listing": {
+        "label": "TROPOMI L2",
+        "variables": [
+          "SO₂"
+        ],
+        "region": "Global",
+        "years": "2019–2025"
+      }
     },
     {
       "id": "tropomi_ch4_l2",
@@ -856,7 +1329,15 @@
           "url": "https://www.tropomi.eu/data-products/methane"
         }
       ],
-      "coverage": "2019-01-01 – 2020-12-31"
+      "coverage": "2019-01-01 – 2020-12-31",
+      "listing": {
+        "label": "TROPOMI L2",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2019–2020"
+      }
     },
     {
       "id": "tropomi_ch4_sron_0017",
@@ -873,7 +1354,15 @@
           "url": "https://ftp.sron.nl/open-access-data-2/TROPOMI/tropomi/ch4/"
         }
       ],
-      "coverage": "2017-11 – 2021-09"
+      "coverage": "2017-11 – 2021-09",
+      "listing": {
+        "label": "TROPOMI SRON 0017",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2017–2021"
+      }
     },
     {
       "id": "tropomi_ch4_sron_0446",
@@ -890,7 +1379,15 @@
           "url": "https://ftp.sron.nl/open-access-data-2/TROPOMI/tropomi/ch4/"
         }
       ],
-      "coverage": "2018-01 – 2022-06"
+      "coverage": "2018-01 – 2022-06",
+      "listing": {
+        "label": "TROPOMI SRON 0446",
+        "variables": [
+          "CH₄"
+        ],
+        "region": "Global",
+        "years": "2018–2022"
+      }
     },
     {
       "id": "camx_bth_station_pairs",
@@ -901,7 +1398,15 @@
       "publisher": "China National Environmental Monitoring Centre (CNEMC) and BTH-Ozone-CAMx-OSAT",
       "description": "The main sample, subsets used for Figure 2 and Figure S4, and the Beijing holdout validation. Hourly and daily tables cover D01 and D02 for the summers of 2014, 2017, 2020 and 2023. The Figure 2 D01 daily table is in camx_bth_validation.",
       "path": "data/air_quality/camx_bth_station_pairs",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "CAMx BTH pairs",
+        "variables": [
+          "O₃"
+        ],
+        "region": "BTH",
+        "years": "2014–2023"
+      }
     },
     {
       "id": "oscar_v3_1_observation_benchmarks",
@@ -912,7 +1417,16 @@
       "publisher": "OSCAR v3.1 and the observation product providers",
       "description": "24 NetCDF files compiled for the project, covering greenhouse gas concentrations, surface temperature, precipitation, sea surface temperature, ocean heat content, carbon budgets, radiative forcing and related evaluation quantities.",
       "path": "data/climate/oscar_v3_1_observation_benchmarks",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "OSCAR v3.1",
+        "variables": [
+          "Temperature",
+          "Precipitation",
+          "GHGs"
+        ],
+        "region": "Global"
+      }
     },
     {
       "id": "noaa_gml_surface_flask",
@@ -942,6 +1456,16 @@
         }
       ],
       "coverage": "Global fixed-site flask network. The analysis lists the measured period and station count for each gas.",
+      "listing": {
+        "label": "NOAA flask",
+        "variables": [
+          "CO₂",
+          "CH₄",
+          "N₂O"
+        ],
+        "region": "Global",
+        "years": "1967–2025"
+      },
       "figure_report": {
         "label": "Methane seasonal amplitude (Liu et al., 2025, Fig. 1) and NOAA station figures",
         "page": "figures/noaa-flask/index.html"
@@ -956,7 +1480,17 @@
       "publisher": "NOAA Global Monitoring Laboratory",
       "description": "The companion table to NOAA's Annual Greenhouse Gas Index used in the FaIR study reproduction. Includes 46 annual values from 1979–2024 and fields for 22 gases.",
       "path": "data/climate/noaa_gml_global_mole_fractions",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "NOAA annual GHGs",
+        "variables": [
+          "CO₂",
+          "CH₄",
+          "N₂O"
+        ],
+        "region": "Global",
+        "years": "1979–2024"
+      }
     },
     {
       "id": "igcc_gmst_1850_2022",
@@ -967,7 +1501,15 @@
       "publisher": "Indicators of Global Climate Change and the FaIR calibration project",
       "description": "Global mean surface temperature used to calibrate FaIR, with 173 annual values from 1850–2022.",
       "path": "data/climate/igcc_gmst_1850_2022",
-      "links": []
+      "links": [],
+      "listing": {
+        "label": "IGCC",
+        "variables": [
+          "GMST"
+        ],
+        "region": "Global",
+        "years": "1850–2022"
+      }
     }
   ],
   "tasks": [
@@ -979,6 +1521,7 @@
       "datasets": [
         "cnemc_china"
       ],
+      "label": "CNEMC monthly 2023",
       "commands": [
         {
           "label": "Build station dataset",
@@ -1006,6 +1549,7 @@
       "datasets": [
         "cnemc_china"
       ],
+      "label": "CNEMC daily Jun 2023",
       "commands": [
         {
           "label": "Build station dataset",
@@ -1033,6 +1577,7 @@
       "datasets": [
         "xu2023_o3"
       ],
+      "label": "Xu O₃ 2019",
       "commands": [
         {
           "label": "Build station dataset",
@@ -1060,6 +1605,7 @@
       "datasets": [
         "ndep"
       ],
+      "label": "Wet deposition merge",
       "commands": [
         {
           "label": "Clean and merge observations",
@@ -1085,6 +1631,7 @@
       "datasets": [
         "cnemc_china"
       ],
+      "label": "CAM monthly 2023",
       "commands": [
         {
           "label": "Run CAM validation",
@@ -1117,6 +1664,7 @@
       "datasets": [
         "ndep"
       ],
+      "label": "CAM wet deposition",
       "commands": [
         {
           "label": "Run nitrogen deposition validation",
@@ -1148,6 +1696,7 @@
         "cnemc_china",
         "camx_bth_validation"
       ],
+      "label": "CAMx C07 D01",
       "commands": [
         {
           "label": "Validate native CAMx output",
@@ -1179,6 +1728,7 @@
       "datasets": [
         "camx_bth_validation"
       ],
+      "label": "CAMx BTH archive",
       "commands": [
         {
           "label": "Validate archived station pairs",
@@ -1207,6 +1757,7 @@
       "datasets": [
         "cnemc_china"
       ],
+      "label": "WRF-GC daily",
       "commands": [
         {
           "label": "Run WRF-GC validation",
@@ -1239,6 +1790,7 @@
       "datasets": [
         "cnemc_china"
       ],
+      "label": "Xu 2026 wildfire",
       "commands": [
         {
           "label": "Prepare shared station dataset",
@@ -1280,6 +1832,7 @@
       "datasets": [
         "cnemc_china"
       ],
+      "label": "CAM–EAM station pairs",
       "commands": [
         {
           "label": "Generate shared sample workbook",

@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>Tang 2023 · GC-Adjoint-HEMCO 实验与验证</h1>
-<p>两项模型扩展是 HEMCO 排放清单读取和原生 MERRA-2 气象读取。论文使用 GC-adjoint v35n 的全球 tagged-CO 模式，网格为 4°×5°、47 层。以下 16 项配置按论文协议登记。CEDS 和 GFED4 全球排放已逐项复算，MERRA-2 短测和初值梯度已有本地验证。Fig. 6 及补充图 S10–S11 按可用的 CEDS 单清单和 MERRA-2 输入重跑。整篇复现的缺项和逐图验收状态在下方列出。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
+<p>两项模型扩展是 HEMCO 排放清单读取和原生 MERRA-2 气象读取。论文使用 GC-adjoint v35n 的全球 tagged-CO 模式，网格为 4°×5°、47 层。以下 16 项配置按论文协议登记。Table 1 的六项 GC-Adjoint-HEMCO 年排放总量已逐项复算。Fig. 6 和补充图 S10–S11 使用本地 CEDS 单清单及 MERRA-2 输入重跑，其中平流增加了同一全球目标函数的方向导数检验。整篇复现的缺项和逐图状态在下方列出。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
 <h2>2026-12-02 Benchmark 结果</h2>
 <table>
 <thead>
@@ -53,6 +53,86 @@
 </table>
 <p>GFED4 使用现有 v2020-02 的 0.25° 干物质通量，先守恒重网格到 1°，再由作者模块应用六类排放因子和 5% tagged-CO 修正，并重网格到 4°×5°。诊断驱动恢复模块返回前的质量通量，按实际月长积分。独立在 0.25° 网格上积分得到 <strong>437.133853 Tg CO</strong>。作者预处理的 1° 输入包仍缺，差异的来源有待核对。首跑 <code>355429</code> 的诊断单位核验失败，修正后的逐月证据及两次运行记录均已保存。<a href="tables/gfed4_2015_validation.json">GFED4 逐月结果与校验和</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文 Table 1</a></p>
 <p>两组梯度算例用 MERRA-2、CEDS 全球陆源 CO 和本地选定的 2015-01-01 初值。L₂ 误差统计包含有限差分绝对值大于 10 kg/格的格点。两份复跑诊断与本站此前结果逐字节一致。公开论文提供验证方法和散点图，逐格验收以本次独立重算的中心差分为参考。<a href="tables/benchmark_replays_20261202.json">运行记录与校验和</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/#section3">论文 Fig. 6</a></p>
+<h2>2015 年区域清单年度积分</h2>
+<p>以下结果来自 Tang 发布版的区域排放模块。用公开的 HEMCO 清单和掩膜重建 1° 输入，再由原生模块重网格到全球 4°×5°。驱动程序按 2015 年实际月长积分，并为 NEI2011 使用实际工作日和周末计数。差异以 Table 1 的 GC-Adjoint-HEMCO 列为分母。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文 Table 1</a></p>
+<table>
+<thead>
+<tr>
+<th>清单</th>
+<th style="text-align:right">原生模块（Tg CO）</th>
+<th style="text-align:right">论文 GC-Adjoint-HEMCO（Tg CO）</th>
+<th style="text-align:right">差异</th>
+<th style="text-align:right">论文 GC-v12（Tg CO）</th>
+<th>Slurm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIX 亚洲</td>
+<td style="text-align:right">321.438928</td>
+<td style="text-align:right">321.71</td>
+<td style="text-align:right">−0.0843%</td>
+<td style="text-align:right">321.18</td>
+<td>355445</td>
+</tr>
+<tr>
+<td>APEI 加拿大</td>
+<td style="text-align:right">6.172267</td>
+<td style="text-align:right">6.17</td>
+<td style="text-align:right">+0.0367%</td>
+<td style="text-align:right">6.10</td>
+<td>355446</td>
+</tr>
+<tr>
+<td>NEI2011 美国</td>
+<td style="text-align:right">37.546043</td>
+<td style="text-align:right">37.70</td>
+<td style="text-align:right">−0.4084%</td>
+<td style="text-align:right">35.83</td>
+<td>355447</td>
+</tr>
+<tr>
+<td>DICE Africa＋EDGARv43</td>
+<td style="text-align:right">86.504823</td>
+<td style="text-align:right">83.02</td>
+<td style="text-align:right">+4.1976%</td>
+<td style="text-align:right">83.42</td>
+<td>355448</td>
+</tr>
+</tbody>
+</table>
+<p>MIX 按源码规则读取 2010 年月值。APEI 使用 2014 年切片，发布代码中的 19% 系数处于注释中。本地按原生模块所得总量已经接近论文值，额外乘以 1.19 会得到 7.344997 Tg CO。</p>
+<p>NEI2011 使用 2011 年的地面和五类高架源文件、2013 年年度系数和 NEI99 周末系数。发布代码把已缩放的周末场放进工作日数组，把未作周末缩放的场放进周末数组。表中沿用发布代码的映射。在后处理交换两种日型后，年积分为 45.124728 Tg CO。这两套数字适用于本站输入，原论文逐日运行配置仍待核对。</p>
+<p>DICE Africa＋EDGARv43 使用作者模块的部门组合和非洲掩膜。重建输入包括 DICE 的部门通量、EDGARv43 的六个补充部门及 2010 年季节因子。代码在 EDGAR 分量应用 19% CO 修正。独立积分所得 DICE 分量为 66.946485 Tg CO，若也对该分量额外乘以 1.19，总量为 99.224655 Tg CO。表中保留源码执行值。作者预处理的区域输入尚待恢复。<a href="tables/regional_co_2015_validation.json">四项逐月结果、作业记录与输入校验和</a></p>
+<h2>Fig. 6c 平流方向导数</h2>
+<p>2015-01-01 的 24 小时 MERRA-2 算例开启平流。对全球 CEDS 陆源 CO 的倍率同时施加 ±10% 和 ±5% 扰动。每层目标函数是该层末步的全球 CO 质量。将源格点伴随梯度求和，再与对同一目标函数做的中心差分比较。正负扰动的物理倍率及 BPCH 终点均已核对。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section3">论文 Fig. 6c</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充图 S10c、S11c</a></p>
+<table>
+<thead>
+<tr>
+<th>末步响应层</th>
+<th style="text-align:right">±10% 时的相对差异</th>
+<th style="text-align:right">±5% 时的相对差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1（Fig. 6c）</td>
+<td style="text-align:right">+0.2087%</td>
+<td style="text-align:right">+0.2113%</td>
+</tr>
+<tr>
+<td>5（Fig. S10c）</td>
+<td style="text-align:right">+0.6604%</td>
+<td style="text-align:right">+0.6766%</td>
+</tr>
+<tr>
+<td>15（Fig. S11c）</td>
+<td style="text-align:right">−3.6540%</td>
+<td style="text-align:right">−3.8405%</td>
+</tr>
+</tbody>
+</table>
+<p>表中的差异以中心差分为分母。两档扰动下，第 1 和 5 层的差异都小于 1%，第 15 层仍相差 3.7%–3.8%。原有散点图保留逐格结果。全域求和检验只评估统一排放扰动的一个方向。<a href="tables/fig6c_directional_validation.json">六组终点、差分和校验和</a></p>
 <h2>论文图与复现图</h2>
 <p>左栏为 Tang 等（2023）的期刊原图，右栏为本站的模拟或复算结果。每项右栏标注比较口径及当前进度。<a href="https://doi.org/10.5194/gmd-16-6377-2023">原论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">图件许可 CC BY 4.0</a></p>
 <h3>Fig. 1 · 排放模块流程</h3>
@@ -221,7 +301,7 @@
 <tbody>
 <tr>
 <td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=4"><img src="figures/paper/figure-s02.jpg" alt="补充材料 Fig. S2" loading="lazy" /></a></td>
-<td>缺少作者的亚洲 1°×1° 区域清单和掩膜。</td>
+<td>已做 MIX 年度积分对照。作者的 1°×1° 清单和掩膜仍待恢复，用于逐格核对。</td>
 </tr>
 </tbody>
 </table>
@@ -236,7 +316,7 @@
 <tbody>
 <tr>
 <td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=5"><img src="figures/paper/figure-s03.jpg" alt="补充材料 Fig. S3" loading="lazy" /></a></td>
-<td>缺少作者的北美 1°×1° 区域清单和日变化因子包。</td>
+<td>已做 NEI2011 年度积分对照。逐格核对仍需作者的北美 1°×1° 输入。</td>
 </tr>
 </tbody>
 </table>
@@ -251,7 +331,7 @@
 <tbody>
 <tr>
 <td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=6"><img src="figures/paper/figure-s04.jpg" alt="补充材料 Fig. S4" loading="lazy" /></a></td>
-<td>缺少作者的加拿大区域重网格文件和掩膜。</td>
+<td>已做 APEI 年度积分对照。逐格核对仍需作者的加拿大区域重网格文件。</td>
 </tr>
 </tbody>
 </table>
@@ -266,7 +346,7 @@
 <tbody>
 <tr>
 <td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=7"><img src="figures/paper/figure-s05.jpg" alt="补充材料 Fig. S5" loading="lazy" /></a></td>
-<td>缺少作者的非洲预处理清单和部门补齐配置。</td>
+<td>已做 DICE Africa＋EDGARv43 年度积分对照。逐格核对仍需作者的非洲预处理清单。</td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,474 @@
+{
+  "run_id": "c2bab16db2504b4aa2cb79eaf130bb12",
+  "finished_at": "2026-12-02T18:17:45+08:00",
+  "paper": "https://doi.org/10.5194/gmd-16-6377-2023",
+  "panels": [
+    "6c",
+    "S10c",
+    "S11c"
+  ],
+  "objective": "Terminal global CO mass on the indicated model level",
+  "control": "Uniform multiplicative scale of land CEDS CO emissions",
+  "comparison": "Sum of source-grid adjoint gradients vs centered difference of the same objective",
+  "samples": [
+    {
+      "scope": "CEDS land CO only, with physical emission scaling",
+      "transport_processes": {
+        "advection": true,
+        "convection": false,
+        "pbl_mixing": false
+      },
+      "response_model_level": 1,
+      "model_start_utc": "2015-01-01T00:00:00+00:00",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "source_doi": "10.5281/zenodo.7512111",
+      "host": "comput20",
+      "omp_threads": 4,
+      "started_at": "2026-12-02T18:16:29+08:00",
+      "finished_at": "2026-12-02T18:16:42+08:00",
+      "phase_elapsed_seconds": {
+        "forward_and_adjoint": 6.72,
+        "positive_forward": 2.97,
+        "negative_forward": 2.98
+      },
+      "total_model_elapsed_seconds": 12.67,
+      "meteorology": "MERRA-2",
+      "grid_shape": [
+        72,
+        46,
+        47
+      ],
+      "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.1,
+        0.9
+      ],
+      "surface_grid_cells": 3312,
+      "diagnostic_sha256": "0c51bfb358ab91e5a9183f400a197c4fce99fd198326aa42c06f7c77f6c1362f",
+      "input_sha256": {
+        "geos": "a00d3dce817bd9244d82d7343e4c2968a2cf1693c150a7071a96058af0e7934d",
+        "input.geos": "76281478c0c991cb4d869da6561f15cb039e8833e8656931f89d77b6fd4f6b8d",
+        "input.gcadj": "217db3fc3ab2bbf93e5d772aa4df7ff687d136b04b398760356f498dc5c3ac60",
+        "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+      },
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 2336,
+          "cells_exceeding_10_percent": 2205,
+          "max_relative_error_percent": 3111.077620967742,
+          "relative_l2_error_percent": 30.882951481004223
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1948,
+          "cells_exceeding_10_percent": 1818,
+          "max_relative_error_percent": 3111.077620967742,
+          "relative_l2_error_percent": 30.88295148082506
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 1608,
+          "cells_exceeding_10_percent": 1480,
+          "max_relative_error_percent": 3111.077620967742,
+          "relative_l2_error_percent": 30.882951391899148
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 1225,
+          "cells_exceeding_10_percent": 1107,
+          "max_relative_error_percent": 1686.9715322183965,
+          "relative_l2_error_percent": 30.882935234559998
+        }
+      ],
+      "finite_difference_kg": 699229215.6249998,
+      "adjoint_directional_derivative_kg": 700688327.7856408,
+      "relative_difference_percent": 0.20867437001139688,
+      "perturbation": 0.1
+    },
+    {
+      "scope": "CEDS land CO only, with physical emission scaling",
+      "transport_processes": {
+        "advection": true,
+        "convection": false,
+        "pbl_mixing": false
+      },
+      "response_model_level": 1,
+      "model_start_utc": "2015-01-01T00:00:00+00:00",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "source_doi": "10.5281/zenodo.7512111",
+      "host": "comput20",
+      "omp_threads": 4,
+      "started_at": "2026-12-02T18:16:42+08:00",
+      "finished_at": "2026-12-02T18:16:54+08:00",
+      "phase_elapsed_seconds": {
+        "forward_and_adjoint": 6.68,
+        "positive_forward": 2.94,
+        "negative_forward": 2.94
+      },
+      "total_model_elapsed_seconds": 12.56,
+      "meteorology": "MERRA-2",
+      "grid_shape": [
+        72,
+        46,
+        47
+      ],
+      "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.05,
+        0.95
+      ],
+      "surface_grid_cells": 3312,
+      "diagnostic_sha256": "8e45848c99ca2bae9508aacaaee748aa962c6204975240d7708082c7f5effc3b",
+      "input_sha256": {
+        "geos": "a00d3dce817bd9244d82d7343e4c2968a2cf1693c150a7071a96058af0e7934d",
+        "input.geos": "76281478c0c991cb4d869da6561f15cb039e8833e8656931f89d77b6fd4f6b8d",
+        "input.gcadj": "99c617e988ddbd796a67596b02ac89454539a30dc2621a416cc99cbfe2b7134e",
+        "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+      },
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 2332,
+          "cells_exceeding_10_percent": 2204,
+          "max_relative_error_percent": 2770.15308277027,
+          "relative_l2_error_percent": 30.89112218152814
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1935,
+          "cells_exceeding_10_percent": 1807,
+          "max_relative_error_percent": 2770.15308277027,
+          "relative_l2_error_percent": 30.891122181302922
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 1609,
+          "cells_exceeding_10_percent": 1481,
+          "max_relative_error_percent": 2770.15308277027,
+          "relative_l2_error_percent": 30.891122165164393
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 1226,
+          "cells_exceeding_10_percent": 1108,
+          "max_relative_error_percent": 2660.565972222222,
+          "relative_l2_error_percent": 30.891117505207806
+        }
+      ],
+      "finite_difference_kg": 699210992.4999994,
+      "adjoint_directional_derivative_kg": 700688327.7856408,
+      "relative_difference_percent": 0.21128604977436183,
+      "perturbation": 0.05
+    },
+    {
+      "scope": "CEDS land CO only, with physical emission scaling",
+      "transport_processes": {
+        "advection": true,
+        "convection": false,
+        "pbl_mixing": false
+      },
+      "response_model_level": 5,
+      "model_start_utc": "2015-01-01T00:00:00+00:00",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "source_doi": "10.5281/zenodo.7512111",
+      "host": "comput20",
+      "omp_threads": 4,
+      "started_at": "2026-12-02T18:16:54+08:00",
+      "finished_at": "2026-12-02T18:17:07+08:00",
+      "phase_elapsed_seconds": {
+        "forward_and_adjoint": 6.69,
+        "positive_forward": 2.96,
+        "negative_forward": 2.94
+      },
+      "total_model_elapsed_seconds": 12.59,
+      "meteorology": "MERRA-2",
+      "grid_shape": [
+        72,
+        46,
+        47
+      ],
+      "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.1,
+        0.9
+      ],
+      "surface_grid_cells": 3312,
+      "diagnostic_sha256": "49c45e354f48d9f9b1b8327089a37d5a26e0a609aee6730dd0a34e325a438fc3",
+      "input_sha256": {
+        "geos": "a00d3dce817bd9244d82d7343e4c2968a2cf1693c150a7071a96058af0e7934d",
+        "input.geos": "76281478c0c991cb4d869da6561f15cb039e8833e8656931f89d77b6fd4f6b8d",
+        "input.gcadj": "dda6033ec91f5ccacfabce9d05ecb3d6356d80d3c78ba98ab115f8279c49bac8",
+        "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+      },
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 2326,
+          "cells_exceeding_10_percent": 2228,
+          "max_relative_error_percent": 947299.5535714286,
+          "relative_l2_error_percent": 51.310628809320825
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1884,
+          "cells_exceeding_10_percent": 1787,
+          "max_relative_error_percent": 947299.5535714286,
+          "relative_l2_error_percent": 51.310624928405204
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 1508,
+          "cells_exceeding_10_percent": 1413,
+          "max_relative_error_percent": 23463.79746835443,
+          "relative_l2_error_percent": 51.23558892549187
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 1098,
+          "cells_exceeding_10_percent": 1008,
+          "max_relative_error_percent": 23463.79746835443,
+          "relative_l2_error_percent": 51.23273661180472
+        }
+      ],
+      "finite_difference_kg": 133566825.15624996,
+      "adjoint_directional_derivative_kg": 134448910.85864004,
+      "relative_difference_percent": 0.6604077781726225,
+      "perturbation": 0.1
+    },
+    {
+      "scope": "CEDS land CO only, with physical emission scaling",
+      "transport_processes": {
+        "advection": true,
+        "convection": false,
+        "pbl_mixing": false
+      },
+      "response_model_level": 5,
+      "model_start_utc": "2015-01-01T00:00:00+00:00",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "source_doi": "10.5281/zenodo.7512111",
+      "host": "comput20",
+      "omp_threads": 4,
+      "started_at": "2026-12-02T18:17:07+08:00",
+      "finished_at": "2026-12-02T18:17:20+08:00",
+      "phase_elapsed_seconds": {
+        "forward_and_adjoint": 6.72,
+        "positive_forward": 3.03,
+        "negative_forward": 2.96
+      },
+      "total_model_elapsed_seconds": 12.71,
+      "meteorology": "MERRA-2",
+      "grid_shape": [
+        72,
+        46,
+        47
+      ],
+      "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.05,
+        0.95
+      ],
+      "surface_grid_cells": 3312,
+      "diagnostic_sha256": "ac0c6e767d46662f882c75417c297457bd5388876b43ad28c4eee5dd63d4bfd9",
+      "input_sha256": {
+        "geos": "a00d3dce817bd9244d82d7343e4c2968a2cf1693c150a7071a96058af0e7934d",
+        "input.geos": "76281478c0c991cb4d869da6561f15cb039e8833e8656931f89d77b6fd4f6b8d",
+        "input.gcadj": "915c4226a6251334785fce132b24f7974442d9d4ec936d8f685f1832cdefb0c2",
+        "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+      },
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 2334,
+          "cells_exceeding_10_percent": 2237,
+          "max_relative_error_percent": 47117.197265625,
+          "relative_l2_error_percent": 51.34964630100741
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1883,
+          "cells_exceeding_10_percent": 1788,
+          "max_relative_error_percent": 38804.950000000004,
+          "relative_l2_error_percent": 51.349642408345375
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 1506,
+          "cells_exceeding_10_percent": 1412,
+          "max_relative_error_percent": 20134.130434782608,
+          "relative_l2_error_percent": 51.3495408832916
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 1100,
+          "cells_exceeding_10_percent": 1012,
+          "max_relative_error_percent": 20134.130434782608,
+          "relative_l2_error_percent": 51.34796310329084
+        }
+      ],
+      "finite_difference_kg": 133545276.87499988,
+      "adjoint_directional_derivative_kg": 134448910.85864004,
+      "relative_difference_percent": 0.676649900906634,
+      "perturbation": 0.05
+    },
+    {
+      "scope": "CEDS land CO only, with physical emission scaling",
+      "transport_processes": {
+        "advection": true,
+        "convection": false,
+        "pbl_mixing": false
+      },
+      "response_model_level": 15,
+      "model_start_utc": "2015-01-01T00:00:00+00:00",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "source_doi": "10.5281/zenodo.7512111",
+      "host": "comput20",
+      "omp_threads": 4,
+      "started_at": "2026-12-02T18:17:20+08:00",
+      "finished_at": "2026-12-02T18:17:33+08:00",
+      "phase_elapsed_seconds": {
+        "forward_and_adjoint": 6.74,
+        "positive_forward": 2.93,
+        "negative_forward": 2.94
+      },
+      "total_model_elapsed_seconds": 12.61,
+      "meteorology": "MERRA-2",
+      "grid_shape": [
+        72,
+        46,
+        47
+      ],
+      "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.1,
+        0.9
+      ],
+      "surface_grid_cells": 3312,
+      "diagnostic_sha256": "bcb45120757cbafe93d239ba4e87df5c50099601a2a581c8cfdfb9cc239b8c37",
+      "input_sha256": {
+        "geos": "a00d3dce817bd9244d82d7343e4c2968a2cf1693c150a7071a96058af0e7934d",
+        "input.geos": "76281478c0c991cb4d869da6561f15cb039e8833e8656931f89d77b6fd4f6b8d",
+        "input.gcadj": "bf500ac55f1a93ec40ec5346a2a2bbed06ab0bd721113d5d06e4da7735aaffa0",
+        "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+      },
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 1569,
+          "cells_exceeding_10_percent": 1554,
+          "max_relative_error_percent": 51864.88769531249,
+          "relative_l2_error_percent": 62.52578181895989
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1010,
+          "cells_exceeding_10_percent": 995,
+          "max_relative_error_percent": 14473.188733552632,
+          "relative_l2_error_percent": 62.52559748582879
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 647,
+          "cells_exceeding_10_percent": 633,
+          "max_relative_error_percent": 6153.15162037037,
+          "relative_l2_error_percent": 62.52071574834507
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 332,
+          "cells_exceeding_10_percent": 318,
+          "max_relative_error_percent": 1222.347157714055,
+          "relative_l2_error_percent": 62.441189783222725
+        }
+      ],
+      "finite_difference_kg": 5866839.218749998,
+      "adjoint_directional_derivative_kg": 5652462.997596024,
+      "relative_difference_percent": -3.654032659849338,
+      "perturbation": 0.1
+    },
+    {
+      "scope": "CEDS land CO only, with physical emission scaling",
+      "transport_processes": {
+        "advection": true,
+        "convection": false,
+        "pbl_mixing": false
+      },
+      "response_model_level": 15,
+      "model_start_utc": "2015-01-01T00:00:00+00:00",
+      "model_end_utc": "2015-01-02T00:00:00+00:00",
+      "source_doi": "10.5281/zenodo.7512111",
+      "host": "comput20",
+      "omp_threads": 4,
+      "started_at": "2026-12-02T18:17:33+08:00",
+      "finished_at": "2026-12-02T18:17:45+08:00",
+      "phase_elapsed_seconds": {
+        "forward_and_adjoint": 6.67,
+        "positive_forward": 2.94,
+        "negative_forward": 2.94
+      },
+      "total_model_elapsed_seconds": 12.55,
+      "meteorology": "MERRA-2",
+      "grid_shape": [
+        72,
+        46,
+        47
+      ],
+      "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+      "physical_scales": [
+        1.0,
+        1.05,
+        0.95
+      ],
+      "surface_grid_cells": 3312,
+      "diagnostic_sha256": "fea983b7773f55a5795b4531c393217e58dd35189b364d9de0e9206cc8f550ce",
+      "input_sha256": {
+        "geos": "a00d3dce817bd9244d82d7343e4c2968a2cf1693c150a7071a96058af0e7934d",
+        "input.geos": "76281478c0c991cb4d869da6561f15cb039e8833e8656931f89d77b6fd4f6b8d",
+        "input.gcadj": "fb444e10f4e0a70cba985d8e122f08b0d8282f2045f862ffd516fea030e3f776",
+        "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+      },
+      "gradient_comparisons": [
+        {
+          "minimum_abs_fd_kg_per_box": 1,
+          "cells": 1468,
+          "cells_exceeding_10_percent": 1452,
+          "max_relative_error_percent": 25782.443847656246,
+          "relative_l2_error_percent": 62.398086583816024
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 10,
+          "cells": 1000,
+          "cells_exceeding_10_percent": 985,
+          "max_relative_error_percent": 13085.265997023811,
+          "relative_l2_error_percent": 62.39790160093391
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 100,
+          "cells": 645,
+          "cells_exceeding_10_percent": 630,
+          "max_relative_error_percent": 6153.15162037037,
+          "relative_l2_error_percent": 62.39298211033134
+        },
+        {
+          "minimum_abs_fd_kg_per_box": 1000,
+          "cells": 332,
+          "cells_exceeding_10_percent": 318,
+          "max_relative_error_percent": 910.5344328703703,
+          "relative_l2_error_percent": 62.31219238635941
+        }
+      ],
+      "finite_difference_kg": 5878213.124999994,
+      "adjoint_directional_derivative_kg": 5652462.997596024,
+      "relative_difference_percent": -3.8404549580527636,
+      "perturbation": 0.05
+    }
+  ],
+  "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+  "execution": "ssh",
+  "model_log_sha256": "40cb9da5fbffb942ea5ee3947015dbad07295b289bb8260ef8c3e9981361e978"
+}

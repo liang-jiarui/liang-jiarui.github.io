@@ -1,0 +1,915 @@
+{
+  "comparison": "Tang 2023 Table 1 regional emissions",
+  "runs": [
+    {
+      "paper": "https://doi.org/10.5194/gmd-16-6377-2023",
+      "source": "https://doi.org/10.5281/zenodo.7512111",
+      "inventory": "mix",
+      "calendar_year": 2015,
+      "module_annual_tg_co": 321.43892784713563,
+      "reference_tg_co": {
+        "GC-Adjoint-HEMCO": 321.71,
+        "GC-v12": 321.18
+      },
+      "relative_difference_percent": {
+        "GC-Adjoint-HEMCO": -0.08425978454643657,
+        "GC-v12": 0.08061767455496138
+      },
+      "months": [
+        {
+          "month": 1,
+          "module_tg_co": 34.79197479271158
+        },
+        {
+          "month": 2,
+          "module_tg_co": 29.06741630850003
+        },
+        {
+          "month": 3,
+          "module_tg_co": 28.76851154212981
+        },
+        {
+          "month": 4,
+          "module_tg_co": 24.263615555590235
+        },
+        {
+          "month": 5,
+          "module_tg_co": 24.354824974848857
+        },
+        {
+          "month": 6,
+          "module_tg_co": 23.861512351095353
+        },
+        {
+          "month": 7,
+          "module_tg_co": 24.070625696001905
+        },
+        {
+          "month": 8,
+          "module_tg_co": 24.007221327517318
+        },
+        {
+          "month": 9,
+          "module_tg_co": 23.498352813021615
+        },
+        {
+          "month": 10,
+          "module_tg_co": 24.708400957073426
+        },
+        {
+          "month": 11,
+          "module_tg_co": 27.61142768356077
+        },
+        {
+          "month": 12,
+          "module_tg_co": 32.43504384508473
+        }
+      ],
+      "inputs": [
+        {
+          "inventory_file": "MIX/v2015-03/MIX_Asia_CO.generic.025x025.nc",
+          "inventory_sha256": "7c4249f17741bad865d30ee8b79999ae617d8fe3df5499314c57c78ceb5481d9",
+          "staged_file": "HEMCO_1x1/MIX/v2015-03/MIX_Asia_CO.generic.1x1.nc",
+          "staged_sha256": "679a594858c6ebc3574d5ab3f08300a8e2eeed438d7fef31f2641124e8eb0d37"
+        },
+        {
+          "inventory_file": "MASKS/v2018-09/MIX_Asia_mask.generic.025x025.nc",
+          "inventory_sha256": "dbea7aae15f9802a8e3d0553f59b745ea9c0c1a78b2b77688ca0bfbfa3746c2d",
+          "staged_file": "HEMCO_1x1/MIX/v2015-03/Asia_mask_1x1.nc",
+          "staged_sha256": "33eaded2bfe0603eefc72d5c365dd44d6088ff638340098565a887e862f9788a"
+        },
+        {
+          "inventory_file": "AnnualScalar/v2014-07/AnnualScalar.geos.1x1.nc",
+          "inventory_sha256": "d58b826b79dc43886f18500d2b59aabcec5b57cab827449d600cbed634c5d1c2",
+          "staged_file": "AnnualScalar/v2014-07/AnnualScalar.geos.1x1.nc",
+          "staged_sha256": "d58b826b79dc43886f18500d2b59aabcec5b57cab827449d600cbed634c5d1c2"
+        }
+      ],
+      "model_log_sha256": "a5548aa7d0ba1ee5a3efa3d2a4e6de813d91d38cd411bb31ff12649dcda93a2a",
+      "executable_sha256": "e891506a5716edb8eec6c8bc28c5be54e066ac8ad2319da3112e29b00ac51686",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co",
+      "run_id": "b1438344fb414fcd970505124ac64d96",
+      "slurm_job": 355445,
+      "status": "completed",
+      "node": "comput27",
+      "elapsed": "00:04:03",
+      "slurm_log_sha256": "667c88110997b25f6257101ffcc2fa6b728f35d2812000d2b9025f5c50b75f90",
+      "started_at": "2026-12-02T18:20:28+08:00",
+      "finished_at": "2026-12-02T18:24:31+08:00"
+    },
+    {
+      "paper": "https://doi.org/10.5194/gmd-16-6377-2023",
+      "source": "https://doi.org/10.5281/zenodo.7512111",
+      "inventory": "apei",
+      "calendar_year": 2015,
+      "module_annual_tg_co": 6.172266704099984,
+      "reference_tg_co": {
+        "GC-Adjoint-HEMCO": 6.17,
+        "GC-v12": 6.1
+      },
+      "relative_difference_percent": {
+        "GC-Adjoint-HEMCO": 0.03673750567234624,
+        "GC-v12": 1.1847000672128516
+      },
+      "months": [
+        {
+          "month": 1,
+          "module_tg_co": 0.5242199118550671
+        },
+        {
+          "month": 2,
+          "module_tg_co": 0.47348895264328644
+        },
+        {
+          "month": 3,
+          "module_tg_co": 0.5242199118550671
+        },
+        {
+          "month": 4,
+          "module_tg_co": 0.5073095921178069
+        },
+        {
+          "month": 5,
+          "module_tg_co": 0.5242199118550671
+        },
+        {
+          "month": 6,
+          "module_tg_co": 0.5073095921178069
+        },
+        {
+          "month": 7,
+          "module_tg_co": 0.5242199118550671
+        },
+        {
+          "month": 8,
+          "module_tg_co": 0.5242199118550671
+        },
+        {
+          "month": 9,
+          "module_tg_co": 0.5073095921178069
+        },
+        {
+          "month": 10,
+          "module_tg_co": 0.5242199118550671
+        },
+        {
+          "month": 11,
+          "module_tg_co": 0.5073095921178069
+        },
+        {
+          "month": 12,
+          "module_tg_co": 0.5242199118550671
+        }
+      ],
+      "inputs": [
+        {
+          "inventory_file": "APEI/v2016-11/APEI.0.1x0.1.nc",
+          "inventory_sha256": "f19f33accfe01ddcc5154f5292a3e4853dfa0b1b30e1f479ae557ec915442a8b",
+          "staged_file": "HEMCO_1x1/APEI/v2016-11/APEI.1x1.nc",
+          "staged_sha256": "410f9ae70c21c775fc853fa97c3f5d082957148530462d2307dd059e8c667656"
+        },
+        {
+          "inventory_file": "MASKS/v2018-09/Canada_mask.geos.1x1.nc",
+          "inventory_sha256": "d9567e006180ee02842cf42961e09f4d6c18fdd10cdbda15add9350b37fbc72b",
+          "staged_file": "MASKS/v2018-09/Canada_mask.geos.1x1.nc",
+          "staged_sha256": "d9567e006180ee02842cf42961e09f4d6c18fdd10cdbda15add9350b37fbc72b"
+        }
+      ],
+      "model_log_sha256": "72b4655a2cefd3cd809650faf1dd5328222800bdfab7e0da98bb3fb95d164c11",
+      "executable_sha256": "e891506a5716edb8eec6c8bc28c5be54e066ac8ad2319da3112e29b00ac51686",
+      "annual_with_extra_voc_factor_tg_co": 7.344997377878981,
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
+      "run_id": "80c2550fdc4246cfb70689e87d2d586d",
+      "slurm_job": 355446,
+      "status": "completed",
+      "node": "comput27",
+      "elapsed": "00:04:02",
+      "slurm_log_sha256": "21dfd236918fee756a39a2effa00fc9832a45bde2edfbc3f2886866cb1a7a0a3",
+      "started_at": "2026-12-02T18:20:28+08:00",
+      "finished_at": "2026-12-02T18:24:30+08:00"
+    },
+    {
+      "paper": "https://doi.org/10.5194/gmd-16-6377-2023",
+      "source": "https://doi.org/10.5281/zenodo.7512111",
+      "inventory": "nei2011",
+      "calendar_year": 2015,
+      "module_annual_tg_co": 37.54604306671031,
+      "reference_tg_co": {
+        "GC-Adjoint-HEMCO": 37.7,
+        "GC-v12": 35.83
+      },
+      "relative_difference_percent": {
+        "GC-Adjoint-HEMCO": -0.40837382835462455,
+        "GC-v12": 4.789402921323793
+      },
+      "months": [
+        {
+          "month": 1,
+          "module_tg_co": 3.3657730006083346,
+          "calendar_aligned_tg_co": 4.007226805221474
+        },
+        {
+          "month": 2,
+          "module_tg_co": 3.014507384227504,
+          "calendar_aligned_tg_co": 3.608202069258103
+        },
+        {
+          "month": 3,
+          "module_tg_co": 3.2774832241676655,
+          "calendar_aligned_tg_co": 3.890312549043767
+        },
+        {
+          "month": 4,
+          "module_tg_co": 2.995054519991833,
+          "calendar_aligned_tg_co": 3.646070331971219
+        },
+        {
+          "month": 5,
+          "module_tg_co": 2.8250408816721966,
+          "calendar_aligned_tg_co": 3.3159375549178054
+        },
+        {
+          "month": 6,
+          "module_tg_co": 3.1970972282221632,
+          "calendar_aligned_tg_co": 3.9151932576139536
+        },
+        {
+          "month": 7,
+          "module_tg_co": 3.3031977841477045,
+          "calendar_aligned_tg_co": 4.065036026019465
+        },
+        {
+          "month": 8,
+          "module_tg_co": 3.353197225319231,
+          "calendar_aligned_tg_co": 3.9169929886038766
+        },
+        {
+          "month": 9,
+          "module_tg_co": 2.97542153084324,
+          "calendar_aligned_tg_co": 3.649123993188962
+        },
+        {
+          "month": 10,
+          "module_tg_co": 3.0342788050955556,
+          "calendar_aligned_tg_co": 3.6503122285072034
+        },
+        {
+          "month": 11,
+          "module_tg_co": 3.1126560329953454,
+          "calendar_aligned_tg_co": 3.6539016342876285
+        },
+        {
+          "month": 12,
+          "module_tg_co": 3.0923354494195383,
+          "calendar_aligned_tg_co": 3.806418262876129
+        }
+      ],
+      "inputs": [
+        {
+          "inventory_file": "MASKS/v2018-09/CONUS_Mask.01x01.nc",
+          "inventory_sha256": "5afcd19aa3708fb09cec8cb1ab6471653254de40b4fe00abaffa9b4d3cee8dea",
+          "staged_file": "HEMCO_1x1/NEI2011/CONUS_Mask.1x1.nc",
+          "staged_sha256": "2082238d413be8e402b96ec443492ce142562e2c32805475a100abf96db9f512"
+        },
+        {
+          "inventory_file": "NEI2005/v2014-09/scaling/NEI99.dow.geos.1x1.nc",
+          "inventory_sha256": "b78ca76fa5a2edae8bffe93677dcd142ac7efccf06950d580d0879c1c9a1dba9",
+          "staged_file": "NEI2005/v2014-09/scaling/NEI99.dow.geos.1x1.nc",
+          "staged_sha256": "b78ca76fa5a2edae8bffe93677dcd142ac7efccf06950d580d0879c1c9a1dba9"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/01/NEI11_0.1x0.1_201101_monmean.nc",
+          "inventory_sha256": "10a15859ec1d1a3742acf3d8843510a60cac858ffd3d5c318783733444e80ff5",
+          "staged_file": "HEMCO_1x1/NEI2011/01/NEI11_1x1_201101_monmean.nc",
+          "staged_sha256": "7365679d2bc128b785ac1f6b36c914c2751d429b4b0436258417fcaf153ec98e"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/01/NEI11_0.1x0.1_201101_monmean_egu.nc",
+          "inventory_sha256": "91ee17d5530fcdb534359d922ae62585ff146a20d6d1d703846b97ab7d422fa2",
+          "staged_file": "HEMCO_1x1/NEI2011/01/NEI11_1x1_201101_monmean_egu.nc",
+          "staged_sha256": "99308016a929d738a84c6cef9d6ff034f31dd9748537d70b4dce59cbb91dcf75"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/01/NEI11_0.1x0.1_201101_monmean_egupk.nc",
+          "inventory_sha256": "9bc9319db61656700eed664f0e47d2ecef88eb23c66ffc620aa8a61029393e34",
+          "staged_file": "HEMCO_1x1/NEI2011/01/NEI11_1x1_201101_monmean_egupk.nc",
+          "staged_sha256": "c9d7558f884aa8d55d512d9b1de05c51d2021675942359fc0c591c3fee630f9b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/01/NEI11_0.1x0.1_201101_monmean_oilgas.nc",
+          "inventory_sha256": "165a7d147e61fdc18ac5a40c16b1945eb64e5d69e93dd27d58d89662ae81e550",
+          "staged_file": "HEMCO_1x1/NEI2011/01/NEI11_1x1_201101_monmean_oilgas.nc",
+          "staged_sha256": "9cda406a6fa15b20b7390a78d9174a7d0b52da79182b7374301c31aaa018abd4"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/01/NEI11_0.1x0.1_201101_monmean_othpt.nc",
+          "inventory_sha256": "5588d92da49933a49a1202f483ea9b6a9fb7742df783c54451ea2750e0749726",
+          "staged_file": "HEMCO_1x1/NEI2011/01/NEI11_1x1_201101_monmean_othpt.nc",
+          "staged_sha256": "ac6bec70bfd37c55f21423ed37e42e41da30b1f19470ab06001b3015cbc150e5"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/01/NEI11_0.1x0.1_201101_monmean_ptnonipm.nc",
+          "inventory_sha256": "71b6c1e936d38bc205ba2097186b7fb4c52d879ceae875c34bcacfe5ed6d7183",
+          "staged_file": "HEMCO_1x1/NEI2011/01/NEI11_1x1_201101_monmean_ptnonipm.nc",
+          "staged_sha256": "03136f942de6f751b772adc7c579cfcef4d1e8dd408dbf8f80ff56341af9a56f"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/02/NEI11_0.1x0.1_201102_monmean.nc",
+          "inventory_sha256": "cb01a8e865b416d9190d8837aab7210c0954d8d3e1a59430958da58db56ed438",
+          "staged_file": "HEMCO_1x1/NEI2011/02/NEI11_1x1_201102_monmean.nc",
+          "staged_sha256": "cc4759ea050f467cb6469bebc3c86ff4ff2eacefb0f109fc5c16e3e66f27f78b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/02/NEI11_0.1x0.1_201102_monmean_egu.nc",
+          "inventory_sha256": "9ce798096eaef0535fc36457138f6e87bf1471c39de8657933e8d66c37f3c3db",
+          "staged_file": "HEMCO_1x1/NEI2011/02/NEI11_1x1_201102_monmean_egu.nc",
+          "staged_sha256": "359affa1573e4581dce8aa43c64c56053aa47db8fd3d49aec9376dab141f71fd"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/02/NEI11_0.1x0.1_201102_monmean_egupk.nc",
+          "inventory_sha256": "19d74efc5b6e8ed6fad881aa341fa17ddde95411113a3bf03e33de96dda11a3a",
+          "staged_file": "HEMCO_1x1/NEI2011/02/NEI11_1x1_201102_monmean_egupk.nc",
+          "staged_sha256": "c073a674461e909357f4b507bfc9ff841f8f0f3254b487dd1219e101f9613782"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/02/NEI11_0.1x0.1_201102_monmean_oilgas.nc",
+          "inventory_sha256": "d671c682b34f7ff104a6152c0f85ebb3868eda341f3612c32761d9a55ee0f4bc",
+          "staged_file": "HEMCO_1x1/NEI2011/02/NEI11_1x1_201102_monmean_oilgas.nc",
+          "staged_sha256": "fbd8d223f82092b0764591a018821134f3d0ef971ad25c3e20215582373a8cc9"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/02/NEI11_0.1x0.1_201102_monmean_othpt.nc",
+          "inventory_sha256": "d879f183e73bfb11ff969ae73ca2a21bd16bac3fdc1d903c41c9aa7786e61c85",
+          "staged_file": "HEMCO_1x1/NEI2011/02/NEI11_1x1_201102_monmean_othpt.nc",
+          "staged_sha256": "4e69ac5f4367d0ace181c8843f5f77d4185a1822a2d6f74c43c064e1310ce25d"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/02/NEI11_0.1x0.1_201102_monmean_ptnonipm.nc",
+          "inventory_sha256": "b32b3e521424453b1efa2bee513851fe4040ddfa0c5136b524464c118cb2ce06",
+          "staged_file": "HEMCO_1x1/NEI2011/02/NEI11_1x1_201102_monmean_ptnonipm.nc",
+          "staged_sha256": "7e774ad539923a47ac40aacd5881dc08f732059389e66c228b19f5acd7f03f38"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/03/NEI11_0.1x0.1_201103_monmean.nc",
+          "inventory_sha256": "8eacc5d565f051fdbe5a4551993c73c315d118220b251182d046119da0e1b838",
+          "staged_file": "HEMCO_1x1/NEI2011/03/NEI11_1x1_201103_monmean.nc",
+          "staged_sha256": "b04246d2750b850f55c7ccd1755c637745065a0058a4ef67944eb26f68d756fd"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/03/NEI11_0.1x0.1_201103_monmean_egu.nc",
+          "inventory_sha256": "52f743dd1545a8116789e0ac44a4d0feca02c21968071e128db0eb65d10cf964",
+          "staged_file": "HEMCO_1x1/NEI2011/03/NEI11_1x1_201103_monmean_egu.nc",
+          "staged_sha256": "91343fd6e32d0c2649315cd7366a347ff8d08bb2a41f1650ab4427c041911a6b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/03/NEI11_0.1x0.1_201103_monmean_egupk.nc",
+          "inventory_sha256": "ef1cf44396f63de553dfa99a0ee4452cf1277778b5984692c6dbff469fcffb96",
+          "staged_file": "HEMCO_1x1/NEI2011/03/NEI11_1x1_201103_monmean_egupk.nc",
+          "staged_sha256": "e60aa77feaf1837ae1cb090f01d52f4b892ba94370308225adf17ef08816405f"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/03/NEI11_0.1x0.1_201103_monmean_oilgas.nc",
+          "inventory_sha256": "fd0f31aba246bf3eabb2a766c89c12c65301556ba0914c10c3facda6b8bb25e4",
+          "staged_file": "HEMCO_1x1/NEI2011/03/NEI11_1x1_201103_monmean_oilgas.nc",
+          "staged_sha256": "19cdd035d0606f499ef5b0ff6d9fb7aa4eb4271b4da858d6de256476a84680fa"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/03/NEI11_0.1x0.1_201103_monmean_othpt.nc",
+          "inventory_sha256": "18189d2cf31853519e24c44a9f7ae5a7031930570d69ac232b04399bf4dd203a",
+          "staged_file": "HEMCO_1x1/NEI2011/03/NEI11_1x1_201103_monmean_othpt.nc",
+          "staged_sha256": "8644a47dc982b45d9e174f75a3383bb919b227743b1713b110a1106fbf4573bf"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/03/NEI11_0.1x0.1_201103_monmean_ptnonipm.nc",
+          "inventory_sha256": "060edb3d3d3063e9cc03d8a9bae6cd8e2e84b4f3946ffbe702a26963caa79375",
+          "staged_file": "HEMCO_1x1/NEI2011/03/NEI11_1x1_201103_monmean_ptnonipm.nc",
+          "staged_sha256": "2465991cbcbee9c7b971c989148cf900bd85f34475e47c3ec3f69afa713cfef7"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/04/NEI11_0.1x0.1_201104_monmean.nc",
+          "inventory_sha256": "1a81d54f70e46fcd14ff3fbb3c4a4055936a71f11613f9f8811f501d4b9e918f",
+          "staged_file": "HEMCO_1x1/NEI2011/04/NEI11_1x1_201104_monmean.nc",
+          "staged_sha256": "b0fac2232d4a044707168939abcac65a71083b6402bd022020d83347774f2a4c"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/04/NEI11_0.1x0.1_201104_monmean_egu.nc",
+          "inventory_sha256": "d1df18ba33a8ce82c2548e7d3c5a9a3f0b500a055edb715ec2b4e8643284b0f4",
+          "staged_file": "HEMCO_1x1/NEI2011/04/NEI11_1x1_201104_monmean_egu.nc",
+          "staged_sha256": "bc0bb70c494d9f53f3e4a628a54e881d5288446543c4854ca00a1dca25ad10e3"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/04/NEI11_0.1x0.1_201104_monmean_egupk.nc",
+          "inventory_sha256": "da8732cef87c7476c1a48a73e85c0b3363680a13dcd2b86a4d4eca2f7c6a6bf0",
+          "staged_file": "HEMCO_1x1/NEI2011/04/NEI11_1x1_201104_monmean_egupk.nc",
+          "staged_sha256": "3be1a727e406672b66d6862f2620bc08de10d24c4d9abfcab86b87538737119c"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/04/NEI11_0.1x0.1_201104_monmean_oilgas.nc",
+          "inventory_sha256": "9e7b7efb791e8eea7c386e58ef7be5a92bdbbf0c98abdecb8705e836f2b46720",
+          "staged_file": "HEMCO_1x1/NEI2011/04/NEI11_1x1_201104_monmean_oilgas.nc",
+          "staged_sha256": "4436f7e19f55ec2c73016f2c7fb13c80061877ff083bca430297ec8e790d9028"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/04/NEI11_0.1x0.1_201104_monmean_othpt.nc",
+          "inventory_sha256": "2e3964b1381718e71d23a5839f23c5e6890b7438f95bdc2ada5f1c6916413a7e",
+          "staged_file": "HEMCO_1x1/NEI2011/04/NEI11_1x1_201104_monmean_othpt.nc",
+          "staged_sha256": "45f91fc943c26df3079f5524efabe19da9b0ce1f059171569567ef62b72c051b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/04/NEI11_0.1x0.1_201104_monmean_ptnonipm.nc",
+          "inventory_sha256": "fa4be39b677c08c8e746d283dd6bbf19ebedfed67895d7d4b36614624f2fc57f",
+          "staged_file": "HEMCO_1x1/NEI2011/04/NEI11_1x1_201104_monmean_ptnonipm.nc",
+          "staged_sha256": "596862c1bd2dd7a114f7d29d9ba9df013aea94db5f16e127569932c8614f9021"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/05/NEI11_0.1x0.1_201105_monmean.nc",
+          "inventory_sha256": "6a6a15348c9a9c2a44ce35a7fcfc90bfe9b68af1c2981fcf41b558aedb2a370e",
+          "staged_file": "HEMCO_1x1/NEI2011/05/NEI11_1x1_201105_monmean.nc",
+          "staged_sha256": "9d11082c2fc8e8f64c51840dab82f2f92ed8adcbfa668584be93ee6de31e7f5a"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/05/NEI11_0.1x0.1_201105_monmean_egu.nc",
+          "inventory_sha256": "ff665cb402925623d043a1d961122f6dd2c9a97dc523ae63e026d41219015aa3",
+          "staged_file": "HEMCO_1x1/NEI2011/05/NEI11_1x1_201105_monmean_egu.nc",
+          "staged_sha256": "3470c71c8c1e3af8a99dfc45c1efb820a6ae0d281287641af1f54e062a330e3c"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/05/NEI11_0.1x0.1_201105_monmean_egupk.nc",
+          "inventory_sha256": "db7e404a663f852a46ff88f5b7aa230d81fb31803655a58c9b3586b3f82e3233",
+          "staged_file": "HEMCO_1x1/NEI2011/05/NEI11_1x1_201105_monmean_egupk.nc",
+          "staged_sha256": "3de4b4fcb71f44bded25927b4cbb74efcf3fcd633921b27e162af2730736e0be"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/05/NEI11_0.1x0.1_201105_monmean_oilgas.nc",
+          "inventory_sha256": "343ec93fd368cb510b40e6cd565e7111879751cf4efd1185af1ea37eef8e184a",
+          "staged_file": "HEMCO_1x1/NEI2011/05/NEI11_1x1_201105_monmean_oilgas.nc",
+          "staged_sha256": "3f3b02b3fe425eecfbbe74275c6689715001163ce53ebc00dcc1d4a46e7882cf"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/05/NEI11_0.1x0.1_201105_monmean_othpt.nc",
+          "inventory_sha256": "b7daed5230f703aff721cba47fa67047fc082eeeb9a54eb981f7f0d821cc78b9",
+          "staged_file": "HEMCO_1x1/NEI2011/05/NEI11_1x1_201105_monmean_othpt.nc",
+          "staged_sha256": "2fcc9d96d12bf1baceb74c564dcc0d1822a70cfcf385b07823d04009b84c7a6e"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/05/NEI11_0.1x0.1_201105_monmean_ptnonipm.nc",
+          "inventory_sha256": "7334b3f304f78594b934543ef9bbde088196c1d80a4210f378dd8ea86800e812",
+          "staged_file": "HEMCO_1x1/NEI2011/05/NEI11_1x1_201105_monmean_ptnonipm.nc",
+          "staged_sha256": "f417460a9ef4c661395cf6466168a5aa19ca39f7787346ae557c239ce061d415"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/06/NEI11_0.1x0.1_201106_monmean.nc",
+          "inventory_sha256": "131737a45b574d9f9304cf4eb288988fffcd6e2b33ddc16c8b49112b5107ac5d",
+          "staged_file": "HEMCO_1x1/NEI2011/06/NEI11_1x1_201106_monmean.nc",
+          "staged_sha256": "f6e46789c4381145ca0eed0f0e7c7128541b3828589e8d90e1730faae3980f99"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/06/NEI11_0.1x0.1_201106_monmean_egu.nc",
+          "inventory_sha256": "5b52b192d2f9ee85b6a0595e3da9bca4ba8d16c6ae289b549492c1caec86397c",
+          "staged_file": "HEMCO_1x1/NEI2011/06/NEI11_1x1_201106_monmean_egu.nc",
+          "staged_sha256": "5bf057c991a27b79c8088dad226adbec73cfe51044d87235ac901e39e602571e"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/06/NEI11_0.1x0.1_201106_monmean_egupk.nc",
+          "inventory_sha256": "bceea7f834e2465479cc68fcf7589d01684ef5c766d1f34538144a36fbc2a05c",
+          "staged_file": "HEMCO_1x1/NEI2011/06/NEI11_1x1_201106_monmean_egupk.nc",
+          "staged_sha256": "c7e3ed577039bcbe73ebd014aa3e5d0e44d72540ed5204ee8d5e42cd53146349"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/06/NEI11_0.1x0.1_201106_monmean_oilgas.nc",
+          "inventory_sha256": "1a0edb24e52f7aa5513cdd84620ca41f351e65abcdd610cca441d6b1983d71c4",
+          "staged_file": "HEMCO_1x1/NEI2011/06/NEI11_1x1_201106_monmean_oilgas.nc",
+          "staged_sha256": "30b7d70e94bea9579529594a7547edb63735add9401f02ead0a1697567b9c00c"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/06/NEI11_0.1x0.1_201106_monmean_othpt.nc",
+          "inventory_sha256": "ca60d44f0a06293ce9706a9064b27aecaf274a31ef7b9f101150bed3510619c8",
+          "staged_file": "HEMCO_1x1/NEI2011/06/NEI11_1x1_201106_monmean_othpt.nc",
+          "staged_sha256": "7edf6e6830860a740409e70a0f6c826d75826edceaabf7eb2d179f88f4bc7083"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/06/NEI11_0.1x0.1_201106_monmean_ptnonipm.nc",
+          "inventory_sha256": "8a337d1187562c1ab8e1a0d672cb30df44bbc0add775415da5c824cbd14ff2f8",
+          "staged_file": "HEMCO_1x1/NEI2011/06/NEI11_1x1_201106_monmean_ptnonipm.nc",
+          "staged_sha256": "a62c55da8acf15d92e87c345fa21ae648a1045a2b7fd7bd7089bc1cdd8cad529"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/07/NEI11_0.1x0.1_201107_monmean.nc",
+          "inventory_sha256": "530bce963cc6f96330ca06ea05495473b0e520c8522dc77028a54fefed602f95",
+          "staged_file": "HEMCO_1x1/NEI2011/07/NEI11_1x1_201107_monmean.nc",
+          "staged_sha256": "8eb085348004a40455f0c1af3f14d42685b239b4f60c4b0b5200507c154efa9d"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/07/NEI11_0.1x0.1_201107_monmean_egu.nc",
+          "inventory_sha256": "6a4eec4c27d2aae0a8fa91c50aed93bd7fcb33882ad662abefae90308159d704",
+          "staged_file": "HEMCO_1x1/NEI2011/07/NEI11_1x1_201107_monmean_egu.nc",
+          "staged_sha256": "5e8c4a1ab020f91f60ced4ec6cd7b53a73724e83d7e33b175643018b565f94d3"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/07/NEI11_0.1x0.1_201107_monmean_egupk.nc",
+          "inventory_sha256": "bd88c40e116e870d4cd53b290967661c76277786db87a530a033ed0d3c0117e5",
+          "staged_file": "HEMCO_1x1/NEI2011/07/NEI11_1x1_201107_monmean_egupk.nc",
+          "staged_sha256": "b3cdf1a932544065aa8887264212e39c8d5e7bd4934d01de9f7c43f776c5e927"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/07/NEI11_0.1x0.1_201107_monmean_oilgas.nc",
+          "inventory_sha256": "5bd5cee604ceb482829d8c2da5ac20b43f5e3c56674de5c4b07ab1b7d5d5b4b8",
+          "staged_file": "HEMCO_1x1/NEI2011/07/NEI11_1x1_201107_monmean_oilgas.nc",
+          "staged_sha256": "b408bca81f652a751f8204f93db873e5d38f8b1a2c0428d429fb1a25487865dc"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/07/NEI11_0.1x0.1_201107_monmean_othpt.nc",
+          "inventory_sha256": "a303b0e0e8bdb920299acd49e1f89dd9ece7aef8d576d810a19ae18ad25a4dfd",
+          "staged_file": "HEMCO_1x1/NEI2011/07/NEI11_1x1_201107_monmean_othpt.nc",
+          "staged_sha256": "115db0e9bc68f59abfb9230e7923d5e34300fca27d363189b8267301384c47cc"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/07/NEI11_0.1x0.1_201107_monmean_ptnonipm.nc",
+          "inventory_sha256": "0e020d1c5538ae8929b8c2c122fdab6905dc4ffe56051b89c0bf0dd74fda4250",
+          "staged_file": "HEMCO_1x1/NEI2011/07/NEI11_1x1_201107_monmean_ptnonipm.nc",
+          "staged_sha256": "f64d97bb59cad87cb72b5be2ed1e985df6e10d2c1ac376f20961a97f040cb65b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/08/NEI11_0.1x0.1_201108_monmean.nc",
+          "inventory_sha256": "e1d85824f0623fe6276568c6b2c2185018e5e755e1456c8724b0bf98d5268cd9",
+          "staged_file": "HEMCO_1x1/NEI2011/08/NEI11_1x1_201108_monmean.nc",
+          "staged_sha256": "5ace879b5db2fa9563bba1f8969c49820945fa515a89097311469b5586990779"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/08/NEI11_0.1x0.1_201108_monmean_egu.nc",
+          "inventory_sha256": "373b460b9c65217128a6fcbb4590c7aca5af407ac71c41f8e12516683e7a6adb",
+          "staged_file": "HEMCO_1x1/NEI2011/08/NEI11_1x1_201108_monmean_egu.nc",
+          "staged_sha256": "3c202e49e75715a8d652e2373ccd24ec78fc399ca87aab621d4d3f9352c4b052"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/08/NEI11_0.1x0.1_201108_monmean_egupk.nc",
+          "inventory_sha256": "c93396f78b899eebd9f6ade436cc249eb25d20377f96e97fa2345aae686d071a",
+          "staged_file": "HEMCO_1x1/NEI2011/08/NEI11_1x1_201108_monmean_egupk.nc",
+          "staged_sha256": "185e83b2377f315ce534d708eab89c6439a23d85cbdd9ea98aa42c47a2d7e1d3"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/08/NEI11_0.1x0.1_201108_monmean_oilgas.nc",
+          "inventory_sha256": "1a78e36ea81a9266f957c68b03fb2d58a1b8a119620512ee4858cc1765702ece",
+          "staged_file": "HEMCO_1x1/NEI2011/08/NEI11_1x1_201108_monmean_oilgas.nc",
+          "staged_sha256": "fb932fce81e8a3657398a583c242427042587f8523bcc5ef8d800624b850cb0e"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/08/NEI11_0.1x0.1_201108_monmean_othpt.nc",
+          "inventory_sha256": "62618f5ae4cf0a4b5e979a5d0b03182c477adeea1fd6fcfad5ccabdf580eaa13",
+          "staged_file": "HEMCO_1x1/NEI2011/08/NEI11_1x1_201108_monmean_othpt.nc",
+          "staged_sha256": "8ad666fcfdcdfc1b22e84d1eba8d923f10d748ac979e29055271282dc306ee7a"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/08/NEI11_0.1x0.1_201108_monmean_ptnonipm.nc",
+          "inventory_sha256": "d4a614506b68aab3b49a9285bef913ee439d204716c768ffa1b2d28a9c6e60da",
+          "staged_file": "HEMCO_1x1/NEI2011/08/NEI11_1x1_201108_monmean_ptnonipm.nc",
+          "staged_sha256": "57e9fc20fcbf441f3f05c1067e900b88147c5048ee8f866383199b325a579b3a"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/09/NEI11_0.1x0.1_201109_monmean.nc",
+          "inventory_sha256": "37754c85a724e5ddc734463634759a127344ae55ff0584348b76843c35547e00",
+          "staged_file": "HEMCO_1x1/NEI2011/09/NEI11_1x1_201109_monmean.nc",
+          "staged_sha256": "93ec6b23b4244e35507c92ecd36206e286b21ccff3c942c1cfcc0a2fc031546b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/09/NEI11_0.1x0.1_201109_monmean_egu.nc",
+          "inventory_sha256": "e5c2a0f2563f4121649a24d5d5b2252bb00416e547e19014279f46eb9097e137",
+          "staged_file": "HEMCO_1x1/NEI2011/09/NEI11_1x1_201109_monmean_egu.nc",
+          "staged_sha256": "ac455d8527c079254858bd1ec1a7a2f293cd08cce7562503180622a3688ea22a"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/09/NEI11_0.1x0.1_201109_monmean_egupk.nc",
+          "inventory_sha256": "c702afc2e626034850f33ee5e89032999e3bfea2c10c671e6208baaede074aa9",
+          "staged_file": "HEMCO_1x1/NEI2011/09/NEI11_1x1_201109_monmean_egupk.nc",
+          "staged_sha256": "ee1bf99eb43fd5cd9dd1757dce02355c3d2155d44f97552964a5ab19832de2b6"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/09/NEI11_0.1x0.1_201109_monmean_oilgas.nc",
+          "inventory_sha256": "a57135679886cb43988f043446296ff3c1fb84cdf518274dbaaf2e8dc7518a6f",
+          "staged_file": "HEMCO_1x1/NEI2011/09/NEI11_1x1_201109_monmean_oilgas.nc",
+          "staged_sha256": "d7c0b97d7eb5d523e70de9c251ce4f72b4854844cd8ce5f8f273f5060638a4b7"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/09/NEI11_0.1x0.1_201109_monmean_othpt.nc",
+          "inventory_sha256": "cb8ef441c9b8cdaa697218562132ed96d70b120e430d9910926ad6d1766b56db",
+          "staged_file": "HEMCO_1x1/NEI2011/09/NEI11_1x1_201109_monmean_othpt.nc",
+          "staged_sha256": "e20a4f28739b10b62f4cbdf80370d3dd9c9c9e4d1c1f107aaeff4a76d012c6a8"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/09/NEI11_0.1x0.1_201109_monmean_ptnonipm.nc",
+          "inventory_sha256": "3e56c49c34a11830563dbd2ea44bd8ed320b291d4f206e25034f305a37c44873",
+          "staged_file": "HEMCO_1x1/NEI2011/09/NEI11_1x1_201109_monmean_ptnonipm.nc",
+          "staged_sha256": "339377024c3e8a898d2004bc190e3917450090e1b545d1f2667927aabc24e648"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/10/NEI11_0.1x0.1_201110_monmean.nc",
+          "inventory_sha256": "71a7d569610e6ae979ee4d418d836d53672082e35d7735b24a2f8dc5d2242844",
+          "staged_file": "HEMCO_1x1/NEI2011/10/NEI11_1x1_201110_monmean.nc",
+          "staged_sha256": "97a146124d7f77ba82a35c4b307bd197e86c1aa0b07087f8a12af3711afd645f"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/10/NEI11_0.1x0.1_201110_monmean_egu.nc",
+          "inventory_sha256": "fa14d2b71076b39cfd39b5e200c8df5a43db08e466b360206b381ce108ba4bd2",
+          "staged_file": "HEMCO_1x1/NEI2011/10/NEI11_1x1_201110_monmean_egu.nc",
+          "staged_sha256": "2e621678de59ad88bb1f631f40d0a2b6f0333ebd1c5757cc80567962a21e2944"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/10/NEI11_0.1x0.1_201110_monmean_egupk.nc",
+          "inventory_sha256": "7fb624ca47c93b9b3ebe3f837a7c22f91bc05707dec305905d82279cc5dd1256",
+          "staged_file": "HEMCO_1x1/NEI2011/10/NEI11_1x1_201110_monmean_egupk.nc",
+          "staged_sha256": "aa7c4918943b46112fb3cba67f11957d72d81222a05f4cd5d2dced9d1acb8aa3"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/10/NEI11_0.1x0.1_201110_monmean_oilgas.nc",
+          "inventory_sha256": "b64e72306c8640b456f4f16ba8aa64cf11dabd41ad34f0cfab3e4d63034c0c9d",
+          "staged_file": "HEMCO_1x1/NEI2011/10/NEI11_1x1_201110_monmean_oilgas.nc",
+          "staged_sha256": "fecb221fb80c4f95a6b6a9e787630f77a4439fcb792ab4dd46391c0cf59c5478"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/10/NEI11_0.1x0.1_201110_monmean_othpt.nc",
+          "inventory_sha256": "6a0b98cfc39a748a3436e1931e3f8e4498e585d044762a9937a6f399697adfe1",
+          "staged_file": "HEMCO_1x1/NEI2011/10/NEI11_1x1_201110_monmean_othpt.nc",
+          "staged_sha256": "5d49bafb3f16aac03713a365156dca1202c8cfed2fb59b1171512aa8582c723e"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/10/NEI11_0.1x0.1_201110_monmean_ptnonipm.nc",
+          "inventory_sha256": "2cd45a8756997d2fbabca792a20ef02c8a9b423e5e4ab665c72c5dfeec4546f1",
+          "staged_file": "HEMCO_1x1/NEI2011/10/NEI11_1x1_201110_monmean_ptnonipm.nc",
+          "staged_sha256": "fb62ce22338a8cece091c9a63e9f81726305311f63bba4f5ff00d168f158e82b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/11/NEI11_0.1x0.1_201111_monmean.nc",
+          "inventory_sha256": "c4e8c506acfecaffb6cb1b84b4d6be709b2e4d7854da2e709e43753f6140d9f8",
+          "staged_file": "HEMCO_1x1/NEI2011/11/NEI11_1x1_201111_monmean.nc",
+          "staged_sha256": "2ef803d779c8cf1a3932def09aee69a8c994c4e7fef993c2e5faf8437d2051ac"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/11/NEI11_0.1x0.1_201111_monmean_egu.nc",
+          "inventory_sha256": "0450cad205f4255ef7d91771ecfd7953b984e2c8b593cbbf76103b9caeda178e",
+          "staged_file": "HEMCO_1x1/NEI2011/11/NEI11_1x1_201111_monmean_egu.nc",
+          "staged_sha256": "eb63165066a3f0ef7abbaaf46b2b6d0ebd834ee0c7eea3cca29089b26e7e571d"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/11/NEI11_0.1x0.1_201111_monmean_egupk.nc",
+          "inventory_sha256": "75108a3480d836e9cde12555752847ceb2d89753bc3335fdd0726e3959f24e64",
+          "staged_file": "HEMCO_1x1/NEI2011/11/NEI11_1x1_201111_monmean_egupk.nc",
+          "staged_sha256": "80f908e812c67d1c6edaeb6198bc5c68046fd0f0007242b717a7ce90ac70d233"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/11/NEI11_0.1x0.1_201111_monmean_oilgas.nc",
+          "inventory_sha256": "8764adadf858bd6ed645180832fc3ae77fe142802c3a372bfc63581dbf577163",
+          "staged_file": "HEMCO_1x1/NEI2011/11/NEI11_1x1_201111_monmean_oilgas.nc",
+          "staged_sha256": "fa5a9140d4259ca985c4c9e5417130b8dc64d4b54497aba2e25d11ddcf35af18"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/11/NEI11_0.1x0.1_201111_monmean_othpt.nc",
+          "inventory_sha256": "7d10fafd1ebb91113a838754520763622322b67abd79ec3c13f12f4367cb90e3",
+          "staged_file": "HEMCO_1x1/NEI2011/11/NEI11_1x1_201111_monmean_othpt.nc",
+          "staged_sha256": "022681c2acf5ecd68449e5a6b3c5d51bbc6858b43a15d79863bfc3b8259d436b"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/11/NEI11_0.1x0.1_201111_monmean_ptnonipm.nc",
+          "inventory_sha256": "46d7851a235f56ccf4a147b6143bb67dafdf3bae9f5634bf868e3b822f810519",
+          "staged_file": "HEMCO_1x1/NEI2011/11/NEI11_1x1_201111_monmean_ptnonipm.nc",
+          "staged_sha256": "659a03b4b2e3a74e3dc11ddfe2cc5819d4438a084fb31ece28b887efb1cfdafc"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/12/NEI11_0.1x0.1_201112_monmean.nc",
+          "inventory_sha256": "2bea8d42df9d75d52b01bc426d294e2b04ba5cbc132961ec15f052cf448aeb6b",
+          "staged_file": "HEMCO_1x1/NEI2011/12/NEI11_1x1_201112_monmean.nc",
+          "staged_sha256": "1d0ee92ae5dad798c26ad6a092bf2db18c7a3d9d900875f73788013bf6553dae"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/12/NEI11_0.1x0.1_201112_monmean_egu.nc",
+          "inventory_sha256": "35656e6ad3e642e9970092a990a533fc17d53191c174ef794a7377c709d7ef2b",
+          "staged_file": "HEMCO_1x1/NEI2011/12/NEI11_1x1_201112_monmean_egu.nc",
+          "staged_sha256": "fcebe8c6cd6b931df735d1197b718456a61ffef39b5b23e058c284b67f8e04ac"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/12/NEI11_0.1x0.1_201112_monmean_egupk.nc",
+          "inventory_sha256": "7f7e9c450325a7b71ef2b0290f8a46ecd7a68f3ff46b4ac560cb702dddaff51a",
+          "staged_file": "HEMCO_1x1/NEI2011/12/NEI11_1x1_201112_monmean_egupk.nc",
+          "staged_sha256": "8d07e30179d9b674210de3a3d11a9da2a45efb2926745675d837d3af39553b01"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/12/NEI11_0.1x0.1_201112_monmean_oilgas.nc",
+          "inventory_sha256": "ca53cdae188534336a0cea233ab9f8e193c1bf4e28667c8176ef9b13d5aeafae",
+          "staged_file": "HEMCO_1x1/NEI2011/12/NEI11_1x1_201112_monmean_oilgas.nc",
+          "staged_sha256": "8c2d233b1d4a392294e6a14276d041bcf5ab7a6e0c15d373d245eab17c1b862a"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/12/NEI11_0.1x0.1_201112_monmean_othpt.nc",
+          "inventory_sha256": "88d4e65b2a870cb16e38ee04f3051e28a67cfaccf01565d4c8072e900d60e2ec",
+          "staged_file": "HEMCO_1x1/NEI2011/12/NEI11_1x1_201112_monmean_othpt.nc",
+          "staged_sha256": "e3d4a16be8858660253ebe88a5df5c817c3fc85785fd41866c4c528192ccadc3"
+        },
+        {
+          "inventory_file": "NEI2011/v2017-02-MM/12/NEI11_0.1x0.1_201112_monmean_ptnonipm.nc",
+          "inventory_sha256": "825eca9e86279f5bd9fe7de9fffa00bcc1f42e3d7be74cb14eb610c016eabe56",
+          "staged_file": "HEMCO_1x1/NEI2011/12/NEI11_1x1_201112_monmean_ptnonipm.nc",
+          "staged_sha256": "f8005ca7a5522a638dae8187548dce18f3b69a4d8c2c0ff3eedc8e662bfe88aa"
+        }
+      ],
+      "model_log_sha256": "37550b492bc93c346a188f82ac5fb53fdb85c19aaf2e34354877e9edc435825b",
+      "executable_sha256": "e891506a5716edb8eec6c8bc28c5be54e066ac8ad2319da3112e29b00ac51686",
+      "calendar_aligned_annual_tg_co": 45.124727701509585,
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
+      "run_id": "e499babb50c4468ba3c02b473cedc626",
+      "slurm_job": 355447,
+      "status": "completed",
+      "node": "comput27",
+      "elapsed": "00:04:03",
+      "slurm_log_sha256": "f1895d3923ef4a3b49a37ef2bd15302adb4d8c9f8f22f34d178be61b4a1058bd",
+      "started_at": "2026-12-02T18:20:31+08:00",
+      "finished_at": "2026-12-02T18:24:34+08:00"
+    },
+    {
+      "paper": "https://doi.org/10.5194/gmd-16-6377-2023",
+      "source": "https://doi.org/10.5281/zenodo.7512111",
+      "inventory": "dice_edgar",
+      "calendar_year": 2015,
+      "module_annual_tg_co": 86.5048231959089,
+      "reference_tg_co": {
+        "GC-Adjoint-HEMCO": 83.02,
+        "GC-v12": 83.42
+      },
+      "relative_difference_percent": {
+        "GC-Adjoint-HEMCO": 4.197570700926168,
+        "GC-v12": 3.6979419754362253
+      },
+      "months": [
+        {
+          "month": 1,
+          "module_tg_co": 7.345006218812243
+        },
+        {
+          "month": 2,
+          "module_tg_co": 6.6447139142321054
+        },
+        {
+          "month": 3,
+          "module_tg_co": 7.344936441315154
+        },
+        {
+          "month": 4,
+          "module_tg_co": 7.111474415635773
+        },
+        {
+          "month": 5,
+          "module_tg_co": 7.344786098860476
+        },
+        {
+          "month": 6,
+          "module_tg_co": 7.1112957104051615
+        },
+        {
+          "month": 7,
+          "module_tg_co": 7.345076514966558
+        },
+        {
+          "month": 8,
+          "module_tg_co": 7.345068905723503
+        },
+        {
+          "month": 9,
+          "module_tg_co": 7.1116270467404945
+        },
+        {
+          "month": 10,
+          "module_tg_co": 7.344902296374499
+        },
+        {
+          "month": 11,
+          "module_tg_co": 7.111325087861061
+        },
+        {
+          "month": 12,
+          "module_tg_co": 7.34461054498188
+        }
+      ],
+      "inputs": [
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-adhoc-oil-refining-2006-v01-4Oct2016.nc",
+          "inventory_sha256": "61a1033b9232128729368b0c00c04386bb37f65135fc1f48f40da8eed50ae1d1",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-adhoc-oil-refining-2006-v01-4Oct2016.nc",
+          "staged_sha256": "34582c63d73e319fc6ae494cf0e986a44b9b541ce1dddb8f298ecefce4f82054"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-cars-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "2799731b67978e53081500ec85787d3da783ee36baf7459fb19f085e62348668",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-cars-2013-v01-4Oct2016.nc",
+          "staged_sha256": "269a4b4de39146ab595392281649ba24534de50d67996893e8089a6f8aa21971"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-charcoal-production-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "b7748f2826f3ffd581cd19c3aa57f6d33f96f3f0e0b1f4ee3c23a54602c2bf8c",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-charcoal-production-2013-v01-4Oct2016.nc",
+          "staged_sha256": "c50d6ab421c4706c4bd395109a712bb9083f0d83c9436bd7343c3d5d2ed55d91"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-gas-flares-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "3973b7dcedf4901d4f01f43eaabb41263e682d55b833c617c989ca40b7113ecf",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-gas-flares-2013-v01-4Oct2016.nc",
+          "staged_sha256": "35120510b4512025abeb4e7664a37ef384132e192557b47026f7b44ac0daf956"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-generator-use-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "098abddabbe9b427828fe8c72ff4092ea455e8ba6314bca228eb3a70d98aa52d",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-generator-use-2013-v01-4Oct2016.nc",
+          "staged_sha256": "ad41572f68b0fec5201d296234377c6ad62e97538f069fec87c0f439b45f4960"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-kerosene-use-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "7dab139b390f9b42e08d66c68f16e8d0b37c8f275e33535fa6912aecad2d948d",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-kerosene-use-2013-v01-4Oct2016.nc",
+          "staged_sha256": "617c9a590702b27903eb8211d8668cb10c3e349fe252ebba1a09d52a25164cc8"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-motorcycles-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "0afa923824e70fc5e1ddc740f353150db4f70703ce174a116d12f3ca5acf9061",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-motorcycles-2013-v01-4Oct2016.nc",
+          "staged_sha256": "fbf6da04113f00aff63718020c1a20f2923e92c18045d63f1c3b7a034c8fed21"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-charcoal-use-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "91f42a3aeb0da0c13d2dacb09afefc65046b032bebc4a141b69dc896018df8a4",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-charcoal-use-2013-v01-4Oct2016.nc",
+          "staged_sha256": "da12212df83afa01a4483040e6a7e11db745eb76d28f888ebf53ec8ead2c8fb0"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-household-crop-residue-use-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "fe033f13a1a7fa33af183ffde5eec01592f40a1b58207fe2cbf2b3ef55dde8f3",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-household-crop-residue-use-2013-v01-4Oct2016.nc",
+          "staged_sha256": "d21fb577ff1234f3c1f8a402f39c9b37fd315b3fb7328ea0d9503f064166f33d"
+        },
+        {
+          "inventory_file": "DICE_Africa/v2016-10/DICE-Africa-household-fuelwood-use-2013-v01-4Oct2016.nc",
+          "inventory_sha256": "953129c15ec4ee1934e6a987e902532937de679a03dee6c5c9f56afecc8e8786",
+          "staged_file": "HEMCO_1x1/DICE_Africa/v2016-10/DICE-Africa-household-fuelwood-use-2013-v01-4Oct2016.nc",
+          "staged_sha256": "2946117cc9c13c6834a66c3bc8202b970f3a8e3f313683972cefdb1d3215a172"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.CO.ENG.0.1x0.1.nc",
+          "inventory_sha256": "6c5cf1b5ee706911b74cb9a8a78b0fb18b581b3b8278ceacbc0c2525f512fb34",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.CO.ENG.1x1.nc",
+          "staged_sha256": "988557720d2a7b3b002632a5a9a412a6b5e8a66ffdcd30e0e12807e7f8e41dea"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.CO.IND.0.1x0.1.nc",
+          "inventory_sha256": "eda630dbae6864f4e317f9e6671d725802487c66ddb4d5ea5d6f499f03025c0b",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.CO.IND.1x1.nc",
+          "staged_sha256": "2e214f7a35d432e1ffd77cf44ff723b27c7c1ac29a56bad3284f1cdbe3fe1be8"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.CO.POW.0.1x0.1.nc",
+          "inventory_sha256": "46586ec35ec9058199f72ead8a8b1a3a2ceee15846d901de42fa3c087c8c38e2",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.CO.POW.1x1.nc",
+          "staged_sha256": "80c23bf5535de9705169ae188ff4d43a7c84a7bad498bd55d7248fd801b4a0cd"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.CO.PPA.0.1x0.1.nc",
+          "inventory_sha256": "074a71a5946bf92e7810138edeff4588be7590f4f594086d1acb4434dd9cd392",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.CO.PPA.1x1.nc",
+          "staged_sha256": "28da2dccff9e9834be2680649eb1d570e8d10804b312046e6edbfb4a5d052451"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.CO.SWD.0.1x0.1.nc",
+          "inventory_sha256": "e5f1af5474d27a1950ec10a2066a00f528853889e4cc959ac1c1b8e3baf32dde",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.CO.SWD.1x1.nc",
+          "staged_sha256": "388150c7572859c652ffd111a2b4f9807d0c4416b5c2b291b798bb5f0b650f18"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.CO.TNG.0.1x0.1.nc",
+          "inventory_sha256": "68e5a143cfe1d5c805bcf7da06eade8fa6f8697614b6058d888a4c7f69b36320",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.CO.TNG.1x1.nc",
+          "staged_sha256": "c5e54cff025eacf1b7fcb210938d9167e470117be232b77c9e049f922613c346"
+        },
+        {
+          "inventory_file": "EDGARv43/v2016-11/EDGAR_v43.Seasonal.1x1.nc",
+          "inventory_sha256": "380614c2968fd0596156d2c727eaa8bc49932de1a54cd076a759cf71d9b40ed2",
+          "staged_file": "HEMCO_1x1/EDGARv43/v2016-11/EDGAR_v43.Seasonal.1x1.nc",
+          "staged_sha256": "f9d8cd79985003a78bdcf013afaae15258d9a1072de51c9a585a5f5875a6157c"
+        },
+        {
+          "inventory_file": "MASKS/v2018-09/AF_LANDMASK.geos.05x0666.global.nc",
+          "inventory_sha256": "5caed34ebec169f669a1fdc68084d2df580e200c280d02cff32cdb19487df4f5",
+          "staged_file": "MASKS/v2018-09/AF_LANDMASK.geos.1x1.global.nc",
+          "staged_sha256": "5aaea7c68e06fe11100f0994748fc438e61774d769cc8c2eda258082975eef0b"
+        }
+      ],
+      "model_log_sha256": "ba92b79b76215ac3795d4ff0b193ca5eb8dbe1fc77bb200d34cc7bfab3ba163d",
+      "executable_sha256": "7d5ea470c74dfdfffdee01f5a167985449f7f7b0918e7d2b851cfed72de09fd7",
+      "unadjusted_dice_component_tg_co": 66.94648528929052,
+      "annual_with_extra_voc_factor_tg_co": 99.2246554008741,
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
+      "run_id": "f465507ee01e45a48288c7fe36a875b7",
+      "slurm_job": 355448,
+      "status": "completed",
+      "node": "comput27",
+      "elapsed": "00:00:43",
+      "slurm_log_sha256": "65b21e16d48a3bf1605ddc997a7419d1fab19d665d81796acd8b9307e9acbf55",
+      "started_at": "2026-12-02T18:25:58+08:00",
+      "finished_at": "2026-12-02T18:26:41+08:00"
+    }
+  ]
+}

@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:33:00Z",
-    "model_date": "0674-10-14",
-    "model_date_observed_at": "2026-12-02T10:25:26Z",
+    "estimated_finish_at": "2026-12-07T13:02:18Z",
+    "model_date": "0674-12-14",
+    "model_date_observed_at": "2026-12-02T10:29:38Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T02:10:28Z",
-    "model_date": "0063-08-08",
-    "model_date_observed_at": "2026-12-02T10:25:32Z",
+    "estimated_finish_at": "2026-12-09T02:03:33Z",
+    "model_date": "0063-09-24",
+    "model_date_observed_at": "2026-12-02T10:29:41Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -55553,7 +55553,7 @@
     "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
     "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
     "title": "2015 年 CO 排放与源汇诊断",
-    "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源和 GFED4 火烧 CO 单项复算。",
+    "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。Table 1 的六项 GC-Adjoint-HEMCO 清单总量都有单项复算。",
     "compset": "Tagged CO 排放与源汇",
     "res": "全球 4°×5°，47 层",
     "group": "排放与源汇",
@@ -55683,7 +55683,7 @@
     "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
     "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
     "title": "Tang 2023 Table 1 · 2015 年 MIX 亚洲 CO",
-    "description": "MIX v2015-03 的 2010 月排放，沿用作者代码的年份截断与小时因子。论文参考值为 GC-Adjoint-HEMCO 321.71 Tg，GC-v12 321.18 Tg。",
+    "description": "2010 年 MIX v2015-03 月排放代表模拟年 2015。作者模块算得 321.438928 Tg CO，较论文 Table 1 同版的 321.71 Tg 低 0.0843%。",
     "compset": "Tagged CO · MIX 亚洲 CO · 离线排放诊断",
     "res": "全球 4°×5°",
     "group": "排放与源汇",
@@ -55695,8 +55695,12 @@
       "frequency": "monthly",
       "end_exclusive": true
     },
-    "source_actual_period": {},
-    "source_success": false,
+    "source_actual_period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
     "run_notice": {
       "status": "completed",
       "finished_at": "2026-12-02T10:24:31Z"
@@ -55712,6 +55716,7 @@
     "created_at": "2026-12-02T10:20:28Z",
     "result_time": "2026-12-02T10:24:31Z",
     "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [
       {
@@ -55752,7 +55757,7 @@
     "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
     "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
     "title": "Tang 2023 Table 1 · 2015 年 APEI 加拿大 CO",
-    "description": "APEI v2016-11 的 2014 年排放，核对原生积分及论文所述的 19% tagged-CO 修正。论文参考值为 GC-Adjoint-HEMCO 6.17 Tg，GC-v12 6.10 Tg。",
+    "description": "APEI v2016-11 的 2014 年排放代表模拟年 2015。作者模块算得 6.172267 Tg CO，较论文 Table 1 同版的 6.17 Tg 高 0.0367%。",
     "compset": "Tagged CO · APEI 加拿大 CO · 离线排放诊断",
     "res": "全球 4°×5°",
     "group": "排放与源汇",
@@ -55764,8 +55769,12 @@
       "frequency": "monthly",
       "end_exclusive": true
     },
-    "source_actual_period": {},
-    "source_success": false,
+    "source_actual_period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
     "run_notice": {
       "status": "completed",
       "finished_at": "2026-12-02T10:24:30Z"
@@ -55781,6 +55790,7 @@
     "created_at": "2026-12-02T10:20:28Z",
     "result_time": "2026-12-02T10:24:30Z",
     "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [
       {
@@ -55821,7 +55831,7 @@
     "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
     "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
     "title": "Tang 2023 Table 1 · 2015 年 NEI2011 美国 CO",
-    "description": "NEI2011 月度地面和高架源，沿用作者代码的年度、日变化和周末缩放。论文参考值为 GC-Adjoint-HEMCO 37.70 Tg，GC-v12 35.83 Tg。",
+    "description": "沿用作者代码的年度、日变化和周末缩放，算得 37.546043 Tg CO，较论文 Table 1 同版的 37.70 Tg 低 0.4084%。报告列出日型映射的影响。",
     "compset": "Tagged CO · NEI2011 美国 CO · 离线排放诊断",
     "res": "全球 4°×5°",
     "group": "排放与源汇",
@@ -55833,8 +55843,12 @@
       "frequency": "monthly",
       "end_exclusive": true
     },
-    "source_actual_period": {},
-    "source_success": false,
+    "source_actual_period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
     "run_notice": {
       "status": "completed",
       "finished_at": "2026-12-02T10:24:34Z"
@@ -55850,6 +55864,7 @@
     "created_at": "2026-12-02T10:20:31Z",
     "result_time": "2026-12-02T10:24:34Z",
     "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [
       {
@@ -55890,7 +55905,7 @@
     "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
     "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
     "title": "Tang 2023 Table 1 · 2015 年 DICE Africa＋EDGARv43 CO",
-    "description": "用作者模块合并非洲 DICE 和 EDGARv43 排放，核对 Table 1 中 GC-Adjoint-HEMCO 的 83.02 Tg CO 和 GC-v12 的 83.42 Tg CO。",
+    "description": "作者模块合并非洲 DICE 和 EDGARv43 后为 86.504823 Tg CO，较论文 Table 1 同版的 83.02 Tg 高 4.1976%。",
     "compset": "Tagged CO · 非洲人为及生物燃料排放 · 离线排放诊断",
     "res": "全球 4°×5°",
     "group": "排放与源汇",
@@ -55902,10 +55917,28 @@
       "frequency": "monthly",
       "end_exclusive": true
     },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-12-02T10:23:36Z",
-    "created_at_kind": "configuration",
+    "source_actual_period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T10:26:41Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "imported-b4b28f45607faec34493ea0b",
+        "status": "completed",
+        "started_at": "2026-12-02T10:25:57Z",
+        "finished_at": "2026-12-02T10:26:41Z"
+      }
+    ],
+    "created_at": "2026-12-02T10:25:57Z",
+    "result_time": "2026-12-02T10:26:41Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [
       {
@@ -56290,7 +56323,7 @@
     "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
     "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
     "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
-    "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。",
+    "description": "仅开平流，在同一个末步全球 CO 质量目标上比较伴随与中心差分。±10% 排放扰动下，第 1、5、15 层的相对差异分别为 +0.2087%、+0.6604%、−3.6540%。",
     "compset": "Tagged CO · CEDS 陆源 · 仅平流",
     "res": "全球 4°×5°，47 层",
     "group": "伴随梯度",
@@ -60921,9 +60954,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:33:00Z",
-    "model_date": "2009-04-14",
-    "model_date_observed_at": "2026-12-02T10:26:17Z",
+    "estimated_finish_at": "2026-12-03T08:33:46Z",
+    "model_date": "2009-04-30",
+    "model_date_observed_at": "2026-12-02T10:30:16Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -60979,9 +61012,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:56:26Z",
-    "model_date": "2018-12-23",
-    "model_date_observed_at": "2026-12-02T10:26:13Z",
+    "estimated_finish_at": "2026-12-02T17:56:41Z",
+    "model_date": "2019-01-09",
+    "model_date_observed_at": "2026-12-02T10:30:23Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

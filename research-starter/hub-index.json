@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:26:46Z",
+  "updated_at": "2026-12-02T10:30:49Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -25898,6 +25898,7 @@
         "Tagged CO · APEI 加拿大 CO · 离线排放诊断",
         "Tang 2023 · GC-Adjoint-HEMCO",
         "benchmark_2015_apei_co",
+        "completed",
         "gcadj",
         "gcadj_hemco_tang_2023",
         "tang_2023_gcadj_hemco",
@@ -25905,7 +25906,7 @@
         "全球 4°×5°",
         "排放与源汇"
       ],
-      "description": "APEI v2016-11 的 2014 年排放，核对原生积分及论文所述的 19% tagged-CO 修正。论文参考值为 GC-Adjoint-HEMCO 6.17 Tg，GC-v12 6.10 Tg。"
+      "description": "APEI v2016-11 的 2014 年排放代表模拟年 2015。作者模块算得 6.172267 Tg CO，较论文 Table 1 同版的 6.17 Tg 高 0.0367%。"
     },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
@@ -25920,6 +25921,7 @@
         "Tagged CO · 非洲人为及生物燃料排放 · 离线排放诊断",
         "Tang 2023 · GC-Adjoint-HEMCO",
         "benchmark_2015_dice_edgar_co",
+        "completed",
         "gcadj",
         "gcadj_hemco_tang_2023",
         "tang_2023_gcadj_hemco",
@@ -25927,7 +25929,7 @@
         "全球 4°×5°",
         "排放与源汇"
       ],
-      "description": "用作者模块合并非洲 DICE 和 EDGARv43 排放，核对 Table 1 中 GC-Adjoint-HEMCO 的 83.02 Tg CO 和 GC-v12 的 83.42 Tg CO。"
+      "description": "作者模块合并非洲 DICE 和 EDGARv43 后为 86.504823 Tg CO，较论文 Table 1 同版的 83.02 Tg 高 4.1976%。"
     },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_gfed4_co",
@@ -25965,6 +25967,7 @@
         "Tagged CO · MIX 亚洲 CO · 离线排放诊断",
         "Tang 2023 · GC-Adjoint-HEMCO",
         "benchmark_2015_mix_co",
+        "completed",
         "gcadj",
         "gcadj_hemco_tang_2023",
         "tang_2023_gcadj_hemco",
@@ -25972,7 +25975,7 @@
         "全球 4°×5°",
         "排放与源汇"
       ],
-      "description": "MIX v2015-03 的 2010 月排放，沿用作者代码的年份截断与小时因子。论文参考值为 GC-Adjoint-HEMCO 321.71 Tg，GC-v12 321.18 Tg。"
+      "description": "2010 年 MIX v2015-03 月排放代表模拟年 2015。作者模块算得 321.438928 Tg CO，较论文 Table 1 同版的 321.71 Tg 低 0.0843%。"
     },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
@@ -25987,6 +25990,7 @@
         "Tagged CO · NEI2011 美国 CO · 离线排放诊断",
         "Tang 2023 · GC-Adjoint-HEMCO",
         "benchmark_2015_nei2011_co",
+        "completed",
         "gcadj",
         "gcadj_hemco_tang_2023",
         "tang_2023_gcadj_hemco",
@@ -25994,7 +25998,7 @@
         "全球 4°×5°",
         "排放与源汇"
       ],
-      "description": "NEI2011 月度地面和高架源，沿用作者代码的年度、日变化和周末缩放。论文参考值为 GC-Adjoint-HEMCO 37.70 Tg，GC-v12 35.83 Tg。"
+      "description": "沿用作者代码的年度、日变化和周末缩放，算得 37.546043 Tg CO，较论文 Table 1 同版的 37.70 Tg 低 0.4084%。报告列出日型映射的影响。"
     },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
@@ -26017,7 +26021,7 @@
         "伴随梯度",
         "全球 4°×5°，47 层"
       ],
-      "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。"
+      "description": "仅开平流，在同一个末步全球 CO 质量目标上比较伴随与中心差分。±10% 排放扰动下，第 1、5、15 层的相对差异分别为 +0.2087%、+0.6604%、−3.6540%。"
     },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
@@ -26039,7 +26043,7 @@
         "全球 4°×5°，47 层",
         "排放与源汇"
       ],
-      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源和 GFED4 火烧 CO 单项复算。"
+      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。Table 1 的六项 GC-Adjoint-HEMCO 清单总量都有单项复算。"
     },
     {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015",
@@ -36673,14 +36677,64 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 APEI 加拿大 CO",
+      "description": "APEI v2016-11 的 2014 年排放代表模拟年 2015。作者模块算得 6.172267 Tg CO，较论文 Table 1 同版的 6.17 Tg 高 0.0367%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_apei_co",
+      "date": "2026-12-02T10:30:49Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_dice_edgar_co",
       "hub": "EMH",
       "type": "Simulation",
       "title": "Tang 2023 Table 1 · 2015 年 DICE Africa＋EDGARv43 CO",
-      "description": "用作者模块合并非洲 DICE 和 EDGARv43 排放，核对 Table 1 中 GC-Adjoint-HEMCO 的 83.02 Tg CO 和 GC-v12 的 83.42 Tg CO。",
+      "description": "作者模块合并非洲 DICE 和 EDGARv43 后为 86.504823 Tg CO，较论文 Table 1 同版的 83.02 Tg 高 4.1976%。",
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_dice_edgar_co",
-      "date": "2026-12-02T10:26:46Z",
-      "change": "added"
+      "date": "2026-12-02T10:30:49Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 MIX 亚洲 CO",
+      "description": "2010 年 MIX v2015-03 月排放代表模拟年 2015。作者模块算得 321.438928 Tg CO，较论文 Table 1 同版的 321.71 Tg 低 0.0843%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_mix_co",
+      "date": "2026-12-02T10:30:49Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Table 1 · 2015 年 NEI2011 美国 CO",
+      "description": "沿用作者代码的年度、日变化和周末缩放，算得 37.546043 Tg CO，较论文 Table 1 同版的 37.70 Tg 低 0.4084%。报告列出日型映射的影响。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_nei2011_co",
+      "date": "2026-12-02T10:30:49Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
+      "description": "仅开平流，在同一个末步全球 CO 质量目标上比较伴随与中心差分。±10% 排放扰动下，第 1、5、15 层的相对差异分别为 +0.2087%、+0.6604%、−3.6540%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
+      "date": "2026-12-02T10:30:49Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2015 年 CO 排放与源汇诊断",
+      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。Table 1 的六项 GC-Adjoint-HEMCO 清单总量都有单项复算。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fco_inventory_2015",
+      "date": "2026-12-02T10:30:49Z",
+      "change": "updated"
     },
     {
       "id": "paper-replicates:paper reproduction:zhang-2026-oscar-fire",
@@ -36691,46 +36745,6 @@
       "url": "paper-replicates/#zhang-2026-oscar-fire",
       "date": "2026-12-02T10:26:46Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
-      "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
-      "date": "2026-12-02T10:26:46Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_apei_co",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 APEI 加拿大 CO",
-      "description": "APEI v2016-11 的 2014 年排放，核对原生积分及论文所述的 19% tagged-CO 修正。论文参考值为 GC-Adjoint-HEMCO 6.17 Tg，GC-v12 6.10 Tg。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_apei_co",
-      "date": "2026-12-02T10:21:39Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_mix_co",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 MIX 亚洲 CO",
-      "description": "MIX v2015-03 的 2010 月排放，沿用作者代码的年份截断与小时因子。论文参考值为 GC-Adjoint-HEMCO 321.71 Tg，GC-v12 321.18 Tg。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_mix_co",
-      "date": "2026-12-02T10:21:39Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_2015_nei2011_co",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Table 1 · 2015 年 NEI2011 美国 CO",
-      "description": "NEI2011 月度地面和高架源，沿用作者代码的年度、日变化和周末缩放。论文参考值为 GC-Adjoint-HEMCO 37.70 Tg，GC-v12 35.83 Tg。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_nei2011_co",
-      "date": "2026-12-02T10:21:39Z",
-      "change": "added"
     },
     {
       "id": "emh:simulation:@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histaer-r2i1p1f1",
@@ -36829,16 +36843,6 @@
       "title": "Tang 2023 Table 1 · 2015 年 GFED4 火烧 CO",
       "description": "作者 GFED4 模块离线计算 2015 年火烧 CO 为 437.133843 Tg，较论文 Table 1 的 GC-Adjoint-HEMCO（435.89 Tg）高 0.2854%，四舍五入与 GC-v12（437.13 Tg）一致。",
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_gfed4_co",
-      "date": "2026-12-02T08:43:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2015 年 CO 排放与源汇诊断",
-      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源和 GFED4 火烧 CO 单项复算。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fco_inventory_2015",
       "date": "2026-12-02T08:43:43Z",
       "change": "updated"
     },

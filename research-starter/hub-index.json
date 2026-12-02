@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:52:47Z",
+  "updated_at": "2026-12-02T06:03:29Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -24702,6 +24702,50 @@
       "description": "保持默认 CO 排放，归档每一格、每层、每个时间步的 CO，为两组 OSSE 生成伪观测。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_adjoint_geosfp_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · GEOS-FP FullChem 化学伴随短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_adjoint_geosfp_20150101",
+      "keywords": [
+        "2015-01-01T06:00:00Z",
+        "2015-01-01T08:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_adjoint_geosfp_20150101",
+        "FullChem 化学伴随 · GEOS-FP",
+        "FullChem 化学伴随短测",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "simulation",
+        "smoke_fullchem_adjoint_geosfp_20150101",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "以 06 UTC 正向短测重启为初值，验证两小时化学正反向、检查点回读和 Ox 对初始 NOx 的梯度输出。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_adjoint_merra2_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · MERRA-2 FullChem 化学伴随短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_adjoint_merra2_20150101",
+      "keywords": [
+        "2015-01-01T06:00:00Z",
+        "2015-01-01T08:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_adjoint_merra2_20150101",
+        "FullChem 化学伴随 · MERRA-2",
+        "FullChem 化学伴随短测",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "simulation",
+        "smoke_fullchem_adjoint_merra2_20150101",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "以 06 UTC 正向短测重启为初值，验证两小时化学正反向、检查点回读和 Ox 对初始 NOx 的梯度输出。"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
       "hub": "EMH",
       "type": "Simulation",
@@ -34580,6 +34624,26 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_adjoint_geosfp_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · GEOS-FP FullChem 化学伴随短测",
+      "description": "以 06 UTC 正向短测重启为初值，验证两小时化学正反向、检查点回读和 Ox 对初始 NOx 的梯度输出。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_adjoint_geosfp_20150101",
+      "date": "2026-12-02T06:03:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_adjoint_merra2_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · MERRA-2 FullChem 化学伴随短测",
+      "description": "以 06 UTC 正向短测重启为初值，验证两小时化学正反向、检查点回读和 Ox 对初始 NOx 的梯度输出。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_adjoint_merra2_20150101",
+      "date": "2026-12-02T06:03:29Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:cmip6_esgf_reference",
       "hub": "EMH",
       "type": "Task",
@@ -35058,26 +35122,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_merra2_20150101",
       "date": "2026-12-02T05:42:24Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@install_smoke/cesm/cesm3_0_beta06/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CESM3 beta06 · 一天积分短测方案",
-      "description": "当前不便直接短测。顶层快照尚缺 CIME、机器配置及 CAM 等组件；补齐后选择该版本支持的低分辨率配置做一天积分。尚未运行。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40install_smoke%2Fcesm%2Fcesm3_0_beta06%2Fsmoke",
-      "date": "2026-12-02T03:07:03Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@install_smoke/cesm3/cesm3_0_beta06/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CESM3 beta06 · 一天积分短测方案",
-      "description": "当前不便直接短测。顶层快照尚缺 CIME、机器配置及 CAM 等组件；补齐后选择该版本支持的低分辨率配置做一天积分。尚未运行。",
-      "url": "../EarthModelHub/docs/simulations/",
-      "date": "2026-12-02T03:07:03Z",
-      "change": "removed"
     },
     {
       "id": "paper-replicates:paper reproduction:clow-2025-james",

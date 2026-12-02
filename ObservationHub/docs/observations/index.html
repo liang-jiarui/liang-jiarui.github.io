@@ -302,12 +302,6 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
   --nav-selected-border: #e2d8ef;
 }
 
-.research-nav[data-page="paper-replicates"] {
-  --nav-accent: #754a24;
-  --nav-selected: #f7eee2;
-  --nav-selected-border: #e9dac7;
-}
-
 .research-nav__inner {
   display: flex;
   align-items: center;
@@ -388,9 +382,9 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
 <main>
   <div class="viewbar">
     <nav class="tabs" aria-label="Gallery views">
-      <a href="?view=analysis" id="analysis-tab">Analysis<span id="analysis-total" class="count"></span></a>
-      <a href="?view=datasets" id="datasets-tab">Datasets<span id="datasets-total" class="count"></span></a>
-      <a href="?view=tasks" id="tasks-tab">Tasks<span id="tasks-total" class="count"></span></a>
+      <a href="?view=analysis" id="analysis-tab">Analysis <span id="analysis-total" class="count"></span></a>
+      <a href="?view=datasets" id="datasets-tab">Datasets <span id="datasets-total" class="count"></span></a>
+      <a href="?view=tasks" id="tasks-tab">Tasks <span id="tasks-total" class="count"></span></a>
     </nav>
     <nav class="gallery-actions" aria-label="Gallery resources">
       <details class="figure-reports" id="figure-reports" hidden>
@@ -2442,7 +2436,7 @@ function renderRows(rows) {
       } else {
         const preview = element("td");
         const profile = profilesByDataset.get(row.id);
-        preview.append(profile ? previewButton(profile, tr) : element("span", "Local analysis", "dataset-no-chart"));
+        preview.append(profile ? previewButton(profile, tr) : element("span", "Catalog only", "dataset-no-chart"));
         tr.append(preview, element("td", row.coverage || "—", "dataset-coverage-cell"));
       }
       group.append(tr);

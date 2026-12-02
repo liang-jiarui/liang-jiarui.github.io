@@ -4116,6 +4116,246 @@
     }
   },
   {
+    "id": "@cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip",
+    "task": "cmip6_cfmip_ne4",
+    "name": "c6_ne4_cfmip_amip",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CFMIP · EAM ne4",
+    "task_about": "CMIP6 1979–2014 AMIP 云反馈对照与无冰海面 +4 K 低分辨率方法试验。",
+    "title": "CMIP6 · CFMIP · amip",
+    "description": "1979–2014 DECK AMIP 对照，采用本地 input4MIPs SST/SIC。",
+    "compset": "F20TR",
+    "res": "ne4pg2_oQU480",
+    "group": "cfmip",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1979-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:39:35Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip",
+      "preview": "python -m src.simulations reproduce @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cfmip/eam-ne4/cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K",
+    "task": "cmip6_cfmip_ne4",
+    "name": "c6_ne4_cfmip_amip_p4k",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CFMIP · EAM ne4",
+    "task_about": "CMIP6 1979–2014 AMIP 云反馈对照与无冰海面 +4 K 低分辨率方法试验。",
+    "title": "CMIP6 · CFMIP · amip-p4K",
+    "description": "和 AMIP 对照使用同一大气与陆面配置。无冰海洋月海温 +4 K，海冰沿用对照。",
+    "compset": "F20TR",
+    "res": "ne4pg2_oQU480",
+    "group": "cfmip",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1979-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:39:35Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K",
+      "preview": "python -m src.simulations reproduce @cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cfmip/eam-ne4/cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-GHG",
+    "task": "cmip6_damip_ne4",
+    "name": "c6_ne4_damip_ghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "DAMIP · EAM ne4",
+    "task_about": "CMIP6 三种耦合历史单强迫的 ne4 方法试验，以已有 historical 作全强迫比较。",
+    "title": "CMIP6 · DAMIP · hist-GHG",
+    "description": "长寿命温室气体单强迫，1850–2014 的 ne4 耦合方法试验。",
+    "compset": "WCYCL20TR-GHG",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "damip",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:39:35Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-GHG",
+      "preview": "python -m src.simulations reproduce @cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-GHG --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/damip/eam-ne4/cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-GHG"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-aer",
+    "task": "cmip6_damip_ne4",
+    "name": "c6_ne4_damip_aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "DAMIP · EAM ne4",
+    "task_about": "CMIP6 三种耦合历史单强迫的 ne4 方法试验，以已有 historical 作全强迫比较。",
+    "title": "CMIP6 · DAMIP · hist-aer",
+    "description": "人为气溶胶单强迫，1850–2014 的 ne4 耦合方法试验。",
+    "compset": "WCYCL20TR-aer",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "damip",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:39:35Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-aer",
+      "preview": "python -m src.simulations reproduce @cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/damip/eam-ne4/cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-aer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-nat",
+    "task": "cmip6_damip_ne4",
+    "name": "c6_ne4_damip_nat",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "DAMIP · EAM ne4",
+    "task_about": "CMIP6 三种耦合历史单强迫的 ne4 方法试验，以已有 historical 作全强迫比较。",
+    "title": "CMIP6 · DAMIP · hist-nat",
+    "description": "自然强迫单强迫，1850–2014 的 ne4 耦合方法试验。",
+    "compset": "WCYCL20TR-nat",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "damip",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:39:35Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-nat",
+      "preview": "python -m src.simulations reproduce @cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-nat --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/damip/eam-ne4/cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-nat"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_gmmip_ne4/e3sm/E3SM_v3_0_2/amip-hist",
+    "task": "cmip6_gmmip_ne4",
+    "name": "c6_ne4_gmmip_amip_hist",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "GMMIP · EAM ne4",
+    "task_about": "1870–2014 AMIP 型季风方法试验，按本地可用海温和海冰先做单成员。",
+    "title": "CMIP6 · GMMIP · amip-hist",
+    "description": "1870–2014 单成员方法试验。海温/海冰采用 E3SM 库存 PCMDI-AMIP，含 HadISST 与 NCEP OI2 合成数据。",
+    "compset": "F20TR",
+    "res": "ne4pg2_oQU480",
+    "group": "gmmip",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1870-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:39:35Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_gmmip_ne4/e3sm/E3SM_v3_0_2/amip-hist",
+      "preview": "python -m src.simulations reproduce @cmip6_gmmip_ne4/e3sm/E3SM_v3_0_2/amip-hist --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/gmmip/eam-ne4/cmip6_gmmip_ne4/e3sm/E3SM_v3_0_2/amip-hist"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
     "task": "cmip6_scenariomip_ne4",
     "name": "c6_ne4_historical",
@@ -18724,9 +18964,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:33Z",
-    "model_date": "0027-01-16",
-    "model_date_observed_at": "2026-12-02T01:38:58Z",
+    "estimated_finish_at": "2026-12-02T04:42:26Z",
+    "model_date": "0027-01-27",
+    "model_date_observed_at": "2026-12-02T01:40:21Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18771,9 +19011,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:45:09Z",
-    "model_date": "0026-12-28",
-    "model_date_observed_at": "2026-12-02T01:38:59Z",
+    "estimated_finish_at": "2026-12-02T04:44:51Z",
+    "model_date": "0027-01-08",
+    "model_date_observed_at": "2026-12-02T01:40:22Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18865,9 +19105,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:03:20Z",
-    "model_date": "0654-06-24",
-    "model_date_observed_at": "2026-12-02T01:39:01Z",
+    "estimated_finish_at": "2026-12-07T13:12:11Z",
+    "model_date": "0654-07-12",
+    "model_date_observed_at": "2026-12-02T01:40:22Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19607,9 +19847,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:17:56Z",
-    "model_date": "0047-10-20",
-    "model_date_observed_at": "2026-12-02T01:39:01Z",
+    "estimated_finish_at": "2026-12-09T05:26:00Z",
+    "model_date": "0047-11-04",
+    "model_date_observed_at": "2026-12-02T01:40:23Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -47327,9 +47567,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:32:09Z",
-    "model_date": "2003-07-03",
-    "model_date_observed_at": "2026-12-02T01:39:11Z",
+    "estimated_finish_at": "2026-12-03T08:31:07Z",
+    "model_date": "2003-07-11",
+    "model_date_observed_at": "2026-12-02T01:41:09Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -47371,9 +47611,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:47:35Z",
-    "model_date": "2013-03-06",
-    "model_date_observed_at": "2026-12-02T01:39:16Z",
+    "estimated_finish_at": "2026-12-02T17:47:02Z",
+    "model_date": "2013-03-14",
+    "model_date_observed_at": "2026-12-02T01:41:13Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},

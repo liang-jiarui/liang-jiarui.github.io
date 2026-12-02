@@ -49,7 +49,7 @@ a { color: var(--teal); text-underline-offset: .18em; }
 [hidden] { display: none !important; }
 h1, h2, h3, p, dl { margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.mono, code, kbd, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+code, kbd, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 
 .masthead {
   flex: none;
@@ -92,7 +92,7 @@ main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: colu
 }
 .report-link:hover, .report-link:focus-visible { background: #e3eff6; }
 .figure-reports summary { display: flex; list-style: none; }
-.figure-reports summary::-webkit-details-marker, .dataset-overview-head::-webkit-details-marker { display: none; }
+.figure-reports summary::-webkit-details-marker { display: none; }
 .figure-reports .report-list {
   position: absolute;
   z-index: 5;
@@ -123,15 +123,11 @@ main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: colu
   background: #fff;
   box-shadow: var(--shadow);
 }
-.catalog-filters { display: flex; flex: none; min-height: 0; }
-.filter-stack { width: 12rem; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: #fbfcf8; overflow: auto; }
 .filter-toggle { display: none; }
 .tree { width: 11.75rem; flex: none; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: #fbfcf8; }
-.filter-stack > .tree { width: auto; border-right: 0; }
-.filter-stack > .tree + .tree { border-top: 1px solid var(--line); }
 .treehead { padding: .75rem .75rem .3125rem; color: var(--muted); font-size: .8125rem; font-weight: 700; letter-spacing: .02em; }
 .filter-options { display: grid; align-content: start; gap: .25rem; min-height: 0; overflow: auto; padding: .125rem .5rem .625rem; }
-.tree button {
+:is(.tree, .column-options) button {
   display: flex;
   align-items: center;
   gap: .375rem;
@@ -146,12 +142,12 @@ main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: colu
   line-height: 1.35;
 }
 .tree button[data-group] { background: var(--group-tint); border-inline-start-color: var(--group-accent); }
-.tree button:hover { background: var(--hover); }
-.tree button:focus-visible { outline-offset: -2px; }
-.tree button[aria-pressed="true"] { background: color-mix(in srgb, var(--group-accent) 15%, #fff); border-inline-start-color: var(--group-accent); font-weight: 700; }
+:is(.tree, .column-options) button:hover { background: var(--hover); }
+:is(.tree, .column-options) button:focus-visible { outline-offset: -2px; }
+:is(.tree, .column-options) button[aria-pressed="true"] { background: color-mix(in srgb, var(--group-accent) 15%, #fff); border-inline-start-color: var(--group-accent); font-weight: 700; }
 .filter-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .filter-count, .group-count { flex: none; color: var(--muted); font-size: .75rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-.tree button.is-empty:not([aria-pressed="true"]) { color: var(--muted); background: transparent; border-inline-start-color: var(--line); }
+:is(.tree, .column-options) button.is-empty:not([aria-pressed="true"]) { color: var(--muted); background: transparent; }
 .sheet { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .toolbar { flex: none; display: grid; gap: .4375rem; padding: .625rem .75rem .5rem; border-bottom: 1px solid var(--line); background: #fff; }
 .bar { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem .75rem; }
@@ -163,34 +159,72 @@ kbd { padding: 0 .25rem; border: 1px solid var(--line); border-bottom-width: 2px
 .ghost, .mini { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: .375rem .625rem; font-size: .875rem; }
 .ghost:hover, .mini:hover { background: var(--selected); }
 .ghost:disabled { opacity: .55; cursor: default; }
+#catalog-workspace .bar .search { flex: 0 1 23rem; }
+#catalog-workspace .resultbar { margin-inline-start: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: .375rem; }
 .chip { border: 1px solid var(--line); border-radius: 999px; background: var(--head); padding: .125rem .5rem; font-size: .875rem; }
 .chip:hover { background: var(--selected); }
 .resultbar { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .tablewrap { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
 .tablewrap:focus-visible { outline-offset: -3px; }
-.tablewrap, .filter-options, .filter-stack, .analysis-scroller, .analysis-index, .analysis-variable-index {
+.tablewrap, .filter-options, .column-options, .analysis-scroller, .analysis-index, .analysis-variable-index {
   scrollbar-width: thin;
   scrollbar-color: #b9cbbf transparent;
 }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .875rem; }
 th, td { padding: .4375rem .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; text-align: left; }
 thead th { position: sticky; top: 0; z-index: 1; background: var(--head); color: var(--muted); }
-#catalog-table { table-layout: fixed; overflow-wrap: anywhere; }
-#catalog-table > thead th { font-size: .8125rem; letter-spacing: .02em; }
-#column-title { width: 40%; }
-#column-preview { width: 10.5rem; }
-#column-context { width: 8.25rem; }
-.record-group-heading th { padding: .375rem .75rem; border-inline-start: 3px solid var(--group-accent); background: var(--group-tint); color: var(--group-accent); }
-.group-title { display: flex; align-items: baseline; gap: .5rem; }
+#catalog-table { table-layout: fixed; min-width: 43rem; overflow-wrap: anywhere; }
+#catalog-workspace[data-view="tasks"] #catalog-table { min-width: 28rem; }
+#catalog-table > thead th { font-size: .875rem; }
+.column-variables { width: 25%; }
+.column-region { width: 15%; }
+.column-type { width: 14%; }
+.column-years { width: 7rem; }
+.column-charts { width: 7.25rem; }
+.column-task-type { width: 23%; }
+.column-inputs { width: 38%; }
+.column-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: 0;
+  line-height: inherit;
+  border: 0;
+  background: transparent;
+  font-weight: inherit;
+}
+.column-filter::after {
+  content: "";
+  width: .65rem;
+  height: .65rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 63% 51%, 63% 100%, 37% 81%, 37% 51%);
+}
+.column-filter:is(:hover, [aria-expanded="true"], .is-filtered) { color: var(--teal); }
+.column-filter.is-filtered::after { background: #15805d; }
+.column-options {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(15rem, calc(100vw - 1rem));
+  max-height: min(22rem, 55dvh);
+  padding: .3125rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
 .record-row:nth-of-type(odd) { background: var(--zebra); }
 .record-row:hover, .record-row:focus-within { background: var(--hover); }
 .record-row.is-expanded { background: var(--selected); }
-.record-row td .title { font-weight: 650; text-decoration: none; }
-.record-row td .title:hover { text-decoration: underline; }
-.record-row .mono, .record-row .dataset-kind { display: block; color: var(--muted); font-size: .8125rem; }
-.record-row .report-link { margin-top: .25rem; padding-block: .125rem; font-size: .8125rem; }
-.dataset-no-chart { color: var(--muted); font-size: .8125rem; }
+.record-row .title { font-weight: 650; text-decoration: none; }
+.record-row .title:hover { text-decoration: underline; }
+.record-row .column-type, .record-row .column-years { color: var(--muted); }
+.record-row .column-years { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.catalog-charts { display: flex; align-items: center; gap: .45rem; }
 .pill { display: inline-block; border-radius: 999px; background: #e5f2e8; color: #1d6b45; padding: .0625rem .5rem; font-size: .875rem; }
 .pill.secondary { background: #e7eef6; color: #2c5278; }
 .empty { padding: 3rem 1rem; text-align: center; color: var(--muted); }
@@ -214,27 +248,9 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
 .share { display: flex; align-items: center; flex-wrap: wrap; gap: .625rem; margin-top: 1.125rem; font-size: .875rem; }
 #toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); max-width: calc(100% - 2rem); border-radius: 8px; background: var(--ink); color: #fff; padding: .5rem .75rem; font-size: .875rem; }
 
-#dataset-overview { border-bottom: 1px solid var(--line); background: #fbfcf9; }
-.dataset-overview-head { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; padding: .5rem .75rem; list-style: none; }
-.dataset-overview-head:hover { background: var(--hover); }
-.dataset-overview-head:focus-visible { outline-offset: -2px; }
-.dataset-overview-heading { display: flex; align-items: baseline; gap: .5rem; font-size: .875rem; font-weight: 700; }
-.dataset-overview-heading::before { content: "+"; width: .75rem; color: var(--teal); }
-#dataset-overview[open] .dataset-overview-heading::before { content: "−"; }
-.dataset-overview-summary { color: var(--muted); font-size: .8125rem; }
-.dataset-overview-bars { list-style: none; padding: 0 .75rem .625rem; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); gap: .375rem .75rem; }
-.dataset-overview-item { min-width: 0; }
-.dataset-overview-bar { border: 0; border-radius: 5px; padding: .1875rem .25rem; background: transparent; width: 100%; text-align: left; }
-.dataset-overview-bar:hover, .dataset-overview-bar[aria-pressed="true"] { background: var(--group-tint); }
-.dataset-overview-label { display: flex; gap: .25rem; justify-content: space-between; font-size: .8125rem; }
-.dataset-overview-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.dataset-overview-track { display: block; position: relative; margin-top: .1875rem; height: .3125rem; border-radius: 4px; background: #eaf0e9; overflow: hidden; }
-.dataset-overview-total, .dataset-overview-match { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
-.dataset-overview-total { background: color-mix(in srgb, var(--group-accent) 24%, #fff); }
-.dataset-overview-match { background: var(--group-accent); }
-.distribution-preview { display: grid; border: 1px solid var(--line); border-radius: 6px; padding: .1875rem .375rem; background: #fff; color: var(--teal); font-size: .8125rem; line-height: 1.25; text-align: left; width: 100%; }
+.distribution-preview { display: grid; align-content: center; width: 2.3rem; min-height: 1.7rem; border: 1px solid var(--line); border-radius: 6px; padding: .1875rem .25rem; background: #fff; color: var(--teal); font-size: .8125rem; }
 .distribution-preview:hover, .distribution-preview[aria-expanded="true"] { border-color: var(--focus); background: var(--head); }
-.distribution-bars { height: 1.375rem; display: flex; gap: 1px; align-items: end; margin: .1875rem 0; }
+.distribution-bars { height: .875rem; display: flex; gap: 1px; align-items: end; }
 .distribution-bars span { flex: 1; background: #44896e; }
 .dataset-figures { padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--head); color: var(--ink); }
 .dataset-figures-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .375rem 1rem; }
@@ -252,28 +268,28 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
   .filter-toggle { display: flex; align-items: center; justify-content: space-between; padding: .5rem .75rem; width: 100%; border: 0; border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--line); background: var(--head); color: var(--teal); text-align: left; font-size: .875rem; font-weight: 700; }
   .filter-toggle::after { content: "+"; }
   .filter-toggle[aria-expanded="true"]::after { content: "−"; }
-  .filter-toggle[aria-expanded="false"] + .catalog-filters { display: none; }
-  .catalog-filters, .filter-stack { flex-direction: column; width: auto; border: 0; }
   .tree { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
-  .filter-stack > .tree + .tree { border-top: 0; }
   .treehead { padding: .375rem .625rem .1875rem; }
   .filter-options { display: flex; gap: .3125rem; padding: .125rem .625rem .5rem; }
   .tree button { width: auto; flex: none; white-space: nowrap; border: 1px solid var(--line); padding: .375rem .5rem; }
   .tree button[aria-pressed="true"] { border-color: var(--group-accent); }
-  .tablewrap { overflow: visible; }
+  .tablewrap { min-width: 0; }
   kbd { display: none; }
 }
 @media (max-width: 600px) {
   .masthead { padding-inline: .875rem; }
   .tabs a, .gallery-actions > a { padding-inline: .5rem; }
   .bar .search { order: 1; flex-basis: 100%; }
+  #catalog-workspace .bar .search { order: 0; flex: 1 0 100%; }
   .bar h1 { flex: 1; }
-  #column-title { width: auto; }
-  #column-preview { width: 8rem; }
-  #column-context, #catalog-table .input-count, #catalog-workspace[data-view="datasets"] :is(#column-summary, .dataset-coverage-cell) { display: none; }
-  #catalog-workspace[data-view="tasks"] #column-title { width: 47%; }
   th, td { padding-inline: .5rem; }
-  .dataset-overview-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
+  #catalog-table .column-name { position: sticky; inset-inline-start: 0; box-shadow: 1px 0 var(--line); }
+  #catalog-table thead .column-name { z-index: 2; }
+  #catalog-table .record-row { background: #fff; }
+  #catalog-table .record-row:nth-of-type(odd) { background: var(--zebra); }
+  #catalog-table .record-row:is(:hover, :focus-within) { background: var(--hover); }
+  #catalog-table .record-row.is-expanded { background: var(--selected); }
+  #catalog-table tbody .column-name { background: inherit; z-index: 1; }
   dialog { padding: 1rem; }
   .meta { grid-template-columns: 1fr; }
 }
@@ -382,8 +398,8 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
 <main>
   <div class="viewbar">
     <nav class="tabs" aria-label="Gallery views">
-      <a href="?view=analysis" id="analysis-tab">Analysis <span id="analysis-total" class="count"></span></a>
       <a href="?view=datasets" id="datasets-tab">Datasets <span id="datasets-total" class="count"></span></a>
+      <a href="?view=analysis" id="analysis-tab">Analysis <span id="analysis-total" class="count"></span></a>
       <a href="?view=tasks" id="tasks-tab">Tasks <span id="tasks-total" class="count"></span></a>
     </nav>
     <nav class="gallery-actions" aria-label="Gallery resources">
@@ -396,55 +412,30 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
     </nav>
   </div>
   <div class="workspace" id="catalog-workspace">
-    <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters"><span>Filters <span id="catalog-filter-count"></span></span></button>
-    <div class="catalog-filters" id="catalog-filters">
-      <aside class="tree" aria-labelledby="category-heading">
-        <h2 id="category-heading" class="treehead">By topic</h2>
-        <div id="categories" class="filter-options"></div>
-      </aside>
-      <div class="filter-stack">
-        <aside class="tree" aria-labelledby="kind-heading">
-          <h2 id="kind-heading" class="treehead">By data type</h2>
-          <div id="kinds" class="filter-options"></div>
-        </aside>
-        <aside class="tree" id="storage-group" aria-labelledby="storage-heading">
-          <h2 id="storage-heading" class="treehead">By access</h2>
-          <div id="storages" class="filter-options"></div>
-        </aside>
-      </div>
-    </div>
-    <section class="sheet" aria-labelledby="view-title">
+    <section class="sheet" aria-labelledby="table-caption">
       <div class="toolbar">
         <div class="bar">
-          <h1 id="view-title">Dataset catalog</h1>
-          <label class="search"><span class="sr">Search the catalog</span><input id="query" type="search" autocomplete="off" placeholder="Search by name, ID, or source"><kbd aria-hidden="true">/</kbd></label>
-          <button class="ghost" id="reset" type="button">Clear filters</button>
+          <label class="search"><span class="sr">Search the catalog</span><input id="query" type="search" autocomplete="off" placeholder="O3, PM2.5, China"><kbd aria-hidden="true">/</kbd></label>
+          <button class="ghost" id="reset" type="button" hidden>Clear</button>
+          <p class="resultbar" id="result-count" aria-live="polite"></p>
         </div>
         <div class="chips" id="chips" aria-label="Active filters" hidden></div>
-        <p class="resultbar" id="result-count" aria-live="polite"></p>
       </div>
       <div id="tablewrap" class="tablewrap" tabindex="0" role="region" aria-label="Catalog results">
-        <details id="dataset-overview"></details>
         <table id="catalog-table">
           <caption class="sr" id="table-caption">Datasets</caption>
-          <thead>
-            <tr>
-              <th scope="col" id="column-title">Dataset</th>
-              <th scope="col" id="column-preview">Chart preview</th>
-              <th scope="col" id="column-summary">Coverage</th>
-              <th scope="col" id="column-context" hidden>Input datasets</th>
-            </tr>
-          </thead>
+          <thead><tr id="catalog-head"></tr></thead>
         </table>
       </div>
+      <div id="column-options" class="column-options" popover></div>
     </section>
   </div>
   <section class="analysis-panel" id="analysis-panel" aria-labelledby="analysis-title" hidden>
     <div class="analysis-navigation">
       <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="analysis-filters"><span>Filters <span id="analysis-filter-count"></span></span></button>
       <aside class="tree analysis-filters" id="analysis-filters" aria-label="Analysis filters">
-        <h2 class="treehead">By topic</h2><div id="analysis-categories" class="filter-options"></div>
-        <h2 class="treehead">By data type</h2><div id="analysis-kinds" class="filter-options"></div>
+        <h2 class="treehead">Topic</h2><div id="analysis-categories" class="filter-options"></div>
+        <h2 class="treehead">Type</h2><div id="analysis-kinds" class="filter-options"></div>
       </aside>
       <aside class="analysis-sidebar" aria-labelledby="analysis-index-title">
         <h2 class="analysis-index-title" id="analysis-index-title">Datasets</h2>
@@ -2381,14 +2372,45 @@ const byId = id => document.getElementById(id);
 const detail = byId("detail");
 const query = byId("query");
 const catalogTable = byId("catalog-table");
-const datasetOverview = byId("dataset-overview");
+const columnOptions = byId("column-options");
 const analysisData = JSON.parse(byId("analysis-data").textContent);
 const analysis = analysisData.profiles;
 const profilesByDataset = new Map(analysis.map(profile => [profile.dataset_id, profile]));
 const analysisSearch = byId("analysis-search");
 const views = {
-  datasets: {title: "Dataset catalog", item: "Dataset", index: new Map(data.datasets.map(row => [row.id, row]))},
-  tasks: {title: "Evaluation tasks", item: "Task", index: new Map(data.tasks.map(row => [row.id, row]))},
+  datasets: {
+    title: "Datasets",
+    index: new Map(data.datasets.map(row => [row.id, row])),
+    fields: ["variable", "region", "kind", "category", "storage"],
+    columns: [
+      ["Dataset", "name"], ["Variable", "variables", "variable"], ["Region", "region", "region"],
+      ["Type", "type", "kind"], ["Years", "years"], ["Charts", "charts"],
+    ],
+  },
+  tasks: {
+    title: "Tasks",
+    index: new Map(data.tasks.map(row => [row.id, row])),
+    fields: ["category", "input"],
+    columns: [["Task", "name"], ["Type", "task-type", "category"], ["Inputs", "inputs", "input"]],
+  },
+};
+const shortTypes = {
+  "Station observations": "Station",
+  "Satellite retrievals": "Satellite",
+  "Observation-derived products": "Derived",
+  "Model–observation matchups": "Matchup",
+  "Budget and model estimates": "Estimate",
+  "Model inputs": "Model input",
+  "Flux inversions": "Inversion",
+  "Reference data": "Reference",
+  "Field study compilations": "Field study",
+  "Observation processing": "Processing",
+  "Model validation": "Validation",
+  "Cross-hub tasks": "Cross-hub",
+  "Meteorology and soundings": "Weather",
+  "Climate and greenhouse gases": "Climate",
+  "Carbon budgets and inversions": "Carbon",
+  "Cropland nitrogen fluxes": "Cropland N",
 };
 const tasksByDataset = new Map();
 for (const task of data.tasks) {
@@ -2403,6 +2425,10 @@ function element(tag, value, className) {
   if (value != null) node.textContent = value;
   if (className) node.className = className;
   return node;
+}
+
+function shortTitle(row) {
+  return row.listing?.label || row.label || row.title;
 }
 
 function externalLink(label, url) {
@@ -2444,15 +2470,13 @@ function getState() {
   const params = new URLSearchParams(location.search);
   const dataset = params.get("dataset");
   const task = params.get("task");
-  if (!dataset && !task && (params.get("view") === "analysis" || !params.size)) {
+  if (!dataset && !task && params.get("view") === "analysis") {
     return {view: "analysis", profile: params.get("profile"), variable: params.get("variable"), q: params.get("q") || "",
       category: params.get("category") || "", kind: params.get("kind") || ""};
   }
   const view = task || (!dataset && params.get("view") === "tasks") ? "tasks" : "datasets";
-  return {view, open: task || dataset || "", q: params.get("q") || "", category: params.get("category") || "",
-    kind: view === "datasets" ? params.get("kind") || "" : "",
-    storage: view === "datasets" ? params.get("storage") || "" : "",
-    input: view === "tasks" ? params.get("input") || "" : ""};
+  const filters = Object.fromEntries(views[view].fields.map(field => [field, params.get(field) || ""]));
+  return {view, open: task || dataset || "", q: params.get("q") || "", ...filters};
 }
 
 function stateUrl(state) {
@@ -2469,7 +2493,7 @@ function stateUrl(state) {
   }
   if (state.open) url.searchParams.set(state.view === "tasks" ? "task" : "dataset", state.open);
   else url.searchParams.set("view", state.view);
-  for (const field of ["category", "kind", "storage", "input", "q"]) {
+  for (const field of [...views[state.view].fields, "q"]) {
     if (state[field]) url.searchParams.set(field, state[field]);
   }
   return url;
@@ -2554,7 +2578,6 @@ const analysisIndex = byId("analysis-index");
 const analysisVariableIndex = byId("analysis-variable-index");
 const analysisNavigation = analysisIndex.closest(".analysis-navigation");
 const desktopLayout = window.matchMedia("(min-width: 901px)");
-datasetOverview.open = desktopLayout.matches;
 let analysisEntries = [];
 let activeAnalysisEntry;
 let activeAnalysisVariable;
@@ -2695,7 +2718,8 @@ function renderAnalysis() {
       const dataset = views.datasets.index.get(profile.dataset_id);
       const kind = dataset.kind;
       const context = normalize([profile.title, profile.dataset_id, dataset.category, dataset.title,
-        kind, dataset.description, dataset.figure_report?.label].join(" "));
+        kind, dataset.description, dataset.figure_report?.label, shortTitle(dataset),
+        dataset.listing?.region, ...(dataset.listing?.variables || [])].join(" "));
       const variables = profile.variables.filter(v => {
         const text = context + " " + normalize([v.name, v.id].join(" "));
         return searchTerms.every(term => text.includes(term));
@@ -2716,7 +2740,8 @@ function renderAnalysis() {
       const head = element("header", null, "dataset-header");
       const heading = element("h2", profile.title);
       heading.tabIndex = -1;
-      head.append(element("p", kind + " · " + dataset.category, "dataset-category"), heading, element("p", profile.coverage, "dataset-coverage"));
+      head.append(element("p", filterLabel("kind", kind) + " · " + filterLabel("category", dataset.category), "dataset-category"),
+        heading, element("p", profile.coverage, "dataset-coverage"));
       if (profile.source_note) head.append(element("p", profile.source_note, "dataset-source"));
       if (dataset?.reference_state) head.append(element("p", dataset.reference_state, "dataset-source"));
       const actions = element("div", null, "dataset-actions");
@@ -2725,7 +2750,8 @@ function renderAnalysis() {
       head.append(actions);
       const subsections = variables.map(variable => ({variable, section: variableSection(profile, variable)}));
       section.append(head, ...subsections.map(item => item.section));
-      const link = analysisIndexLink(profile.title, profile.id, section);
+      const link = analysisIndexLink(shortTitle(dataset), profile.id, section);
+      link.title = profile.title;
       if (!groups.has(kind)) groups.set(kind, []);
       groups.get(kind).push({id: profile.id, title: profile.title, link, section, variables: subsections});
       count += variables.length;
@@ -2735,7 +2761,7 @@ function renderAnalysis() {
       const group = element("div", null, "analysis-index-group");
       group.dataset.group = kind;
       const title = element("p", null, "analysis-index-category");
-      title.append(element("span", kind), element("span", entries.length, "group-count"));
+      title.append(element("span", filterLabel("kind", kind)), element("span", entries.length, "group-count"));
       group.append(title, ...entries.map(entry => entry.link));
       indexGroups.push(group);
     }
@@ -2796,17 +2822,20 @@ byId("reset-analysis").addEventListener("click", () => {
   analysisSearch.focus({preventScroll: true});
 });
 
-function filterPanel(field) {
-  if (state.view === "analysis") return byId(field === "category" ? "analysis-categories" : "analysis-kinds");
-  return byId({category:"categories", kind:"kinds", input:"kinds", storage:"storages"}[field]);
+function analysisFilter(field) {
+  return byId(field === "category" ? "analysis-categories" : "analysis-kinds");
 }
 
 function filterValues(row, field) {
-  return field === "input" ? row.datasets : [row[field]];
+  if (field === "input") return row.datasets;
+  if (field === "variable") return row.listing?.variables || [];
+  if (field === "region") return [row.listing?.region];
+  return [row[field]];
 }
 
 function filterLabel(field, value) {
-  return field === "input" ? views.datasets.index.get(value)?.title || value : value;
+  if (field === "input" && views.datasets.index.has(value)) return shortTitle(views.datasets.index.get(value));
+  return field === "category" || field === "kind" ? shortTypes[value] || value : value;
 }
 
 function passesFilters(row, fields, omit) {
@@ -2814,20 +2843,26 @@ function passesFilters(row, fields, omit) {
 }
 
 function refine(field, value) {
-  const panel = filterPanel(field);
+  const inAnalysis = state.view === "analysis";
+  const panel = inAnalysis ? analysisFilter(field) : columnOptions;
   const focusFilter = panel.contains(document.activeElement);
-  const focusReset = byId("chips").contains(document.activeElement);
+  const focusChip = byId("chips").contains(document.activeElement);
+  if (!inAnalysis) columnOptions.hidePopover();
   navigate({...state, [field]: value, open: "", profile: "", variable: ""});
-  if (focusFilter) panel.querySelector('[aria-pressed="true"]')?.focus({preventScroll: true});
-  if (focusReset) (byId("reset").disabled ? query : byId("reset")).focus({preventScroll: true});
+  if (focusFilter) {
+    const target = inAnalysis ? panel.querySelector('[aria-pressed="true"]') :
+      catalogTable.querySelector(`[data-filter="${field}"]`);
+    (target || query).focus({preventScroll: true});
+  }
+  if (focusChip) (byId("reset").hidden ? query : byId("reset")).focus({preventScroll: true});
 }
 
 function renderFilterGroups(fields, rows, searched) {
   for (const field of fields) {
-    filterGroup(filterPanel(field), field, rows, searched.filter(row => passesFilters(row, fields, field)));
+    filterGroup(analysisFilter(field), field, rows, searched.filter(row => passesFilters(row, fields, field)));
   }
   const active = fields.filter(field => state[field]).length;
-  byId(state.view === "analysis" ? "analysis-filter-count" : "catalog-filter-count").textContent = active ? `(${active})` : "";
+  byId("analysis-filter-count").textContent = active ? `(${active})` : "";
 }
 
 function filterGroup(container, field, allRows, matches) {
@@ -2835,7 +2870,8 @@ function filterGroup(container, field, allRows, matches) {
   for (const row of matches) {
     for (const value of filterValues(row, field)) if (value) counts.set(value, (counts.get(value) || 0) + 1);
   }
-  const options = [["", matches.length], ...counts];
+  const sorted = [...counts].sort(([a], [b]) => filterLabel(field, a).localeCompare(filterLabel(field, b), "en", {numeric: true}));
+  const options = [["", matches.length], ...sorted];
   container.replaceChildren(...options.map(([value, count]) => {
     const option = element("button");
     option.type = "button";
@@ -2849,10 +2885,55 @@ function filterGroup(container, field, allRows, matches) {
   }));
 }
 
+let columnAnchor;
+columnOptions.addEventListener("beforetoggle", event => {
+  if (event.newState !== "closed") return;
+  columnAnchor?.setAttribute("aria-expanded", "false");
+  columnAnchor = null;
+});
+
+function renderCatalogHead(view, rows, searched) {
+  columnOptions.hidePopover();
+  const headers = view.columns.map(([label, name, field]) => {
+    const cell = element("th", field ? null : label, "column-" + name);
+    cell.scope = "col";
+    if (!field) return cell;
+    const button = element("button", label, "column-filter");
+    button.type = "button";
+    button.dataset.filter = field;
+    button.classList.toggle("is-filtered", Boolean(state[field]));
+    button.setAttribute("aria-controls", columnOptions.id);
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Filter by " + label.toLowerCase());
+    button.addEventListener("click", () => {
+      if (columnAnchor === button) {
+        columnOptions.hidePopover();
+        return;
+      }
+      columnAnchor?.setAttribute("aria-expanded", "false");
+      columnAnchor = button;
+      filterGroup(columnOptions, field, rows, searched.filter(row => passesFilters(row, view.fields, field)));
+      columnOptions.setAttribute("aria-label", "Filter by " + label.toLowerCase());
+      const rect = button.getBoundingClientRect();
+      columnOptions.style.top = rect.bottom + 4 + "px";
+      if (!columnOptions.matches(":popover-open")) columnOptions.showPopover();
+      columnOptions.style.left = Math.max(8, Math.min(rect.left, innerWidth - columnOptions.offsetWidth - 8)) + "px";
+      if (rect.bottom + 4 + columnOptions.offsetHeight > innerHeight && rect.top > columnOptions.offsetHeight) {
+        columnOptions.style.top = rect.top - columnOptions.offsetHeight - 4 + "px";
+      }
+      button.setAttribute("aria-expanded", "true");
+      columnOptions.querySelector('[aria-pressed="true"]')?.focus({preventScroll: true});
+    });
+    cell.append(button);
+    return cell;
+  });
+  byId("catalog-head").replaceChildren(...headers);
+}
+
 function renderChips() {
   const chips = byId("chips");
   chips.replaceChildren();
-  for (const field of ["category", "kind", "input", "storage"]) {
+  for (const field of views[state.view].fields) {
     if (!state[field]) continue;
     const label = filterLabel(field, state[field]);
     const chip = element("button", label + " ×", "chip");
@@ -2865,9 +2946,12 @@ function renderChips() {
 }
 
 function searchRows(rows) {
-  const tokens = normalize(state.q || "").trim().split(/\s+/).filter(Boolean);
+  const tokens = normalize(state.q || "").split(/[\s,，]+/).filter(Boolean);
   return rows.filter(row => {
-    const words = normalize([row.title, row.id, row.category, row.publisher, row.coverage, row.kind, row.storage, row.description, row.figure_report?.label, row.path, row.config, ...(row.datasets || []), ...(row.upstream_tasks || []).map(item => item.id)].join(" "));
+    const words = normalize([row.title, shortTitle(row), row.id, row.category, row.publisher, row.coverage,
+      row.kind, row.storage, row.description, row.figure_report?.label, row.path, row.config,
+      row.listing?.region, row.listing?.years, ...(row.listing?.variables || []), ...(row.datasets || []),
+      ...(row.upstream_tasks || []).map(item => item.id)].join(" "));
     return tokens.every(token => words.includes(token));
   });
 }

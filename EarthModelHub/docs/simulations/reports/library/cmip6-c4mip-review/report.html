@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMIP6 · C4MIP 结果与文献综述 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">MIP review</p><article><h1>CMIP6 · C4MIP 结果与文献综述</h1>
+<p>Coupled Climate Carbon Cycle MIP</p>
+<p>CO₂ 和增温各如何改变陆地及海洋碳储量？</p>
+<p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Fc4mip">在 Simulation Gallery 查看案例和参与模型</a></p>
+<h2>实验与比较口径</h2>
+<p><strong>推荐试验</strong>　1pctCO2、1pctCO2-bgc 与 piControl。</p>
+<p>四倍 CO₂ 时计算分库反馈 β 与 γ。先扣控制漂移，统一 PgC、ppm 和温差，并记录使用的反馈分解。</p>
+<h2>科学结果</h2>
+<h3>CO₂ 四倍时碳浓度反馈 β</h3>
+<p>文献用 11 个 CMIP6 ESM 的全耦合和生物地球化学耦合试验计算。陆地集合离散度明显大于海洋。</p>
+<p><img src="figures/beta.png" alt="CO₂ 四倍时碳浓度反馈 β" loading="lazy" /></p>
+<p>图 1 · 虚线为多模型均值。灰带为模型间均值 ± 1 个标准差。蓝点为 EMH 案例，若有误差条，其定义列在表中。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>来源类别</th>
+<th style="text-align:right">数值</th>
+<th style="text-align:right">下界–上界</th>
+<th>区间定义</th>
+<th>运行来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Land</td>
+<td>文献集合</td>
+<td style="text-align:right">0.97</td>
+<td style="text-align:right">0.57–1.37</td>
+<td>模型间均值 ± 1 个标准差</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>Ocean</td>
+<td>文献集合</td>
+<td style="text-align:right">0.79</td>
+<td style="text-align:right">0.72–0.86</td>
+<td>模型间均值 ± 1 个标准差</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe003_1pctCO2-feedback_box_0d_1750-1890">OSCAR v3.1 · land</a></td>
+<td>EMH</td>
+<td style="text-align:right">1.546</td>
+<td style="text-align:right">1.211–2.059</td>
+<td>OSCAR 4 个参数成员的最小值至最大值</td>
+<td>3be5ff36a32741b29b8a45ab4cc8965e</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe003_1pctCO2-feedback_box_0d_1750-1890">OSCAR v3.1 · ocean</a></td>
+<td>EMH</td>
+<td style="text-align:right">0.951</td>
+<td style="text-align:right">0.915–0.994</td>
+<td>OSCAR 4 个参数成员的最小值至最大值</td>
+<td>3be5ff36a32741b29b8a45ab4cc8965e</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://bg.copernicus.org/articles/17/4173/2020/">Arora 等（2020），摘要与表 2</a></p>
+<h3>CO₂ 四倍时碳气候反馈 γ</h3>
+<p>11 模型对 CO₂ 增长做同一类碳循环反馈分解。负反馈系数对应增温导致的碳储量减少。</p>
+<p><img src="figures/gamma.png" alt="CO₂ 四倍时碳气候反馈 γ" loading="lazy" /></p>
+<p>图 2 · 虚线为多模型均值。灰带为模型间均值 ± 1 个标准差。蓝点为 EMH 案例，若有误差条，其定义列在表中。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>来源类别</th>
+<th style="text-align:right">数值</th>
+<th style="text-align:right">下界–上界</th>
+<th>区间定义</th>
+<th>运行来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Land</td>
+<td>文献集合</td>
+<td style="text-align:right">-45.1</td>
+<td style="text-align:right">-95.7–5.5</td>
+<td>模型间均值 ± 1 个标准差</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>Ocean</td>
+<td>文献集合</td>
+<td style="text-align:right">-17.2</td>
+<td style="text-align:right">-22.2–-12.2</td>
+<td>模型间均值 ± 1 个标准差</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe003_1pctCO2-feedback_box_0d_1750-1890">OSCAR v3.1 · land</a></td>
+<td>EMH</td>
+<td style="text-align:right">-79.407</td>
+<td style="text-align:right">-98.359–-65.581</td>
+<td>OSCAR 4 个参数成员的最小值至最大值</td>
+<td>3be5ff36a32741b29b8a45ab4cc8965e</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe003_1pctCO2-feedback_box_0d_1750-1890">OSCAR v3.1 · ocean</a></td>
+<td>EMH</td>
+<td style="text-align:right">-37.407</td>
+<td style="text-align:right">-59.691–-26.289</td>
+<td>OSCAR 4 个参数成员的最小值至最大值</td>
+<td>3be5ff36a32741b29b8a45ab4cc8965e</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://bg.copernicus.org/articles/17/4173/2020/">Arora 等（2020），摘要与表 2</a></p>
+<h2>模型与案例覆盖</h2>
+<p>目录核对日期为 2026-12-02（北京时间）。</p>
+<p><img src="figures/coverage.png" alt="各资料来源的模型名单及登记案例数量" loading="lazy" /></p>
+<p>图 3 · 各来源按各自覆盖口径计数，名单可以重叠。Gallery 的两个条形统计的是案例数。</p>
+<ul>
+<li>
+<p><a href="https://pcmdi.llnl.gov/CMIP6/ArchiveStatistics/esgf_data_holdings/C4MIP/">Models with published ESGF output (PCMDI)</a> 共 20 个模型。</p>
+</li>
+<li>
+<p><a href="https://airtable.com/appYNLuWqAgzLbhSq/shrxlyZ2IeTGEil9Z">Additional submissions listed by WCRP</a> 共 1 个模型。</p>
+</li>
+<li>
+<p><a href="https://airtable.com/appYNLuWqAgzLbhSq/shrxlyZ2IeTGEil9Z">Additional declared model participation</a> 共 5 个模型。</p>
+</li>
+</ul>
+<p>案例状态 · 已有完成记录 6 · 配置或待核验 2</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>试验</th>
+<th>Gallery 状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip6_c4mip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2-bgc&amp;model=e3sm">c6_ne4_c4mip_1pctco2-bgc</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>E3SM_v3_0_2</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40cmip6_c4mip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2-rad&amp;model=e3sm">c6_ne4_c4mip_1pctco2-rad</a></td>
+<td>配置或待核验</td>
+</tr>
+<tr>
+<td>oscar_v3.1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe009_paper-1pctCO2-bgc_box_0d_1850-2100&amp;model=oscar">paper_1pctCO2-bgc</a></td>
+<td>已有完成记录</td>
+</tr>
+<tr>
+<td>oscar_v3.1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe011_paper-1pctCO2-rad_box_0d_1850-2100&amp;model=oscar">paper_1pctCO2-rad</a></td>
+<td>已有完成记录</td>
+</tr>
+<tr>
+<td>oscar_v3.1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe022_paper-hist-bgc_box_0d_1850-2014&amp;model=oscar">paper_hist-bgc</a></td>
+<td>已有完成记录</td>
+</tr>
+<tr>
+<td>oscar_v3.1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe088_paper-ssp534-over-bgc_box_0d_2014-2100&amp;model=oscar">paper_ssp534-over-bgc</a></td>
+<td>已有完成记录</td>
+</tr>
+<tr>
+<td>oscar_v3.1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe090_paper-ssp585-bgc_box_0d_2014-2100&amp;model=oscar">paper_ssp585-bgc</a></td>
+<td>已有完成记录</td>
+</tr>
+<tr>
+<td>oscar_v3.1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40quilcaille_2023_oscar_cmip6%2Foscar%2Foscar_v3.1%2Fe105_paper-esm-ssp585_box_0d_2014-2100&amp;model=oscar">paper_esm-ssp585</a></td>
+<td>已有完成记录</td>
+</tr>
+</tbody>
+</table>
+<h2>来源与后续对照</h2>
+<ul>
+<li><a href="https://doi.org/10.5194/gmd-9-2853-2016">CMIP6 protocol paper</a></li>
+<li><a href="https://airtable.com/appYNLuWqAgzLbhSq/shrxlyZ2IeTGEil9Z">WCRP CMIP6 activity registry</a></li>
+</ul>
+<p><a href="tables/diagnostics.csv">下载诊断数据表与录入列定义</a>。新增结果时提供试验及对照、共同分析时段、单位、成员、Gallery 案例 ID、产物校验信息与误差定义。按相同指标和计算口径加入对照图。</p>
+</article></main></body></html>

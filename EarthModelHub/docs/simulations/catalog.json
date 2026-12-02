@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:07:41Z",
-    "model_date": "0676-05-09",
-    "model_date_observed_at": "2026-12-02T11:05:45Z",
+    "estimated_finish_at": "2026-12-07T14:34:47Z",
+    "model_date": "0676-07-17",
+    "model_date_observed_at": "2026-12-02T11:10:52Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T01:52:57Z",
-    "model_date": "0064-11-07",
-    "model_date_observed_at": "2026-12-02T11:05:46Z",
+    "estimated_finish_at": "2026-12-09T01:52:55Z",
+    "model_date": "0065-01-04",
+    "model_date_observed_at": "2026-12-02T11:10:50Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -36028,6 +36028,275 @@
     "result_paths": {
       "case_configs": [
         "EarthModelHub/config/tasks/work/gc_legacy/geoschem/gc_12_3_0/nested__base__merra2_05x0625_tropchem_as"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20230701",
+    "task": "gcadj_modern_co_fire",
+    "name": "smoke_20230701",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2023 年 7 月 1 日 · GFED5.1NRT",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "7 月 1 日短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20230701"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_20230701"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20240701",
+    "task": "gcadj_modern_co_fire",
+    "name": "smoke_20240701",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2024 年 7 月 1 日 · GFED5.1NRT",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "7 月 1 日短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2024-07-01T00:00:00Z",
+      "end": "2024-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20240701"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_20240701"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20250701",
+    "task": "gcadj_modern_co_fire",
+    "name": "smoke_20250701",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2025 年 7 月 1 日 · GFED5.1NRT",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "7 月 1 日短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2025-07-01T00:00:00Z",
+      "end": "2025-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20250701"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_20250701"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20260701",
+    "task": "gcadj_modern_co_fire",
+    "name": "smoke_20260701",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2026 年 7 月 1 日 · GFED5.1NRT",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "7 月 1 日短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2026-07-01T00:00:00Z",
+      "end": "2026-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20260701"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_20260701"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_nofire",
+    "task": "gcadj_modern_co_fire",
+    "name": "july_2023_nofire",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2023 年 7 月 · NoFIRE",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "2023 年 7 月整月对照",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_nofire",
+      "preview": "python -m src.simulations reproduce @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_nofire --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/july_2023_nofire"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_gfed4",
+    "task": "gcadj_modern_co_fire",
+    "name": "july_2023_gfed4",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2023 年 7 月 · GFED4（FCSD_HCO）",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "2023 年 7 月整月对照",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_gfed4",
+      "preview": "python -m src.simulations reproduce @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_gfed4 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/july_2023_gfed4"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_gfed5",
+    "task": "gcadj_modern_co_fire",
+    "name": "july_2023_gfed5",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "Tagged CO · 2023 年 7 月 · GFED5.1NRT",
+    "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。",
+    "compset": "tagged CO · MERRA-2 · prescribed CO sources and loss",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "2023 年 7 月整月对照",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:05:41Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_gfed5",
+      "preview": "python -m src.simulations reproduce @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/july_2023_gfed5 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/july_2023_gfed5"
       ]
     }
   },
@@ -62325,9 +62594,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:28:38Z",
-    "model_date": "2009-09-24",
-    "model_date_observed_at": "2026-12-02T11:06:29Z",
+    "estimated_finish_at": "2026-12-03T08:32:17Z",
+    "model_date": "2009-10-15",
+    "model_date_observed_at": "2026-12-02T11:11:44Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -62383,9 +62652,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:57:49Z",
-    "model_date": "2019-06-05",
-    "model_date_observed_at": "2026-12-02T11:06:32Z",
+    "estimated_finish_at": "2026-12-02T17:57:21Z",
+    "model_date": "2019-06-27",
+    "model_date_observed_at": "2026-12-02T11:11:56Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

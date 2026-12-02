@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:55:43Z",
+  "updated_at": "2026-12-02T02:05:30Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -47,6 +47,28 @@
       "description": "用作者原生 CEDS 模块逐月重网格并积分。2015 年陆源为 613.566419 Tg CO，论文 Table 1 为 613.85 Tg CO，相差 −0.0462%。"
     },
     {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6a_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6a · 仅对流 · 24 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6a_ceds_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-02T00:00:00Z",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6a_ceds_20150101",
+        "Benchmark experiments",
+        "Tagged CO · CEDS 全球陆源 · 仅对流",
+        "benchmark",
+        "benchmark_fig6a_ceds_20150101",
+        "completed",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅对流，24 小时末步第一层伴随与中心差分。"
+    },
+    {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
       "hub": "EMH",
       "type": "Simulation",
@@ -67,6 +89,94 @@
         "全球 4°×5°，47 层"
       ],
       "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第一层 CO 的伴随与中心差分梯度。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6c · 仅平流 · 24 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_ceds_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-02T00:00:00Z",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_ceds_20150101",
+        "Benchmark experiments",
+        "Tagged CO · CEDS 全球陆源 · 仅平流",
+        "benchmark",
+        "benchmark_fig6c_ceds_20150101",
+        "completed",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅平流，24 小时末步第一层伴随与中心差分。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6d_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6d · 对流与 PBL 混合 · 24 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6d_ceds_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-02T00:00:00Z",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6d_ceds_20150101",
+        "Benchmark experiments",
+        "Tagged CO · CEDS 全球陆源 · 对流与 PBL 混合",
+        "benchmark",
+        "benchmark_fig6d_ceds_20150101",
+        "completed",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，24 小时末步第一层伴随与中心差分。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6e · 对流与 PBL 混合 · 7 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6e_ceds_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-08T00:00:00Z",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101",
+        "Benchmark experiments",
+        "Tagged CO · CEDS 全球陆源 · 对流与 PBL 混合",
+        "benchmark",
+        "benchmark_fig6e_ceds_20150101",
+        "configuration_only",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，7 天末步第一层伴随与中心差分。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6f_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6f · 对流与 PBL 混合 · 1 个月",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6f_ceds_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-02-01T00:00:00Z",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6f_ceds_20150101",
+        "Benchmark experiments",
+        "Tagged CO · CEDS 全球陆源 · 对流与 PBL 混合",
+        "benchmark",
+        "benchmark_fig6f_ceds_20150101",
+        "configuration_only",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，1 个月末步第一层伴随与中心差分。"
     },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
@@ -32074,7 +32184,7 @@
         "Ocean biogeochemistry"
       ],
       "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
-      "content_hash": "eabe80fc44e49435570899d456362534495d2d461fb2331ed9d26d27a326f174"
+      "content_hash": "3053532934ee67aab52a9101f193c32fa356e903e669ac94f2e4ae245e2eaa7d"
     },
     {
       "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
@@ -32091,7 +32201,7 @@
         "Smoke tests"
       ],
       "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
-      "content_hash": "f36112835b48453ad9bf6107ab0eb14ac10927797425a8a0458b67dadfc2b00c"
+      "content_hash": "2f7eddb01cbf86fb12531eb4bb2707af01947e207d48fe15fee48484c13fb3cf"
     },
     {
       "id": "paper-replicates:paper reproduction:leach-2021-fair-v2",
@@ -32113,7 +32223,7 @@
         "The EMH report tracks figures redrawn from new FaIR outputs and the remaining ensemble constraints and figures. Open the EMH report for the comparisons and sup…"
       ],
       "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
-      "content_hash": "3f2ff61d5a9a971eceb6e0e4d380c39851328415d8976e94ea74fedd21bfd7a3"
+      "content_hash": "e4c749af197d4d5d8ef7d72defac278e8c2fe2b556232bfed56f8d23c4686b51"
     },
     {
       "id": "paper-replicates:paper reproduction:mahfouz-2025-acp",
@@ -32255,6 +32365,86 @@
     }
   ],
   "recent": [
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6a_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6a · 仅对流 · 24 小时",
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅对流，24 小时末步第一层伴随与中心差分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6a_ceds_20150101",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6c · 仅平流 · 24 小时",
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅平流，24 小时末步第一层伴随与中心差分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_ceds_20150101",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6d_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6d · 对流与 PBL 混合 · 24 小时",
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，24 小时末步第一层伴随与中心差分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6d_ceds_20150101",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6e · 对流与 PBL 混合 · 7 天",
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，7 天末步第一层伴随与中心差分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6e_ceds_20150101",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6f_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6f · 对流与 PBL 混合 · 1 个月",
+      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，1 个月末步第一层伴随与中心差分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6f_ceds_20150101",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "added"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:clow-2025-james",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
+      "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
+      "url": "paper-replicates/#clow-2025-james",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "updated"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Lawrence et al. 2019 · CLM5 land surface experiments",
+      "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
+      "url": "paper-replicates/#lawrence-2019-clm5",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "updated"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:leach-2021-fair-v2",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Leach et al. 2021 · FaIR v2 climate response",
+      "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
+      "url": "paper-replicates/#leach-2021-fair-v2",
+      "date": "2026-12-02T02:05:30Z",
+      "change": "updated"
+    },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n_hemco_offline/benchmark_ceds_no_20201101",
       "hub": "EMH",
@@ -32454,76 +32644,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_month",
       "date": "2026-12-02T01:32:29Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fig. 6a · 仅对流 · 24 h",
-      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_convection_24h",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fig. 6b · 仅边界层混合 · 24 h",
-      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_pbl_24h",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "MOPITT · 人为 CO 月度反演",
-      "description": "读取 Kalman 校正的月初 CO，以真实 MOPITT V7J 同化估计 2015 年人为 CO 排放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fmopitt_4dvar_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "MOPITT · 月初 CO 状态校正",
-      "description": "以 MOPITT V7J 和模式正演作逐小时顺序 Kalman 滤波，归档每月月初 CO 作为 4D-Var 初值。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fmopitt_kalman_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "OSSE-FullOBS",
-      "description": "在每个格点、每层、每个模式时间步同化真值 CO。 人为 CO 先验缩放为 0.5，真值为 1.0。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_fullobs_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:clow-2025-james",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
-      "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
-      "url": "paper-replicates/#clow-2025-james",
-      "date": "2026-12-01T01:11:13Z",
-      "change": "updated"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Lawrence et al. 2019 · CLM5 land surface experiments",
-      "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
-      "url": "paper-replicates/#lawrence-2019-clm5",
-      "date": "2026-12-01T01:11:13Z",
-      "change": "updated"
     },
     {
       "id": "obshub:analysis:gfed5_fireearth",
@@ -32773,16 +32893,6 @@
       "description": "Project workbook dated April 12, 2026. The chart shows model estimates of net biome production.",
       "url": "../ObservationHub/docs/observations/?dataset=ndep_csink_reference",
       "date": "2026-11-28T00:55:42Z",
-      "change": "updated"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:leach-2021-fair-v2",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Leach et al. 2021 · FaIR v2 climate response",
-      "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
-      "url": "paper-replicates/#leach-2021-fair-v2",
-      "date": "2026-11-27T06:22:18Z",
       "change": "updated"
     },
     {

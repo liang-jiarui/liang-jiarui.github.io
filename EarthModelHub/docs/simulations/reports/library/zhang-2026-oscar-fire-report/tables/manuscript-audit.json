@@ -18,57 +18,162 @@
         "table": 4,
         "metric": "burned_area",
         "reported_cells": 30,
-        "archive_available": 30,
-        "archive_matches": 7,
-        "replay_matches": 7
+        "sources": {
+          "zenodo_input": {
+            "available": 30,
+            "matches": 7
+          },
+          "gfed_reference": {
+            "available": 0,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 0,
+            "matches": 0
+          },
+          "emh_rerun": {
+            "available": 0,
+            "matches": 0
+          }
+        }
       },
       {
         "table": 4,
         "metric": "instantaneous",
         "reported_cells": 30,
-        "archive_available": 30,
-        "archive_matches": 30,
-        "replay_matches": 1
+        "sources": {
+          "zenodo_input": {
+            "available": 0,
+            "matches": 0
+          },
+          "gfed_reference": {
+            "available": 0,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 30,
+            "matches": 30
+          },
+          "emh_rerun": {
+            "available": 30,
+            "matches": 1
+          }
+        }
       },
       {
         "table": 4,
         "metric": "reference",
         "reported_cells": 30,
-        "archive_available": 0,
-        "archive_matches": 0,
-        "replay_matches": 0
+        "sources": {
+          "zenodo_input": {
+            "available": 0,
+            "matches": 0
+          },
+          "gfed_reference": {
+            "available": 30,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 0,
+            "matches": 0
+          },
+          "emh_rerun": {
+            "available": 0,
+            "matches": 0
+          }
+        }
       },
       {
         "table": 5,
         "metric": "cwd_legacy",
         "reported_cells": 30,
-        "archive_available": 30,
-        "archive_matches": 4,
-        "replay_matches": 0
+        "sources": {
+          "zenodo_input": {
+            "available": 0,
+            "matches": 0
+          },
+          "gfed_reference": {
+            "available": 0,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 30,
+            "matches": 4
+          },
+          "emh_rerun": {
+            "available": 30,
+            "matches": 0
+          }
+        }
       },
       {
         "table": 5,
         "metric": "cwd_production",
         "reported_cells": 30,
-        "archive_available": 30,
-        "archive_matches": 4,
-        "replay_matches": 0
+        "sources": {
+          "zenodo_input": {
+            "available": 0,
+            "matches": 0
+          },
+          "gfed_reference": {
+            "available": 0,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 30,
+            "matches": 4
+          },
+          "emh_rerun": {
+            "available": 30,
+            "matches": 0
+          }
+        }
       },
       {
         "table": 5,
         "metric": "pyc_legacy",
         "reported_cells": 30,
-        "archive_available": 30,
-        "archive_matches": 5,
-        "replay_matches": 7
+        "sources": {
+          "zenodo_input": {
+            "available": 0,
+            "matches": 0
+          },
+          "gfed_reference": {
+            "available": 0,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 30,
+            "matches": 5
+          },
+          "emh_rerun": {
+            "available": 30,
+            "matches": 7
+          }
+        }
       },
       {
         "table": 5,
         "metric": "pyc_production",
         "reported_cells": 30,
-        "archive_available": 30,
-        "archive_matches": 4,
-        "replay_matches": 4
+        "sources": {
+          "zenodo_input": {
+            "available": 0,
+            "matches": 0
+          },
+          "gfed_reference": {
+            "available": 0,
+            "matches": 0
+          },
+          "zenodo_output": {
+            "available": 30,
+            "matches": 4
+          },
+          "emh_rerun": {
+            "available": 30,
+            "matches": 4
+          }
+        }
       }
     ],
     "table5_global_minus_sum_of_regions_TgC_yr": {
@@ -82,6 +187,20 @@
       "GFED51_pyc_legacy_mean_TgC_yr": 0.4
     },
     "printed_model_standard_deviations": 150
+  },
+  "figure2": {
+    "GFED4.1s": {
+      "oscar_regions_per_model_source": 256,
+      "native_gfed_basis_regions": 14,
+      "mapped_carbon_fraction": 0.999999454865,
+      "zero_reference_regions": 17
+    },
+    "GFED5.1": {
+      "oscar_regions_per_model_source": 256,
+      "native_gfed_basis_regions": 14,
+      "mapped_carbon_fraction": 0.999997788722,
+      "zero_reference_regions": 16
+    }
   },
   "figures6_and_7": {
     "6": {
@@ -99,12 +218,14 @@
     "GFED4.1s": {
       "archive_above_all_public_members": 25,
       "total_region_biome_strata": 28,
+      "direct_input_diagnostic_max_abs_delta_TgC_yr": 0.0,
       "global_upper_bound_TgC_yr": 286.682373,
       "global_archived_mean_TgC_yr": 460.647091
     },
     "GFED5.1": {
       "archive_above_all_public_members": 26,
       "total_region_biome_strata": 28,
+      "direct_input_diagnostic_max_abs_delta_TgC_yr": 0.0,
       "global_upper_bound_TgC_yr": 314.050964,
       "global_archived_mean_TgC_yr": 758.819484
     }

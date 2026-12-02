@@ -141,9 +141,9 @@
 </tr>
 </tbody>
 </table>
-<p>每个散点面板包含 <strong>256 个 OSCAR 区域</strong>。横轴为 GFED 原始格点排放的分区多年平均，实心点的纵轴为 EMH 重跑，空心点为 Zenodo <code>Out.nc</code>。颜色取自 <code>For.nc</code> 的 <code>gfed_reg_code</code>，零值保留，内嵌图放大近零区间。(c) 展示 14 个原生 GFED 基区。两套强迫的全部 512 行散点坐标</p>
-<p>论文使用的格点映射未公开。右栏以 Natural Earth 的国界、州省及命名地理要素重建区域边界，按每个 GFED 格点内 8×8 子格中心的覆盖比例分配排放。直布罗陀和梵蒂冈使用矢量相交面积。两套强迫分配到这些区域的碳排放均超过原始 GFED 总量的 99.999%。区域与边界对应关系 · 格点排放覆盖率 · <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/">Natural Earth 边界</a></p>
-<p>按重建边界计算，EMH 重跑的 MAE 依次为 0.00227 和 0.00317 Pg C/年，Zenodo 原输出为 0.00191 和 0.00235 Pg C/年。论文图 2 印出的 MAE 为 0.002 和 0.005 Pg C/年。各组指标使用各自的区域映射，原图的逐点数值复现仍需作者使用的映射和参考序列。<a href="tables/figure-2-metrics.csv">论文、256 区域与 14 基区指标</a></p>
+<p>每个散点面板包含 <strong>256 个 OSCAR 区域</strong>。横轴为 GFED 原始格点排放的分区多年平均，实心点的纵轴为 EMH 重跑，空心点为 Zenodo <code>Out.nc</code>。颜色取自 <code>For.nc</code> 的 <code>gfed_reg_code</code>。内嵌图放大近零区间，坐标表保留零值和同坐标的区域。(c) 展示 14 个原生 GFED 基区。<a href="tables/figure-2-region-points.csv">两套强迫的全部 512 行散点坐标</a> · <a href="tables/oscar-region-instantaneous.csv">各区域模式值</a></p>
+<p>论文使用的格点映射未公开。右栏以 Natural Earth 的国界、州省及命名地理要素重建区域边界，按每个 GFED 格点内 8×8 子格中心的覆盖比例分配排放。直布罗陀和梵蒂冈使用矢量相交面积。两套强迫分配到这些区域的碳排放均超过原始 GFED 总量的 99.999%。<a href="tables/figure-2-crosswalk.csv">区域与边界对应关系</a> · <a href="tables/figure-2-coverage.csv">格点排放覆盖率</a> · <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/">Natural Earth 边界</a></p>
+<p>按同一套重建边界计算，EMH 重跑的 MAE 依次为 0.00227 和 0.00317 Pg C/年，Zenodo 原输出为 0.00191 和 0.00235 Pg C/年。论文图 2 印出的 MAE 为 0.002 和 0.005 Pg C/年。原图的逐点数值复现仍需作者使用的映射和参考序列。<a href="tables/figure-2-metrics.csv">论文、256 区域与 14 基区指标</a></p>
 <h3>图 3　非森林瞬时排放与烧毁面积</h3>
 <table>
 <thead>

@@ -25,12 +25,153 @@
 <p><strong>推荐试验</strong>　amip-p4K/amip-m4K 与 amip，辐射和湍流专项分支。</p>
 <p>使用同一云辐射核和温差归一方式，比较长波、短波及各云高度分量。</p>
 <h2>科学结果</h2>
-<p>目前整理到试验设计及数据来源。这个报告的诊断口径下，尚缺可绘制的数值或时间序列。</p>
+<h3>均匀加暖海温试验的全球云反馈</h3>
+<p>将 Zelinka 等的 CMIP6 amip-p4K 云辐射核图按经纬度边界的球面格面积加权。IPSL 的两个变种先平均，再对 10 个模式等权。净反馈为长波和短波之和。这里的云核反馈与净 CRE 差是不同诊断。</p>
+<p><img src="figures/cloud-feedback.png" alt="均匀加暖海温试验的全球云反馈" loading="lazy" /></p>
+<p>图 1 · 虚线为由公开字段重新计算的模型均值。灰带为10 个 CMIP6 模型的最小值至最大值。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>来源类别</th>
+<th style="text-align:right">数值</th>
+<th style="text-align:right">下界–上界</th>
+<th>区间定义</th>
+<th>运行来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longwave</td>
+<td>文献集合</td>
+<td style="text-align:right">0.239</td>
+<td style="text-align:right">-0.484–0.59</td>
+<td>10 个 CMIP6 模型的最小值至最大值</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>Shortwave</td>
+<td>文献集合</td>
+<td style="text-align:right">0.323</td>
+<td style="text-align:right">-0.126–1.255</td>
+<td>10 个 CMIP6 模型的最小值至最大值</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>Net</td>
+<td>文献集合</td>
+<td style="text-align:right">0.562</td>
+<td style="text-align:right">0.114–0.958</td>
+<td>10 个 CMIP6 模型的最小值至最大值</td>
+<td>见图表来源</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://doi.org/10.5281/zenodo.14026963">Zelinka 等（2025），已发布的 CMIP6 amip-p4K 云反馈场</a></p>
+<h3>各模式的全球净云反馈</h3>
+<p>图中保留模式名。CESM2 和 E3SM-1-0 的总体反馈较接近，两个模式的长波与短波分量仍有差别。</p>
+<p><img src="figures/net-by-model.png" alt="各模式的全球净云反馈" loading="lazy" /></p>
+<p>图 2 · 虚线为各模式面积加权反馈。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>来源类别</th>
+<th style="text-align:right">数值</th>
+<th style="text-align:right">下界–上界</th>
+<th>区间定义</th>
+<th>运行来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCC-CSM2-MR</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.431</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>CESM2</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.721</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>CNRM-CM6-1</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.502</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>CanESM5</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.705</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>E3SM-1-0</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.749</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>GFDL-CM4</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.301</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>HadGEM3-GC31-LL</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.771</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>IPSL-CM6A-LR</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.958</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.114</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+<tr>
+<td>MRI-ESM2-0</td>
+<td>CMIP6 模型</td>
+<td style="text-align:right">0.364</td>
+<td style="text-align:right">—</td>
+<td>—</td>
+<td>见图表来源</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://acp.copernicus.org/articles/25/1477/2025/">Zelinka 等（2025），云反馈场，图 1 及计算定义</a></p>
 <p>EMH 对照点待补入。</p>
 <h2>模型与案例覆盖</h2>
 <p>目录核对日期为 2026-12-02（北京时间）。</p>
 <p><img src="figures/coverage.png" alt="各资料来源的模型名单及登记案例数量" loading="lazy" /></p>
-<p>图 1 · 各来源按各自覆盖口径计数，名单可以重叠。Gallery 的两个条形统计的是案例数。N/A 表示目录缺少已核实的模型名单。</p>
+<p>图 3 · 各来源按各自覆盖口径计数，名单可以重叠。Gallery 的两个条形统计的是案例数。N/A 表示目录缺少已核实的模型名单。</p>
 <ul>
 <li><a href="https://discovery.east.esgf.io/collections/CMIP7">Models with published CMIP7 ESGF output</a> 共 1 个模型。</li>
 </ul>

@@ -365,9 +365,67 @@
 <p>此短测验收输出时刻、完整性和非零梯度。论文的 2010 年 GEOS-5、HTAP v2.2 以及完整受体与前体集合对应上面的正式实验。</p>
 <h2>24 小时积分与 SSP 排放投影</h2>
 <p>将日本的正向及伴随窗口扩展到 2010-01-01 00 UTC 至 2010-01-02 00 UTC。沿用两小时短测的网格、气象、人口权重和气溶胶定义，逐小时保留日本人口加权近地层干 PM₂.₅。24 小时的平均目标函数及陆地人为亲水性黑碳倍率梯度作为 SSP 投影的输入。</p>
+<p>Slurm 作业 <strong>355454</strong> 在 <code>comput27</code> 用时 20 分 56 秒，退出码为 0。正向与伴随各完成 24 次化学调用，24 个小时检查点逐个倒序回读，终点重启覆盖 2010-01-02 00 UTC。日本日均目标值为 <strong>8.742 µg/m³</strong>，最低 5.618 µg/m³（02 UTC），最高 10.940 µg/m³（17 UTC）。BCPI 梯度在 13,104 个格点中有 1,540 个非零值。 <a href="tables/japan_pm25_24h.csv">24 小时 PM₂.₅ 序列</a></p>
 <p>SSP3-Baseline 和 SSP1-26、SSP1-45、SSP3-26、SSP3-45 各取 AIM‑SSP/RCP Ver2018 的 2030、2040、2050 年排放。按论文的九部门合计全球 NOₓ，0.5° 格点用球面面积权重转成质量通量，年化统一采用 365 天。源文件中缺少排放的部门用 NaN 表示，汇总时按零通量处理，原始字节位置和校验值保存在本地提取记录。 <a href="https://www-iam.nies.go.jp/aim/data_tools/aimssp/aimssp.html">AIM‑SSP/RCP 原始数据</a> · <a href="https://doi.org/10.1038/sdata.2018.210">数据论文</a></p>
 <p>日本短测仅投影陆地 BCPI。将七个陆地部门的 BC 排放与同年 SSP3-Baseline 作差，乘以本地 HEMCO 配置使用的亲水比例 0.2，并保守汇总到伴随网格。用格点 CEDS BCPI 排放归一化质量通量差，再与 24 小时倍率梯度相乘求和。估计量是同一日气象下的干 PM₂.₅ 响应，保留基准排放为零的格点所占扰动质量比例供检查。</p>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align:right">2030 年 NOₓ (Tg)</th>
+<th style="text-align:right">2040 年 NOₓ (Tg)</th>
+<th style="text-align:right">2050 年 NOₓ (Tg)</th>
+<th style="text-align:right">论文表 1 的 2040 年 NOₓ (Tg)</th>
+<th style="text-align:right">2040 年日本 BCPI 引起的 ΔPM₂.₅ (µg/m³)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSP3-Baseline</td>
+<td style="text-align:right">115.97</td>
+<td style="text-align:right">118.83</td>
+<td style="text-align:right">119.97</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.00000</td>
+</tr>
+<tr>
+<td>SSP1-26</td>
+<td style="text-align:right">43.22</td>
+<td style="text-align:right">26.38</td>
+<td style="text-align:right">17.64</td>
+<td style="text-align:right">31.8</td>
+<td style="text-align:right">−0.01658</td>
+</tr>
+<tr>
+<td>SSP1-45</td>
+<td style="text-align:right">53.48</td>
+<td style="text-align:right">43.21</td>
+<td style="text-align:right">29.82</td>
+<td style="text-align:right">52.3</td>
+<td style="text-align:right">−0.01529</td>
+</tr>
+<tr>
+<td>SSP3-26</td>
+<td style="text-align:right">68.45</td>
+<td style="text-align:right">52.43</td>
+<td style="text-align:right">48.39</td>
+<td style="text-align:right">61.9</td>
+<td style="text-align:right">−0.00801</td>
+</tr>
+<tr>
+<td>SSP3-45</td>
+<td style="text-align:right">107.93</td>
+<td style="text-align:right">86.40</td>
+<td style="text-align:right">76.15</td>
+<td style="text-align:right">102.1</td>
+<td style="text-align:right">−0.00244</td>
+</tr>
+</tbody>
+</table>
+<p>四个比较情景的 NOₓ 排序与论文表 1 一致，按九部门重算的绝对量低 5.42–15.70 Tg。另对 SSP1-45、SSP3-26 加入三类生物质燃烧，2040 年结果分别为 58.67 和 70.50 Tg，与表 1 的 52.3 和 61.9 Tg 仍有差异。表中保留原始计算与发表值。日本列的单位是单日浓度响应，论文跨境份额和健康收益用作者公开数据另做对照。 <a href="tables/ssp_2030_2050.csv">五组 SSP 的完整三年数据</a></p>
+<p><img src="figures/ssp_comparison.png" alt="日本 24 小时干 PM₂.₅、AIM 未来排放、BCPI 投影及图 S6 的非洲跨境份额" loading="lazy" /></p>
+<p>图表复算明细可下载。 <a href="tables/fig2_regions.csv">Fig. 2 区域合计及跨境份额</a> · <a href="tables/fig3_countries.csv">Fig. 3 国家跨境份额</a> · <a href="tables/fig5_pairs.csv">Fig. 5 双向交换</a> · <a href="tables/fig_s6_timeseries.csv">Fig. S6 三年读数和 2040 对照</a></p>
 <h2>Gallery 登记与复现范围</h2>
-<p>Gallery 登记了 <strong>29 条论文参考案例</strong>和 <strong>1 条单受体短测</strong>。论文参考包括 2010 年正向和伴随两项、2040 年 24 个情景与共同基线、2030 年补充分析和 2050 年区域 TF 分析。已核算作者归档中的中心结果。完整复跑仍需作者使用的 v35 源码修订、运行配置、正向初值以及 168 个受体国的原始灵敏度场。论文的数据可用性说明指出，原始灵敏度可向通讯作者索取。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">数据与代码可用性</a></p>
+<p>Gallery 登记了 <strong>29 条论文参考案例</strong>及 <strong>8 条通过验收的运行案例</strong>。8 条运行包括 2 小时和 24 小时 GC-adjoint 短测、5 条三年排放投影及 1 条论文图表复算。完整复跑仍需作者使用的 v35 源码修订、运行配置、正向初值以及 168 个受体国的原始灵敏度场。论文的数据可用性说明指出，原始灵敏度可向通讯作者索取。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">数据与代码可用性</a></p>
 <p>论文的一阶投影沿用 2010 年的化学与输送条件，模式配置省略人为逸散扬尘及二次有机气溶胶。一阶灵敏度无法描述二次无机气溶胶的高阶响应。表 1 的上下界来自 GBD 相对风险、人口和基础疾病死亡率的健康估计范围，未来排放与人口和疾病率投影的附加不确定性未纳入。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">论文 Uncertainty analysis</a></p>
 </article></main></body></html>

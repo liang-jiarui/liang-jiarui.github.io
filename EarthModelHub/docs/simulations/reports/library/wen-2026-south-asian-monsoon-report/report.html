@@ -18,9 +18,42 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>Wen et al. (2026) · Fig. 1 公开数据复现</h1>
-<p>覆盖过去 150 ka 的轨道强迫（A1）、三洞石笋氧同位素（A2）和西阿拉伯海沉积物夏季风因子（A5）。A1 重现了两半球夏季日照的反相变化，A5 重现了原图的曲线形状。A2 使用公开石笋数据和下述合成方法。 <a href="https://www.pnas.org/doi/10.1073/pnas.2602012123">论文 Fig. 1</a></p>
+<p>对照 Wen et al. (2026) 的 Fig. 1，重画过去 150 ka 的轨道强迫（A1）、三洞石笋氧同位素（A2）和西阿拉伯海沉积物夏季风因子（A5）。</p>
+<p><a href="#%E5%A4%8D%E7%8E%B0%E5%9B%BE">复现图</a> · <a href="#%E8%AE%BA%E6%96%87%E5%8E%9F%E5%9B%BE">论文原图</a> · <a href="#%E9%80%90%E9%9D%A2%E6%9D%BF%E5%AF%B9%E6%AF%94">逐面板对比</a></p>
+<h2 id="复现图">复现图</h2>
 <p><img src="figures/fig1/a1-a2-a5.png" alt="Wen et al. Fig. 1 A1、A2、A5 的公开数据复现，时间从 150 ka BP 向右到现代" loading="lazy" /></p>
 <p><a href="figures/fig1/a1-a2-a5.pdf">矢量图 PDF</a> · <a href="tables/fig1/a1-orbital-forcing.csv">A1 日照 CSV</a> · <a href="tables/fig1/a2-cave-composite.csv">A2 三洞合成 CSV</a> · <a href="tables/fig1/a2-cave-observations.csv">A2 原始观测年龄 CSV</a> · <a href="tables/fig1/a5-arabian-sea-factor.csv">A5 夏季风因子 CSV</a> · <a href="tables/fig1/checks.json">计算核对 JSON</a></p>
+<h2 id="论文原图">论文原图</h2>
+<p><img src="figures/fig1/pnas-original-fig1.jpg" alt="Wen et al. (2026) Fig. 1 完整原图，左侧为时间序列 A1–A7，右侧为回归图 B–C" loading="lazy" /></p>
+<p>Wen et al. (2026)，<em>Contrasting marine and terrestrial responses of South Asian summer monsoon system caused by hemispheric insolation</em>，PNAS Fig. 1。© 2026 作者，PNAS 出版，按 CC BY-NC-ND 4.0 原样收录。 <a href="figures/fig1/pnas-original-fig1.jpg">打开全分辨率原图</a> · <a href="https://doi.org/10.1073/pnas.2602012123">论文</a> · <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13486555.1/pnas.2602012123fig01.jpg">PMC 图件存档</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">许可</a></p>
+<h2 id="逐面板对比">逐面板对比</h2>
+<p>论文中的年龄和幅度均从原图约读，复现数值取自上面的 CSV。两图的时间均从左侧 150 ka BP 向右推进至现代。</p>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文 Fig. 1</th>
+<th>公开数据复现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 · 轨道强迫</strong></td>
+<td>40°N 六月日照在约 127、105、83 ka BP 达到峰值，40°S 十二月日照同期处于低值。论文将岁差纵轴倒置。</td>
+<td>这三次北半球峰值也落在 127、105、83 ka BP，距平分别为 +45.7、+38.7、+33.6 W m⁻²。南半球同期为负距平。复现图直接绘出负岁差，曲线朝向与原图一致。</td>
+</tr>
+<tr>
+<td><strong>A2 · 石笋 δ¹⁸O</strong></td>
+<td>约 128 ka BP 的 δ¹⁸O 快速下降，约 58–50 ka BP 有一段显著低值。纵轴为绝对 δ¹⁸O，论文标注 <em>r</em> = +0.30。</td>
+<td>约 128 ka BP 同样快速下降。约 55 ka BP 仅有 Bittoo 支持，复现曲线在该段出现起伏，未重现原图的持续低值。复现纵轴为各洞去均值后的距平，比较时需关注变化时序。<em>r</em> = +0.15。</td>
+</tr>
+<tr>
+<td><strong>A5 · 海洋夏季风因子</strong></td>
+<td>约 68–62 ka BP 形成接近 −1 的低值平台，随后在约 58 ka BP 跃升至正值。曲线在约 8 ka BP 结束，论文标注 <em>r</em> = −0.17。</td>
+<td>68–62 ka BP 的四个存档值为 −0.99 至 −0.97，58 ka BP 升至 +0.69，最年轻的原始点为 8 ka BP。曲线形状和时间覆盖与原图一致。按存档年龄与负岁差配对得 <em>r</em> = −0.29。</td>
+</tr>
+</tbody>
+</table>
 <h2>A1 · 轨道岁差和半球日照</h2>
 <p>采用 UCLouvain 发布的 Berger (1978) 轨道参数和基于真太阳黄经的各月月中日照值，分辨率为 1 ka。从 40°N 的 6 月和 40°S 的 12 月日照分别减去 150–0 ka BP 的 151 个格点均值。两条日照距平与负岁差的 Pearson <em>r</em> 分别为 +0.97 和 −0.97。Wen et al. 的图注给出月份和纬度，未指定月内取值规则。 <a href="https://www.elic.ucl.ac.be/index.php?id=83">Berger 表与说明</a></p>
 <h2>A2 · 三洞石笋 δ¹⁸O</h2>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:00:55Z",
+  "updated_at": "2026-12-02T01:16:09Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -2331,7 +2331,7 @@
         "ne4pg2_oQU480",
         "simulation"
       ],
-      "description": "仅把规定的气溶胶及臭氧前体排放换为 2014，其余强迫匹配对照。"
+      "description": "气溶胶及臭氧前体中的人为和规定火排放改用 2014；自然和非目标源沿用 1850 对照。"
     },
     {
       "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
@@ -31645,6 +31645,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 · AerChemMIP · piClim-NTCF",
+      "description": "气溶胶及臭氧前体中的人为和规定火排放改用 2014；自然和非目标源沿用 1850 对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-NTCF",
+      "date": "2026-12-02T01:16:09Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:cmip6_aerchemmip_ne4",
       "hub": "EMH",
       "type": "Task",
@@ -31691,16 +31701,6 @@
       "title": "CMIP6 · AerChemMIP · piClim-CH4",
       "description": "仅把甲烷改为 CMIP6 input4MIPs 的 2014 值 1831.471 ppb。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-CH4",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-NTCF",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · AerChemMIP · piClim-NTCF",
-      "description": "仅把规定的气溶胶及臭氧前体排放换为 2014，其余强迫匹配对照。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-NTCF",
       "date": "2026-12-02T01:00:55Z",
       "change": "added"
     },

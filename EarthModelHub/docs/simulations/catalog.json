@@ -3909,7 +3909,7 @@
     "task_title": "AerChemMIP · EAM ne4",
     "task_about": "固定工业化前海洋边界的 Tier 1 对照、近时效强迫因子和甲烷试验。",
     "title": "CMIP6 · AerChemMIP · piClim-NTCF",
-    "description": "仅把规定的气溶胶及臭氧前体排放换为 2014，其余强迫匹配对照。",
+    "description": "气溶胶及臭氧前体中的人为和规定火排放改用 2014；自然和非目标源沿用 1850 对照。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "aerchemmip_timeslice",
@@ -4310,8 +4310,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T00:59:56Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-02T01:11:14Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -4319,11 +4319,14 @@
       "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_control/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control"
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_control"
       ]
     }
   },
@@ -4393,8 +4396,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T00:59:56Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-02T01:11:14Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -4402,11 +4405,14 @@
       "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_anthro/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro"
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_anthro"
       ]
     }
   },
@@ -4476,8 +4482,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T00:59:56Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-02T01:11:14Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -4485,11 +4491,14 @@
       "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_ghg/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg"
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_ghg"
       ]
     }
   },
@@ -4516,8 +4525,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T00:59:56Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-02T01:11:14Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -4525,11 +4534,14 @@
       "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_lu/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu"
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_lu"
       ]
     }
   },
@@ -18712,9 +18724,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:32Z",
-    "model_date": "0026-06-04",
-    "model_date_observed_at": "2026-12-02T01:10:15Z",
+    "estimated_finish_at": "2026-12-02T04:43:30Z",
+    "model_date": "0026-07-13",
+    "model_date_observed_at": "2026-12-02T01:15:17Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18759,9 +18771,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:44:51Z",
-    "model_date": "0026-05-16",
-    "model_date_observed_at": "2026-12-02T01:10:16Z",
+    "estimated_finish_at": "2026-12-02T04:46:04Z",
+    "model_date": "0026-06-24",
+    "model_date_observed_at": "2026-12-02T01:15:19Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18853,9 +18865,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:03:23Z",
-    "model_date": "0653-05-12",
-    "model_date_observed_at": "2026-12-02T01:10:19Z",
+    "estimated_finish_at": "2026-12-07T13:22:09Z",
+    "model_date": "0653-07-21",
+    "model_date_observed_at": "2026-12-02T01:15:22Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19595,9 +19607,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T04:46:58Z",
-    "model_date": "0046-12-06",
-    "model_date_observed_at": "2026-12-02T01:10:20Z",
+    "estimated_finish_at": "2026-12-09T05:14:30Z",
+    "model_date": "0047-01-30",
+    "model_date_observed_at": "2026-12-02T01:15:19Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -46527,9 +46539,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:23:48Z",
-    "model_date": "2003-03-11",
-    "model_date_observed_at": "2026-12-02T01:10:58Z",
+    "estimated_finish_at": "2026-12-03T08:24:53Z",
+    "model_date": "2003-03-29",
+    "model_date_observed_at": "2026-12-02T01:15:27Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -46571,9 +46583,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:45:54Z",
-    "model_date": "2012-11-11",
-    "model_date_observed_at": "2026-12-02T01:11:04Z",
+    "estimated_finish_at": "2026-12-02T17:47:35Z",
+    "model_date": "2012-11-29",
+    "model_date_observed_at": "2026-12-02T01:15:30Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},

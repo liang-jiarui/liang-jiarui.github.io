@@ -6646,20 +6646,59 @@
     }
   },
   {
-    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
     "task": "cmip6_rfmip_ne4",
-    "name": "c6_ne4_rfmip_anthro",
+    "name": "c6_ne4_rfmip_hist-spaer-all",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
-    "title": "CMIP6 · RFMIP · piClim-anthro",
-    "description": "2014 年全部人为强迫。Tier 1，科学配置草案。",
-    "compset": "",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · hist-spAer-all",
+    "description": "耦合历史积分，全部外加强迫随时间变化，人为气溶胶采用 MACv2-SP。",
+    "compset": "WCYCL20TR",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "coupled",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2015-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · piClim-4xCO2",
+    "description": "1850 条件下，仅将 CO₂ 设为四倍。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "time-slice",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "0001-01-01",
@@ -6669,20 +6708,20 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
     "commands": {
-      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
-      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2 --dry-run"
     },
     "result_paths": {
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
       "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro"
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2"
       ]
     }
   },
@@ -6693,14 +6732,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-aer",
-    "description": "2014 年人为气溶胶及前体物。Tier 1，科学配置草案。",
-    "compset": "",
+    "description": "2014 人为气溶胶及对应前体物。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "time-slice",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "0001-01-01",
@@ -6710,7 +6748,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -6728,15 +6766,95 @@
     }
   },
   {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_anthro",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · piClim-anthro",
+    "description": "2014 人为温室气体、臭氧、气溶胶和土地利用。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "time-slice",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-anthro"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_control",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · piClim-control",
+    "description": "1850 固定外加强迫的正式控制。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "time-slice",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-control"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
     "task": "cmip6_rfmip_ne4",
     "name": "c6_ne4_rfmip_ghg",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-ghg",
-    "description": "2014 年长寿命温室气体，采用 input4MIPs 浓度。Tier 1，科学配置草案。",
+    "description": "2014 长寿命温室气体。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "time-slice",
@@ -6777,14 +6895,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-lu",
-    "description": "2014 年土地利用。Tier 1，科学配置草案。",
-    "compset": "",
+    "description": "2014 土地利用。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "time-slice",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "0001-01-01",
@@ -6794,7 +6911,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -6812,43 +6929,42 @@
     }
   },
   {
-    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
     "task": "cmip6_rfmip_ne4",
-    "name": "c6_ne4_rfmip_histall",
+    "name": "c6_ne4_rfmip_hist-spaer-aer",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
-    "title": "CMIP6 · RFMIP · piClim-histall",
-    "description": "1850–2100 全部历史和情景强迫，固定 PI 海温海冰。Tier 2，科学配置草案。",
-    "compset": "",
-    "res": "ne4pg2_oQU480",
-    "group": "transient",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · hist-spAer-aer",
+    "description": "耦合历史积分，仅 MACv2-SP 人为气溶胶随时间变化。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_r05_oQU480",
+    "group": "coupled",
     "role": "simulation",
-    "compset_candidate": "F20TR",
     "category": "projects",
     "period": {
       "start": "1850-01-01",
-      "end": "2101-01-01",
+      "end": "2015-01-01",
       "frequency": "monthly",
       "end_exclusive": true
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
     "commands": {
-      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
-      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall --dry-run"
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer --dry-run"
     },
     "result_paths": {
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
       "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall"
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer"
       ]
     }
   },
@@ -6859,14 +6975,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-histaer",
-    "description": "1850–2100 人为气溶胶及前体物随时间变化。Tier 2，科学配置草案。",
-    "compset": "",
+    "description": "仅人为气溶胶及其前体物随时间变化。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "transient",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "1850-01-01",
@@ -6876,7 +6991,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -6894,20 +7009,19 @@
     }
   },
   {
-    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg",
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
     "task": "cmip6_rfmip_ne4",
-    "name": "c6_ne4_rfmip_histghg",
+    "name": "c6_ne4_rfmip_histall",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
-    "title": "CMIP6 · RFMIP · piClim-histghg",
-    "description": "1850–2100 非臭氧温室气体随时间变化。Tier 2，科学配置草案。",
-    "compset": "",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · piClim-histall",
+    "description": "所有外加强迫随时间变化。",
+    "compset": "F20TR",
     "res": "ne4pg2_oQU480",
     "group": "transient",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "1850-01-01",
@@ -6917,7 +7031,47 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
+      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histall"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/piClim-histghg",
+    "task": "cmip6_rfmip_ne4",
+    "name": "c6_ne4_rfmip_histghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
+    "title": "CMIP6 · RFMIP · piClim-histghg",
+    "description": "仅长寿命温室气体随时间变化。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "transient",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -6941,14 +7095,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-histnat",
-    "description": "1850–2100 自然强迫随时间变化。Tier 2，科学配置草案。",
-    "compset": "",
+    "description": "仅太阳和火山等自然外加强迫随时间变化。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "transient",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "1850-01-01",
@@ -6958,7 +7111,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -6982,14 +7135,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-spAer-aer",
-    "description": "2014 年 MACv2-SP 人为气溶胶。Tier 2，科学配置草案。",
-    "compset": "",
+    "description": "2014 MACv2-SP 气溶胶季节循环。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "specified-aerosol",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "0001-01-01",
@@ -6999,7 +7151,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -7023,14 +7175,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-spAer-anthro",
-    "description": "2014 年人为强迫，以 MACv2-SP 规定人为气溶胶。Tier 2，科学配置草案。",
-    "compset": "",
+    "description": "2014 全部人为强迫，气溶胶采用 MACv2-SP。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "specified-aerosol",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "0001-01-01",
@@ -7040,7 +7191,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -7064,14 +7215,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-spAer-histaer",
-    "description": "1850–2014 仅 MACv2-SP 人为气溶胶随时间变化。Tier 2，科学配置草案。",
-    "compset": "",
+    "description": "仅 MACv2-SP 人为气溶胶随时间变化。",
+    "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "specified-aerosol",
     "role": "simulation",
-    "compset_candidate": "F1850",
     "category": "projects",
     "period": {
       "start": "1850-01-01",
@@ -7081,7 +7231,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -7105,14 +7255,13 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · piClim-spAer-histall",
-    "description": "1850–2014 全部历史强迫，以 MACv2-SP 规定人为气溶胶。Tier 2，科学配置草案。",
-    "compset": "",
+    "description": "全部外加强迫随时间变化，气溶胶采用 MACv2-SP。",
+    "compset": "F20TR",
     "res": "ne4pg2_oQU480",
     "group": "specified-aerosol",
     "role": "simulation",
-    "compset_candidate": "F20TR",
     "category": "projects",
     "period": {
       "start": "1850-01-01",
@@ -7122,7 +7271,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
+    "created_at": "2026-12-02T08:28:50Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -7140,95 +7289,13 @@
     }
   },
   {
-    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
-    "task": "cmip6_rfmip_ne4",
-    "name": "c6_ne4_rfmip_hist-spaer-all",
-    "model": "e3sm",
-    "version": "E3SM_v3_0_2",
-    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
-    "title": "CMIP6 · RFMIP · hist-spAer-all",
-    "description": "1850–2014 耦合积分，全部强迫随时间变化，人为气溶胶用 MACv2-SP。Tier 1，科学配置草案。",
-    "compset": "",
-    "res": "ne4pg2_r05_oQU480",
-    "group": "coupled",
-    "role": "simulation",
-    "compset_candidate": "WCYCL20TR",
-    "category": "projects",
-    "period": {
-      "start": "1850-01-01",
-      "end": "2015-01-01",
-      "frequency": "monthly",
-      "end_exclusive": true
-    },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
-    "created_at_kind": "configuration",
-    "controls_summary": {},
-    "links": [],
-    "commands": {
-      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all",
-      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all --dry-run"
-    },
-    "result_paths": {
-      "models": [
-        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
-      ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-all"
-      ]
-    }
-  },
-  {
-    "id": "@cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
-    "task": "cmip6_rfmip_ne4",
-    "name": "c6_ne4_rfmip_hist-spaer-aer",
-    "model": "e3sm",
-    "version": "E3SM_v3_0_2",
-    "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
-    "title": "CMIP6 · RFMIP · hist-spAer-aer",
-    "description": "1850–2014 耦合积分，仅 MACv2-SP 人为气溶胶随时间变化。Tier 2，科学配置草案。",
-    "compset": "",
-    "res": "ne4pg2_r05_oQU480",
-    "group": "coupled",
-    "role": "simulation",
-    "compset_candidate": "WCYCL1850NS",
-    "category": "projects",
-    "period": {
-      "start": "1850-01-01",
-      "end": "2015-01-01",
-      "frequency": "monthly",
-      "end_exclusive": true
-    },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-12-02T06:09:51Z",
-    "created_at_kind": "configuration",
-    "controls_summary": {},
-    "links": [],
-    "commands": {
-      "check": "python -m src.simulations check @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer",
-      "preview": "python -m src.simulations reproduce @cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer --dry-run"
-    },
-    "result_paths": {
-      "models": [
-        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
-      ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/cmip6/rfmip/eam-ne4/cmip6_rfmip_ne4/e3sm/E3SM_v3_0_2/hist-spAer-aer"
-      ]
-    }
-  },
-  {
     "id": "@cmip6_rfmip_ne4/cmip6/RTE-RRTMGP-181204/rad-irf",
     "task": "cmip6_rfmip_ne4",
     "name": "RTE-RRTMGP-181204_rad-irf",
     "model": "cmip6",
     "version": "RTE-RRTMGP-181204",
     "task_title": "CMIP6 RFMIP · E3SM ne4 与离线辐射参考",
-    "task_about": "固定 PI 海温海冰的时间片、瞬变和 SpAer 积分，以及耦合 SpAer 草案和 rad-irf 参考。两项已完成方法试验引用 FireEarth 案例。",
+    "task_about": "CMIP6 RFMIP 的 16 个正式 ne4 气候积分配置和独立的 rad-irf 参考。FireEarth 方法验收由 Gallery 同时关联。",
     "title": "CMIP6 · RFMIP · rad-irf",
     "description": "100 个标准晴空廓线的离线长短波辐射基准，独立于气候积分网格。",
     "compset": "",
@@ -7857,58 +7924,15 @@
     }
   },
   {
-    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
-    "task": "cmip7_rfmip2_ne4",
-    "name": "c7_ne4_rfmip2_control",
-    "model": "e3sm",
-    "version": "E3SM_v3_0_2",
-    "task_title": "RFMIP2.0 · EAM ne4",
-    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
-    "title": "CMIP7 · RFMIP2.0 · piClim-control",
-    "description": "1850 强迫对照。",
-    "compset": "F1850",
-    "res": "ne4pg2_oQU480",
-    "group": "rfmip2_tier1",
-    "role": "simulation",
-    "category": "projects",
-    "period": {
-      "start": "0001-01-01",
-      "end": "0031-01-01",
-      "frequency": "monthly",
-      "end_exclusive": true
-    },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-12-02T01:11:14Z",
-    "created_at_kind": "creation",
-    "controls_summary": {},
-    "links": [],
-    "commands": {
-      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
-      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
-    },
-    "result_paths": {
-      "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_control/run"
-      ],
-      "models": [
-        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
-      ],
-      "cases": [
-        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_control"
-      ]
-    }
-  },
-  {
     "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
     "task": "cmip7_rfmip2_ne4",
     "name": "c7_ne4_rfmip2_4xco2",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "RFMIP2.0 · EAM ne4",
-    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
     "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2",
-    "description": "仅将 CO₂ 改为 CMIP7 1850 的四倍，约 1137.189 ppm。",
+    "description": "1850 条件下，仅将 CO₂ 设为四倍。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "rfmip2_tier1",
@@ -7943,58 +7967,15 @@
     }
   },
   {
-    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
-    "task": "cmip7_rfmip2_ne4",
-    "name": "c7_ne4_rfmip2_anthro",
-    "model": "e3sm",
-    "version": "E3SM_v3_0_2",
-    "task_title": "RFMIP2.0 · EAM ne4",
-    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
-    "title": "CMIP7 · RFMIP2.0 · piClim-anthro",
-    "description": "2021 GHG、臭氧、气溶胶和土地利用。",
-    "compset": "F1850",
-    "res": "ne4pg2_oQU480",
-    "group": "rfmip2_tier1",
-    "role": "simulation",
-    "category": "projects",
-    "period": {
-      "start": "0001-01-01",
-      "end": "0031-01-01",
-      "frequency": "monthly",
-      "end_exclusive": true
-    },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-12-02T01:11:14Z",
-    "created_at_kind": "creation",
-    "controls_summary": {},
-    "links": [],
-    "commands": {
-      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
-      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
-    },
-    "result_paths": {
-      "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_anthro/run"
-      ],
-      "models": [
-        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
-      ],
-      "cases": [
-        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_anthro"
-      ]
-    }
-  },
-  {
     "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
     "task": "cmip7_rfmip2_ne4",
     "name": "c7_ne4_rfmip2_aer",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "RFMIP2.0 · EAM ne4",
-    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
     "title": "CMIP7 · RFMIP2.0 · piClim-aer",
-    "description": "仅使用 2021 人为气溶胶及前体排放。",
+    "description": "2021 人为气溶胶及对应前体物。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "rfmip2_tier1",
@@ -8029,15 +8010,101 @@
     }
   },
   {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_anthro",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-anthro",
+    "description": "2021 人为温室气体、臭氧、气溶胶和土地利用。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:11:14Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_anthro/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_anthro"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_control",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-control",
+    "description": "1850 固定外加强迫的正式控制。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:11:14Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/c7_ne4_rfmip2_control/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_control"
+      ]
+    }
+  },
+  {
     "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
     "task": "cmip7_rfmip2_ne4",
     "name": "c7_ne4_rfmip2_ghg",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "RFMIP2.0 · EAM ne4",
-    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
     "title": "CMIP7 · RFMIP2.0 · piClim-ghg",
-    "description": "仅使用 2021 长寿命温室气体浓度。",
+    "description": "2021 长寿命温室气体。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "rfmip2_tier1",
@@ -8072,15 +8139,95 @@
     }
   },
   {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histaer",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_histaer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-histaer",
+    "description": "仅人为气溶胶及其前体物随时间变化。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histaer",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histaer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histaer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_histall",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-histall",
+    "description": "所有外加强迫随时间变化。",
+    "compset": "F20TR",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier1",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histall",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histall --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histall"
+      ]
+    }
+  },
+  {
     "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
     "task": "cmip7_rfmip2_ne4",
     "name": "c7_ne4_rfmip2_lu",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "RFMIP2.0 · EAM ne4",
-    "task_about": "Kramer 2026 Table 1 六个 Tier 1 固定海温时间片。",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
     "title": "CMIP7 · RFMIP2.0 · piClim-lu",
-    "description": "仅使用 2021 土地利用。",
+    "description": "2021 土地利用。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "rfmip2_tier1",
@@ -8111,6 +8258,606 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c7_ne4_rfmip2_lu"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histghg",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_histghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-histghg",
+    "description": "仅长寿命温室气体随时间变化。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier2",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histghg",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histghg --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histghg"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histnat",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_histnat",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-histnat",
+    "description": "仅太阳和火山等自然外加强迫随时间变化。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier2",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2101-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histnat",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histnat --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-histnat"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-0.5xCO2",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_0p5xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-0.5xCO2",
+    "description": "气候控制的 CO₂ 减半。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-0.5xCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-0.5xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-0.5xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-2xCO2",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_2xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-2xCO2",
+    "description": "气候控制的 CO₂ 加倍。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-2xCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-2xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-2xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-bgc",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_4xco2-bgc",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2-bgc",
+    "description": "ELM 碳循环感受四倍 CO₂，EAM 辐射维持 1850。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-bgc",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-bgc --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-bgc"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-rad",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_4xco2-rad",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2-rad",
+    "description": "EAM 辐射感受四倍 CO₂，ELM 碳循环维持 1850。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-rad",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-rad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2-rad"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_fixedlst",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST",
+    "description": "指定 piClim-control 的三小时地表温度，1850 强迫。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-4xCO2",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_fixedlst-4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST-4xCO2",
+    "description": "指定 piClim-control 的三小时地表温度，四倍 CO₂。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-aer",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_fixedlst-aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST-aer",
+    "description": "指定 piClim-control 的三小时地表温度，2021 人为气溶胶。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-aer",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-aer"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-anthro",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_fixedlst-anthro",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST-anthro",
+    "description": "指定 piClim-control 的三小时地表温度，2021 人为强迫。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-anthro",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-anthro --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-anthro"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-ghg",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_fixedlst-ghg",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST-ghg",
+    "description": "指定 piClim-control 的三小时地表温度，2021 长寿命温室气体。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-ghg",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-ghg --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-ghg"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-lu",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_fixedlst-lu",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST-lu",
+    "description": "指定 piClim-control 的三小时地表温度，2021 土地利用。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-lu",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-lu --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST-lu"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_p4k",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-p4K",
+    "description": "1850 强迫的海温加 4 K 对照。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-4xCO2",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_p4k-4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-p4K-4xCO2",
+    "description": "海温加 4 K 配对控制上施加四倍 CO₂。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-aer",
+    "task": "cmip7_rfmip2_ne4",
+    "name": "c7_ne4_rfmip2_p4k-aer",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "RFMIP2.0 · EAM ne4",
+    "task_about": "Kramer 等（2026）表 1–4 的 23 个 CMIP7 RFMIP2.0 ne4 案例，涵盖 Tier 1–3。",
+    "title": "CMIP7 · RFMIP2.0 · piClim-p4K-aer",
+    "description": "海温加 4 K 配对控制上施加 2021 人为气溶胶。",
+    "compset": "F1850",
+    "res": "ne4pg2_oQU480",
+    "group": "rfmip2_tier3",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0031-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T08:28:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-aer",
+      "preview": "python -m src.simulations reproduce @cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-aer --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip7/rfmip2/eam-ne4/cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-p4K-aer"
       ]
     }
   },
@@ -26183,9 +26930,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:29:30Z",
-    "model_date": "0670-03-12",
-    "model_date_observed_at": "2026-12-02T08:25:44Z",
+    "estimated_finish_at": "2026-12-07T15:05:37Z",
+    "model_date": "0670-05-21",
+    "model_date_observed_at": "2026-12-02T08:30:45Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -27271,9 +28018,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T06:30:14Z",
-    "model_date": "0060-01-13",
-    "model_date_observed_at": "2026-12-02T08:25:48Z",
+    "estimated_finish_at": "2026-12-09T06:46:54Z",
+    "model_date": "0060-03-08",
+    "model_date_observed_at": "2026-12-02T08:30:44Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -55783,13 +56530,16 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T08:29:55Z"
+    },
     "run_notices": [
       {
         "run_id": "25a925e1eec2497a87d9cd69bf56dbed",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T08:29:55Z"
       },
       {
         "run_id": "834da5c1797a4d76a7f9530bad3cc8a8",
@@ -55805,7 +56555,7 @@
       }
     ],
     "created_at": "2026-12-02T07:27:57Z",
-    "result_time": "2026-12-02T07:50:32Z",
+    "result_time": "2026-12-02T08:29:55Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -55944,13 +56694,16 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T08:29:32Z"
+    },
     "run_notices": [
       {
         "run_id": "32f2c093f26646f19887aeaabba1e341",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T08:29:32Z"
       },
       {
         "run_id": "f5054657489c4635aaf76648a8c4e7cd",
@@ -55966,7 +56719,7 @@
       }
     ],
     "created_at": "2026-12-02T07:26:15Z",
-    "result_time": "2026-12-02T07:50:13Z",
+    "result_time": "2026-12-02T08:29:32Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -56017,31 +56770,38 @@
     "running": true,
     "run_notices": [
       {
-        "run_id": "f3b3c45776a54a70839c4794c4bd6308",
+        "run_id": "82b4d106992a43458d7fe534776fa740",
         "status": "running",
-        "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
-      },
-      {
-        "run_id": "cf8d12bbe5fe4aebb0fefd81ee668bf2",
-        "status": "running",
-        "started_at": "2026-12-02T08:12:21Z",
+        "started_at": "2026-12-02T08:30:22Z",
         "finished_at": ""
       },
       {
         "run_id": "8dc6a1388a704e65966d6ad0f5f9d5f6",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T08:29:44Z"
       },
       {
         "run_id": "09eca006eff34b8680a0eb694448610e",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T08:29:41Z"
+      },
+      {
+        "run_id": "cf8d12bbe5fe4aebb0fefd81ee668bf2",
+        "status": "completed",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": "2026-12-02T08:29:38Z"
+      },
+      {
+        "run_id": "f3b3c45776a54a70839c4794c4bd6308",
+        "status": "completed",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": "2026-12-02T08:29:35Z"
       }
     ],
     "created_at": "2026-12-02T08:12:21Z",
+    "result_time": "2026-12-02T08:29:44Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -56088,6 +56848,12 @@
     "running": true,
     "run_notices": [
       {
+        "run_id": "07e87e00fabb475a8abd464f1e32801d",
+        "status": "completed",
+        "started_at": "2026-12-02T08:12:21Z",
+        "finished_at": "2026-12-02T08:30:02Z"
+      },
+      {
         "run_id": "ec08b63092b9488cada7e874807f7bee",
         "status": "running",
         "started_at": "2026-12-02T08:12:23Z",
@@ -56104,15 +56870,10 @@
         "status": "running",
         "started_at": "2026-12-02T08:12:21Z",
         "finished_at": ""
-      },
-      {
-        "run_id": "07e87e00fabb475a8abd464f1e32801d",
-        "status": "running",
-        "started_at": "2026-12-02T08:12:21Z",
-        "finished_at": ""
       }
     ],
     "created_at": "2026-12-02T08:12:21Z",
+    "result_time": "2026-12-02T08:30:02Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -59268,9 +60029,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:33:01Z",
-    "model_date": "2007-12-16",
-    "model_date_observed_at": "2026-12-02T08:26:46Z",
+    "estimated_finish_at": "2026-12-03T08:33:50Z",
+    "model_date": "2008-01-02",
+    "model_date_observed_at": "2026-12-02T08:30:59Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -59326,9 +60087,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:55:01Z",
-    "model_date": "2017-08-23",
-    "model_date_observed_at": "2026-12-02T08:26:49Z",
+    "estimated_finish_at": "2026-12-02T17:54:41Z",
+    "model_date": "2017-09-09",
+    "model_date_observed_at": "2026-12-02T08:30:58Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",
@@ -62951,16 +63712,20 @@
       "end_exclusive": true
     },
     "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T08:28:25Z"
+    },
     "run_notices": [
       {
-        "run_id": "recorded-result",
+        "run_id": "f852f7bb013a4c29bfe1568ea246d62a",
         "status": "completed",
-        "started_at": "",
-        "finished_at": "2026-11-26T23:33:16Z"
+        "started_at": "2026-12-02T08:28:21Z",
+        "finished_at": "2026-12-02T08:28:25Z"
       }
     ],
     "created_at": "2026-11-26T23:33:16Z",
-    "result_time": "2026-11-26T23:33:16Z",
+    "result_time": "2026-12-02T08:28:25Z",
     "created_at_kind": "first_evidence",
     "source_run_status": "completed",
     "controls_summary": {},
@@ -62984,8 +63749,8 @@
       "check": "python -m src.simulations check @benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co"
     },
     "result_paths": {
-      "case_configs": [
-        "EarthModelHub/config/model/gcadj/experiments/gcadj_hemco_tang_2023/benchmark_2015_ceds_co"
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co_gallery_20261202"
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
@@ -63239,9 +64004,15 @@
     "source_success": true,
     "run_notice": {
       "status": "completed",
-      "finished_at": "2026-12-02T01:44:21Z"
+      "finished_at": "2026-12-02T08:27:55Z"
     },
     "run_notices": [
+      {
+        "run_id": "aa6b8c9ab38c4d47bc2b277b611610d2",
+        "status": "completed",
+        "started_at": "2026-12-02T08:27:46Z",
+        "finished_at": "2026-12-02T08:27:55Z"
+      },
       {
         "run_id": "gcadj-tang-fig6b-comput20-20261202T094412",
         "status": "completed",
@@ -63250,7 +64021,7 @@
       }
     ],
     "created_at": "2026-12-02T01:44:12Z",
-    "result_time": "2026-12-02T01:44:21Z",
+    "result_time": "2026-12-02T08:27:55Z",
     "created_at_kind": "first_evidence",
     "source_run_status": "completed",
     "controls_summary": {},
@@ -63271,7 +64042,8 @@
     },
     "result_paths": {
       "cases": [
-        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101"
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101_gallery_20261202"
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
@@ -63890,9 +64662,15 @@
     "source_success": true,
     "run_notice": {
       "status": "completed",
-      "finished_at": "2026-12-02T02:05:13Z"
+      "finished_at": "2026-12-02T08:28:53Z"
     },
     "run_notices": [
+      {
+        "run_id": "ba2565338ae64151bfa4aace02562fff",
+        "status": "completed",
+        "started_at": "2026-12-02T08:27:44Z",
+        "finished_at": "2026-12-02T08:28:53Z"
+      },
       {
         "run_id": "gcadj-tang-fig6e_ceds_20150101-20261202T100404",
         "status": "completed",
@@ -63907,7 +64685,7 @@
       }
     ],
     "created_at": "2026-12-02T02:04:04Z",
-    "result_time": "2026-12-02T02:05:13Z",
+    "result_time": "2026-12-02T08:28:53Z",
     "created_at_kind": "first_evidence",
     "source_run_status": "completed",
     "controls_summary": {},
@@ -63928,7 +64706,8 @@
     },
     "result_paths": {
       "cases": [
-        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101"
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101",
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101_gallery_20261202"
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"

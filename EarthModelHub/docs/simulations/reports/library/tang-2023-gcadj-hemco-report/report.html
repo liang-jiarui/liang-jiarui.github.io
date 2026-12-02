@@ -691,4 +691,39 @@
 </tbody>
 </table>
 <p>原区域输入和同化资产是复现整年结果的前置条件。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section4">论文的数据与代码声明</a> · <a href="https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOP02J">NASA 数据版本目录</a> · <a href="https://donnees-data.asc-csa.gc.ca/users/OpenData_DonneesOuvertes/pub/MOPITT/2020-10-03%20MOPITTDataPresentation-CSA.pdf">MOPITT 历史版本的申请说明</a></p>
+<h2>本地 FullChem 扩展验证（2015 年 1 月 1 日）</h2>
+<p>本地扩展在全球 2° × 2.5°、47 层网格上，将 HEMCO 的逐小时排放注入 Tang 的输送示踪物。作者论文第 3.1 节验证的是 CO，本节检验 Ox 质量对陆地人为 NO 排放的响应。两套气象各有 29 个 HEMCO 物种完成映射，20 个激活物种在这套 Tang 配置中没有对应示踪物。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">Tang 等，2023</a></p>
+<p>精简后，GEOS-FP 与 MERRA-2 的正向、伴随四组一日积分均已完成。对于同一气象，独立正向和伴随自带正向的 43 个终点场逐位一致。精简前后使用相同输入，最终重启、化学诊断、伴随梯度与目标函数文件逐字节相同。</p>
+<p>令所有格点的人为 NO 倍率同时从 1 改为 1 ± h。目标函数 J 为 24 个正向检查点的全球 Ox 质量之和。表中导数的单位为 10⁹ kg Ox / 单位倍率，误差以相应的中心差分为分母。</p>
+<table>
+<thead>
+<tr>
+<th>气象</th>
+<th style="text-align:right">伴随梯度之和</th>
+<th style="text-align:right">中心差分 h=1%</th>
+<th style="text-align:right">相对误差</th>
+<th style="text-align:right">中心差分 h=2%</th>
+<th style="text-align:right">相对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEOS-FP</td>
+<td style="text-align:right">6.06413</td>
+<td style="text-align:right">6.23984</td>
+<td style="text-align:right">2.82%</td>
+<td style="text-align:right">6.23358</td>
+<td style="text-align:right">2.72%</td>
+</tr>
+<tr>
+<td>MERRA-2</td>
+<td style="text-align:right">6.33461</td>
+<td style="text-align:right">6.50091</td>
+<td style="text-align:right">2.56%</td>
+<td style="text-align:right">6.49688</td>
+<td style="text-align:right">2.50%</td>
+</tr>
+</tbody>
+</table>
+<p>两套气象的完整模型梯度均未通过本案例预设的 1% 标准。步长减半时，差分值分别变化 0.10% 和 0.06%。排放接口自身的多层中心差分和伴随内积完全一致。当前证据支持该配置作为一日回归基准，完整化学逐格梯度及小时质量注入与原生化学源项之间的物理等价性仍待验证。</p>
 </article></main></body></html>

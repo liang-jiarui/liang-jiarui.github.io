@@ -74,8 +74,6 @@ main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: colu
 .tabs a { display: inline-flex; align-items: center; gap: .375rem; border: 1px solid transparent; padding-inline: .6875rem; }
 .tabs a[aria-current] { border-color: var(--line); background: #fff; color: var(--teal); }
 .tabs a:hover { color: var(--teal); }
-.tabs .count { padding-inline: .375rem; border-radius: 999px; background: #e1ebe0; font-variant-numeric: tabular-nums; font-size: .75rem; font-weight: 650; }
-.tabs a[aria-current] .count { background: var(--selected); }
 .report-link {
   display: inline-flex;
   align-items: center;
@@ -400,9 +398,9 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
 <main>
   <div class="viewbar">
     <nav class="tabs" aria-label="Gallery views">
-      <a href="?view=datasets" id="datasets-tab">Datasets <span id="datasets-total" class="count"></span></a>
-      <a href="?view=analysis" id="analysis-tab">Analysis <span id="analysis-total" class="count"></span></a>
-      <a href="?view=tasks" id="tasks-tab">Tasks <span id="tasks-total" class="count"></span></a>
+      <a href="?view=datasets" id="datasets-tab">Datasets</a>
+      <a href="?view=analysis" id="analysis-tab">Analysis</a>
+      <a href="?view=tasks" id="tasks-tab">Tasks</a>
     </nav>
     <nav class="gallery-actions" aria-label="Gallery resources">
       <details class="figure-reports" id="figure-reports" hidden>
@@ -835,7 +833,8 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
         "variables": [
           "O₃",
           "PM₂.₅"
-        ]
+        ],
+        "region": "East China"
       }
     },
     {
@@ -1195,6 +1194,7 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
         "variables": [
           "LAI"
         ],
+        "region": "Global",
         "years": "2008"
       }
     },
@@ -1213,7 +1213,8 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
         "variables": [
           "O₃"
         ],
-        "region": "BTH"
+        "region": "BTH",
+        "years": "2014–2023"
       }
     },
     {
@@ -1250,7 +1251,8 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
         "variables": [
           "CO"
         ],
-        "years": "2021"
+        "region": "Global",
+        "years": "2000–2021"
       }
     },
     {
@@ -2557,10 +2559,6 @@ for (const hub of data.hubs) {
   if (hub.name && hub.name !== hub.label) link.setAttribute("aria-label", `${hub.label} · ${hub.name}`);
   hubNavigation.append(link);
 }
-for (const view of Object.keys(views)) {
-  byId(view + "-total").textContent = data[view].length;
-}
-byId("analysis-total").textContent = profilesByDataset.size;
 for (const view of [...Object.keys(views), "analysis"]) {
   byId(view + "-tab").addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -2850,7 +2848,14 @@ function refine(field, value) {
   const focusFilter = panel.contains(document.activeElement);
   const focusChip = byId("chips").contains(document.activeElement);
   if (!inAnalysis) closeColumnOptions();
-  navigate({...state, [field]: value, open: "", profile: "", variable: ""});
+  const next = {...state, [field]: value};
+  if (inAnalysis) {
+    next.profile = "";
+    next.variable = "";
+  } else {
+    next.open = "";
+  }
+  navigate(next);
   if (focusFilter) {
     const target = inAnalysis ? panel.querySelector('[aria-pressed="true"]') :
       catalogTable.querySelector(`[data-filter="${field}"]`);
@@ -3005,10 +3010,15 @@ function previewButton(profile, tr) {
   const bars = element("span", null, "distribution-bars");
   bars.setAttribute("aria-hidden", "true");
   const bins = variable.distribution?.bins || [];
-  const maximum = Math.max(1, ...bins.map(bin => bin.count));
-  for (const bin of bins) {
+  const step = Math.ceil(bins.length / 12);
+  const counts = [];
+  for (let start = 0; start < bins.length; start += step) {
+    counts.push(bins.slice(start, start + step).reduce((sum, bin) => sum + bin.count, 0));
+  }
+  const maximum = Math.max(1, ...counts);
+  for (const count of counts) {
     const bar = element("span");
-    bar.style.height = (100 * bin.count / maximum) + "%";
+    bar.style.height = (100 * count / maximum) + "%";
     bars.append(bar);
   }
   button.append(bins.length ? bars : element("span", "Plot"));

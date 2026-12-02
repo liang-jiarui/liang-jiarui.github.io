@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3SM ne4 · 2026 年 GFED5 火排放对照试跑 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>E3SM ne4 2026 年 GFED5 火排放对照试跑</h1>
+<p>E3SM v3.0.2 的 ALL 和 NoFIRE 从各自的 2026 年 1 月 1 日存档重启点续跑。两组采用 F20TR、<code>ne4pg2_oQU480</code> 和无闰日历，使用相同的海温、海冰和非火强迫。ALL 使用 GFED5 火排放，NoFIRE 关闭对应的清单火源。2026 年 12 月的火排放、海温和海冰使用 2025 年 12 月代理值，全年结果用于检验续跑流程及初步比较。</p>
+<h2>强迫覆盖和连续性</h2>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>2026 年使用的数据</th>
+<th>跨年处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GFED5 火排放</td>
+<td>1–11 月由 GFED5.1NRT CMB 日质量累加成月质量。334 天中有 333 个官方日文件。10 月 12 日用 10 月 11 日和 13 日逐格点平均。12 月使用 2025 年 12 月的官方重处理月产品。</td>
+<td>保留 2025 年历史字段，写入 2027 年 1 月插值记录。</td>
+</tr>
+<tr>
+<td>海温和海冰</td>
+<td>1–3 月沿用 COBE-SST2 月均场。4–10 月使用完整日期的 NOAA OISST v2.1。11 月使用 1–28 日，后 14 个日文件为初版。12 月重复 2025 年 12 月。</td>
+<td>用 NCAR <code>bcgen</code> 生成 1° 月中边界。保留截至 2025 年 12 月的原场并写入 2027 年 1 月记录，生成所需的 2027 年初月均值取自 2026 年同月。</td>
+</tr>
+<tr>
+<td>共同非火强迫</td>
+<td>非火排放、氧化剂和 Linoz 重复 2025 年同月。温室气体、氯负荷和陆面使用原有续接规则。</td>
+<td>月流写入 2027 年 1 月插值记录。需在 2027 年年初读取后继年份的年度流延伸至 2028 年。</td>
+</tr>
+</tbody>
+</table>
+<p>排放使用原 CMIP7 模板的物种映射、垂直注入和单位转换。保守重网格后核对地表通量与高架柱积分，写入的火源字段与目标场的通量求和相对偏差小于 1.5 × 10⁻⁷。42 个排放流覆盖 2025 年 1 月至 2027 年 1 月，5 个化学和陆面流也通过时间轴检查。12 对火排放相关文件的 28 个共同非火字段逐值相等，两组高架 SO₂ 文件的非火字段也逐值相等。</p>
+<p>NOAA 与 JMA 在共同海洋网格上的 SST 面积加权均方根差在 2026 年 4 月、5 月和 10 月分别为 0.53、0.52 和 0.57 °C，面积加权平均差均小于 0.01 °C。这个比较检查了 SST 源之间的量级。海冰月均输入在 [0, 1] 内，MPAS-Seaice 在读取并插值月中边界后限制海冰覆盖率。</p>
+<p>按 1 月 1 日重启时刻在原、新月中边界间插值，海洋网格的 SST 和海冰覆盖率均方根差分别为 0.0052 °C 和 0.00036。ALL 的 2026 年 1 月火排放改用 GFED5.1NRT，替换了历史运行末端使用的 2025 年 1 月代理值。重启时刻的全球火源输入因此比原续接值低 8.64%（CO）、9.10%（BC）和 8.67%（SO₂）。</p>
+<table>
+<thead>
+<tr>
+<th>火排放物种</th>
+<th style="text-align:right">2026 年 1–11 月（Tg）</th>
+<th style="text-align:right">12 月代理（Tg）</th>
+<th style="text-align:right">全年输入（Tg）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO</td>
+<td style="text-align:right">527.239</td>
+<td style="text-align:right">18.346</td>
+<td style="text-align:right">545.585</td>
+</tr>
+<tr>
+<td>NOₓ（按 NO 质量）</td>
+<td style="text-align:right">20.029</td>
+<td style="text-align:right">1.116</td>
+<td style="text-align:right">21.145</td>
+</tr>
+<tr>
+<td>BC</td>
+<td style="text-align:right">2.177</td>
+<td style="text-align:right">0.111</td>
+<td style="text-align:right">2.287</td>
+</tr>
+<tr>
+<td>OC</td>
+<td style="text-align:right">28.489</td>
+<td style="text-align:right">0.995</td>
+<td style="text-align:right">29.484</td>
+</tr>
+<tr>
+<td>SO₂</td>
+<td style="text-align:right">5.629</td>
+<td style="text-align:right">0.272</td>
+<td style="text-align:right">5.901</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.globalfiredata.org/data.html">GFED 数据入口</a> · <a href="https://www.data.jma.go.jp/goos/data/pub/JMA-product/cobe2_sst_glb_M/2026/">JMA COBE-SST2 月度目录</a> · <a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst">NOAA OISST v2.1</a> · <a href="https://www.cesm.ucar.edu/working-groups/cvcwg/amip-sstice">NCAR AMIP 边界方法</a></p>
+<h2>续跑结果</h2>
+<p>两组均由各自的 2026 年 1 月 1 日 restart 启动，通过 SSH 各使用 32 个 MPI 进程。两组各归档 12 个 EAM 月均文件和 2027 年 1 月 1 日 restart。24 个文件的时间边界覆盖完整月份，两组都使用相同的 384 列物理网格。</p>
+<p>先在两组共同有效的网格上按面积计算月均，再按月份天数加权。AOD 在部分高纬网格缺测，共同有效面积最少覆盖全球的 96.4%。表中差值为 ALL 减 NoFIRE。CO 取最低模式层，近地面臭氧使用 <code>O3_SRF</code>。</p>
+<table>
+<thead>
+<tr>
+<th>全球平均诊断</th>
+<th>单位</th>
+<th style="text-align:right">ALL</th>
+<th style="text-align:right">NoFIRE</th>
+<th style="text-align:right">全年差值</th>
+<th style="text-align:right">1–11 月差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>550 nm 总 AOD</td>
+<td>无量纲</td>
+<td style="text-align:right">0.12374</td>
+<td style="text-align:right">0.10091</td>
+<td style="text-align:right">+0.02283</td>
+<td style="text-align:right">+0.02377</td>
+</tr>
+<tr>
+<td>550 nm BC AOD</td>
+<td>无量纲</td>
+<td style="text-align:right">0.0039399</td>
+<td style="text-align:right">0.0025178</td>
+<td style="text-align:right">+0.001422</td>
+<td style="text-align:right">+0.001439</td>
+</tr>
+<tr>
+<td>550 nm POM AOD</td>
+<td>无量纲</td>
+<td style="text-align:right">0.0066306</td>
+<td style="text-align:right">0.0019991</td>
+<td style="text-align:right">+0.004632</td>
+<td style="text-align:right">+0.004767</td>
+</tr>
+<tr>
+<td>近地面 O₃</td>
+<td>ppbv</td>
+<td style="text-align:right">27.872</td>
+<td style="text-align:right">25.726</td>
+<td style="text-align:right">+2.146</td>
+<td style="text-align:right">+2.275</td>
+</tr>
+<tr>
+<td>最低层 CO</td>
+<td>ppbv</td>
+<td style="text-align:right">80.132</td>
+<td style="text-align:right">67.526</td>
+<td style="text-align:right">+12.61</td>
+<td style="text-align:right">+13.13</td>
+</tr>
+<tr>
+<td>总降水</td>
+<td>mm/day</td>
+<td style="text-align:right">2.5763</td>
+<td style="text-align:right">2.5716</td>
+<td style="text-align:right">+0.00471</td>
+<td style="text-align:right">+0.009219</td>
+</tr>
+</tbody>
+</table>
+<p>总 AOD 的最大绝对月差出现在 8 月，为 +0.04168。CO 的最大绝对月差出现在 8 月，为 +22.648 ppbv。近地面臭氧的全年差值为 +2.146 ppbv，1–11 月差值为 +2.275 ppbv。</p>
+<p>总 AOD、最低层 CO 和近地面臭氧的月均值全年 12 个月在 ALL 中都较高。降水差值在月份之间变号，全年全球平均差为 +0.0047 mm/day。</p>
+<p><img src="figures/monthly-fire-response.png" alt="ALL 与 NoFIRE 的全球月均差" loading="lazy" /></p>
+<p><a href="tables/monthly-global.csv">下载全球月均诊断表</a></p>
+<h2>结果适用范围</h2>
+<p>这是一对自由运行模拟，从各自的历史轨迹继续积分，所以差值包含前期火源影响、化学响应和气象反馈。单一配对的降水差值也含内部天气变率。12 月的火排放与海温、海冰为代理输入，月中时间插值也使代理值参与 11 月下半月的计算。11 月海温、海冰月均仅覆盖 28 天。因此全年数值用于评价续跑和对照响应，仍需在更新完整月强迫后复算。</p>
+</article></main></body></html>

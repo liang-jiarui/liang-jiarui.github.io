@@ -1,0 +1,72 @@
+{
+  "scope": "CEDS land CO only, with physical emission scaling",
+  "transport_processes": {
+    "advection": false,
+    "convection": true,
+    "pbl_mixing": false
+  },
+  "response_model_level": 15,
+  "model_start_utc": "2015-01-01T00:00:00+00:00",
+  "model_end_utc": "2015-01-02T00:00:00+00:00",
+  "source_doi": "10.5281/zenodo.7512111",
+  "host": "comput22",
+  "omp_threads": 4,
+  "started_at": "2026-12-02T10:07:01+08:00",
+  "finished_at": "2026-12-02T10:07:44+08:00",
+  "phase_elapsed_seconds": {
+    "forward_and_adjoint": 22.23,
+    "positive_forward": 9.83,
+    "negative_forward": 10.35
+  },
+  "total_model_elapsed_seconds": 42.41,
+  "meteorology": "MERRA-2",
+  "grid_shape": [
+    72,
+    46,
+    47
+  ],
+  "diagnostic_at_utc": "2015-01-01T23:00:00+00:00",
+  "physical_scales": [
+    1.0,
+    1.1,
+    0.9
+  ],
+  "surface_grid_cells": 3312,
+  "diagnostic_sha256": "1cbf81776b096925c30a9af6f905fcf6989c58dcf29630d8cec2debe4be11792",
+  "input_sha256": {
+    "geos": "c57c04c1f21dc9e765e735834918ac278bd8ff41fe62bf0786bd00634f54f888",
+    "input.geos": "633817cd79ad1bbf58f770b0cde0dadbfc5b8478cc41bdd9b19dafb499b60a16",
+    "input.gcadj": "bf500ac55f1a93ec40ec5346a2a2bbed06ab0bd721113d5d06e4da7735aaffa0",
+    "restart.co.2015010100": "59ea791bf37c187267d58667a066c5aa337293a872c421174292d7d58421ebde"
+  },
+  "gradient_comparisons": [
+    {
+      "minimum_abs_fd_kg_per_box": 1,
+      "cells": 584,
+      "cells_exceeding_10_percent": 51,
+      "max_relative_error_percent": 86.04241371154785,
+      "relative_l2_error_percent": 0.00359498621200008
+    },
+    {
+      "minimum_abs_fd_kg_per_box": 10,
+      "cells": 505,
+      "cells_exceeding_10_percent": 1,
+      "max_relative_error_percent": 10.1185671488444,
+      "relative_l2_error_percent": 0.003456859348681655
+    },
+    {
+      "minimum_abs_fd_kg_per_box": 100,
+      "cells": 414,
+      "cells_exceeding_10_percent": 0,
+      "max_relative_error_percent": 1.38397216796875,
+      "relative_l2_error_percent": 0.003281878418415925
+    },
+    {
+      "minimum_abs_fd_kg_per_box": 1000,
+      "cells": 285,
+      "cells_exceeding_10_percent": 0,
+      "max_relative_error_percent": 0.33861958388741137,
+      "relative_l2_error_percent": 0.002843982720009987
+    }
+  ]
+}

@@ -512,6 +512,155 @@
 </table>
 <p>大相对误差集中在小于或等于 10 kg/格的弱信号。有限差分由两个单精度终点 CO 质量相减，弱信号对舍入误差敏感。4 线程下基线正向与伴随 4.74 秒，正扰动 2.06 秒，负扰动 2.07 秒，模式共 <strong>8.87 秒</strong>。该时间对应本次 24 小时 PBL 个例。<a href="tables/fig6b_ceds_20150101_validation.json">验证数据与校验和</a></p>
 <p>区域排放诊断和整年正向比较仍需补齐作者的 1°×1° 区域清单、时段缩放、区域掩膜、原始初值及归档 OH 和 CO 化学生成场。OSSE 依赖真值正演的逐时间步输出，MOPITT 同化还需恢复原观测算子、样本处理、滤波误差参数与月初重启。现有本机构建关闭了 MOPITT/HDF4，须用具备该观测能力的构建复跑同化。<a href="../../library/gcadj-paper-comparisons/report.html">GC-adjoint 论文复现对比</a></p>
+<h2>梯度试验数值与耗时</h2>
+<p>相对 L₂ 误差按有限差分绝对值大于 10 kg/格的格点计算。平流开启时，全域同时扰动产生的逐格终点响应和全域目标的逐格排放伴随梯度有不同的空间汇总口径，图表保留实际差异。</p>
+<p>&lt;!-- tang-gradient-results:start --&gt;</p>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">响应层</th>
+<th>运行状态</th>
+<th style="text-align:right">模式耗时（秒）</th>
+<th style="text-align:right">相对 L₂ 误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6a</td>
+<td style="text-align:right">1</td>
+<td><a href="tables/fig6a_ceds_20150101_validation.json">已计算</a></td>
+<td style="text-align:right">9.89</td>
+<td style="text-align:right">3.5742e-05%</td>
+</tr>
+<tr>
+<td>6b</td>
+<td style="text-align:right">1</td>
+<td><a href="tables/fig6b_ceds_20150101_validation.json">已计算</a></td>
+<td style="text-align:right">8.87</td>
+<td style="text-align:right">3.5498e-05%</td>
+</tr>
+<tr>
+<td>6c</td>
+<td style="text-align:right">1</td>
+<td><a href="tables/fig6c_ceds_20150101_validation.json">已计算</a></td>
+<td style="text-align:right">12.55</td>
+<td style="text-align:right">30.883%</td>
+</tr>
+<tr>
+<td>6d</td>
+<td style="text-align:right">1</td>
+<td><a href="tables/fig6d_ceds_20150101_validation.json">已计算</a></td>
+<td style="text-align:right">9.68</td>
+<td style="text-align:right">3.4906e-05%</td>
+</tr>
+<tr>
+<td>6e</td>
+<td style="text-align:right">1</td>
+<td><a href="tables/fig6e_ceds_20150101_validation.json">已计算</a></td>
+<td style="text-align:right">68.18</td>
+<td style="text-align:right">2.215e-05%</td>
+</tr>
+<tr>
+<td>6f</td>
+<td style="text-align:right">1</td>
+<td>等待验证</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>S10a</td>
+<td style="text-align:right">5</td>
+<td><a href="tables/fig6a_ceds_20150101_l05_validation.json">已计算</a></td>
+<td style="text-align:right">35.51</td>
+<td style="text-align:right">0.00016796%</td>
+</tr>
+<tr>
+<td>S10b</td>
+<td style="text-align:right">5</td>
+<td><a href="tables/fig6b_ceds_20150101_l05_validation.json">已计算</a></td>
+<td style="text-align:right">33.81</td>
+<td style="text-align:right">0.00016055%</td>
+</tr>
+<tr>
+<td>S10c</td>
+<td style="text-align:right">5</td>
+<td><a href="tables/fig6c_ceds_20150101_l05_validation.json">已计算</a></td>
+<td style="text-align:right">50.00</td>
+<td style="text-align:right">51.311%</td>
+</tr>
+<tr>
+<td>S10d</td>
+<td style="text-align:right">5</td>
+<td><a href="tables/fig6d_ceds_20150101_l05_validation.json">已计算</a></td>
+<td style="text-align:right">39.01</td>
+<td style="text-align:right">0.00015665%</td>
+</tr>
+<tr>
+<td>S10e</td>
+<td style="text-align:right">5</td>
+<td><a href="tables/fig6e_ceds_20150101_l05_validation.json">已计算</a></td>
+<td style="text-align:right">249.33</td>
+<td style="text-align:right">2.5715e-05%</td>
+</tr>
+<tr>
+<td>S10f</td>
+<td style="text-align:right">5</td>
+<td>等待验证</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>S11a</td>
+<td style="text-align:right">15</td>
+<td><a href="tables/fig6a_ceds_20150101_l15_validation.json">已计算</a></td>
+<td style="text-align:right">42.41</td>
+<td style="text-align:right">0.0034569%</td>
+</tr>
+<tr>
+<td>S11b</td>
+<td style="text-align:right">15</td>
+<td><a href="tables/fig6b_ceds_20150101_l15_validation.json">已计算</a></td>
+<td style="text-align:right">37.93</td>
+<td style="text-align:right">0.00067201%</td>
+</tr>
+<tr>
+<td>S11c</td>
+<td style="text-align:right">15</td>
+<td><a href="tables/fig6c_ceds_20150101_l15_validation.json">已计算</a></td>
+<td style="text-align:right">50.68</td>
+<td style="text-align:right">62.526%</td>
+</tr>
+<tr>
+<td>S11d</td>
+<td style="text-align:right">15</td>
+<td><a href="tables/fig6d_ceds_20150101_l15_validation.json">已计算</a></td>
+<td style="text-align:right">42.67</td>
+<td style="text-align:right">0.0011824%</td>
+</tr>
+<tr>
+<td>S11e</td>
+<td style="text-align:right">15</td>
+<td><a href="tables/fig6e_ceds_20150101_l15_validation.json">已计算</a></td>
+<td style="text-align:right">270.99</td>
+<td style="text-align:right">0.00010757%</td>
+</tr>
+<tr>
+<td>S11f</td>
+<td style="text-align:right">15</td>
+<td>等待验证</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>&lt;!-- tang-gradient-results:end --&gt;</td>
+<td style="text-align:right"></td>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
 <h2>原配置输入核对</h2>
 <table>
 <thead>

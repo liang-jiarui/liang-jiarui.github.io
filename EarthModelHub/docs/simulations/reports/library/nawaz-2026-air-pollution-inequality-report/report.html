@@ -290,6 +290,34 @@
 <h2>2010 年日本单受体 smoke</h2>
 <p>短测使用 Tang et al. (2023) v35n 的本地 FullChem 构建，在全球 2° × 2.5°、47 层上从 2010-01-01 00 UTC 正向积分到 02 UTC，再反向返回 00 UTC。采用 MERRA-2、HEMCO 3.6.2、2010 年 1 月 CEDS v2025-04 和 v2015-09 MERRA-2 气候态重启。WorldPop 2010 的日本 1 km 人口计数按像元中心归入模式网格，得到 43 个非零权重格点，保留约 1.281 亿人的总人口。 <a href="https://gmd.copernicus.org/articles/16/6377/2023/">Tang 2023</a> · <a href="https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2010/JPN/">WorldPop 2010 日本</a></p>
 <p>目标量为两个整点采样的日本人口加权近地层干 PM₂.₅ 分量，单位为 µg/m³。每格先用第一层空气体积将 SO₄、NH₄、NO₃、BC 和有机颗粒物质量转为浓度，有机颗粒物取 <code>1.8 × OC</code>，再按人口和采样时间平均。单独控制陆地人为亲水性黑碳（BCPI）的格点排放倍率。短测使用模式网格上的人口权重，省略卫星 PM₂.₅ 校正、自旋和未来情景投影。</p>
+<p>Slurm 作业 <strong>355453</strong> 在 <code>comput27</code> 以退出码 0 完成，运行 2 分 38 秒。日志和产物通过下列检查。</p>
+<table>
+<thead>
+<tr>
+<th>验收项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正向终点</td>
+<td><code>restart.geos5.2010010102</code> 包含 43 个有限值示踪物场，网格为 144 × 91 × 47</td>
+</tr>
+<tr>
+<td>伴随回读</td>
+<td>正向两次化学调用，反向两次化学调用。化学检查点按 00、01 UTC 写出，按 01、00 UTC 回读</td>
+</tr>
+<tr>
+<td>人口加权 PM₂.₅</td>
+<td>00 UTC 为 5.82982 µg/m³，01 UTC 为 5.71809 µg/m³，均值与 <code>OptData/cfn.01</code> 中的 5.77395 µg/m³ 一致</td>
+</tr>
+<tr>
+<td>BCPI 排放梯度</td>
+<td><code>OptData/gctm.gdt.01</code> 包含 13,104 个有限值，其中 158 个非零。最大值为 0.0304675 µg/m³ 每单位局地排放倍率</td>
+</tr>
+</tbody>
+</table>
+<p>此短测验收输出时刻、完整性和非零梯度。论文的 2010 年 GEOS-5、HTAP v2.2 以及完整受体与前体集合对应上面的正式实验。</p>
 <h2>Gallery 登记与复现范围</h2>
 <p>Gallery 登记了 <strong>29 条论文参考案例</strong>和 <strong>1 条单受体短测</strong>。论文参考包括 2010 年正向和伴随两项、2040 年 24 个情景与共同基线、2030 年补充分析和 2050 年区域 TF 分析。已核算作者归档中的中心结果。完整复跑仍需作者使用的 v35 源码修订、运行配置、正向初值以及 168 个受体国的原始灵敏度场。论文的数据可用性说明指出，原始灵敏度可向通讯作者索取。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">数据与代码可用性</a></p>
 <p>论文的一阶投影沿用 2010 年的化学与输送条件，模式配置省略人为逸散扬尘及二次有机气溶胶。一阶灵敏度无法描述二次无机气溶胶的高阶响应。表 1 的上下界来自 GBD 相对风险、人口和基础疾病死亡率的健康估计范围，未来排放与人口和疾病率投影的附加不确定性未纳入。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">论文 Uncertainty analysis</a></p>

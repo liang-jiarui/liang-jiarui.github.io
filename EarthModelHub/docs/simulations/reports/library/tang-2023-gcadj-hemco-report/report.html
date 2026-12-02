@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tang 2023 · GC-Adjoint-HEMCO 实验与验证 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Paper reproduction</p><article><h1>Tang 2023 · GC-Adjoint-HEMCO 实验与验证</h1>
+<p>两项模型扩展是 HEMCO 排放清单读取和原生 MERRA-2 气象读取。论文使用 GC-adjoint v35n 的全球 tagged-CO 模式，网格为 4°×5°、47 层。以下 16 项配置按论文协议登记。CEDS 单项已复算，MERRA-2 短测和初值梯度已有本地验证。整年对照、排放梯度与同化仍待复跑。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
+<h2>论文实验</h2>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>图表</th>
+<th>实验和输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>co_inventory_2015</code></td>
+<td>Figs. 2–3、Tables 1–2、Figs. S1–S9</td>
+<td>比较 2015 年各清单年总量、全球燃烧 CO 空间分布及月循环。对六个区域分别统计燃烧、NMVOC 氧化、CH₄ 氧化与 OH 损失。作者版先守恒插值到 1°×1°，再分时缩放、重网格到模式网格并施加区域掩膜。</td>
+</tr>
+<tr>
+<td><code>forward_merra2_2015</code>、<code>forward_geosfp_2015</code></td>
+<td>Fig. 4</td>
+<td>用 GC-Adjoint-HEMCO 分别做 2015 年 MERRA-2 和 GEOS-FP 正向比较。计算年均地表 CO（ppbv）和干空气柱平均 CO（XCO）及两组差值。</td>
+</tr>
+<tr>
+<td><code>forward_gc_v12_2015</code>、<code>forward_gcadjoint_std_2015</code></td>
+<td>Fig. 5、Table 2</td>
+<td>对照 GC-v12（12.8.1）、GC-Adjoint-HEMCO 与 GC-Adjoint-STD 的六区域地表 CO 和 XCO。GC-v12 使用直接插值，标准伴随版使用旧人为排放与 GFED3。Fig. 5 所用的逐例气象与初始配置有待核对。</td>
+</tr>
+<tr>
+<td><code>gradient_convection_24h</code>、<code>gradient_pbl_24h</code>、<code>gradient_advection_24h</code></td>
+<td>Fig. 6a–c</td>
+<td>24 小时分别只开对流、PBL 混合、平流，逐格比较伴随和中心差分。</td>
+</tr>
+<tr>
+<td><code>gradient_combined_24h</code>、<code>gradient_combined_7d</code>、<code>gradient_combined_month</code></td>
+<td>Fig. 6d–f</td>
+<td>同时开对流与 PBL 混合，关闭平流。分别比较 24 小时、7 天、1 个月的窗口。从补充材料核对 PBL 内和自由对流层的结果。</td>
+</tr>
+<tr>
+<td><code>osse_truth_2015</code>、<code>osse_fullobs_2015</code>、<code>osse_mopitt_2015</code></td>
+<td>Fig. 7、Table 3</td>
+<td>用默认排放的正向 CO 生成真值。FullOBS 同化完整格点、层和时间步，MOPITT 组按卫星足迹与时间采样并使用先验和平均核。人为 CO 先验缩放 0.5，真值 1.0。比较区域年度缩放和柱 CO 偏差。</td>
+</tr>
+<tr>
+<td><code>mopitt_kalman_2015</code></td>
+<td>Fig. 8</td>
+<td>用模式正演和真实 MOPITT V7J 做逐小时顺序 Kalman 滤波，保存 12 个月初 CO 状态。对比滤波前后的月初柱 CO 相对偏差。</td>
+</tr>
+<tr>
+<td><code>mopitt_4dvar_2015</code></td>
+<td>Fig. 9、Table 4</td>
+<td>从优化后的月初状态起跑，以月度 4D-Var 同化真实 MOPITT V7J。输出先验和后验人为排放、区域年度缩放和柱 CO 偏差。</td>
+</tr>
+</tbody>
+</table>
+<p>Fig. 6 的控制量是 CO 排放缩放因子。每个过程组合用相同输入计算伴随梯度，并对缩放因子施加正负各 10% 的扰动，以两次正向终点结果作中心差分。先核对第 1 层的 <code>LFD_GLOB</code> 诊断。论文给出了窗口长度，起始日期和逐例运行配置仍需恢复。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section3">论文 §3.1</a></p>
+<p>月度优化使用 L-BFGS-B，每个窗口执行 40 次正向与反向迭代，取最后一次被接受的迭代。观测误差设为 20%，燃烧与生物源 VOC 氧化合并控制量的先验误差为 50%，单独优化的全球 CH₄ 氧化源为 25%。真实观测使用白天的 MOPITT V7J 联合反演产品。偏差按 (模式 − 观测) / 观测计算。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文 §2.1、§2.6、§3.2–3.3</a> · <a href="https://doi.org/10.5067/TERRA/MOPITT/MOP02J_L2.007">MOPITT 数据</a></p>
+<h2>定量对照</h2>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align:right">OSSE-FullOBS 年度缩放</th>
+<th style="text-align:right">OSSE-MOPITT 年度缩放</th>
+<th style="text-align:right">真实 MOPITT 年度缩放</th>
+<th style="text-align:right">先验 / 后验排放（Tg CO/年）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亚洲</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.04</td>
+<td style="text-align:right">1.16</td>
+<td style="text-align:right">243.53 / 283.20</td>
+</tr>
+<tr>
+<td>北美</td>
+<td style="text-align:right">0.97</td>
+<td style="text-align:right">0.88</td>
+<td style="text-align:right">1.47</td>
+<td style="text-align:right">34.42 / 50.47</td>
+</tr>
+<tr>
+<td>非洲</td>
+<td style="text-align:right">0.97</td>
+<td style="text-align:right">1.01</td>
+<td style="text-align:right">1.52</td>
+<td style="text-align:right">23.24 / 35.34</td>
+</tr>
+<tr>
+<td>南美</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.02</td>
+<td style="text-align:right">1.41</td>
+<td style="text-align:right">30.39 / 42.92</td>
+</tr>
+<tr>
+<td>欧洲</td>
+<td style="text-align:right">0.98</td>
+<td style="text-align:right">0.84</td>
+<td style="text-align:right">1.60</td>
+<td style="text-align:right">25.94 / 41.62</td>
+</tr>
+<tr>
+<td>澳大利亚</td>
+<td style="text-align:right">0.94</td>
+<td style="text-align:right">0.81</td>
+<td style="text-align:right">1.38</td>
+<td style="text-align:right">2.02 / 2.79</td>
+</tr>
+</tbody>
+</table>
+<p>以上区域结果是论文 Tables 3–4 的验收目标。Table 2 也列出六区域的正向源汇与浓度对照。在重跑中需沿用论文 Fig. 2a 的区域掩膜，才能逐项比较。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文 Tables 2–4</a></p>
+<h2>本地证据</h2>
+<table>
+<thead>
+<tr>
+<th>验证</th>
+<th>结果</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CEDS 全球陆源积分</td>
+<td><strong>613.566419 Tg CO/年</strong>，相对论文 GC-Adjoint-HEMCO 的 <strong>613.85 Tg CO/年</strong> 偏低 <strong>0.0462%</strong></td>
+<td>使用作者 <code>CEDS_driver</code> 和 <code>GET_CEDS_CO</code>，按源码规则用 CEDS v2018-08 的 2014 文件表示 2015，按真实月长累积。船舶另计 <strong>0.688573 Tg CO/年</strong>。覆盖 Table 1 的 CEDS 一项。<a href="tables/ceds_2015_monthly.csv">逐月复算</a></td>
+</tr>
+<tr>
+<td>6 小时原生 MERRA-2 短测</td>
+<td>2015-01-01 00–06 UTC 正常结束，CO 诊断和末时刻重启各有 <strong>155,664</strong> 个有限值</td>
+<td>验证气象读取、被动 CO 输送和 PBL 混合。排放、化学和伴随关闭。</td>
+</tr>
+<tr>
+<td>24 小时 PBL 伴随与有限差分</td>
+<td><strong>3,312</strong> 个近地面格点的最大相对误差 <strong>0.001094%</strong>，相对 L₂ 误差 <strong>0.000113%</strong>。诊断文件与独立复跑逐字节相同</td>
+<td>MERRA-2，仅开 PBL 混合，扰动变量为第一层<strong>初始 CO 缩放因子</strong>。论文 Fig. 6b 的验收变量为<strong>排放缩放因子</strong>。</td>
+</tr>
+</tbody>
+</table>
+<p>区域排放诊断和整年正向比较仍需补齐作者的 1°×1° 区域清单、时段缩放、区域掩膜、原始初值及归档 OH 和 CO 化学生成场。OSSE 依赖真值正演的逐时间步输出，MOPITT 同化还需恢复原观测算子、样本处理、滤波误差参数与月初重启。现有本机构建关闭了 MOPITT/HDF4，须用具备该观测能力的构建复跑同化。<a href="../../library/gcadj-paper-comparisons/report.html">GC-adjoint 论文复现对比</a></p>
+</article></main></body></html>

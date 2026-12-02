@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:23:33Z",
+  "updated_at": "2026-12-02T01:32:29Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -23,6 +23,28 @@
         "被动 CO 初值敏感度 · 仅 PBL 混合"
       ],
       "description": "24 小时被动 CO 边界层混合。全球 3312 个近地面格点的伴随与二阶有限差分最大相对误差 0.001094%，独立复跑与本地基线逐字节一致。这里扰动的是初始 CO，论文 Fig. 6(b) 扰动的是 CO 排放。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-HEMCO v35n · 2015 CEDS 全球陆源 CO",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_ceds_co",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co",
+        "Benchmark experiments",
+        "CEDS 原生模块离线积分",
+        "benchmark",
+        "benchmark_2015_ceds_co",
+        "completed",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°"
+      ],
+      "description": "用作者原生 CEDS 模块逐月重网格并积分。2015 年陆源为 613.566419 Tg CO，论文 Table 1 为 613.85 Tg CO，相差 −0.0462%。"
     },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
@@ -22573,6 +22595,352 @@
       "description": "简化模型流程验收，不是论文冻结参数。案例 learning_oscar_smoke。组 smoke。时段 0–1755（含首尾标签）。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2015 年 CO 排放与源汇诊断",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fco_inventory_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
+        "Tagged CO 排放与源汇",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "co_inventory_2015",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层",
+        "排放与源汇"
+      ],
+      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源单项复算。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-HEMCO · GEOS-FP",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_geosfp_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015",
+        "Tagged CO 正向输送与化学",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "forward_geosfp_2015",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层",
+        "正向对照"
+      ],
+      "description": "与同版本 MERRA-2 模拟构成双气象对照。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-HEMCO · MERRA-2",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_merra2_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
+        "Tagged CO 正向输送与化学",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "forward_merra2_2015",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层",
+        "正向对照"
+      ],
+      "description": "与同版本 GEOS-FP 模拟比较 2015 年地表 CO 和柱平均 XCO。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6c · 仅平流 · 24 h",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_advection_24h",
+      "keywords": [
+        "24 h",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h",
+        "Tagged CO 排放梯度",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "gradient_advection_24h",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6d · 对流与边界层混合 · 24 h",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_24h",
+      "keywords": [
+        "24 h",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h",
+        "Tagged CO 排放梯度",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "gradient_combined_24h",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6e · 对流与边界层混合 · 7 d",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_7d",
+      "keywords": [
+        "7 d",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d",
+        "Tagged CO 排放梯度",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "gradient_combined_7d",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6f · 对流与边界层混合 · 1 month",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_month",
+      "keywords": [
+        "1 month",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month",
+        "Tagged CO 排放梯度",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "gradient_combined_month",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6a · 仅对流 · 24 h",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_convection_24h",
+      "keywords": [
+        "24 h",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h",
+        "Tagged CO 排放梯度",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "gradient_convection_24h",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6b · 仅边界层混合 · 24 h",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_pbl_24h",
+      "keywords": [
+        "24 h",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h",
+        "Tagged CO 排放梯度",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "gradient_pbl_24h",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "MOPITT · 人为 CO 月度反演",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fmopitt_4dvar_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015",
+        "MOPITT 反演",
+        "Tagged CO MOPITT 4D-Var",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "mopitt_4dvar_2015",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "读取 Kalman 校正的月初 CO，以真实 MOPITT V7J 同化估计 2015 年人为 CO 排放。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "MOPITT · 月初 CO 状态校正",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fmopitt_kalman_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015",
+        "MOPITT 反演",
+        "Tagged CO 顺序 Kalman 滤波",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "mopitt_kalman_2015",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "以 MOPITT V7J 和模式正演作逐小时顺序 Kalman 滤波，归档每月月初 CO 作为 4D-Var 初值。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSSE-FullOBS",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_fullobs_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015",
+        "OSSE",
+        "Tagged CO 伪观测 4D-Var",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "osse_fullobs_2015",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "在每个格点、每层、每个模式时间步同化真值 CO。 人为 CO 先验缩放为 0.5，真值为 1.0。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSSE-MOPITT",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_mopitt_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015",
+        "OSSE",
+        "Tagged CO 伪观测 4D-Var",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "osse_mopitt_2015",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "按卫星足迹和时间采样模式真值，并用 MOPITT 先验和平均核生成伪观测。 人为 CO 先验缩放为 0.5，真值为 1.0。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSSE · 真值正向模拟",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_truth_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015",
+        "OSSE",
+        "Tagged CO 真值正向",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "osse_truth_2015",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "保持默认 CO 排放，归档每一格、每层、每个时间步的 CO，为两组 OSSE 生成伪观测。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-STD · v35n",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_v35n%2Fforward_gcadjoint_std_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015",
+        "Tagged CO 正向输送与化学",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "forward_gcadjoint_std_2015",
+        "gcadj",
+        "gcadj_v35n",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层",
+        "正向对照"
+      ],
+      "description": "标准伴随版本的正向对照，使用旧人为和火排放清单。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/geoschem/gc_12_8_1/forward_gc_v12_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-v12 · GEOS-Chem 12.8.1",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgeoschem%2Fgc_12_8_1%2Fforward_gc_v12_2015",
+      "keywords": [
+        "2015-01-01",
+        "2016-01-01",
+        "@tang_2023_gcadj_hemco/geoschem/gc_12_8_1/forward_gc_v12_2015",
+        "Tagged CO 正向输送与化学",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "forward_gc_v12_2015",
+        "gc_12_8_1",
+        "geoschem",
+        "reference",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层",
+        "正向对照"
+      ],
+      "description": "论文正向基准。将原始清单直接插值到模式网格，参与六区域地表 CO 和 XCO 对照。"
+    },
+    {
       "id": "emh:simulation:@trendy_v15_gcb2026/cesm/clm6_0/ad",
       "hub": "EMH",
       "type": "Simulation",
@@ -25566,6 +25934,17 @@
       "keywords": [
         "simple_esm_learning"
       ]
+    },
+    {
+      "id": "emh:task:tang_2023_gcadj_hemco",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Tang 2023 · GC-Adjoint-HEMCO",
+      "url": "../EarthModelHub/docs/simulations/?task=tang_2023_gcadj_hemco",
+      "keywords": [
+        "tang_2023_gcadj_hemco"
+      ],
+      "description": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。"
     },
     {
       "id": "emh:task:trendy_v15_gcb2026",
@@ -31668,6 +32047,186 @@
   ],
   "recent": [
     {
+      "id": "emh:task:tang_2023_gcadj_hemco",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Tang 2023 · GC-Adjoint-HEMCO",
+      "description": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+      "url": "../EarthModelHub/docs/simulations/?task=tang_2023_gcadj_hemco",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-HEMCO v35n · 2015 CEDS 全球陆源 CO",
+      "description": "用作者原生 CEDS 模块逐月重网格并积分。2015 年陆源为 613.566419 Tg CO，论文 Table 1 为 613.85 Tg CO，相差 −0.0462%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_ceds_co",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "2015 年 CO 排放与源汇诊断",
+      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源单项复算。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fco_inventory_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-HEMCO · GEOS-FP",
+      "description": "与同版本 MERRA-2 模拟构成双气象对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_geosfp_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-HEMCO · MERRA-2",
+      "description": "与同版本 GEOS-FP 模拟比较 2015 年地表 CO 和柱平均 XCO。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_merra2_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6c · 仅平流 · 24 h",
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_advection_24h",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6d · 对流与边界层混合 · 24 h",
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_24h",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6e · 对流与边界层混合 · 7 d",
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_7d",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6f · 对流与边界层混合 · 1 month",
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_month",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6a · 仅对流 · 24 h",
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_convection_24h",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fig. 6b · 仅边界层混合 · 24 h",
+      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_pbl_24h",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "MOPITT · 人为 CO 月度反演",
+      "description": "读取 Kalman 校正的月初 CO，以真实 MOPITT V7J 同化估计 2015 年人为 CO 排放。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fmopitt_4dvar_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "MOPITT · 月初 CO 状态校正",
+      "description": "以 MOPITT V7J 和模式正演作逐小时顺序 Kalman 滤波，归档每月月初 CO 作为 4D-Var 初值。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fmopitt_kalman_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSSE-FullOBS",
+      "description": "在每个格点、每层、每个模式时间步同化真值 CO。 人为 CO 先验缩放为 0.5，真值为 1.0。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_fullobs_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSSE-MOPITT",
+      "description": "按卫星足迹和时间采样模式真值，并用 MOPITT 先验和平均核生成伪观测。 人为 CO 先验缩放为 0.5，真值为 1.0。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_mopitt_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSSE · 真值正向模拟",
+      "description": "保持默认 CO 排放，归档每一格、每层、每个时间步的 CO，为两组 OSSE 生成伪观测。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_truth_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-Adjoint-STD · v35n",
+      "description": "标准伴随版本的正向对照，使用旧人为和火排放清单。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_v35n%2Fforward_gcadjoint_std_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/geoschem/gc_12_8_1/forward_gc_v12_2015",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-v12 · GEOS-Chem 12.8.1",
+      "description": "论文正向基准。将原始清单直接插值到模式网格，参与六区域地表 CO 和 XCO 对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgeoschem%2Fgc_12_8_1%2Fforward_gc_v12_2015",
+      "date": "2026-12-02T01:32:29Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@install_smoke/gcadj/gcadj_hemco_tang_2023/smoke_20150101_merra2_4x5",
       "hub": "EMH",
       "type": "Simulation",
@@ -31736,186 +32295,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-CH4",
       "date": "2026-12-02T01:00:55Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · AerChemMIP · piClim-control",
-      "description": "1850 固定强迫对照，编译使用 F1850 库存下边界。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · CDRMIP · 1pctCO2",
-      "description": "从 piControl 状态初始化并重置为模式年 1。CO₂ 每年增加 1%，到 4× 后封顶以便在 0141-01-01 分支。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/1pctCO2-cdr",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · CDRMIP · 1pctCO2-cdr",
-      "description": "从四倍 CO₂ 处分支，CO₂ 每年下降 1%，到 284.317 ppm 后保持，分支后积分 200 年。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2-cdr",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_cdrmip_ne4/e3sm/E3SM_v3_0_2/piControl",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · CDRMIP · piControl",
-      "description": "耦合 1850 控制，从 ne4 支持的冷启动开始，计划 500 年并检查末 100 年漂移。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cdrmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/historical",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · ScenarioMIP · historical",
-      "description": "耦合历史模拟 1850–2014，由 ne4 piControl 初始化，保留 2015-01-01 重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhistorical",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp245",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · ScenarioMIP · ssp245",
-      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP245 的 CMIP6 情景强迫。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp245",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp370",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · ScenarioMIP · ssp370",
-      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP370 的 CMIP6 情景强迫。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp370",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_scenariomip_ne4/e3sm/E3SM_v3_0_2/ssp585",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · ScenarioMIP · ssp585",
-      "description": "由同一 historical 的 2015-01-01 重启分支，采用 WCYCLSSP585 的 CMIP6 情景强迫。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_scenariomip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fssp585",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-4xCO2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2",
-      "description": "仅将 CO₂ 改为 CMIP7 1850 的四倍，约 1137.189 ppm。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-4xCO2",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-aer",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-aer",
-      "description": "仅使用 2021 人为气溶胶及前体排放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-aer",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-anthro",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-anthro",
-      "description": "2021 GHG、臭氧、气溶胶和土地利用。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-anthro",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-control",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-control",
-      "description": "1850 强迫对照。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-ghg",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-ghg",
-      "description": "仅使用 2021 长寿命温室气体浓度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-ghg",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-lu",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-lu",
-      "description": "仅使用 2021 土地利用。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-lu",
-      "date": "2026-12-02T01:00:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@hemco_history/hemco/hemco_3_12_0/ALL_025_03125_GEOSFP",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ALL_025_03125_GEOSFP",
-      "description": "GEOSFP · standalone_emissions；SoilNOx=off，GFED=on，FINN=off",
-      "url": "../EarthModelHub/docs/simulations/?q=%40hemco_history%2Fhemco%2Fhemco_3_12_0%2FALL_025_03125_GEOSFP",
-      "date": "2026-12-02T00:40:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@hemco_history/hemco/hemco_3_6_2/ALL_05_0625_MERRA2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ALL_05_0625_MERRA2",
-      "description": "MERRA2 · standalone_emissions；SoilNOx=off，GFED=on，FINN=off",
-      "url": "../EarthModelHub/docs/simulations/?q=%40hemco_history%2Fhemco%2Fhemco_3_6_2%2FALL_05_0625_MERRA2",
-      "date": "2026-12-02T00:40:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@hemco_history/hemco/hemco_3_6_2/ALL_HEMCO",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ALL_HEMCO",
-      "description": "MERRA2 · standalone_emissions；SoilNOx=off，GFED=on，FINN=off",
-      "url": "../EarthModelHub/docs/simulations/?q=%40hemco_history%2Fhemco%2Fhemco_3_6_2%2FALL_HEMCO",
-      "date": "2026-12-02T00:40:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@hemco_history/hemco/hemco_3_6_2/ALL_HEMCO_2000",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ALL_HEMCO_2000",
-      "description": "MERRA2 · standalone_emissions；SoilNOx=off，GFED=on，FINN=off",
-      "url": "../EarthModelHub/docs/simulations/?q=%40hemco_history%2Fhemco%2Fhemco_3_6_2%2FALL_HEMCO_2000",
-      "date": "2026-12-02T00:40:43Z",
-      "change": "updated"
     },
     {
       "id": "paper-replicates:paper reproduction:clow-2025-james",

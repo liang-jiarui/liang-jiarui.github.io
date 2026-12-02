@@ -18724,9 +18724,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:43:11Z",
-    "model_date": "0026-10-24",
-    "model_date_observed_at": "2026-12-02T01:28:20Z",
+    "estimated_finish_at": "2026-12-02T04:42:56Z",
+    "model_date": "0026-11-23",
+    "model_date_observed_at": "2026-12-02T01:32:07Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18771,9 +18771,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:45:54Z",
-    "model_date": "0026-10-04",
-    "model_date_observed_at": "2026-12-02T01:28:16Z",
+    "estimated_finish_at": "2026-12-02T04:45:37Z",
+    "model_date": "0026-11-04",
+    "model_date_observed_at": "2026-12-02T01:32:10Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18865,9 +18865,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T12:02:45Z",
-    "model_date": "0654-01-23",
-    "model_date_observed_at": "2026-12-02T01:28:17Z",
+    "estimated_finish_at": "2026-12-07T12:21:03Z",
+    "model_date": "0654-03-19",
+    "model_date_observed_at": "2026-12-02T01:32:08Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19607,9 +19607,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T04:54:59Z",
-    "model_date": "0047-06-24",
-    "model_date_observed_at": "2026-12-02T01:28:21Z",
+    "estimated_finish_at": "2026-12-09T05:06:28Z",
+    "model_date": "0047-08-05",
+    "model_date_observed_at": "2026-12-02T01:32:10Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -44030,6 +44030,794 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "co_inventory_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "2015 年 CO 排放与源汇诊断",
+    "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源单项复算。",
+    "compset": "Tagged CO 排放与源汇",
+    "res": "全球 4°×5°，47 层",
+    "group": "排放与源汇",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "forward_merra2_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "GC-Adjoint-HEMCO · MERRA-2",
+    "description": "与同版本 GEOS-FP 模拟比较 2015 年地表 CO 和柱平均 XCO。",
+    "compset": "Tagged CO 正向输送与化学",
+    "res": "全球 4°×5°，47 层",
+    "group": "正向对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "forward_geosfp_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "GC-Adjoint-HEMCO · GEOS-FP",
+    "description": "与同版本 MERRA-2 模拟构成双气象对照。",
+    "compset": "Tagged CO 正向输送与化学",
+    "res": "全球 4°×5°，47 层",
+    "group": "正向对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/geoschem/gc_12_8_1/forward_gc_v12_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "forward_gc_v12_2015",
+    "model": "geoschem",
+    "version": "gc_12_8_1",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "GC-v12 · GEOS-Chem 12.8.1",
+    "description": "论文正向基准。将原始清单直接插值到模式网格，参与六区域地表 CO 和 XCO 对照。",
+    "compset": "Tagged CO 正向输送与化学",
+    "res": "全球 4°×5°，47 层",
+    "group": "正向对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/geoschem/gc_12_8_1/forward_gc_v12_2015"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/geoschem/gc_12_8_1/forward_gc_v12_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "forward_gcadjoint_std_2015",
+    "model": "gcadj",
+    "version": "gcadj_v35n",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "GC-Adjoint-STD · v35n",
+    "description": "标准伴随版本的正向对照，使用旧人为和火排放清单。",
+    "compset": "Tagged CO 正向输送与化学",
+    "res": "全球 4°×5°，47 层",
+    "group": "正向对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_v35n"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "gradient_convection_24h",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Fig. 6a · 仅对流 · 24 h",
+    "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+    "compset": "Tagged CO 排放梯度",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "length": "24 h"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_convection_24h"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "gradient_pbl_24h",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Fig. 6b · 仅边界层混合 · 24 h",
+    "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+    "compset": "Tagged CO 排放梯度",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "length": "24 h"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_pbl_24h"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "gradient_advection_24h",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Fig. 6c · 仅平流 · 24 h",
+    "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+    "compset": "Tagged CO 排放梯度",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "length": "24 h"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "gradient_combined_24h",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Fig. 6d · 对流与边界层混合 · 24 h",
+    "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+    "compset": "Tagged CO 排放梯度",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "length": "24 h"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "gradient_combined_7d",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Fig. 6e · 对流与边界层混合 · 7 d",
+    "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+    "compset": "Tagged CO 排放梯度",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "length": "7 d"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "gradient_combined_month",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Fig. 6f · 对流与边界层混合 · 1 month",
+    "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
+    "compset": "Tagged CO 排放梯度",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "length": "1 month"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "osse_truth_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "OSSE · 真值正向模拟",
+    "description": "保持默认 CO 排放，归档每一格、每层、每个时间步的 CO，为两组 OSSE 生成伪观测。",
+    "compset": "Tagged CO 真值正向",
+    "res": "全球 4°×5°，47 层",
+    "group": "OSSE",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "osse_fullobs_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "OSSE-FullOBS",
+    "description": "在每个格点、每层、每个模式时间步同化真值 CO。 人为 CO 先验缩放为 0.5，真值为 1.0。",
+    "compset": "Tagged CO 伪观测 4D-Var",
+    "res": "全球 4°×5°，47 层",
+    "group": "OSSE",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_fullobs_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "osse_mopitt_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "OSSE-MOPITT",
+    "description": "按卫星足迹和时间采样模式真值，并用 MOPITT 先验和平均核生成伪观测。 人为 CO 先验缩放为 0.5，真值为 1.0。",
+    "compset": "Tagged CO 伪观测 4D-Var",
+    "res": "全球 4°×5°，47 层",
+    "group": "OSSE",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_mopitt_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "mopitt_kalman_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "MOPITT · 月初 CO 状态校正",
+    "description": "以 MOPITT V7J 和模式正演作逐小时顺序 Kalman 滤波，归档每月月初 CO 作为 4D-Var 初值。",
+    "compset": "Tagged CO 顺序 Kalman 滤波",
+    "res": "全球 4°×5°，47 层",
+    "group": "MOPITT 反演",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_kalman_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "mopitt_4dvar_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "MOPITT · 人为 CO 月度反演",
+    "description": "读取 Kalman 校正的月初 CO，以真实 MOPITT V7J 同化估计 2015 年人为 CO 排放。",
+    "compset": "Tagged CO MOPITT 4D-Var",
+    "res": "全球 4°×5°，47 层",
+    "group": "MOPITT 反演",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:29:38Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/mopitt_4dvar_2015"
+      ]
+    }
+  },
+  {
     "id": "@trendy_v15_gcb2026/cesm/clm6_0/ad",
     "task": "trendy_v15_gcb2026",
     "name": "gcb2026_clm6_ad",
@@ -46539,9 +47327,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:33:17Z",
-    "model_date": "2003-05-24",
-    "model_date_observed_at": "2026-12-02T01:29:22Z",
+    "estimated_finish_at": "2026-12-03T08:34:17Z",
+    "model_date": "2003-06-05",
+    "model_date_observed_at": "2026-12-02T01:32:18Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -46583,9 +47371,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:46:28Z",
-    "model_date": "2013-01-25",
-    "model_date_observed_at": "2026-12-02T01:29:27Z",
+    "estimated_finish_at": "2026-12-02T17:47:01Z",
+    "model_date": "2013-02-05",
+    "model_date_observed_at": "2026-12-02T01:32:09Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -49528,6 +50316,12 @@
     "smoke_plan": true,
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/gcadj/gcadj_hemco_tang_2023/smoke_20150101_merra2_4x5",
       "preview": "python -m src.simulations check @install_smoke/gcadj/gcadj_hemco_tang_2023/smoke_20150101_merra2_4x5"
@@ -49965,6 +50759,10 @@
       {
         "label": "GC-adjoint paper comparisons",
         "path": "reports/library/gcadj-paper-comparisons/report.html"
+      },
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
     "commands": {
@@ -49973,6 +50771,66 @@
     "result_paths": {
       "cases": [
         "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl"
+      ],
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ]
+    }
+  },
+  {
+    "id": "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co",
+    "task": "benchmark",
+    "name": "benchmark_2015_ceds_co",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "GC-Adjoint-HEMCO v35n · 2015 CEDS 全球陆源 CO",
+    "description": "用作者原生 CEDS 模块逐月重网格并积分。2015 年陆源为 613.566419 Tg CO，论文 Table 1 为 613.85 Tg CO，相差 −0.0462%。",
+    "compset": "CEDS 原生模块离线积分",
+    "res": "全球 4°×5°",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2015-01-01",
+      "end": "2016-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "created_at": "2026-12-02T01:31:43Z",
+    "created_at_kind": "configuration",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023)",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "Published source",
+        "url": "https://doi.org/10.5281/zenodo.7512111"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/model/gcadj/experiments/gcadj_hemco_tang_2023/benchmark_2015_ceds_co"
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"

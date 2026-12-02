@@ -60,12 +60,45 @@
 </tbody>
 </table>
 <p><a href="https://gmd.copernicus.org/articles/13/3643/2020/#App1.Ch1.S4.T8">Tsujino 等（2020），表 D2</a></p>
-<p>EMH 对照点待补入。</p>
+<h3>CESM2 和 E3SM 的 OMIP 首年表层温度</h3>
+<p>来自 Clow 复现项目中两个已完成的一年启动积分。CESM2 POP2 用湿格面积 TAREA 加权，E3SM MPAS-Ocean 用网格 areaCell 和湿域掩膜。各月用实际采样时长加权，误差条显示月际最小至最大值。初始条件、海洋网格和内部湿域有差别，此图仅用于核对短期归档。</p>
+<p><img src="figures/startup-sst.png" alt="CESM2 和 E3SM 的 OMIP 首年表层温度" loading="lazy" /></p>
+<p>图 2 · 蓝点为 EMH 案例，误差条定义见表。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th>来源类别</th>
+<th style="text-align:right">数值</th>
+<th style="text-align:right">下界–上界</th>
+<th>区间定义</th>
+<th>运行来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40clow_2025_james_completed%2Fcesm%2Fcesm2_1_5%2Fclow2025_GOMIP_JRA_1yr_554a5dbc87">CESM2 POP2</a></td>
+<td>EMH</td>
+<td style="text-align:right">18.180</td>
+<td style="text-align:right">18.017–18.379</td>
+<td>12 个月平均值的最小值至最大值</td>
+<td>imported-d560a7919cacca669b240a10</td>
+</tr>
+<tr>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Fclow2025_GMPAS_OIECO_JRA_1yr_7a8c20fb7f">E3SM MPAS-Ocean</a></td>
+<td>EMH</td>
+<td style="text-align:right">18.275</td>
+<td style="text-align:right">18.018–18.550</td>
+<td>12 个月平均值的最小值至最大值</td>
+<td>legacy-befbd01b5cae07e89ffbc4731628d631</td>
+</tr>
+</tbody>
+</table>
 <h2>模型与案例覆盖</h2>
 <p>目录核对日期为 2026-12-02（北京时间）。</p>
 <p>A CMIP7 model roster has not been verified for this MIP.</p>
 <p><img src="figures/coverage.png" alt="各资料来源的模型名单及登记案例数量" loading="lazy" /></p>
-<p>图 2 · 各来源按各自覆盖口径计数，名单可以重叠。Gallery 的两个条形统计的是案例数。N/A 表示目录缺少已核实的模型名单。</p>
+<p>图 3 · 各来源按各自覆盖口径计数，名单可以重叠。Gallery 的两个条形统计的是案例数。N/A 表示目录缺少已核实的模型名单。</p>
 <p>该 MIP 文件夹暂无本地模拟或公开数据案例登记。</p>
 <h2>来源与后续对照</h2>
 <ul>

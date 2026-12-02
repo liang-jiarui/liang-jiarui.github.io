@@ -467,6 +467,7 @@
     {
       "id": "gleam",
       "title": "GLEAM v4.1a land water cycle",
+      "short_title": "GLEAM v4.1a",
       "category": "Hydrology",
       "description": "Monthly historical land evaporation, evaporative stress, and surface and root-zone soil moisture. Gallery diagnostics describe the processed 2° × 2.5° predictor grid.",
       "role": "feature",
@@ -725,6 +726,7 @@
     {
       "id": "clm_hdm",
       "title": "CLM human population density",
+      "short_title": "CLM population",
       "category": "Human activity",
       "description": "CLM CMIP6 population density (Li HYDE hist + SSP); 0.5 deg annual hdm",
       "role": "feature",
@@ -766,6 +768,7 @@
     {
       "id": "cam_emis_ndep",
       "title": "CAM emissions and nitrogen deposition",
+      "short_title": "CAM emissions & Ndep",
       "category": "Nitrogen",
       "description": "CMIP6 historical emissions + e1 HEMCO emission/deposition merge; 1850-1999 CMIP6 + 2000-2023 e1",
       "role": "feature_and_label",
@@ -1107,6 +1110,7 @@
     {
       "id": "cam_ndep",
       "title": "CAM wet nitrogen deposition",
+      "short_title": "CAM wet deposition",
       "category": "Nitrogen",
       "description": "CAM wet deposition NHx/NOy; fv1.9x2.5 native, regridded to ml grid",
       "role": "feature",
@@ -1149,6 +1153,7 @@
     {
       "id": "gdp_ec",
       "title": "GDP and electricity consumption",
+      "short_title": "GDP & electricity",
       "category": "Human activity",
       "description": "GDP and electricity consumption annual grids; Mollweide TIF resampled to ml grid",
       "role": "feature",
@@ -1444,6 +1449,7 @@
     {
       "id": "srunet_npp",
       "title": "SRUNet reconstructed night lights",
+      "short_title": "SRUNet night lights",
       "category": "Human activity",
       "description": "SRUNet reconstructed annual NPP-VIIRS-V2-like nighttime light; GeoTIFF in yearly zip",
       "role": "feature",
@@ -1488,6 +1494,7 @@
     {
       "id": "other_features",
       "title": "Calendar and spatial features",
+      "short_title": "Calendar features",
       "category": "Derived",
       "description": "Calendar and grid-coordinate predictors, including cyclic encodings of month, latitude and longitude, derived during feature preparation.",
       "role": "derived",
@@ -2055,6 +2062,7 @@
     {
       "id": "gfed5-burned-area-comparison",
       "title": "Global burned area comparison",
+      "short_title": "GFED5 comparison",
       "category": "Fire",
       "status": "Available",
       "target": "Monthly burned area",
@@ -2093,6 +2101,7 @@
     {
       "id": "burned-area-ssp-projection",
       "title": "Burned area across four SSPs",
+      "short_title": "BA projections",
       "category": "Fire",
       "status": "Available",
       "target": "Global monthly burned area",
@@ -2155,6 +2164,7 @@
     {
       "id": "gleam-burned-area-inputs",
       "title": "Burned area with GLEAM predictors",
+      "short_title": "GLEAM predictors",
       "category": "Fire",
       "status": "Configured",
       "target": "Monthly burned area",
@@ -2197,6 +2207,7 @@
     {
       "id": "station-wet-deposition",
       "title": "Station wet deposition",
+      "short_title": "Wet deposition",
       "category": "Nitrogen",
       "status": "Archived",
       "target": "NH₄⁺ and NO₃⁻ wet deposition",
@@ -2246,6 +2257,7 @@
     {
       "id": "gridded-nitrogen-deposition",
       "title": "Gridded fire and non-fire nitrogen deposition",
+      "short_title": "Gridded Ndep",
       "category": "Nitrogen",
       "status": "Available",
       "target": "Fire and non-fire nitrogen deposition",
@@ -2285,6 +2297,7 @@
     {
       "id": "zhao-burned-area-reproduction",
       "title": "Zhao et al. (2025) burned-area workflow",
+      "short_title": "Zhao 2025 BA",
       "category": "Fire",
       "status": "Partial reproduction",
       "target": "Monthly burned area",
@@ -2315,6 +2328,7 @@
     {
       "id": "cropland-n2o-mitigation",
       "title": "Cropland N₂O mitigation",
+      "short_title": "Cropland N₂O",
       "category": "Agriculture",
       "status": "Frozen",
       "target": "N₂O, nitrogen leaching and runoff",
@@ -4185,8 +4199,11 @@
     {
       "id": "gfed5-global-burned-area",
       "title": "Global burned area comparison",
+      "short_title": "Global burned area",
       "category": "Data comparison",
       "description": "Global monthly and annual burned area from GFED4.1s, GFED5 including NRT and existing ML predictions for four SSPs. Annual totals require all 12 months.",
+      "variable": "BA",
+      "period": "1997–2026",
       "task_id": "gfed5-burned-area-comparison",
       "run_id": "gfed5/ba_monthly_1997_2026",
       "image": "assets/gfed5-global-burned-area.webp",
@@ -4201,10 +4218,13 @@
     {
       "id": "gfed5-inference-seasonality",
       "title": "GFED5 burned-area seasonality and monthly coverage",
+      "short_title": "GFED5 seasonality",
       "category": "Inference time series",
       "description": "Annual global burned area, the historical median and 10th–90th percentile by calendar month, and a timeline of complete, partial and unavailable months.",
       "variable": "burned_area_gfed5",
+      "short_variable": "BA",
       "period": "1997–2026 archive · 1997–2022 seasonal reference",
+      "short_period": "1997–2026",
       "task_id": "gfed5-burned-area-comparison",
       "run_id": "gfed5/ba_monthly_1997_2026",
       "image": "assets/gfed5-inference-seasonality.webp",
@@ -4229,10 +4249,13 @@
     {
       "id": "gfed5-inference-spatial",
       "title": "Where land burns in the GFED5 archive",
+      "short_title": "GFED5 burn maps",
       "category": "Inference spatial",
       "description": "Mean annual burned area as a percentage of each cell's area, with a map of the percentage-point change between two equal ten-year windows.",
       "variable": "burned_area_gfed5 (% of grid cell area per year)",
+      "short_variable": "BA",
       "period": "1997–2022 · change from 1997–2006 to 2013–2022",
+      "short_period": "1997–2022",
       "task_id": "gfed5-burned-area-comparison",
       "run_id": "gfed5/ba_monthly_1997_2026",
       "image": "assets/gfed5-inference-spatial.webp",
@@ -4256,9 +4279,11 @@
     {
       "id": "gfed5-inference-distribution",
       "title": "Concentration of burned area across grid cells",
+      "short_title": "GFED5 distribution",
       "category": "Inference distribution",
       "description": "A logarithmic histogram of mean annual burned area in grid cells with burning, with a cumulative contribution curve using all grid cells.",
       "variable": "burned_area_gfed5 (million hectares per grid cell per year)",
+      "short_variable": "BA",
       "period": "1997–2022",
       "task_id": "gfed5-burned-area-comparison",
       "run_id": "gfed5/ba_monthly_1997_2026",
@@ -4284,6 +4309,7 @@
     {
       "id": "gleam-inference-seasonality",
       "title": "GLEAM soil moisture and evaporation over time",
+      "short_title": "GLEAM seasonality",
       "category": "Inference time series",
       "description": "Annual land series and calendar-month medians with 10th–90th percentiles for root-zone soil moisture and actual evaporation on the staged inference grid.",
       "variable": "SMrz, E",
@@ -4310,6 +4336,7 @@
     {
       "id": "gleam-inference-spatial",
       "title": "GLEAM mean land-surface conditions",
+      "short_title": "GLEAM mean fields",
       "category": "Inference spatial",
       "description": "Maps of the full-period means for root-zone and surface soil moisture, evaporative stress and actual evaporation on the 2° × 2.5° predictor grid.",
       "variable": "SMrz, SMs, S, E",
@@ -4333,10 +4360,12 @@
     {
       "id": "gleam-inference-distribution",
       "title": "GLEAM predictor distributions across two periods",
+      "short_title": "GLEAM distributions",
       "category": "Inference distribution",
       "description": "Area-weighted histograms of grid-cell time means, using the same bins within each variable for two twenty-year periods.",
       "variable": "SMrz, SMs, S, E",
       "period": "1980–1999 and 2004–2023",
+      "short_period": "1980–99 / 2004–23",
       "task_id": "gleam-burned-area-inputs",
       "image": "assets/gleam-inference-distribution.webp",
       "alt": "Four histograms overlaying the early and late distributions for the GLEAM inference inputs.",
@@ -4356,6 +4385,7 @@
     {
       "id": "gleam-inference-coverage",
       "title": "Coverage of GLEAM root-zone soil moisture",
+      "short_title": "GLEAM coverage",
       "category": "Inference coverage",
       "description": "A map of valid months per grid cell and a time series of the share of the full grid with finite values.",
       "variable": "SMrz",
@@ -4386,6 +4416,7 @@
     {
       "id": "gfed5-ssp-projection-comparison",
       "title": "Burned area projections trained on GFED4.1s and GFED5",
+      "short_title": "GFED4.1s vs GFED5",
       "category": "Inference time series",
       "description": "Global annual burned area across four SSPs and monthly comparisons with observations. Both experiments use the same 2° × 2.5° grid and CESM2 and land-use predictors.",
       "variable": "BA (million hectares)",
@@ -4423,10 +4454,12 @@
     {
       "id": "gfed4-conservative-holdout-scatter",
       "title": "Burned area holdout on the conservative grid",
+      "short_title": "GFED4.1s holdout",
       "category": "Model evaluation",
       "description": "Observed and predicted monthly grid-cell burned area for the GFED4.1s-trained ensemble. Colors distinguish out-of-fold training predictions and the independent time holdout.",
       "variable": "BA (million hectares per grid cell per month)",
       "period": "1997–2014 training CV and 2015–2016 holdout",
+      "short_period": "1997–2016",
       "scenario": "ssp126",
       "task_id": "burned-area-ssp-projection",
       "run_id": "Ch2_FIRE_BA_SSP/v20260921_ML_2x2p5/test_BA_cesm_climate_full_ssp_20260921_models",
@@ -4455,8 +4488,11 @@
     {
       "id": "ba-ssp-spatial-mean",
       "title": "Mean burned area by SSP",
+      "short_title": "Mean BA maps",
       "category": "Scenario inference",
       "description": "Mean predicted burned area for SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5 from the frozen Example 10 run.",
+      "variable": "BA",
+      "scenario": "ssp126, ssp245, ssp370, ssp585",
       "badge": "Archived diagnostic",
       "note": "The 0831 experiment used non-conservative remapping of the burned-area label. Use this figure to inspect the archived workflow. The current 2° × 2.5° experiments use conservative remapping.",
       "task_id": "burned-area-ssp-projection",
@@ -4477,12 +4513,14 @@
     {
       "id": "ba-holdout-spatial-bias",
       "title": "Spatial bias in holdout burned area",
+      "short_title": "BA holdout bias",
       "category": "Model evaluation",
       "description": "Mean difference between the SSP2-4.5 prediction and the GFED4.1s reference at each grid cell in the holdout period of the frozen Example 10 run.",
       "badge": "Archived diagnostic",
       "note": "The 0831 experiment used non-conservative remapping of the burned-area label. Use this figure to inspect the archived workflow. The current 2° × 2.5° experiments use conservative remapping.",
       "task_id": "burned-area-ssp-projection",
       "run_id": "examples/10_ba_cesm_climate_full_ssp_20260831",
+      "variable": "BA",
       "scenario": "ssp245",
       "image": "assets/ba-holdout-spatial-bias.webp",
       "alt": "Global map of predicted minus reference burned area in the SSP2-4.5 holdout period.",
@@ -4500,12 +4538,14 @@
     {
       "id": "ba-shap-beeswarm",
       "title": "Feature effects on burned area predictions",
+      "short_title": "BA feature effects",
       "category": "Model interpretation",
       "description": "SHAP value distributions for the burned-area model under SSP1-2.6 from the frozen Example 10 run.",
       "badge": "Archived diagnostic",
       "note": "The 0831 experiment used non-conservative remapping of the burned-area label. Use this figure to inspect the archived workflow. The current 2° × 2.5° experiments use conservative remapping.",
       "task_id": "burned-area-ssp-projection",
       "run_id": "examples/10_ba_cesm_climate_full_ssp_20260831",
+      "variable": "BA",
       "scenario": "ssp126",
       "image": "assets/ba-shap-beeswarm.webp",
       "alt": "SHAP beeswarm showing the contributions of each model input to predicted burned area.",
@@ -4523,6 +4563,7 @@
     {
       "id": "cesm2-ssp-temperature-annual",
       "title": "Annual near-surface temperature across four SSPs",
+      "short_title": "Annual temperature",
       "category": "Inference time series",
       "description": "Annual means of the CESM2 near-surface air temperature predictor in the frozen Example 10 archive. The four pathways share a historical climate trajectory through 2014.",
       "badge": "Archived diagnostic",
@@ -4550,6 +4591,7 @@
     {
       "id": "cesm2-ssp-temperature-trend",
       "title": "Global maps of CESM2 temperature trends",
+      "short_title": "Temperature trends",
       "category": "Inference spatial",
       "description": "Grid-cell linear slopes fitted to annual mean near-surface temperature over the full Example 10 archive. The four maps share a color scale.",
       "badge": "Archived diagnostic",
@@ -4577,6 +4619,7 @@
     {
       "id": "luh2-ssp-cropland-zonal",
       "title": "Cropland distribution by latitude",
+      "short_title": "Cropland by latitude",
       "category": "Inference spatial",
       "description": "Longitude averages of the time-mean CLM LUH2 cropland field in the frozen Example 10 archive.",
       "badge": "Archived diagnostic",
@@ -4601,6 +4644,7 @@
     {
       "id": "ba-ssp-seasonal-uncertainty",
       "title": "Seasonal uncertainty of holdout burned area",
+      "short_title": "Seasonal BA uncertainty",
       "category": "Model uncertainty",
       "description": "Mean observed and predicted holdout burned area by calendar month, with an empirical absolute-residual band and the ensemble 16th–84th percentile envelope.",
       "badge": "Archived diagnostic",
@@ -4625,8 +4669,10 @@
     {
       "id": "ndep-station-scatter",
       "title": "Wet deposition at monitoring stations",
+      "short_title": "Station wet deposition",
       "category": "Model evaluation",
       "description": "NH₄⁺ and NO₃⁻ predictions compared with observations in the archived Fire_Ndep v20260403 station experiment C_16_era5_gdp_mask.",
+      "variable": "NH₄⁺, NO₃⁻",
       "task_id": "station-wet-deposition",
       "run_id": "C_16_era5_gdp_mask",
       "image": "assets/ndep-station-scatter.webp",

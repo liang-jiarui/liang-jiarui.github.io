@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:34:40Z",
+  "updated_at": "2026-12-02T06:42:04Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -29212,6 +29212,7 @@
       "title": "Spatial bias in holdout burned area",
       "url": "../MachineLearningHub/docs/gallery/?item=ba-holdout-spatial-bias",
       "keywords": [
+        "BA",
         "Model evaluation",
         "burned-area-ssp-projection",
         "examples/10_ba_cesm_climate_full_ssp_20260831",
@@ -29227,6 +29228,7 @@
       "title": "Feature effects on burned area predictions",
       "url": "../MachineLearningHub/docs/gallery/?item=ba-shap-beeswarm",
       "keywords": [
+        "BA",
         "Model interpretation",
         "burned-area-ssp-projection",
         "examples/10_ba_cesm_climate_full_ssp_20260831",
@@ -29258,9 +29260,11 @@
       "title": "Mean burned area by SSP",
       "url": "../MachineLearningHub/docs/gallery/?item=ba-ssp-spatial-mean",
       "keywords": [
+        "BA",
         "Scenario inference",
         "burned-area-ssp-projection",
-        "examples/10_ba_cesm_climate_full_ssp_20260831"
+        "examples/10_ba_cesm_climate_full_ssp_20260831",
+        "ssp126, ssp245, ssp370, ssp585"
       ],
       "description": "Mean predicted burned area for SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5 from the frozen Example 10 run.",
       "content_hash": "f9ae58a3955808a54c09c5e144271b699385a7eaae96017e4ef80abf4038a089"
@@ -29323,6 +29327,8 @@
       "title": "Global burned area comparison",
       "url": "../MachineLearningHub/docs/gallery/?item=gfed5-global-burned-area",
       "keywords": [
+        "1997–2026",
+        "BA",
         "Data comparison",
         "gfed5-burned-area-comparison",
         "gfed5/ba_monthly_1997_2026"
@@ -29481,6 +29487,7 @@
       "keywords": [
         "C_16_era5_gdp_mask",
         "Model evaluation",
+        "NH₄⁺, NO₃⁻",
         "station-wet-deposition"
       ],
       "description": "NH₄⁺ and NO₃⁻ predictions compared with observations in the archived Fire_Ndep v20260403 station experiment C_16_era5_gdp_mask.",
@@ -34992,6 +34999,56 @@
   ],
   "recent": [
     {
+      "id": "mlhub:figure:ba-holdout-spatial-bias",
+      "hub": "MLHub",
+      "type": "Figure",
+      "title": "Spatial bias in holdout burned area",
+      "description": "Mean difference between the SSP2-4.5 prediction and the GFED4.1s reference at each grid cell in the holdout period of the frozen Example 10 run.",
+      "url": "../MachineLearningHub/docs/gallery/?item=ba-holdout-spatial-bias",
+      "date": "2026-12-02T06:42:04Z",
+      "change": "updated"
+    },
+    {
+      "id": "mlhub:figure:ba-shap-beeswarm",
+      "hub": "MLHub",
+      "type": "Figure",
+      "title": "Feature effects on burned area predictions",
+      "description": "SHAP value distributions for the burned-area model under SSP1-2.6 from the frozen Example 10 run.",
+      "url": "../MachineLearningHub/docs/gallery/?item=ba-shap-beeswarm",
+      "date": "2026-12-02T06:42:04Z",
+      "change": "updated"
+    },
+    {
+      "id": "mlhub:figure:ba-ssp-spatial-mean",
+      "hub": "MLHub",
+      "type": "Figure",
+      "title": "Mean burned area by SSP",
+      "description": "Mean predicted burned area for SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5 from the frozen Example 10 run.",
+      "url": "../MachineLearningHub/docs/gallery/?item=ba-ssp-spatial-mean",
+      "date": "2026-12-02T06:42:04Z",
+      "change": "updated"
+    },
+    {
+      "id": "mlhub:figure:gfed5-global-burned-area",
+      "hub": "MLHub",
+      "type": "Figure",
+      "title": "Global burned area comparison",
+      "description": "Global monthly and annual burned area from GFED4.1s, GFED5 including NRT and existing ML predictions for four SSPs. Annual totals require all 12 months.",
+      "url": "../MachineLearningHub/docs/gallery/?item=gfed5-global-burned-area",
+      "date": "2026-12-02T06:42:04Z",
+      "change": "updated"
+    },
+    {
+      "id": "mlhub:figure:ndep-station-scatter",
+      "hub": "MLHub",
+      "type": "Figure",
+      "title": "Wet deposition at monitoring stations",
+      "description": "NH₄⁺ and NO₃⁻ predictions compared with observations in the archived Fire_Ndep v20260403 station experiment C_16_era5_gdp_mask.",
+      "url": "../MachineLearningHub/docs/gallery/?item=ndep-station-scatter",
+      "date": "2026-12-02T06:42:04Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_ceds_geosfp_20150101",
       "hub": "EMH",
       "type": "Simulation",
@@ -35778,56 +35835,6 @@
       "title": "CAM emissions and nitrogen deposition · NHx deposition (wet+dry) nofire (ndep fire merge)",
       "description": "Monthly NHx deposition (nofire)",
       "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_NHx_month_nofire",
-      "date": "2026-11-23T23:38:41Z",
-      "change": "added"
-    },
-    {
-      "id": "mlhub:inference variable:cam_emis_ndep:NDEP_NOy_month_all",
-      "hub": "MLHub",
-      "type": "Inference variable",
-      "title": "CAM emissions and nitrogen deposition · NOy deposition (wet+dry) all (ndep fire merge)",
-      "description": "Monthly NOy deposition (all)",
-      "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_NOy_month_all",
-      "date": "2026-11-23T23:38:41Z",
-      "change": "added"
-    },
-    {
-      "id": "mlhub:inference variable:cam_emis_ndep:NDEP_NOy_month_fire",
-      "hub": "MLHub",
-      "type": "Inference variable",
-      "title": "CAM emissions and nitrogen deposition · NOy deposition (wet+dry) fire (ndep fire merge)",
-      "description": "Monthly NOy deposition (fire)",
-      "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_NOy_month_fire",
-      "date": "2026-11-23T23:38:41Z",
-      "change": "added"
-    },
-    {
-      "id": "mlhub:inference variable:cam_emis_ndep:NDEP_NOy_month_nofire",
-      "hub": "MLHub",
-      "type": "Inference variable",
-      "title": "CAM emissions and nitrogen deposition · NOy deposition (wet+dry) nofire (ndep fire merge)",
-      "description": "Monthly NOy deposition (nofire)",
-      "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_NOy_month_nofire",
-      "date": "2026-11-23T23:38:41Z",
-      "change": "added"
-    },
-    {
-      "id": "mlhub:inference variable:cam_emis_ndep:NDEP_dry_month_all",
-      "hub": "MLHub",
-      "type": "Inference variable",
-      "title": "CAM emissions and nitrogen deposition · dry NHx+NOy all",
-      "description": "Monthly dry deposition (all)",
-      "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_dry_month_all",
-      "date": "2026-11-23T23:38:41Z",
-      "change": "added"
-    },
-    {
-      "id": "mlhub:inference variable:cam_emis_ndep:NDEP_dry_month_fire",
-      "hub": "MLHub",
-      "type": "Inference variable",
-      "title": "CAM emissions and nitrogen deposition · dry NHx+NOy fire",
-      "description": "Monthly dry deposition (fire)",
-      "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_dry_month_fire",
       "date": "2026-11-23T23:38:41Z",
       "change": "added"
     }

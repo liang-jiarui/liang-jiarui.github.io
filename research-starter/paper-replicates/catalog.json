@@ -72,6 +72,83 @@
       "report_digest": ""
     },
     {
+      "id": "zhang-2026-oscar-fire",
+      "title": "Zhang et al. 2026 · OSCAR-fire v1.0",
+      "year": 2026,
+      "description": "Rerun the two GFED historical simulations and the analytical post-fire recovery experiment with the public OSCAR-fire v1.0 ensemble.",
+      "status": "Partial reproduction",
+      "topics": [
+        "Wildfire",
+        "OSCAR",
+        "Carbon cycle"
+      ],
+      "paper_url": "https://doi.org/10.5194/egusphere-2026-5536",
+      "emh_links": [
+        {
+          "label": "OSCAR-fire historical and recovery experiments",
+          "url": "../../EarthModelHub/docs/simulations/index.html?task=zhang_2026_oscar_fire"
+        }
+      ],
+      "report_links": [
+        {
+          "label": "Zhang 2026 · OSCAR-fire v1.0 复现报告",
+          "url": "../../EarthModelHub/docs/simulations/reports/library/zhang-2026-oscar-fire-report/report.html",
+          "path": "library/zhang-2026-oscar-fire-report/report.html"
+        }
+      ],
+      "emh_tasks": [
+        "zhang_2026_oscar_fire"
+      ],
+      "emh_evidence": {
+        "cases": 3,
+        "source_completed": 0,
+        "models": [
+          "oscar"
+        ]
+      },
+      "report_summary": "Three EMH cases are archived. The report pairs all seven manuscript figures with regenerated diagrams or model diagnostics and compares the preprint, its Zenodo summary, and the new 1,000-member replay. The Zenodo means match both global instantaneous emissions in Table 4. The replay gives smaller instantaneous emissions and substantially smaller coarse woody debris emissions.",
+      "report_digest": "e238d8e0e2a627324c4e5137df645ee9bb0eb4657cc3ef915abcaaa185cb639a",
+      "comparison": {
+        "title": "Global annual wildfire carbon emissions",
+        "unit": "Tg C yr⁻¹",
+        "reference_label": "Preprint Tables 4–5",
+        "reproduction_label": "EMH public-ensemble replay",
+        "note": "Instantaneous means cover 2001–2016 for GFED4.1s and 2002–2022 for GFED5.1. The CWD means use 2002–2016 for both forcings.",
+        "source_label": "EGUsphere preprint",
+        "source_url": "https://doi.org/10.5194/egusphere-2026-5536",
+        "rows": [
+          {
+            "label": "GFED4.1s instantaneous",
+            "reference": 1760.9,
+            "reference_digits": 1,
+            "reproduced": 1492.2,
+            "reproduced_digits": 1
+          },
+          {
+            "label": "GFED5.1 instantaneous",
+            "reference": 3218.8,
+            "reference_digits": 1,
+            "reproduced": 2607.9,
+            "reproduced_digits": 1
+          },
+          {
+            "label": "GFED4.1s delayed CWD",
+            "reference": 489.0,
+            "reference_digits": 1,
+            "reproduced": 75.9,
+            "reproduced_digits": 1
+          },
+          {
+            "label": "GFED5.1 delayed CWD",
+            "reference": 653.6,
+            "reference_digits": 1,
+            "reproduced": 99.6,
+            "reproduced_digits": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "clow-2025-james",
       "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
       "year": 2025,

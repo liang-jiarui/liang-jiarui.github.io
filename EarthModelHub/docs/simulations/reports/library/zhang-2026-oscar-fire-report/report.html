@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zhang 2026 · OSCAR-fire v1.0 复现报告 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Paper reproduction</p><article><h1>OSCAR-fire v1.0 论文复现报告</h1>
+<p>EarthModelHub 用公开源码和 1,000 个 Zenodo 参数成员完成了两套 GFED 历史积分及单次火后恢复诊断。按论文时段汇总 Zenodo 原输出，表 4 的两项全球瞬时火排放均复核到论文精度。重跑的瞬时排放分别偏低 15.3% 和 19.0%，CWD 产生与遗留排放的差异更大。<a href="https://doi.org/10.5194/egusphere-2026-5536">Zhang 等，2026 年 EGUsphere 讨论稿</a> · <a href="https://doi.org/10.5281/zenodo.22701517">Zenodo 数据</a> · <a href="https://doi.org/10.5281/zenodo.22705355">v1.0 源码归档</a></p>
+<h2>实验与归档</h2>
+<table>
+<thead>
+<tr>
+<th>Gallery 案例</th>
+<th>模拟区间与诊断</th>
+<th style="text-align:right">Slurm 成功记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed41s</code></td>
+<td>GFED4.1s，2001–2016，256 个 OSCAR 区域，森林与非森林</td>
+<td style="text-align:right">355431</td>
+</tr>
+<tr>
+<td><code>@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/historical_gfed51</code></td>
+<td>GFED5.1，2002–2022，256 个 OSCAR 区域，森林与非森林</td>
+<td style="text-align:right">355432</td>
+</tr>
+<tr>
+<td><code>@zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002</code></td>
+<td>2002 年单次火灾，14 个 GFED 基区，解析诊断至火后 300 年</td>
+<td style="text-align:right">355439</td>
+</tr>
+</tbody>
+</table>
+<p>三个成功运行均核对了 Slurm 退出码、日志、NetCDF 时间轴和归档文件哈希。恢复案例保留两次失败记录。355433 在零暴露碳样本处产生未定义的归一化值。355438 的产物含可被误读为 CF 日期的单位，重读验证失败。355439 保存有效成员数，修正单位后完成归档。<a href="tables/run-evidence.json">成功运行与产物 SHA-256</a></p>
+<p>两个历史案例直接调用 v1.0 的 <code>OSCAR_landfire</code>。初值用归档的 <code>Aburn_0</code> 和 2001–2010 年平均碳密度异常、温度求解四个碳库的平衡，PyC 土壤转移比例按论文设为 0.74。以发布示例的指数积分器每年走四个子步。排放后处理采用第 2.5.2 节的高斯权重，尺度为各基区及植被类型多年均值的三分之一。参考分区用 GFED 原始网格的 14 个基区，零参考值时使用等权。<a href="https://github.com/isdannizhang/OSCAR-fire/tree/v1.0">源码 v1.0</a> · <a href="https://www.globalfiredata.org/data.html">GFED 数据说明</a></p>
+<h2>七幅图左右对照</h2>
+<p>左栏的图来自论文 PDF，© Zhang 等，2026，采用 CC BY 4.0。右栏由 EarthModelHub 绘制，点击任意一幅图可查看大图。<a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5536/egusphere-2026-5536.pdf">论文 PDF</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<h3>图 1　碳库与通量</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 过程示意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-1.webp"><img src="figures/paper/figure-1.webp" alt="论文图 1，火前、火中和火后的碳库" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-1.png"><img src="figures/replay/figure-1.png" alt="重绘图 1，四个碳库的转移与排放" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右图根据源码中的植被、土壤、粗木质残体（CWD）和热解碳（PyC）过程重绘。表 1 对应 <code>mod_process.py</code> 的碳库和通量，表 2 的驱动和参数分别核对 <code>For.nc</code> 与 <code>Par.nc</code>。表 3 给出论文的三角分布参数，归档提供实际抽样值。部分退化分布抽样值越过零或一，历史积分按 v1.0 源码直接使用归档参数。<a href="tables/parameter-samples.csv">公开参数分位数与越界计数</a></p>
+<h3>图 2　瞬时火排放与 GFED 区域</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 重跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-2.webp"><img src="figures/paper/figure-2.webp" alt="论文图 2，256 个 OSCAR 区域的模拟与参考排放" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-2.png"><img src="figures/replay/figure-2.png" alt="重建图 2，14 个 GFED 基区散点与区域地图" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右栏按 14 个原生 GFED 基区比较多年平均排放，两套强迫的区域相关系数均约 0.99。GFED4.1s 和 GFED5.1 的区域 MAE 分别为 0.027 和 0.041 Pg C/年。左栏使用 256 个 OSCAR 区域，原始网格到这些区域的映射待补齐。下载表可核对这 256 区域在重跑和 Zenodo 输出中的模式值。<a href="tables/oscar-region-instantaneous.csv">256 个 OSCAR 区域的排放对照</a></p>
+<h3>图 3　非森林瞬时排放与烧毁面积</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 重跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-3.webp"><img src="figures/paper/figure-3.webp" alt="论文图 3，非森林全球与 14 区域年序列" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-3.png"><img src="figures/replay/figure-3.png" alt="重建图 3，非森林逐年排放与烧毁面积" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右栏实线为重跑加权均值，虚线为 GFED 原始排放的年度汇总，点线为 Zenodo <code>Out.nc</code>。区域色带用各区各植被类型的加权标准差，全球色带用全球成员总量的先验标准差。下半幅为 <code>For.nc</code> 的处方烧毁面积。<a href="tables/annual-regional.csv">全球与分区年度数据</a></p>
+<h3>图 4　森林瞬时排放与烧毁面积</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 重跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-4.webp"><img src="figures/paper/figure-4.webp" alt="论文图 4，森林全球与 14 区域年序列" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-4.png"><img src="figures/replay/figure-4.png" alt="重建图 4，森林逐年排放与烧毁面积" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>GFED4.1s 的森林参考由 BORF、TEMF 和 DEFO 碳排放组成，非森林用 SAVA。GFED5.1 采用 Ecosystem 文件，森林取第 02、03、07、12 和 16 类，第 14 类农田和第 15 类泥炭排除在两种植被计算之外。原始 GFED 归并得到的全球参考为 1,876.3 和 3,130.2 Tg C/年，论文表 4 为 1,872.9 和 3,116.9 Tg C/年。<a href="https://essd.copernicus.org/articles/9/697/2017/">GFED4s</a> · <a href="https://www.globalfiredata.org/data.html">GFED5.1 数据</a></p>
+<h3>图 5　CWD 与 PyC 的产生及遗留排放</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 重跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-5.webp"><img src="figures/paper/figure-5.webp" alt="论文图 5，四个全球遗留碳通量" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-5.png"><img src="figures/replay/figure-5.png" alt="重建图 5，重跑和归档的全球遗留碳通量" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>2002–2016 年两套重跑的全球 CWD 遗留排放为 75.9 和 99.6 Tg C/年，归档均值为 394.8 和 597.1，论文表 5 为 489.0 和 653.6。CWD 产生通量是当年的驱动和参数直接决定的，两套重跑在产生阶段就已低于归档。定位差异还需要作者的历史制备与运行脚本。<a href="tables/table-5-comparison.csv">表 5 全球与 14 区域的定量对照</a></p>
+<h3>图 6　森林地上植被碳恢复</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 解析诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-6.webp"><img src="figures/paper/figure-6.webp" alt="论文图 6，模型与卫星参考的森林地上碳恢复" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-6.png"><img src="figures/replay/figure-6.png" alt="重建图 6，14 区域森林地上碳恢复曲线" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>按论文第 3.3 节，以 GFED5.1 的 2002 年作为火扰动年，用暴露碳库存加权周转率。地上燃烧量取叶和茎，并加上叶到土壤及茎到 CWD 的死亡转移。森林地上碳达到并维持 90% 的时间为 23–118 年，非森林为 2–3 年。BONA 和 BOAS 的非森林地上碳诊断只有 616 和 45 个正暴露成员。分区中位数使用所有有效成员，图中浅色曲线为每隔 16 个成员的抽样。左栏卫星 Chapman–Richards 原始格点轨迹未收入公开归档，右栏显示模式结果。<a href="tables/recovery-years.csv">各区恢复年份与有效成员数</a></p>
+<h3>图 7　土壤凋落物碳恢复</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>EarthModelHub 解析诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-7.webp"><img src="figures/paper/figure-7.webp" alt="论文图 7，森林与非森林的土壤碳恢复" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-7.png"><img src="figures/replay/figure-7.png" alt="重建图 7，14 区域森林及非森林凋落物碳恢复" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>森林土壤恢复到 90% 用时 16–112 年，非森林为 16–134 年。EQAS 两类均为 16 年，BOAS 为 112 年和 134 年。BOAS 的非森林比森林慢 22 年，论文为 23 年。<a href="tables/recovery-years.csv">各区恢复年份</a></p>
+<h2>表 4 与表 5 的全球结果</h2>
+<p>排放与产生通量单位为 Tg C/年，烧毁面积单位为 Mha/年。瞬时排放和面积使用各强迫的完整分析期。遗留排放使用共同的 2002–2016 年。Zenodo 列由 <code>Out.nc</code> 聚合，面积直接读取同一归档的 <code>For.nc</code>。横线表示该项的重跑与 Zenodo 使用同一输入。<a href="tables/paper-table-4.csv">论文表 4</a> · <a href="tables/table-4-comparison.csv">表 4 完整对照</a> · <a href="tables/paper-table-5.csv">论文表 5</a> · <a href="tables/table-5-comparison.csv">表 5 完整对照</a></p>
+<table>
+<thead>
+<tr>
+<th>强迫</th>
+<th>指标</th>
+<th style="text-align:right">论文</th>
+<th style="text-align:right">Zenodo</th>
+<th style="text-align:right">EMH 重跑或输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GFED4.1s</td>
+<td>烧毁面积</td>
+<td style="text-align:right">397.4</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">400.9</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>烧毁面积</td>
+<td style="text-align:right">694.8</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">670.9</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>瞬时排放</td>
+<td style="text-align:right">1,760.9</td>
+<td style="text-align:right">1,760.9</td>
+<td style="text-align:right">1,492.2</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>瞬时排放</td>
+<td style="text-align:right">3,218.8</td>
+<td style="text-align:right">3,218.8</td>
+<td style="text-align:right">2,607.9</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>CWD 产生</td>
+<td style="text-align:right">575.7</td>
+<td style="text-align:right">460.6</td>
+<td style="text-align:right">83.1</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>CWD 产生</td>
+<td style="text-align:right">856.2</td>
+<td style="text-align:right">758.8</td>
+<td style="text-align:right">110.2</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>PyC 产生</td>
+<td style="text-align:right">232.2</td>
+<td style="text-align:right">192.0</td>
+<td style="text-align:right">182.8</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>PyC 产生</td>
+<td style="text-align:right">404.4</td>
+<td style="text-align:right">341.8</td>
+<td style="text-align:right">294.5</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>CWD 遗留排放</td>
+<td style="text-align:right">489.0</td>
+<td style="text-align:right">394.8</td>
+<td style="text-align:right">75.9</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>CWD 遗留排放</td>
+<td style="text-align:right">653.6</td>
+<td style="text-align:right">597.1</td>
+<td style="text-align:right">99.6</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>PyC 遗留排放</td>
+<td style="text-align:right">61.4</td>
+<td style="text-align:right">50.7</td>
+<td style="text-align:right">47.3</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>PyC 遗留排放</td>
+<td style="text-align:right">107.8</td>
+<td style="text-align:right">91.0</td>
+<td style="text-align:right">77.8</td>
+</tr>
+</tbody>
+</table>
+<p><code>Outstd.nc</code> 是 OSCAR 区域及植被类型的边际标准差。全球和跨植被类型的论文标准差需要成员间协方差或原始成员输出，表中列出可直接同口径求得的均值。</p>
+<h2>数据与复跑</h2>
+<p>源码固定在 Git 提交 <code>23dc9a2ef31bd82590e60e5b1dfef3272311ab84</code>。模型输入与归档输出共四个 NetCDF，外加 Zenodo v1.0 源码压缩包，总计约 1.11 GB，全部通过 Zenodo 公布的大小和 MD5 校验。运行使用 EarthModelHub 的 OSCAR Python 环境。<a href="https://zenodo.org/records/22701517">Zenodo 文件记录</a> · <a href="https://zenodo.org/records/22705355">Zenodo v1.0 源码</a></p>
+<pre><code class="language-bash">python -m src.model.oscar_fire.clone
+python -m src.model.oscar_fire.data
+python -m src.simulations check zhang_2026_oscar_fire
+python -m src.simulations reproduce zhang_2026_oscar_fire --dry-run
+python -m src.simulations reproduce zhang_2026_oscar_fire --execute
+</code></pre>
+<p>上述执行命令用于新案例。已有案例通过模型入口生成新的运行记录。以下命令重跑恢复案例。历史案例用上表的完整 ID。</p>
+<pre><code class="language-bash">python -m src.model.oscar.utils.create_cases \
+  --only @zhang_2026_oscar_fire/oscar/oscar_fire_v1.0/recovery_gfed51_2002 \
+  --steps create_case,case_submit -y
+</code></pre>
+<p>等三项运行归档后，复算 GFED 参考并重新生成报告右栏。<code>GFED51_ECOSYSTEM</code> 指向官方 GFED5.1 的 <code>Ecosystem</code> 目录。GFED4.1s 默认为 EMH 的原始归档目录，也可用 <code>--gfed41s</code> 指定。</p>
+<pre><code class="language-bash">prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_gfed.py --gfed51 &quot;$GFED51_ECOSYSTEM&quot;
+prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_figures.py
+</code></pre>
+<p>论文级复现仍需要 2,000 个配对的驱动和参数成员、原始历史运行和制图脚本、256 区域的格点映射以及图 6 卫星恢复轨迹。当前状态为部分复现。</p>
+</article></main></body></html>

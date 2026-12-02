@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:07:03Z",
+  "updated_at": "2026-12-02T05:42:24Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -24336,6 +24336,50 @@
       "description": "保持默认 CO 排放，归档每一格、每层、每个时间步的 CO，为两组 OSSE 生成伪观测。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · GEOS-FP FullChem 正向短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_geosfp_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-01T06:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
+        "FullChem 正向 · GEOS-FP",
+        "FullChem 正向短测",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "simulation",
+        "smoke_fullchem_geosfp_20150101",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "开启对流层化学，关闭排放与沉降，核对化学时间步、正常结束标记和终点重启。"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · MERRA-2 FullChem 正向短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_merra2_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-01T06:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101",
+        "FullChem 正向 · MERRA-2",
+        "FullChem 正向短测",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "simulation",
+        "smoke_fullchem_merra2_20150101",
+        "tang_2023_gcadj_hemco",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "开启对流层化学，关闭排放与沉降，核对化学时间步、正常结束标记和终点重启。"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_v35n/forward_gcadjoint_std_2015",
       "hub": "EMH",
       "type": "Simulation",
@@ -33847,6 +33891,26 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · GEOS-FP FullChem 正向短测",
+      "description": "开启对流层化学，关闭排放与沉降，核对化学时间步、正常结束标记和终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_geosfp_20150101",
+      "date": "2026-12-02T05:42:24Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 · MERRA-2 FullChem 正向短测",
+      "description": "开启对流层化学，关闭排放与沉降，核对化学时间步、正常结束标记和终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_fullchem_merra2_20150101",
+      "date": "2026-12-02T05:42:24Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@install_smoke/cesm/cesm3_0_beta06/smoke",
       "hub": "EMH",
       "type": "Simulation",
@@ -34074,26 +34138,6 @@
       "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP2-4.5 的 CO₂ 浓度。",
       "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fssp245-co2-only",
       "date": "2026-12-02T02:36:04Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/ssp585-co2-only",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ssp585-co2-only",
-      "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP5-8.5 的 CO₂ 浓度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fssp585-co2-only",
-      "date": "2026-12-02T02:36:04Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6f_ceds_20150101",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. 6f · 对流与 PBL 混合 · 1 个月",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，1 个月末步第一层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6f_ceds_20150101",
-      "date": "2026-12-02T02:24:07Z",
       "change": "updated"
     },
     {

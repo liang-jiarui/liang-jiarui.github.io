@@ -23687,9 +23687,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:03:00Z",
-    "model_date": "0663-08-18",
-    "model_date_observed_at": "2026-12-02T05:35:24Z",
+    "estimated_finish_at": "2026-12-07T13:18:03Z",
+    "model_date": "0663-10-31",
+    "model_date_observed_at": "2026-12-02T05:40:34Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -24775,9 +24775,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T06:16:51Z",
-    "model_date": "0054-11-16",
-    "model_date_observed_at": "2026-12-02T05:35:21Z",
+    "estimated_finish_at": "2026-12-09T06:11:11Z",
+    "model_date": "0055-01-13",
+    "model_date_observed_at": "2026-12-02T05:40:34Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -52484,6 +52484,98 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_merra2_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · MERRA-2 FullChem 正向短测",
+    "description": "开启对流层化学，关闭排放与沉降，核对化学时间步、正常结束标记和终点重启。",
+    "compset": "FullChem 正向 · MERRA-2",
+    "res": "全球 4°×5°，47 层",
+    "group": "FullChem 正向短测",
+    "role": "simulation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-01T06:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:40:48Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_merra2_20150101"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "smoke_fullchem_geosfp_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · GEOS-FP FullChem 正向短测",
+    "description": "开启对流层化学，关闭排放与沉降，核对化学时间步、正常结束标记和终点重启。",
+    "compset": "FullChem 正向 · GEOS-FP",
+    "res": "全球 4°×5°，47 层",
+    "group": "FullChem 正向短测",
+    "role": "simulation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-01T06:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:40:48Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/smoke_fullchem_geosfp_20150101"
+      ]
+    }
+  },
+  {
     "id": "@trendy_v15_gcb2026/cesm/clm6_0/ad",
     "task": "trendy_v15_gcb2026",
     "name": "gcb2026_clm6_ad",
@@ -55615,9 +55707,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:27:39Z",
-    "model_date": "2006-01-31",
-    "model_date_observed_at": "2026-12-02T05:36:05Z",
+    "estimated_finish_at": "2026-12-03T08:25:51Z",
+    "model_date": "2006-02-23",
+    "model_date_observed_at": "2026-12-02T05:41:45Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -55673,9 +55765,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:49:58Z",
-    "model_date": "2015-10-06",
-    "model_date_observed_at": "2026-12-02T05:35:53Z",
+    "estimated_finish_at": "2026-12-02T17:51:39Z",
+    "model_date": "2015-10-30",
+    "model_date_observed_at": "2026-12-02T05:41:48Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

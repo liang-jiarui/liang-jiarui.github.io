@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T08:58:39Z",
+  "updated_at": "2026-12-02T10:17:00Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -25909,6 +25909,28 @@
       "description": "作者 GFED4 模块离线计算 2015 年火烧 CO 为 437.133843 Tg，较论文 Table 1 的 GC-Adjoint-HEMCO（435.89 Tg）高 0.2854%，四舍五入与 GC-v12（437.13 Tg）一致。"
     },
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-02T00:00:00Z",
+        "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+        "Tagged CO · CEDS 陆源 · 仅平流",
+        "Tang 2023 · GC-Adjoint-HEMCO",
+        "benchmark_fig6c_directional_20150101",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "tang_2023_gcadj_hemco",
+        "validation",
+        "伴随梯度",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。"
+    },
+    {
       "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
       "hub": "EMH",
       "type": "Simulation",
@@ -36562,6 +36584,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
+      "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_directional_20150101",
+      "date": "2026-12-02T10:17:00Z",
+      "change": "added"
+    },
+    {
       "id": "paper-replicates:paper reproduction:zhang-2026-oscar-fire",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -36808,16 +36840,6 @@
       "title": "CMIP7 · RFMIP2.0 · piClim-4xCO2-rad",
       "description": "EAM 辐射感受四倍 CO₂，ELM 碳循环维持 1850。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-4xCO2-rad",
-      "date": "2026-12-02T08:31:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip7_rfmip2_ne4/e3sm/E3SM_v3_0_2/piClim-FixedLST",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP7 · RFMIP2.0 · piClim-FixedLST",
-      "description": "指定 piClim-control 的三小时地表温度，1850 强迫。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_rfmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-FixedLST",
       "date": "2026-12-02T08:31:43Z",
       "change": "added"
     },

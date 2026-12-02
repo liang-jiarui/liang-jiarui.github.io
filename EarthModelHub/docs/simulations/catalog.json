@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:36:52Z",
-    "model_date": "0674-03-22",
-    "model_date_observed_at": "2026-12-02T10:10:37Z",
+    "estimated_finish_at": "2026-12-07T14:17:16Z",
+    "model_date": "0674-05-31",
+    "model_date_observed_at": "2026-12-02T10:15:40Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T01:47:31Z",
-    "model_date": "0063-02-20",
-    "model_date_observed_at": "2026-12-02T10:10:34Z",
+    "estimated_finish_at": "2026-12-09T02:03:30Z",
+    "model_date": "0063-04-19",
+    "model_date_observed_at": "2026-12-02T10:15:41Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -56019,6 +56019,61 @@
     }
   },
   {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "benchmark_fig6c_directional_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 Fig. 6c · 24 小时仅平流 CO 方向导数",
+    "description": "同时扰动 CEDS CO 排放，对第 1、5、15 层的末步全球 CO 质量比较伴随梯度总和与中心差分，使用 ±5% 和论文的 ±10% 两档扰动。",
+    "compset": "Tagged CO · CEDS 陆源 · 仅平流",
+    "res": "全球 4°×5°，47 层",
+    "group": "伴随梯度",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T10:15:56Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Fig. 6c",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      },
+      {
+        "label": "Tang et al. (2023) Figs. S10c and S11c",
+        "url": "https://doi.org/10.5194/gmd-16-6377-2023-supplement"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_directional_20150101"
+      ]
+    }
+  },
+  {
     "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h",
     "task": "tang_2023_gcadj_hemco",
     "name": "gradient_combined_24h",
@@ -60579,9 +60634,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:29:57Z",
-    "model_date": "2009-02-13",
-    "model_date_observed_at": "2026-12-02T10:11:25Z",
+    "estimated_finish_at": "2026-12-03T08:29:58Z",
+    "model_date": "2009-03-06",
+    "model_date_observed_at": "2026-12-02T10:16:36Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -60637,9 +60692,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:54:53Z",
-    "model_date": "2018-10-24",
-    "model_date_observed_at": "2026-12-02T10:11:29Z",
+    "estimated_finish_at": "2026-12-02T17:55:24Z",
+    "model_date": "2018-11-14",
+    "model_date_observed_at": "2026-12-02T10:16:38Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

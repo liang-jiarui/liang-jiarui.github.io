@@ -27370,9 +27370,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:14:10Z",
-    "model_date": "0677-06-28",
-    "model_date_observed_at": "2026-12-02T11:35:29Z",
+    "estimated_finish_at": "2026-12-07T14:48:15Z",
+    "model_date": "0677-08-08",
+    "model_date_observed_at": "2026-12-02T11:38:26Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -28458,9 +28458,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T01:58:16Z",
-    "model_date": "0065-10-10",
-    "model_date_observed_at": "2026-12-02T11:35:30Z",
+    "estimated_finish_at": "2026-12-09T02:15:43Z",
+    "model_date": "0065-11-12",
+    "model_date_observed_at": "2026-12-02T11:38:26Z",
     "run_notices": [
       {
         "run_id": "legacy-3ae874621e82305fa5ce0b3f24417d64",
@@ -46643,6 +46643,55 @@
     }
   },
   {
+    "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_24h_20100101",
+    "task": "nawaz_2026_air_pollution_inequality",
+    "name": "smoke_pm25_japan_24h_20100101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+    "task_about": "GEOS-Chem Adjoint v35 的 2010 年正向与伴随计算、2040 年 SSP–RCP 对照和补充分析。另有基于 Tang v35n 的日本 PM₂.₅ 单受体短测。",
+    "title": "Nawaz 2026 smoke · 日本 PM₂.₅ 一日正向与伴随",
+    "description": "将单受体短测延长至 24 小时，保留逐小时 PM₂.₅ 与 BCPI 灵敏度，供 SSP 排放投影与跨境诊断核验使用。",
+    "compset": "FullChem · 日本 PM₂.₅ 对人为 BCPI",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "2010 年单受体短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2010-01-01T00:00:00Z",
+      "end": "2010-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T11:38:28Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Nawaz & Henze 2026 · Methods",
+        "url": "https://doi.org/10.1038/s41467-026-68827-0"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Nawaz 2026 · 跨境 PM₂.₅ 健康收益",
+        "path": "reports/library/nawaz-2026-air-pollution-inequality-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_24h_20100101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_24h_20100101"
+      ]
+    }
+  },
+  {
     "id": "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_20100101",
     "task": "nawaz_2026_air_pollution_inequality",
     "name": "smoke_pm25_japan_20100101",
@@ -62831,9 +62880,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T09:57:54Z",
-    "model_date": "2010-01-13",
-    "model_date_observed_at": "2026-12-02T11:35:44Z",
+    "estimated_finish_at": "2026-12-03T09:56:21Z",
+    "model_date": "2010-01-26",
+    "model_date_observed_at": "2026-12-02T11:38:57Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -62889,9 +62938,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:56:04Z",
-    "model_date": "2019-10-02",
-    "model_date_observed_at": "2026-12-02T11:35:44Z",
+    "estimated_finish_at": "2026-12-02T17:56:15Z",
+    "model_date": "2019-10-15",
+    "model_date_observed_at": "2026-12-02T11:38:54Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

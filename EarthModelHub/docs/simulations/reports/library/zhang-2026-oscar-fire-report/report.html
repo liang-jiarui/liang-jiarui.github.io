@@ -35,7 +35,7 @@
 </tr>
 <tr>
 <td>图 2</td>
-<td>两套强迫均绘制公开归档中的全部 256 个 OSCAR 区域，分别显示 Zenodo 原输出和 EMH 重跑。GFED 横轴使用独立重建的区域映射。(c) 保留 14 个 GFED 基区。</td>
+<td>两套强迫均绘制全部 256 个 OSCAR 区域，并分别标注 Zenodo 原输出和 EMH 重跑的 MAE、RMSE、偏差与 Pearson r。GFED 横轴使用独立重建的区域映射。(c) 展示 14 个 GFED 基区。</td>
 </tr>
 <tr>
 <td>图 3</td>
@@ -137,13 +137,75 @@
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-2.webp"><img src="figures/paper/figure-2.webp" alt="论文图 2，OSCAR 区域的模拟与参考排放" loading="lazy" /></a></td>
-<td><a href="figures/replay/figure-2.png"><img src="figures/replay/figure-2.png" alt="重建图 2，每套强迫的 256 个 OSCAR 区域散点与 14 个 GFED 基区地图" loading="lazy" /></a></td>
+<td><a href="figures/replay/figure-2.png"><img src="figures/replay/figure-2.png" alt="重建图 2，两套强迫各 256 个区域，分别标注 EMH 重跑和 Zenodo 原输出的 MAE、RMSE、偏差和 Pearson r" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
 <p>每个散点面板包含 <strong>256 个 OSCAR 区域</strong>。横轴为 GFED 原始格点排放的分区多年平均，实心点的纵轴为 EMH 重跑，空心点为 Zenodo <code>Out.nc</code>。颜色取自 <code>For.nc</code> 的 <code>gfed_reg_code</code>。内嵌图放大近零区间，坐标表保留零值和同坐标的区域。(c) 展示 14 个原生 GFED 基区。<a href="tables/figure-2-region-points.csv">两套强迫的全部 512 行散点坐标</a> · <a href="tables/oscar-region-instantaneous.csv">各区域模式值</a></p>
 <p>论文使用的格点映射未公开。右栏以 Natural Earth 的国界、州省及命名地理要素重建区域边界，按每个 GFED 格点内 8×8 子格中心的覆盖比例分配排放。直布罗陀和梵蒂冈使用矢量相交面积。两套强迫分配到这些区域的碳排放均超过原始 GFED 总量的 99.999%。<a href="tables/figure-2-crosswalk.csv">区域与边界对应关系</a> · <a href="tables/figure-2-coverage.csv">格点排放覆盖率</a> · <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/">Natural Earth 边界</a></p>
-<p>按同一套重建边界计算，EMH 重跑的 MAE 依次为 0.00227 和 0.00317 Pg C/年，Zenodo 原输出为 0.00191 和 0.00235 Pg C/年。论文图 2 印出的 MAE 为 0.002 和 0.005 Pg C/年。原图的逐点数值复现仍需作者使用的映射和参考序列。<a href="tables/figure-2-metrics.csv">论文、256 区域与 14 基区指标</a></p>
+<p>右栏每组散点下方给出四项指标。MAE、RMSE 和偏差的单位为 Pg C/年，偏差为模拟值减参考值，Pearson r 无量纲。EMH 重跑和 Zenodo 原输出均使用同一套重建的 GFED 参考。论文行照录原图标注，逐点复现仍需作者使用的映射和参考序列。<a href="tables/figure-2-metrics.csv">论文、256 区域与 14 基区指标</a></p>
+<table>
+<thead>
+<tr>
+<th>强迫</th>
+<th>指标来源</th>
+<th style="text-align:right">MAE</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">偏差</th>
+<th style="text-align:right">Pearson r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GFED4.1s</td>
+<td>论文原图</td>
+<td style="text-align:right">0.002</td>
+<td style="text-align:right">0.008</td>
+<td style="text-align:right">+0.001</td>
+<td style="text-align:right">0.95</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>Zenodo 原输出</td>
+<td style="text-align:right">0.001908</td>
+<td style="text-align:right">0.006031</td>
+<td style="text-align:right">−0.000451</td>
+<td style="text-align:right">0.972445</td>
+</tr>
+<tr>
+<td>GFED4.1s</td>
+<td>EMH 重跑</td>
+<td style="text-align:right">0.002266</td>
+<td style="text-align:right">0.010007</td>
+<td style="text-align:right">−0.001500</td>
+<td style="text-align:right">0.942298</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>论文原图</td>
+<td style="text-align:right">0.005</td>
+<td style="text-align:right">0.015</td>
+<td style="text-align:right">+0.003</td>
+<td style="text-align:right">0.95</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>Zenodo 原输出</td>
+<td style="text-align:right">0.002350</td>
+<td style="text-align:right">0.005748</td>
+<td style="text-align:right">+0.000346</td>
+<td style="text-align:right">0.986242</td>
+</tr>
+<tr>
+<td>GFED5.1</td>
+<td>EMH 重跑</td>
+<td style="text-align:right">0.003172</td>
+<td style="text-align:right">0.009284</td>
+<td style="text-align:right">−0.002040</td>
+<td style="text-align:right">0.980881</td>
+</tr>
+</tbody>
+</table>
 <h3>图 3　非森林瞬时排放与烧毁面积</h3>
 <table>
 <thead>

@@ -161,6 +161,7 @@ function start(catalog) {
   };
 
   const state = {};
+  const taskGroupPreferences = new Map();
   const filterToggle = byId("filter-toggle");
   const reset = byId("reset");
   let opener;
@@ -271,11 +272,17 @@ function start(catalog) {
     for (const [id, count] of sorted) {
       const topic = tasks.get(id).category;
       if (!byTopic.has(topic)) byTopic.set(topic, []);
-      byTopic.get(topic).push(option(id, count));
+      byTopic.get(topic).push([id, count]);
     }
-    const groups = [...byTopic].map(([topic, buttons]) => element("section", {
-      class: "tree-group", "data-topic": topic, "aria-label": topic,
-    }, element("h3", { class: "tree-group-title" }, topic), ...buttons));
+    const groups = [...byTopic].map(([topic, entries]) => {
+      const selected = entries.some(([id]) => state.facet === id);
+      const open = selected || (taskGroupPreferences.get(topic) ?? entries.some(([, count]) => count > 0));
+      const summary = element("summary", { class: "tree-group-title" }, topic);
+      const group = element("details", { class: "tree-group", "data-topic": topic, ...(open ? { open: "" } : {}) },
+        summary, ...entries.map(([id, count]) => option(id, count)));
+      summary.addEventListener("click", () => taskGroupPreferences.set(topic, !group.open));
+      return group;
+    });
     container.replaceChildren(all, ...groups);
   }
 

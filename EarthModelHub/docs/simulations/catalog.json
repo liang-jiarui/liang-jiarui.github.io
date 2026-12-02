@@ -18036,9 +18036,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:39Z",
-    "model_date": "0025-09-02",
-    "model_date_observed_at": "2026-12-02T00:35:20Z",
+    "estimated_finish_at": "2026-12-02T04:43:02Z",
+    "model_date": "0025-10-10",
+    "model_date_observed_at": "2026-12-02T00:40:09Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18083,9 +18083,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:48:34Z",
-    "model_date": "0025-08-14",
-    "model_date_observed_at": "2026-12-02T00:35:20Z",
+    "estimated_finish_at": "2026-12-02T04:48:47Z",
+    "model_date": "0025-09-21",
+    "model_date_observed_at": "2026-12-02T00:40:10Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18177,9 +18177,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T11:26:45Z",
-    "model_date": "0651-12-30",
-    "model_date_observed_at": "2026-12-02T00:35:23Z",
+    "estimated_finish_at": "2026-12-07T11:31:02Z",
+    "model_date": "0652-03-11",
+    "model_date_observed_at": "2026-12-02T00:40:14Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -18919,9 +18919,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T04:35:32Z",
-    "model_date": "0045-11-12",
-    "model_date_observed_at": "2026-12-02T00:35:26Z",
+    "estimated_finish_at": "2026-12-09T04:35:31Z",
+    "model_date": "0046-01-04",
+    "model_date_observed_at": "2026-12-02T00:40:10Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -31279,11 +31279,22 @@
       "start": "2019-07-01T00:00:00",
       "end": "2019-08-01T00:00:00"
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "2019-07-01T00:00:00",
+      "end": "2019-07-01T00:00:00"
+    },
     "source_success": false,
-    "created_at": "2026-03-03T02:37:57Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "incomplete",
+    "created_at": "2026-03-03T02:42:05Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
+    "source_result": {
+      "job_id": "73408",
+      "elapsed_seconds": 119,
+      "reason": "runtime_error",
+      "monthly_diagnostics": {
+        "file_count": 0
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -31319,11 +31330,24 @@
       "start": "2000-01-01T00:00:00",
       "end": "2024-01-01T00:00:00"
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "2000-01-01T00:00:00",
+      "end": "2011-05-29T15:00:00"
+    },
     "source_success": false,
-    "created_at": "2026-02-27T12:20:23Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "incomplete",
+    "created_at": "2026-02-27T07:07:04Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "period_mismatch",
+    "source_result": {
+      "job_id": "73148",
+      "elapsed_seconds": 145507,
+      "reason": "iteration_limit",
+      "monthly_diagnostics": {
+        "file_count": 136,
+        "first_month": "2000-01",
+        "last_month": "2011-04"
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -31359,11 +31383,25 @@
       "start": "2001-01-01T00:00:00",
       "end": "2010-01-01T00:00:00"
     },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-02-27T12:13:03Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "incomplete",
+    "source_actual_period": {
+      "start": "2001-01-01T00:00:00",
+      "end": "2010-01-01T00:00:00",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "created_at": "2026-02-27T07:12:12Z",
+    "result_time": "2026-03-01T12:59:50Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "source_result": {
+      "job_id": "72165",
+      "elapsed_seconds": 124585,
+      "monthly_diagnostics": {
+        "file_count": 120,
+        "first_month": "2000-01",
+        "last_month": "2009-12"
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -31399,11 +31437,25 @@
       "start": "2011-01-01T00:00:00",
       "end": "2016-01-01T00:00:00"
     },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-02-27T12:20:29Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "incomplete",
+    "source_actual_period": {
+      "start": "2011-01-01T00:00:00",
+      "end": "2016-01-01T00:00:00",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "created_at": "2026-02-27T07:11:13Z",
+    "result_time": "2026-02-28T21:16:44Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "source_result": {
+      "job_id": "72166",
+      "elapsed_seconds": 67990,
+      "monthly_diagnostics": {
+        "file_count": 72,
+        "first_month": "2010-01",
+        "last_month": "2015-12"
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -31439,11 +31491,25 @@
       "start": "2017-01-01T00:00:00",
       "end": "2023-01-01T00:00:00"
     },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-02-27T12:20:34Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "incomplete",
+    "source_actual_period": {
+      "start": "2017-01-01T00:00:00",
+      "end": "2023-01-01T00:00:00",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "created_at": "2026-02-27T07:11:17Z",
+    "result_time": "2026-03-01T03:21:04Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "source_result": {
+      "job_id": "72167",
+      "elapsed_seconds": 89843,
+      "monthly_diagnostics": {
+        "file_count": 84,
+        "first_month": "2016-01",
+        "last_month": "2022-12"
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -31479,11 +31545,31 @@
       "start": "2023-01-01T00:00:00",
       "end": "2024-01-01T00:00:00"
     },
-    "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-02-27T12:20:38Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "incomplete",
+    "source_actual_period": {
+      "start": "2023-01-01T00:00:00",
+      "end": "2024-01-01T00:00:00",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "created_at": "2026-02-27T07:11:31Z",
+    "result_time": "2026-02-27T11:36:23Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "source_result": {
+      "job_id": "71735",
+      "elapsed_seconds": 15626,
+      "monthly_diagnostics": {
+        "file_count": 12,
+        "first_month": "2023-01",
+        "last_month": "2023-12"
+      },
+      "latest_attempt": {
+        "status": "failed",
+        "job_id": "71860",
+        "elapsed_seconds": 12,
+        "reason": "runtime_error"
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -31521,9 +31607,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-03-02T06:07:32Z",
-    "created_at_kind": "source_configuration",
-    "source_run_status": "configuration_only",
+    "created_at": "2026-03-02T06:08:34Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
+    "source_result": {
+      "job_id": "73144",
+      "elapsed_seconds": 307,
+      "reason": "runtime_error",
+      "monthly_diagnostics": {
+        "file_count": 0
+      }
+    },
     "controls_summary": {
       "SoilNOx": "off",
       "GFED": "on",
@@ -45715,9 +45809,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-05T17:59:52Z",
-    "model_date": "2002-11-01",
-    "model_date_observed_at": "2026-12-02T00:36:36Z",
+    "estimated_finish_at": "2026-12-05T14:47:31Z",
+    "model_date": "2002-11-07",
+    "model_date_observed_at": "2026-12-02T00:40:23Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -45759,9 +45853,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:47:04Z",
-    "model_date": "2012-06-23",
-    "model_date_observed_at": "2026-12-02T00:36:35Z",
+    "estimated_finish_at": "2026-12-02T17:47:03Z",
+    "model_date": "2012-07-08",
+    "model_date_observed_at": "2026-12-02T00:40:15Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},

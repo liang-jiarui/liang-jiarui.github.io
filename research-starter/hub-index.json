@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:05:30Z",
+  "updated_at": "2026-12-02T02:11:04Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -14271,6 +14271,69 @@
       "description": "独立 GEOS-Chem High Performance。2015-07-01 至 2016-01-01（终点不含）。6 个月自旋。"
     },
     {
+      "id": "emh:simulation:@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/esm-flat10",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR v4 · esm-flat10 · TCRE 校准",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gasser_2026_oscar_tipmip%2Foscar%2Foscar_v4-beta3%2Fesm-flat10",
+      "keywords": [
+        "0",
+        "100",
+        "@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/esm-flat10",
+        "IAMC_R5",
+        "OSCAR v4 · TIPMIP 与温度超调",
+        "emission-driven",
+        "esm-flat10",
+        "flat10_calibration",
+        "gasser_2026_oscar_tipmip",
+        "oscar",
+        "oscar_v4-beta3"
+      ],
+      "description": "恒排放 +10 PgC/年，运行 100 年和配套零排放对照。"
+    },
+    {
+      "id": "emh:simulation:@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-overshoot",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR v4 · TIPMIP 超调扩展",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gasser_2026_oscar_tipmip%2Foscar%2Foscar_v4-beta3%2Ftipmip-overshoot",
+      "keywords": [
+        "0",
+        "1800",
+        "@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-overshoot",
+        "IAMC_R5",
+        "OSCAR v4 · TIPMIP 与温度超调",
+        "emission-driven",
+        "gasser_2026_oscar_tipmip",
+        "oscar",
+        "oscar_v4-beta3",
+        "tipmip-overshoot",
+        "tipmip_overshoot"
+      ],
+      "description": "1.5、1.8、2.5 和 3 K 超调。比较四档本地碳移除速率及回落到 1.5 K 的时间。"
+    },
+    {
+      "id": "emh:simulation:@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-tier1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR v4 · TIPMIP Phase 1 Tier 1",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gasser_2026_oscar_tipmip%2Foscar%2Foscar_v4-beta3%2Ftipmip-tier1",
+      "keywords": [
+        "0",
+        "700",
+        "@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-tier1",
+        "IAMC_R5",
+        "OSCAR v4 · TIPMIP 与温度超调",
+        "emission-driven",
+        "gasser_2026_oscar_tipmip",
+        "oscar",
+        "oscar_v4-beta3",
+        "tipmip-tier1",
+        "tipmip_tier1"
+      ],
+      "description": "2 K 和 4 K 升温、300 年零排放、50 年后转负排放，以及 4 K 降至 2 K 的零排放分支。"
+    },
+    {
       "id": "emh:simulation:@gc_adjoint_history/gcadj/gcadj_v10_01b/v10-01b__ucx",
       "hub": "EMH",
       "type": "Simulation",
@@ -17497,6 +17560,468 @@
         "standalone_emissions"
       ],
       "description": "MERRA2 · standalone_emissions；SoilNOx=off，GFED=on，FINN=off"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_amd64",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "clow2025_GOMIP_JRA_1yr_amd64",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_1_5%2Fclow2025_GOMIP_JRA_1yr_amd64",
+      "keywords": [
+        "0001-01-01",
+        "1 nyears",
+        "@historical_runs/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_amd64",
+        "Historical runs",
+        "OMIP_DATM%JRA-1p4-2018_SLND_CICE_POP2%ECO_DROF%JRA-1p4-2018_SGLC_WW3",
+        "a%TL319_l%null_oi%gx1v7_r%JRA025v2_g%null_w%ww3a_m%gx1v7",
+        "cesm",
+        "cesm2_1_5",
+        "clow2025_GOMIP_JRA_1yr_amd64",
+        "historical_runs",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_1_5/smoke_F2000climo",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_F2000climo",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_1_5%2Fsmoke_F2000climo",
+      "keywords": [
+        "0001-01-01",
+        "1 ndays",
+        "2000_CAM60_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_CISM2%NOEVOLVE_SWAV",
+        "@historical_runs/cesm/cesm2_1_5/smoke_F2000climo",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%gland4_w%null_m%gx1v7",
+        "cesm",
+        "cesm2_1_5",
+        "completed",
+        "historical_runs",
+        "reference",
+        "smoke_F2000climo"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_1_5/smoke_FCHIST",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_FCHIST",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_1_5%2Fsmoke_FCHIST",
+      "keywords": [
+        "1 ndays",
+        "1995-01-01",
+        "@historical_runs/cesm/cesm2_1_5/smoke_FCHIST",
+        "HIST_CAM60%CCTS_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_CISM2%NOEVOLVE_SWAV",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%gland4_w%null_m%gx1v7",
+        "cesm",
+        "cesm2_1_5",
+        "completed",
+        "historical_runs",
+        "reference",
+        "smoke_FCHIST"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_FCHIST",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fsmoke_FCHIST",
+      "keywords": [
+        "1 ndays",
+        "2010-01-01",
+        "@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST",
+        "HIST_CAM60%CCTS1_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SESP",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%null_w%null_z%null_m%gx1v7",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "historical_runs",
+        "reference",
+        "smoke_FCHIST"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST_GC",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_FCHIST_GC",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fsmoke_FCHIST_GC",
+      "keywords": [
+        "1 ndays",
+        "2015-01-01",
+        "@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST_GC",
+        "HIST_CAM60%GEOSCHEM%HEMCO_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_CISM2%NOEVOLVE_SWAV_SESP",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%gris4_w%null_z%null_m%gx1v7",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "historical_runs",
+        "reference",
+        "smoke_FCHIST_GC"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/E3SM_v3_0_2/F2010_ne4",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "F2010_ne4",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2FE3SM_v3_0_2%2FF2010_ne4",
+      "keywords": [
+        "0001-01-01",
+        "1 ndays",
+        "2010_EAM%CMIP6_ELM%CNPRDCTCBCTOP_MPASSI%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@historical_runs/e3sm/E3SM_v3_0_2/F2010_ne4",
+        "E3SM_v3_0_2",
+        "F2010_ne4",
+        "Historical runs",
+        "a%ne4np4.pg2_l%ne4np4.pg2_oi%oQU480_r%r2_g%null_w%null_z%null_m%oQU480",
+        "completed",
+        "e3sm",
+        "historical_runs",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/E3SM_v3_0_2/X_f19_g16",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "X_f19_g16",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2FE3SM_v3_0_2%2FX_f19_g16",
+      "keywords": [
+        "0001-01-01",
+        "1 ndays",
+        "2000_XATM_XLND_XICE_XOCN_XROF_XGLC_XWAV_SIAC_SESP",
+        "@historical_runs/e3sm/E3SM_v3_0_2/X_f19_g16",
+        "E3SM_v3_0_2",
+        "Historical runs",
+        "X_f19_g16",
+        "a%1.9x2.5_l%1.9x2.5_oi%gx1v6_r%r05_g%null_w%null_z%null_m%gx1v6",
+        "e3sm",
+        "historical_runs",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_2node",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "mpas_o_bgc_6430_2node",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2FE3SM_v3_0_2%2Fmpas_o_bgc_6430_2node",
+      "keywords": [
+        "0001-01-01",
+        "1 ndays",
+        "2000_DATM%JRA-1p4-2018_SLND_MPASSI%BGC_MPASO%OIECODATMFORCED_DROF%JRA-1p4-2018_SGLC_SWAV_SIAC_SESP",
+        "@historical_runs/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_2node",
+        "E3SM_v3_0_2",
+        "Historical runs",
+        "a%TL319_l%null_oi%EC30to60E2r2_r%JRA025_g%null_w%null_z%null_m%EC30to60E2r2",
+        "e3sm",
+        "historical_runs",
+        "mpas_o_bgc_6430_2node",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PD",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "mahfouz_mam_smoke-local_PD",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2Fd9553ab%2Fmahfouz_mam_smoke-local_PD",
+      "keywords": [
+        "1 ndays",
+        "2010-01-01",
+        "2010_EAM%CMIP6_ELM%CNPRDCTCBCTOP_MPASSI%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PD",
+        "Historical runs",
+        "a%ne30np4.pg2_l%ne30np4.pg2_oi%EC30to60E2r2_r%r05_g%null_w%null_z%null_m%EC30to60E2r2",
+        "completed",
+        "d9553ab",
+        "e3sm",
+        "historical_runs",
+        "mahfouz_mam_smoke-local_PD",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PI",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "mahfouz_mam_smoke-local_PI",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2Fd9553ab%2Fmahfouz_mam_smoke-local_PI",
+      "keywords": [
+        "1 ndays",
+        "2010-01-01",
+        "2010_EAM%CMIP6_ELM%CNPRDCTCBCTOP_MPASSI%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PI",
+        "Historical runs",
+        "a%ne30np4.pg2_l%ne30np4.pg2_oi%EC30to60E2r2_r%r05_g%null_w%null_z%null_m%EC30to60E2r2",
+        "completed",
+        "d9553ab",
+        "e3sm",
+        "historical_runs",
+        "mahfouz_mam_smoke-local_PI",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/noresm/noresm2.0.6/smoke_NF2000climo",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_NF2000climo",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fnoresm%2Fnoresm2.0.6%2Fsmoke_NF2000climo",
+      "keywords": [
+        "0001-01-01",
+        "1 ndays",
+        "2000_CAM60%PTAERO_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV",
+        "@historical_runs/noresm/noresm2.0.6/smoke_NF2000climo",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%tnx1v4_r%r05_g%null_w%null_m%tnx1v4",
+        "completed",
+        "historical_runs",
+        "noresm",
+        "noresm2.0.6",
+        "reference",
+        "smoke_NF2000climo"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/noresm/noresm2.1.3/xu_FCHIST_all",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "xu_FCHIST_all",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fnoresm%2Fnoresm2.1.3%2Fxu_FCHIST_all",
+      "keywords": [
+        "13 nmonths",
+        "2022-12-01",
+        "@historical_runs/noresm/noresm2.1.3/xu_FCHIST_all",
+        "HIST_CAM60%CCTS_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%null_w%null_m%gx1v7",
+        "historical_runs",
+        "noresm",
+        "noresm2.1.3",
+        "reference",
+        "xu_FCHIST_all"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/noresm/noresm2.1.3/xu_FCHIST_nofire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "xu_FCHIST_nofire",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fnoresm%2Fnoresm2.1.3%2Fxu_FCHIST_nofire",
+      "keywords": [
+        "13 nmonths",
+        "2022-12-01",
+        "@historical_runs/noresm/noresm2.1.3/xu_FCHIST_nofire",
+        "HIST_CAM60%CCTS_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV",
+        "Historical runs",
+        "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%null_w%null_m%gx1v7",
+        "historical_runs",
+        "noresm",
+        "noresm2.1.3",
+        "reference",
+        "xu_FCHIST_nofire"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/oscar/oscar_v2.2/oscar_v2_smoke",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "oscar_v2_smoke",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Foscar%2Foscar_v2.2%2Foscar_v2_smoke",
+      "keywords": [
+        "1750",
+        "1755",
+        "@historical_runs/oscar/oscar_v2.2/oscar_v2_smoke",
+        "Historical runs",
+        "completed",
+        "historical_runs",
+        "oscar",
+        "oscar_v2.2",
+        "oscar_v2_smoke",
+        "reference"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/uvic/v2.10/historical_co2emit-probe-10d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "historical_co2emit-probe-10d",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fuvic%2Fv2.10%2Fhistorical_co2emit-probe-10d",
+      "keywords": [
+        "10 days",
+        "@historical_runs/uvic/v2.10/historical_co2emit-probe-10d",
+        "Historical runs",
+        "completed",
+        "historical_co2emit-probe-10d",
+        "historical_runs",
+        "reference",
+        "uvic",
+        "v2.10"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "china_125km_1day_20190101",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Fchina_125km_1day_20190101",
+      "keywords": [
+        "2019-01-01T00:00:00",
+        "2019-01-02T00:00:00",
+        "@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101",
+        "Historical runs",
+        "WRF_v4.4",
+        "china_125km_1day_20190101",
+        "completed",
+        "historical_runs",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101_preflight_levels34",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "china_125km_1day_20190101_preflight_levels34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Fchina_125km_1day_20190101_preflight_levels34",
+      "keywords": [
+        "@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101_preflight_levels34",
+        "Historical runs",
+        "WRF_v4.4",
+        "china_125km_1day_20190101_preflight_levels34",
+        "historical_runs",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20221228",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "china_125km_1day_20221228",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Fchina_125km_1day_20221228",
+      "keywords": [
+        "@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20221228",
+        "Historical runs",
+        "WRF_v4.4",
+        "china_125km_1day_20221228",
+        "historical_runs",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_1day_20190101",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_1day_20190101",
+      "keywords": [
+        "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101",
+        "Historical runs",
+        "WRF_v4.4",
+        "historical_runs",
+        "lym_YRD_1day_20190101",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_pd",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_1day_20190101_pd",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_1day_20190101_pd",
+      "keywords": [
+        "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_pd",
+        "Historical runs",
+        "WRF_v4.4",
+        "historical_runs",
+        "lym_YRD_1day_20190101_pd",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_preflight_levels34",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_1day_20190101_preflight_levels34",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_1day_20190101_preflight_levels34",
+      "keywords": [
+        "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_preflight_levels34",
+        "Historical runs",
+        "WRF_v4.4",
+        "historical_runs",
+        "lym_YRD_1day_20190101_preflight_levels34",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20221228",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_1day_20221228",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_1day_20221228",
+      "keywords": [
+        "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20221228",
+        "Historical runs",
+        "WRF_v4.4",
+        "historical_runs",
+        "lym_YRD_1day_20221228",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_default_1day_20190101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_default_1day_20190101",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_default_1day_20190101",
+      "keywords": [
+        "2019-01-01T00:00:00",
+        "2019-01-02T00:00:00",
+        "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_default_1day_20190101",
+        "Historical runs",
+        "WRF_v4.4",
+        "completed",
+        "historical_runs",
+        "lym_YRD_default_1day_20190101",
+        "reference",
+        "wrfgc"
+      ],
+      "description": "Historical experiment with recorded run evidence."
     },
     {
       "id": "emh:simulation:@hub_classic/geoschem/gc_13_2_0/archive__gc_13_2_0__gc_merra2_fullchem__20190701_000000-20190702_000000",
@@ -26058,6 +26583,17 @@
       "description": "把 GEOS-Chem 放进 CESM，并与 CAM-chem 和独立的 GCHP 比较。"
     },
     {
+      "id": "emh:task:gasser_2026_oscar_tipmip",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "OSCAR v4 · TIPMIP 与温度超调",
+      "url": "../EarthModelHub/docs/simulations/?task=gasser_2026_oscar_tipmip",
+      "keywords": [
+        "gasser_2026_oscar_tipmip"
+      ],
+      "description": "用公开的 OSCAR v4 beta3 和一个随附参数成员实现净零与负排放路径。"
+    },
+    {
       "id": "emh:task:gc_adjoint_history",
       "hub": "EMH",
       "type": "Task",
@@ -26144,6 +26680,16 @@
         "hemco_history"
       ],
       "description": "历史配置与实际运行证据；保留原名，以配置中的时段和排放开关为准。"
+    },
+    {
+      "id": "emh:task:historical_runs",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Historical runs",
+      "url": "../EarthModelHub/docs/simulations/?task=historical_runs",
+      "keywords": [
+        "historical_runs"
+      ]
     },
     {
       "id": "emh:task:hub_classic",
@@ -32366,53 +32912,252 @@
   ],
   "recent": [
     {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6a_ceds_20150101",
+      "id": "emh:task:gasser_2026_oscar_tipmip",
       "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. 6a · 仅对流 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅对流，24 小时末步第一层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6a_ceds_20150101",
-      "date": "2026-12-02T02:05:30Z",
+      "type": "Task",
+      "title": "OSCAR v4 · TIPMIP 与温度超调",
+      "description": "用公开的 OSCAR v4 beta3 和一个随附参数成员实现净零与负排放路径。",
+      "url": "../EarthModelHub/docs/simulations/?task=gasser_2026_oscar_tipmip",
+      "date": "2026-12-02T02:11:04Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_ceds_20150101",
+      "id": "emh:task:historical_runs",
       "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. 6c · 仅平流 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅平流，24 小时末步第一层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_ceds_20150101",
-      "date": "2026-12-02T02:05:30Z",
+      "type": "Task",
+      "title": "Historical runs",
+      "url": "../EarthModelHub/docs/simulations/?task=historical_runs",
+      "date": "2026-12-02T02:11:04Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6d_ceds_20150101",
+      "id": "emh:simulation:@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/esm-flat10",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Fig. 6d · 对流与 PBL 混合 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，24 小时末步第一层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6d_ceds_20150101",
-      "date": "2026-12-02T02:05:30Z",
+      "title": "OSCAR v4 · esm-flat10 · TCRE 校准",
+      "description": "恒排放 +10 PgC/年，运行 100 年和配套零排放对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gasser_2026_oscar_tipmip%2Foscar%2Foscar_v4-beta3%2Fesm-flat10",
+      "date": "2026-12-02T02:11:04Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101",
+      "id": "emh:simulation:@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-overshoot",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Fig. 6e · 对流与 PBL 混合 · 7 天",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，7 天末步第一层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6e_ceds_20150101",
-      "date": "2026-12-02T02:05:30Z",
+      "title": "OSCAR v4 · TIPMIP 超调扩展",
+      "description": "1.5、1.8、2.5 和 3 K 超调。比较四档本地碳移除速率及回落到 1.5 K 的时间。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gasser_2026_oscar_tipmip%2Foscar%2Foscar_v4-beta3%2Ftipmip-overshoot",
+      "date": "2026-12-02T02:11:04Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6f_ceds_20150101",
+      "id": "emh:simulation:@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-tier1",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Tang 2023 Fig. 6f · 对流与 PBL 混合 · 1 个月",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，1 个月末步第一层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6f_ceds_20150101",
-      "date": "2026-12-02T02:05:30Z",
+      "title": "OSCAR v4 · TIPMIP Phase 1 Tier 1",
+      "description": "2 K 和 4 K 升温、300 年零排放、50 年后转负排放，以及 4 K 降至 2 K 的零排放分支。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gasser_2026_oscar_tipmip%2Foscar%2Foscar_v4-beta3%2Ftipmip-tier1",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_amd64",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "clow2025_GOMIP_JRA_1yr_amd64",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_1_5%2Fclow2025_GOMIP_JRA_1yr_amd64",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_1_5/smoke_F2000climo",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_F2000climo",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_1_5%2Fsmoke_F2000climo",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_1_5/smoke_FCHIST",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_FCHIST",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_1_5%2Fsmoke_FCHIST",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_FCHIST",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fsmoke_FCHIST",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST_GC",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_FCHIST_GC",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fsmoke_FCHIST_GC",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/E3SM_v3_0_2/F2010_ne4",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "F2010_ne4",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2FE3SM_v3_0_2%2FF2010_ne4",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/E3SM_v3_0_2/X_f19_g16",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "X_f19_g16",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2FE3SM_v3_0_2%2FX_f19_g16",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_2node",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "mpas_o_bgc_6430_2node",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2FE3SM_v3_0_2%2Fmpas_o_bgc_6430_2node",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PD",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "mahfouz_mam_smoke-local_PD",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2Fd9553ab%2Fmahfouz_mam_smoke-local_PD",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PI",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "mahfouz_mam_smoke-local_PI",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fe3sm%2Fd9553ab%2Fmahfouz_mam_smoke-local_PI",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/noresm/noresm2.0.6/smoke_NF2000climo",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "smoke_NF2000climo",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fnoresm%2Fnoresm2.0.6%2Fsmoke_NF2000climo",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/noresm/noresm2.1.3/xu_FCHIST_all",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "xu_FCHIST_all",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fnoresm%2Fnoresm2.1.3%2Fxu_FCHIST_all",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/noresm/noresm2.1.3/xu_FCHIST_nofire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "xu_FCHIST_nofire",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fnoresm%2Fnoresm2.1.3%2Fxu_FCHIST_nofire",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/oscar/oscar_v2.2/oscar_v2_smoke",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "oscar_v2_smoke",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Foscar%2Foscar_v2.2%2Foscar_v2_smoke",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/uvic/v2.10/historical_co2emit-probe-10d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "historical_co2emit-probe-10d",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fuvic%2Fv2.10%2Fhistorical_co2emit-probe-10d",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "china_125km_1day_20190101",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Fchina_125km_1day_20190101",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101_preflight_levels34",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "china_125km_1day_20190101_preflight_levels34",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Fchina_125km_1day_20190101_preflight_levels34",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20221228",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "china_125km_1day_20221228",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Fchina_125km_1day_20221228",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_1day_20190101",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_1day_20190101",
+      "date": "2026-12-02T02:11:04Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_pd",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "lym_YRD_1day_20190101_pd",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fwrfgc%2FWRF_v4.4%2Flym_YRD_1day_20190101_pd",
+      "date": "2026-12-02T02:11:04Z",
       "change": "added"
     },
     {
@@ -32444,206 +33189,6 @@
       "url": "paper-replicates/#leach-2021-fair-v2",
       "date": "2026-12-02T02:05:30Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n_hemco_offline/benchmark_ceds_no_20201101",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GC-adjoint v35n + HEMCO Standalone · CEDS NOₓ 排放梯度",
-      "description": "验证 HEMCO Standalone 陆地人为 NO 通量在 v35n 全化学正反向中的回放，以及 Ox 对 CEDS 排放缩放因子的梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v35n_hemco_offline%2Fbenchmark_ceds_no_20201101",
-      "date": "2026-12-02T01:55:43Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. 6b · 24 小时 CEDS 排放梯度",
-      "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第一层 CO 的伴随与中心差分梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6b_ceds_20150101",
-      "date": "2026-12-02T01:47:34Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:cmip6_cfmip_ne4",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "CFMIP · EAM ne4",
-      "description": "CMIP6 1979–2014 AMIP 云反馈对照与无冰海面 +4 K 低分辨率方法试验。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmip6_cfmip_ne4",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:cmip6_damip_ne4",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "DAMIP · EAM ne4",
-      "description": "CMIP6 三种耦合历史单强迫的 ne4 方法试验，以已有 historical 作全强迫比较。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmip6_damip_ne4",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:cmip6_gmmip_ne4",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "GMMIP · EAM ne4",
-      "description": "1870–2014 AMIP 型季风方法试验，按本地可用海温和海冰先做单成员。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmip6_gmmip_ne4",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · CFMIP · amip",
-      "description": "1979–2014 DECK AMIP 对照，采用本地 input4MIPs SST/SIC。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Famip",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_cfmip_ne4/e3sm/E3SM_v3_0_2/amip-p4K",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · CFMIP · amip-p4K",
-      "description": "和 AMIP 对照使用同一大气与陆面配置。无冰海洋月海温 +4 K，海冰沿用对照。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_cfmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Famip-p4K",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-GHG",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · DAMIP · hist-GHG",
-      "description": "长寿命温室气体单强迫，1850–2014 的 ne4 耦合方法试验。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_damip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhist-GHG",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-aer",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · DAMIP · hist-aer",
-      "description": "人为气溶胶单强迫，1850–2014 的 ne4 耦合方法试验。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_damip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhist-aer",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_damip_ne4/e3sm/E3SM_v3_0_2/hist-nat",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · DAMIP · hist-nat",
-      "description": "自然强迫单强迫，1850–2014 的 ne4 耦合方法试验。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_damip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fhist-nat",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_gmmip_ne4/e3sm/E3SM_v3_0_2/amip-hist",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · GMMIP · amip-hist",
-      "description": "1870–2014 单成员方法试验。海温/海冰采用 E3SM 库存 PCMDI-AMIP，含 HadISST 与 NCEP OI2 合成数据。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_gmmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2Famip-hist",
-      "date": "2026-12-02T01:41:24Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:tang_2023_gcadj_hemco",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "Tang 2023 · GC-Adjoint-HEMCO",
-      "description": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
-      "url": "../EarthModelHub/docs/simulations/?task=tang_2023_gcadj_hemco",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_2015_ceds_co",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GC-Adjoint-HEMCO v35n · 2015 CEDS 全球陆源 CO",
-      "description": "用作者原生 CEDS 模块逐月重网格并积分。2015 年陆源为 613.566419 Tg CO，论文 Table 1 为 613.85 Tg CO，相差 −0.0462%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_2015_ceds_co",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/co_inventory_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2015 年 CO 排放与源汇诊断",
-      "description": "核对全球和区域排放、燃烧季节循环、氧化产生与 OH 损失。已有 Table 1 的 CEDS 陆源单项复算。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fco_inventory_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_geosfp_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GC-Adjoint-HEMCO · GEOS-FP",
-      "description": "与同版本 MERRA-2 模拟构成双气象对照。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_geosfp_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_merra2_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GC-Adjoint-HEMCO · MERRA-2",
-      "description": "与同版本 GEOS-FP 模拟比较 2015 年地表 CO 和柱平均 XCO。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_merra2_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_advection_24h",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fig. 6c · 仅平流 · 24 h",
-      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_advection_24h",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_24h",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fig. 6d · 对流与边界层混合 · 24 h",
-      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_24h",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_7d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fig. 6e · 对流与边界层混合 · 7 d",
-      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_7d",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/gradient_combined_month",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fig. 6f · 对流与边界层混合 · 1 month",
-      "description": "对 CO 排放缩放因子施加 ±10% 扰动，用中心有限差分核对窗口末步的全球第一层 CO 伴随梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fgradient_combined_month",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
     },
     {
       "id": "obshub:analysis:gfed5_fireearth",

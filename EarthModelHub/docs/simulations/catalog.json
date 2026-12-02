@@ -23272,9 +23272,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:43:01Z",
-    "model_date": "0027-08-08",
-    "model_date_observed_at": "2026-12-02T02:04:57Z",
+    "estimated_finish_at": "2026-12-02T04:42:54Z",
+    "model_date": "0027-09-20",
+    "model_date_observed_at": "2026-12-02T02:10:24Z",
     "run_notices": [
       {
         "run_id": "legacy-07e69591886416075f10f68cf300b91c",
@@ -23327,9 +23327,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:45:49Z",
-    "model_date": "0027-07-19",
-    "model_date_observed_at": "2026-12-02T02:04:56Z",
+    "estimated_finish_at": "2026-12-02T04:45:51Z",
+    "model_date": "0027-08-31",
+    "model_date_observed_at": "2026-12-02T02:10:22Z",
     "run_notices": [
       {
         "run_id": "legacy-f83fb691069d785363f475910f24edfe",
@@ -23429,9 +23429,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:59:19Z",
-    "model_date": "0655-06-25",
-    "model_date_observed_at": "2026-12-02T02:04:56Z",
+    "estimated_finish_at": "2026-12-07T13:45:05Z",
+    "model_date": "0655-09-10",
+    "model_date_observed_at": "2026-12-02T02:10:28Z",
     "run_notices": [
       {
         "run_id": "legacy-68cea970c8c7544623baff8238f0715d",
@@ -24517,9 +24517,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T04:05:03Z",
-    "model_date": "0048-08-06",
-    "model_date_observed_at": "2026-12-02T02:04:57Z",
+    "estimated_finish_at": "2026-12-09T04:10:46Z",
+    "model_date": "0048-10-06",
+    "model_date_observed_at": "2026-12-02T02:10:27Z",
     "run_notices": [
       {
         "run_id": "legacy-f92ab59e10072cc3642bda7f91a3deed",
@@ -31655,6 +31655,153 @@
       ],
       "case_configs": [
         "EarthModelHub/config/tasks/models/fritz_2022_cesm_gc/geoschem/gc_13_2_0/e03_eval_sgc_gchp_c48_2016"
+      ]
+    }
+  },
+  {
+    "id": "@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/esm-flat10",
+    "task": "gasser_2026_oscar_tipmip",
+    "name": "esm-flat10",
+    "model": "oscar",
+    "version": "oscar_v4-beta3",
+    "task_title": "OSCAR v4 · TIPMIP 与温度超调",
+    "task_about": "用公开的 OSCAR v4 beta3 和一个随附参数成员实现净零与负排放路径。",
+    "title": "OSCAR v4 · esm-flat10 · TCRE 校准",
+    "description": "恒排放 +10 PgC/年，运行 100 年和配套零排放对照。",
+    "compset": "emission-driven",
+    "res": "IAMC_R5",
+    "group": "flat10_calibration",
+    "role": "esm-flat10",
+    "category": "projects",
+    "period": {
+      "start": "0",
+      "end": "100"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-02T02:10:45Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "c244ed6d2c1a40c0b396136d2f25a3eb",
+        "status": "failed",
+        "started_at": "2026-12-02T02:10:39Z",
+        "finished_at": "2026-12-02T02:10:45Z"
+      }
+    ],
+    "created_at": "2026-12-02T02:09:55Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "OSCAR v4 · TIPMIP 与温度超调实验设计",
+        "path": "reports/library/oscar-tipmip/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/esm-flat10",
+      "preview": "python -m src.simulations reproduce @gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/esm-flat10 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/oscar/oscar_v4-beta3"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v4-beta3/esm-flat10"
+      ]
+    }
+  },
+  {
+    "id": "@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-tier1",
+    "task": "gasser_2026_oscar_tipmip",
+    "name": "tipmip-tier1",
+    "model": "oscar",
+    "version": "oscar_v4-beta3",
+    "task_title": "OSCAR v4 · TIPMIP 与温度超调",
+    "task_about": "用公开的 OSCAR v4 beta3 和一个随附参数成员实现净零与负排放路径。",
+    "title": "OSCAR v4 · TIPMIP Phase 1 Tier 1",
+    "description": "2 K 和 4 K 升温、300 年零排放、50 年后转负排放，以及 4 K 降至 2 K 的零排放分支。",
+    "compset": "emission-driven",
+    "res": "IAMC_R5",
+    "group": "tipmip_tier1",
+    "role": "tipmip-tier1",
+    "category": "projects",
+    "period": {
+      "start": "0",
+      "end": "700"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:09:55Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "OSCAR v4 · TIPMIP 与温度超调实验设计",
+        "path": "reports/library/oscar-tipmip/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-tier1",
+      "preview": "python -m src.simulations reproduce @gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-tier1 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/oscar/oscar_v4-beta3"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v4-beta3/tipmip-tier1"
+      ]
+    }
+  },
+  {
+    "id": "@gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-overshoot",
+    "task": "gasser_2026_oscar_tipmip",
+    "name": "tipmip-overshoot",
+    "model": "oscar",
+    "version": "oscar_v4-beta3",
+    "task_title": "OSCAR v4 · TIPMIP 与温度超调",
+    "task_about": "用公开的 OSCAR v4 beta3 和一个随附参数成员实现净零与负排放路径。",
+    "title": "OSCAR v4 · TIPMIP 超调扩展",
+    "description": "1.5、1.8、2.5 和 3 K 超调。比较四档本地碳移除速率及回落到 1.5 K 的时间。",
+    "compset": "emission-driven",
+    "res": "IAMC_R5",
+    "group": "tipmip_overshoot",
+    "role": "tipmip-overshoot",
+    "category": "projects",
+    "period": {
+      "start": "0",
+      "end": "1800"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:09:55Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "OSCAR v4 · TIPMIP 与温度超调实验设计",
+        "path": "reports/library/oscar-tipmip/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-overshoot",
+      "preview": "python -m src.simulations reproduce @gasser_2026_oscar_tipmip/oscar/oscar_v4-beta3/tipmip-overshoot --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/oscar/oscar_v4-beta3"
+      ],
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v4-beta3/tipmip-overshoot"
       ]
     }
   },
@@ -55534,9 +55681,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:22:53Z",
-    "model_date": "2003-10-16",
-    "model_date_observed_at": "2026-12-02T02:05:04Z",
+    "estimated_finish_at": "2026-12-03T10:07:40Z",
+    "model_date": "2003-10-31",
+    "model_date_observed_at": "2026-12-02T02:10:21Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -55592,9 +55739,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:51:14Z",
-    "model_date": "2013-06-19",
-    "model_date_observed_at": "2026-12-02T02:05:06Z",
+    "estimated_finish_at": "2026-12-02T18:47:00Z",
+    "model_date": "2013-07-04",
+    "model_date_observed_at": "2026-12-02T02:10:24Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",
@@ -58597,25 +58744,28 @@
     "source_success": false,
     "run_notices": [
       {
-        "run_id": "recorded-result",
+        "run_id": "legacy-96912fb88f794c6f786c58a170993334",
         "status": "completed",
         "started_at": "",
-        "finished_at": ""
+        "finished_at": "2026-11-24T03:48:47Z"
       }
     ],
-    "created_at": "2026-11-27T02:03:51Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-11-24T03:48:47Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "commands": {
       "check": "python -m src.simulations check @install_smoke/uvic/v2.10/smoke"
     },
     "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/uvic/v2.10/smoke"
+      ],
       "runs": [
         "EarthModelHub/run/model/uvic/v2.10/smoke"
       ],
-      "case_configs": [
-        "EarthModelHub/config/model/uvic/experiments/v2.10/smoke"
+      "archives": [
+        "EarthModelHub/archive/uvic/v2.10/smoke/runs/run-l3hq5fw_"
       ],
       "models": [
         "EarthModelHub/model/uvic/v2.10"
@@ -59500,15 +59650,6 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
-    "run_notices": [
-      {
-        "run_id": "observed-running",
-        "status": "running",
-        "started_at": "",
-        "finished_at": ""
-      }
-    ],
     "created_at": "2026-12-02T02:02:51Z",
     "created_at_kind": "configuration",
     "source_run_status": "configuration_only",
@@ -59611,15 +59752,19 @@
       "end": "2021-01-01T00:00:00Z"
     },
     "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-11-29T04:10:53Z"
+    },
     "run_notices": [
       {
         "run_id": "hu_2024_yrdc-calendar-20261128",
         "status": "completed",
-        "started_at": "",
-        "finished_at": ""
+        "started_at": "2026-11-28T01:14:32Z",
+        "finished_at": "2026-11-29T04:10:53Z"
       }
     ],
-    "created_at": "2026-11-29T04:10:53Z",
+    "created_at": "2026-11-28T01:14:32Z",
     "result_time": "2026-11-29T04:10:53Z",
     "created_at_kind": "first_evidence",
     "source_run_status": "completed",
@@ -60153,6 +60298,1186 @@
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_v36"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_amd64",
+    "task": "historical_runs",
+    "name": "clow2025_GOMIP_JRA_1yr_amd64",
+    "model": "cesm",
+    "version": "cesm2_1_5",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "clow2025_GOMIP_JRA_1yr_amd64",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "OMIP_DATM%JRA-1p4-2018_SLND_CICE_POP2%ECO_DROF%JRA-1p4-2018_SGLC_WW3",
+    "res": "a%TL319_l%null_oi%gx1v7_r%JRA025v2_g%null_w%ww3a_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "0001-01-01",
+      "length": "1 nyears"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-1a785e76729be212bd398b5a559ed5a8",
+        "status": "failed",
+        "started_at": "2026-11-17T10:17:36Z",
+        "finished_at": "2026-11-17T11:20:10Z"
+      },
+      {
+        "run_id": "legacy-777a125dd90cd8519a3262043f9277c1",
+        "status": "failed",
+        "started_at": "2026-11-17T10:15:58Z",
+        "finished_at": "2026-11-17T10:15:58Z"
+      }
+    ],
+    "created_at": "2026-11-17T10:07:32Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_amd64"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_1_5"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_2node",
+    "task": "historical_runs",
+    "name": "mpas_o_bgc_6430_2node",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "mpas_o_bgc_6430_2node",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2000_DATM%JRA-1p4-2018_SLND_MPASSI%BGC_MPASO%OIECODATMFORCED_DROF%JRA-1p4-2018_SGLC_SWAV_SIAC_SESP",
+    "res": "a%TL319_l%null_oi%EC30to60E2r2_r%JRA025_g%null_w%null_z%null_m%EC30to60E2r2",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "0001-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-240f67387a71dcbbc54ffe699de595eb",
+        "status": "failed",
+        "started_at": "2026-11-18T05:58:22Z",
+        "finished_at": "2026-11-18T05:58:30Z"
+      },
+      {
+        "run_id": "legacy-a06a29de62699e46ad45777fc5dc9d81",
+        "status": "failed",
+        "started_at": "2026-11-18T05:56:41Z",
+        "finished_at": "2026-11-18T05:56:53Z"
+      },
+      {
+        "run_id": "legacy-201343bc9fed4b720c8eff9e74bde628",
+        "status": "failed",
+        "started_at": "2026-11-18T05:55:45Z",
+        "finished_at": "2026-11-18T05:55:46Z"
+      }
+    ],
+    "created_at": "2026-11-18T05:55:10Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/e3sm/E3SM_v3_0_2/mpas_o_bgc_6430_2node"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PD",
+    "task": "historical_runs",
+    "name": "mahfouz_mam_smoke-local_PD",
+    "model": "e3sm",
+    "version": "d9553ab",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "mahfouz_mam_smoke-local_PD",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2010_EAM%CMIP6_ELM%CNPRDCTCBCTOP_MPASSI%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SIAC_SESP",
+    "res": "a%ne30np4.pg2_l%ne30np4.pg2_oi%EC30to60E2r2_r%r05_g%null_w%null_z%null_m%EC30to60E2r2",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2010-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-11-26T02:55:25Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-f6cae9427f3c9f4672f333e93808947f",
+        "status": "completed",
+        "started_at": "2026-11-26T02:37:20Z",
+        "finished_at": "2026-11-26T02:55:25Z"
+      },
+      {
+        "run_id": "legacy-39de22a82036fa5ddfdd538d379a7520",
+        "status": "failed",
+        "started_at": "2026-11-26T02:36:12Z",
+        "finished_at": "2026-11-26T02:36:49Z"
+      },
+      {
+        "run_id": "legacy-9ff7e6c6005adaf2402642c066d902a7",
+        "status": "failed",
+        "started_at": "2026-11-26T02:35:25Z",
+        "finished_at": "2026-11-26T02:35:25Z"
+      },
+      {
+        "run_id": "legacy-aa7ce0a8088c61f28e66a4438cc80eb2",
+        "status": "failed",
+        "started_at": "2026-11-26T02:34:33Z",
+        "finished_at": "2026-11-26T02:34:46Z"
+      }
+    ],
+    "created_at": "2026-11-26T02:32:35Z",
+    "result_time": "2026-11-26T02:55:25Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PD"
+    },
+    "result_paths": {
+      "cases": [
+        "Mahfouz_2025_ACP/cases/mahfouz_mam_smoke-local_PD"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PI",
+    "task": "historical_runs",
+    "name": "mahfouz_mam_smoke-local_PI",
+    "model": "e3sm",
+    "version": "d9553ab",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "mahfouz_mam_smoke-local_PI",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2010_EAM%CMIP6_ELM%CNPRDCTCBCTOP_MPASSI%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SIAC_SESP",
+    "res": "a%ne30np4.pg2_l%ne30np4.pg2_oi%EC30to60E2r2_r%r05_g%null_w%null_z%null_m%EC30to60E2r2",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2010-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-11-26T03:18:13Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-1b2a504dd34a5091d995fc08b2352cbb",
+        "status": "completed",
+        "started_at": "2026-11-26T03:00:00Z",
+        "finished_at": "2026-11-26T03:18:13Z"
+      },
+      {
+        "run_id": "legacy-e303c6910a825b3fde0ecba6e5ff8cbb",
+        "status": "failed",
+        "started_at": "2026-11-26T02:58:37Z",
+        "finished_at": "2026-11-26T02:59:14Z"
+      },
+      {
+        "run_id": "legacy-8db8b08f87ea1aecdfcf398ebfb28b33",
+        "status": "failed",
+        "started_at": "2026-11-26T02:55:43Z",
+        "finished_at": "2026-11-26T02:56:04Z"
+      }
+    ],
+    "created_at": "2026-11-26T02:39:27Z",
+    "result_time": "2026-11-26T03:18:13Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/e3sm/d9553ab/mahfouz_mam_smoke-local_PI"
+    },
+    "result_paths": {
+      "cases": [
+        "Mahfouz_2025_ACP/cases/mahfouz_mam_smoke-local_PI"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/cesm/cesm2_1_5/smoke_F2000climo",
+    "task": "historical_runs",
+    "name": "smoke_F2000climo",
+    "model": "cesm",
+    "version": "cesm2_1_5",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "smoke_F2000climo",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2000_CAM60_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_CISM2%NOEVOLVE_SWAV",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%gland4_w%null_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "0001-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-474ae593f6150279e7dbccbcc3579ec6",
+        "status": "completed",
+        "started_at": "2026-11-16T05:41:39Z",
+        "finished_at": "2026-11-16T05:44:28Z"
+      },
+      {
+        "run_id": "legacy-615e05b2da019226f12864c8f2aae7c1",
+        "status": "failed",
+        "started_at": "2026-11-16T05:40:22Z",
+        "finished_at": "2026-11-16T05:40:23Z"
+      }
+    ],
+    "created_at": "2026-11-16T00:24:52Z",
+    "result_time": "2026-11-16T05:44:28Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/cesm/cesm2_1_5/smoke_F2000climo"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_1_5/smoke_F2000climo"
+      ],
+      "archives": [
+        "EarthModelHub/archive/cesm/cesm2_1_5/smoke_F2000climo"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_1_5"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/cesm/cesm2_1_5/smoke_FCHIST",
+    "task": "historical_runs",
+    "name": "smoke_FCHIST",
+    "model": "cesm",
+    "version": "cesm2_1_5",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "smoke_FCHIST",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "HIST_CAM60%CCTS_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_CISM2%NOEVOLVE_SWAV",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%gland4_w%null_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "1995-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-dc8af0cd87c53526fc43b181f7214e9f",
+        "status": "completed",
+        "started_at": "2026-11-16T05:48:41Z",
+        "finished_at": "2026-11-16T05:53:45Z"
+      },
+      {
+        "run_id": "legacy-fc92892987db73cd6f093da5271b0603",
+        "status": "failed",
+        "started_at": "2026-11-16T05:46:05Z",
+        "finished_at": "2026-11-16T05:46:26Z"
+      }
+    ],
+    "created_at": "2026-11-16T00:26:38Z",
+    "result_time": "2026-11-16T05:53:45Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/cesm/cesm2_1_5/smoke_FCHIST"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_1_5/smoke_FCHIST"
+      ],
+      "archives": [
+        "EarthModelHub/archive/cesm/cesm2_1_5/smoke_FCHIST"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_1_5"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST",
+    "task": "historical_runs",
+    "name": "smoke_FCHIST",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "smoke_FCHIST",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "HIST_CAM60%CCTS1_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SESP",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%null_w%null_z%null_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2010-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-5c00ebb7ca61a6b5c5bc1f21f7094eda",
+        "status": "completed",
+        "started_at": "2026-11-16T05:50:33Z",
+        "finished_at": "2026-11-16T05:59:04Z"
+      }
+    ],
+    "created_at": "2026-11-16T00:26:47Z",
+    "result_time": "2026-11-16T05:59:04Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/smoke_FCHIST"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST_GC",
+    "task": "historical_runs",
+    "name": "smoke_FCHIST_GC",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "smoke_FCHIST_GC",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "HIST_CAM60%GEOSCHEM%HEMCO_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_CISM2%NOEVOLVE_SWAV_SESP",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%gris4_w%null_z%null_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2015-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-1d870b761fe8ce617cf3a4a137807282",
+        "status": "completed",
+        "started_at": "2026-11-01T01:56:20Z",
+        "finished_at": "2026-11-01T02:09:33Z"
+      }
+    ],
+    "created_at": "2026-10-31T14:40:56Z",
+    "result_time": "2026-11-01T02:09:33Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/cesm/cesm2_3_alpha17e/smoke_FCHIST_GC"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/smoke_FCHIST_GC"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/e3sm/E3SM_v3_0_2/F2010_ne4",
+    "task": "historical_runs",
+    "name": "F2010_ne4",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "F2010_ne4",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2010_EAM%CMIP6_ELM%CNPRDCTCBCTOP_MPASSI%PRES_DOCN%DOM_MOSART_SGLC_SWAV_SIAC_SESP",
+    "res": "a%ne4np4.pg2_l%ne4np4.pg2_oi%oQU480_r%r2_g%null_w%null_z%null_m%oQU480",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "0001-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-115ebe21941a161022c3199dc431adb3",
+        "status": "completed",
+        "started_at": "2026-11-01T02:06:47Z",
+        "finished_at": "2026-11-01T02:07:27Z"
+      }
+    ],
+    "created_at": "2026-11-01T01:58:03Z",
+    "result_time": "2026-11-01T02:07:27Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/e3sm/E3SM_v3_0_2/F2010_ne4"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/F2010_ne4"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/e3sm/E3SM_v3_0_2/X_f19_g16",
+    "task": "historical_runs",
+    "name": "X_f19_g16",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "X_f19_g16",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2000_XATM_XLND_XICE_XOCN_XROF_XGLC_XWAV_SIAC_SESP",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%gx1v6_r%r05_g%null_w%null_z%null_m%gx1v6",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "0001-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-57f0547649c7ed50dc7246a941a5bd57",
+        "status": "failed",
+        "started_at": "2026-11-01T01:56:18Z",
+        "finished_at": "2026-11-01T01:56:26Z"
+      },
+      {
+        "run_id": "legacy-ab15b2fd7973e53293dea0bc62f615b3",
+        "status": "failed",
+        "started_at": "2026-10-31T14:59:31Z",
+        "finished_at": "2026-10-31T14:59:37Z"
+      },
+      {
+        "run_id": "legacy-4e691053d5e12c935233ff66843702fb",
+        "status": "failed",
+        "started_at": "2026-10-31T14:56:29Z",
+        "finished_at": "2026-10-31T14:56:32Z"
+      },
+      {
+        "run_id": "legacy-bf3b3f4c95121126c67388581902fd86",
+        "status": "failed",
+        "started_at": "2026-10-31T14:51:43Z",
+        "finished_at": "2026-10-31T14:51:43Z"
+      },
+      {
+        "run_id": "legacy-65f7e047f26409462c0a4fa2b524b36c",
+        "status": "failed",
+        "started_at": "2026-10-31T14:51:36Z",
+        "finished_at": "2026-10-31T14:51:36Z"
+      }
+    ],
+    "created_at": "2026-10-31T14:38:16Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/e3sm/E3SM_v3_0_2/X_f19_g16"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/noresm/noresm2.0.6/smoke_NF2000climo",
+    "task": "historical_runs",
+    "name": "smoke_NF2000climo",
+    "model": "noresm",
+    "version": "noresm2.0.6",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "smoke_NF2000climo",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "2000_CAM60%PTAERO_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%tnx1v4_r%r05_g%null_w%null_m%tnx1v4",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "0001-01-01",
+      "length": "1 ndays"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-8ce9d19019f580a3f577768de0aa933b",
+        "status": "completed",
+        "started_at": "2026-10-31T18:56:28Z",
+        "finished_at": "2026-10-31T18:59:27Z"
+      }
+    ],
+    "created_at": "2026-10-31T12:27:01Z",
+    "result_time": "2026-10-31T18:59:27Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/noresm/noresm2.0.6/smoke_NF2000climo"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/noresm/noresm2.0.6/smoke_NF2000climo"
+      ],
+      "archives": [
+        "EarthModelHub/archive/noresm/noresm2.0.6/smoke_NF2000climo"
+      ],
+      "models": [
+        "EarthModelHub/model/noresm/noresm2.0.6"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/noresm/noresm2.1.3/xu_FCHIST_all",
+    "task": "historical_runs",
+    "name": "xu_FCHIST_all",
+    "model": "noresm",
+    "version": "noresm2.1.3",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "xu_FCHIST_all",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "HIST_CAM60%CCTS_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%null_w%null_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2022-12-01",
+      "length": "13 nmonths"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-527feb987d0e97776c47a88e26c95840",
+        "status": "failed",
+        "started_at": "2026-11-01T23:58:28Z",
+        "finished_at": "2026-11-02T00:21:12Z"
+      },
+      {
+        "run_id": "legacy-6e9c243024acebc804773365d3869b6b",
+        "status": "failed",
+        "started_at": "2026-11-01T23:55:18Z",
+        "finished_at": "2026-11-01T23:57:06Z"
+      },
+      {
+        "run_id": "legacy-e7fb20f28f7d558cca6a04c719321b45",
+        "status": "failed",
+        "started_at": "2026-11-01T23:53:39Z",
+        "finished_at": "2026-11-01T23:53:46Z"
+      },
+      {
+        "run_id": "legacy-de4d2bba6f470eabed61746c795eb315",
+        "status": "failed",
+        "started_at": "2026-11-01T17:57:17Z",
+        "finished_at": "2026-11-01T17:57:17Z"
+      }
+    ],
+    "created_at": "2026-11-01T12:27:01Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/noresm/noresm2.1.3/xu_FCHIST_all"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/noresm/noresm2.1.3"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/noresm/noresm2.1.3/xu_FCHIST_nofire",
+    "task": "historical_runs",
+    "name": "xu_FCHIST_nofire",
+    "model": "noresm",
+    "version": "noresm2.1.3",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "xu_FCHIST_nofire",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "HIST_CAM60%CCTS_CLM50%SP_CICE%PRES_DOCN%DOM_MOSART_SGLC_SWAV",
+    "res": "a%1.9x2.5_l%1.9x2.5_oi%1.9x2.5_r%r05_g%null_w%null_m%gx1v7",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2022-12-01",
+      "length": "13 nmonths"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-2477779d228f2473b37ba6ce2a7b1032",
+        "status": "failed",
+        "started_at": "2026-11-01T23:58:30Z",
+        "finished_at": "2026-11-02T00:21:12Z"
+      },
+      {
+        "run_id": "legacy-0e13c6ebf8e8019fe0c1b2172d133c7b",
+        "status": "failed",
+        "started_at": "2026-11-01T23:55:21Z",
+        "finished_at": "2026-11-01T23:57:04Z"
+      },
+      {
+        "run_id": "legacy-84e04f2b4c364ec9c182589f9c2700de",
+        "status": "failed",
+        "started_at": "2026-11-01T23:53:41Z",
+        "finished_at": "2026-11-01T23:53:46Z"
+      },
+      {
+        "run_id": "legacy-a4fb84613ac067c029c12b1bbdf6b5e3",
+        "status": "failed",
+        "started_at": "2026-11-01T17:57:19Z",
+        "finished_at": "2026-11-01T17:57:20Z"
+      }
+    ],
+    "created_at": "2026-11-01T12:27:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/noresm/noresm2.1.3/xu_FCHIST_nofire"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/noresm/noresm2.1.3"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/oscar/oscar_v2.2/oscar_v2_smoke",
+    "task": "historical_runs",
+    "name": "oscar_v2_smoke",
+    "model": "oscar",
+    "version": "oscar_v2.2",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "oscar_v2_smoke",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "1750",
+      "end": "1755"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-e35ada45ec3661777623f64f4f2c7c13",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "2026-11-16T00:08:06Z"
+      },
+      {
+        "run_id": "16d19b1686e744cebfb489e1d93718b8",
+        "status": "completed",
+        "started_at": "2026-11-16T00:07:32Z",
+        "finished_at": "2026-11-16T00:08:06Z"
+      }
+    ],
+    "created_at": "2026-11-16T00:07:32Z",
+    "result_time": "2026-11-16T00:08:06Z",
+    "created_at_kind": "creation",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/oscar/oscar_v2.2/oscar_v2_smoke"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/oscar/oscar_v2.2/oscar_v2_smoke"
+      ],
+      "archives": [
+        "EarthModelHub/archive/oscar/oscar_v2.2/oscar_v2_smoke/runs/16d19b1686e744cebfb489e1d93718b8"
+      ],
+      "models": [
+        "EarthModelHub/model/oscar/oscar_v2.2"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/uvic/v2.10/historical_co2emit-probe-10d",
+    "task": "historical_runs",
+    "name": "historical_co2emit-probe-10d",
+    "model": "uvic",
+    "version": "v2.10",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "historical_co2emit-probe-10d",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "length": "10 days"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-daf4a9984ca0852396d7b7875097868f",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "2026-11-24T03:48:39Z"
+      }
+    ],
+    "created_at": "2026-11-24T03:48:39Z",
+    "result_time": "2026-11-24T03:48:39Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/uvic/v2.10/historical_co2emit-probe-10d"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/uvic/v2.10/historical_co2emit-probe-10d"
+      ],
+      "archives": [
+        "EarthModelHub/archive/uvic/v2.10/historical_co2emit-probe-10d/runs/run-1bvuwuu3"
+      ],
+      "models": [
+        "EarthModelHub/model/uvic/v2.10"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101",
+    "task": "historical_runs",
+    "name": "china_125km_1day_20190101",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "china_125km_1day_20190101",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2019-01-01T00:00:00",
+      "end": "2019-01-02T00:00:00"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-b5746d2cd11b32bdba4e2752105af595",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "2026-11-02T03:01:00Z"
+      },
+      {
+        "run_id": "legacy-d6b00a98435d71a984b13fafd0783158",
+        "status": "failed",
+        "started_at": "2026-11-02T02:36:51Z",
+        "finished_at": "2026-11-02T02:39:51Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:36:47Z",
+    "result_time": "2026-11-02T03:01:00Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrfgc/WRF_v4.4/china_125km_1day_20190101"
+      ],
+      "archives": [
+        "EarthModelHub/archive/wrfgc/WRF_v4.4/china_125km_1day_20190101/20190101_0000-20190102_0000"
+      ],
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101_preflight_levels34",
+    "task": "historical_runs",
+    "name": "china_125km_1day_20190101_preflight_levels34",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "china_125km_1day_20190101_preflight_levels34",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-748ba6d0fe992a2548f0024f050b9cf8",
+        "status": "failed",
+        "started_at": "2026-11-02T02:36:07Z",
+        "finished_at": "2026-11-02T02:36:25Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:36:06Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20190101_preflight_levels34"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20221228",
+    "task": "historical_runs",
+    "name": "china_125km_1day_20221228",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "china_125km_1day_20221228",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-16ed271f56ae190066ec01681b95a5bf",
+        "status": "failed",
+        "started_at": "2026-11-02T02:28:51Z",
+        "finished_at": "2026-11-02T02:36:04Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:28:50Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/china_125km_1day_20221228"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101",
+    "task": "historical_runs",
+    "name": "lym_YRD_1day_20190101",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "lym_YRD_1day_20190101",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-a4d867cd87901326f1f5ccd78d251a2e",
+        "status": "failed",
+        "started_at": "2026-11-02T03:02:10Z",
+        "finished_at": "2026-11-02T03:07:35Z"
+      },
+      {
+        "run_id": "legacy-d5314e6f8e858707e4b0db44aad30fdf",
+        "status": "failed",
+        "started_at": "2026-11-02T02:43:08Z",
+        "finished_at": "2026-11-02T02:48:21Z"
+      },
+      {
+        "run_id": "legacy-f0632d925659c98aa49395ac7e6729fb",
+        "status": "failed",
+        "started_at": "2026-11-02T02:36:48Z",
+        "finished_at": "2026-11-02T02:38:04Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:36:47Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_pd",
+    "task": "historical_runs",
+    "name": "lym_YRD_1day_20190101_pd",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "lym_YRD_1day_20190101_pd",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-465997be4de7548b6a54c6b13731d1d7",
+        "status": "failed",
+        "started_at": "2026-11-02T02:50:34Z",
+        "finished_at": "2026-11-02T02:55:54Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:50:33Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_pd"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_preflight_levels34",
+    "task": "historical_runs",
+    "name": "lym_YRD_1day_20190101_preflight_levels34",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "lym_YRD_1day_20190101_preflight_levels34",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-9227229898301a9f2e2833bb1f2ddc45",
+        "status": "failed",
+        "started_at": "2026-11-02T02:36:07Z",
+        "finished_at": "2026-11-02T02:36:26Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:36:05Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20190101_preflight_levels34"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20221228",
+    "task": "historical_runs",
+    "name": "lym_YRD_1day_20221228",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "lym_YRD_1day_20221228",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-03543645739577534858deec7673708c",
+        "status": "failed",
+        "started_at": "2026-11-02T02:28:51Z",
+        "finished_at": "2026-11-02T02:36:04Z"
+      },
+      {
+        "run_id": "legacy-3f75bce0b52fe7757a0a3702898814ad",
+        "status": "failed",
+        "started_at": "",
+        "finished_at": "2026-11-02T02:28:18Z"
+      }
+    ],
+    "created_at": "2026-11-02T02:28:17Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/lym_YRD_1day_20221228"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/wrfgc/WRF_v4.4/lym_YRD_default_1day_20190101",
+    "task": "historical_runs",
+    "name": "lym_YRD_default_1day_20190101",
+    "model": "wrfgc",
+    "version": "WRF_v4.4",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "lym_YRD_default_1day_20190101",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "",
+    "res": "",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2019-01-01T00:00:00",
+      "end": "2019-01-02T00:00:00"
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "legacy-bf656db11dda0ea5e10430f87d63645c",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "2026-11-02T08:12:36Z"
+      }
+    ],
+    "created_at": "2026-11-02T03:18:19Z",
+    "result_time": "2026-11-02T08:12:36Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/wrfgc/WRF_v4.4/lym_YRD_default_1day_20190101"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrfgc/WRF_v4.4/lym_YRD_default_1day_20190101"
+      ],
+      "archives": [
+        "EarthModelHub/archive/wrfgc/WRF_v4.4/lym_YRD_default_1day_20190101/20190101_0000-20190102_0000"
+      ],
+      "models": [
+        "EarthModelHub/model/wrfgc/WRF_v4.4"
       ]
     }
   }

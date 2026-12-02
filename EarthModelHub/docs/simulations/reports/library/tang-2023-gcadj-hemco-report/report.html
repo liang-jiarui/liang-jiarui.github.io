@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>Tang 2023 · GC-Adjoint-HEMCO 实验与验证</h1>
-<p>两项模型扩展是 HEMCO 排放清单读取和原生 MERRA-2 气象读取。论文使用 GC-adjoint v35n 的全球 tagged-CO 模式，网格为 4°×5°、47 层。以下 16 项配置按论文协议登记。CEDS 单项已复算，MERRA-2 短测和初值梯度已有本地验证。Fig. 6b 的排放梯度已在 CEDS 单清单个例上验证，原输入下的 Fig. 6、整年对照与同化仍待复跑。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
+<p>两项模型扩展是 HEMCO 排放清单读取和原生 MERRA-2 气象读取。论文使用 GC-adjoint v35n 的全球 tagged-CO 模式，网格为 4°×5°、47 层。以下 16 项配置按论文协议登记。CEDS 单项已复算，MERRA-2 短测和初值梯度已有本地验证。Fig. 6 及补充图 S10–S11 按可用的 CEDS 单清单和 MERRA-2 输入重跑。整篇复现的缺项和逐图验收状态在下方列出。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
 <h2>论文图与复现图</h2>
 <p>左栏为 Tang 等（2023）的期刊原图，右栏为本站的模拟或复算结果。每项右栏标注比较口径及当前进度。<a href="https://doi.org/10.5194/gmd-16-6377-2023">原论文</a> · <a href="https://creativecommons.org/licenses/by/4.0/">图件许可 CC BY 4.0</a></p>
 <h3>Fig. 1 · 排放模块流程</h3>
@@ -62,7 +62,7 @@
 <tbody>
 <tr>
 <td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-f03-web.png"><img src="figures/paper/figure-03.png" alt="论文 Fig. 3" loading="lazy" /></a></td>
-<td><img src="figures/reproduced/figure-03.png" alt="复现 Fig. 3 对照" loading="lazy" /></td>
+<td><a href="figures/reproduced/figure-03.png"><img src="figures/reproduced/figure-03.png" alt="复现 Fig. 3 对照" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
@@ -108,7 +108,7 @@
 <tbody>
 <tr>
 <td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-f06-web.png"><img src="figures/paper/figure-06.png" alt="论文 Fig. 6" loading="lazy" /></a></td>
-<td><img src="figures/reproduced/figure-06.png" alt="复现 Fig. 6 对照" loading="lazy" /></td>
+<td><a href="figures/reproduced/figure-06.png"><img src="figures/reproduced/figure-06.png" alt="复现 Fig. 6 对照" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
@@ -158,6 +158,176 @@
 </tr>
 </tbody>
 </table>
+<h2>补充材料图对照</h2>
+<p>左栏图件提取自补充材料原图。<a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf">补充材料</a></p>
+<h3>Fig. S1 · 2015 年 CEDS 空间分布</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=3"><img src="figures/paper/figure-s01.jpg" alt="补充材料 Fig. S1" loading="lazy" /></a></td>
+<td><a href="figures/reproduced/figure-s01.png"><img src="figures/reproduced/figure-s01.png" alt="复现 Fig. S1 对照" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右图为作者模块算出的 4°×5° CEDS 陆源年平均通量，直接对应原补图 S1 的 GC-Adjoint-HEMCO 版本。陆源积分为 613.566419 Tg CO/年。</p>
+<h3>Fig. S2 · MIX 和 INTEX-B</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=4"><img src="figures/paper/figure-s02.jpg" alt="补充材料 Fig. S2" loading="lazy" /></a></td>
+<td>缺少作者的亚洲 1°×1° 区域清单和掩膜。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S3 · NEI2011 和 NEI2008</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=5"><img src="figures/paper/figure-s03.jpg" alt="补充材料 Fig. S3" loading="lazy" /></a></td>
+<td>缺少作者的北美 1°×1° 区域清单和日变化因子包。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S4 · APEI 和 CAC</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=6"><img src="figures/paper/figure-s04.jpg" alt="补充材料 Fig. S4" loading="lazy" /></a></td>
+<td>缺少作者的加拿大区域重网格文件和掩膜。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S5 · DICE_AFRICA 与 AF_EDGAR</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=7"><img src="figures/paper/figure-s05.jpg" alt="补充材料 Fig. S5" loading="lazy" /></a></td>
+<td>缺少作者的非洲预处理清单和部门补齐配置。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S6 · GFED4 和 GFED3</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=8"><img src="figures/paper/figure-s06.jpg" alt="补充材料 Fig. S6" loading="lazy" /></a></td>
+<td>缺少论文用 1°×1° GFED4 文件、旧版 GFED3 配置及排放因子映射。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S7 · NMVOC 氧化产生的 CO</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=9"><img src="figures/paper/figure-s07.jpg" alt="补充材料 Fig. S7" loading="lazy" /></a></td>
+<td>缺少 2013 年归档 CO 化学生成场和完整族的正向诊断。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S8 · CH₄ 氧化产生的 CO</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=10"><img src="figures/paper/figure-s08.jpg" alt="补充材料 Fig. S8" loading="lazy" /></a></td>
+<td>缺少归档 CO 化学生成场、论文版本的 CH₄ 边界及相应正向诊断。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S9 · CO 的 OH 化学损失</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=11"><img src="figures/paper/figure-s09.jpg" alt="补充材料 Fig. S9" loading="lazy" /></a></td>
+<td>已找到归档 OH。需恢复正向化学配置，才能计算论文比较的柱损失。</td>
+</tr>
+</tbody>
+</table>
+<h3>Fig. S10 · 第 5 层的排放梯度</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=12"><img src="figures/paper/figure-s10.jpg" alt="补充材料 Fig. S10" loading="lazy" /></a></td>
+<td><a href="figures/reproduced/figure-s10.png"><img src="figures/reproduced/figure-s10.png" alt="复现 Fig. S10 对照" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右图给出 CEDS 单清单个例的相同高度和过程组。</p>
+<h3>Fig. S11 · 第 15 层的排放梯度</h3>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
+<th>复现图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf#page=13"><img src="figures/paper/figure-s11.jpg" alt="补充材料 Fig. S11" loading="lazy" /></a></td>
+<td><a href="figures/reproduced/figure-s11.png"><img src="figures/reproduced/figure-s11.png" alt="复现 Fig. S11 对照" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右图给出 CEDS 单清单个例的相同高度和过程组。</p>
 <h2>论文实验</h2>
 <table>
 <thead>
@@ -342,4 +512,42 @@
 </table>
 <p>大相对误差集中在小于或等于 10 kg/格的弱信号。有限差分由两个单精度终点 CO 质量相减，弱信号对舍入误差敏感。4 线程下基线正向与伴随 4.74 秒，正扰动 2.06 秒，负扰动 2.07 秒，模式共 <strong>8.87 秒</strong>。该时间对应本次 24 小时 PBL 个例。<a href="tables/fig6b_ceds_20150101_validation.json">验证数据与校验和</a></p>
 <p>区域排放诊断和整年正向比较仍需补齐作者的 1°×1° 区域清单、时段缩放、区域掩膜、原始初值及归档 OH 和 CO 化学生成场。OSSE 依赖真值正演的逐时间步输出，MOPITT 同化还需恢复原观测算子、样本处理、滤波误差参数与月初重启。现有本机构建关闭了 MOPITT/HDF4，须用具备该观测能力的构建复跑同化。<a href="../../library/gcadj-paper-comparisons/report.html">GC-adjoint 论文复现对比</a></p>
+<h2>原配置输入核对</h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>已找到的输入</th>
+<th>缺失的原配置资产</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figs. 2–3、Table 1、Figs. S1–S6</td>
+<td>论文作者代码、CEDS v2018-08、Table S1 清单说明</td>
+<td>作者打包的 <code>HEMCO_1x1</code>，包含 MIX、NEI2011、APEI、DICE_AFRICA 和 GFED4 的预处理输入、区域掩膜、时段缩放及对应版本的旧清单。</td>
+</tr>
+<tr>
+<td>Figs. 4–5、Table 2、Figs. S7–S9</td>
+<td>GC-v12.8.1 发版源码、GC-adjoint v35n、归档 4°×5° OH、公开 4°×5° MERRA-2 和 GEOS-FP 日输入</td>
+<td>2013 年归档 <code>PCO_3Dglobal.geosfp.4x5.nc</code>、配套 <code>gmi.clim.CO.geos5.4x5.nc</code>、原月度 CH₄ 输入、区域排放包和三套初值。已从源码核对文件名，公共输入桶对应旧键返回 404。</td>
+</tr>
+<tr>
+<td>Fig. 6、Figs. S10–S11</td>
+<td>CEDS、原生 MERRA-2、作者 v35n 输送及伴随代码、论文过程和窗口长度</td>
+<td>具体原运行日期、初值和全排放组合。本站个例的控制变量和响应层由日志确认。</td>
+</tr>
+<tr>
+<td>Fig. 7、Table 3</td>
+<td>论文的真值与初猜缩放、误差和迭代设置</td>
+<td>可重跑的完整真值正演与逐时间步真值场。采样组还需原版 V7J 的位置、时间和平均核。</td>
+</tr>
+<tr>
+<td>Figs. 8–9、Table 4</td>
+<td>作者归档中的 MOPITT 前向观测算子、本地 2015 年 MOPITT V9/V10</td>
+<td>2015 年 V7J 档案、作者 Kalman 驱动配置与月初重启。当前 NASA CMR 的 MOP02J 查询返回 V10，按版本 007 查询没有集合。</td>
+</tr>
+</tbody>
+</table>
+<p>原区域输入和同化资产是复现整年结果的前置条件。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section4">论文的数据与代码声明</a> · <a href="https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOP02J">NASA 数据版本目录</a> · <a href="https://donnees-data.asc-csa.gc.ca/users/OpenData_DonneesOuvertes/pub/MOPITT/2020-10-03%20MOPITTDataPresentation-CSA.pdf">MOPITT 历史版本的申请说明</a></p>
 </article></main></body></html>

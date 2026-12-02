@@ -51,7 +51,7 @@
 <p>对照和扰动均用原网格的球面面积求全球平均，用 NetCDF 月边界之间的天数求时间平均。有效辐射强迫（ERF）是扰动减对照的大气顶净辐射差，向下为正。EAM 按既定验收定义用 <code>FSNTOA − FLNT</code>，晴空用 <code>FSNTOAC − FLNTC</code>。CESM2 用 <code>rsdt − rsut − rlut</code>，晴空用 <code>rsdt − rsutcs − rlutcs</code>。CESM2 的面积由网格经纬度边界计算。用六个五年平均值估算 95% t 区间，区间仅反映这对输出的有限年数采样误差。</p>
 <p>CESM2 比较使用从 ESGF 下载的 <code>r1i1p1f1 / Amon / gn</code> 两个实验，各 360 个月。各文件的版本、下载地址和 ESGF 校验和见数据清单。多模型比较使用 Smith 等（2020）表 2 中具有 4×CO₂ 固定海温结果的 17 个模型。<a href="https://doi.org/10.22033/ESGF/CMIP6.7721">CESM2 对照数据</a> · <a href="https://doi.org/10.22033/ESGF/CMIP6.7706">CESM2 扰动数据</a> · <a href="https://acp.copernicus.org/articles/20/9591/2020/#Ch1.T2">Smith 等（2020）表 2</a> · <a href="tables/cesm2-files.json">ESGF 文件清单</a></p>
 <h2>全球强迫与年际稳定性</h2>
-<p>EAM ne4 较 CMIP6 多模型均值低 0.17 W/m²，约 2%。用 ESGF 月通量复算的 CESM2 全球强迫为 8.90 W/m²，与论文表 2 的 8.91 W/m² 相差 0.012 W/m²。EAM ne4 比复算的 CESM2 低 1.08 W/m²，约 12%。</p>
+<p>EAM ne4 高于 MIROC6、GISS-E2-1-G p1、CanESM5、MRI-ESM2-0 和 GFDL-ESM4，较 17 模型均值低 0.17 W/m²，约 2%。用 ESGF 月通量复算的 CESM2 全球强迫为 8.90 W/m²，与论文表 2 的 8.91 W/m² 相差 0.012 W/m²。EAM ne4 比复算的 CESM2 低 1.08 W/m²，约 12%。</p>
 <p>EAM ne4 的 30 个年均 ERF 全部为正，范围为 7.03–8.62 W/m²，年际标准差为 0.41 W/m²。三个十年平均依次为 7.88、7.70 和 7.87 W/m²，去掉第 1 年后仍为 7.82 W/m²。CESM2 的年际标准差为 0.33 W/m²，五年分块区间为 8.71–9.09 W/m²。两个模型的年份分别是各自的积分年。</p>
 <p><img src="figures/cmip6-erf.png" alt="EAM ne4 与 17 个 CMIP6 RFMIP 模型的全球 ERF" loading="lazy" /></p>
 <p>图 1 · 灰带为 CMIP6 模型范围，虚线为多模型均值。EAM ne4 的误差条是五年分块估计的采样区间。论文表 2 的模型间标准差为 0.38 W/m²。</p>
@@ -117,10 +117,145 @@
 <p><img src="figures/annual-and-radiation.png" alt="EAM ne4 与 CESM2 的逐年 ERF 和辐射分量" loading="lazy" /></p>
 <p>图 2 · 上图为两个模型各自的年均 ERF 和 30 年均值，下图为扰动减对照的辐射分量。</p>
 <p>EAM 对照的三个十年净辐射平均为 +16.95、+16.94 和 +16.76 W/m²。与 CESM2 对照相比，EAM 对照多吸收 6.81 W/m² 短波，少向外发出 8.80 W/m² 长波，两项都贡献了偏高的净辐射。全球配对强迫落在多模型范围内，绝对辐射收支仍需用目标网格和同模式 <code>piControl</code> 边界单独评估。</p>
+<h2>为什么对照净辐射偏高</h2>
+<p>EAM ne4 的对照净辐射比 CESM2 高 <strong>15.61 W/m²</strong>。按全天空净辐射等于晴空净辐射加云辐射效应分解，差异中 <strong>9.74 W/m²（62%）</strong> 来自两模型云辐射效应的差，<strong>5.86 W/m²（38%）</strong> 来自晴空辐射通量的差。EAM ne4 的 4×CO₂ 强迫比 CESM2 低 1.08 W/m²，因此扰动组的绝对净辐射差主要沿用了对照基线差。 改用 EAM 向外长波 <code>FLUT</code>，对照净辐射差仍为 +15.38 W/m²。</p>
+<table>
+<thead>
+<tr>
+<th>EAM ne4 减 CESM2 的对照差（W/m²）</th>
+<th style="text-align:right">晴空通量差</th>
+<th style="text-align:right">云辐射效应差</th>
+<th style="text-align:right">全天空通量差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>净短波</td>
+<td style="text-align:right">+0.61</td>
+<td style="text-align:right">+6.20</td>
+<td style="text-align:right">+6.81</td>
+</tr>
+<tr>
+<td>净长波</td>
+<td style="text-align:right">+5.26</td>
+<td style="text-align:right">+3.54</td>
+<td style="text-align:right">+8.80</td>
+</tr>
+<tr>
+<td>净辐射</td>
+<td style="text-align:right">+5.86</td>
+<td style="text-align:right">+9.74</td>
+<td style="text-align:right">+15.61</td>
+</tr>
+</tbody>
+</table>
+<p>两组对照的全球入射短波接近（340.24 和 340.21 W/m²），由全球反射短波除以入射短波得到的行星反照率分别为 27.0% 和 29.0%。EAM ne4 的云短波反射效应较弱。其晴空向外长波也较少，因此应进一步检查大气温湿廓线以及地表辐射温度。云量、云光学厚度、海冰和地表反照率都可能影响云辐射效应，其中还包含云对晴空辐射差异的遮蔽。当前分解给出通量来源，物理归因需要进一步比较云性质、温湿廓线，或用同一 EAM 版本做分辨率和海温边界的受控对照。EAMv3 的物理开发主要面向约 100 km 的标准网格，ne4 的粗网格和不同的海温海冰边界都是待区分的因素。<a href="https://doi.org/10.1029/2025MS005120">Xie 等（2025），EAMv3 大气部分</a></p>
+<p><img src="figures/control-budget.png" alt="EAM ne4 减 CESM2 的对照辐射分量" loading="lazy" /></p>
+<p>图 3 · 对照差按晴空通量和云辐射效应分解。正值表示 EAM ne4 在大气顶的净向下通量更大。</p>
 <h2>空间分布</h2>
 <p>EAM ne4 的 30 年平均 ERF 在 384 个原生网格列上均为正，范围为 +0.59 至 +14.25 W/m²。CESM2 原生网格范围为 −1.47 至 +21.66 W/m²，正值覆盖全球面积的 99.92%。两图使用相同色标和各自的原生网格。网格尺度与下边界配置的差异限制了逐点比较。</p>
 <p><img src="figures/spatial-erf.png" alt="EAM ne4 与 CESM2 的全球 ERF 空间分布" loading="lazy" /></p>
-<p>图 3 · 30 年平均大气顶净辐射差（4×CO₂ 减对照），向下为正。海岸线来自 Natural Earth。</p>
+<p>图 4 · 30 年平均大气顶净辐射差（4×CO₂ 减对照），向下为正。海岸线来自 Natural Earth。</p>
+<h2>CMIP6 RFMIP 实验与 ne4 配置</h2>
+<p>CMIP6 官方实验词表有 <strong>17 个 RFMIP 实验 ID</strong>。14 个固定海温／海冰案例使用 <code>ne4pg2_oQU480</code>，两个耦合草案考虑 <code>ne4pg2_r05_oQU480</code>，离线辐射部分提供 ESGF 参考入口。下表的年份取官方词表或协议设计。ESGF 部分发表结果的覆盖期较短，以各数据集为准。<a href="https://wcrp-cmip.github.io/CMIP6_CVs/docs/CMIP6_experiment_id.html">CMIP6 官方实验词表</a> · <a href="https://doi.org/10.5194/gmd-9-3447-2016">实验协议</a> · <a href="https://pcmdi.llnl.gov/CMIP6/ArchiveStatistics/esgf_data_holdings/RFMIP/index.html">ESGF 数据覆盖</a></p>
+<table>
+<thead>
+<tr>
+<th>实验 ID</th>
+<th>Tier · 时段</th>
+<th>EAM/E3SM ne4 实现与状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>piClim-control</code></td>
+<td>1 · 30 年</td>
+<td>1850 强迫。FireEarth 方法试验已完成，正式边界采用同网格耦合 <code>piControl</code>。</td>
+</tr>
+<tr>
+<td><code>piClim-4xCO2</code></td>
+<td>1 · 30 年</td>
+<td>1850 对照仅将 CO₂ 改为四倍。FireEarth 方法试验已完成，正式边界与 <code>piClim-control</code> 成对。</td>
+</tr>
+<tr>
+<td><code>piClim-anthro</code></td>
+<td>1 · 30 年</td>
+<td><code>F1850</code> 草案，接入 2014 人为温室气体、臭氧、气溶胶和土地利用。</td>
+</tr>
+<tr>
+<td><code>piClim-aer</code></td>
+<td>1 · 30 年</td>
+<td><code>F1850</code> 草案，固定 2014 人为气溶胶及前体物强迫。</td>
+</tr>
+<tr>
+<td><code>piClim-ghg</code></td>
+<td>1 · 30 年</td>
+<td><code>F1850</code> 已写入 2014 长寿命温室气体 namelist，CO₂ 为 397.547 ppm。边界和实际生效值待验收。</td>
+</tr>
+<tr>
+<td><code>piClim-lu</code></td>
+<td>1 · 30 年</td>
+<td><code>F1850</code> 草案，接入 2014 ELM 土地利用固定场。</td>
+</tr>
+<tr>
+<td><code>piClim-histall</code></td>
+<td>2 · 1850–2100</td>
+<td><code>F20TR</code> 草案，全部历史强迫接续 SSP2-4.5，海温和海冰固定在 PI。</td>
+</tr>
+<tr>
+<td><code>piClim-histaer</code></td>
+<td>2 · 1850–2100</td>
+<td><code>F1850</code> 草案，仅气溶胶及前体物强迫随时间变化。</td>
+</tr>
+<tr>
+<td><code>piClim-histghg</code></td>
+<td>2 · 1850–2100</td>
+<td><code>F1850</code> 草案，仅非臭氧温室气体浓度随时间变化。</td>
+</tr>
+<tr>
+<td><code>piClim-histnat</code></td>
+<td>2 · 1850–2100</td>
+<td><code>F1850</code> 草案，太阳和火山自然强迫随时间变化。</td>
+</tr>
+<tr>
+<td><code>piClim-spAer-aer</code></td>
+<td>2 · 30 年</td>
+<td><code>F1850</code> 草案，MACv2-SP 固定为 2014 季节循环。</td>
+</tr>
+<tr>
+<td><code>piClim-spAer-anthro</code></td>
+<td>2 · 30 年</td>
+<td><code>F1850</code> 草案，2014 人为强迫，气溶胶用 MACv2-SP。</td>
+</tr>
+<tr>
+<td><code>piClim-spAer-histaer</code></td>
+<td>2 · 1850–2014</td>
+<td><code>F1850</code> 草案，仅 MACv2-SP 人为气溶胶随时间变化。</td>
+</tr>
+<tr>
+<td><code>piClim-spAer-histall</code></td>
+<td>2 · 1850–2014</td>
+<td><code>F20TR</code> 草案，全部历史强迫，人为气溶胶用 MACv2-SP。</td>
+</tr>
+<tr>
+<td><code>hist-spAer-all</code></td>
+<td>1 · 1850–2014</td>
+<td><code>WCYCL20TR</code> 耦合草案，全部历史强迫，人为气溶胶用 MACv2-SP。</td>
+</tr>
+<tr>
+<td><code>hist-spAer-aer</code></td>
+<td>2 · 1850–2014</td>
+<td><code>WCYCL1850NS</code> 耦合草案，仅 MACv2-SP 人为气溶胶随时间变化。</td>
+</tr>
+<tr>
+<td><code>rad-irf</code></td>
+<td>1 · 离线</td>
+<td>100 个标准晴空廓线的辐射基准，独立于气候积分网格。Gallery 提供发布参考。</td>
+</tr>
+</tbody>
+</table>
+<p>除已完成方法试验外，固定海温案例需要由同版本、同大气网格的耦合 <code>piControl</code> 生成至少 30 年的 SST/SIC 气候态。 同一 CMIP6 <code>piClim-control</code> ID 也由 AerChemMIP 使用。仓库已有该项目的正式基线草案，可共用验收后的控制边界。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip%2Feam-ne4">AerChemMIP EAM ne4</a>瞬变方案还需验收历史到情景强迫的拼接与成员初值。SpAer 需要核验 MACv2-SP 的光学性质和云滴数扰动，并避免重复计入相应的交互人为气溶胶。耦合草案还需要同网格控制重启。配置草案的复现入口在科学验收前为 blocked。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip%2Feam-ne4">AerChemMIP EAM ne4</a></p>
+<p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip">完整 RFMIP 目录</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Feam-ne4">EAM ne4 固定海温</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Fe3sm-coupled-ne4">E3SM ne4 耦合</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Frfmip%2Fradiation">离线辐射</a> · <a href="https://doi.org/10.1029/2020JD033483">rad-irf 基准论文</a></p>
 <h2>可复算数据</h2>
 <p><a href="tables/annual-global.csv">全球逐年辐射诊断 CSV</a> · <a href="tables/diagnostics.json">完整验收与统计量 JSON</a> · <a href="tables/cmip6-rfmip-smith2020.csv">CMIP6 多模型 ERF CSV</a></p>
 <p>从 EarthModelHub 根目录运行分析脚本，<code>CESM2_DIR</code> 为按清单下载的数据目录，<code>COASTLINE_GEOJSON</code> 为 Natural Earth 1:110m 海岸线文件。<a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a></p>

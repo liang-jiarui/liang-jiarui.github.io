@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T11:12:43Z",
+  "updated_at": "2026-12-02T11:22:59Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -22682,6 +22682,28 @@
       "description": "按 CMIP6 预工业条件续跑 10000 模拟年，固定强迫参考年为 1849，诊断沉积物风化。 归档末态供随后浓度驱动实验和预工业漂移积分使用。"
     },
     {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_20100101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 smoke · 日本 PM₂.₅ 的黑碳排放灵敏度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_pm25_japan_20100101",
+      "keywords": [
+        "2010 年单受体短测",
+        "2010-01-01T00:00:00Z",
+        "2010-01-01T02:00:00Z",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_20100101",
+        "FullChem · 日本 PM₂.₅ 对人为 BCPI",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "nawaz_2026_air_pollution_inequality",
+        "smoke",
+        "smoke_pm25_japan_20100101",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "用两小时全球 FullChem 正向和反向积分检查单受体人口加权 PM₂.₅ 流程。使用 2010 年 MERRA-2、CEDS、WorldPop 和 Tang v35n 的本地构建。控制量为陆地人为亲水性黑碳（BCPI）的排放倍率。"
+    },
+    {
       "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/adjoint_pm25_168_countries_2010",
       "hub": "EMH",
       "type": "Simulation",
@@ -37437,6 +37459,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_20100101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 smoke · 日本 PM₂.₅ 的黑碳排放灵敏度",
+      "description": "用两小时全球 FullChem 正向和反向积分检查单受体人口加权 PM₂.₅ 流程。使用 2010 年 MERRA-2、CEDS、WorldPop 和 Tang v35n 的本地构建。控制量为陆地人为亲水性黑碳（BCPI）的排放倍率。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fsmoke_pm25_japan_20100101",
+      "date": "2026-12-02T11:22:59Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:gcadj_modern_co_fire",
       "hub": "EMH",
       "type": "Task",
@@ -37682,16 +37714,6 @@
       "title": "2040 · SSP3-26",
       "description": "SSP3 与 2.6 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
       "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_26_2040",
-      "date": "2026-12-02T10:51:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/ssp3_34_2040",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2040 · SSP3-34",
-      "description": "SSP3 与 3.4 W/m² 减缓档位。将相对 2040 年 SSP3-Baseline 的排放差应用于 2010 年 PM₂.₅ 灵敏度，估算避免死亡数及其跨境分布。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Fssp3_34_2040",
       "date": "2026-12-02T10:51:43Z",
       "change": "added"
     },

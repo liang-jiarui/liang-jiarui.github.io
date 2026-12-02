@@ -4218,7 +4218,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T01:39:35Z",
+    "created_at": "2026-12-02T01:41:04Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -4258,7 +4258,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T01:39:35Z",
+    "created_at": "2026-12-02T01:41:04Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -4298,7 +4298,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-02T01:39:35Z",
+    "created_at": "2026-12-02T01:41:04Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -18964,9 +18964,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:26Z",
-    "model_date": "0027-01-27",
-    "model_date_observed_at": "2026-12-02T01:40:21Z",
+    "estimated_finish_at": "2026-12-02T04:42:06Z",
+    "model_date": "0027-02-10",
+    "model_date_observed_at": "2026-12-02T01:42:06Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19011,9 +19011,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:44:51Z",
-    "model_date": "0027-01-08",
-    "model_date_observed_at": "2026-12-02T01:40:22Z",
+    "estimated_finish_at": "2026-12-02T04:44:32Z",
+    "model_date": "0027-01-22",
+    "model_date_observed_at": "2026-12-02T01:42:08Z",
     "created_at": "2026-12-01T05:20:54Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19105,9 +19105,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T13:12:11Z",
-    "model_date": "0654-07-12",
-    "model_date_observed_at": "2026-12-02T01:40:22Z",
+    "estimated_finish_at": "2026-12-07T13:22:03Z",
+    "model_date": "0654-08-05",
+    "model_date_observed_at": "2026-12-02T01:42:07Z",
     "created_at": "2026-11-26T06:52:39Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -19847,9 +19847,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:26:00Z",
-    "model_date": "0047-11-04",
-    "model_date_observed_at": "2026-12-02T01:40:23Z",
+    "estimated_finish_at": "2026-12-09T05:12:10Z",
+    "model_date": "0047-11-24",
+    "model_date_observed_at": "2026-12-02T01:42:08Z",
     "created_at": "2026-11-30T23:42:45Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -47567,9 +47567,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:31:07Z",
-    "model_date": "2003-07-11",
-    "model_date_observed_at": "2026-12-02T01:41:09Z",
+    "estimated_finish_at": "2026-12-03T08:30:06Z",
+    "model_date": "2003-07-16",
+    "model_date_observed_at": "2026-12-02T01:42:24Z",
     "created_at": "2026-09-30T08:09:47Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -47611,9 +47611,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:47:02Z",
-    "model_date": "2013-03-14",
-    "model_date_observed_at": "2026-12-02T01:41:13Z",
+    "estimated_finish_at": "2026-12-02T17:47:34Z",
+    "model_date": "2013-03-19",
+    "model_date_observed_at": "2026-12-02T01:42:27Z",
     "created_at": "2026-09-30T08:18:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -51071,6 +51071,56 @@
     "result_paths": {
       "case_configs": [
         "EarthModelHub/config/model/gcadj/experiments/gcadj_hemco_tang_2023/benchmark_2015_ceds_co"
+      ],
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ]
+    }
+  },
+  {
+    "id": "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
+    "task": "benchmark",
+    "name": "benchmark_fig6b_ceds_20150101",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Benchmark experiments",
+    "task_about": "",
+    "title": "Tang 2023 Fig. 6b · 24 小时 CEDS 排放梯度",
+    "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第一层 CO 的伴随与中心差分梯度。",
+    "compset": "Tagged CO · CEDS 全球陆源 · PBL 混合",
+    "res": "全球 4°×5°，47 层",
+    "group": "benchmark",
+    "role": "validation",
+    "category": "benchmark",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2015-01-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T01:41:28Z",
+    "created_at_kind": "configuration",
+    "source_run_status": "configuration_only",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Tang et al. (2023) Fig. 6",
+        "url": "https://gmd.copernicus.org/articles/16/6377/2023/"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101"
       ],
       "models": [
         "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"

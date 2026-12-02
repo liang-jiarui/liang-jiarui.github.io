@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:41:24Z",
+  "updated_at": "2026-12-02T01:42:43Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -45,6 +45,28 @@
         "全球 4°×5°"
       ],
       "description": "用作者原生 CEDS 模块逐月重网格并积分。2015 年陆源为 613.566419 Tg CO，论文 Table 1 为 613.85 Tg CO，相差 −0.0462%。"
+    },
+    {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6b · 24 小时 CEDS 排放梯度",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6b_ceds_20150101",
+      "keywords": [
+        "2015-01-01T00:00:00Z",
+        "2015-01-02T00:00:00Z",
+        "@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
+        "Benchmark experiments",
+        "Tagged CO · CEDS 全球陆源 · PBL 混合",
+        "benchmark",
+        "benchmark_fig6b_ceds_20150101",
+        "configuration_only",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 4°×5°，47 层"
+      ],
+      "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第一层 CO 的伴随与中心差分梯度。"
     },
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v35n/benchmark_hu_2024_yrdc_calendar",
@@ -32212,6 +32234,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2023 Fig. 6b · 24 小时 CEDS 排放梯度",
+      "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第一层 CO 的伴随与中心差分梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6b_ceds_20150101",
+      "date": "2026-12-02T01:42:43Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:cmip6_cfmip_ne4",
       "hub": "EMH",
       "type": "Task",
@@ -32448,16 +32480,6 @@
       "title": "OSSE-MOPITT",
       "description": "按卫星足迹和时间采样模式真值，并用 MOPITT 先验和平均核生成伪观测。 人为 CO 先验缩放为 0.5，真值为 1.0。",
       "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_mopitt_2015",
-      "date": "2026-12-02T01:32:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/osse_truth_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "OSSE · 真值正向模拟",
-      "description": "保持默认 CO 排放，归档每一格、每层、每个时间步的 CO，为两组 OSSE 生成伪观测。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fosse_truth_2015",
       "date": "2026-12-02T01:32:29Z",
       "change": "added"
     },

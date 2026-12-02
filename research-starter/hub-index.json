@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:24:07Z",
+  "updated_at": "2026-12-02T02:26:09Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -3650,6 +3650,144 @@
         "simulation"
       ],
       "description": "第 12 节给出 WACCM6 的 Gregory 敏感度和 TCR。分支年论文没有写，WACCM piControl 只有 500 年，不能套用 CAM6 的第 501 年。"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/1pctCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "1pctCO2",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2F1pctCO2",
+      "keywords": [
+        "0001",
+        "0150",
+        "150 years",
+        "1pctCO2",
+        "@daoshu_m0/daoshu/v0.1.0/1pctCO2",
+        "DAOSHU ESM M0",
+        "DECK-style",
+        "EBM0D",
+        "daoshu",
+        "daoshu_m0",
+        "global-mean",
+        "simulation",
+        "v0.1.0"
+      ],
+      "description": "按每年 1% 的复合增长率提高 CO₂ 浓度，诊断瞬态温度响应。"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/abrupt-4xCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "abrupt-4xCO2",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fabrupt-4xCO2",
+      "keywords": [
+        "0001",
+        "0150",
+        "150 years",
+        "@daoshu_m0/daoshu/v0.1.0/abrupt-4xCO2",
+        "DAOSHU ESM M0",
+        "DECK-style",
+        "EBM0D",
+        "abrupt-4xCO2",
+        "daoshu",
+        "daoshu_m0",
+        "global-mean",
+        "simulation",
+        "v0.1.0"
+      ],
+      "description": "从初始时刻起将 CO₂ 浓度增至四倍并保持，检查瞬态与平衡温度响应。"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/historical-co2-only",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "historical-co2-only",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fhistorical-co2-only",
+      "keywords": [
+        "165 years",
+        "1850",
+        "2014",
+        "@daoshu_m0/daoshu/v0.1.0/historical-co2-only",
+        "CO2-only",
+        "DAOSHU ESM M0",
+        "EBM0D",
+        "daoshu",
+        "daoshu_m0",
+        "global-mean",
+        "historical-co2-only",
+        "simulation",
+        "v0.1.0"
+      ],
+      "description": "使用 RCMIP v5.1.0 的 CMIP6 全球年均 CO₂ 浓度，积分 1850–2014 年。"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/piControl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "piControl",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2FpiControl",
+      "keywords": [
+        "0001",
+        "0500",
+        "500 years",
+        "@daoshu_m0/daoshu/v0.1.0/piControl",
+        "DAOSHU ESM M0",
+        "DECK-style",
+        "EBM0D",
+        "daoshu",
+        "daoshu_m0",
+        "global-mean",
+        "piControl",
+        "simulation",
+        "v0.1.0"
+      ],
+      "description": "固定工业化前 CO₂ 浓度，核对单箱模型的基准平衡。"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/ssp245-co2-only",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ssp245-co2-only",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fssp245-co2-only",
+      "keywords": [
+        "1850",
+        "2100",
+        "251 years",
+        "@daoshu_m0/daoshu/v0.1.0/ssp245-co2-only",
+        "CO2-only",
+        "DAOSHU ESM M0",
+        "EBM0D",
+        "daoshu",
+        "daoshu_m0",
+        "global-mean",
+        "simulation",
+        "ssp245-co2-only",
+        "v0.1.0"
+      ],
+      "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP2-4.5 的 CO₂ 浓度。"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/ssp585-co2-only",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ssp585-co2-only",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fssp585-co2-only",
+      "keywords": [
+        "1850",
+        "2100",
+        "251 years",
+        "@daoshu_m0/daoshu/v0.1.0/ssp585-co2-only",
+        "CO2-only",
+        "DAOSHU ESM M0",
+        "EBM0D",
+        "daoshu",
+        "daoshu_m0",
+        "global-mean",
+        "simulation",
+        "ssp585-co2-only",
+        "v0.1.0"
+      ],
+      "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP5-8.5 的 CO₂ 浓度。"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -26873,6 +27011,17 @@
       "description": "介绍 CESM2，并给出 CMIP6 的控制、历史、1% CO₂ 和 4×CO₂ 试验。"
     },
     {
+      "id": "emh:task:daoshu_m0",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "DAOSHU ESM M0",
+      "url": "../EarthModelHub/docs/simulations/?task=daoshu_m0",
+      "keywords": [
+        "daoshu_m0"
+      ],
+      "description": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。"
+    },
+    {
       "id": "emh:task:elm_v1_cnp_validation",
       "hub": "EMH",
       "type": "Task",
@@ -33402,6 +33551,76 @@
   ],
   "recent": [
     {
+      "id": "emh:task:daoshu_m0",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "DAOSHU ESM M0",
+      "description": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+      "url": "../EarthModelHub/docs/simulations/?task=daoshu_m0",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/1pctCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "1pctCO2",
+      "description": "按每年 1% 的复合增长率提高 CO₂ 浓度，诊断瞬态温度响应。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2F1pctCO2",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/abrupt-4xCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "abrupt-4xCO2",
+      "description": "从初始时刻起将 CO₂ 浓度增至四倍并保持，检查瞬态与平衡温度响应。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fabrupt-4xCO2",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/historical-co2-only",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "historical-co2-only",
+      "description": "使用 RCMIP v5.1.0 的 CMIP6 全球年均 CO₂ 浓度，积分 1850–2014 年。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fhistorical-co2-only",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/piControl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "piControl",
+      "description": "固定工业化前 CO₂ 浓度，核对单箱模型的基准平衡。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2FpiControl",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/ssp245-co2-only",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ssp245-co2-only",
+      "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP2-4.5 的 CO₂ 浓度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fssp245-co2-only",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@daoshu_m0/daoshu/v0.1.0/ssp585-co2-only",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ssp585-co2-only",
+      "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP5-8.5 的 CO₂ 浓度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40daoshu_m0%2Fdaoshu%2Fv0.1.0%2Fssp585-co2-only",
+      "date": "2026-12-02T02:26:09Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6f_ceds_20150101",
       "hub": "EMH",
       "type": "Simulation",
@@ -33578,76 +33797,6 @@
       "title": "Tang 2023 Fig. S10b · 24 小时 CEDS 排放梯度",
       "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第 5 层 CO 的伴随与中心差分梯度。",
       "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6b_ceds_20150101_l05",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6b_ceds_20150101_l15",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S11b · 24 小时 CEDS 排放梯度",
-      "description": "以 2015 年 1 月的 CEDS 全球陆源 CO 为唯一排放，对全球排放缩放因子作 ±10% 扰动。仅开 PBL 混合，比较末步第 15 层 CO 的伴随与中心差分梯度。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6b_ceds_20150101_l15",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_ceds_20150101_l05",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S10c · 仅平流 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅平流，24 小时末步第 5 层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_ceds_20150101_l05",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6c_ceds_20150101_l15",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S11c · 仅平流 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。仅平流，24 小时末步第 15 层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6c_ceds_20150101_l15",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6d_ceds_20150101_l05",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S10d · 对流与 PBL 混合 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，24 小时末步第 5 层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6d_ceds_20150101_l05",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6d_ceds_20150101_l15",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S11d · 对流与 PBL 混合 · 24 小时",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，24 小时末步第 15 层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6d_ceds_20150101_l15",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101_l05",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S10e · 对流与 PBL 混合 · 7 天",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，7 天末步第 5 层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6e_ceds_20150101_l05",
-      "date": "2026-12-02T02:16:12Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_fig6e_ceds_20150101_l15",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 Fig. S11e · 对流与 PBL 混合 · 7 天",
-      "description": "采用 CEDS 全球陆源 CO，物理排放缩放因子 ±10%。对流与 PBL 混合，7 天末步第 15 层伴随与中心差分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbenchmark_fig6e_ceds_20150101_l15",
       "date": "2026-12-02T02:16:12Z",
       "change": "added"
     },

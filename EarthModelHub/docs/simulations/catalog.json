@@ -6694,6 +6694,246 @@
     }
   },
   {
+    "id": "@daoshu_m0/daoshu/v0.1.0/piControl",
+    "task": "daoshu_m0",
+    "name": "piControl",
+    "model": "daoshu",
+    "version": "v0.1.0",
+    "task_title": "DAOSHU ESM M0",
+    "task_about": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+    "title": "piControl",
+    "description": "固定工业化前 CO₂ 浓度，核对单箱模型的基准平衡。",
+    "compset": "EBM0D",
+    "res": "global-mean",
+    "group": "DECK-style",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001",
+      "end": "0500",
+      "length": "500 years"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:25:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "DAOSHU 原生配置",
+        "url": "https://github.com/liang-jiarui/daoshu-esm/blob/fbe4011bcac08457d9cdd5c5db9fb60975f3e515/experiments/ebm0d/piControl.cfg"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @daoshu_m0/daoshu/v0.1.0/piControl"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/daoshu/daoshu_m0/daoshu/v0.1.0/piControl"
+      ]
+    }
+  },
+  {
+    "id": "@daoshu_m0/daoshu/v0.1.0/abrupt-4xCO2",
+    "task": "daoshu_m0",
+    "name": "abrupt-4xCO2",
+    "model": "daoshu",
+    "version": "v0.1.0",
+    "task_title": "DAOSHU ESM M0",
+    "task_about": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+    "title": "abrupt-4xCO2",
+    "description": "从初始时刻起将 CO₂ 浓度增至四倍并保持，检查瞬态与平衡温度响应。",
+    "compset": "EBM0D",
+    "res": "global-mean",
+    "group": "DECK-style",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001",
+      "end": "0150",
+      "length": "150 years"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:25:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "DAOSHU 原生配置",
+        "url": "https://github.com/liang-jiarui/daoshu-esm/blob/fbe4011bcac08457d9cdd5c5db9fb60975f3e515/experiments/ebm0d/abrupt-4xCO2.cfg"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @daoshu_m0/daoshu/v0.1.0/abrupt-4xCO2"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/daoshu/daoshu_m0/daoshu/v0.1.0/abrupt-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@daoshu_m0/daoshu/v0.1.0/1pctCO2",
+    "task": "daoshu_m0",
+    "name": "1pctCO2",
+    "model": "daoshu",
+    "version": "v0.1.0",
+    "task_title": "DAOSHU ESM M0",
+    "task_about": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+    "title": "1pctCO2",
+    "description": "按每年 1% 的复合增长率提高 CO₂ 浓度，诊断瞬态温度响应。",
+    "compset": "EBM0D",
+    "res": "global-mean",
+    "group": "DECK-style",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001",
+      "end": "0150",
+      "length": "150 years"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:25:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "DAOSHU 原生配置",
+        "url": "https://github.com/liang-jiarui/daoshu-esm/blob/fbe4011bcac08457d9cdd5c5db9fb60975f3e515/experiments/ebm0d/1pctCO2.cfg"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @daoshu_m0/daoshu/v0.1.0/1pctCO2"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/daoshu/daoshu_m0/daoshu/v0.1.0/1pctCO2"
+      ]
+    }
+  },
+  {
+    "id": "@daoshu_m0/daoshu/v0.1.0/historical-co2-only",
+    "task": "daoshu_m0",
+    "name": "historical-co2-only",
+    "model": "daoshu",
+    "version": "v0.1.0",
+    "task_title": "DAOSHU ESM M0",
+    "task_about": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+    "title": "historical-co2-only",
+    "description": "使用 RCMIP v5.1.0 的 CMIP6 全球年均 CO₂ 浓度，积分 1850–2014 年。",
+    "compset": "EBM0D",
+    "res": "global-mean",
+    "group": "CO2-only",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850",
+      "end": "2014",
+      "length": "165 years"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:25:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "DAOSHU 原生配置",
+        "url": "https://github.com/liang-jiarui/daoshu-esm/blob/fbe4011bcac08457d9cdd5c5db9fb60975f3e515/experiments/ebm0d/historical-co2-only.cfg"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @daoshu_m0/daoshu/v0.1.0/historical-co2-only"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/daoshu/daoshu_m0/daoshu/v0.1.0/historical-co2-only"
+      ]
+    }
+  },
+  {
+    "id": "@daoshu_m0/daoshu/v0.1.0/ssp245-co2-only",
+    "task": "daoshu_m0",
+    "name": "ssp245-co2-only",
+    "model": "daoshu",
+    "version": "v0.1.0",
+    "task_title": "DAOSHU ESM M0",
+    "task_about": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+    "title": "ssp245-co2-only",
+    "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP2-4.5 的 CO₂ 浓度。",
+    "compset": "EBM0D",
+    "res": "global-mean",
+    "group": "CO2-only",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850",
+      "end": "2100",
+      "length": "251 years"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:25:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "DAOSHU 原生配置",
+        "url": "https://github.com/liang-jiarui/daoshu-esm/blob/fbe4011bcac08457d9cdd5c5db9fb60975f3e515/experiments/ebm0d/ssp245-co2-only.cfg"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @daoshu_m0/daoshu/v0.1.0/ssp245-co2-only"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/daoshu/daoshu_m0/daoshu/v0.1.0/ssp245-co2-only"
+      ]
+    }
+  },
+  {
+    "id": "@daoshu_m0/daoshu/v0.1.0/ssp585-co2-only",
+    "task": "daoshu_m0",
+    "name": "ssp585-co2-only",
+    "model": "daoshu",
+    "version": "v0.1.0",
+    "task_title": "DAOSHU ESM M0",
+    "task_about": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。",
+    "title": "ssp585-co2-only",
+    "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP5-8.5 的 CO₂ 浓度。",
+    "compset": "EBM0D",
+    "res": "global-mean",
+    "group": "CO2-only",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850",
+      "end": "2100",
+      "length": "251 years"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T02:25:01Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "DAOSHU 原生配置",
+        "url": "https://github.com/liang-jiarui/daoshu-esm/blob/fbe4011bcac08457d9cdd5c5db9fb60975f3e515/experiments/ebm0d/ssp585-co2-only.cfg"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @daoshu_m0/daoshu/v0.1.0/ssp585-co2-only"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/daoshu/daoshu_m0/daoshu/v0.1.0/ssp585-co2-only"
+      ]
+    }
+  },
+  {
     "id": "@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
     "task": "elm_v1_cnp_validation",
     "name": "elm_v1_cnp_f19_smoke",
@@ -23272,9 +23512,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T04:42:50Z",
-    "model_date": "0027-12-30",
-    "model_date_observed_at": "2026-12-02T02:23:11Z",
+    "estimated_finish_at": "2026-12-02T04:42:35Z",
+    "model_date": "0028-01-17",
+    "model_date_observed_at": "2026-12-02T02:25:26Z",
     "run_notices": [
       {
         "run_id": "legacy-07e69591886416075f10f68cf300b91c",
@@ -23327,9 +23567,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T05:01:45Z",
-    "model_date": "0027-11-20",
-    "model_date_observed_at": "2026-12-02T02:23:12Z",
+    "estimated_finish_at": "2026-12-02T05:01:33Z",
+    "model_date": "0027-12-08",
+    "model_date_observed_at": "2026-12-02T02:25:30Z",
     "run_notices": [
       {
         "run_id": "legacy-f83fb691069d785363f475910f24edfe",
@@ -23429,9 +23669,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T12:49:10Z",
-    "model_date": "0656-03-14",
-    "model_date_observed_at": "2026-12-02T02:23:10Z",
+    "estimated_finish_at": "2026-12-07T12:35:09Z",
+    "model_date": "0656-04-17",
+    "model_date_observed_at": "2026-12-02T02:25:31Z",
     "run_notices": [
       {
         "run_id": "legacy-68cea970c8c7544623baff8238f0715d",
@@ -24517,9 +24757,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T03:29:01Z",
-    "model_date": "0049-02-27",
-    "model_date_observed_at": "2026-12-02T02:23:12Z",
+    "estimated_finish_at": "2026-12-09T03:17:42Z",
+    "model_date": "0049-03-25",
+    "model_date_observed_at": "2026-12-02T02:25:29Z",
     "run_notices": [
       {
         "run_id": "legacy-f92ab59e10072cc3642bda7f91a3deed",
@@ -54844,9 +55084,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T13:47:20Z",
-    "model_date": "2003-12-12",
-    "model_date_observed_at": "2026-12-02T02:23:36Z",
+    "estimated_finish_at": "2026-12-03T13:49:20Z",
+    "model_date": "2003-12-21",
+    "model_date_observed_at": "2026-12-02T02:25:50Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -54902,9 +55142,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T21:00:51Z",
-    "model_date": "2013-08-13",
-    "model_date_observed_at": "2026-12-02T02:23:35Z",
+    "estimated_finish_at": "2026-12-02T21:01:42Z",
+    "model_date": "2013-08-22",
+    "model_date_observed_at": "2026-12-02T02:25:50Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

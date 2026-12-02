@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3SM ne4 · 1997–2026 年 GFED5 逐物种对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>E3SM ne4 1997–2026 年 GFED5 有火与无火对照</h1>
+<p>E3SM v3.0.2 的 ALL 和 NoFIRE 两个物理分支已积分到 <strong>2026 年 12 月底</strong>。1997–2025 年正式段和 2026 年续跑各有独立的 Gallery 登记。本报告以两组的 720 个 EAM 月均文件为基础，计算全球、区域和垂直方向的物种响应。文中 Δ 均为 <strong>ALL − NoFIRE</strong>。</p>
+<p>两组的 EAM 排放流都按月插值。ALL 在 1997–2022 年使用 GFED5.1 官方月排放，2023–2025 年使用 GFED5.1NRT 重处理月产品，2026 年 1–11 月使用其逐日产品累加的月排放。2026 年 12 月火排放、海温和海冰使用 2025 年 12 月代理值。真正按日读取火排放的 CAM-chem/HEMCO 案例目前为 Built，近期跑完的是这里的 E3SM 月尺度配对。<a href="https://www.globalfiredata.org/data.html">GFED 数据入口</a></p>
+<h2>主要结果</h2>
+<table>
+<thead>
+<tr>
+<th>全球均值</th>
+<th>单位</th>
+<th style="text-align:right">1997–2025 ALL / NoFIRE</th>
+<th style="text-align:right">1997–2025 Δ</th>
+<th style="text-align:right">2026 年 1–11 月 Δ</th>
+<th style="text-align:right">2026 全年 Δ（含代理 12 月）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近地面 CO</td>
+<td>ppbv</td>
+<td style="text-align:right">94.11 / 72.86</td>
+<td style="text-align:right">+21.25</td>
+<td style="text-align:right">+13.13</td>
+<td style="text-align:right">+12.61</td>
+</tr>
+<tr>
+<td>近地面 O₃</td>
+<td>ppbv</td>
+<td style="text-align:right">28.60 / 25.89</td>
+<td style="text-align:right">+2.71</td>
+<td style="text-align:right">+2.27</td>
+<td style="text-align:right">+2.15</td>
+</tr>
+<tr>
+<td>550 nm 总 AOD</td>
+<td>1</td>
+<td style="text-align:right">0.1510 / 0.1135</td>
+<td style="text-align:right">+0.03745</td>
+<td style="text-align:right">+0.02377</td>
+<td style="text-align:right">+0.02283</td>
+</tr>
+<tr>
+<td>BC AOD</td>
+<td>1</td>
+<td style="text-align:right">0.004956 / 0.002725</td>
+<td style="text-align:right">+0.002231</td>
+<td style="text-align:right">+0.001439</td>
+<td style="text-align:right">+0.001422</td>
+</tr>
+<tr>
+<td>POM AOD</td>
+<td>1</td>
+<td style="text-align:right">0.009517 / 0.002034</td>
+<td style="text-align:right">+0.007484</td>
+<td style="text-align:right">+0.004767</td>
+<td style="text-align:right">+0.004632</td>
+</tr>
+<tr>
+<td>SOA AOD</td>
+<td>1</td>
+<td style="text-align:right">0.03715 / 0.01225</td>
+<td style="text-align:right">+0.02489</td>
+<td style="text-align:right">+0.01552</td>
+<td style="text-align:right">+0.01508</td>
+</tr>
+<tr>
+<td>硫酸盐 AOD</td>
+<td>1</td>
+<td style="text-align:right">0.03666 / 0.03240</td>
+<td style="text-align:right">+0.004262</td>
+<td style="text-align:right">+0.003323</td>
+<td style="text-align:right">+0.003181</td>
+</tr>
+</tbody>
+</table>
+<p>1997–2025 年间，近地面 CO、近地面 O₃ 和总 AOD 的全球年均差在 29 年均为正。<strong>2023 年</strong>近地面 CO 和总 AOD 年差最大，分别为 <strong>+44.19 ppbv</strong> 和 <strong>+0.06170</strong>。<strong>2024 年</strong>近地面 O₃ 年差最大，为 <strong>+3.63 ppbv</strong>。在分物种 AOD 诊断中，SOA 的增量最大。2026 年 1–11 月的 CO、O₃ 和总 AOD 增量分别比历史同期均值低 39%、17% 和 37%。</p>
+<p><img src="figures/gas-history.png" alt="六种气体的全球近地面年均 ALL 和 NoFIRE" loading="lazy" /></p>
+<p><strong>图 1</strong>　两组全球近地面年均值。红实线为 ALL，蓝虚线为 NoFIRE，浅褐色标出含代理 12 月的 2026 年。各面板使用自己的纵轴范围。</p>
+<h2>案例、归档与强迫核验</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>模拟月份</th>
+<th>ALL 归档完成（北京时间）</th>
+<th>NoFIRE 归档完成（北京时间）</th>
+<th>终点重启</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正式段</td>
+<td>1997-01 至 2025-12</td>
+<td>2026-12-01 14:07:56</td>
+<td>2026-12-01 18:02:28</td>
+<td><code>2026-01-01-00000</code></td>
+</tr>
+<tr>
+<td>续跑</td>
+<td>2026-01 至 2026-12</td>
+<td>2026-12-02 08:21:09</td>
+<td>2026-12-02 08:21:08</td>
+<td><code>2027-01-01-00000</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>正式段的实验键为 <code>eam_ne4_all</code> 和 <code>eam_ne4_nofire</code>，使用各自的 1996 年 7–12 月起转结果。后期续跑由 SSH 完成。登记的 53 个 Slurm 作业中，51 个 Completed、2 个 Failed。失败作业 <code>351086</code>（ALL）和 <code>351045</code>（NoFIRE）的记录仍可在 Gallery 查看，两条分支随后续接完成。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40gfed5_fire_1997_2026%2Fe3sm%2FE3SM_v3_0_2%2Feam_ne4_all">正式段 ALL</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40gfed5_fire_1997_2026%2Fe3sm%2FE3SM_v3_0_2%2Feam_ne4_nofire">正式段 NoFIRE</a></li>
+<li>2026 年两组均为 SSH 直跑，各用 32 个 MPI 进程。耦合器日志和 <code>rpointer.drv</code> 指向 2027 年 1 月 1 日重启。按月检查每组 348 个正式段文件和 12 个续跑文件的 <code>time_bnds</code>。两个续跑目录额外存有与正式段逐字节相同的 2025 年 12 月文件，统计时每组只计一次。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fall">2026 ALL</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40gfed5_eam_ne4_2026_provisional%2Fe3sm%2FE3SM_v3_0_2%2Fnofire">2026 NoFIRE</a> · <a href="../../library/gfed5-eam-ne4-2026/report.html">2026 续跑记录</a></li>
+<li>两组共用 F20TR、<code>ne4pg2_oQU480</code>、80 层大气和无闰日历，采用 <code>chemuci_linozv3_mam5_vbs</code>。NoFIRE 移除两组所对照的 GFED 清单火源，保留其他来源。大气自由演变，海温和海冰为规定边界。历史边界采用共同的 COBE-SST2，2026 年 4–11 月转用 NOAA OISST v2.1，11 月海温月均使用 1–28 日，12 月复用上一年同月。2026 年非火背景沿用运行中的 2025 设置。月中插值使 12 月代理场从 11 月下半月开始参与。2026 年 1–10 月另作敏感性核对。<a href="https://docs.e3sm.org/E3SM/EAM/tech-guide/">EAM v3 技术指南</a> · <a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst">NOAA OISST v2.1</a></li>
+</ul>
+<p>两阶段实际 <code>atm_in</code> 的 <code>srf_emis_type</code> 与 <code>ext_frc_type</code> 都为 <code>INTERP_MISSING_MONTHS</code>。2026 年 1–11 月共 334 天，其中 333 天有原始 CMB 文件。10 月 12 日用前后两天同格点均值填补。重做 13 个原始物种的逐日求和和 12 月代理拼接，逐月复现续跑强迫清单。月排放先保守重网格到 1.9° × 2.5° 的 CMIP7 模板，再由 EAM 读取。SO₂ 的火源随含火山的高架数据流提供，火山背景在两组保留。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12663091/">GFED5 火排放论文</a> · <a href="https://essd.copernicus.org/articles/18/7535/2026/">GFED5NRT 方法与区域极值</a></p>
+<h2>气体、柱总量与垂直分布</h2>
+<table>
+<thead>
+<tr>
+<th>物种与诊断</th>
+<th>单位</th>
+<th style="text-align:right">1997–2025 ALL / NoFIRE</th>
+<th style="text-align:right">1997–2025 Δ</th>
+<th style="text-align:right">2026 ALL / NoFIRE（全年）</th>
+<th style="text-align:right">2026 年 1–11 月 Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO，最低模式层</td>
+<td>ppbv</td>
+<td style="text-align:right">94.112 / 72.861</td>
+<td style="text-align:right">+21.251</td>
+<td style="text-align:right">80.132 / 67.526</td>
+<td style="text-align:right">+13.134</td>
+</tr>
+<tr>
+<td>CO，全柱</td>
+<td>mg m⁻²</td>
+<td style="text-align:right">655.77 / 552.23</td>
+<td style="text-align:right">+103.54</td>
+<td style="text-align:right">592.53 / 533.12</td>
+<td style="text-align:right">+60.74</td>
+</tr>
+<tr>
+<td>O₃，最低模式层</td>
+<td>ppbv</td>
+<td style="text-align:right">28.601 / 25.887</td>
+<td style="text-align:right">+2.714</td>
+<td style="text-align:right">27.872 / 25.726</td>
+<td style="text-align:right">+2.275</td>
+</tr>
+<tr>
+<td>O₃，全柱</td>
+<td>DU</td>
+<td style="text-align:right">257.43 / 253.82</td>
+<td style="text-align:right">+3.604</td>
+<td style="text-align:right">258.83 / 253.77</td>
+<td style="text-align:right">+5.281</td>
+</tr>
+<tr>
+<td>OH，最低模式层</td>
+<td>pptv</td>
+<td style="text-align:right">0.05426 / 0.05268</td>
+<td style="text-align:right">+0.001577</td>
+<td style="text-align:right">0.05550 / 0.05373</td>
+<td style="text-align:right">+0.001865</td>
+</tr>
+<tr>
+<td>HO₂，最低模式层</td>
+<td>pptv</td>
+<td style="text-align:right">3.893 / 3.809</td>
+<td style="text-align:right">+0.08469</td>
+<td style="text-align:right">3.960 / 3.879</td>
+<td style="text-align:right">+0.08442</td>
+</tr>
+<tr>
+<td>CH₄（Linoz），最低模式层</td>
+<td>ppbv</td>
+<td style="text-align:right">1785.09 / 1785.51</td>
+<td style="text-align:right">−0.418</td>
+<td style="text-align:right">1817.08 / 1817.67</td>
+<td style="text-align:right">−0.573</td>
+</tr>
+<tr>
+<td>CH₄（Linoz），全柱</td>
+<td>mg m⁻²</td>
+<td style="text-align:right">9710.55 / 9716.37</td>
+<td style="text-align:right">−5.826</td>
+<td style="text-align:right">9888.65 / 9897.52</td>
+<td style="text-align:right">−8.756</td>
+</tr>
+<tr>
+<td>N₂O（Linoz），最低模式层</td>
+<td>ppbv</td>
+<td style="text-align:right">320.901 / 320.897</td>
+<td style="text-align:right">+0.00344</td>
+<td style="text-align:right">327.005 / 327.005</td>
+<td style="text-align:right">−0.00024</td>
+</tr>
+<tr>
+<td>N₂O（Linoz），全柱</td>
+<td>mg m⁻²</td>
+<td style="text-align:right">3042.86 / 3042.84</td>
+<td style="text-align:right">+0.0213</td>
+<td style="text-align:right">3102.15 / 3101.93</td>
+<td style="text-align:right">+0.194</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>CO。</strong> 多年全球近地面增加 29.2%。全柱差 +103.54 mg m⁻² 对应全球约 +52.82 Tg 在大气中，2026 年 1–11 月约 +30.98 Tg。近地面月差在 2026 年 8 月峰值 +22.65 ppbv，全柱月差在 9 月峰值 +92.44 mg m⁻²。多年剖面的差值在近地面为 +21.25 ppbv，约 492 hPa 仍为 +11.18 ppbv。</li>
+<li><strong>O₃。</strong> 多年近地面增加 10.5%，2026 年近地面月差在 7 月最大（+2.975 ppbv）。2026 年 1–11 月的近地面增量低于历史同期均值，全柱增量则较高。全柱 <code>TMO3</code> 包含平流层，剖面在平流层也显示明显差异。该量不能用作对流层臭氧柱或臭氧辐射强迫。</li>
+<li><strong>OH。</strong> 全球最低层多年均值增加 0.00158 pptv，约为 NoFIRE 的 3.0%，29 年中 28 年为正，2023 年略为负。2026 年正的最低层差值延伸到约 492 hPa，约 201 hPa 则为 −0.00336 pptv。火排放扰动同时涉及 NOₓ、CO 与 VOC，OH 响应应按高度及化学背景解释。</li>
+<li><strong>HO₂。</strong> 多年最低层增加 0.0847 pptv，约为 NoFIRE 的 2.2%。2026 年 4 月最低层全球差转为微负，11 月达到 +0.166 pptv。历史和 2026 年的约 201 hPa 差值均为负。最低层 HO₂ 与上对流层的响应方向不同。</li>
+<li><strong>CH₄ 与 N₂O。</strong> 两条分支使用共同的温室气体输入，并保留 Linoz 示踪量。CH₄ 最低层和全柱的年度 Δ 在历史 29 年均为负，反映了这个配对下的化学和输送响应，实验没有直接加入 GFED 火 CH₄。N₂O 最低层历史差只为约 +0.0034 ppbv，15 年为正，2026 全年差约为零。CO₂ 辐射柱 <code>cb_CO2_c</code> 的年均全球差只在 10⁻⁹ kg m⁻² 量级。CH₄、N₂O 和 CO₂ 的这些诊断均不对应清单中的直接火排放量。</li>
+</ul>
+<p><img src="figures/gas-seasonality.png" alt="气体月差与历史同月分布" loading="lazy" /></p>
+<p><strong>图 2</strong>　历史 29 年的同月中位数及第 10–90 百分位范围，叠加 2026 年曲线。空心点和浅褐底标出含代理输入的 12 月。百分位带反映年际变化。</p>
+<p><img src="figures/gas-maps.png" alt="CO、臭氧、OH、HO₂ 的近地面空间响应" loading="lazy" /></p>
+<p><strong>图 3</strong>　左列为 1997–2025 年均结果，右列为 2026 年 1–11 月。同一行共用色标。CO 的增量在热带非洲和部分北方森林区集中，O₃ 与氧化自由基的空间分布更不均一，部分地区可见负差值。</p>
+<p><img src="figures/gas-profiles.png" alt="气体响应随模式高度的变化" loading="lazy" /></p>
+<p><strong>图 4</strong>　面积加权后的气体差值剖面，纵轴为混合坐标的标称压力，图中显示 1000 至 1 hPa。</p>
+<p><img src="figures/gas-columns.png" alt="五种有柱诊断气体的年际变化" loading="lazy" /></p>
+<p><strong>图 5</strong>　气体柱总量差的年际变化。O₃ 用 DU，CO、CH₄ 和 N₂O 用 mg m⁻²，辐射 CO₂ 柱用 kg m⁻²。</p>
+<h2>气溶胶逐物种结果</h2>
+<p>柱质量由归档的 <code>TM*</code> 示踪量按所含模式求和，近地面质量混合比由相应最低层示踪量相加。二者使用归档的气溶胶质量示踪量，未合并云内组分或筛选 PM₂.₅ 粒径。AOD 为 550 nm 光学诊断，受吸湿和粒径状态影响。<a href="https://docs.e3sm.org/E3SM/EAM/tech-guide/mam/">EAM MAM5 技术文档</a></p>
+<table>
+<thead>
+<tr>
+<th>物种</th>
+<th style="text-align:right">柱质量 Δ，历史 / 2026 年 1–11 月（mg m⁻²）</th>
+<th style="text-align:right">最低层 Δ，历史 / 2026 年 1–11 月（µg kg⁻¹）</th>
+<th style="text-align:right">AOD Δ，历史 / 2026 年 1–11 月</th>
+<th style="text-align:right">2026 年 1–11 月 AOD 最大绝对月差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>黑碳 BC</td>
+<td style="text-align:right">+0.1152 / +0.07423</td>
+<td style="text-align:right">+0.03723 / +0.02528</td>
+<td style="text-align:right">+0.002231 / +0.001439</td>
+<td style="text-align:right">8 月 +0.003058</td>
+</tr>
+<tr>
+<td>一次有机物 POM</td>
+<td style="text-align:right">+1.530 / +0.9870</td>
+<td style="text-align:right">+0.5082 / +0.3482</td>
+<td style="text-align:right">+0.007484 / +0.004767</td>
+<td style="text-align:right">8 月 +0.009616</td>
+</tr>
+<tr>
+<td>二次有机气溶胶 SOA</td>
+<td style="text-align:right">+4.169 / +2.673</td>
+<td style="text-align:right">+0.8434 / +0.4857</td>
+<td style="text-align:right">+0.02489 / +0.01552</td>
+<td style="text-align:right">8 月 +0.02641</td>
+</tr>
+<tr>
+<td>硫酸盐 SO₄</td>
+<td style="text-align:right">+0.5657 / +0.3252</td>
+<td style="text-align:right">+0.1216 / +0.07629</td>
+<td style="text-align:right">+0.004262 / +0.003323</td>
+<td style="text-align:right">8 月 +0.006411</td>
+</tr>
+<tr>
+<td>沙尘</td>
+<td style="text-align:right">−2.652 / −5.563</td>
+<td style="text-align:right">−0.7752 / −1.336</td>
+<td style="text-align:right">−0.001150 / −0.002305</td>
+<td style="text-align:right">7 月 −0.006652</td>
+</tr>
+<tr>
+<td>海盐</td>
+<td style="text-align:right">−0.06364 / +0.04646</td>
+<td style="text-align:right">−0.01062 / +0.1128</td>
+<td style="text-align:right">−0.0002774 / +0.0009974</td>
+<td style="text-align:right">10 月 −0.005616</td>
+</tr>
+<tr>
+<td>海洋有机物 MOM</td>
+<td style="text-align:right">−0.0002154 / +0.003925</td>
+<td style="text-align:right">−0.000077 / +0.002189</td>
+<td style="text-align:right">+0.00000449 / +0.00002774</td>
+<td style="text-align:right">2 月 +0.00009724</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>BC。</strong> 清单 BC 从高架模式 <code>bc_a4</code> 注入。全球柱质量和 BC AOD 的历史年差均在 1998 年达到最大，2026 年两项指标都在 8 月达到月峰值。同期总吸收 AOD 增量为 +0.00174，8 月达到 +0.00341。吸收 AOD 涵盖所有吸收成分。</li>
+<li><strong>POM。</strong> 一次有机物源项由 OC 按 1.4 的质量因子换算。多年 ALL 柱质量为 1.997 mg m⁻²，NoFIRE 为 0.468 mg m⁻²。历史柱质量增量在 2023 年最大（+2.285 mg m⁻²）。2026 年 8 月的柱质量差为 +1.922 mg m⁻²，该月的模式总 AOD 差为 +0.04168。</li>
+<li><strong>SOA。</strong> 多年全球柱质量由 2.749 增至 6.918 mg m⁻²，2023 年的年柱差达 +7.030 mg m⁻²。火源 SOA 前体和 VOC、氧化剂、气粒分配一起影响 SOA。其 AOD 是这些分物种光学诊断中增量最大的一项，混合态光学和自然气溶胶变化使各项差值不能直接用于 AOD 归因闭合。</li>
+<li><strong>硫酸盐。</strong> ALL 增加高架火 SO₂ 和少量一次硫酸盐，也可通过氧化路径影响二次硫酸盐。历史柱质量与 AOD 的最强年差都在 2007 年。2026 年柱质量差在 9 月最大，AOD 差在 8 月最大。火山和非火硫源仍参与两组模拟，单一配对难以定量拆分高架直接源、氧化和输送的贡献。</li>
+<li><strong>沙尘、海盐和海洋有机物。</strong> 三者在两组之间没有直接 GFED 火源扰动。沙尘柱质量的历史差在 11 年为正，18 年为负，2026 年 1–11 月全球均值偏负。海盐在 2026 年 1–11 月的柱质量 Δ 为 +0.0465 mg m⁻²，含代理 12 月时为 −0.0593 mg m⁻²。MOM 的全球差明显小于烟霾相关 AOD 差。三类结果保留了气象、输送和清除过程的差异。</li>
+</ul>
+<p><img src="figures/smoke-aod-maps.png" alt="总 AOD、BC、POM、SOA、硫酸盐的空间差" loading="lazy" /></p>
+<p><strong>图 6</strong>　烟霾相关 AOD 在热带非洲表现为两段均可见的正差。2026 年北方森林区的 CO 与有机气溶胶响应比历史合成图弱。硫酸盐响应的区域分布与有机气溶胶不同。</p>
+<p><img src="figures/aerosol-history.png" alt="总 AOD、吸收 AOD 和七类气溶胶 AOD 年差" loading="lazy" /></p>
+<p><img src="figures/aerosol-seasonality.png" alt="2026 年与历史同月的逐类 AOD 差" loading="lazy" /></p>
+<p><strong>图 7–8</strong>　逐类 AOD 的年际与季节变化。<code>AODVIS</code> 的共同有效面积最低约为全球的 96.4%。全时段的 <code>AODALL</code> 不受这一缺测掩膜影响，多年和 2026 年 1–11 月差分别为 +0.03680、+0.02339，与 <code>AODVIS</code> 的幅度接近。</p>
+<p><img src="figures/aerosol-burden.png" alt="七类气溶胶柱质量的全球年差" loading="lazy" /></p>
+<p><img src="figures/other-aod-maps.png" alt="吸收 AOD 与天然气溶胶的空间差" loading="lazy" /></p>
+<p><strong>图 9–10</strong>　柱质量和天然气溶胶空间差。吸收、沙尘、海盐和 MOM 四行分别使用适合其变化幅度的色标。</p>
+<h2>逐物种火排放输入</h2>
+<p>下表是 ALL 的全球清单月质量或由模板换算的月目标求和。NoFIRE 的对应火源为零。历史值为 1997–2025 年的年均值。“同期变化”用 2026 年 1–11 月对比历史各年的 1–11 月均值。排放表采用清单口径，模式实际地表通量另见下一节。</p>
+<table>
+<thead>
+<tr>
+<th>清单物种 → EAM 火源</th>
+<th>单位</th>
+<th style="text-align:right">历史年均</th>
+<th style="text-align:right">2026 年 1–11 月</th>
+<th style="text-align:right">代理 12 月</th>
+<th style="text-align:right">2026 全年</th>
+<th style="text-align:right">同期变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO → <code>CO</code></td>
+<td>Tg</td>
+<td style="text-align:right">536.62</td>
+<td style="text-align:right">527.24</td>
+<td style="text-align:right">18.346</td>
+<td style="text-align:right">545.58</td>
+<td style="text-align:right">+4.3%</td>
+</tr>
+<tr>
+<td>NOₓ → <code>NO</code></td>
+<td>Tg NO</td>
+<td style="text-align:right">24.401</td>
+<td style="text-align:right">20.029</td>
+<td style="text-align:right">1.116</td>
+<td style="text-align:right">21.145</td>
+<td style="text-align:right">−10.9%</td>
+</tr>
+<tr>
+<td>BC → <code>bc_a4</code></td>
+<td>Tg</td>
+<td style="text-align:right">2.574</td>
+<td style="text-align:right">2.177</td>
+<td style="text-align:right">0.111</td>
+<td style="text-align:right">2.287</td>
+<td style="text-align:right">−8.7%</td>
+</tr>
+<tr>
+<td>OC → POM 原料</td>
+<td>Tg C</td>
+<td style="text-align:right">28.562</td>
+<td style="text-align:right">28.489</td>
+<td style="text-align:right">0.995</td>
+<td style="text-align:right">29.484</td>
+<td style="text-align:right">+6.1%</td>
+</tr>
+<tr>
+<td>SO₂ → 高架 <code>SO2</code></td>
+<td>Tg</td>
+<td style="text-align:right">6.315</td>
+<td style="text-align:right">5.629</td>
+<td style="text-align:right">0.272</td>
+<td style="text-align:right">5.901</td>
+<td style="text-align:right">−3.7%</td>
+</tr>
+<tr>
+<td>乙烯 C₂H₄ → <code>C2H4</code></td>
+<td>Tg</td>
+<td style="text-align:right">7.487</td>
+<td style="text-align:right">6.958</td>
+<td style="text-align:right">0.280</td>
+<td style="text-align:right">7.238</td>
+<td style="text-align:right">−0.6%</td>
+</tr>
+<tr>
+<td>乙烷 C₂H₆ → <code>C2H6</code></td>
+<td>Tg</td>
+<td style="text-align:right">5.446</td>
+<td style="text-align:right">5.256</td>
+<td style="text-align:right">0.201</td>
+<td style="text-align:right">5.457</td>
+<td style="text-align:right">+3.2%</td>
+</tr>
+<tr>
+<td>丙烷 C₃H₈ → <code>C3H8</code></td>
+<td>Tg</td>
+<td style="text-align:right">1.847</td>
+<td style="text-align:right">2.463</td>
+<td style="text-align:right">0.043</td>
+<td style="text-align:right">2.506</td>
+<td style="text-align:right">+39.4%</td>
+</tr>
+<tr>
+<td>甲醛 CH₂O → <code>CH2O</code></td>
+<td>Tg</td>
+<td style="text-align:right">10.026</td>
+<td style="text-align:right">9.018</td>
+<td style="text-align:right">0.394</td>
+<td style="text-align:right">9.412</td>
+<td style="text-align:right">−3.5%</td>
+</tr>
+<tr>
+<td>乙醛 C₂H₄O → <code>CH3CHO</code></td>
+<td>Tg</td>
+<td style="text-align:right">11.950</td>
+<td style="text-align:right">10.558</td>
+<td style="text-align:right">0.497</td>
+<td style="text-align:right">11.054</td>
+<td style="text-align:right">−4.8%</td>
+</tr>
+<tr>
+<td>丙酮 C₃H₆O → <code>CH3COCH3</code></td>
+<td>Tg</td>
+<td style="text-align:right">3.562</td>
+<td style="text-align:right">3.370</td>
+<td style="text-align:right">0.132</td>
+<td style="text-align:right">3.502</td>
+<td style="text-align:right">+1.0%</td>
+</tr>
+<tr>
+<td>异戊二烯 C₅H₈ → <code>ISOP</code></td>
+<td>Tg</td>
+<td style="text-align:right">1.057</td>
+<td style="text-align:right">1.169</td>
+<td style="text-align:right">0.031</td>
+<td style="text-align:right">1.200</td>
+<td style="text-align:right">+16.3%</td>
+</tr>
+<tr>
+<td>单萜 C₁₀H₁₆ → <code>C10H16</code></td>
+<td>Tg</td>
+<td style="text-align:right">4.890</td>
+<td style="text-align:right">5.536</td>
+<td style="text-align:right">0.056</td>
+<td style="text-align:right">5.592</td>
+<td style="text-align:right">+15.5%</td>
+</tr>
+<tr>
+<td>POM → <code>pom_a4</code></td>
+<td>Tg</td>
+<td style="text-align:right">39.986</td>
+<td style="text-align:right">39.885</td>
+<td style="text-align:right">1.393</td>
+<td style="text-align:right">41.278</td>
+<td style="text-align:right">+6.1%</td>
+</tr>
+<tr>
+<td>一次 SO₄ → <code>so4_a1</code></td>
+<td>Tg 模型等效</td>
+<td style="text-align:right">0.284</td>
+<td style="text-align:right">0.253</td>
+<td style="text-align:right">0.012</td>
+<td style="text-align:right">0.265</td>
+<td style="text-align:right">−3.7%</td>
+</tr>
+<tr>
+<td>SOA 前体 → <code>SOAG0</code></td>
+<td>Tmol 模型等效</td>
+<td style="text-align:right">0.896</td>
+<td style="text-align:right">0.893</td>
+<td style="text-align:right">0.031</td>
+<td style="text-align:right">0.925</td>
+<td style="text-align:right">+6.1%</td>
+</tr>
+<tr>
+<td>BC 粒子数 → <code>num_a4</code></td>
+<td>10²⁵ 粒子</td>
+<td style="text-align:right">120.2</td>
+<td style="text-align:right">101.6</td>
+<td style="text-align:right">5.17</td>
+<td style="text-align:right">106.8</td>
+<td style="text-align:right">−8.7%</td>
+</tr>
+<tr>
+<td>POM 粒子数 → <code>num_a4</code></td>
+<td>10²⁵ 粒子</td>
+<td style="text-align:right">3174</td>
+<td style="text-align:right">3166</td>
+<td style="text-align:right">110.6</td>
+<td style="text-align:right">3277</td>
+<td style="text-align:right">+6.1%</td>
+</tr>
+<tr>
+<td>SO₄ 粒子数 → <code>num_a1</code></td>
+<td>10²⁵ 粒子</td>
+<td style="text-align:right">239.1</td>
+<td style="text-align:right">213.1</td>
+<td style="text-align:right">10.29</td>
+<td style="text-align:right">223.4</td>
+<td style="text-align:right">−3.7%</td>
+</tr>
+</tbody>
+</table>
+<p>原始输入中，CO 与 OC 的历史年总量在 1997 年最高，NOₓ 与 BC 在 1998 年最高，单萜在 2024 年最高。2026 年 1–11 月的 13 个原始物种中，除丙烷在 10 月达峰外，其余均在 8 月达到月排放峰。丙烷、异戊二烯和单萜的同期质量增量分别为 +39.4%、+16.3% 和 +15.5%。对应 VOC 的逐月质量有记录，归档 <code>h1</code> 中没有这些 VOC 的混合比。</p>
+<p>POM 由 OC × 1.4 得到。一次硫酸盐使用 SO₂ 的 2.5% 摩尔产率及 MAM 的 115 g mol⁻¹ 模板换算，保留“模型等效”口径。<code>SOAG0</code> 使用原 CMIP7 模板里与 POM 的 0.2688 摩尔通量比。三套粒子数源项由模板固定的粒径和密度从质量场换算。OC 和 POM、SO₂ 和一次硫酸盐、粒子数各有不同口径，表中各行不可相加。GFED 清单还提供 NH₃、直接火 CH₄、N₂O、CO₂ 和 PM₂.₅ 等，本配对未把这些量作为独立火源流。AOD 和质量示踪量也没有 PM₂.₅ 的粒径切分。<a href="https://www.globalfiredata.org/data.html">GFED5 物种与单位</a></p>
+<p><img src="figures/fire-input-history.png" alt="主要输入物种的全球年火排放质量" loading="lazy" /></p>
+<p><img src="figures/fire-input-voc.png" alt="八种 VOC 的全球年火排放质量" loading="lazy" /></p>
+<p><strong>图 11–12</strong>　蓝底为 2023–2025 年 GFED5.1NRT 重处理月产品，浅褐底和空心点为含代理 12 月的 2026 年。各图纵轴独立。</p>
+<p><img src="figures/fire-input-daily.png" alt="2026 年逐日 GFED5.1NRT 排放" loading="lazy" /></p>
+<p><strong>图 13</strong>　清单原始日总量和 7 日平均。红点为 10 月 12 日填补值。图展示了月汇总前的短期波动，模式归档只支持月尺度响应分析。</p>
+<h2>区域与典型火季</h2>
+<p>区域均值按网格中心落入经纬度框选择并做面积加权，框内包括陆地与海洋。它们代表模式尺度的取样窗口。2026 年 1–11 月在七个框中，热带非洲南部的 CO、O₃ 和 AOD 增量均最大，分别为 +113.79 ppbv、+8.05 ppbv 和 +0.1562。该区 SOA AOD 增量为 +0.09674，高于 POM AOD 的 +0.03541。</p>
+<table>
+<thead>
+<tr>
+<th>地理框（纬度，经度）</th>
+<th style="text-align:right">模式列数</th>
+<th style="text-align:right">2026 年 1–11 月 Δ CO（ppbv）</th>
+<th style="text-align:right">Δ O₃（ppbv）</th>
+<th style="text-align:right">Δ AOD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北美北方林（50–75°N，170–50°W）</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">+10.45</td>
+<td style="text-align:right">+0.79</td>
+<td style="text-align:right">+0.00962</td>
+</tr>
+<tr>
+<td>热带南美（20°S–10°N，80–45°W）</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">+29.31</td>
+<td style="text-align:right">+4.18</td>
+<td style="text-align:right">+0.03229</td>
+</tr>
+<tr>
+<td>热带非洲北部（0–20°N，20°W–40°E）</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">+44.80</td>
+<td style="text-align:right">+5.12</td>
+<td style="text-align:right">+0.07387</td>
+</tr>
+<tr>
+<td>热带非洲南部（25°S–0°，10–40°E）</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">+113.79</td>
+<td style="text-align:right">+8.05</td>
+<td style="text-align:right">+0.15615</td>
+</tr>
+<tr>
+<td>北部欧亚（50–75°N，45–180°E）</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">+19.42</td>
+<td style="text-align:right">+1.98</td>
+<td style="text-align:right">+0.01706</td>
+</tr>
+<tr>
+<td>海洋东南亚（12°S–12°N，92–153°E）</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">+17.23</td>
+<td style="text-align:right">+3.56</td>
+<td style="text-align:right">+0.03281</td>
+</tr>
+<tr>
+<td>澳大利亚周边（44–10°S，110–155°E）</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">+11.36</td>
+<td style="text-align:right">+3.07</td>
+<td style="text-align:right">+0.01590</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>火季与区域</th>
+<th style="text-align:right">Δ CO（ppbv）</th>
+<th style="text-align:right">Δ O₃（ppbv）</th>
+<th style="text-align:right">Δ AOD</th>
+<th style="text-align:right">Δ SOA AOD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1997 年 9–11 月，海洋东南亚</td>
+<td style="text-align:right">+65.20</td>
+<td style="text-align:right">+6.39</td>
+<td style="text-align:right">+0.0562</td>
+<td style="text-align:right">+0.0405</td>
+</tr>
+<tr>
+<td>2023 年 6–9 月，北美北方林</td>
+<td style="text-align:right">+609.36</td>
+<td style="text-align:right">+9.82</td>
+<td style="text-align:right">+1.1258</td>
+<td style="text-align:right">+0.8990</td>
+</tr>
+<tr>
+<td>2024 年 8–10 月，热带南美</td>
+<td style="text-align:right">+576.49</td>
+<td style="text-align:right">+18.06</td>
+<td style="text-align:right">+0.5275</td>
+<td style="text-align:right">+0.3701</td>
+</tr>
+</tbody>
+</table>
+<p>2023 年北美北方林火季表现为强 CO 和 AOD 增量。2024 年热带南美火季的近地面 O₃ 增量高于所列另外两个火季。GFED5NRT 的资料也把北方北美（2023）和南美（2024）识别为显著的火排放极值区域。表中的 ppbv 和 AOD 是本模式配对的区域均值。<a href="https://essd.copernicus.org/articles/18/7535/2026/">GFED5NRT 区域极值论文</a></p>
+<p><img src="figures/regional-events.png" alt="三个典型火季的 CO、臭氧和 AOD 区域月差" loading="lazy" /></p>
+<p><strong>图 14</strong>　每行是一个区域与年份，黄色标出统计窗口，虚线是该区域其他历史年份的同月差值中位数。</p>
+<h2>氮沉降、模式地表通量和气候背景</h2>
+<ul>
+<li><strong>氧化态氮干沉降。</strong> <code>DF_NOY</code> 的全球面积积分在历史年均由 15.99 增至 22.00 Tg N yr⁻¹，差 +6.01 Tg N yr⁻¹。2026 年 1–11 月累计差 +4.00 Tg N，含代理 12 月则为 +4.25 Tg N。三个 <code>WD_NOY</code>、<code>DF_NHX</code>、<code>WD_NHX</code> 在两组各自的 360 个月均为零值，故这里只判读 <code>DF_NOY</code>，总氮沉降无法由这套归档闭合。</li>
+<li><strong>NO、NO₂、SO₂ 和 CO 通量。</strong> 历史 <code>SFNO</code> 全球面积积分年差为 +27.53 Tg NO yr⁻¹，2026 年 1–11 月累计差为 +19.60 Tg NO。<code>SFNO2</code> 两组均为零，<code>SFSO2</code> 两组逐月全球均值相同，GFED 的 SO₂ 扰动在高架源中。<code>SFCO</code> 历史年均积分差为 +573.48 Tg yr⁻¹，2026 年 1–11 月累计差为 +374.29 Tg。<code>h1</code> 缺少 NOₓ、SO₂ 和输入 VOC 的混合比诊断，以上结果覆盖清单源和可用通量。</li>
+<li><strong>辐射与降水。</strong> 历史 <code>FSNTOA − FLNT</code> 的全球年均 Δ 为 −0.782 W m⁻²，2026 年 1–11 月为 −0.909 W m⁻²。晴空净通量分别为 −0.858 和 −0.609 W m⁻²。全球降水差分别为 −0.0210 和 +0.00922 mm d⁻¹。净通量、晴空净通量和降水包含云、温度与环流的共同变化，代表这一自由运行配对的响应。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>2026 年 1–11 月累计</th>
+<th style="text-align:right">GFED 原始清单</th>
+<th style="text-align:right">时间插值后，1.9° × 2.5°</th>
+<th style="text-align:right">再按 EAM 双线性插值到 ne4</th>
+<th style="text-align:right">EAM 归档 Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO（Tg）</td>
+<td style="text-align:right">527.24</td>
+<td style="text-align:right">523.51</td>
+<td style="text-align:right">374.16</td>
+<td style="text-align:right">374.29</td>
+</tr>
+<tr>
+<td>NO（Tg NO）</td>
+<td style="text-align:right">20.029</td>
+<td style="text-align:right">19.886</td>
+<td style="text-align:right">19.592</td>
+<td style="text-align:right">19.596</td>
+</tr>
+</tbody>
+</table>
+<p>从续跑实际读取的 <code>emiss_bb</code> 重做时间插值和 EAM 的双线性水平插值，CO 与 NO 的全球归档月通量差均复现到 0.06% 以内。CO 从输入网格到 384 列模式网格后，1–11 月积分比原始清单低约 29%，其中水平插值是主要差异。对照时采用各自的模式诊断量，清单总量用于说明输入水平。<a href="tables/surface-flux-check.csv">CO 与 NO 的月通量核验表</a></p>
+<p><img src="figures/context.png" alt="氮干沉降、降水、TOA 辐射、NO 与 SO₂ 通量的年差" loading="lazy" /></p>
+<p><strong>图 15</strong>　背景诊断的全球年际对照。TOA 通量采用向下为正的净辐射定义。</p>
+<h2>统计口径与适用范围</h2>
+<ul>
+<li>所有全球和区域量先在 384 个原始物理网格列上用面积加权，只使用同月两组共同有效的格点，然后按无闰月份长度加权。空间图展示共同有效格点的时段均值，采用模式配套的守恒映射绘制到 0.5° 经纬网。数值统计保留原始分辨率。色标两端覆盖两期合并后的第 98 百分位绝对值，超出端点的格点用饱和颜色显示。海岸线为 Natural Earth 1:110m。</li>
+<li>2026 年 1–10 月全球近地面 CO、O₃、AOD 差依次为 +13.48 ppbv、+2.265 ppbv、+0.02344，三项在去除 11 月和代理 12 月后保持正值。2026 年末是临时强迫续跑，年值标为 provisional。分支各自从历史重启续接，2026 年差包括之前的积累和当期响应。</li>
+<li>这是一对自由积分，各物种差值包括化学、气溶胶和气象反馈与两条天气轨迹的差异。月均场可以解释区域和季节变化，无法重建逐日峰值或站点暴露。柱臭氧、净辐射和零值沉降字段应使用上文注明的诊断范围。观测检验和集合不确定性未纳入本报告。</li>
+</ul>
+<h2>数据下载</h2>
+<ul>
+<li>模式全球月值和年值含 ALL、NoFIRE、差值、有效面积比例和单位。年值同时提供全年及 1–11 月口径。<a href="tables/monthly-global.csv">全球逐月 CSV</a> · <a href="tables/annual-global.csv">全球逐年 CSV</a> · <a href="tables/history-fields.csv">变量与换算表</a></li>
+<li>垂直剖面、七个区域的年均及 2026 年 1–11 月结果、三个火季的逐月与窗口统计。<a href="tables/gas-vertical.csv">垂直剖面 CSV</a> · <a href="tables/regional.csv">区域 CSV</a> · <a href="tables/events.csv">火季 CSV</a></li>
+<li>火源逐月表含 19 个物种或模式源项，逐日表含 2026 年 1–11 月的 13 个原始物种和缺日标记。<a href="tables/fire-input-monthly.csv">逐月火源 CSV</a> · <a href="tables/fire-input-daily-2026.csv">2026 逐日火源 CSV</a></li>
+</ul>
+<p>复算时在 EarthModelHub 根目录运行 <code>python -m scripts.e3sm.analyze_gfed5_ne4_pair &lt;报告目录&gt;</code>。脚本从成对归档、GFED 原始质量和 2026 年强迫清单生成表格与图件。</p>
+</article></main></body></html>

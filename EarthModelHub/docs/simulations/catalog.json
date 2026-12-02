@@ -5286,6 +5286,815 @@
     }
   },
   {
+    "id": "@cmip6_esgf_reference/cmip6/NorCPM1/dcppA-hindcast",
+    "task": "cmip6_esgf_reference",
+    "name": "NorCPM1_dcppA-hindcast",
+    "model": "cmip6",
+    "version": "NorCPM1",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "NorCPM1 · dcppA-hindcast",
+    "description": "用观测约束初始状态，按历史强迫进行多起报年份的年代际回报。",
+    "compset": "",
+    "res": "",
+    "group": "DCPP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCC NorCPM1",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.10865"
+      },
+      {
+        "label": "DCPP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-3751-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/NorCPM1/dcppA-hindcast"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/NorCPM1/dcppA-hindcast"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/NorCPM1/dcppB-forecast",
+    "task": "cmip6_esgf_reference",
+    "name": "NorCPM1_dcppB-forecast",
+    "model": "cmip6",
+    "version": "NorCPM1",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "NorCPM1 · dcppB-forecast",
+    "description": "用观测约束初始状态，在 SSP2-4.5 强迫下进行年代际预测。",
+    "compset": "",
+    "res": "",
+    "group": "DCPP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCC NorCPM1",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.10868"
+      },
+      {
+        "label": "DCPP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-3751-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/NorCPM1/dcppB-forecast"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/NorCPM1/dcppB-forecast"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/faf-heat",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_faf-heat",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · faf-heat",
+    "description": "对对照态海洋施加海表热通量扰动，研究海洋热吸收与环流响应。",
+    "compset": "",
+    "res": "",
+    "group": "FAFMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.14056"
+      },
+      {
+        "label": "FAFMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-3993-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/faf-heat"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/faf-heat"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/faf-stress",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_faf-stress",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · faf-stress",
+    "description": "对对照态海洋施加海表风应力扰动，研究海洋环流与海平面响应。",
+    "compset": "",
+    "res": "",
+    "group": "FAFMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.14060"
+      },
+      {
+        "label": "FAFMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-3993-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/faf-stress"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/faf-stress"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/faf-water",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_faf-water",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · faf-water",
+    "description": "对对照态海洋施加海表淡水通量扰动，研究盐度与环流响应。",
+    "compset": "",
+    "res": "",
+    "group": "FAFMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.14061"
+      },
+      {
+        "label": "FAFMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-3993-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/faf-water"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/faf-water"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/control-1950",
+    "task": "cmip6_esgf_reference",
+    "name": "MPI-ESM1-2-HR_control-1950",
+    "model": "cmip6",
+    "version": "MPI-ESM1-2-HR",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "MPI-ESM1-2-HR · control-1950",
+    "description": "保持 1950 年外部强迫的高分辨率耦合对照。",
+    "compset": "",
+    "res": "",
+    "group": "HighResMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · MPI-M MPI-ESM1-2-HR",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.6485"
+      },
+      {
+        "label": "HighResMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-4185-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/control-1950"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/control-1950"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/hist-1950",
+    "task": "cmip6_esgf_reference",
+    "name": "MPI-ESM1-2-HR_hist-1950",
+    "model": "cmip6",
+    "version": "MPI-ESM1-2-HR",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "MPI-ESM1-2-HR · hist-1950",
+    "description": "1950–2014 年高分辨率耦合历史模拟。",
+    "compset": "",
+    "res": "",
+    "group": "HighResMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {
+      "start": "1950",
+      "end": "2014"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · MPI-M MPI-ESM1-2-HR",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.6586"
+      },
+      {
+        "label": "HighResMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-4185-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/hist-1950"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/hist-1950"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/highresSST-present",
+    "task": "cmip6_esgf_reference",
+    "name": "MPI-ESM1-2-HR_highresSST-present",
+    "model": "cmip6",
+    "version": "MPI-ESM1-2-HR",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "MPI-ESM1-2-HR · highresSST-present",
+    "description": "1950–2014 年高分辨率大气模拟，采用规定的海表温度与海冰。",
+    "compset": "",
+    "res": "",
+    "group": "HighResMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {
+      "start": "1950",
+      "end": "2014"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · MPI-M MPI-ESM1-2-HR",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.6584"
+      },
+      {
+        "label": "HighResMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-4185-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/highresSST-present"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/MPI-ESM1-2-HR/highresSST-present"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/piControl-withism",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_piControl-withism",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · piControl-withism",
+    "description": "耦合可演化格陵兰冰盖的工业化前对照。",
+    "compset": "",
+    "res": "",
+    "group": "ISMIP6",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7735"
+      },
+      {
+        "label": "ISMIP6 experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-4521-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/piControl-withism"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/piControl-withism"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/historical-withism",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_historical-withism",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · historical-withism",
+    "description": "耦合可演化格陵兰冰盖的 1850–2014 年历史模拟。",
+    "compset": "",
+    "res": "",
+    "group": "ISMIP6",
+    "role": "reference",
+    "category": "projects",
+    "period": {
+      "start": "1850",
+      "end": "2014"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7629"
+      },
+      {
+        "label": "ISMIP6 experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-4521-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/historical-withism"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/historical-withism"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/ssp585-withism",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_ssp585-withism",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · ssp585-withism",
+    "description": "历史模拟的 SSP5-8.5 延伸，继续耦合可演化格陵兰冰盖。",
+    "compset": "",
+    "res": "",
+    "group": "ISMIP6",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7770"
+      },
+      {
+        "label": "ISMIP6 experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-4521-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/ssp585-withism"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/ssp585-withism"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/land-hist",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_land-hist",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · land-hist",
+    "description": "在规定的历史气象强迫下进行离线陆面模拟。",
+    "compset": "",
+    "res": "",
+    "group": "LS3MIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7650"
+      },
+      {
+        "label": "LS3MIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2809-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/land-hist"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/land-hist"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/amip-lfmip-pdLC",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_amip-lfmip-pdLC",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · amip-lfmip-pdLC",
+    "description": "规定海表温度和海冰，并将陆面状态约束在现代气候态。",
+    "compset": "",
+    "res": "",
+    "group": "LS3MIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7533"
+      },
+      {
+        "label": "LS3MIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2809-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/amip-lfmip-pdLC"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/amip-lfmip-pdLC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/amip-lfmip-rmLC",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_amip-lfmip-rmLC",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · amip-lfmip-rmLC",
+    "description": "规定海表温度和海冰，并将陆面状态约束在随时间演变的 30 年滑动平均气候态。",
+    "compset": "",
+    "res": "",
+    "group": "LS3MIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7534"
+      },
+      {
+        "label": "LS3MIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2809-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/amip-lfmip-rmLC"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/amip-lfmip-rmLC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/FGOALS-f3-L/pdSST-pdSIC",
+    "task": "cmip6_esgf_reference",
+    "name": "FGOALS-f3-L_pdSST-pdSIC",
+    "model": "cmip6",
+    "version": "FGOALS-f3-L",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "FGOALS-f3-L · pdSST-pdSIC",
+    "description": "使用现代海表温度和现代海冰浓度的大气时间片对照。",
+    "compset": "",
+    "res": "",
+    "group": "PAMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · CAS FGOALS-f3-L",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.11516"
+      },
+      {
+        "label": "PAMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-12-1139-2019"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/FGOALS-f3-L/pdSST-pdSIC"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/FGOALS-f3-L/pdSST-pdSIC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/FGOALS-f3-L/pdSST-futArcSIC",
+    "task": "cmip6_esgf_reference",
+    "name": "FGOALS-f3-L_pdSST-futArcSIC",
+    "model": "cmip6",
+    "version": "FGOALS-f3-L",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "FGOALS-f3-L · pdSST-futArcSIC",
+    "description": "保留现代海表温度，规定未来北极海冰浓度，用于估计北极海冰减少的影响。",
+    "compset": "",
+    "res": "",
+    "group": "PAMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · CAS FGOALS-f3-L",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.11512"
+      },
+      {
+        "label": "PAMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-12-1139-2019"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/FGOALS-f3-L/pdSST-futArcSIC"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/FGOALS-f3-L/pdSST-futArcSIC"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/midHolocene",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_midHolocene",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · midHolocene",
+    "description": "距今约 6,000 年的中全新世时间片试验。",
+    "compset": "",
+    "res": "",
+    "group": "PMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7674"
+      },
+      {
+        "label": "PMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-10-3979-2017"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/midHolocene"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/midHolocene"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CESM2/lig127k",
+    "task": "cmip6_esgf_reference",
+    "name": "CESM2_lig127k",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CESM2 · lig127k",
+    "description": "距今约 127,000 年的末次间冰期时间片试验。",
+    "compset": "",
+    "res": "",
+    "group": "PMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · NCAR CESM2",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.7673"
+      },
+      {
+        "label": "PMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-10-3979-2017"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CESM2/lig127k"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CESM2/lig127k"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CanESM5/volc-pinatubo-full",
+    "task": "cmip6_esgf_reference",
+    "name": "CanESM5_volc-pinatubo-full",
+    "model": "cmip6",
+    "version": "CanESM5",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CanESM5 · volc-pinatubo-full",
+    "description": "施加皮纳图博火山的气溶胶强迫，比较不同初始状态下的气候响应。",
+    "compset": "",
+    "res": "",
+    "group": "VolMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · CCCma CanESM5",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.10284"
+      },
+      {
+        "label": "VolMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2701-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CanESM5/volc-pinatubo-full"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CanESM5/volc-pinatubo-full"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_esgf_reference/cmip6/CanESM5/volc-long-eq",
+    "task": "cmip6_esgf_reference",
+    "name": "CanESM5_volc-long-eq",
+    "model": "cmip6",
+    "version": "CanESM5",
+    "task_title": "CMIP6 MIP · ESGF 数据参考",
+    "task_about": "CMIP6 各 MIP 的代表性已发布数据，详情链接至 ESGF 数据引用和实验协议。",
+    "title": "CanESM5 · volc-long-eq",
+    "description": "施加理想化强赤道火山喷发的气溶胶强迫，研究较长时段的气候响应。",
+    "compset": "",
+    "res": "",
+    "group": "VolMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-02T05:48:39Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "ESGF data · CCCma CanESM5",
+        "url": "https://doi.org/10.22033/ESGF/CMIP6.10281"
+      },
+      {
+        "label": "VolMIP experimental protocol",
+        "url": "https://doi.org/10.5194/gmd-9-2701-2016"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_esgf_reference/cmip6/CanESM5/volc-long-eq"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/cmip6_esgf_reference/cmip6/CanESM5/volc-long-eq"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_gmmip_ne4/e3sm/E3SM_v3_0_2/amip-hist",
     "task": "cmip6_gmmip_ne4",
     "name": "c6_ne4_gmmip_amip_hist",
@@ -23687,9 +24496,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T12:54:41Z",
-    "model_date": "0664-01-10",
-    "model_date_observed_at": "2026-12-02T05:45:25Z",
+    "estimated_finish_at": "2026-12-07T13:16:49Z",
+    "model_date": "0664-04-03",
+    "model_date_observed_at": "2026-12-02T05:51:12Z",
     "run_notices": [
       {
         "run_id": "legacy-e72c9cdc8b84d7c8828080ebfc6f44f8",
@@ -24775,9 +25584,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:51:55Z",
-    "model_date": "0055-03-08",
-    "model_date_observed_at": "2026-12-02T05:45:25Z",
+    "estimated_finish_at": "2026-12-09T06:16:49Z",
+    "model_date": "0055-05-11",
+    "model_date_observed_at": "2026-12-02T05:51:16Z",
     "run_notices": [
       {
         "run_id": "legacy-db3a561770b25503cfdc674de0d42f64",
@@ -52505,12 +53314,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "failed": true,
     "run_notice": {
-      "status": "failed",
-      "finished_at": "2026-12-02T05:45:26Z"
+      "status": "completed",
+      "finished_at": "2026-12-02T05:47:10Z"
     },
     "run_notices": [
+      {
+        "run_id": "1bd1ecc4df3a4c799076c9d0f8615d67",
+        "status": "completed",
+        "started_at": "2026-12-02T05:46:47Z",
+        "finished_at": "2026-12-02T05:47:10Z"
+      },
       {
         "run_id": "65dbcb032a13460fb647b39931a1b1ff",
         "status": "failed",
@@ -52576,13 +53390,22 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-02T05:47:38Z"
+    },
     "run_notices": [
       {
+        "run_id": "e94f8aafc3dd4413b2915e3d4c15a8ae",
+        "status": "completed",
+        "started_at": "2026-12-02T05:46:48Z",
+        "finished_at": "2026-12-02T05:47:38Z"
+      },
+      {
         "run_id": "817ff9e1804b4cbfb94d40f311666bb3",
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-02T05:45:25Z",
-        "finished_at": ""
+        "finished_at": "2026-12-02T05:45:31Z"
       },
       {
         "run_id": "34ec5008618249f98e6a05946104361c",
@@ -55753,9 +56576,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T08:32:13Z",
-    "model_date": "2006-03-10",
-    "model_date_observed_at": "2026-12-02T05:45:32Z",
+    "estimated_finish_at": "2026-12-03T08:59:34Z",
+    "model_date": "2006-04-04",
+    "model_date_observed_at": "2026-12-02T05:52:10Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",
@@ -55811,9 +56634,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-02T17:52:28Z",
-    "model_date": "2015-11-14",
-    "model_date_observed_at": "2026-12-02T05:45:29Z",
+    "estimated_finish_at": "2026-12-02T17:52:53Z",
+    "model_date": "2015-12-11",
+    "model_date_observed_at": "2026-12-02T05:52:06Z",
     "run_notices": [
       {
         "run_id": "legacy-aef5169f27b71002c0d643d3008205c5",

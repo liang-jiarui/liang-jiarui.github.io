@@ -6,6 +6,7 @@ const queryInput = byId("query");
 const dialog = byId("detail");
 const detailContent = byId("detail-content");
 const navLinks = [...document.querySelectorAll("[data-view]")];
+const layoutButtons = [...document.querySelectorAll("[data-layout]")];
 const roleLabels = {
   label: "Label", feature: "Feature", feature_and_label: "Feature & label", derived: "Derived",
 };
@@ -112,17 +113,17 @@ function start(catalog) {
   const views = {
     gallery: {
       title: "ML Gallery", unit: "figure", rows: catalog.gallery,
-      description: "Explore inference data diagnostics, research figures and the experiments behind them.",
       placeholder: "Search figures", groupLabel: "By result type",
       groupAll: "All result types", filterLabel: "By task", facetAll: "All tasks",
       facet: (row) => row.task_id, facetTitle: (id) => tasks.get(id)?.title ?? id,
       detailLabel: "By evidence", detailAll: "All figures",
       detail: row => row.data?.length ? "With figure data" : "Figure only",
       relatedText: (row) => tasks.get(row.task_id)?.title,
+      columns: [["title", "Figure"], ["category", "Result type"], ["task_id", "Task"],
+        ["period", "Period"], ["scenario", "Scenario"]],
     },
     data: {
       title: "ML datasets", unit: "dataset", rows: catalog.datasets,
-      description: "Explore input datasets, their coverage and the variables used in ML experiments.",
       placeholder: "Search datasets", filterLabel: "By role", facetAll: "All roles",
       facet: (row) => row.role, facetTitle: (id) => roleLabels[id] ?? id,
       detailLabel: "By frequency", detailAll: "All frequencies", detail: row => row.temporal,
@@ -133,7 +134,6 @@ function start(catalog) {
     },
     inference: {
       title: "Inference Data", unit: "dataset", rows: inference,
-      description: "Browse every registered source and inspect variable-level time coverage, maps and value distributions.",
       placeholder: "Search by source, variable or scenario", filterLabel: "By availability", facetAll: "All availability",
       facet: row => row.status, facetTitle: id => inferenceStatus[id],
       detailLabel: "By frequency", detailAll: "All frequencies", detail: row => row.temporal,
@@ -149,7 +149,6 @@ function start(catalog) {
     },
     tasks: {
       title: "ML tasks", unit: "task", rows: catalog.tasks,
-      description: "Find experiment configurations, input datasets and commands to validate each workflow.",
       placeholder: "Search tasks", filterLabel: "By status", facetAll: "All statuses",
       facet: (row) => row.status, facetTitle: (id) => id,
       detailLabel: "By target", detailAll: "All targets", detail: row => row.target,
@@ -161,7 +160,7 @@ function start(catalog) {
     },
   };
 
-  const state = { view: "gallery", topic: "", facet: "", refine: "", query: "", item: "", variable: "", product: "", sort: "", descending: false };
+  const state = {};
   const filterToggle = byId("filter-toggle");
   const reset = byId("reset");
   let opener;
@@ -184,6 +183,11 @@ function start(catalog) {
     for (const [key, value] of [["topic", state.topic], ["filter", state.facet], ["refine", state.refine], ["q", state.query]]) {
       if (value) url.searchParams.set(key, value);
     }
+    if (state.layout === "list") url.searchParams.set("layout", state.layout);
+    if (state.sort) {
+      url.searchParams.set("sort", state.sort);
+      if (state.descending) url.searchParams.set("order", "desc");
+    }
     history[push ? "pushState" : "replaceState"](null, "", url);
   }
 
@@ -201,6 +205,9 @@ function start(catalog) {
     const row = rows.find((entry) => entry.id === item);
     const variable = view === "inference" ? row?.features.find(feature => feature.name === params.get("variable")) : undefined;
     const variant = variable?.variants.find(({ product }) => product.id === params.get("product"));
+    const layout = view === "gallery" && params.get("layout") === "list" ? "list" : "cards";
+    const sort = params.get("sort");
+    const sortable = (view !== "gallery" || layout === "list") && views[view].columns.some(([key]) => key === sort);
     Object.assign(state, {
       view,
       topic: rows.some((row) => row.category === topic) ? topic : "",
@@ -210,12 +217,13 @@ function start(catalog) {
       item: row?.id ?? "",
       variable: variable?.name ?? "",
       product: variant?.product.id ?? "",
-      sort: "", descending: false,
+      layout, sort: sortable ? sort : "", descending: sortable && params.get("order") === "desc",
     });
   }
 
   function navigate(view, item = "") {
-    Object.assign(state, { view, item, variable: "", product: "", topic: "", facet: "", refine: "", query: "", sort: "", descending: false });
+    Object.assign(state, { view, item, variable: "", product: "", topic: "", facet: "", refine: "", query: "",
+      layout: "cards", sort: "", descending: false });
     syncUrl(true);
     drawView();
     drawDetail();
@@ -238,20 +246,37 @@ function start(catalog) {
     }
     const sorted = [...groupCounts].sort(([a, aCount], [b, bCount]) =>
       Number(bCount > 0) - Number(aCount > 0) || label(a).localeCompare(label(b)));
-    container.replaceChildren(...[["", rows.length], ...sorted].map(([value, count]) => {
+    function option(value, count) {
       const title = value ? label(value) : allLabel;
       const button = element("button", { type: "button", "data-value": value, title,
-        class: count ? "" : "is-empty", "aria-pressed": String(state[key] === value) },
-        ...(value ? [element("span", { class: "facet-dot", "aria-hidden": "true" })] : []),
+        class: count ? "" : "is-empty", "aria-pressed": String(state[key] === value),
+        ...(key === "topic" && value ? { "data-topic": value } : {}) },
+        ...(key === "topic" && value ? [element("span", { class: "facet-dot", "aria-hidden": "true" })] : []),
         element("span", { class: "label" }, title), element("span", { class: "n" }, String(count)));
       button.addEventListener("click", () => {
         state[key] = value;
         syncUrl();
         drawResults(true);
-        Array.from(container.children).find(option => option.dataset.value === value)?.focus({preventScroll: true});
+        [...container.querySelectorAll("button")].find(entry => entry.dataset.value === value)?.focus({ preventScroll: true });
       });
       return button;
-    }));
+    }
+
+    const all = option("", rows.length);
+    if (key !== "facet" || state.view !== "gallery") {
+      container.replaceChildren(all, ...sorted.map(([value, count]) => option(value, count)));
+      return;
+    }
+    const byTopic = new Map();
+    for (const [id, count] of sorted) {
+      const topic = tasks.get(id).category;
+      if (!byTopic.has(topic)) byTopic.set(topic, []);
+      byTopic.get(topic).push(option(id, count));
+    }
+    const groups = [...byTopic].map(([topic, buttons]) => element("section", {
+      class: "tree-group", "data-topic": topic, "aria-label": topic,
+    }, element("h3", { class: "tree-group-title" }, topic), ...buttons));
+    container.replaceChildren(all, ...groups);
   }
 
   function drawView() {
@@ -261,13 +286,13 @@ function start(catalog) {
       if (link.hasAttribute("aria-current")) link.setAttribute("aria-current", "page");
     }
     byId("view-title").textContent = view.title;
-    byId("view-description").textContent = view.description;
     document.title = `${view.title} · ${catalog.hub.title}`;
     byId("group-label").textContent = view.groupLabel ?? "By topic";
     byId("filter-label").textContent = view.filterLabel;
     byId("detail-filter-label").textContent = view.detailLabel;
     queryInput.placeholder = view.placeholder;
     queryInput.value = state.query;
+    byId("figure-layout").hidden = state.view !== "gallery";
     drawResults(true);
   }
 
@@ -278,19 +303,31 @@ function start(catalog) {
     drawDetail();
   }
 
+  function resultLink(row, className, ...children) {
+    const link = element("a", { href: hrefFor(state.view, row.id), class: className }, ...children);
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openDetail(row.id, link);
+    });
+    return link;
+  }
+
+  function topicLabel(topic) {
+    return element("span", { class: "topic-label", "data-topic": topic }, topic);
+  }
+
   function card(row) {
-    const image = element("img", { src: row.image, alt: "", loading: "lazy", decoding: "async" });
+    const image = element("img", { src: publishedAsset(row.image), alt: "", loading: "lazy", decoding: "async" });
     const taskTitle = tasks.get(row.task_id)?.title ?? row.task_id;
-    const button = element("button", { type: "button", class: "card" },
+    return resultLink(row, "card",
       element("span", { class: "card-media" }, image),
       element("span", { class: "card-copy" },
         element("span", { class: "card-labels" },
-          element("span", { class: "card-kicker" }, row.category),
+          topicLabel(row.category),
           ...(row.badge ? [element("span", { class: "card-badge" }, row.badge)] : [])),
         element("strong", { class: "card-title" }, row.title),
         ...(taskTitle && taskTitle !== row.title ? [element("span", { class: "card-task" }, taskTitle)] : [])));
-    button.addEventListener("click", () => openDetail(row.id, button));
-    return button;
   }
 
   function pill(value) {
@@ -298,17 +335,24 @@ function start(catalog) {
     return element("span", { class: "pill", "data-tone": tone }, roleLabels[value] ?? value);
   }
 
+  function tableValue(row, key) {
+    if (key === "task_id") return tasks.get(row.task_id)?.title ?? row.task_id;
+    if (key === "status" && state.view === "inference") return inferenceStatus[row.status];
+    if (key === "role") return roleLabels[row.role] ?? row.role;
+    return Array.isArray(row[key]) ? row[key].length : row[key];
+  }
+
   function cell(row, key) {
     if (key === "title") {
-      const button = element("button", { type: "button", class: "table-title" }, row.title);
-      button.addEventListener("click", () => openDetail(row.id, button));
-      return element("th", { scope: "row" }, button, element("span", { class: "table-id mono" }, row.task_path ?? row.id));
+      const hint = state.view === "gallery" ? row.badge : row.task_path ?? row.id;
+      const hintClass = state.view === "gallery" ? "card-badge" : "table-id mono";
+      return element("th", { scope: "row" }, resultLink(row, "table-title", row.title),
+        ...(hint ? [element("span", { class: hintClass }, hint)] : []));
     }
-    if (key === "status" || key === "role") {
-      const label = key === "status" && state.view === "inference" ? inferenceStatus[row.status] : row[key];
-      return element("td", {}, pill(label));
-    }
-    const value = Array.isArray(row[key]) ? row[key].length : row[key];
+    if (key === "role") return element("td", {}, pill(row.role));
+    const value = tableValue(row, key);
+    if (key === "status") return element("td", {}, pill(value));
+    if (key === "category") return element("td", {}, topicLabel(value));
     return element("td", {}, String(value ?? "—"));
   }
 
@@ -322,13 +366,14 @@ function start(catalog) {
       button.addEventListener("click", () => {
         state.descending = state.sort === key && !state.descending;
         state.sort = key;
+        syncUrl();
         drawResults();
-        results.querySelector(`[data-sort="${key}"]`).focus();
+        results.querySelector(`[data-sort="${key}"]`).focus({ preventScroll: true });
       });
       th.append(button);
       return th;
     });
-    return element("table", {},
+    return element("table", { class: "catalog-table" },
       element("caption", { class: "sr" }, view.title),
       element("thead", {}, element("tr", {}, ...headers)),
       element("tbody", {}, ...rows.map((row) => element("tr", {}, ...view.columns.map(([key]) => cell(row, key))))));
@@ -385,6 +430,7 @@ function start(catalog) {
 
   function drawResults(resetScroll = false) {
     const view = views[state.view];
+    for (const button of layoutButtons) button.setAttribute("aria-pressed", String(button.dataset.layout === state.layout));
     const tokens = state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const searched = view.rows.filter(row => {
       const text = tokens.length ? searchableText(row, view) : "";
@@ -403,18 +449,19 @@ function start(catalog) {
     }
     const rows = searched.filter(row => matches(row));
     if (state.sort) {
-      const value = (row) => Array.isArray(row[state.sort]) ? row[state.sort].length : row[state.sort] ?? "";
+      const value = (row) => tableValue(row, state.sort) ?? "";
       rows.sort((a, b) => String(value(a)).localeCompare(String(value(b)), undefined, { numeric: true }) * (state.descending ? -1 : 1));
     }
-    byId("resultcount").textContent = `${rows.length} of ${view.rows.length} ${view.unit}${view.rows.length === 1 ? "" : "s"}`;
+    const filtered = rows.length === view.rows.length ? "" : ` of ${gridNumber.format(view.rows.length)}`;
+    byId("resultcount").textContent = `${gridNumber.format(rows.length)}${filtered} ${view.unit}${view.rows.length === 1 ? "" : "s"}`;
     drawActiveFilters(view);
     const content = !rows.length
       ? emptyResults(view, tokens)
-      : state.view === "gallery"
+      : state.view === "gallery" && state.layout === "cards"
         ? element("div", { class: "cards" }, ...rows.map(card))
         : table(rows, view);
     results.replaceChildren(content);
-    if (resetScroll) results.scrollTop = 0;
+    if (resetScroll) results.scrollTo(0, 0);
   }
 
   function section(title, content) {
@@ -488,11 +535,12 @@ function start(catalog) {
   function showFigure(row) {
     metadata([["Experiment", row.run_id], ["Variable", row.variable], ["Scenario", row.scenario], ["Period", row.period]]);
     if (row.note) detailContent.append(element("p", { class: "figure-note" }, row.note));
+    const image = publishedAsset(row.image);
     detailContent.append(element("figure", { class: "full-figure" },
-      element("img", { src: row.image, alt: row.alt ?? row.title })));
+      element("img", { src: image, alt: row.alt ?? row.title })));
     if (row.findings?.length) section("Findings", list(row.findings));
     const task = tasks.get(row.task_id);
-    const links = [element("a", { href: row.image }, "Open image at full size")];
+    const links = [element("a", { href: image }, "Open image at full size")];
     if (task) links.unshift(detailLink(task.title, "tasks", task.id));
     section("Figure resources", list(links));
     showDownloads(row.data ?? [], "Download figure data");
@@ -721,10 +769,13 @@ function start(catalog) {
     }
     const feature = state.view === "inference" ? row.features.find(item => item.name === state.variable) : undefined;
     dialog.classList.toggle("inference-dialog", state.view === "inference");
-    detailContent.replaceChildren(
-      element("span", { class: "kicker" }, [row.category, row.badge].filter(Boolean).join(" · ")),
+    byId("detail-heading").replaceChildren(
+      element("div", { class: "card-labels" }, topicLabel(row.category),
+        ...(row.badge ? [element("span", { class: "card-badge" }, row.badge)] : [])),
       element("h2", { id: "detail-title", tabindex: "-1" }, feature ? `${row.title} · ${feature.name}` : row.title),
     );
+    byId("detail-share").replaceChildren(copyButton("Copy link", hrefFor(state.view, row.id, state.variable, state.product).href));
+    detailContent.replaceChildren();
     if (!feature) detailContent.append(element("p", { class: "description" }, row.description));
     if (state.view === "gallery") showFigure(row);
     if (state.view === "data") showDataset(row);
@@ -743,8 +794,6 @@ function start(catalog) {
         ...(resource.relationship ? [element("span", { class: "muted" }, ` · ${resource.relationship}`)] : []),
       ])));
     }
-    detailContent.append(element("div", { class: "detail-actions" },
-      copyButton("Copy link", hrefFor(state.view, row.id, state.variable, state.product).href)));
     dialog.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
   }
@@ -775,6 +824,16 @@ function start(catalog) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       navigate(view);
+    });
+  }
+
+  for (const button of layoutButtons) {
+    button.addEventListener("click", () => {
+      const layout = button.dataset.layout;
+      if (state.layout === layout) return;
+      Object.assign(state, { layout, sort: "", descending: false });
+      syncUrl(true);
+      drawResults(true);
     });
   }
 

@@ -903,9 +903,10 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
       "kind": "Satellite retrievals",
       "storage": "Cluster link",
       "publisher": "Sentinel-5P TROPOMI",
-      "description": "NetCDF orbital files for 2018–2026, including reprocessed and offline products.",
+      "description": "NetCDF orbital files, including reprocessed and offline products. Files ending in _reduced contain a subset of variables.",
       "path": "data/remote_sensing/tropomi_no2_l2",
-      "links": []
+      "links": [],
+      "coverage": "2018-05-01 – 2026-11-13"
     },
     {
       "id": "gosat_ch4_ocpr_v9",
@@ -916,7 +917,8 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
       "publisher": "University of Leicester and GOSAT",
       "description": "Level 2 methane NetCDF files for 2009–2025, including the 2021 data used in the course.",
       "path": "data/remote_sensing/gosat_ch4_ocpr_v9",
-      "links": []
+      "links": [],
+      "coverage": "2009-04-23 – 2025-12-18"
     },
     {
       "id": "mopitt_co_l2_v9",
@@ -927,7 +929,8 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
       "publisher": "Terra MOPITT",
       "description": "Level 2 carbon monoxide HDF-EOS5 files for 2000–2024.",
       "path": "data/remote_sensing/mopitt_co_l2_v9",
-      "links": []
+      "links": [],
+      "coverage": "2000-03-03 – 2024-12-31"
     },
     {
       "id": "blended_tropomi_gosat_ch4",
@@ -938,7 +941,367 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
       "publisher": "Blended TROPOMI–GOSAT methane project",
       "description": "Shared copy of the product associated with the blended_tropomi_gosat_methane repository, covering April 2018 through December 2025.",
       "path": "data/remote_sensing/blended_tropomi_gosat_ch4",
-      "links": []
+      "links": [],
+      "coverage": "2018-04-30 – 2025-12-31"
+    },
+    {
+      "id": "airs_l3_daily_v7",
+      "title": "Aqua AIRS Level 3 daily atmosphere v7",
+      "category": "Remote sensing",
+      "kind": "Observation-derived products",
+      "storage": "Cluster link",
+      "publisher": "NASA Earthdata",
+      "description": "AIRS3STD infrared-only daily 1° HDF grids contain atmospheric temperature and humidity profiles, cloud and trace-gas fields.",
+      "path": "data/remote_sensing/airs_l3_daily_v7",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://airs.jpl.nasa.gov/data/guides-docs/climcaps-science/instruments-data-overview-1/airs-on-aqua/copy_of_airs-guide/products-and-filenames"
+        }
+      ],
+      "coverage": "2005-02-02 – 2026-11-12"
+    },
+    {
+      "id": "gosat_ch4_ocpr_v10",
+      "title": "GOSAT Level 2 CH₄ OCPR v10",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "University of Leicester / NCEO",
+      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
+      "path": "data/remote_sensing/gosat_ch4_ocpr_v10",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5285/94d6572a308e477c86e0ce7c4d771311"
+        }
+      ],
+      "coverage": "2009-04-23 – 2025-12-18"
+    },
+    {
+      "id": "gosat_ch4_ocpr_v11",
+      "title": "GOSAT Level 2 CH₄ OCPR v11",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "University of Leicester / NCEO",
+      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
+      "path": "data/remote_sensing/gosat_ch4_ocpr_v11",
+      "links": [],
+      "coverage": "2009-04-23 – 2025-12-18"
+    },
+    {
+      "id": "gosat2_ch4_ocpr_v1",
+      "title": "GOSAT-2 Level 2 CH₄ OCPR v1",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "University of Leicester / EOCIS",
+      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
+      "path": "data/remote_sensing/gosat2_ch4_ocpr_v1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5285/e7e4499f7f32493db96635026b95ded8"
+        }
+      ],
+      "coverage": "2019-02-05 – 2025-03-31"
+    },
+    {
+      "id": "gosat2_ch4_ocpr_v2",
+      "title": "GOSAT-2 Level 2 CH₄ OCPR v2",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "University of Leicester / NCEO",
+      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
+      "path": "data/remote_sensing/gosat2_ch4_ocpr_v2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5285/8209b9acb92e4ba69188c9c8ff7a3b76"
+        }
+      ],
+      "coverage": "2019-02-05 – 2025-12-31"
+    },
+    {
+      "id": "gosat2_ch4_ocpr_v3",
+      "title": "GOSAT-2 Level 2 CH₄ OCPR v3",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "University of Leicester / NCEO",
+      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
+      "path": "data/remote_sensing/gosat2_ch4_ocpr_v3",
+      "links": [],
+      "coverage": "2019-02-05 – 2025-12-31"
+    },
+    {
+      "id": "modis_mcd12q1_land_cover",
+      "title": "MODIS MCD12Q1 v061 annual land cover",
+      "category": "Remote sensing",
+      "kind": "Observation-derived products",
+      "storage": "Cluster link",
+      "publisher": "NASA Earthdata",
+      "description": "500 m annual land cover classifications from Terra and Aqua in HDF tiles.",
+      "path": "data/remote_sensing/modis_mcd12q1_land_cover",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5067/MODIS/MCD12Q1.061"
+        }
+      ],
+      "coverage": "2001–2023"
+    },
+    {
+      "id": "modis_mcd14ml_active_fire",
+      "title": "MODIS MCD14ML monthly active fire locations",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "NASA Earthdata",
+      "description": "Monthly text tables of Terra and Aqua fire detections with coordinates, observation times and fire radiative power. The archive holds Collections 6 and 6.1.",
+      "path": "data/remote_sensing/modis_mcd14ml_active_fire",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.earthdata.nasa.gov/s3fs-public/2023-09/MODIS_C6_C6.1_Fire_User_Guide_1.0.pdf"
+        }
+      ],
+      "coverage": "2000-11 – 2025-12"
+    },
+    {
+      "id": "modis_mcd64a1_burned_area",
+      "title": "MODIS MCD64A1 v061 monthly burned area",
+      "category": "Remote sensing",
+      "kind": "Observation-derived products",
+      "storage": "Cluster link",
+      "publisher": "NASA Earthdata",
+      "description": "Level 3 monthly 500 m HDF tiles from Terra and Aqua with burn dates and quality flags.",
+      "path": "data/remote_sensing/modis_mcd64a1_burned_area",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5067/MODIS/MCD64A1.061"
+        }
+      ],
+      "coverage": "2000-11 – 2025-12"
+    },
+    {
+      "id": "modis_mod13a3_vegetation_indices",
+      "title": "MODIS MOD13A3 v061 monthly vegetation indices",
+      "category": "Remote sensing",
+      "kind": "Observation-derived products",
+      "storage": "Cluster link",
+      "publisher": "NASA Earthdata",
+      "description": "Terra Level 3 monthly 1 km HDF tiles with NDVI and EVI.",
+      "path": "data/remote_sensing/modis_mod13a3_vegetation_indices",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5067/MODIS/MOD13A3.061"
+        }
+      ],
+      "coverage": "2000-02 – 2025-04"
+    },
+    {
+      "id": "mopitt_co_l2_v10",
+      "title": "Terra MOPITT Level 2 CO v10",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Terra MOPITT / NASA",
+      "description": "MOP02J HDF-EOS5 files with CO profiles and total columns jointly retrieved from near- and thermal-infrared radiances.",
+      "path": "data/remote_sensing/mopitt_co_l2_v10",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/C4034041040-LARC_CLOUD.html"
+        }
+      ],
+      "coverage": "2000-03-03 – 2025-01-31"
+    },
+    {
+      "id": "oco2_xco2_l2_lite",
+      "title": "OCO-2 Level 2 Lite XCO₂",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "NASA / JPL",
+      "description": "Daily NetCDF files of column-average CO₂ retrievals, organized by v10, v11.1, v11.2, v11.3.",
+      "path": "data/remote_sensing/oco2_xco2_l2_lite",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis"
+        }
+      ],
+      "coverage": "2014-09-06 – 2026-07-28"
+    },
+    {
+      "id": "oco3_xco2_l2_lite",
+      "title": "OCO-3 Level 2 Lite XCO₂",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "NASA / JPL",
+      "description": "Daily NetCDF files of column-average CO₂ retrievals, organized by v10, v11.",
+      "path": "data/remote_sensing/oco3_xco2_l2_lite",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://cmr.earthdata.nasa.gov/search/site/collections/directory/GES_DISC/gov.nasa.eosdis"
+        }
+      ],
+      "coverage": "2019-08-06 – 2025-08-31"
+    },
+    {
+      "id": "omi_hcho_l2_v003",
+      "title": "Aura OMI Level 2 HCHO V003",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Aura OMI / NASA",
+      "description": "OMHCHO V003 orbital HDF-EOS5 files with formaldehyde column retrievals.",
+      "path": "data/remote_sensing/omi_hcho_l2_v003",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/C1239966779-GES_DISC.html"
+        }
+      ],
+      "coverage": "2004-10-01 – 2024-12-23"
+    },
+    {
+      "id": "omi_no2_l2_v003",
+      "title": "Aura OMI Level 2 NO₂ V003",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Aura OMI / NASA",
+      "description": "OMNO2 V003 orbital HDF-EOS5 files with nitrogen dioxide column retrievals.",
+      "path": "data/remote_sensing/omi_no2_l2_v003",
+      "links": [],
+      "coverage": "2004-10-01 – 2023-12-31"
+    },
+    {
+      "id": "pomino_tropomi_no2",
+      "title": "POMINO–TROPOMI East Asian tropospheric NO₂",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Peking University / ACM Group",
+      "description": "East Asian tropospheric NO₂ columns from Peking University's POMINO algorithm. The shared archive holds the v1, v1.2, v1.2.2 and v2 directories with Level 2 orbits, Level 3 daily and monthly grids and documentation.",
+      "path": "data/remote_sensing/pomino_tropomi_no2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.pku-atmos-acm.org/product/"
+        }
+      ],
+      "coverage": "2018-05 – 2023-12"
+    },
+    {
+      "id": "tropomi_co_l2",
+      "title": "Sentinel-5P TROPOMI Level 2 CO",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Copernicus Sentinel-5P",
+      "description": "Orbital NetCDF files of total-column carbon monoxide. Includes offline and reprocessed files.",
+      "path": "data/remote_sensing/tropomi_co_l2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html"
+        }
+      ],
+      "coverage": "2018-12-31 – 2026-11-27"
+    },
+    {
+      "id": "tropomi_hcho_l2",
+      "title": "Sentinel-5P TROPOMI Level 2 HCHO",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Copernicus Sentinel-5P",
+      "description": "Orbital NetCDF files of formaldehyde columns. Includes offline and reprocessed files.",
+      "path": "data/remote_sensing/tropomi_hcho_l2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html"
+        }
+      ],
+      "coverage": "2018-12-31 – 2021-12-31"
+    },
+    {
+      "id": "tropomi_so2_l2",
+      "title": "Sentinel-5P TROPOMI Level 2 SO₂",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Copernicus Sentinel-5P",
+      "description": "Orbital NetCDF files of sulfur dioxide columns. Includes reprocessed, offline and near-real-time files.",
+      "path": "data/remote_sensing/tropomi_so2_l2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html"
+        }
+      ],
+      "coverage": "2019-01-01 – 2025-12-31"
+    },
+    {
+      "id": "tropomi_ch4_l2",
+      "title": "Sentinel-5P TROPOMI Level 2 operational CH₄",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "Copernicus Sentinel-5P",
+      "description": "Operational column-average CH₄ retrievals in offline NetCDF and reprocessed ZIP files. The 2019 holdings contain selected orbits.",
+      "path": "data/remote_sensing/tropomi_ch4_l2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.tropomi.eu/data-products/methane"
+        }
+      ],
+      "coverage": "2019-01-01 – 2020-12-31"
+    },
+    {
+      "id": "tropomi_ch4_sron_0017",
+      "title": "TROPOMI Level 2 CH₄ SRON RemoTeC 0017",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "SRON Netherlands Institute for Space Research",
+      "description": "SRON research retrievals of column-average CH₄ in orbital NetCDF files tagged 0017 in their filenames.",
+      "path": "data/remote_sensing/tropomi_ch4_sron_0017",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://ftp.sron.nl/open-access-data-2/TROPOMI/tropomi/ch4/"
+        }
+      ],
+      "coverage": "2017-11 – 2021-09"
+    },
+    {
+      "id": "tropomi_ch4_sron_0446",
+      "title": "TROPOMI Level 2 CH₄ SRON RemoTeC 0446",
+      "category": "Remote sensing",
+      "kind": "Satellite retrievals",
+      "storage": "Cluster link",
+      "publisher": "SRON Netherlands Institute for Space Research",
+      "description": "SRON research retrievals of column-average CH₄ in orbital NetCDF files tagged 0446 in their filenames.",
+      "path": "data/remote_sensing/tropomi_ch4_sron_0446",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://ftp.sron.nl/open-access-data-2/TROPOMI/tropomi/ch4/"
+        }
+      ],
+      "coverage": "2018-01 – 2022-06"
     },
     {
       "id": "camx_bth_station_pairs",

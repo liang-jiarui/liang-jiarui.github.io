@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC-adjoint · 2023 年 7 月火源 CO 柱与梯度 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>更换火排放清单对 2023 年 7 月全球 CO 柱及伴随梯度的影响</h1>
+<p>全球 2° × 2.5°、47 层、MERRA-2 驱动的 tagged-CO 对照中，把 FCSD_HCO 的 GFED4 换成 FireEarth 的 GFED5.1NRT，7 月火源 CO 从 <strong>81.834 增至 88.083 Tg</strong>（+7.64%）。相对同一 NoFIRE，两套清单的月平均全球整层 CO 柱增量分别为 <strong>0.1338 和 0.1435 × 10¹⁸ 分子 cm⁻²</strong>（+7.22%）。单位火源倍率的全球柱梯度改变 <strong>+7.15%</strong>。两套清单同时改变总量、空间分布与日变化，以下数值度量整套替换的净影响。</p>
+<h2>整月受控实验</h2>
+<p>2023-07-01 00 UTC 至 2023-08-01 00 UTC 共 744 个排放小时。每个分支共用相同的 CO 初值、CEDS 背景、化学生成与损耗、MERRA-2、平流、对流及边界层混合。柱和梯度单位均为 10¹⁸ 分子 cm⁻²，梯度按每增加一个无量纲倍率计。火源占比用火源增量除以对应有火分支的总柱。</p>
+<table>
+<thead>
+<tr>
+<th>清单</th>
+<th style="text-align:right">火源 Tg CO</th>
+<th style="text-align:right">总柱</th>
+<th style="text-align:right">有火减无火</th>
+<th style="text-align:right">火源占比</th>
+<th style="text-align:right">伴随梯度</th>
+<th style="text-align:right">中心差分</th>
+<th style="text-align:right">相对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NoFIRE</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">1.3326</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.00%</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>GFED4</td>
+<td style="text-align:right">81.8342</td>
+<td style="text-align:right">1.4664</td>
+<td style="text-align:right">0.1338</td>
+<td style="text-align:right">9.12%</td>
+<td style="text-align:right">0.1340</td>
+<td style="text-align:right">0.1338</td>
+<td style="text-align:right">0.1336%</td>
+</tr>
+<tr>
+<td>GFED5.1NRT</td>
+<td style="text-align:right">88.0832</td>
+<td style="text-align:right">1.4760</td>
+<td style="text-align:right">0.1435</td>
+<td style="text-align:right">9.72%</td>
+<td style="text-align:right">0.1436</td>
+<td style="text-align:right">0.1435</td>
+<td style="text-align:right">0.0682%</td>
+</tr>
+</tbody>
+</table>
+<p>NoFIRE 的倍率乘在零通量上，逐格火排放与倍率梯度均为零。相同初值保留了 7 月 1 日已在大气中的 CO。两组有火减无火度量自该时刻起新增火排放在 7 月造成的柱增量。每 Tg 七月火源对应的平均柱增量分别为 1.635e+15 和 1.629e+15 分子 cm⁻² Tg⁻¹。增加 1% 火源倍率，对应全球月均柱的一阶变化分别为 1.340e+15 和 1.436e+15 分子 cm⁻²。实验采用全球柱标量目标，未引入观测误差、平均核或后验优化。清单替换对卫星反演后验的影响仍需同化实验。</p>
+<p><img src="figures/july-fire-maps.png" alt="7 月 2°×2.5° 网格上的火源、CO 柱增量及火源梯度" loading="lazy" /></p>
+<p>图中左、中列采用相同色标，右列显示 GFED5.1NRT 减 GFED4。三行依次为每平方米月排放、各格点的柱增量、各源格倍率对全球平均柱的梯度。第三行各格求和还原表中的全球梯度。中心差分检验全球一致缩放方向，逐格图直接取自伴随输出。色条端点截在各行的 99.5 百分位，表内积分采用所有格点的原值。</p>
+<h2>清单与质量守恒</h2>
+<ul>
+<li><strong>CEDS</strong> 使用 v2025-04 的 2023 年 7 月文件。直接提取 FCSD_HCO 实际卡片里的农业、能源、工业、道路等交通、居民、溶剂、废物与航运八项和 GEIA 日变化系数。HEMCO 3.6.2 在目标网格输出完整 24 小时。原网格和目标网格的日均分别为 11908.2097 和 11908.2107 kg CO s⁻¹。</li>
+<li><strong>GFED4</strong> 使用 FCSD_HCO 的 v2020-02-zly 六类干物质、原运行 CO 系数 1.05，以及月排放均匀分配。独立运行卡按六个 DM 变量的文件属性读取 kg m⁻² s⁻¹。分别由 HEMCO GFED 扩展与原网格逐生物群系因子积分，映射到同一网格后的归一化空间绝对差为 3.025e-06。FCSD_HCO 归档中 HCO_CO 的有火减无火为 81.8410 Tg（CAM 原生面积），独立 GCClassic 归档的火源诊断为 81.8341 Tg。</li>
+<li><strong>GFED5.1NRT</strong> 读 CMB 逐日 CO。原文件单位是每格每日克数，先转成 kg，再按完整重合源格守恒累加。单独检查国际日期变更线、极区和内陆格。2023 年 31 张日图之和与独立月文件的逐格归一化绝对差为 1.067e-16。七月使用的 2023–2025 文件来自 Reprocessed，2026 短测来自 Update，日文件有对应 SHA-256。</li>
+<li>全球 CO 质量从清单到驱动文件的最大日相对偏差为 5.248e-07。HEMCO 球半径 6,371,007.2 m，GC-adjoint 6,375,000 m。二者之间以每格 kg s⁻¹ 传递总质量，各自面积只用于本机通量或柱换算。<a href="tables/daily-fire.csv">逐日质量和校验值</a></li>
+</ul>
+<h2>四年短窗</h2>
+<p>四次均为当年 7 月 1 日 00 UTC 至 7 月 2 日 00 UTC。各年只替换当日 GFED5.1NRT 和当期原生 MERRA-2 的六组时变气象。CEDS 固定在库存的 2023 年 7 月，初值和化学背景完全相同。总柱单位为 10¹⁸ 分子 cm⁻²，梯度单位为 10¹⁵ 分子 cm⁻²／单位倍率。</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th style="text-align:right">当日火源 Tg CO</th>
+<th style="text-align:right">全球日均总柱</th>
+<th style="text-align:right">伴随梯度</th>
+<th style="text-align:right">相对中心差分误差</th>
+<th style="text-align:right">基线正向＋伴随耗时（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td style="text-align:right">2.07174</td>
+<td style="text-align:right">1.4205</td>
+<td style="text-align:right">4.5030</td>
+<td style="text-align:right">0.0064%</td>
+<td style="text-align:right">37</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align:right">2.83714</td>
+<td style="text-align:right">1.4220</td>
+<td style="text-align:right">6.1769</td>
+<td style="text-align:right">0.0220%</td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align:right">1.32592</td>
+<td style="text-align:right">1.4189</td>
+<td style="text-align:right">2.8786</td>
+<td style="text-align:right">0.0255%</td>
+<td style="text-align:right">33</td>
+</tr>
+<tr>
+<td>2026</td>
+<td style="text-align:right">1.77207</td>
+<td style="text-align:right">1.4199</td>
+<td style="text-align:right">3.8511</td>
+<td style="text-align:right">0.0555%</td>
+<td style="text-align:right">34</td>
+</tr>
+</tbody>
+</table>
+<p>每个有火个例独立运行 0.95、1.00、1.05 三个倍率。验收采用事先写入驱动的 1% 全局方向导数误差阈值，逐小时核查模式实际读入的火源与 CEDS 两项质量、正反顺序、气象日期和终点重启。原生目标函数的累加质量与 24 或 744 张 kg/格检查点独立求和一致（相对容差 3×10⁻⁶）。四次短测只代表所列日期。七个案例共验收 19 条正向及相应反向轨迹。</p>
+<h2>现有 2023 年 NetCDF 案例</h2>
+<p>检索 FireEarth、Fire_Ndep、EMH Archive/Run、模型工作区、论文复现和 benchmark 目录，逐文件登记 79 个 CAM/EAM 单月或合并文件，涉及 29 个案例名。正式配对要求相同配置、原生整层 TMCO、完整 7 月时间边界和匹配的火源开关。气候模式分别按 CAM 纬度权重或 EAM 原生格点面积求全球均值。每种模式先在原网格上做有火减无火。</p>
+<table>
+<thead>
+<tr>
+<th>模式与配置</th>
+<th style="text-align:right">有火总柱</th>
+<th style="text-align:right">无火总柱</th>
+<th style="text-align:right">火源柱增量</th>
+<th style="text-align:right">近地面 CO 增量（ppbv）</th>
+<th style="text-align:right">归档排放／通量月差（Tg）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CESM FCSD_HCO f19</td>
+<td style="text-align:right">1.2152</td>
+<td style="text-align:right">0.9215</td>
+<td style="text-align:right">0.2937</td>
+<td style="text-align:right">34.22</td>
+<td style="text-align:right">81.841（HCO_CO）</td>
+</tr>
+<tr>
+<td>CESM FCHIST f19</td>
+<td style="text-align:right">1.3023</td>
+<td style="text-align:right">1.0195</td>
+<td style="text-align:right">0.2828</td>
+<td style="text-align:right">36.19</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>CESM FCHIST_HCO f19</td>
+<td style="text-align:right">0.9893</td>
+<td style="text-align:right">0.7234</td>
+<td style="text-align:right">0.2658</td>
+<td style="text-align:right">33.71</td>
+<td style="text-align:right">81.841（HCO_CO）</td>
+</tr>
+<tr>
+<td>NorESM2 FCHIST f19</td>
+<td style="text-align:right">1.4911</td>
+<td style="text-align:right">1.1805</td>
+<td style="text-align:right">0.3106</td>
+<td style="text-align:right">39.95</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>E3SM F20TR ne16 CMIP7</td>
+<td style="text-align:right">1.4180</td>
+<td style="text-align:right">1.0966</td>
+<td style="text-align:right">0.3214</td>
+<td style="text-align:right">36.76</td>
+<td style="text-align:right">80.110（SFCO）</td>
+</tr>
+<tr>
+<td>E3SM F20TR ne30 CMIP7</td>
+<td style="text-align:right">1.4079</td>
+<td style="text-align:right">1.1053</td>
+<td style="text-align:right">0.3025</td>
+<td style="text-align:right">33.76</td>
+<td style="text-align:right">78.156（SFCO）</td>
+</tr>
+<tr>
+<td>E3SM F20TR ne4 GFED5</td>
+<td style="text-align:right">1.4576</td>
+<td style="text-align:right">1.0382</td>
+<td style="text-align:right">0.4194</td>
+<td style="text-align:right">47.52</td>
+<td style="text-align:right">119.118（SFCO）</td>
+</tr>
+</tbody>
+</table>
+<p>三列柱单位为 10¹⁸ 分子 cm⁻²。同用 GFED4 的 FCSD_HCO 归档火源柱增量为 0.2937，本次 GC-adjoint 与之相差 -0.1599。GFED5 的 E3SM ne4 归档增量为 0.4194，与本次逐日 GFED5 增量的差（GC-adjoint 减 E3SM）为 -0.2759。HCO_CO 为 HEMCO 各层排放之和，SFCO 为 EAM 的地表 CO 通量诊断。两列物理定义不同。窗前排放、旋转启动时长、气象约束、火排放注入高度以及化学反馈均可能改变跨模式差值。E3SM ne4 这组从 1997 年启动，2023 年用 GFED5.1NRT 月强迫。其归档 SFCO 月差仅按该诊断本身解释。<a href="tables/archive-pairs.csv">配对表</a> · <a href="tables/archive-files.csv">逐文件、变量、校验值和缺项</a></p>
+<p><img src="figures/archived-columns.png" alt="归档与 GC-adjoint 的全球及分纬带 CO 火源增量" loading="lazy" /></p>
+<p>六个纬带按原生中心位置归组，在每个纬带内重新归一化面积权重。数据保留每个配对的原生网格。<a href="tables/latitude-bands.csv">下载分纬带数据</a></p>
+<ul>
+<li><strong>独立 FCSD 和 FCHIST_GC</strong> 的 2023 年有火、无火配置在 Xu 任务中标为草案。本次可读归档中未找到各自覆盖 7 月的成对整层柱。FCSD_HCO 与 FCHIST_HCO 的结果分别列在上表。</li>
+<li><strong>FTR20</strong> 在该组归档与案例配置中登记为 <strong>F20TR</strong>。ne16、ne30 的 CMIP7 配对与 ne4 的 GFED5 配对均已纳入。Xu 任务中另一组老版 ne4 配对目前归档到 2015 年；另有一个采用 CMIP6 SO₂ 的 2023 年 ne4 单例保存了近地面 CO（177.19 ppbv），缺少 TMCO。其单例值和来源已列入逐文件表。</li>
+<li><strong>历史氮沉降和逐生物群系案例</strong>中有 14 个案例名的可读 7 月文件缺少 CO 诊断。表中记录缺失原因。合并文件若丢失月界，则以可核对月界的同案例原始文件计算。</li>
+<li><strong>GEOS-Chem Classic 14.1.1 ALL_2023</strong> 另有一个未配对的 MERRA-2 整年运行，7 月近地面 CO 为 107.52 ppbv。该月归档有 47 层月均干空气混合比，用原生 248 个三小时 MERRA-2 压力、湿度与 72→47 层压厚计算得到约 <strong>1.5371 × 10¹⁸ 分子 cm⁻²</strong>。月均混合比与月均干空气质量相乘遗漏月内协方差，此估计单列，不进入配对表。</li>
+</ul>
+<h2>与 Tang 2023 的图对照</h2>
+<table>
+<thead>
+<tr>
+<th>Tang 等（2023），原文 Fig. 6</th>
+<th>EMH 已复算的 2015 年 Fig. 6 过程实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-f06-web.png"><img src="figures/tang-figure6-paper.png" alt="Tang 等原文图 6" loading="lazy" /></a></td>
+<td><a href="figures/tang-figure6-2015-rerun.png"><img src="figures/tang-figure6-2015-rerun.png" alt="原生 GC-adjoint 的 2015 年复算图" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>论文 Fig. 6 使用不同输送过程的排放梯度与有限差分对照。右图为已登记的 2015 年过程基准，复现范围详见 Tang 的逐图报告。上方的 2023 年实验将检验扩展到同一整月的现代火源与全球 CO 柱目标，论文没有相同日期与清单的参考图。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">Tang 等，GMD，原文及图版 CC BY 4.0</a> · <a href="../../library/tang-2023-gcadj-hemco-report/report.html">EMH 论文复现报告</a></p>
+<h2>数值设置与运行证据</h2>
+<p>在作者 v35n 独立构建中保留 GEOS 平流、对流、PBL 混合，输送与对流步长均为 15 分钟。每 60 分钟以原生 PBL 权重加入 CEDS 和火源逐格质量；对流层采用 2013 年 7 月固定 OH、GC14 归档甲烷及非甲烷 VOC 生成 CO，并随气温、密度计算 CO+OH 损耗。平流层使用 GMI 7 月气候态。化学采用指数损耗和步末显式生成量，反向算子使用一致的损耗导数。初始化取 v2015-09 MERRA-2 tropchem 重启（原始时标 2005-07-01）中编号 4 的 CO，保留全部格点原值，重新编号为单一示踪物。没有 2023 年 7 月前的专门 spinup。全球每格、每层、每个小时的 CO 质量组成原生伴随目标，除以小时数和全球面积换算成平均柱。</p>
+<p>整月基线正向和反向的实测壁钟为 16.2–16.5 分钟。有火分支的两次扰动在同一节点并行，每个模式进程 4 个 OpenMP 线程。逐次 SSH 运行 ID、节点、实际耗时和终点重启 SHA-256 在结果表中。<a href="tables/runs.csv">逐次正式运行及验收</a></p>
+<p>作者原始压缩包、构建后的二进制和所有模型源码差异分别留有 SHA-256。合并补丁已对作者源码重新应用，逐文件核对一致。早期试跑发现并修正了关闭旧人为排放时的季节初始化和 tagged-CO 检查点头编号。运行目录保留输入、日志、终点重启、逐格诊断和梯度。单独归档保留相对作者源码的完整补丁及原生月场。在线附件提供本实验新增的源码文件、补丁和各自的校验值。<a href="tables/model-source-patch.json">下载 tagged-CO 源码改动（JSON）</a> · <a href="tables/source-manifest.json">源码及补丁 SHA-256</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a> · <a href="https://www.globalfiredata.org/">GFED 数据源</a> · <a href="https://www.pnnl.gov/projects/ceds">CEDS 数据源</a></p>
+</article></main></body></html>

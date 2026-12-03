@@ -19,7 +19,7 @@
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Simulation report</p><article><h1>火排放加倍会怎样改变地球辐射收支？CMIP6 AerChemMIP 与 EAM ne4</h1>
 <p>在工业化前背景上把规定火源排放加倍，六个 ESGF 模式的全球平均有效辐射强迫（ERF）为 <strong>−0.237 W/m²</strong>。模式间样本标准差为 0.234 W/m²，范围为 −0.450 至 +0.196 W/m²。六个模式中 5 个出现净冷却。UKESM1-0-LL 给出正值，其短波贡献为 +0.338、长波为 −0.142 W/m²。</p>
-<p><strong>EAM ne4 正在积分。</strong> 截至北京时间 2026-12-03 12:09，已核验两支共同的前 17 个月，至模式月 0002-05。下文给出同期通量和逐月验收数据，30 年气候平均将在终点归档后计算。</p>
+<p><strong>EAM ne4 正在积分。</strong> 截至北京时间 2026-12-03 19:07，已核验两支共同的前 120 个月，至模式月 0010-12。下文给出同期通量和逐月验收数据，30 年气候平均将在终点归档后计算。</p>
 <p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip%2Feam-ne4">EAM 案例与运行通知</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip%2Fesgf-2xfire">六个 ESGF 参考案例</a> · <a href="https://gmd.copernicus.org/articles/10/585/2017/">CMIP6 实验协议</a></p>
 <h2>实验和数据</h2>
 <p>CMIP6 AerChemMIP 的 Tier 3 试验 <code>piClim-2xfire</code> 成对使用 <code>piClim-control</code>。两支固定工业化前海温、海冰和背景强迫，扰动支把火源 NOₓ、CO、挥发性有机物、黑碳、有机气溶胶等规定排放加倍。这里估计的是火源排放从 1 倍到 2 倍时大气和陆面的快速辐射响应。要估算历史火排放演变的影响，CMIP7 AerChemMIP2 另设计了固定历史海温的 <code>histSST − histSST-piFire</code>，以及含海洋反馈的 <code>historical − hist-piFire</code>。<a href="https://wcrp-cmip.github.io/CMIP6_CVs/docs/CMIP6_experiment_id.html">CMIP6 实验词表</a> · <a href="https://gmd.copernicus.org/articles/19/3477/2026/">AerChemMIP2 协议表 2、6</a></p>
@@ -461,24 +461,24 @@
 <td>piClim-control</td>
 <td>comput14</td>
 <td>running</td>
-<td>0</td>
+<td>1</td>
 <td><code>bc9da87a7c904750a31d5dc63ff0d35e</code></td>
 </tr>
 <tr>
 <td>piClim-2xfire</td>
 <td>comput15</td>
 <td>running</td>
-<td>0</td>
+<td>1</td>
 <td><code>1adb76bab7e54b2d910f30e50692a435</code></td>
 </tr>
 </tbody>
 </table>
 <p>对生效排放流的 12 个月原始变量逐一回读，17 份输入文件的火部门场均为基准的两倍，其余变量保持逐值相等。火源 CO 年量由 297.57 增至 595.13 Tg CO/年，NO 由 13.08 增至 26.17 Tg NO/年。高架源包括 BC、颗粒有机物、硫、粒子数和 SOA 前体。地表源包括 CO、NO 和多种 VOC。ISOP 与 ISOP_VBS 共用文件，质量核算只计一次。</p>
-<p>从 0001-01 至 0002-05 已配对 <strong>17 个月</strong>。月边界、日历、网格及面积逐一核验。全时段最大逐格差为 SST 0 K、海冰覆盖率 0、入射短波 0 W/m²。两支的 SOLIN − FSUTOA 与独立存档 FSNTOA 最大逐格偏差为 0.0008 W/m²。海洋文件 <code>sst_ice_CMIP6_DECK_E3SM_1x1_1850_clim_c20190125.nc</code> 的 SHA-256 随表提供。<a href="tables/eam_inventory.csv">输入文件与部门倍数</a> · <a href="tables/eam_boundary.csv">海洋边界和 namelist 核验</a> · <a href="tables/eam_monthly_validation.csv">逐月净通量与排放</a> · <a href="tables/eam_runs.csv">运行与重启凭据</a></p>
-<p>另取 FireEarth 第五章已完成的 F1850 ne4 对照归档，与本次新跑对照按月逐格比较。在共同的 17 个月，10 项中的 10 项数值及缺测掩膜完全相同。核验覆盖入射与反射短波、向外长波、模式顶通量、海温、海冰、近地面气温、云量和气溶胶光学厚度。两次运行共用配置和初态，这一对照检验的是可重复性。<a href="tables/eam_control_reproduction.csv">独立运行的逐字段复核</a></p>
+<p>从 0001-01 至 0010-12 已配对 <strong>120 个月</strong>。月边界、日历、网格及面积逐一核验。全时段最大逐格差为 SST 0 K、海冰覆盖率 0、入射短波 0 W/m²。两支的 SOLIN − FSUTOA 与独立存档 FSNTOA 最大逐格偏差为 0.0009 W/m²。海洋文件 <code>sst_ice_CMIP6_DECK_E3SM_1x1_1850_clim_c20190125.nc</code> 的 SHA-256 随表提供。<a href="tables/eam_inventory.csv">输入文件与部门倍数</a> · <a href="tables/eam_boundary.csv">海洋边界和 namelist 核验</a> · <a href="tables/eam_monthly_validation.csv">逐月净通量与排放</a> · <a href="tables/eam_runs.csv">运行与重启凭据</a></p>
+<p>另取 FireEarth 第五章已完成的 F1850 ne4 对照归档，与本次新跑对照按月逐格比较。在共同的 120 个月，10 项中的 10 项数值及缺测掩膜完全相同。核验覆盖入射与反射短波、向外长波、模式顶通量、海温、海冰、近地面气温、云量和气溶胶光学厚度。两次运行共用配置和初态，这一对照检验的是可重复性。<a href="tables/eam_control_reproduction.csv">独立运行的逐字段复核</a></p>
 <p><img src="figures/eam-history.png" alt="EAM 与六模式相同累计时段的全球净通量差、EAM 地表排放增量" loading="lazy" /></p>
 <p>图 11　左图的每个横坐标都使用相同起算月数，各自按日历加权。灰带为六个公开模式的范围。右图给出从实际运行输出积分的 CO、NO 全球地表通量增量，横轴注明每个点对应月或年。</p>
-<p>同一时段改用 EAM 模式顶诊断 FSNTOA − FLNT，所得两支净通量差与 TOA 诊断相差 −0.0001 W/m²。与 ESGF 横向比较统一使用向外长波 FLUT。</p>
+<p>同一时段改用 EAM 模式顶诊断 FSNTOA − FLNT，所得两支净通量差与 TOA 诊断相差 −0.0004 W/m²。与 ESGF 横向比较统一使用向外长波 FLUT。</p>
 <p>把七套输出分别对齐到自身的第 1 个完整模拟年，可直接检查初期响应。以下均为全球面积平均的倍增支减对照支。光学厚度按各支每月有值格点的面积加权，六个公开模式中有五个同时发布同成员光学数据。</p>
 <table>
 <thead>
@@ -546,21 +546,21 @@
 <td>CO</td>
 <td>297.565</td>
 <td>306.519</td>
-<td>306.520</td>
+<td>306.519</td>
 <td>+3.01%</td>
-<td>+0.0009</td>
+<td>+0.0002</td>
 </tr>
 <tr>
 <td>NO</td>
 <td>13.085</td>
 <td>14.268</td>
-<td>14.269</td>
+<td>14.268</td>
 <td>+9.05%</td>
-<td>+0.0001</td>
+<td>0.0000</td>
 </tr>
 </tbody>
 </table>
-<p>对齐各支头 17 个模拟月，EAM 的净通量差为 −0.144 W/m²。同期六个 ESGF 模式介于 −0.524 和 +0.288 W/m²。该数字包含特定起始季节与内部天气变率，此处用于检查积分和差值方向。上文的 30 年跨模式统计只含已经完成的 ESGF 配对。</p>
+<p>对齐各支头 120 个模拟月，EAM 的净通量差为 −0.486 W/m²。同期六个 ESGF 模式介于 −0.444 和 +0.137 W/m²。该数字包含特定起始季节与内部天气变率，此处用于检查积分和差值方向。上文的 30 年跨模式统计只含已经完成的 ESGF 配对。</p>
 <p>另用 4 个模式独立发布的模式顶净通量 rtmt 差值复算。与三项 TOA 通量重构值相比，全球绝对偏差最大的是 MIROC6，仅 1.81e-06 W/m²。</p>
-<p>报告数据截至北京时间 2026-12-03 12:09。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip">AerChemMIP Gallery</a></p>
+<p>报告数据截至北京时间 2026-12-03 19:07。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip">AerChemMIP Gallery</a></p>
 </article></main></body></html>

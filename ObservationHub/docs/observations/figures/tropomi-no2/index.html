@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从卫星过境到东亚 NO₂ 格点 · ObservationHub</title><meta name="description" content="沿八个过境日查看 TROPOMI 的实际观测足迹，再比较两个冬季东亚格点样本的柱浓度。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">卫星遥感 · 2019–2020</p>
+<h1 id="report-title">从卫星过境到东亚 NO₂ 格点</h1><p class="lead">八个日期的 6,000 个 TROPOMI L2 检索像元中，各过境日 NO₂ 对流层柱浓度的中位数在 3.82–6.58 µmol/m² 之间。轨迹图说明，每次卫星观测的是不同地带，日期之间同时改变了采样地点。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#footprints">八个过境日实际看到了哪里</a><a href="#columns">轨道中位数与东亚冬季格点样本</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="footprints"><h2>八个过境日实际看到了哪里</h2>
+<p>从 2019 年的日期目录等距选取八天，在每个目录选一条轨道。通过质量筛选后，每天保留最多 750 个像元。图中再从这些有限坐标记录中等距取 450 个，用颜色标记日期。条带外的空白代表这里没有入图观测。</p>
+<p>同一天附近像元的地理位置相似，样本数增加不一定带来同等数量的独立空间信息。用这些点推断固定区域的季节变化，首先需要相同的空间范围和足够的过境覆盖。</p>
+<figure><a href="footprints.png"><img src="footprints.png" loading="lazy" alt="八个过境日实际看到了哪里"></a>
+<figcaption>图 1　圆点位于像元中心，图例为月–日。颜色区分日期，CSV 为每个入图点另外保留了原始柱浓度（mol/m²）。</figcaption></figure>
+<p class="figure-data"><a href="footprints.csv" download>下载图 1 数值（CSV）</a> · <a href="footprints.png">查看原尺寸</a></p>
+</section><section class="chapter" id="columns"><h2>轨道中位数与东亚冬季格点样本</h2>
+<p>东亚课程归档含 0.5° 格点。分别取 2019 和 2020 年 1–2 月的 15 与 15 个日期。先逐日算有效格点中位数，再对日期等权取中位数，分别得到 10.98、10.80 µmol/m²。</p>
+<p>左图取单条轨道，右图取东亚固定区域内当日有值的格点。两种样本的地理范围、掩膜、权重均不同。要检验某一年的排放变化，应先在相同日期与格点配对，再考虑气象和检索条件。</p>
+<figure><a href="daily-columns.png"><img src="daily-columns.png" loading="lazy" alt="轨道中位数与东亚冬季格点样本"></a>
+<figcaption>图 2　纵轴统一为 µmol/m²，源数据 mol/m² 乘以 10⁶。左图各点分别代表一个过境日，右图每隔四层选取一个日格点场。</figcaption></figure>
+<p class="figure-data"><a href="daily-columns.csv" download>下载图 2 数值（CSV）</a> · <a href="daily-columns.png">查看原尺寸</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">东亚格点年份</th><th scope="col">入选日期</th><th scope="col">有效格点日</th><th scope="col">日中位数的中位数（µmol/m²）</th></tr></thead><tbody><tr><td>2019</td><td>15</td><td>8,283</td><td>10.98</td></tr><tr><td>2020</td><td>15</td><td>8,365</td><td>10.80</td></tr></tbody></table></div></section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>L2 从缩减版 PRODUCT 条带每隔 11 条扫描线、7 个跨轨像元读取，保留 QA ≥ 0.75 且坐标和数值有效的记录，并在合格像元内等距取样。保留源文件中的负检索值，截断会改变低值端分布。</p><p>东亚范围为 10–60°N、70–150°E，沿原格点按固定步长抽样。两种资料均为对流层垂直柱总量，与地面浓度配对需另行处理垂直代表性和卫星过境时刻。</p>
+<div class="links"><a href="https://www.tropomi.eu/data-products/nitrogen-dioxide">Sentinel-5P / TROPOMI NO₂ 产品说明</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a><a href="../../index.html?view=analysis&amp;profile=tropomi_no2_l2">TROPOMI L2 · 逐变量图表</a><a href="../../index.html?view=analysis&amp;profile=tropomi_no2_east_asia">TROPOMI coursework · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>过火面积的格点尺度与全球月总量 · ObservationHub</title><meta name="description" content="用 GFED5 历史格点解释零中位数与局地大火如何共存，再读 FireEarth 归档保留的全球月面积。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">火与陆地 · 1997–2026</p>
+<h1 id="report-title">过火面积的格点尺度与全球月总量</h1><p class="lead">GFED5 原格点抽样的 12 个月份中，每个月的格点过火面积中位数均为零。同一批样本中，最大格点月值达到 330.1 km²。单格中位数、局地高值和全球月总量回答的是三个不同的问题。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#cells">中位数为零的月份也有大面积过火格点</a><a href="#global">完整月份的全球过火面积</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="cells"><h2>中位数为零的月份也有大面积过火格点</h2>
+<p>在 2001、2010 和 2020 年各取 1、4、7、10 月，每个月有 640 个按固定步长入选的格点。中位数为零意味着至少一半入选格点当月记录的过火面积为零。为了看到分布的另一端，图中改画每个格点集合内的最大值。</p>
+<p>这些格点月里最高的值出现在 2001-07。由于仅取了部分网格、月份和年份，图中数值可用来定位值得细查的样本，估计整年火季及全球峰值则需要完整月场。</p>
+<figure><a href="cell-area.png"><img src="cell-area.png" loading="lazy" alt="中位数为零的月份也有大面积过火格点"></a>
+<figcaption>图 1　每格数字为对应年份与月份中入选格点的最大过火面积（km²/格/月）。CSV 同列出格点数、最小值与中位数。</figcaption></figure>
+<p class="figure-data"><a href="cell-area.csv" download>下载图 1 数值（CSV）</a> · <a href="cell-area.png">查看原尺寸</a></p>
+</section><section class="chapter" id="global"><h2>完整月份的全球过火面积</h2>
+<p>FireEarth 输入归档另外保存了一条原产品的全球月面积汇总。354 个有效完整月的中位数为 63.42 Mha，范围为 29.49–126.42 Mha。Mha 为百万公顷，1 Mha 等于 10,000 km²。</p>
+<p>这里直接使用归档中的全球总量。图中的柱高表示相应面积区间内有多少个月。要判断哪些月份贡献了年际变化，还需保留每条记录的年月和完整性。</p>
+<figure><a href="global-months.png"><img src="global-months.png" loading="lazy" alt="完整月份的全球过火面积"></a>
+<figcaption>图 2　每个完整月贡献一次计数。统计取自全部有效月的直方图。Gallery 时间图为控制展示长度只抽取了部分日期。</figcaption></figure>
+<p class="figure-data"><a href="global-months.csv" download>下载图 2 数值（CSV）</a> · <a href="global-months.png">查看原尺寸</a></p>
+</section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>历史格点取 GFED5.0 月 BA 文件的 Total 字段，保留 0.25° 原格点中心及源掩膜。零值按实值参与统计。</p><p>1997–2026 年的 FireEarth 文件包含原产品全球汇总 official_global_ba_mha 和重网格后的 2° × 2.5° 模式输入。第二幅图使用前者，排除不完整月份。发布论文介绍历史重建，后续月份的具体版本以本地归档说明为准。</p>
+<div class="links"><a href="https://essd.copernicus.org/articles/15/5227/2023/">GFED5 历史过火面积与方法</a><a href="https://www.globalfiredata.org/data.html">GFED 发布档案</a><a href="../../index.html?view=analysis&amp;profile=gfed5_burned_area">GFED5 · 逐变量图表</a><a href="../../index.html?view=analysis&amp;profile=gfed5_fireearth">GFED5 FireEarth · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

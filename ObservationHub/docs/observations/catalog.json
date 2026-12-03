@@ -35,7 +35,11 @@
         "region": "China",
         "years": "2014–2025"
       },
-      "reference_state": "From 1 September 2018 (Beijing time), GB 3095–2012 uses 298.15 K and 101.325 kPa for gaseous pollutants and the temperature and pressure during monitoring for particles. Before that date, the standard used 273 K and 101.325 kPa for all pollutants."
+      "reference_state": "From 1 September 2018 (Beijing time), GB 3095–2012 uses 298.15 K and 101.325 kPa for gaseous pollutants and the temperature and pressure during monitoring for particles. Before that date, the standard used 273 K and 101.325 kPa for all pollutants.",
+      "figure_report": {
+        "label": "中国国控站的臭氧与细颗粒物",
+        "page": "figures/cnemc-2023/index.html"
+      }
     },
     {
       "id": "beijing_air_quality",
@@ -158,6 +162,10 @@
         ],
         "region": "China",
         "years": "2014–2023"
+      },
+      "figure_report": {
+        "label": "中国地面气温与风速的日内变化",
+        "page": "figures/isd-china/index.html"
       }
     },
     {
@@ -183,6 +191,10 @@
           "NO₃⁻"
         ],
         "region": "Multi-region"
+      },
+      "figure_report": {
+        "label": "降水中的铵态氮与硝态氮",
+        "page": "figures/wet-nitrogen/index.html"
       }
     },
     {
@@ -474,6 +486,10 @@
         ],
         "region": "Global",
         "years": "2022–2026"
+      },
+      "figure_report": {
+        "label": "从海表温度分析场到模式边界",
+        "page": "figures/cobe-sst2/index.html"
       }
     },
     {
@@ -494,6 +510,10 @@
         ],
         "region": "Global",
         "years": "1850–2025"
+      },
+      "figure_report": {
+        "label": "从海表温度分析场到模式边界",
+        "page": "figures/cobe-sst2/index.html"
       }
     },
     {
@@ -517,6 +537,10 @@
           "Burned area"
         ],
         "region": "Global"
+      },
+      "figure_report": {
+        "label": "过火面积的格点尺度与全球月总量",
+        "page": "figures/gfed5-area/index.html"
       }
     },
     {
@@ -542,6 +566,10 @@
         ],
         "region": "Global",
         "years": "1997–2026"
+      },
+      "figure_report": {
+        "label": "过火面积的格点尺度与全球月总量",
+        "page": "figures/gfed5-area/index.html"
       }
     },
     {
@@ -755,6 +783,10 @@
         ],
         "region": "East Asia",
         "years": "2019–2020"
+      },
+      "figure_report": {
+        "label": "从卫星过境到东亚 NO₂ 格点",
+        "page": "figures/tropomi-no2/index.html"
       }
     },
     {
@@ -794,6 +826,10 @@
         ],
         "region": "Global",
         "years": "2018–2026"
+      },
+      "figure_report": {
+        "label": "从卫星过境到东亚 NO₂ 格点",
+        "page": "figures/tropomi-no2/index.html"
       }
     },
     {
@@ -1494,6 +1530,10 @@
         ],
         "region": "Global",
         "years": "1979–2024"
+      },
+      "figure_report": {
+        "label": "三种温室气体的全球浓度增长",
+        "page": "figures/global-ghg/index.html"
       }
     },
     {
@@ -1885,6 +1925,100 @@
       "url": "https://liang-jiarui.github.io/MachineLearningHub/docs/gallery/",
       "name": "MachineLearningHub",
       "site_path": "MachineLearningHub/docs/gallery/"
+    }
+  ],
+  "reports": [
+    {
+      "page": "figures/cnemc-2023/index.html",
+      "cover": "figures/cnemc-2023/noon.png",
+      "title": "中国国控站的臭氧与细颗粒物",
+      "topic": "空气质量",
+      "period": "2023",
+      "summary": "从全年站点小时读数的中位数和高值尾部，读到北京 1001A 站的午间季节变化与全国单时次分布。",
+      "datasets": [
+        "cnemc_china"
+      ]
+    },
+    {
+      "page": "figures/isd-china/index.html",
+      "cover": "figures/isd-china/network.png",
+      "title": "中国地面气温与风速的日内变化",
+      "topic": "地面气象",
+      "period": "2023",
+      "summary": "对照北京站的逐小时观测、逐月定时样本和同一时次的全国站点，辨认三种时间尺度。",
+      "datasets": [
+        "noaa_isd_lite_china"
+      ]
+    },
+    {
+      "page": "figures/global-ghg/index.html",
+      "cover": "figures/global-ghg/annual.png",
+      "title": "三种温室气体的全球浓度增长",
+      "topic": "温室气体",
+      "period": "1979–2024",
+      "summary": "以 1979 年为共同基准读出 CO₂、CH₄ 和 N₂O 的相对增幅，再用原始单位比较各时段的增长速度。",
+      "datasets": [
+        "noaa_gml_global_mole_fractions"
+      ]
+    },
+    {
+      "page": "figures/noaa-flask/index.html",
+      "cover": "figures/noaa-flask/methane-figure1.png",
+      "title": "瓶采样站的甲烷季节振幅",
+      "topic": "温室气体",
+      "period": "1984–2020 · 论文复现",
+      "label": "Methane seasonal amplitude (Liu et al., 2025, Fig. 1) and NOAA station figures",
+      "summary": "用论文图表数据和 NOAA 独立瓶采样对照不同纬度站点的振幅变化，并查看三种气体的长期站点记录。英文报告。",
+      "datasets": [
+        "noaa_gml_surface_flask"
+      ]
+    },
+    {
+      "page": "figures/wet-nitrogen/index.html",
+      "cover": "figures/wet-nitrogen/ntn-months.png",
+      "title": "降水中的铵态氮与硝态氮",
+      "topic": "氮沉降",
+      "period": "2015、2020",
+      "summary": "把月中位数与有效样本数放在一起读，并将三个监测网络的离子浓度换算到统一的氮质量单位。",
+      "datasets": [
+        "ndep"
+      ]
+    },
+    {
+      "page": "figures/tropomi-no2/index.html",
+      "cover": "figures/tropomi-no2/footprints.png",
+      "title": "从卫星过境到东亚 NO₂ 格点",
+      "topic": "卫星遥感",
+      "period": "2019–2020",
+      "summary": "沿八个过境日查看 TROPOMI 的实际观测足迹，再比较两个冬季东亚格点样本的柱浓度。",
+      "datasets": [
+        "tropomi_no2_l2",
+        "tropomi_no2_east_asia"
+      ]
+    },
+    {
+      "page": "figures/cobe-sst2/index.html",
+      "cover": "figures/cobe-sst2/january.png",
+      "title": "从海表温度分析场到模式边界",
+      "topic": "海洋",
+      "period": "2024",
+      "summary": "在同一色标下查看 COBE-SST2 与 CESM 边界文件，解释网格、掩膜和抽样怎样影响四个月份的比较。",
+      "datasets": [
+        "cobe_sst2_jma",
+        "cobe_sst2_amip"
+      ]
+    },
+    {
+      "page": "figures/gfed5-area/index.html",
+      "cover": "figures/gfed5-area/cell-area.png",
+      "title": "过火面积的格点尺度与全球月总量",
+      "topic": "火与陆地",
+      "period": "1997–2026",
+      "summary": "用 GFED5 历史格点解释零中位数与局地大火如何共存，再读 FireEarth 归档保留的全球月面积。",
+      "datasets": [
+        "gfed5_burned_area",
+        "gfed5_fireearth"
+      ]
     }
   ]
 }

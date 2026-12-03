@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国地面气温与风速的日内变化 · ObservationHub</title><meta name="description" content="对照北京站的逐小时观测、逐月定时样本和同一时次的全国站点，辨认三种时间尺度。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">地面气象 · 2023</p>
+<h1 id="report-title">中国地面气温与风速的日内变化</h1><p class="lead">在 2023 年 7 月 15 日这个 UTC 日，北京首都国际机场站记录到的气温在 21–34 °C 之间，全天温差 13 °C。把同站日变化和全国同一时刻的站点图并排阅读，可以分辨时间差异和空间差异。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#day">北京站一天内的升温、降温与风速</a><a href="#network">同一时次有多少站点可比较</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="day"><h2>北京站一天内的升温、降温与风速</h2>
+<p>最高气温最早出现在 05:00 UTC，最低气温最早出现在 22:00 UTC。北京时间比 UTC 快 8 小时，靠近横轴右端的读数已落在北京日历的次日清晨。两条曲线分别保留温度和风速的单位。</p>
+<p>下表补充同站每月 15 日北京时间正午的单次读数。相同钟点便于比较年内冷热差异，但一次寒潮或热天也足以改变该月的点位。</p>
+<figure><a href="beijing.png"><img src="beijing.png" loading="lazy" alt="北京站一天内的升温、降温与风速"></a>
+<figcaption>图 1　ISD-Lite 站 545110-99999 的有效小时记录。横轴为 UTC，CSV 同时提供北京时间。</figcaption></figure>
+<p class="figure-data"><a href="beijing.csv" download>下载图 1 数值（CSV）</a> · <a href="beijing.png">查看原尺寸</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">每月 15 日</th><th scope="col">正午气温（°C）</th><th scope="col">正午风速（m/s）</th></tr></thead><tbody><tr><td>2023-01</td><td>-3</td><td>8</td></tr><tr><td>2023-02</td><td>2</td><td>3</td></tr><tr><td>2023-03</td><td>9</td><td>7</td></tr><tr><td>2023-04</td><td>20</td><td>2</td></tr><tr><td>2023-05</td><td>27</td><td>2</td></tr><tr><td>2023-06</td><td>33</td><td>2</td></tr><tr><td>2023-07</td><td>33</td><td>5</td></tr><tr><td>2023-08</td><td>32</td><td>2</td></tr><tr><td>2023-09</td><td>28</td><td>2</td></tr><tr><td>2023-10</td><td>23</td><td>5</td></tr><tr><td>2023-11</td><td>7</td><td>1</td></tr><tr><td>2023-12</td><td>-5</td><td>9</td></tr></tbody></table></div></section><section class="chapter" id="network"><h2>同一时次有多少站点可比较</h2>
+<p>气温图的北京时间为 07-15 11:00，共 391 条有坐标记录。风速图对应 07-15 11:00，共 391 条。稠密区域中多个站点可能重叠，空白区域表示该次绘图样本没有站点。</p>
+<p>如果把当天不同时次的全网有效读数合并，气温中位数为 26.8 °C，风速为 2 m/s。站点上报频次有差别，因此这个值描述的是站点小时样本。</p>
+<figure><a href="network.png"><img src="network.png" loading="lazy" alt="同一时次有多少站点可比较"></a>
+<figcaption>图 2　颜色为单次读数，两幅图各按本变量有效带坐标记录最多的时次选点。海岸线仅用于地理定位。</figcaption></figure>
+<p class="figure-data"><a href="network.csv" download>下载图 2 数值（CSV）</a> · <a href="network.png">查看原尺寸</a></p>
+</section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>NOAA/NCEI ISD-Lite 中国区域归档按 UTC 解码，应用原始尺度因子并过滤缺测码。站点位置取归档历史元数据中该编号的最近记录。</p><p>日变化取一个站的一个 UTC 日，年内对照取每月 15 日 04 UTC，地图只取一个时次。要估计区域气候平均值，还需规定完整率、时间聚合和空间权重。</p>
+<div class="links"><a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA/NCEI 地面观测资料</a><a href="https://www.ncei.noaa.gov/pub/data/noaa/isd-lite/isd-lite-format.pdf">ISD-Lite 字段和缺测定义</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a><a href="../../index.html?view=analysis&amp;profile=noaa-china-surface-weather">NOAA ISD-Lite · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

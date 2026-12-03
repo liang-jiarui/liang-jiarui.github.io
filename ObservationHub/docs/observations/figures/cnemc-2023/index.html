@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国国控站的臭氧与细颗粒物 · ObservationHub</title><meta name="description" content="从全年站点小时读数的中位数和高值尾部，读到北京 1001A 站的午间季节变化与全国单时次分布。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">空气质量 · 2023</p>
+<h1 id="report-title">中国国控站的臭氧与细颗粒物</h1><p class="lead">2023 年国控站有效小时读数中，O₃ 的中位数为 61 µg/m³，PM₂.₅ 为 24 µg/m³。只看北京万寿西宫站，6 月午间 O₃ 中位数达 140 µg/m³，同月午间 PM₂.₅ 为 17 µg/m³。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#network">全国站点的小时浓度怎样分布</a><a href="#season">北京同一站点的午间季节变化</a><a href="#locations">7 月 15 日的站点空间分布</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="network"><h2>全国站点的小时浓度怎样分布</h2>
+<p>把全国各站的有效小时读数合并，每个站点小时各占一次。记录较完整的站点在这个分布里权重更高。</p>
+<p>O₃ 的第 95 百分位约为中位数的 2.4 倍，PM₂.₅ 约为 3.9 倍。用各自的典型浓度作参照，细颗粒物的高值尾部更长。极端小时值需要回到具体站点和时次核实。</p>
+<figure><a href="distribution.png"><img src="distribution.png" loading="lazy" alt="全国站点的小时浓度怎样分布"></a>
+<figcaption>图 1　每根柱表示落入该区间的读数占比。O₃ 的横轴等距，PM₂.₅ 的横轴按对数分箱。虚线与点线分别标记中位数和第 95 百分位。</figcaption></figure>
+<p class="figure-data"><a href="distribution.csv" download>下载图 1 数值（CSV）</a> · <a href="distribution.png">查看原尺寸</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">污染物</th><th scope="col">有效站点小时</th><th scope="col">中位数</th><th scope="col">第 95 百分位</th><th scope="col">实测范围</th></tr></thead><tbody><tr><td>O₃</td><td>14,381,425</td><td>61 µg/m³</td><td>147 µg/m³</td><td>1 – 693 µg/m³</td></tr><tr><td>PM₂.₅</td><td>14,366,145</td><td>24 µg/m³</td><td>93 µg/m³</td><td>1 – 2755 µg/m³</td></tr></tbody></table></div></section><section class="chapter" id="season"><h2>北京同一站点的午间季节变化</h2>
+<p>只取 1001A 站北京时间 12 时的读数。O₃ 在 6 月、7 月的月中位数分别为 140、139 µg/m³，12 月为 34 µg/m³。PM₂.₅ 在 3 月达到 49 µg/m³，7 月为 15 µg/m³。</p>
+<p>固定站点和钟点减少了站网组成、日内采样时刻的影响。图中每个月的代表值只描述午间。评估日均颗粒物或臭氧日最大八小时均值需要另行聚合小时记录。</p>
+<figure><a href="noon.png"><img src="noon.png" loading="lazy" alt="北京同一站点的午间季节变化"></a>
+<figcaption>图 2　各点为当月有效午间读数的中位数。全年 O₃ 有 359 个有效午间，PM₂.₅ 有 355 个。CSV 列出逐月样本数。</figcaption></figure>
+<p class="figure-data"><a href="noon.csv" download>下载图 2 数值（CSV）</a> · <a href="noon.png">查看原尺寸</a></p>
+</section><section class="chapter" id="locations"><h2>7 月 15 日的站点空间分布</h2>
+<p>同一天内，O₃ 在北京时间 20:00 的带坐标记录最多，PM₂.₅ 对应 07:00。两幅图各自选择本站网覆盖最全的时次。可以沿每幅图的色标比较相邻站点。研究两种污染物是否同步升高，需要另取相同站点和小时配对。</p>
+<figure><a href="stations.png"><img src="stations.png" loading="lazy" alt="7 月 15 日的站点空间分布"></a>
+<figcaption>图 3　每个点表示一个有坐标的站点小时，颜色为该站读数。标题时间为北京时间，两图分别使用各自的实测范围。</figcaption></figure>
+<p class="figure-data"><a href="stations.csv" download>下载图 3 数值（CSV）</a> · <a href="stations.png">查看原尺寸</a></p>
+</section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>输入为 CNEMC 在 Quotsoft 归档中的 365 个 2023 年日文件。保留有限、非负的原始小时浓度，剔除缺测，坐标采用 2022 年站点表。</p><p>全年分位数按读数计算，未作站点等权、面积或人口加权。图中的时间和全国分布不提供城市年均暴露量或达标天数。</p>
+<div class="links"><a href="https://quotsoft.net/air/">CNEMC 小时数据与历版站点表</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a><a href="../../index.html?view=analysis&amp;profile=cnemc-2023">CNEMC hourly · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

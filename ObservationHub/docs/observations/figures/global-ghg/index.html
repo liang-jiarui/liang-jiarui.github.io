@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三种温室气体的全球浓度增长 · ObservationHub</title><meta name="description" content="以 1979 年为共同基准读出 CO₂、CH₄ 和 N₂O 的相对增幅，再用原始单位比较各时段的增长速度。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">温室气体 · 1979–2024</p>
+<h1 id="report-title">三种温室气体的全球浓度增长</h1><p class="lead">从 1979 到 2024 年，全球地表 CO₂ 年均干空气摩尔分数由 336.9 增至 422.8 ppm。相对各自起点，CO₂、CH₄ 和 N₂O 分别增加 25.5%、22.3% 和 12.3%。三种气体的增速在不同时段并不同步。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#levels">用共同基年比较三种气体</a><a href="#growth">甲烷的增长何时放慢、何时加快</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="levels"><h2>用共同基年比较三种气体</h2>
+<p>每条线都用本气体的 1979 年值作分母。曲线到达 120 表示较基年增加 20%。这种画法让 ppm 和 ppb 的相对增幅可以放在同一坐标中，原始浓度及绝对增量列在下表。</p>
+<p>三条线的起点相同，末端的垂直距离反映累积百分比变化的差异。将浓度换成辐射强迫还需要独立的物理关系。</p>
+<figure><a href="annual.png"><img src="annual.png" loading="lazy" alt="用共同基年比较三种气体"></a>
+<figcaption>图 1　NOAA AGGI 配套归档表的全球年均值，每年每种气体一个估计。CSV 给出原始摩尔分数及基年指数。</figcaption></figure>
+<p class="figure-data"><a href="annual.csv" download>下载图 1 数值（CSV）</a> · <a href="annual.png">查看原尺寸</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">气体</th><th scope="col">单位</th><th scope="col">1979</th><th scope="col">2024</th><th scope="col">净增加</th><th scope="col">相对增加</th></tr></thead><tbody><tr><td>CO₂</td><td>ppm</td><td>336.9</td><td>422.8</td><td>+85.9</td><td>25.5%</td></tr><tr><td>CH₄</td><td>ppb</td><td>1,577.6</td><td>1,929.6</td><td>+352.0</td><td>22.3%</td></tr><tr><td>N₂O</td><td>ppb</td><td>300.9</td><td>337.8</td><td>+36.9</td><td>12.3%</td></tr></tbody></table></div></section><section class="chapter" id="growth"><h2>甲烷的增长何时放慢、何时加快</h2>
+<p>CH₄ 在 1979–1989 年平均每年增加 12.69 ppb，1999–2009 年降至 2.12 ppb，2019–2024 年为 12.62 ppb。早期和后期的增长之间夹着一段明显较慢的时期。</p>
+<p>末段 CO₂ 和 N₂O 的年均增量分别为 2.54 ppm 和 1.18 ppb。柱高只在同一气体的面板内比较。最后一个窗口只有五年，对端点年份的波动更敏感。</p>
+<figure><a href="growth.png"><img src="growth.png" loading="lazy" alt="甲烷的增长何时放慢、何时加快"></a>
+<figcaption>图 2　用区间两个端点的浓度差除以相隔年数。前四段各 10 年，最后一段 5 年。各面板保留本气体的单位与纵轴。</figcaption></figure>
+<p class="figure-data"><a href="growth.csv" download>下载图 2 数值（CSV）</a> · <a href="growth.png">查看原尺寸</a></p>
+</section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>资料取自 FaIR 复现项目保存的 NOAA AGGI 年度摩尔分数表，报告固定分析 1979–2024 年的 46 个年值。全球估计综合观测和历史记录，单站月均与瓶采样应在对应站点档案中分析。</p><p>分段斜率是端点平均变化率。年值能刻画大气浓度的变化，区分排放、汇和大气输送的贡献还需通量资料与输送分析。</p>
+<div class="links"><a href="https://gml.noaa.gov/aggi/aggi.html">NOAA 全球温室气体指数与方法</a><a href="../noaa-flask/index.html">NOAA 瓶采样站季节振幅专题</a><a href="../../index.html?view=analysis&amp;profile=noaa-global-greenhouse-gases">NOAA annual GHGs · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

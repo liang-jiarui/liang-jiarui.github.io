@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>降水中的铵态氮与硝态氮 · ObservationHub</title><meta name="description" content="把月中位数与有效样本数放在一起读，并将三个监测网络的离子浓度换算到统一的氮质量单位。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">氮沉降 · 2015、2020</p>
+<h1 id="report-title">降水中的铵态氮与硝态氮</h1><p class="lead">NTN 降水样本中，NH₄⁺ 和 NO₃⁻ 的离子质量浓度中位数分别为 0.232 和 0.558 mg/L。折算成氮元素后，对应 0.180 和 0.126 mg N/L。以离子质量或以氮质量比较，两者的高低次序会改变。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#sampling">月中位数要和当月样本数一起读</a><a href="#units">把三个网络换算到相同的氮质量单位</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="sampling"><h2>月中位数要和当月样本数一起读</h2>
+<p>NTN 的 2015 年 4 月有 164 条铵离子站点月记录，2020 年 4 月的抽样只保留了 2 条。两个月在图上各有一个点，代表的空间样本量却相差很大。</p>
+<p>上排给出各月入选站点记录的中位数，下排给出同一批记录的计数。跨年比较某个峰值时，应先检查这个月保留了哪些站点、是否可以在共同站点上复算。</p>
+<figure><a href="ntn-months.png"><img src="ntn-months.png" loading="lazy" alt="月中位数要和当月样本数一起读"></a>
+<figcaption>图 1　两个年份各自成图。上排为 mg 离子/L，下排为样本中的有效站点月数，同一离子在两排颜色、符号一致。</figcaption></figure>
+<p class="figure-data"><a href="ntn-months.csv" download>下载图 1 数值（CSV）</a> · <a href="ntn-months.png">查看原尺寸</a></p>
+</section><section class="chapter" id="units"><h2>把三个网络换算到相同的氮质量单位</h2>
+<p>每个铵根或硝酸根离子都含一个氮原子。NTN 和 CAPMoN 报告离子质量，分别乘以 14.007/18.039 和 14.007/62.005。EMEP 快照已按氮元素质量计，可直接使用。表中同时保留原始中位数以便核对。</p>
+<p>浓度与沉降量还隔着降水量这一步。另一本 NTN 月沉降工作簿中，入选的 2,141 个站点月的铵态氮沉降量中位数为 0.02562 kg N/ha。用浓度估算该月沉降量时，需要同期降水深度和一致的采样时段。</p>
+<figure><a href="nitrogen-basis.png"><img src="nitrogen-basis.png" loading="lazy" alt="把三个网络换算到相同的氮质量单位"></a>
+<figcaption>图 2　柱高为各网络入选记录中位数换算后的 mg N/L。各网络的采样时长和站点分布不同。</figcaption></figure>
+<p class="figure-data"><a href="nitrogen-basis.csv" download>下载图 2 数值（CSV）</a> · <a href="nitrogen-basis.png">查看原尺寸</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">网络</th><th scope="col">离子</th><th scope="col">入选记录</th><th scope="col">源浓度中位数</th><th scope="col">折算值（mg N/L）</th></tr></thead><tbody><tr><td>NTN</td><td>NH₄⁺</td><td>3,000</td><td>0.232 mg ion/L</td><td>0.180</td></tr><tr><td>CAPMoN</td><td>NH₄⁺</td><td>3,000</td><td>0.153 mg ion/L</td><td>0.119</td></tr><tr><td>EMEP</td><td>NH₄⁺</td><td>524</td><td>0.42699 mg N/L</td><td>0.427</td></tr><tr><td>NTN</td><td>NO₃⁻</td><td>3,000</td><td>0.558 mg ion/L</td><td>0.126</td></tr><tr><td>CAPMoN</td><td>NO₃⁻</td><td>3,000</td><td>0.59 mg ion/L</td><td>0.133</td></tr><tr><td>EMEP</td><td>NO₃⁻</td><td>487</td><td>0.35 mg N/L</td><td>0.350</td></tr></tbody></table></div></section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>浓度使用 NTN 的完整月记录、加拿大 CAPMoN 的降水样本和 EMEP/EBAS 的 Level 2 样本。从 2015 与 2020 年的归档文件中筛去缺测和负值。每个网络的每种离子按日期、站点排序，等距保留最多 3,000 条。EMEP 保留标志为零的合格记录。单位换算使用公开快照保存的中位数精度。</p><p>这些记录对应不同站点与时段。统一化学计量只解决单位问题。网络差异可能来自采样设计、天气和地理组成，跨区域或长期变化需要共同站点、完整率和降水量约束。月沉降量另取处理工作表的前 3,000 行再筛选。</p><p>EMEP 数据由 NILU 的 EBAS 按 CC BY 4.0 提供，本报告对公开快照作了汇总。逐文件 DOI 列在该变量的绘图方法中。</p>
+<div class="links"><a href="https://nadp.slh.wisc.edu/networks/national-trends-network/">NADP / NTN</a><a href="https://open.canada.ca/data/en/dataset/9974e51f-2616-42bf-8b40-ed12de91a304">加拿大 CAPMoN</a><a href="https://ebas.nilu.no/data-access/">EMEP / EBAS</a><a href="../../index.html?view=analysis&amp;profile=ndep&amp;variable=emep-nh4-concentration">EMEP 样本出处与 DOI</a><a href="../../index.html?view=analysis&amp;profile=ndep">Wet deposition · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

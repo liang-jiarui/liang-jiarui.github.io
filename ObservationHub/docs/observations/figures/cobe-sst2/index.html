@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从海表温度分析场到模式边界 · ObservationHub</title><meta name="description" content="在同一色标下查看 COBE-SST2 与 CESM 边界文件，解释网格、掩膜和抽样怎样影响四个月份的比较。">
+<link rel="stylesheet" href="../reports.css"></head><body>
+<header class="masthead"><a class="brand" href="../../index.html"><span aria-hidden="true">◒</span> ObservationHub</a>
+<nav aria-label="站点导航"><a href="../index.html">全部报告</a><a href="../../index.html">数据目录</a></nav></header>
+<main class="reading"><header class="reading-intro"><p class="meta">海洋 · 2024</p>
+<h1 id="report-title">从海表温度分析场到模式边界</h1><p class="lead">2024 年 1 月，JMA 海表温度分析场的抽样格点中位数为 13.70 °C，CESM 边界文件为 8.82 °C。到 7 月，两组中位数分别为 14.05 和 13.20 °C。读这些差值时，需要先看两组格点落在哪里。</p></header>
+<nav class="toc" aria-label="本篇目录"><strong>本篇目录</strong><a href="#maps">一月海温在两套网格上的分布</a><a href="#months">四个月份中位数的差异有多大</a><a href="#methods">方法与数据来源</a></nav>
+<article aria-labelledby="report-title">
+<section class="chapter" id="maps"><h2>一月海温在两套网格上的分布</h2>
+<p>左图来自 JMA 的 1° 分析网格，右图来自 CESM 的 1.9° × 2.5° 海温边界网格。两个面板使用相同的温标，低纬暖水和高纬冷水可直接按颜色辨认。</p>
+<p>地图使用原始格点中心。JMA 排除 GRIB 缺测值，模式边界场可能包含填补后的格点。点的疏密与位置差异同时反映网格间距、抽样步长和掩膜。</p>
+<figure><a href="january.png"><img src="january.png" loading="lazy" alt="一月海温在两套网格上的分布"></a>
+<figcaption>图 1　两图都取 2024 年 1 月月场。各自沿记录顺序等距展示最多 450 个有坐标的值。源文件月时间标签分别落在 15 日和 16 日。</figcaption></figure>
+<p class="figure-data"><a href="january.csv" download>下载图 1 数值（CSV）</a> · <a href="january.png">查看原尺寸</a></p>
+</section><section class="chapter" id="months"><h2>四个月份中位数的差异有多大</h2>
+<p>样本中 JMA 与 CESM 中位数的差值在 1 月为 4.88 °C，7 月缩小至 0.85 °C。图上的竖线表示从最冷到最暖的入选格点，点的位置给出中位数。较接近的中位数可以伴随明显不同的空间分布。</p>
+<p>每个有效格点在这里权重相同。要计算面积加权的全球海温或逐格偏差，应先统一海洋掩膜、配对月份、重映射到共同网格，并按网格面积加权。</p>
+<figure><a href="four-months.png"><img src="four-months.png" loading="lazy" alt="四个月份中位数的差异有多大"></a>
+<figcaption>图 2　1、4、7、10 月分别统计，每组的竖线是样本格点的取值范围。绘图表列出每个月场的源日期、有效格点数和极值。</figcaption></figure>
+<p class="figure-data"><a href="four-months.csv" download>下载图 2 数值（CSV）</a> · <a href="four-months.png">查看原尺寸</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">月</th><th scope="col">JMA 有效格点</th><th scope="col">JMA 中位数（°C）</th><th scope="col">CESM 有效格点</th><th scope="col">CESM 中位数（°C）</th></tr></thead><tbody><tr><td>1</td><td>697</td><td>13.70</td><td>580</td><td>8.82</td></tr><tr><td>4</td><td>697</td><td>13.37</td><td>580</td><td>10.07</td></tr><tr><td>7</td><td>697</td><td>14.05</td><td>580</td><td>13.20</td></tr><tr><td>10</td><td>697</td><td>13.73</td><td>580</td><td>11.18</td></tr></tbody></table></div></section>
+<section class="chapter" id="methods"><h2>方法与数据来源</h2><p>JMA 选取水温字段，在经纬两个方向每隔八个原网格索引取样。CESM 读取时间订正前的 SST_cpl_prediddle 字段，经纬两个方向每隔五个索引取样。仅汇总有限值。</p><p>JMA 产品为观测衍生的海温分析场，CESM 文件承担模式海表边界强迫。这里只比较四个月的归档截面，估计长期趋势和模式模拟误差需要其他资料。</p>
+<div class="links"><a href="https://www.data.jma.go.jp/tcc/tcc/products/elnino/cobesst2_doc.html">日本气象厅 COBE-SST2 分析说明</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a><a href="../../index.html?view=analysis&amp;profile=cobe_sst2_jma">COBE-SST2 · 逐变量图表</a><a href="../../index.html?view=analysis&amp;profile=cobe_sst2_amip">COBE-SST2 AMIP · 逐变量图表</a><a href="../../analysis.json" download>完整绘图快照（JSON）</a></div></section></article></main></body></html>

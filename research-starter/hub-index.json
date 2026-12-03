@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:51:55Z",
+  "updated_at": "2026-12-03T03:41:02Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -23052,6 +23052,50 @@
       "description": "按 CMIP6 预工业条件续跑 10000 模拟年，固定强迫参考年为 1849，诊断沉积物风化。 归档末态供随后浓度驱动实验和预工业漂移积分使用。"
     },
     {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_pm25_7d_20100101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · 日本人口加权 PM₂.₅ 连续七日正向与伴随",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_pm25_7d_20100101",
+      "keywords": [
+        "2010-01-01T00:00:00Z",
+        "2010-01-08T00:00:00Z",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_pm25_7d_20100101",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "Tang FullChem · 日本 PM₂.₅ 对陆地人为 BCPI",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "japan_pm25_7d_20100101",
+        "nawaz_2026_air_pollution_inequality",
+        "sensitivity",
+        "全球 2° × 2.5°，47 层",
+        "日本受体积分时长对照"
+      ],
+      "description": "沿用一日案例的历史气象、排放、初值和日本受体，以连续 168 小时检验窗口长度对 PM₂.₅ 和陆地人为亲水性黑碳灵敏度的影响。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp_bcpi_1d_7d_2030_2050",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · 五组 SSP 的一日与七日日本 BCPI 响应",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_ssp_bcpi_1d_7d_2030_2050",
+      "keywords": [
+        "0.5° 排放守恒汇总到 2° × 2.5°",
+        "2030",
+        "2050",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp_bcpi_1d_7d_2030_2050",
+        "AIM‑SSP/RCP × Tang 日本 BCPI 伴随",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "analysis",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "japan_ssp_bcpi_1d_7d_2030_2050",
+        "nawaz_2026_air_pollution_inequality",
+        "日本受体积分时长对照"
+      ],
+      "description": "对同一批 2030、2040、2050 年 AIM 排放差分别应用一日和七日灵敏度，检验窗口改变后的日本干 PM₂.₅ 响应。"
+    },
+    {
       "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/smoke_pm25_japan_20100101",
       "hub": "EMH",
       "type": "Simulation",
@@ -23226,6 +23270,28 @@
         "全球 2°×2.5°，47 层"
       ],
       "description": "以卫星 PM₂.₅ 校正的人口加权暴露为目标函数，对 BC、OC、NH₃、NOₓ 和 SO₂ 的格点排放求一阶灵敏度。论文报告约 2,000 组正向与伴随配对窗口。"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/audit_aim_emissions_2030_2050",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · AIM 排放核验与表 1 的 24 个 NOₓ 对照",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Faudit_aim_emissions_2030_2050",
+      "keywords": [
+        "2030",
+        "2050",
+        "@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/audit_aim_emissions_2030_2050",
+        "AIM‑SSP/RCP Ver2018 排放积分",
+        "Nawaz & Henze 2026 · 气候行动与跨境 PM₂.₅",
+        "SSP 原始排放核验",
+        "analysis",
+        "audit_aim_emissions_2030_2050",
+        "gcadj",
+        "gcadj_v35_nawaz_2026",
+        "nawaz_2026_air_pollution_inequality",
+        "原生 0.5° × 0.5°"
+      ],
+      "description": "按原始 NetCDF 坐标、格点面积及九个人为部门核算排放，核对 Dataverse 校验值。对全部 24 个表 1 情景另检验等面积求和能否还原其一位小数的数值。"
     },
     {
       "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/forward_geos5_2010",
@@ -37992,6 +38058,36 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_pm25_7d_20100101",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · 日本人口加权 PM₂.₅ 连续七日正向与伴随",
+      "description": "沿用一日案例的历史气象、排放、初值和日本受体，以连续 168 小时检验窗口长度对 PM₂.₅ 和陆地人为亲水性黑碳灵敏度的影响。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_pm25_7d_20100101",
+      "date": "2026-12-03T03:41:02Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp_bcpi_1d_7d_2030_2050",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · 五组 SSP 的一日与七日日本 BCPI 响应",
+      "description": "对同一批 2030、2040、2050 年 AIM 排放差分别应用一日和七日灵敏度，检验窗口改变后的日本干 PM₂.₅ 响应。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_ssp_bcpi_1d_7d_2030_2050",
+      "date": "2026-12-03T03:41:02Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_v35_nawaz_2026/audit_aim_emissions_2030_2050",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · AIM 排放核验与表 1 的 24 个 NOₓ 对照",
+      "description": "按原始 NetCDF 坐标、格点面积及九个人为部门核算排放，核对 Dataverse 校验值。对全部 24 个表 1 情景另检验等面积求和能否还原其一位小数的数值。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Faudit_aim_emissions_2030_2050",
+      "date": "2026-12-03T03:41:02Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed4",
       "hub": "EMH",
       "type": "Simulation",
@@ -38209,36 +38305,6 @@
       "description": "工业化前背景下的人为臭氧前体扰动。化学模块采用 2021 年 CH₄，辐射传输采用 1850 年 CH₄。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip7_aerchemmip2_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-O3",
       "date": "2026-12-02T11:50:29Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/ssp1_26_bcpi_2030_2050",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Nawaz 2026 smoke · SSP1-26 的日本 BCPI 响应",
-      "description": "使用论文引用的 AIM‑SSP/RCP 排放与 2010 年日本的 24 小时 BCPI 梯度，投影 2030、2040、2050 年相对同年 SSP3-Baseline 的日本近地层 PM₂.₅ 响应，并核对原始全球 NOₓ 排放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fssp1_26_bcpi_2030_2050",
-      "date": "2026-12-02T11:46:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/ssp1_45_bcpi_2030_2050",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Nawaz 2026 smoke · SSP1-45 的日本 BCPI 响应",
-      "description": "使用论文引用的 AIM‑SSP/RCP 排放与 2010 年日本的 24 小时 BCPI 梯度，投影 2030、2040、2050 年相对同年 SSP3-Baseline 的日本近地层 PM₂.₅ 响应，并核对原始全球 NOₓ 排放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fssp1_45_bcpi_2030_2050",
-      "date": "2026-12-02T11:46:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/ssp3_26_bcpi_2030_2050",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Nawaz 2026 smoke · SSP3-26 的日本 BCPI 响应",
-      "description": "使用论文引用的 AIM‑SSP/RCP 排放与 2010 年日本的 24 小时 BCPI 梯度，投影 2030、2040、2050 年相对同年 SSP3-Baseline 的日本近地层 PM₂.₅ 响应，并核对原始全球 NOₓ 排放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fssp3_26_bcpi_2030_2050",
-      "date": "2026-12-02T11:46:46Z",
       "change": "added"
     },
     {

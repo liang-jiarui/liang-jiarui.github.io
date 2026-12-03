@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FireEarth · 2023 年火灾辐射分解与历史／SSP 输出 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>2023 年 ALL − NoFIRE 臭氧与气溶胶辐射分解</h1>
+<p>截至 2026 年 12 月 3 日，FireEarth 和 EarthModelHub 的归档中有 <strong>6 组</strong> 2023 年完整配对可以分解大气顶辐射，<strong>5 组</strong>也能分解地面辐射。主案例 CESM FCSD-HCO 的全球年均大气顶 O₃ 净效应为 <strong>+0.034 W m⁻²</strong>，气溶胶光学直接效应为 <strong>+0.046 W m⁻²</strong>，关闭气溶胶光学后的云辐射差为 <strong>−0.310 W m⁻²</strong>，原生净通量差为 <strong>−0.254 W m⁻²</strong>。</p>
+<p>历史档案中，CESM 的四组早期时间片和 E3SM 的多组历史输出已具备分解所需字段。FireEarth 的四条 SSP 大气方案尚缺可用于辐射归因的成对输出。另有 CESM-GC 的 <code>BSSP126</code> 单成员保存了 2015 年的标准辐射通量。<a href="tables/case-inventory.csv">逐案例与输出流清单</a></p>
+<h2>2023 年全球年均结果</h2>
+<p>单位为 W m⁻²。全部结果取 ALL 减 NoFIRE，净通量以向下为正。O₃ 和气溶胶直接效应列均为全天空，另列气溶胶的晴空值。云辐射差采用关闭气溶胶光学的诊断调用。年均覆盖 2023 年 1–12 月，起转月 2022 年 12 月不计入。各月按原生格点面积加权，全年按 NetCDF 时间边界给出的月长加权。<a href="tables/monthly-radiation.csv">月值</a> · <a href="tables/annual-radiation.csv">年值</a> · <a href="tables/sources-2023.csv">配对案例与输出流</a></p>
+<h3>大气顶</h3>
+<table>
+<thead>
+<tr>
+<th>配对</th>
+<th style="text-align:right">O₃ 短波</th>
+<th style="text-align:right">O₃ 长波</th>
+<th style="text-align:right">O₃ 净值</th>
+<th style="text-align:right">气溶胶直接</th>
+<th style="text-align:right">晴空气溶胶直接</th>
+<th style="text-align:right">云辐射差</th>
+<th style="text-align:right">原生净通量差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CESM FCSD-HCO</strong></td>
+<td style="text-align:right">+0.020</td>
+<td style="text-align:right">+0.014</td>
+<td style="text-align:right"><strong>+0.034</strong></td>
+<td style="text-align:right"><strong>+0.046</strong></td>
+<td style="text-align:right">−0.091</td>
+<td style="text-align:right"><strong>−0.310</strong></td>
+<td style="text-align:right"><strong>−0.254</strong></td>
+</tr>
+<tr>
+<td>CESM FCHIST</td>
+<td style="text-align:right">+0.051</td>
+<td style="text-align:right">+0.052</td>
+<td style="text-align:right">+0.103</td>
+<td style="text-align:right">+0.239</td>
+<td style="text-align:right">+0.040</td>
+<td style="text-align:right">−1.166</td>
+<td style="text-align:right">−0.831</td>
+</tr>
+<tr>
+<td>CESM FCHIST-HCO</td>
+<td style="text-align:right">+0.043</td>
+<td style="text-align:right">+0.005</td>
+<td style="text-align:right">+0.048</td>
+<td style="text-align:right">+0.233</td>
+<td style="text-align:right">+0.061</td>
+<td style="text-align:right">−1.091</td>
+<td style="text-align:right">−1.095</td>
+</tr>
+<tr>
+<td>NorESM FCHIST</td>
+<td style="text-align:right">+0.058</td>
+<td style="text-align:right">+0.009</td>
+<td style="text-align:right">+0.068</td>
+<td style="text-align:right">+0.198</td>
+<td style="text-align:right">−0.046</td>
+<td style="text-align:right">−1.325</td>
+<td style="text-align:right">−0.931</td>
+</tr>
+<tr>
+<td>E3SM ne16 CMIP7</td>
+<td style="text-align:right">+0.063</td>
+<td style="text-align:right">+0.007</td>
+<td style="text-align:right">+0.070</td>
+<td style="text-align:right">−0.256</td>
+<td style="text-align:right">−0.866</td>
+<td style="text-align:right">−0.305</td>
+<td style="text-align:right">−0.470</td>
+</tr>
+<tr>
+<td>E3SM ne30 CMIP7</td>
+<td style="text-align:right">+0.054</td>
+<td style="text-align:right">+0.004</td>
+<td style="text-align:right">+0.058</td>
+<td style="text-align:right">−0.213</td>
+<td style="text-align:right">−0.884</td>
+<td style="text-align:right">−0.844</td>
+<td style="text-align:right">−1.099</td>
+</tr>
+<tr>
+<td>E3SM ne4 GFED5</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">−1.126</td>
+</tr>
+</tbody>
+</table>
+<p>六组诊断配对的 O₃ 年均净效应均为正（+0.034 至 +0.103），关闭气溶胶光学后的云辐射差均为负（−1.325 至 −0.305）。气溶胶全天空直接效应在两组 E3SM CMIP7 中为负，在三组 CESM 和一组 NorESM 中为正。主案例的气溶胶晴空效应为 −0.091 W m⁻²，其中短波 −0.092 W m⁻²。7 月主案例云辐射差降至 −1.123 W m⁻²，同时 O₃ 净效应达到全年最高值 +0.068 W m⁻²。</p>
+<p><img src="figures/monthly-toa.png" alt="2023 年四项大气顶辐射诊断的全球逐月差值" loading="lazy" /></p>
+<p>图中各面板使用独立纵轴。E3SM ne4 GFED5 归档提供标准通量，该系列只出现在原生净通量面板。它在 2023 年的大气顶晴空净通量差为 −1.121 W m⁻²。E3SM ne4 CMIP7 是另一对运行，2023 年已经归档的分支为 NoFIRE，ALL 尚在积分。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/reports/library/gfed5-eam-ne4-1997-2026/report.html">GFED5 长期对照报告</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=xu_2026_fire_2023">Xu 2023 案例状态</a></p>
+<h3>地面</h3>
+<table>
+<thead>
+<tr>
+<th>配对</th>
+<th style="text-align:right">O₃ 短波</th>
+<th style="text-align:right">O₃ 长波</th>
+<th style="text-align:right">O₃ 净值</th>
+<th style="text-align:right">气溶胶直接</th>
+<th style="text-align:right">云辐射差</th>
+<th style="text-align:right">原生净通量差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CESM FCHIST</td>
+<td style="text-align:right">+0.018</td>
+<td style="text-align:right">+0.024</td>
+<td style="text-align:right">+0.043</td>
+<td style="text-align:right">−0.270</td>
+<td style="text-align:right">−1.025</td>
+<td style="text-align:right">−1.374</td>
+</tr>
+<tr>
+<td>CESM FCHIST-HCO</td>
+<td style="text-align:right">+0.025</td>
+<td style="text-align:right">+0.024</td>
+<td style="text-align:right">+0.049</td>
+<td style="text-align:right">−0.270</td>
+<td style="text-align:right">−1.037</td>
+<td style="text-align:right">−1.302</td>
+</tr>
+<tr>
+<td>NorESM FCHIST</td>
+<td style="text-align:right">+0.045</td>
+<td style="text-align:right">+0.035</td>
+<td style="text-align:right">+0.080</td>
+<td style="text-align:right">−0.541</td>
+<td style="text-align:right">−1.187</td>
+<td style="text-align:right">−1.932</td>
+</tr>
+<tr>
+<td>E3SM ne16 CMIP7</td>
+<td style="text-align:right">+0.057</td>
+<td style="text-align:right">+0.044</td>
+<td style="text-align:right">+0.101</td>
+<td style="text-align:right">−1.539</td>
+<td style="text-align:right">−0.387</td>
+<td style="text-align:right">−1.999</td>
+</tr>
+<tr>
+<td>E3SM ne30 CMIP7</td>
+<td style="text-align:right">+0.071</td>
+<td style="text-align:right">+0.030</td>
+<td style="text-align:right">+0.101</td>
+<td style="text-align:right">−1.511</td>
+<td style="text-align:right">−0.794</td>
+<td style="text-align:right">−2.000</td>
+</tr>
+<tr>
+<td>E3SM ne4 GFED5</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">−2.850</td>
+</tr>
+</tbody>
+</table>
+<p>CESM FCSD-HCO 的 2023 年两组归档均缺少地面净短波与净长波及相应调用。其余五组的气溶胶直接效应以负的地面短波为主。</p>
+<h2>计算与核对</h2>
+<ul>
+<li>大气顶沿用 <code>FSNTOA − FLNT</code>，地面用 <code>FSNS − FLNS</code>。用相应晴空变量计算晴空净通量。所有参与年均的辐射场均为有限值，同一配对的经纬坐标、面积和月时间界完全一致。</li>
+<li>2023 年六组归档的有效 namelist 中，<code>d1</code> 与 <code>rad_climate</code> 的物种表一致，<code>d2</code> 把 O₃ 置零，<code>d3</code> 省去全部 MAM 气溶胶光学模态。每组先算同一模式状态下的 <code>d1 − d2</code>（O₃）和 <code>d1 − d3</code>（气溶胶光学），随后将两条分支相减。短波取原方向，长波通量项取反。<a href="https://docs.cesm.ucar.edu/models/cam/user-guide/5.3/ch05.html">CAM RRTMG 诊断说明</a></li>
+<li>云辐射差取 <code>Δ(全天空净通量_d3 − 晴空净通量_d3)</code>。大气顶逐月差值与 <code>Δ(SWCF_d3 + LWCF_d3)</code> 相差小于 0.000001 W m⁻²。各分支 <code>d1</code> 与原生通量的全球月均差最大约 0.015 W m⁻²。主案例的原生净通量扣除三个诊断项后余差为 −0.024 W m⁻²。余差包含其余晴空响应、分支背景差异和 <code>d1</code> 与原生通量的小差值。<a href="https://acp.copernicus.org/articles/13/9971/2013/">Ghan 的气溶胶光学与云辐射诊断</a></li>
+<li>用月等权口径回算之前已有的五组 2023 年结果，四项大气顶净量与前次汇总的最大差异为 0.00051 W m⁻²。采用实际月长后，五组年值相对前次汇总的最大变化为 0.0057 W m⁻²。</li>
+</ul>
+<p>主案例的两组使用同一套 MERRA-2 松弛设置，HEMCO 中 GFED4 月火源分别打开和关闭。CESM FCHIST-HCO 也使用 GFED4 的 HEMCO 开关，气象自由演变。CESM、NorESM 的原生 FCHIST 和 E3SM CMIP7 有各自的去火输入表，部分 CMIP7 地面含火清单保留。各组值对应各自的排放改动与大气状态。同一诊断调用固定单条分支的气象与云，跨分支差值仍随背景状态变化。O₃ 置零诊断涉及全柱，纯 O₃ 扰动归因需要在同一大气背景中交换两条分支的 O₃ 场。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=xu_2026_fire_2023">2023 实验配置与去火口径</a></p>
+<p>Xu 等的 E3SM GFED5 预印本给出 1997–2022 年大气顶 O₃ 短波 +0.02 ± 0.01、长波 +0.03 ± 0.02、净效应 +0.05 ± 0.04 W m⁻²。主案例的短波与该中心值接近，长波和净效应较小。预印本的大气顶气溶胶间接效应约 −0.4 ± 0.3 W m⁻²，原生净效应 −0.35 W m⁻²，量级与主案例相近。预印本的 ± 表示年际标准差。这里的云辐射差可与其诊断比较，单年自由积分的云、温湿度和环流差异仍参与结果。<a href="https://doi.org/10.5194/egusphere-2026-4288">Xu 等 2026 预印本 §3.2、图 12–13</a></p>
+<h2>历史案例的可用输出</h2>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>实际覆盖与状态</th>
+<th>可用辐射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CESM FCSD-HCO 1860、1900、1950 时间片</td>
+<td>1860、1900、1950 的 <code>20260625</code> 配对，以及 1900 的 <code>20260704</code> 配对，各有 2000 年 1–12 月。案例名中的年份是强迫年份</td>
+<td>大气顶 O₃ 用 <code>d1 − d5</code>，气溶胶用 <code>d1 − d8</code>，关闭气溶胶光学的云辐射用 <code>d8</code>。地面有标准通量</td>
+</tr>
+<tr>
+<td>E3SM ne4 <code>paper_replicate_F20TR_ne4_RF_*_20260928</code></td>
+<td>两条分支各归档 203 个月，1999-01 至 2015-11。Slurm 261392／261394 均失败，1999–2014 为完整年</td>
+<td>大气顶和地面标准通量及 <code>d1/d2/d3</code></td>
+</tr>
+<tr>
+<td>E3SM ne4 CMIP7 <code>paper_Xu2026_F20TR_ne4_RF_*_1996to2023_20260930</code></td>
+<td>NoFIRE 已归档 1996-01 至 2023-12 的 336 个月和 2024-01-01 终点重启。盘点时 ALL 仍在 SSH 积分，运行目录连续覆盖 1996-01 至 2017-09</td>
+<td>共同历史期间可做大气顶与地面分解。2023 年只有 NoFIRE 数据</td>
+</tr>
+<tr>
+<td>E3SM ne30 CMIP7 2022 松弛配对</td>
+<td>两条分支均完成 2022 年 12 个月</td>
+<td>大气顶和地面标准通量及 <code>d1/d2/d3</code></td>
+</tr>
+<tr>
+<td>E3SM ne4 GFED5 正式段与续跑</td>
+<td>1997–2025 年每条分支 348 个月。2026 年续跑另有每条 12 个月，12 月用代理输入</td>
+<td>大气顶和地面全天空、晴空标准通量</td>
+</tr>
+<tr>
+<td>E3SM <code>F20TR_ne4</code> 与 <code>F20TR_ne4_noFIRE</code></td>
+<td>两条分支各保存 2010 年 12 个月</td>
+<td>大气顶和地面标准通量</td>
+</tr>
+<tr>
+<td>CESM FCSD-HCO 2019 <code>REP_*_RF_O3_PM_20260601</code></td>
+<td>ALL 和 <code>NoAnthNr</code> 各有 2018-12 至 2019-12 的 13 个月</td>
+<td>大气顶和地面标准通量。这组关闭人为活性氮源</td>
+</tr>
+<tr>
+<td>CESM-GC <code>BHIST_f09_g17</code>、<code>BHISTcmip6</code>、<code>FHIST</code>、<code>FCfireHIST</code></td>
+<td>前两例保存 1850 年 1–2 月，<code>FHIST</code> 保存 1979 年，<code>FCfireHIST</code> 保存 1995-01 至 2014-02</td>
+<td>各案例的大气顶和地面标准通量</td>
+</tr>
+</tbody>
+</table>
+<p>FireEarth 的 <code>e1_atm_all_1850_2023</code> 与 <code>e2_atm_nofire_1850_2023</code> 各汇集 468 个 <code>cam.h1a</code> 文件。每条分支各有 12 个文件保存辐射通量，内部案例名和时间边界对应上表 <code>20260704</code> 的 1900 强迫时间片。文件名标作 1900，模式气象时间是 2000。其余文件以化学和沉降为主，归档中有重复的模式时间，不能直接拼成时间序列。</p>
+<p>1850 时间片、<code>20260704</code> 批次中除 1900 外的时间片、已归档的 GFED5 月火源 2000 年配对，均缺标准净辐射通量。CESM 2020 年有火／无火对照也缺辐射字段。另有单分支试跑保存 2019 年 12 月的 ALL 大气顶诊断，以及 <code>test_FCSD_HCO_RF</code> 的 2020 年 1 月 1–2 日标准通量。CMIP7 DECK <code>historical</code>、AerChemMIP2 的 <code>histSST</code>／<code>histSST-piFire</code>／<code>hist-piFire</code> 尚无本地大气辐射输出。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fchapter-4">FireEarth 历史案例</a> · <a href="tables/case-inventory.csv">逐输出流变量与月数</a></p>
+<h2>SSP 案例的可用输出</h2>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>核对结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CESM-GC <code>BSSP126</code></td>
+<td><code>cam.h0</code> 保存 2015 年 1–12 月全天空和晴空的大气顶、地面标准净通量，可分析单成员背景辐射。缺成对去火分支及 O₃／气溶胶诊断调用</td>
+</tr>
+<tr>
+<td>FireEarth 旧 <code>e41_atm_FCSD_HCO_ALL_SSP126_2030_20260901</code></td>
+<td>Slurm 244958 完成，归档有 2000 年气象下的 12 张大气月均和 2001-01-01 终点重启，强迫标签为 SSP126 2030。<code>cam.h1a</code> 缺辐射通量</td>
+</tr>
+<tr>
+<td>FireEarth SSP126 2030 的 MLHEMCO 五天短测</td>
+<td>作业 258651 失败、258670 取消，缺可用辐射历史场</td>
+</tr>
+<tr>
+<td>FireEarth SSP126／245／370／585 计划矩阵</td>
+<td>2030–2100 每十年一组，共 32 组 ALL／NoFIRE 注册配对。当前矩阵中缺可用的大气辐射归档。另有 CESM／ELM 的 SSP 陆面输出，可用于陆面分析</td>
+</tr>
+<tr>
+<td>EAM ne4 CMIP6 <code>historical</code>、<code>ssp245</code>、<code>ssp370</code>、<code>ssp585</code></td>
+<td>四例已构建，缺本地大气历史资料</td>
+</tr>
+<tr>
+<td>EAM ne4 CMIP7 <code>scen7-l</code>、<code>scen7-m</code>、<code>scen7-h</code></td>
+<td>配置已登记，缺本地大气历史资料</td>
+</tr>
+</tbody>
+</table>
+<p>盘点范围包括 FireEarth 历史及 SSP 大气案例、与之相关的 EMH 火源对照和 EAM ne4 CMIP 案例，以及 CESM-GC 现有历史和情景归档。时间以历史文件的边界为准。逐流清单列出可读文件数、实际时段、时间缺口、有效辐射字段数和归档可辨认的终点重启。CMIP 文献和 ESGF 参考资料仍可从各自 Gallery 入口查看。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=cmip6_scenariomip_ne4">CMIP6 EAM ne4 情景案例</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=cmip7_scenariomip_ne4">CMIP7 EAM ne4 情景案例</a></p>
+<h2>数据与复算</h2>
+<ul>
+<li><a href="tables/monthly-radiation.csv">2023 年逐月、分波段辐射诊断</a> · <a href="tables/annual-radiation.csv">按月长加权的年表</a></li>
+<li><a href="tables/sources-2023.csv">2023 年配对来源</a> · <a href="tables/case-inventory.csv">历史和 SSP 的逐案例输出清单</a></li>
+</ul>
+<p>年表和月表均提供 ALL、NoFIRE 和差值。<code>cloud_clean</code> 为无气溶胶光学的云辐射，<code>cloud</code> 为标准全天空减晴空，<code>control_check</code> 为原生通量减 <code>d1</code>，<code>residual</code> 为原生通量扣除 O₃、气溶胶光学和 <code>cloud_clean</code> 后的量。借助仓库的 <code>scripts/papers/analyze_fire_radiation_2023.py</code> 可从归档月文件复算并重画图。</p>
+</article></main></body></html>

@@ -425,6 +425,9 @@
 <p>四个比较情景的 NOₓ 排序与论文表 1 一致，按九部门重算的绝对量低 5.42–15.70 Tg。另对 SSP1-45、SSP3-26 加入三类生物质燃烧，2040 年结果分别为 58.67 和 70.50 Tg，与表 1 的 52.3 和 61.9 Tg 仍有差异。表中保留原始计算与发表值。日本列的单位是单日浓度响应，论文跨境份额和健康收益用作者公开数据另做对照。 <a href="tables/ssp_2030_2050.csv">五组 SSP 的完整三年数据</a></p>
 <p><img src="figures/ssp_comparison.png" alt="日本 24 小时干 PM₂.₅、AIM 未来排放、BCPI 投影及图 S6 的非洲跨境份额" loading="lazy" /></p>
 <p>图表复算明细可下载。 <a href="tables/fig2_regions.csv">Fig. 2 区域合计及跨境份额</a> · <a href="tables/fig3_countries.csv">Fig. 3 国家跨境份额</a> · <a href="tables/fig5_pairs.csv">Fig. 5 双向交换</a> · <a href="tables/fig_s6_timeseries.csv">Fig. S6 三年读数和 2040 对照</a></p>
+<h2>SSP 排放清单和格点面积核验</h2>
+<p>原生 AIM 文件用 <code>time, lon, lat</code> 存储每个部门的质量通量，单位为 kg m⁻² s⁻¹。按日期读取 2030、2040 和 2050 年的记录，将九个人为部门逐格相加。全球物理总量由各格通量乘以该纬带的球面格点面积再求和，年化取 365 天。日本投影也使用球面面积，并检验重网格前后的排放质量守恒。 <a href="https://doi.org/10.1038/sdata.2018.210">Fujimori 等的数据论文</a> · <a href="https://doi.org/10.7910/DVN/4NVGWA">原始 NetCDF 与校验值</a></p>
+<p>对原先四个情景，用统一的 3,000 km² 代入每个 0.5° 格点，得到的 2040 年 NOₓ 依次为 31.815、52.318、61.871 和 102.061 Tg，按一位小数恰好对应表 1 的 31.8、52.3、61.9 和 102.1。这个试算只改变面积，采用相同的情景文件、部门、年份和年化秒数。全球 259,200 格各取 3,000 km² 会得到约 7.78 亿 km²，球面网格覆盖面积约为 5.10 亿 km²。作者生成表格的具体实现仍需其处理代码确认。 <a href="https://www.nature.com/articles/s41467-026-68827-0#Tab1">论文表 1</a></p>
 <h2>Gallery 登记与复现范围</h2>
 <p>Gallery 登记了 <strong>29 条论文参考案例</strong>及 <strong>8 条通过验收的运行案例</strong>。8 条运行包括 2 小时和 24 小时 GC-adjoint 短测、5 条三年排放投影及 1 条论文图表复算。完整复跑仍需作者使用的 v35 源码修订、运行配置、正向初值以及 168 个受体国的原始灵敏度场。论文的数据可用性说明指出，原始灵敏度可向通讯作者索取。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">数据与代码可用性</a></p>
 <p>论文的一阶投影沿用 2010 年的化学与输送条件，模式配置省略人为逸散扬尘及二次有机气溶胶。一阶灵敏度无法描述二次无机气溶胶的高阶响应。表 1 的上下界来自 GBD 相对风险、人口和基础疾病死亡率的健康估计范围，未来排放与人口和疾病率投影的附加不确定性未纳入。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12909814/">论文 Uncertainty analysis</a></p>

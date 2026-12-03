@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildfire Research Ideas · Literature Review · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Literature review</p><article><h1>Wildfire Research Ideas</h1>
+<p>Literature review · 3 December 2026</p>
+<p>This review covers the 13 research ideas in EarthModelHub. It draws on primary studies and model documentation published between 2007 and 2026. Each section summarizes the evidence, identifies the question EMH can address, and proposes a first test. <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/?project=ideas">Open Projects → Ideas</a></p>
+<h2>Where to start</h2>
+<table>
+<thead>
+<tr>
+<th>First experiment</th>
+<th>Reusable result</th>
+<th>What to check before expanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replay an Indochina smoke event with CAM-Chem and WRF–CAMx</td>
+<td>Paired fire and no-fire ozone fields for the Greater Bay Area</td>
+<td>Check when and where the plume reached the region using CO, plume height, and surface ozone.</td>
+</tr>
+<tr>
+<td>Replay Australia’s 2019–2020 fire season with a soluble iron perturbation</td>
+<td>A deposition field and a MARBL response for a case with ocean observations</td>
+<td>Check iron delivery, the timing of the bloom, and whether floats support the satellite signal.</td>
+</tr>
+<tr>
+<td>Drive CLM5 with paired ozone fields for one smoke season</td>
+<td>Stomatal ozone uptake, GPP, respiration, and net carbon uptake</td>
+<td>Check the signs, units, and responses across wet and dry conditions before a global run.</td>
+</tr>
+</tbody>
+</table>
+<h2>Fire-Fe-Ocean</h2>
+<p>Satellite ocean color, aerosol chemistry, and biogeochemical floats link the 2019–2020 Australian fires to a bloom in iron-limited Southern Ocean waters. Follow-up work found that recycling helped sustain the inferred iron effect. Ocean carbon responses also depend on the background nutrient supply and on the fate of the extra production. MARBL represents iron limitation and marine nutrient cycling in CESM2. <a href="https://doi.org/10.1038/s41586-021-03805-8">Tang et al. (2021)</a> · <a href="https://doi.org/10.1029/2021GL097538">Weis et al. (2022)</a> · <a href="https://doi.org/10.1029/2021MS002647">MARBL model paper</a></p>
+<p><strong>First EMH test.</strong> Estimate total and soluble fire iron delivered to the ocean, with a low and high solubility case. Run MARBL with the same ocean physics and background dust in each case. Compare bloom timing, chlorophyll, primary production, and particle export across the observed plume footprint. Report air–sea CO₂ exchange separately if carbon uptake is a target.</p>
+<h2>GFS-WRF-CAMx-ML</h2>
+<p>The CMAQ-CNN study shows that a chemistry-model ozone field can be improved using machine-learning post-processing. A separate comparison of statistical corrections across global models shows why the correction needs to be tested for the model, location, and ozone metric of interest. Together they support trying a GFS–WRF–CAMx forecast in EMH. <a href="https://doi.org/10.1016/j.atmosenv.2022.118961">CMAQ-CNN study</a> · <a href="https://doi.org/10.5194/acp-24-5953-2024">Staehle et al. (2024)</a> · <a href="https://www.camx.com/download/source/">CAMx documentation</a></p>
+<p><strong>First EMH test.</strong> Run one warm-season hindcast with archived GFS forecasts. Compare raw CAMx, a station-and-lead-time mean bias correction, and gradient-boosted trees. Hold out whole pollution episodes and a group of stations. Report daily maximum 8-hour ozone bias and mean absolute error, plus hits and false alarms for high-ozone days at each forecast lead time. Limit inputs to data available at forecast issuance.</p>
+<h2>Fire-Air-Inequality</h2>
+<p>Nawaz and Henze used GEOS-Chem adjoint sensitivities to estimate how national climate actions change cross-border PM2.5 health burdens. Fire-smoke health assessments provide a basis for choosing a smoke exposure metric. An EMH extension could test whether regional smoke changes the distribution of policy benefits across receptors. <a href="https://doi.org/10.1038/s41467-026-68827-0">Nawaz and Henze (2026)</a> · <a href="https://doi.org/10.5194/acp-7-2413-2007">GEOS-Chem adjoint methods</a> · <a href="https://doi.org/10.1289/ehp.1104422">Johnston et al. (2012)</a></p>
+<p><strong>First EMH test.</strong> Choose one receptor country and a seasonal population-weighted PM2.5 metric. Perturb fire emissions in one source region and compare the finite-difference result with the adjoint prediction. For larger changes, use forward policy scenarios under low- and high-smoke conditions. Report absolute exposure changes and per-capita health rates so baseline population differences are visible.</p>
+<h2>Fire-O3-Latitudes</h2>
+<p>Aircraft, ozonesonde, and model analyses show that shifting human precursor emissions affect free-tropospheric ozone trends. Fire plume studies show that ozone production changes as smoke ages. GFED5 provides emissions for checking the fire part of the proposed tropical-to-polar contrast. The direction of a trend depends on the species, latitude band, and season selected. <a href="https://doi.org/10.5194/acp-22-13753-2022">Wang et al. (2022)</a> · <a href="https://doi.org/10.5194/acp-25-17107-2025">Palmo et al. (2025)</a> · <a href="https://doi.org/10.1038/s41597-025-06127-w">GFED5</a></p>
+<p><strong>First EMH test.</strong> Check fire and human NOₓ, CO, and VOC trends in both hemispheres. Run a two-by-two CAM-Chem experiment with early and late fire and human emissions under common weather. The difference between the two fire effects measures their interaction with human emissions. Compare surface ozone and the free troposphere separately, with attention to polar transport and stratospheric influence.</p>
+<h2>Global-Fire-O3-GPP</h2>
+<p>Published work already links global fire pollution to GPP loss and maps fire ozone. Yue and Unger estimated a combined ozone-and-aerosol GPP reduction of 0.86 ± 0.74 Pg C per year for 2002–2011 in their modelling framework. The EMH question is whether observation-based correction and downscaling improve the geography and timing of that impact when CAM-Chem ozone drives CLM5. <a href="https://doi.org/10.1038/s41467-018-07921-4">Yue and Unger (2018)</a> · <a href="https://doi.org/10.5194/acp-25-17107-2025">Palmo et al. (2025)</a> · <a href="https://doi.org/10.1029/2019MS001882">CAM-Chem</a> · <a href="https://doi.org/10.5194/acp-24-5953-2024">Staehle et al. (2024)</a></p>
+<p><strong>First EMH test.</strong> Train a correction on total surface ozone in one well-observed region. Check held-out sites and years and apply a consistent transformation to the fire and no-fire pair. Compare the corrected ozone with station data and report how the correction changes the estimated fire increment, stomatal uptake, and GPP. Treat that increment as model-derived because monitors measure total ozone.</p>
+<h2>SE-Asia-Fire-GBA-O3</h2>
+<p>Studies of the Pearl River Delta and wider southern China document ozone effects associated with smoke from Southeast Asia. Plume age, height, and transport determine when an elevated plume influences surface exposure. A regional comparison can test the value of CAM-Chem inflow for resolving a specific event with WRF–CAMx. <a href="https://doi.org/10.1016/j.atmosenv.2008.08.013">Pearl River Delta study</a> · <a href="https://doi.org/10.1016/j.envint.2025.110023">Southern China study</a> · <a href="https://doi.org/10.1038/s44407-026-00101-5">Indochina plume study</a></p>
+<p><strong>First EMH test.</strong> Select an observed spring plume. Check CAM-Chem transport using satellite CO and available vertical profiles. For paired runs, remap fire and no-fire boundary species to the CAMx mechanism, keep regional emissions and weather fixed, and account for any fires inside the inner domain once. Compare plume arrival, hourly surface ozone, and daily maximum 8-hour ozone across upwind, coastal, and inland monitors.</p>
+<h2>El-Niño-Earth-System</h2>
+<p>For 2015–2016, atmospheric observations linked tropical carbon anomalies to different processes across continents, and equatorial Asian fire emissions responded strongly to water deficit. Wetland methane anomalies also depended on inundated area. A separate western US study documents how drought-driven loss of hydropower can increase fossil generation and pollution. The power response in a Southeast Asian study needs local evidence on generation, imports, and demand. <a href="https://doi.org/10.1002/2016GL070971">Yin et al. (2016)</a> · <a href="https://doi.org/10.1126/science.aam5690">Liu et al. (2017)</a> · <a href="https://doi.org/10.1016/j.rse.2018.02.011">GOSAT wetland methane evaluation</a> · <a href="https://doi.org/10.1073/pnas.2300395120">Qiu et al. (2023)</a></p>
+<p><strong>First EMH test.</strong> Use 2015–2016 as the historical case and classify any 2026 study months with observed ENSO and Indian Ocean Dipole indices. Build monthly anomalies in rain, soil moisture, burned area, atmospheric CO, reservoir inflow, generation, land carbon uptake, and wetland extent. Compare CAM-Chem runs that switch fire and power-sector anomalies independently. Compare CLM5 carbon and methane responses under observed and reference hydrology. <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">NOAA CPC ENSO monitoring</a></p>
+<h2>SE-Asia-Fire-Ocean-Color</h2>
+<p>An Indochina case study linked a March 2020 smoke event to a downwind western Pacific bloom. Long-term regional analyses show that ENSO and the Indian Ocean Dipole also influence chlorophyll via winds, upwelling, and mixing, with different responses across seas. Satellite coverage and smoke can bias an ocean-color comparison. A proposed 2026 shift toward bluer water is a separate observation to establish. <a href="https://doi.org/10.1029/2024JC022070">Liu et al. (2025)</a> · <a href="https://doi.org/10.1016/j.jmarsys.2020.103451">Siswanto et al. (2020)</a> · <a href="https://doi.org/10.1029/2024MS004908">Clow et al. (2025)</a> · <a href="https://doi.org/10.1029/2021GL097538">Weis et al. (2022)</a></p>
+<p><strong>First EMH test.</strong> Confirm the signal using quality-screened reflectance and chlorophyll with the same location, month, and sampling mask. Compare smoke-exposed and nearby low-smoke waters and check upwelling, river discharge, and mixing. In MARBL, hold ocean physics fixed and test added iron, added bioavailable phosphorus, and both together. Report optical changes and productivity as separate quantities.</p>
+<h2>Fire-O3-GPP</h2>
+<p>The CLM5 ozone damage option uses accumulated stomatal uptake to affect photosynthesis and conductance. A recent Amazon study shows how high fire ozone during severe drought can raise estimated damage even when water stress limits stomatal uptake. A model comparison across sites can examine whether the response carries across vegetation types and moisture conditions. <a href="https://doi.org/10.1029/2018MS001583">Lawrence et al. (2019)</a> · <a href="https://doi.org/10.1038/s43247-026-04047-0">Brown et al. (2026)</a></p>
+<p><strong>First EMH test.</strong> Run paired CLM5 cases at flux-tower sites using the same weather and total versus no-fire ozone. Compare uptake, soil water, GPP, and recovery across wet and dry periods. Use tower-derived GPP and surface ozone at comparable times and locations. Use radiation observations to identify concurrent smoke shading when interpreting the GPP signal.</p>
+<h2>Fire-Aerosol-Csink</h2>
+<p>A forest flux study observed stronger photosynthesis during a smoke event with more diffuse light. Global CESM work considers the effects of fire aerosol on light and meteorology, and the joint ozone-and-aerosol study shows that effects can vary by region. A season-wide estimate of carbon uptake needs both the change in total light and the change in diffuse fraction. <a href="https://doi.org/10.1029/2022GL097959">Rastogi et al. (2022)</a> · <a href="https://doi.org/10.1080/16742834.2020.1740580">CESM aerosol study</a> · <a href="https://doi.org/10.1038/s41467-018-07921-4">Yue and Unger (2018)</a></p>
+<p><strong>First EMH test.</strong> Pass paired direct and diffuse radiation fields from CAM-Chem to CLM5 while holding ozone and other weather fixed. Compare a second pair with the aerosol-related weather response included. Diagnose surface light, GPP, respiration, and net carbon uptake, and stratify by smoke optical depth. This gives a radiation-only estimate and a separate combined response.</p>
+<h2>Fire-N-P-Land-C</h2>
+<p>Combustion can contribute to the atmospheric phosphorus budget. ELM-CNP represents both nitrogen and phosphorus limitation and provides a land model for testing their combined effect on the carbon cycle. The open question is the amount and form of fire-derived nutrients reaching receptor ecosystems, and the response in places where nitrogen and phosphorus limitations differ. <a href="https://doi.org/10.1038/ngeo2324">Wang et al. (2015)</a> · <a href="https://doi.org/10.5194/bg-20-2813-2023">Yang et al. (2023)</a></p>
+<p><strong>First EMH test.</strong> Start with an unburned downwind region. Prescribe baseline, fire N, fire P, and fire N plus P deposition under common weather and initial conditions. Track wet and dry nutrient input, plant uptake, GPP, net carbon uptake, and vegetation and soil pools. Vary the bioavailable phosphorus fraction. A separate burned-area calculation can account for local ash redistribution and combustion losses.</p>
+<h2>Fire-O3-Csink</h2>
+<p>Studies quantify GPP damage from fire ozone and model its effects on carbon loss during Amazon droughts. Vegetation damage can also feed back on ozone via deposition and plant emissions in coupled models. To estimate a land sink response, the EMH test needs to record respiration, carbon allocation, and any lagged effect as well as the GPP reduction. <a href="https://doi.org/10.1038/s43247-026-04047-0">Brown et al. (2026)</a> · <a href="https://doi.org/10.5194/acp-21-11531-2021">Ozone–vegetation feedback study</a> · <a href="https://doi.org/10.1029/2018MS001583">CLM5</a></p>
+<p><strong>First EMH test.</strong> Use the same meteorology and initial stocks for CLM5 runs with total and no-fire ozone. Report GPP, ecosystem respiration, and net ecosystem production with a positive-uptake convention. Start with one full growing season and carry the perturbation into the following season to check persistence. For a full net biome balance, track actual combustion and other disturbance losses as additional terms.</p>
+<h2>Fire-BC-Land-C</h2>
+<p>Field measurements and global estimates show that fires convert part of the affected carbon to pyrogenic material. Southeast Asian smoke measurements also motivate tracking airborne char-like particles and soot separately when the data allow it. On-site char retention, atmospheric deposition, and smoke-driven radiation changes affect different terms in a land carbon budget. <a href="https://doi.org/10.1111/gcb.12800">Santín et al. (2015)</a> · <a href="https://doi.org/10.1038/s41561-019-0403-x">Jones et al. (2019)</a> · <a href="https://doi.org/10.1038/s43247-026-03431-0">Southeast Asian black carbon study</a></p>
+<p><strong>First EMH test.</strong> For one fire region, prepare a carbon ledger with burned carbon, on-site char, emitted particles, downwind deposition, and export. Use an offline char pool to vary residence time and CLM5 sensitivity cases for the radiation response. Close the ledger on a common carbon-mass basis before estimating a net storage effect. Keep the local carbon retained by fire distinct from carbon newly imported by deposition.</p>
+<h2>Shared outputs</h2>
+<p>Archive paired fire and no-fire controls with consistent forcing, grid, species definitions, and diagnostic units. Record source definitions and observational sampling for each comparison. Three distinctions matter throughout the review. Satellite chlorophyll measures an optical response and needs independent checks for productivity. Surface ozone measurements constrain total ozone, while fire ozone is a model attribution. GPP tracks gross assimilation, while net ecosystem or biome uptake also includes respiration and, at the biome scale, disturbances.</p>
+</article></main></body></html>

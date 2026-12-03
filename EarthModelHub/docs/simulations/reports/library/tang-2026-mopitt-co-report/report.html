@@ -87,8 +87,61 @@
 </tbody>
 </table>
 <p>Column-FixOH 与 Profile-FixOH 的 <strong>20 对同年文件 SHA-256 和 ZIP CRC 均相同</strong>，而论文两组年度值不同。三组全球人为趋势方向一致。Column-VarOH 火源趋势的归档积分为 <strong>+0.76 Tg CO/年²</strong>，论文 Table 3 为 <strong>−0.1 Tg CO/年²</strong>。NMVOC 氧化的两个可比多年均值分别为 <strong>407.48 对 407.6</strong> 和 <strong>391.28 对 391.4 Tg CO/年</strong>。<a href="tables/annual-global-comparison.csv">逐年 120 个参考值及差值</a> · <a href="tables/table-2-3-global-comparison.csv">Tables 2–3 多年均值与趋势</a> · <a href="tables/column-profile-identical-files.csv">重复文件校验</a> · <a href="tables/archive-four-sectors.csv">归档四部门</a> · <a href="tables/archive-summary.json">数据签名与复算摘要</a></p>
+<h2>Fig. 4a–i 的逐格趋势</h2>
+<table>
+<thead>
+<tr>
+<th>论文 Fig. 4</th>
+<th>EMH 对公开归档的前三行复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/tang-figure-04.png"><img src="figures/tang-figure-04.png" alt="论文 Fig. 4，人为、火源、生物源 NMVOC 与总趋势" loading="lazy" /></a></td>
+<td><a href="figures/archive-co-trends.png"><img src="figures/archive-co-trends.png" alt="相同三套实验的人为、火源与 NMVOC 逐格趋势" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>右栏对 240 个月的通量逐格回归，使用论文相同的色标范围。人为与 NMVOC 的回归剔除了火源占三类通量总和一半以上的月份。右栏两列固定 OH 结果逐格相同，对应同样的公开归档文件。左栏论文图版为 CC BY 4.0。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section3">论文 Fig. 4</a> · <a href="tables/archive-co-trends.csv">右栏逐格数据</a></p>
 <h2>2021 年 7 月同版本重跑</h2>
-<p><code>tang_2026_202107_column_fixoh</code> 用 v35n、原生 MERRA-2、全球 2° × 2.5°、47 层，直接读取公开 Column-FixOH 的 2021 年 7 月人为和火源 CO 通量。按月场给定每小时、每格质量，并使用 2013 年 7 月 OH、EMH 规定的 CO 生成场与气候态重启。实验使用现有 tagged-CO 源码，仅在独立构建放宽人为通量日期检查，使其接受当月文件。该分支以 2021-07-01 00 UTC 到 2021-08-01 00 UTC 为积分范围。</p>
-<p>精确重跑论文的 KF 和 4D-Var 需要作者的月初 KF CO 场、逐小时海洋 CO 边界、作者的完整化学生成场与优化配置。公开 Zenodo 档案提供的是月通量。本文的两个 MOPITT 日窗用于验证短期正向柱 CO。论文 Table 1 则统计了 2003–2022 的反演前后表现。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section2">论文 §2.1、§2.2</a> · <a href="https://asdc.larc.nasa.gov/documents/mopitt/guide/v9_users_guide_20220203.pdf">MOPITT V9 用户手册</a></p>
-<p>归档复算运行 ID 为 <code>360f9e8dd12841c483b361e464e0e5d3</code>，入口为 <code>python -m scripts.gcadj.canada_co_validation.tang_archive</code>。输入为作者 <code>CO Emissions.zip</code> 及公开补充 PDF。模式 Slurm 355755 因旧驱动的人为通量年月检查中止。使用独立构建修正后由 Slurm 355756 接续验证，保留两次运行的登记与日志。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co">Gallery 案例与状态</a></p>
+<p><code>tang_2026_202107_column_fixoh</code> 用 v35n、原生 MERRA-2、全球 2° × 2.5°、47 层，将公开 Column-FixOH 的 2021 年 7 月人为和火源 CO 通量换算为每格 kg CO/s 后读入模式。化学采用 2013 年 7 月 OH、EMH 规定的 CO 生成场与气候态重启。实验在独立的 tagged-CO 构建中只修改了人为通量日期检查，使其接受当月文件。</p>
+<p>Slurm <strong>355756</strong> 完成 <strong>744 小时正向和 744 小时伴随</strong>。核对了 7 月 1 日至 31 日逐日读取的原生气象场、逐时排放日志、伴随火源梯度、8 月 1 日 00 UTC 重启和观测配对检查点。模式 7 月读入的全球火源为 <strong>109.748 Tg CO</strong>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co">Gallery 案例与状态</a></p>
+<h2>MOPITT V9J 柱 CO 对照</h2>
+<p><img src="figures/mopitt-co-side-by-side.png" alt="2021 年 7 月 7 日和 16 日的 MOPITT V9J 柱 CO 在左，应用同像元平均核的 EMH v35n 在右，两日共用色标" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>2021 年日期</th>
+<th style="text-align:right">网格数</th>
+<th style="text-align:right">像元数</th>
+<th style="text-align:right">MOPITT 均值</th>
+<th style="text-align:right">EMH 均值</th>
+<th style="text-align:right">EMH − MOPITT</th>
+<th style="text-align:right">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月 7 日</td>
+<td style="text-align:right">97</td>
+<td style="text-align:right">2,097</td>
+<td style="text-align:right">1.818</td>
+<td style="text-align:right">1.824</td>
+<td style="text-align:right">+0.006</td>
+<td style="text-align:right">0.250</td>
+</tr>
+<tr>
+<td>7 月 16 日</td>
+<td style="text-align:right">132</td>
+<td style="text-align:right">3,793</td>
+<td style="text-align:right">2.513</td>
+<td style="text-align:right">2.551</td>
+<td style="text-align:right">+0.038</td>
+<td style="text-align:right">0.311</td>
+</tr>
+</tbody>
+</table>
+<p>柱量单位为 10¹⁸ molecules/cm²。对 44–74°N、170–50°W、15:00–23:00 UTC 使用论文的云标签、太阳天顶角和柱量筛选条件。将逐时模式剖面配对到像元时间、压力层、V9J 先验和对数空间的总柱平均核。每格至少三个像元，格点等权计算均值和 RMSE。这两个日窗检验归档排放驱动的正向浓度。论文 Table 1 的指标涵盖 2003–2022 年的反演前后表现。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section2">论文 §2.1、§2.2</a> · <a href="https://asdc.larc.nasa.gov/documents/mopitt/guide/v9_users_guide_20220203.pdf">MOPITT V9 用户手册</a> · <a href="tables/mopitt-collocation.csv">逐格配对</a> · <a href="tables/mopitt-metrics.json">观测文件与误差统计</a></p>
+<p>精确重跑论文的 KF 和 4D-Var 需要作者的月初 KF CO 场、逐小时海洋 CO 边界、完整化学生成场与优化配置。公开 Zenodo 档案提供月通量。<a href="https://doi.org/10.5281/zenodo.17221834">作者归档</a></p>
+<p>归档复算运行 ID 为 <code>360f9e8dd12841c483b361e464e0e5d3</code>，入口为 <code>python -m scripts.gcadj.canada_co_validation.tang_archive</code>，输入为作者 <code>CO Emissions.zip</code> 及公开补充 PDF。模式首跑 Slurm 355755 因旧驱动的人为通量年月检查中止。修正后通过验收的运行 ID 为 <code>c2c6b438bfae431d99030bd1e8750cc8</code>，卫星配对入口为 <code>python -m scripts.gcadj.canada_co_validation.mopitt</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh">Gallery 运行记录</a></p>
 </article></main></body></html>

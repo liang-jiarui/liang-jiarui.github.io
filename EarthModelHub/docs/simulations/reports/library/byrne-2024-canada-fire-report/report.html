@@ -47,16 +47,20 @@
 <tr>
 <td>底层清单范围</td>
 <td style="text-align:right">234–735</td>
-<td style="text-align:right">246.617–755.900</td>
+<td style="text-align:right">246.489–754.991</td>
 </tr>
 <tr>
 <td>底层清单均值</td>
 <td style="text-align:right">469</td>
-<td style="text-align:right">487.013</td>
+<td style="text-align:right">486.535</td>
 </tr>
 </tbody>
 </table>
-<p>复算使用 195 个森林格点。日文件保留 5 月 1 日至 9 月 29 日的 152 天。按三套火清单分别平均四组后验，并把四组解的方差与同一清单 40 个蒙特卡洛成员的方差相加。每个成员先配对积分 CO 与 CO₂，以保留二者协方差。底层清单一栏使用同一份公开逐日 NetCDF 的先验字段，表中保留与论文正文的差异。<a href="tables/fire-carbon-budget.json">12 组先验与后验、三组标准差和数据校验值</a> · <a href="tables/monte-carlo-totals.csv">120 个蒙特卡洛成员</a></p>
+<p>复算使用 195 个森林格点。日文件保留 5 月 1 日至 9 月 29 日的 152 天。按三套火清单分别平均四组后验，并把四组解的方差与同一清单 40 个蒙特卡洛成员的方差相加。每个成员先配对积分 CO 与 CO₂，以保留二者协方差。公开蒙特卡洛文件的标签写作 <code>7day_noTROPOMIrepUnc</code>，论文 Methods 则描述了代表性误差。复算沿用发布成员和作者作图代码的合成方法。<a href="tables/fire-carbon-budget.json">12 组先验与后验、三组标准差和数据校验值</a> · <a href="tables/monte-carlo-totals.csv">120 个蒙特卡洛成员</a></p>
+<p>底层清单一栏积分作者 Fig. 1c 的三套先验文件。文件的单位标签各异，作者作图脚本将每个年度切片直接作为 5–9 月累计量积分，本报告沿用这个口径。按同一掩膜复算的 2010–2022 年先验均值范围是 <strong>31.07–84.00 Tg C</strong>，论文正文为 <strong>29–82 Tg C</strong>。<a href="tables/seasonal-prior-carbon.csv">2003–2023 年三套先验逐年值</a> · <a href="https://doi.org/10.5281/zenodo.12709398">作者 Fig. 1 作图代码</a></p>
+<h2>Fig. 1a、b 的火季柱 CO</h2>
+<p>读取作者归档的五张季节 XCO 网格，按作者代码对 2019–2022 四年求等权平均。在 195 个共同有效的加拿大森林格点上，以格盒面积加权的平均值从 <strong>88.40 增至 114.19 ppb</strong>，升高 <strong>25.79 ppb</strong>。这幅图是论文观测季节图的复算，下面的两日对照则使用原始像元和 EMH 检查点。<a href="tables/seasonal-xco.json">作者五张 XCO 网格的摘要与校验值</a> · <a href="https://doi.org/10.1038/s41586-024-07878-z">论文 Fig. 1a、b</a></p>
+<p><img src="figures/seasonal-xco-side-by-side.png" alt="左栏为 2019–2022 年均 TROPOMI XCO，右栏为 2023 年，浅色轮廓为加拿大森林掩膜" loading="lazy" /></p>
 <h2>EMH 正向与伴随重跑</h2>
 <p>用 Tang v35n 的全球 MERRA-2、2° × 2.5°、47 层 tagged-CO 配置。从 2023-07-01 00 UTC 积分至 2023-07-17 00 UTC。用作者 NetCDF 的原生面积与 28/12 的分子量比例，把 <code>Prior_GFED</code> 和 <code>Posterior_exp01</code> 的逐日火源从碳通量换算为每格 kg CO/s。两组共用 EMH 的 CEDS-CMIP-2025-04-18、规定化学场、七月初气候态重启和逐时 PBL 注入。论文的 647 Tg C 由 CMS-Flux 4D-Var 生成，本节的模式浓度由已发布火源驱动的 EMH 重跑得到。</p>
 <table>
@@ -143,5 +147,5 @@
 </table>
 <p>7 月 16 日的后验剖面仍偏高，平均偏差由 +89.6 降到 +51.6 ppb。图中所有模拟点都配对到 NOAA 的原始采样时刻和海拔。<a href="tables/aircraft-samples.csv">逐点对照与事件号</a> · <a href="tables/aircraft-metrics.json">飞机误差</a></p>
 <p><img src="figures/aircraft-prior-posterior.png" alt="两次 NOAA 飞行剖面与 Byrne 先验、后验火源的 EMH 重跑" loading="lazy" /></p>
-<p>复算入口为 <code>python -m scripts.gcadj.canada_co_validation.byrne_archive</code>。原始档案只需论文数据发布包中的森林掩膜、两份 2023 年 CO 和 CO₂ 通量文件，以及两份对应的 Monte Carlo 文件。模式重跑通过 <code>src.simulations runs launch</code> 提交相应完整案例 ID 和 <code>scripts/gcadj/canada_co_validation/run_aircraft.sbatch</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=byrne_2024_canada_fire">Gallery 案例与状态</a></p>
+<p>后验碳排放复算入口为 <code>python -m scripts.gcadj.canada_co_validation.byrne_archive</code>，使用数据发布包中的森林掩膜和 CO、CO₂ 的 2023 年通量与 Monte Carlo 文件。火季柱 CO 与底层清单复算入口为 <code>python -m scripts.gcadj.canada_co_validation.byrne_maps</code>。模式重跑通过 <code>src.simulations runs launch</code> 提交相应完整案例 ID 和 <code>scripts/gcadj/canada_co_validation/run_aircraft.sbatch</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=byrne_2024_canada_fire">Gallery 案例与状态</a></p>
 </article></main></body></html>

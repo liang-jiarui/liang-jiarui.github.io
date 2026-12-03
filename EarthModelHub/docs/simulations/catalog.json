@@ -4862,9 +4862,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:21:43Z",
-    "model_date": "0002-05-22",
-    "model_date_observed_at": "2026-12-03T04:00:36Z",
+    "estimated_finish_at": "2026-12-04T03:26:31Z",
+    "model_date": "0002-06-28",
+    "model_date_observed_at": "2026-12-03T04:05:39Z",
     "run_notices": [
       {
         "run_id": "legacy-2ca4d49b06b7f60d574c6098755b990a",
@@ -5015,9 +5015,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:25:45Z",
-    "model_date": "0002-05-21",
-    "model_date_observed_at": "2026-12-03T04:00:33Z",
+    "estimated_finish_at": "2026-12-04T03:29:44Z",
+    "model_date": "0002-06-27",
+    "model_date_observed_at": "2026-12-03T04:05:36Z",
     "run_notices": [
       {
         "run_id": "legacy-4adab0e69c5b625e2ff9252393046020",
@@ -28122,9 +28122,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:44:45Z",
-    "model_date": "0715-05-16",
-    "model_date_observed_at": "2026-12-03T04:00:50Z",
+    "estimated_finish_at": "2026-12-07T15:08:25Z",
+    "model_date": "0715-07-22",
+    "model_date_observed_at": "2026-12-03T04:05:49Z",
     "run_notices": [
       {
         "run_id": "legacy-3b0cf0201eba99100eaa5c98b89f4d7a",
@@ -29210,9 +29210,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:24:51Z",
-    "model_date": "0095-11-26",
-    "model_date_observed_at": "2026-12-03T04:00:49Z",
+    "estimated_finish_at": "2026-12-09T05:44:14Z",
+    "model_date": "0096-01-21",
+    "model_date_observed_at": "2026-12-03T04:05:50Z",
     "run_notices": [
       {
         "run_id": "legacy-9ab3904980ebb51a2276f6698ba355da",
@@ -62688,6 +62688,102 @@
     }
   },
   {
+    "id": "@voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed4",
+    "task": "voshtani_2025_boreal_co",
+    "name": "etl_202307_gfed4",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Voshtani 2025 · 加拿大野火 CO",
+    "task_about": "",
+    "title": "East Trout Lake · 2023 年 7 月 CO 飞机剖面 · GFED4.1s",
+    "description": "用 Tang tagged CO 对比 Voshtani 等图 13 中 2023 年 7 月 7 日和 16 日的 NOAA 飞机 CO 样点。",
+    "compset": "tagged CO · MERRA-2 · GFED4.1s",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "NOAA 飞机 CO 剖面",
+    "role": "validation",
+    "category": "applications",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-17T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "695a25ff837444b9966b7c8d33813f3d",
+        "status": "running",
+        "started_at": "2026-12-03T04:04:34Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-03T04:04:34Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed4",
+      "preview": "python -m src.simulations reproduce @voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed4 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed4"
+      ]
+    }
+  },
+  {
+    "id": "@voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed5",
+    "task": "voshtani_2025_boreal_co",
+    "name": "etl_202307_gfed5",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Voshtani 2025 · 加拿大野火 CO",
+    "task_about": "",
+    "title": "East Trout Lake · 2023 年 7 月 CO 飞机剖面 · GFED5.1NRT",
+    "description": "用 Tang tagged CO 对比 Voshtani 等图 13 中 2023 年 7 月 7 日和 16 日的 NOAA 飞机 CO 样点。",
+    "compset": "tagged CO · MERRA-2 · GFED5.1NRT",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "NOAA 飞机 CO 剖面",
+    "role": "validation",
+    "category": "applications",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-17T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "a90f20bdd8f848e897ac2bae1df4b338",
+        "status": "running",
+        "started_at": "2026-12-03T04:04:34Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-03T04:04:34Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed5",
+      "preview": "python -m src.simulations reproduce @voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed5 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed5"
+      ]
+    }
+  },
+  {
     "id": "@wen_2026_south_asian_monsoon/cesm/icesm1_3_1/orb",
     "task": "wen_2026_south_asian_monsoon",
     "name": "wen2026_orb",
@@ -64686,9 +64782,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T13:27:32Z",
-    "model_date": "2018-05-22",
-    "model_date_observed_at": "2026-12-03T04:01:51Z",
+    "estimated_finish_at": "2026-12-03T14:40:50Z",
+    "model_date": "2018-05-28",
+    "model_date_observed_at": "2026-12-03T04:06:18Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AerChemMIP · 火排放倍增的辐射强迫与 EAM ne4 验证 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>火排放加倍会怎样改变地球辐射收支？CMIP6 AerChemMIP 与 EAM ne4</h1>
+<p>在工业化前背景上把规定火源排放加倍，六个 ESGF 模式的全球平均有效辐射强迫（ERF）为 <strong>−0.237 W/m²</strong>。模式间样本标准差为 0.234 W/m²，范围为 −0.450 至 +0.196 W/m²。六个模式中 5 个出现净冷却。UKESM1-0-LL 给出正值，其短波贡献为 +0.338、长波为 −0.142 W/m²。</p>
+<p><strong>EAM ne4 正在积分。</strong> 截至北京时间 2026-12-03 11:27，已核验两支共同的前 7 个月，至模式月 0001-07。下文给出同期通量和逐月验收数据，30 年气候平均将在终点归档后计算。</p>
+<p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip%2Feam-ne4">EAM 案例与运行通知</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip%2Fesgf-2xfire">六个 ESGF 参考案例</a> · <a href="https://gmd.copernicus.org/articles/10/585/2017/">CMIP6 实验协议</a></p>
+<h2>实验和数据</h2>
+<p>CMIP6 AerChemMIP 的 Tier 3 试验 <code>piClim-2xfire</code> 成对使用 <code>piClim-control</code>。两支固定工业化前海温、海冰和背景强迫，扰动支把火源 NOₓ、CO、挥发性有机物、黑碳、有机气溶胶等规定排放加倍。这里估计的是火源排放从 1 倍到 2 倍时大气和陆面的快速辐射响应。要估算历史火排放演变的影响，CMIP7 AerChemMIP2 另设计了固定历史海温的 <code>histSST − histSST-piFire</code>，以及含海洋反馈的 <code>historical − hist-piFire</code>。<a href="https://wcrp-cmip.github.io/CMIP6_CVs/docs/CMIP6_experiment_id.html">CMIP6 实验词表</a> · <a href="https://gmd.copernicus.org/articles/19/3477/2026/">AerChemMIP2 协议表 2、6</a></p>
+<p>从 ESGF 下载并按发布节点给出的字节数和校验和核验 <strong>1,132 个 NetCDF 文件，合计 7.84 GB</strong>。每个模式保留一个成员，要求扰动和对照的成员、网格、父实验、父成员和分支时间一致。采用每对的前 30 个完整模拟年。GISS 的 1950 是输出时间轴标签，实验背景仍为工业化前。不限制活动名查询试验 ID 得到这六个模式。EC-Earth3-AerChem 扰动的文件内活动为 AerChemMIP，ESGF 数据集路径使用 CMIP；五个模式的共享对照路径使用 RFMIP。下表时段为归档年。面积优先用 areacella，其他网格按经纬边界积分；时间权重来自各自日历的月边界。<a href="tables/pairs.csv">模式、成员和权重</a> · <a href="tables/esgf_files.csv">逐文件版本、校验和及下载地址</a></p>
+<p>顶层净通量以向下为正，ERF = Δ(rsdt − rsut − rlut)，Δ 表示倍增减对照。短波为 Δ(rsdt − rsut)，长波为 −Δrlut。EAM 分别使用 SOLIN、FSUTOA、FLUT。每个模式先在自身网格计算，跨模式汇总按模式等权。区间来自 10,000 次五年循环分块重采样，重采样对象为配对年差，反映单成员的时间采样误差。模式间离散度单独计算。</p>
+<table>
+<thead>
+<tr>
+<th>模式及成员</th>
+<th>归档年</th>
+<th>净 ERF</th>
+<th>95% 时间区间</th>
+<th>短波</th>
+<th>长波</th>
+<th>晴空净</th>
+<th>ΔCRE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNRM-ESM2-1 · r1i1p1f2</td>
+<td>1850–1879</td>
+<td>−0.221</td>
+<td>−0.298 至 −0.145</td>
+<td>−0.250</td>
+<td>+0.029</td>
+<td>−0.079</td>
+<td>−0.142</td>
+</tr>
+<tr>
+<td>EC-Earth3-AerChem · r1i1p1f1</td>
+<td>1850–1879</td>
+<td>−0.330</td>
+<td>−0.420 至 −0.243</td>
+<td>−0.328</td>
+<td>−0.003</td>
+<td>−0.102</td>
+<td>−0.228</td>
+</tr>
+<tr>
+<td>GISS-E2-1-G · r1i1p3f1</td>
+<td>1950–1979</td>
+<td>−0.205</td>
+<td>−0.255 至 −0.156</td>
+<td>−0.311</td>
+<td>+0.106</td>
+<td>−0.084</td>
+<td>−0.120</td>
+</tr>
+<tr>
+<td>MIROC6 · r1i1p1f1</td>
+<td>1850–1879</td>
+<td>−0.450</td>
+<td>−0.560 至 −0.325</td>
+<td>−0.333</td>
+<td>−0.117</td>
+<td>−0.396</td>
+<td>−0.054</td>
+</tr>
+<tr>
+<td>MPI-ESM-1-2-HAM · r1i1p1f1</td>
+<td>1850–1879</td>
+<td>−0.411</td>
+<td>−0.452 至 −0.366</td>
+<td>−0.399</td>
+<td>−0.012</td>
+<td>−0.034</td>
+<td>−0.377</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL · r1i1p1f4</td>
+<td>1850–1879</td>
+<td>+0.196</td>
+<td>+0.089 至 +0.282</td>
+<td>+0.338</td>
+<td>−0.142</td>
+<td>−0.018</td>
+<td>+0.214</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/global-components.png" alt="各模式全球 ERF、短波和长波贡献及其区间" loading="lazy" /></p>
+<p>图 1　点为全球时间平均，横线为单模式的 95% 时间采样区间，单位 W/m²。</p>
+<h2>云、气溶胶与辐射分量</h2>
+<p>赤道非洲与下风向云区同时受到散射、吸收和云调整的影响。全球平均上，UKESM1 的晴空净变化为 −0.018 W/m²，全天空减晴空的变化（ΔCRE）为 +0.214 W/m²；MPI-ESM-1-2-HAM 的 ΔCRE 为 −0.377 W/m²。云对晴空辐射信号的遮蔽也会进入 ΔCRE，因此进一步使用去气溶胶辐射调用来分解。</p>
+<p><img src="figures/clear-sky.png" alt="全天空、晴空及云辐射效应变化" loading="lazy" /></p>
+<p>图 2　全天空净变化等于晴空净变化与 ΔCRE 之和。</p>
+<p>对同时发布四个去气溶胶通量的模式，用 N 表示全天空净通量，N₀ 表示去除气溶胶光学作用的净通量，N₀,cs 表示相应晴空量。下表三项依次为 Δ(N−N₀)、Δ(N₀−N₀,cs)、ΔN₀,cs，总和等于 ERF。最后一项可含气体、反照率及晴空调整；云项可含多种快速调整。混合火源扰动同时改变化学成分和气溶胶，仅从总强迫无法区分每个物种的贡献。</p>
+<table>
+<thead>
+<tr>
+<th>具备诊断的模式</th>
+<th>气溶胶光学项</th>
+<th>去气溶胶云项</th>
+<th>去气溶胶晴空项</th>
+<th>合计（W/m²）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNRM-ESM2-1</td>
+<td>−0.055</td>
+<td>−0.196</td>
+<td>+0.030</td>
+<td>−0.221</td>
+</tr>
+<tr>
+<td>EC-Earth3-AerChem</td>
+<td>+0.029</td>
+<td>−0.408</td>
+<td>+0.048</td>
+<td>−0.330</td>
+</tr>
+<tr>
+<td>MPI-ESM-1-2-HAM</td>
+<td>+0.112</td>
+<td>−0.523</td>
+<td>−0.000</td>
+<td>−0.411</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL</td>
+<td>+0.145</td>
+<td>−0.021</td>
+<td>+0.071</td>
+<td>+0.196</td>
+</tr>
+</tbody>
+</table>
+<p>EC-Earth3-AerChem 和 MPI-ESM-1-2-HAM 的去气溶胶云项分别为 −0.408 和 −0.523 W/m²，超过其正的光学项。UKESM1 的光学项达到 +0.145 W/m²，去气溶胶云项仅 −0.021 W/m²。这解释了为何同为火排放倍增，全球净值仍可异号。</p>
+<p><img src="figures/aerosol-decomposition.png" alt="去气溶胶辐射调用的三项分解" loading="lazy" /></p>
+<p>图 3　以相同的净通量正方向比较三项分解，误差条均保留年际变率。</p>
+<h2>分歧发生在哪里</h2>
+<p><img src="figures/net-erf-maps.png" alt="各模式原生网格的净 ERF" loading="lazy" /></p>
+<p>图 4　各面板共用 ±8 W/m² 色标，标题括号中为全球平均。ne4 物理网格每个格点中心代表一个网格单元。</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>六模式均值</th>
+<th>最小</th>
+<th>最大</th>
+<th>净冷却模式数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>赤道非洲</td>
+<td>−0.582</td>
+<td>−2.049</td>
+<td>+1.965</td>
+<td>5/6</td>
+</tr>
+<tr>
+<td>东南大西洋</td>
+<td>−0.271</td>
+<td>−0.754</td>
+<td>+0.338</td>
+<td>4/6</td>
+</tr>
+<tr>
+<td>南美热带</td>
+<td>−0.358</td>
+<td>−0.930</td>
+<td>+0.102</td>
+<td>4/6</td>
+</tr>
+<tr>
+<td>海洋大陆</td>
+<td>−0.351</td>
+<td>−0.738</td>
+<td>+0.146</td>
+<td>5/6</td>
+</tr>
+<tr>
+<td>北美高纬</td>
+<td>−0.791</td>
+<td>−1.953</td>
+<td>+0.294</td>
+<td>5/6</td>
+</tr>
+<tr>
+<td>欧亚高纬</td>
+<td>−0.710</td>
+<td>−1.732</td>
+<td>+0.476</td>
+<td>5/6</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/regional-erf.png" alt="各区域 ERF" loading="lazy" /></p>
+<p>图 5　数字为按格点面积计算的区域平均 ERF（W/m²）。赤道非洲为 15°W–30°E、20°S–10°N，东南大西洋为 20°W–5°E、30°S–5°S。</p>
+<p>东南大西洋的区域净强迫从 MPI-ESM-1-2-HAM 的 −0.754 到 MIROC6 的 +0.338 W/m²。该区域的模式间极差为 1.09 W/m²，全球平均的极差为 0.65 W/m²。</p>
+<p><img src="figures/spatial-agreement.png" alt="共同等面积区域的模式平均、离散度及符号一致性" loading="lazy" /></p>
+<p>图 6　用 12 个等宽经度区间与 6 个等宽 sin(纬度) 区间得到 72 个等面积区域。每个模式按格心归属及原格面积求区域平均，再比较模式均值、总体标准差和负值模式个数。这一尺度可供 384 格的 ne4 与更细网格共同解析。<a href="tables/equal_area_boxes.csv">72 区域原始均值</a> · <a href="tables/spatial_comparison.csv">模式两两空间相关与均方根差</a></p>
+<h2>季节、年际变率及积分长度</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>第 1–10 年</th>
+<th>第 11–20 年</th>
+<th>第 21–30 年</th>
+<th>剔除首年</th>
+<th>年际标准差</th>
+<th>非洲净通量最低月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNRM-ESM2-1</td>
+<td>−0.186</td>
+<td>−0.182</td>
+<td>−0.296</td>
+<td>−0.222</td>
+<td>0.22</td>
+<td>4 月（−2.58）</td>
+</tr>
+<tr>
+<td>EC-Earth3-AerChem</td>
+<td>−0.294</td>
+<td>−0.376</td>
+<td>−0.321</td>
+<td>−0.326</td>
+<td>0.27</td>
+<td>4 月（−3.29）</td>
+</tr>
+<tr>
+<td>GISS-E2-1-G</td>
+<td>−0.169</td>
+<td>−0.176</td>
+<td>−0.268</td>
+<td>−0.208</td>
+<td>0.17</td>
+<td>7 月（−3.18）</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td>−0.444</td>
+<td>−0.369</td>
+<td>−0.537</td>
+<td>−0.450</td>
+<td>0.27</td>
+<td>8 月（−3.32）</td>
+</tr>
+<tr>
+<td>MPI-ESM-1-2-HAM</td>
+<td>−0.390</td>
+<td>−0.405</td>
+<td>−0.437</td>
+<td>−0.420</td>
+<td>0.23</td>
+<td>2 月（−2.31）</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL</td>
+<td>+0.137</td>
+<td>+0.239</td>
+<td>+0.211</td>
+<td>+0.191</td>
+<td>0.25</td>
+<td>4 月（−0.69）</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/temporal-latitude.png" alt="全球年际、季节和纬向平均 ERF" loading="lazy" /></p>
+<p>图 7　左上以相对积分年对齐各模式，右上与左下分别给出全球和赤道非洲逐月气候态，右下为 5° 纬带的年平均。<a href="tables/annual_global.csv">逐年全球值</a> · <a href="tables/monthly_global_flux.csv">逐月全球配对通量</a> · <a href="tables/monthly_climatology.csv">区域月气候态</a> · <a href="tables/zonal_means.csv">纬带均值</a></p>
+<h2>气溶胶、臭氧与快速响应</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>全球 ΔAOD₅₅₀</th>
+<th>非洲 ΔAOD₅₅₀</th>
+<th>非洲 ΔAAOD₅₅₀</th>
+<th>全球 Δ云量（百分点）</th>
+<th>全球 Δ降水（mm/日）</th>
+<th>全球 Δ气温（K）</th>
+<th>全球 Δ总臭氧（DU）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNRM-ESM2-1</td>
+<td>+0.0043</td>
+<td>+0.0429</td>
+<td>+0.0039</td>
+<td>+0.119</td>
+<td>+0.0002</td>
+<td>−0.013</td>
+<td>−0.092</td>
+</tr>
+<tr>
+<td>EC-Earth3-AerChem</td>
+<td>+0.0099</td>
+<td>+0.0984</td>
+<td>+0.0140</td>
+<td>−0.016</td>
+<td>−0.0110</td>
+<td>−0.025</td>
+<td>缺测</td>
+</tr>
+<tr>
+<td>GISS-E2-1-G</td>
+<td>+0.0079</td>
+<td>+0.1259</td>
+<td>+0.1187</td>
+<td>+0.036</td>
+<td>−0.0019</td>
+<td>0.000</td>
+<td>+1.116</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td>缺测</td>
+<td>缺测</td>
+<td>缺测</td>
+<td>−0.114</td>
+<td>−0.0048</td>
+<td>+0.112</td>
+<td>缺测</td>
+</tr>
+<tr>
+<td>MPI-ESM-1-2-HAM</td>
+<td>+0.0059</td>
+<td>+0.0324</td>
+<td>+0.0060</td>
+<td>+0.047</td>
+<td>−0.0080</td>
+<td>−0.021</td>
+<td>−0.000</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL</td>
+<td>+0.0155</td>
+<td>+0.1424</td>
+<td>+0.0258</td>
+<td>−0.095</td>
+<td>−0.0182</td>
+<td>−0.003</td>
+<td>+4.599</td>
+</tr>
+</tbody>
+</table>
+<p>AOD 表示消光，AAOD 只计吸收。臭氧按标准状况的等效厚度转换，1 DU = 10⁻⁵ m；EAM 的 TMO3 按臭氧摩尔质量从柱质量转换。近地面温度包括可调整的陆面和大气，固定海温限制了海洋反馈。缺测表示同成员缺少诊断或未通过单位核验。EC-Earth3-AerChem 两支 toz 标作 m，首月原值约 200–450，与其元数据的单位换算相差约五个数量级，故剔除该模式的臭氧项。MIROC6 的对照 r1 未发布 AOD/AAOD。GISS 的区域吸收变化接近消光变化，表中保留发布值，对其吸收机制的解释仍需模式诊断确认。<a href="tables/field_exclusions.csv">缺项与质量控制</a></p>
+<p><img src="figures/aod-maps.png" alt="各模式 550 nm 消光光学厚度变化" loading="lazy" /></p>
+<p>图 8　ΔAOD 的空间分布。对于采用日照条件光学诊断的格点，按当月有效面积与有效时段加权。</p>
+<p><img src="figures/atmospheric-response.png" alt="全球和赤道非洲的气溶胶光学、云、降水、温度和臭氧响应" loading="lazy" /></p>
+<p>图 9　按模式比较全球和非洲平均的大气响应，六个面板使用各自的物理单位。<a href="tables/regional_summary.csv">全部区域指标及时间区间</a></p>
+<h2>与已发表的三模式结果核对</h2>
+<p>Amiri-Farahani 等（2020）在图 1 的非洲矩形报告了三模式火排放倍增后的消光和吸收光学厚度。这里沿用该矩形和论文所述积分长度，另列本文统一 30 年的数值。发表值经过舍入，差异也可能受成员版本、格心边界和权重影响。<a href="https://doi.org/10.1029/2019JD031832">论文第 3.4 节与图 1</a></p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>诊断</th>
+<th>对照年数</th>
+<th>发表值</th>
+<th>ESGF 同时长复算</th>
+<th>复算减发表</th>
+<th>统一 30 年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNRM-ESM2-1</td>
+<td>AOD</td>
+<td>30</td>
+<td>0.04</td>
+<td>0.0429</td>
+<td>+0.0029</td>
+<td>0.0429</td>
+</tr>
+<tr>
+<td>CNRM-ESM2-1</td>
+<td>AAOD</td>
+<td>30</td>
+<td>0.0037</td>
+<td>0.0039</td>
+<td>+0.0002</td>
+<td>0.0039</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td>AOD</td>
+<td>30</td>
+<td>0.09</td>
+<td>0.1040</td>
+<td>+0.0140</td>
+<td>无同成员对照</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td>AAOD</td>
+<td>30</td>
+<td>0.0048</td>
+<td>0.0052</td>
+<td>+0.0004</td>
+<td>无同成员对照</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL</td>
+<td>AOD</td>
+<td>45</td>
+<td>0.14</td>
+<td>0.1442</td>
+<td>+0.0042</td>
+<td>0.1424</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL</td>
+<td>AAOD</td>
+<td>45</td>
+<td>0.025</td>
+<td>0.0261</td>
+<td>+0.0011</td>
+<td>0.0258</td>
+</tr>
+</tbody>
+</table>
+<p>MIROC6 另下载了两个 r11i1p1f1 对照光学文件。上表的 MIROC6 同时长数值来自 r1 倍增支减 r11 对照支，单列为不同初始成员的敏感性检查。全球 ERF、区域强迫、主表和全部多模式汇总仍使用 r1 对 r1。<a href="tables/miroc_alternate_files.csv">MIROC6 补充文件及校验和</a></p>
+<p>CNRM-ESM2-1 在同一非洲区域的气溶胶光学辐射项为全年 −0.629 W/m²，8–9 月按天数加权为 −0.820 W/m²。论文给出的对应值为 −0.61 和 −0.80 W/m²；两者比较的是去气溶胶辐射诊断，全球 ERF 还包括云和其他快速调整。</p>
+<p><img src="figures/published-optics.png" alt="ESGF 复算与论文非洲区域光学厚度并列比较" loading="lazy" /></p>
+<p>图 10　空心点是论文值，叉号是公开原始数据复算值，两者采用同一物理量。论文还在三模式中观察到两个模式在几内亚湾附近出现云量和降水增加。单凭固定海温结果无法验证耦合海洋的 ENSO 响应。<a href="tables/published_optics.csv">文献数值和复算差值</a></p>
+<h2>EAM ne4 配置、运行与逐月验收</h2>
+<p>E3SM v3.0.2，输出源码版本 <code>4412b3a</code>，F1850，ne4pg2_oQU480，384 个大气物理格。两支通过 SSH 分别启动，各用 32 个 MPI 进程，按十年一段积分。正式协议要求由本模式的工业化前耦合对照生成海温和海冰月气候态；本次采用 F1850 库存 input4MIPs 海洋边界作方法复现，结论适用于这组边界。两支初值及 1850 年非目标配置相同。核对了生效的大气 namelist、陆面设置、DOCN 数据流和规定海冰输入。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>SSH 节点</th>
+<th>登记状态</th>
+<th>已归档十年段</th>
+<th>运行 ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>piClim-control</td>
+<td>comput14</td>
+<td>running</td>
+<td>0</td>
+<td><code>bc9da87a7c904750a31d5dc63ff0d35e</code></td>
+</tr>
+<tr>
+<td>piClim-2xfire</td>
+<td>comput15</td>
+<td>running</td>
+<td>0</td>
+<td><code>1adb76bab7e54b2d910f30e50692a435</code></td>
+</tr>
+</tbody>
+</table>
+<p>对生效排放流的 12 个月原始变量逐一回读，17 份输入文件的火部门场均为基准的两倍，其余变量保持逐值相等。火源 CO 年量由 297.57 增至 595.13 Tg CO/年，NO 由 13.08 增至 26.17 Tg NO/年。高架源包括 BC、颗粒有机物、硫、粒子数和 SOA 前体；地表源包括 CO、NO 和多种 VOC。ISOP 与 ISOP_VBS 共用文件，质量核算只计一次。</p>
+<p>从 0001-01 至 0001-07 已配对 <strong>7 个月</strong>。月边界、日历、网格及面积逐一核验。全时段最大逐格差为 SST 0 K、海冰覆盖率 0、入射短波 0 W/m²。两支的 SOLIN − FSUTOA 与独立存档 FSNTOA 最大逐格偏差为 0.0008 W/m²。海洋文件 <code>sst_ice_CMIP6_DECK_E3SM_1x1_1850_clim_c20190125.nc</code> 的 SHA-256 随表提供。<a href="tables/eam_inventory.csv">输入文件与部门倍数</a> · <a href="tables/eam_boundary.csv">海洋边界和 namelist 核验</a> · <a href="tables/eam_monthly_validation.csv">逐月净通量与排放</a> · <a href="tables/eam_runs.csv">运行与重启凭据</a></p>
+<p><img src="figures/eam-history.png" alt="EAM 与六模式相同累计时段的全球净通量差、EAM 地表排放增量" loading="lazy" /></p>
+<p>图 11　左图的每个横坐标都使用相同起算月数，各自按日历加权；灰带为六个公开模式的范围。右图给出从实际运行输出积分的 CO、NO 全球地表通量增量，横轴注明每个点对应月或年。</p>
+<p>对齐各支头 7 个模拟月，EAM 的净通量差为 −0.139 W/m²；同期六个 ESGF 模式介于 −0.972 和 +0.256 W/m²。该数字包含特定起始季节与内部天气变率，此处用于检查积分和差值方向。上文的 30 年跨模式统计只含已经完成的 ESGF 配对。</p>
+<p>另将 ESGF 独立发布的模式顶净通量 rtmt 差值与三项 TOA 通量重构的 ERF 对照，全球平均差（rtmt 减重构，W/m²）为 EC-Earth3-AerChem −0.0000、GISS-E2-1-G −0.0000、MIROC6 0.0000、UKESM1-0-LL −0.0000。rtmt 的定义面在模式顶。</p>
+<p>报告数据截至北京时间 2026-12-03 11:27。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip">AerChemMIP Gallery</a></p>
+</article></main></body></html>

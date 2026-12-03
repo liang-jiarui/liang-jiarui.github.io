@@ -4841,7 +4841,7 @@
     "task_title": "AerChemMIP · EAM ne4",
     "task_about": "固定工业化前海洋边界的对照、近时效强迫因子、甲烷和火排放倍增试验。",
     "title": "CMIP6 · AerChemMIP · piClim-control",
-    "description": "1850 固定强迫对照，编译使用 F1850 库存下边界。",
+    "description": "1850 固定强迫对照，配对火排放倍增试验。此次 EAM ne4 积分采用 F1850 库存海温与海冰。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "aerchemmip_timeslice",
@@ -4970,7 +4970,7 @@
     "task_title": "AerChemMIP · EAM ne4",
     "task_about": "固定工业化前海洋边界的对照、近时效强迫因子、甲烷和火排放倍增试验。",
     "title": "CMIP6 · AerChemMIP · piClim-2xfire",
-    "description": "工业化前固定海温与海冰下，倍增 EAM 所表示的规定火源气体与气溶胶排放，配对 piClim-control。",
+    "description": "规定火源气体与气溶胶排放倍增，配对 piClim-control。此次 EAM ne4 积分采用 F1850 库存海温与海冰。",
     "compset": "F1850",
     "res": "ne4pg2_oQU480",
     "group": "aerchemmip_timeslice",
@@ -27990,9 +27990,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:11:53Z",
-    "model_date": "0712-07-05",
-    "model_date_observed_at": "2026-12-03T02:45:56Z",
+    "estimated_finish_at": "2026-12-07T15:04:46Z",
+    "model_date": "0712-09-08",
+    "model_date_observed_at": "2026-12-03T02:50:43Z",
     "run_notices": [
       {
         "run_id": "legacy-3b0cf0201eba99100eaa5c98b89f4d7a",
@@ -29078,9 +29078,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:03:30Z",
-    "model_date": "0093-08-15",
-    "model_date_observed_at": "2026-12-03T02:45:55Z",
+    "estimated_finish_at": "2026-12-09T05:25:04Z",
+    "model_date": "0093-10-07",
+    "model_date_observed_at": "2026-12-03T02:50:43Z",
     "run_notices": [
       {
         "run_id": "legacy-9ab3904980ebb51a2276f6698ba355da",
@@ -37147,6 +37147,182 @@
       ],
       "archives": [
         "EarthModelHub/archive/gcadj/modern_co_fire/attempts/july_2023_gfed5/5d0bb9ac7baf44b2b330272dc06bdc31"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed4",
+    "task": "gcadj_modern_co_fire",
+    "name": "fcsd_hco_2023_geosfp_gfed4",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "FCSD_HCO · 2023 · GEOS-FP · GFED4.1s",
+    "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED4.1s 检查全球 FullChem 正向及伴随积分。",
+    "compset": "FullChem · GEOS-FP · GFED4.1s",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "FCSD_HCO 2023 · FullChem 2×2.5°",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T02:49:17Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint · 2023 年 7 月火源 CO 柱与梯度",
+        "path": "reports/library/gcadj-modern-co-fire/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed4"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed4"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed5",
+    "task": "gcadj_modern_co_fire",
+    "name": "fcsd_hco_2023_geosfp_gfed5",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "FCSD_HCO · 2023 · GEOS-FP · GFED5.1NRT",
+    "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED5.1NRT 检查全球 FullChem 正向及伴随积分。",
+    "compset": "FullChem · GEOS-FP · GFED5.1NRT",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "FCSD_HCO 2023 · FullChem 2×2.5°",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T02:49:17Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint · 2023 年 7 月火源 CO 柱与梯度",
+        "path": "reports/library/gcadj-modern-co-fire/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed5"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed5"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed4",
+    "task": "gcadj_modern_co_fire",
+    "name": "fcsd_hco_2023_merra2_gfed4",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "FCSD_HCO · 2023 · MERRA-2 · GFED4.1s",
+    "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED4.1s 检查全球 FullChem 正向及伴随积分。",
+    "compset": "FullChem · MERRA-2 · GFED4.1s",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "FCSD_HCO 2023 · FullChem 2×2.5°",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T02:49:17Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint · 2023 年 7 月火源 CO 柱与梯度",
+        "path": "reports/library/gcadj-modern-co-fire/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed4"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed4"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed5",
+    "task": "gcadj_modern_co_fire",
+    "name": "fcsd_hco_2023_merra2_gfed5",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "FCSD_HCO · 2023 · MERRA-2 · GFED5.1NRT",
+    "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED5.1NRT 检查全球 FullChem 正向及伴随积分。",
+    "compset": "FullChem · MERRA-2 · GFED5.1NRT",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "FCSD_HCO 2023 · FullChem 2×2.5°",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-07-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T02:49:17Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint · 2023 年 7 月火源 CO 柱与梯度",
+        "path": "reports/library/gcadj-modern-co-fire/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed5"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed5"
       ]
     }
   },
@@ -64039,9 +64215,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T05:19:22Z",
-    "model_date": "2017-09-28",
-    "model_date_observed_at": "2026-12-03T02:47:08Z",
+    "estimated_finish_at": "2026-12-04T05:16:01Z",
+    "model_date": "2017-10-03",
+    "model_date_observed_at": "2026-12-03T02:50:38Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",

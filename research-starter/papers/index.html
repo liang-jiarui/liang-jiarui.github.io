@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Zotero papers in the ResearchStarter literature gallery.">
+  <title>Paper Library · ResearchStarter</title>
+  <link rel="stylesheet" href="../hub-nav.css">
+  <link rel="stylesheet" href="papers.css">
+  <script type="module" src="papers.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#paper-search">Skip to paper search</a>
+  <nav class="research-nav" data-page="papers" aria-label="Research galleries">
+    <div class="research-nav__inner">
+      <a class="research-nav__home" href="../index.html">ResearchStarter</a>
+      <div class="research-nav__hubs">
+        <a href="../../EarthModelHub/docs/simulations/index.html">EMH</a>
+        <a href="../../ObservationHub/docs/observations/index.html">ObsHub</a>
+        <a href="../../MachineLearningHub/docs/gallery/index.html">MLHub</a>
+        <a href="../paper-replicates/index.html">Paper Replicates</a>
+        <a href="index.html" aria-current="page">Paper Library</a>
+        <a href="../../EarthModelHub/docs/simulations/reports/index.html">Reports</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <div>
+        <h1>Paper Library</h1>
+        <p>Browse Zotero papers by collection and open the original article.</p>
+      </div>
+      <div class="source-actions">
+        <button type="button" id="refresh">Refresh from Zotero</button>
+        <button type="button" id="open-source" class="primary">Open personal library</button>
+      </div>
+    </header>
+
+    <div class="source-bar">
+      <span class="source-name"><span class="source-dot"></span><span id="source-name">Public Zotero publications</span></span>
+      <p id="sync-status" role="status"></p>
+      <button type="button" id="show-public" hidden>Return to public publications</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="collections" aria-labelledby="collection-heading">
+        <h2 id="collection-heading">Collections</h2>
+        <div id="collection-tree"></div>
+      </aside>
+
+      <section class="results" aria-labelledby="results-heading">
+        <div class="results-controls">
+          <h2 id="results-heading">Papers</h2>
+          <search>
+            <label for="paper-search" class="visually-hidden">Search papers</label>
+            <input id="paper-search" type="search" placeholder="Search title, author, journal or DOI" autocomplete="off">
+          </search>
+          <div class="filters">
+            <label>Year <select id="year"><option value="">All years</option></select></label>
+            <label>Type <select id="type"><option value="">All types</option></select></label>
+            <label>Sort <select id="sort">
+              <option value="year">Newest published</option>
+              <option value="added">Recently added</option>
+              <option value="title">Title A–Z</option>
+            </select></label>
+          </div>
+          <p id="paper-count" role="status"></p>
+        </div>
+        <ul id="paper-list" class="paper-list" aria-label="Matching papers"></ul>
+        <button type="button" id="show-more" hidden>Show more papers</button>
+        <noscript><p class="notice">Enable JavaScript to browse the library, or visit <a href="https://www.zotero.org/users/10843337/publications">My Publications on Zotero</a>.</p></noscript>
+      </section>
+
+      <section class="paper-details" id="paper-details" aria-label="Paper details" tabindex="-1"></section>
+    </div>
+  </main>
+
+  <dialog id="source-dialog" aria-labelledby="source-heading">
+    <div class="dialog-heading">
+      <h2 id="source-heading">Open personal library</h2>
+      <button type="button" id="close-source">Close</button>
+    </div>
+    <form id="connect-form">
+      <h3>Connect to Zotero</h3>
+      <p>Use a <a href="https://www.zotero.org/settings/keys/new" target="_blank" rel="noopener noreferrer">Zotero key with library read access</a>. The key stays in memory while this page is open.</p>
+      <label>Zotero user ID <input name="user" inputmode="numeric" pattern="[0-9]+" required value="10843337"></label>
+      <label>Zotero API key <input name="key" type="password" autocomplete="off" spellcheck="false" required></label>
+      <button type="submit" class="primary">Connect for this tab</button>
+    </form>
+    <div class="file-source">
+      <h3>Import a library file</h3>
+      <p>Choose a ResearchStarter snapshot or a Zotero CSL JSON export. The file is read in this tab.</p>
+      <input id="import-file" aria-label="Choose a library JSON file" type="file" accept=".json,application/json">
+    </div>
+    <p id="source-status" role="status"></p>
+  </dialog>
+</body>
+</html>

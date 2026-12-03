@@ -117,6 +117,14 @@ python -m scripts.gcadj.canada_co_validation.collocate \
     --gfed4 &quot;$case_root/etl_202307_gfed4/attempts/695a25ff837444b9966b7c8d33813f3d&quot; \
     --gfed5 &quot;$case_root/etl_202307_gfed5/attempts/a90f20bdd8f848e897ac2bae1df4b338&quot;
 </code></pre>
+<p>重新积分时通过 Gallery 提交。将 <code>case_name</code> 设为上表任一案例的末段，使用返回的新运行 ID 做匹配。</p>
+<pre><code class="language-bash">case_name=etl_202307_gfed4
+case_dir=&quot;$PWD/cases/gcadj/gcadj_hemco_tang_2023/$case_name&quot;
+mkdir -p &quot;$case_dir&quot;
+prefix/mamba/envs/hub/bin/python -m src.simulations runs launch \
+    &quot;@voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/$case_name&quot; \
+    --cwd &quot;$case_dir&quot; --sbatch -- &quot;$PWD/scripts/gcadj/canada_co_validation/run_aircraft.sbatch&quot;
+</code></pre>
 <h2>同系列论文的复现入口</h2>
 <ul>
 <li><strong>2023 年火季 CO 反演。</strong> Byrne 等用全球 2° × 2.5°、MERRA-2 的 CMS-Flux 4D-Var。可用同一加拿大森林范围及 TROPOMI 平均核对照七月至火季的柱 CO 和后验 CO 通量。Voshtani 等 Fig. 13 的 NOAA 飞机，以及同期塔站，可作为独立浓度检验。<a href="https://doi.org/10.1038/s41586-024-07878-z">Byrne 等（2024）</a> · <a href="https://doi.org/10.5194/acp-25-15527-2025">Voshtani 等（2025）</a></li>

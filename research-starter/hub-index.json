@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:48:12Z",
+  "updated_at": "2026-12-03T08:57:46Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -27134,6 +27134,66 @@
       "description": "Quilcaille 2023 OSCAR v3.1。案例 paper_ssp245-stratO3。组 attribution。时段 2020–2100（含首尾标签）。script ssp245-stratO3，region RCP_5reg，n_config 4，seed 42，substeps 4，set_mc 12，依赖 hist-stratO3, spinup, ssp245。"
     },
     {
+      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMAQ v6 CB6r5/AE7 · 12SE1 · 1 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_cb6r5_12se1_1h",
+      "keywords": [
+        "2022-07-01T00:00:00Z",
+        "2022-07-01T01:00:00Z",
+        "@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h",
+        "CMAQv6.0_ISAM",
+        "RAMS–CMAQ/ISAM 组件短测",
+        "chemistry",
+        "cmaq_cb6r5_12se1_1h",
+        "rams_cmaq_isam_smokes",
+        "ramscmaq",
+        "smoke"
+      ],
+      "description": "EPA 12SE1 基准输入，WRF/MCIP 气象，关闭 ISAM 的化学对照。"
+    },
+    {
+      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_isam_ozone_12se1_1h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMAQ v6 ISAM 臭氧归因 · 12SE1 · 1 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_isam_ozone_12se1_1h",
+      "keywords": [
+        "2022-07-01T00:00:00Z",
+        "2022-07-01T01:00:00Z",
+        "@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_isam_ozone_12se1_1h",
+        "CMAQv6.0_ISAM",
+        "RAMS–CMAQ/ISAM 组件短测",
+        "cmaq_isam_ozone_12se1_1h",
+        "rams_cmaq_isam_smokes",
+        "ramscmaq",
+        "smoke",
+        "source_apportionment"
+      ],
+      "description": "EPA 12SE1 基准输入，WRF/MCIP 气象。验证 O₃ 标签、闭合、时钟及 ISAM 重启文件。"
+    },
+    {
+      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "RAMS 6.4.00 理想化超级单体 · 40 分钟",
+      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Frams_supercell_40min",
+      "keywords": [
+        "1991-04-26T21:00:00Z",
+        "1991-04-26T21:40:00Z",
+        "@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min",
+        "CMAQv6.0_ISAM",
+        "RAMS–CMAQ/ISAM 组件短测",
+        "meteorology",
+        "rams_cmaq_isam_smokes",
+        "rams_supercell_40min",
+        "ramscmaq",
+        "smoke"
+      ],
+      "description": "原生 RAMSIN.supercelltest，2 km，25 × 35 × 40，串行积分。"
+    },
+    {
       "id": "emh:simulation:@seland_2020_noresm2/noresm/noresm2.0.6/e01_picontrol_N1850_f19_tn14_1600-2099",
       "hub": "EMH",
       "type": "Simulation",
@@ -32206,6 +32266,17 @@
         "quilcaille_2023_oscar_cmip6"
       ],
       "description": "用 OSCAR 第 3.1 版做 CMIP6 的碳循环和气候试验。"
+    },
+    {
+      "id": "emh:task:rams_cmaq_isam_smokes",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "RAMS–CMAQ/ISAM 组件短测",
+      "url": "../EarthModelHub/docs/simulations/?task=rams_cmaq_isam_smokes",
+      "keywords": [
+        "rams_cmaq_isam_smokes"
+      ],
+      "description": "分别验证 RAMS 原生理想化积分、CMAQ 基础化学积分及 ISAM 臭氧归因。CMAQ 使用 EPA 基准的 WRF/MCIP 气象。端到端 RAMS 气象驱动需独立验证转换接口。"
     },
     {
       "id": "emh:task:seland_2020_noresm2",
@@ -38805,6 +38876,46 @@
   ],
   "recent": [
     {
+      "id": "emh:task:rams_cmaq_isam_smokes",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "RAMS–CMAQ/ISAM 组件短测",
+      "description": "分别验证 RAMS 原生理想化积分、CMAQ 基础化学积分及 ISAM 臭氧归因。CMAQ 使用 EPA 基准的 WRF/MCIP 气象。端到端 RAMS 气象驱动需独立验证转换接口。",
+      "url": "../EarthModelHub/docs/simulations/?task=rams_cmaq_isam_smokes",
+      "date": "2026-12-03T08:57:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMAQ v6 CB6r5/AE7 · 12SE1 · 1 小时",
+      "description": "EPA 12SE1 基准输入，WRF/MCIP 气象，关闭 ISAM 的化学对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_cb6r5_12se1_1h",
+      "date": "2026-12-03T08:57:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_isam_ozone_12se1_1h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMAQ v6 ISAM 臭氧归因 · 12SE1 · 1 小时",
+      "description": "EPA 12SE1 基准输入，WRF/MCIP 气象。验证 O₃ 标签、闭合、时钟及 ISAM 重启文件。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_isam_ozone_12se1_1h",
+      "date": "2026-12-03T08:57:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "RAMS 6.4.00 理想化超级单体 · 40 分钟",
+      "description": "原生 RAMSIN.supercelltest，2 km，25 × 35 × 40，串行积分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Frams_supercell_40min",
+      "date": "2026-12-03T08:57:46Z",
+      "change": "added"
+    },
+    {
       "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -39040,46 +39151,6 @@
       "description": "Integrate the 12 published posterior CO and CO2 fields and their three Monte Carlo ensembles using the original Canadian forest mask.",
       "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_2023_archive",
       "date": "2026-12-03T04:27:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_202107_column_fixoh",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2026 · July 2021 Column-FixOH combustion CO replay",
-      "description": "Run the same v35n grid with the archived Column-FixOH anthropogenic and fire CO fluxes, prescribed July 2013 OH and the EMH CO production and initial fields.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh",
-      "date": "2026-12-03T04:27:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/ramscmaq/CMAQv6.0_ISAM/C01_Y2014_GC",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "C01_Y2014_GC · RAMS–CMAQ/ISAM",
-      "description": "2014 RAMS 气象、2014 GEOS-Chem 侧边界。D01 125 km，D02 5 km。五月起转，六月至八月验收。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Framscmaq%2FCMAQv6.0_ISAM%2FC01_Y2014_GC",
-      "date": "2026-12-03T04:17:04Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/ramscmaq/CMAQv6.0_ISAM/C02_Y2014_Static",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "C02_Y2014_Static · RAMS–CMAQ/ISAM",
-      "description": "2014 RAMS 气象、CAMx 静态常值侧边界。D01 125 km，D02 5 km。五月起转，六月至八月验收。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Framscmaq%2FCMAQv6.0_ISAM%2FC02_Y2014_Static",
-      "date": "2026-12-03T04:17:04Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/ramscmaq/CMAQv6.0_ISAM/C03_Y2017_GC",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "C03_Y2017_GC · RAMS–CMAQ/ISAM",
-      "description": "2017 RAMS 气象、2017 GEOS-Chem 侧边界。D01 125 km，D02 5 km。五月起转，六月至八月验收。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Framscmaq%2FCMAQv6.0_ISAM%2FC03_Y2017_GC",
-      "date": "2026-12-03T04:17:04Z",
       "change": "added"
     },
     {

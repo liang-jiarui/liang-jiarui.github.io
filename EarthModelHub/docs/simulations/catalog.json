@@ -5886,9 +5886,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:18:32Z",
-    "model_date": "0008-03-11",
-    "model_date_observed_at": "2026-12-03T08:45:19Z",
+    "estimated_finish_at": "2026-12-04T03:22:59Z",
+    "model_date": "0008-05-26",
+    "model_date_observed_at": "2026-12-03T08:55:36Z",
     "run_notices": [
       {
         "run_id": "legacy-2ca4d49b06b7f60d574c6098755b990a",
@@ -6039,9 +6039,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:17:20Z",
-    "model_date": "0008-03-11",
-    "model_date_observed_at": "2026-12-03T08:45:21Z",
+    "estimated_finish_at": "2026-12-04T03:21:10Z",
+    "model_date": "0008-05-26",
+    "model_date_observed_at": "2026-12-03T08:55:38Z",
     "run_notices": [
       {
         "run_id": "legacy-4adab0e69c5b625e2ff9252393046020",
@@ -29146,9 +29146,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:05:13Z",
-    "model_date": "0726-04-20",
-    "model_date_observed_at": "2026-12-03T08:45:22Z",
+    "estimated_finish_at": "2026-12-07T14:19:58Z",
+    "model_date": "0726-09-10",
+    "model_date_observed_at": "2026-12-03T08:55:51Z",
     "run_notices": [
       {
         "run_id": "legacy-3b0cf0201eba99100eaa5c98b89f4d7a",
@@ -30234,9 +30234,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-10T22:34:51Z",
-    "model_date": "0103-09-02",
-    "model_date_observed_at": "2026-12-03T08:45:22Z",
+    "estimated_finish_at": "2026-12-10T03:47:47Z",
+    "model_date": "0103-12-26",
+    "model_date_observed_at": "2026-12-03T08:55:49Z",
     "run_notices": [
       {
         "run_id": "legacy-46105687e46a86a285cdbdf0c4a4eb43",
@@ -58806,6 +58806,139 @@
     }
   },
   {
+    "id": "@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min",
+    "task": "rams_cmaq_isam_smokes",
+    "name": "rams_supercell_40min",
+    "model": "ramscmaq",
+    "version": "CMAQv6.0_ISAM",
+    "task_title": "RAMS–CMAQ/ISAM 组件短测",
+    "task_about": "分别验证 RAMS 原生理想化积分、CMAQ 基础化学积分及 ISAM 臭氧归因。CMAQ 使用 EPA 基准的 WRF/MCIP 气象。端到端 RAMS 气象驱动需独立验证转换接口。",
+    "title": "RAMS 6.4.00 理想化超级单体 · 40 分钟",
+    "description": "原生 RAMSIN.supercelltest，2 km，25 × 35 × 40，串行积分。",
+    "compset": "",
+    "res": "",
+    "group": "meteorology",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1991-04-26T21:00:00Z",
+      "end": "1991-04-26T21:40:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-03T08:54:05Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "73043205068840f68f5f48dd6968b229",
+        "status": "completed",
+        "started_at": "2026-12-03T08:52:47Z",
+        "finished_at": "2026-12-03T08:54:05Z"
+      },
+      {
+        "run_id": "0b80e5f5fba44a139a7855d1aa9cb6ea",
+        "status": "failed",
+        "started_at": "2026-12-03T08:50:28Z",
+        "finished_at": "2026-12-03T08:51:48Z"
+      }
+    ],
+    "created_at": "2026-12-03T08:50:28Z",
+    "result_time": "2026-12-03T08:54:05Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ramscmaq/CMAQv6.0_ISAM"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min"
+      ],
+      "archives": [
+        "EarthModelHub/archive/ramscmaq/CMAQv6.0_ISAM/rams_supercell_40min/runs/73043205068840f68f5f48dd6968b229"
+      ]
+    }
+  },
+  {
+    "id": "@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h",
+    "task": "rams_cmaq_isam_smokes",
+    "name": "cmaq_cb6r5_12se1_1h",
+    "model": "ramscmaq",
+    "version": "CMAQv6.0_ISAM",
+    "task_title": "RAMS–CMAQ/ISAM 组件短测",
+    "task_about": "分别验证 RAMS 原生理想化积分、CMAQ 基础化学积分及 ISAM 臭氧归因。CMAQ 使用 EPA 基准的 WRF/MCIP 气象。端到端 RAMS 气象驱动需独立验证转换接口。",
+    "title": "CMAQ v6 CB6r5/AE7 · 12SE1 · 1 小时",
+    "description": "EPA 12SE1 基准输入，WRF/MCIP 气象，关闭 ISAM 的化学对照。",
+    "compset": "",
+    "res": "",
+    "group": "chemistry",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2022-07-01T00:00:00Z",
+      "end": "2022-07-01T01:00:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T08:48:58Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ramscmaq/CMAQv6.0_ISAM"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h"
+      ]
+    }
+  },
+  {
+    "id": "@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_isam_ozone_12se1_1h",
+    "task": "rams_cmaq_isam_smokes",
+    "name": "cmaq_isam_ozone_12se1_1h",
+    "model": "ramscmaq",
+    "version": "CMAQv6.0_ISAM",
+    "task_title": "RAMS–CMAQ/ISAM 组件短测",
+    "task_about": "分别验证 RAMS 原生理想化积分、CMAQ 基础化学积分及 ISAM 臭氧归因。CMAQ 使用 EPA 基准的 WRF/MCIP 气象。端到端 RAMS 气象驱动需独立验证转换接口。",
+    "title": "CMAQ v6 ISAM 臭氧归因 · 12SE1 · 1 小时",
+    "description": "EPA 12SE1 基准输入，WRF/MCIP 气象。验证 O₃ 标签、闭合、时钟及 ISAM 重启文件。",
+    "compset": "",
+    "res": "",
+    "group": "source_apportionment",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2022-07-01T00:00:00Z",
+      "end": "2022-07-01T01:00:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T08:48:58Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_isam_ozone_12se1_1h"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ramscmaq/CMAQv6.0_ISAM"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ramscmaq/CMAQv6.0_ISAM/cmaq_isam_ozone_12se1_1h"
+      ]
+    }
+  },
+  {
     "id": "@seland_2020_noresm2/noresm/noresm2.0.6/e01_picontrol_N1850_f19_tn14_1600-2099",
     "task": "seland_2020_noresm2",
     "name": "seland2020_LM_piControl",
@@ -66056,9 +66189,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T15:32:42Z",
-    "model_date": "2020-04-30",
-    "model_date_observed_at": "2026-12-03T08:45:37Z",
+    "estimated_finish_at": "2026-12-03T14:18:34Z",
+    "model_date": "2020-06-14",
+    "model_date_observed_at": "2026-12-03T08:56:44Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",

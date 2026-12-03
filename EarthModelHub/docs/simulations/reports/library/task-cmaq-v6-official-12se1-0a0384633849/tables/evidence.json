@@ -1,0 +1,142 @@
+[
+  {
+    "case_id": "@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
+    "run_id": "2b56944e178b41a59ffc761ffd4ed136",
+    "outcome": {
+      "passed": true,
+      "actual_period": {
+        "start": "2022-07-01T00:00:00Z",
+        "end": "2022-07-03T00:00:00Z"
+      },
+      "days": [
+        {
+          "date": "2022-07-01",
+          "aconc": "output/CCTM_ACONC_v6_intel_Bench_2022_12SE1_20220701.nc",
+          "cgrid": "output/CCTM_CGRID_v6_intel_Bench_2022_12SE1_20220701.nc",
+          "wetdep1": "output/CCTM_WETDEP1_v6_intel_Bench_2022_12SE1_20220701.nc",
+          "rank0_log": "output/LOGS/CTM_LOG_000.v6_intel_Bench_2022_12SE1_20220701",
+          "ranks_completed": 32
+        },
+        {
+          "date": "2022-07-02",
+          "aconc": "output/CCTM_ACONC_v6_intel_Bench_2022_12SE1_20220702.nc",
+          "cgrid": "output/CCTM_CGRID_v6_intel_Bench_2022_12SE1_20220702.nc",
+          "wetdep1": "output/CCTM_WETDEP1_v6_intel_Bench_2022_12SE1_20220702.nc",
+          "rank0_log": "output/LOGS/CTM_LOG_000.v6_intel_Bench_2022_12SE1_20220702",
+          "ranks_completed": 32
+        }
+      ],
+      "mechanism": "cb6r5_ae7_aq",
+      "host": "comput16",
+      "reference": "https://cmaq-release-benchmark-data-for-easy-download.s3.amazonaws.com/v6/output_CCTM_v6_gcc_Bench_2022_12SE1_cb6r5_stage.tar.gz",
+      "official_script_sha256": "00eade06f35b92c187dd8d2f7d9fc7156f4c193c2f2aa62e35d3d7508d669fff"
+    },
+    "reference_url": "https://cmaq-release-benchmark-data-for-easy-download.s3.amazonaws.com/v6/output_CCTM_v6_gcc_Bench_2022_12SE1_cb6r5_stage.tar.gz",
+    "input_bytes": 24110090013,
+    "input_integrity": {
+      "files": 71,
+      "etag_verified": 71,
+      "bytes": 24110090013
+    },
+    "reference_bytes": 1480728710,
+    "reference_sha256": "fcd7f5a6536fb61b2c43db394f1f23a036e55d43038642297348946b889d9f96",
+    "fields": {
+      "ACONC": {
+        "n_compared": 224,
+        "local": [],
+        "official": [],
+        "different_shape_or_units_or_empty": []
+      },
+      "WETDEP1": {
+        "n_compared": 142,
+        "local": [],
+        "official": [],
+        "different_shape_or_units_or_empty": []
+      }
+    },
+    "official_max_closure_ppb": null
+  },
+  {
+    "case_id": "@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
+    "run_id": "987a1159ece148298a5865d734506d46",
+    "outcome": {
+      "passed": true,
+      "actual_period": {
+        "start": "2022-07-01T00:00:00Z",
+        "end": "2022-07-03T00:00:00Z"
+      },
+      "days": [
+        {
+          "date": "2022-07-01",
+          "aconc": "output/CCTM_ACONC_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220701.nc",
+          "cgrid": "output/CCTM_CGRID_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220701.nc",
+          "wetdep1": "output/CCTM_WETDEP1_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220701.nc",
+          "rank0_log": "output/LOGS/CTM_LOG_000.v6_ISAM_intel_Bench_2022_12SE1_gcc_20220701",
+          "ranks_completed": 32,
+          "sa_cgrid": "output/CCTM_SA_CGRID_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220701.nc",
+          "sa_aconc": "output/CCTM_SA_ACONC_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220701.nc",
+          "ozone_tags": [
+            "O3_BCO",
+            "O3_ICO",
+            "O3_NCE",
+            "O3_NCF",
+            "O3_OTH"
+          ],
+          "max_closure_ppb": 1.862650931411247e-05
+        },
+        {
+          "date": "2022-07-02",
+          "aconc": "output/CCTM_ACONC_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220702.nc",
+          "cgrid": "output/CCTM_CGRID_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220702.nc",
+          "wetdep1": "output/CCTM_WETDEP1_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220702.nc",
+          "rank0_log": "output/LOGS/CTM_LOG_000.v6_ISAM_intel_Bench_2022_12SE1_gcc_20220702",
+          "ranks_completed": 32,
+          "sa_cgrid": "output/CCTM_SA_CGRID_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220702.nc",
+          "sa_aconc": "output/CCTM_SA_ACONC_v6_ISAM_intel_Bench_2022_12SE1_gcc_20220702.nc",
+          "ozone_tags": [
+            "O3_BCO",
+            "O3_ICO",
+            "O3_NCE",
+            "O3_NCF",
+            "O3_OTH"
+          ],
+          "max_closure_ppb": 1.8626464523552322e-05
+        }
+      ],
+      "mechanism": "cracmm3",
+      "host": "comput22",
+      "reference": "https://cmaq-release-benchmark-data-for-easy-download.s3.amazonaws.com/v6/ISAM_Benchmark/CMAQv6.0_ISAM_2022_12SE1_Benchmark_2day_Output.tar.gz",
+      "official_script_sha256": "889bd58d20e8cb39fe5838dac4d1bc321ff5eee5435d73570cddf4b6d7482d9e"
+    },
+    "reference_url": "https://cmaq-release-benchmark-data-for-easy-download.s3.amazonaws.com/v6/ISAM_Benchmark/CMAQv6.0_ISAM_2022_12SE1_Benchmark_2day_Output.tar.gz",
+    "input_bytes": 24062139861,
+    "input_integrity": {
+      "files": 72,
+      "etag_verified": 72,
+      "bytes": 24062139861
+    },
+    "reference_bytes": 4138827700,
+    "reference_sha256": "c79ba6a488cb09a1fabdd88dadde4c1d76163bd0af60703bddaa6e4794b6049f",
+    "fields": {
+      "ACONC": {
+        "n_compared": 294,
+        "local": [],
+        "official": [],
+        "different_shape_or_units_or_empty": []
+      },
+      "WETDEP1": {
+        "n_compared": 197,
+        "local": [],
+        "official": [],
+        "different_shape_or_units_or_empty": []
+      },
+      "SA_ACONC": {
+        "n_compared": 515,
+        "local": [],
+        "official": [],
+        "different_shape_or_units_or_empty": []
+      }
+    },
+    "official_max_closure_ppb": 1.869318566605216e-05
+  }
+]

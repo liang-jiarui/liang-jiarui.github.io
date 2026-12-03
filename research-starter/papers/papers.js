@@ -1,4 +1,3 @@
-const PUBLIC_USER = '10843337';
 const PAGE_SIZE = 25;
 const TYPES = {
   journalArticle: 'Journal article', preprint: 'Preprint', conferencePaper: 'Conference paper',
@@ -7,13 +6,12 @@ const TYPES = {
   chapter: 'Book chapter', 'entry-encyclopedia': 'Reference entry'
 };
 const sourceLabels = {
-  public: 'Public Zotero publications',
-  cloud: 'Personal Zotero library · This tab',
+  public: 'Zotero catalog',
   file: 'Imported Zotero library · This tab'
 };
 const $ = (id) => document.getElementById(id);
 const state = { mode: 'public', papers: [], collections: [], folder: '', limit: PAGE_SIZE, byFolder: new Map() };
-let activeLoad;
+let publishedCatalog;
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -44,11 +42,11 @@ function link(label, href) {
 
 function normalizeCatalog(catalog, mode) {
   const isCSL = Array.isArray(catalog);
-  if (!isCSL && (!catalog || !Array.isArray(catalog.papers) || !Array.isArray(catalog.collections))) {
+  if (!isCSL && (!catalog || !Array.isArray(catalog.papers))) {
     throw new Error('Choose a ResearchStarter snapshot or a CSL JSON export.');
   }
   const records = isCSL ? catalog : catalog.papers;
-  const collectionRecords = isCSL ? [] : catalog.collections;
+  const collectionRecords = Array.isArray(catalog.collections) ? catalog.collections : [];
   const papers = records.flatMap((record, index) => {
     const title = typeof record?.title === 'string' ? record.title.trim() : '';
     const type = isCSL ? record?.type : record?.itemType;
@@ -64,7 +62,7 @@ function normalizeCatalog(catalog, mode) {
     const date = isCSL ? record.issued?.['date-parts']?.[0]?.join('-') : record.date;
     const year = String(date || '').match(/\b(?:1\d{3}|20\d{2}|21\d{2})\b/)?.[0] || '';
     const venue = String(record.publicationTitle || record.proceedingsTitle || record.bookTitle ||
-      record.repository || record.university || record.institution || record.publisher || record['container-title'] || '');
+      record.repository || record.university || record.institution || record.publisher || record['container-title'] || '').trim();
     const doi = String(record.DOI || '').trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '');
     const doiLink = /^10\.\d{4,9}\/\S+$/i.test(doi)
       ? 'https://doi.org/' + doi.split('/').map(encodeURIComponent).join('/')
@@ -72,7 +70,8 @@ function normalizeCatalog(catalog, mode) {
     const sourceLink = doiLink || external(record.url || record.URL);
     const key = isCSL ? String(record.id || '').match(/\/items\/([A-Z0-9]{8})$/)?.[1] : record.key;
     const hasLocalKey = /^[A-Z0-9]{8}$/.test(key || '') && mode !== 'public';
-    const folders = Array.isArray(record.collections) ? record.collections : [];
+    const folders = mode === 'public' ? [venue].filter(Boolean)
+      : Array.isArray(record.collections) ? record.collections : [];
     return [{
       id: index, title, kind: TYPES[type], authors, year, date, venue, doi: doiLink ? doi : '',
       added: String(record.dateAdded || ''), folders,
@@ -82,17 +81,18 @@ function normalizeCatalog(catalog, mode) {
       search: [title, authors.join(' '), venue, doi, year, TYPES[type]].join(' ').toLocaleLowerCase()
     }];
   });
-  const collections = collectionRecords
-    .filter((entry) => typeof entry?.key === 'string' && typeof entry.name === 'string')
-    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  const collections = mode === 'public'
+    ? [...new Set(papers.map((paper) => paper.venue).filter(Boolean))].map((name) => ({ key: name, name }))
+    : collectionRecords.filter((entry) => typeof entry?.key === 'string' && typeof entry.name === 'string');
+  collections.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   return { papers, collections };
 }
 
-function setCatalog(catalog, mode, message, credentials) {
+function setCatalog(catalog, mode, message) {
   const next = normalizeCatalog(catalog, mode);
   const modeChanged = state.mode !== mode;
   const selected = state.selected;
-  Object.assign(state, next, { mode, credentials, limit: PAGE_SIZE, folder: modeChanged ? '' : state.folder });
+  Object.assign(state, next, { mode, limit: PAGE_SIZE, folder: modeChanged ? '' : state.folder });
   state.byFolder = new Map(state.collections.map((folder) => [folder.key, { ...folder, ids: new Set() }]));
   for (const paper of state.papers) {
     for (const key of paper.folders) {
@@ -109,10 +109,14 @@ function setCatalog(catalog, mode, message, credentials) {
 
   setOptions($('year'), [...new Set(state.papers.map((paper) => paper.year).filter(Boolean))].sort().reverse(), 'All years', modeChanged);
   setOptions($('type'), [...new Set(state.papers.map((paper) => paper.kind))].sort(), 'All types', modeChanged);
+  const addedOption = $('sort').querySelector('[value="added"]');
+  addedOption.hidden = !state.papers.some((paper) => paper.added);
+  if (addedOption.hidden && $('sort').value === 'added') $('sort').value = 'year';
   $('source-name').textContent = sourceLabels[mode];
+  $('collection-heading').textContent = mode === 'public' ? 'Journals and publications' : 'Collections';
   $('sync-status').textContent = message;
   $('show-public').hidden = mode === 'public';
-  $('refresh').hidden = mode === 'file';
+  $('retry').hidden = true;
   renderCollections();
   renderResults();
 }
@@ -124,7 +128,7 @@ function setOptions(select, values, label, reset) {
 }
 
 function renderCollections() {
-  const tree = element('ul', '', 'collection-list');
+  const tree = element('ul', '', state.mode === 'public' ? 'collection-list publication-list' : 'collection-list');
   const children = new Map();
   const seen = new Set();
 
@@ -181,7 +185,7 @@ function renderDetails(paper) {
     ['Publication', paper.venue],
     ['Date', paper.date],
     ['DOI', paper.doi],
-    ['Collections', paper.folders.map((key) => state.byFolder.get(key)?.name).filter(Boolean).join(', ')]
+    ['Collections', state.mode === 'file' ? paper.folders.map((key) => state.byFolder.get(key)?.name).filter(Boolean).join(', ') : '']
   ]) {
     if (value) fields.append(element('dt', label), element('dd', value));
   }
@@ -208,9 +212,10 @@ function renderResults() {
     return a.title.localeCompare(b.title);
   });
 
-  state.selected = visible.includes(state.selected) ? state.selected : visible[0];
+  const shown = visible.slice(0, state.limit);
+  state.selected = shown.includes(state.selected) ? state.selected : shown[0];
   const rows = document.createDocumentFragment();
-  for (const paper of visible.slice(0, state.limit)) {
+  for (const paper of shown) {
     const row = element('li', '', 'paper-row');
     const pick = element('button', '', 'paper-select');
     pick.type = 'button';
@@ -239,74 +244,27 @@ function renderResults() {
   renderDetails(state.selected);
 }
 
-async function getZotero(user, endpoint, key, signal) {
-  const items = [];
-  const base = new URL('https://api.zotero.org/users/' + user + '/' + endpoint);
-  const headers = { 'Zotero-API-Version': '3' };
-  if (key) headers['Zotero-API-Key'] = key;
-  if (endpoint === 'items/top') {
-    base.searchParams.set('itemType', 'journalArticle || preprint || conferencePaper || thesis || report || bookSection || book || manuscript');
-  }
-  const limit = 100;
-  base.searchParams.set('limit', limit);
-  let page = [];
-  do {
-    base.searchParams.set('start', items.length);
-    const response = await fetch(base, { headers, signal, cache: 'no-store' });
-    if (response.status === 401 || response.status === 403) throw new Error('Check the Zotero user ID and the key’s library read permission.');
-    if (response.status === 429) throw new Error('Zotero is rate limiting requests. Try again shortly.');
-    if (!response.ok) throw new Error('Zotero returned HTTP ' + response.status + '.');
-    page = await response.json();
-    if (!Array.isArray(page)) throw new Error('Zotero returned an unexpected library format.');
-    items.push(...page.map(({ data }) => data));
-    if (!response.headers.get('Link')?.includes('rel="next"')) break;
-    const backoff = Number(response.headers.get('Backoff'));
-    if (backoff > 0) throw new Error('Zotero asked the browser to wait ' + backoff + ' seconds. Try again then.');
-  } while (page.length);
-  return items;
-}
-
-function beginLoad() {
-  activeLoad?.abort();
-  activeLoad = new AbortController();
-  return activeLoad;
-}
-
-async function loadCloud(credentials, { initial = false, connecting = false } = {}) {
-  const controller = beginLoad();
-  const status = $(connecting ? 'source-status' : 'sync-status');
-  const submit = $('connect-form').querySelector('button[type="submit"]');
-  const refresh = $('refresh');
-  const { user, key } = credentials;
-  submit.disabled = connecting;
-  refresh.disabled = true;
-  status.textContent = key ? 'Reading Zotero papers and collections…' : 'Checking Zotero for updates…';
-  const timeout = setTimeout(() => controller.abort('timeout'), 120000);
-
+async function showPublished() {
+  const previousMode = state.mode;
+  $('retry').hidden = true;
+  $('sync-status').textContent = 'Loading papers…';
   try {
-    const [papers, collections] = await Promise.all([
-      getZotero(user, key ? 'items/top' : 'publications/items/top', key, controller.signal),
-      key ? getZotero(user, 'collections', key, controller.signal) : []
-    ]);
-    if (activeLoad !== controller) return;
-    setCatalog({ papers, collections }, key ? 'cloud' : 'public',
-      'Synced ' + new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date()), credentials);
-    if (connecting) $('source-dialog').close();
-  } catch (error) {
-    if (activeLoad !== controller) return;
-    controller.abort();
-    if (initial && state.papers.length) {
-      status.textContent = 'Showing the saved public catalog. Refresh to retry Zotero.';
-    } else {
-      const detail = controller.signal.reason === 'timeout' ? ' Zotero took too long to respond.' : ' ' + error.message;
-      status.textContent = 'Sync failed.' + detail;
+    if (!publishedCatalog) {
+      const response = await fetch('catalog.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      publishedCatalog = await response.json();
     }
-  } finally {
-    clearTimeout(timeout);
-    if (activeLoad === controller) {
-      refresh.disabled = false;
-      submit.disabled = false;
-    }
+    if (state.mode !== previousMode) return;
+    const date = new Date(publishedCatalog.exportedAt);
+    const message = Number.isFinite(date.valueOf())
+      ? 'Exported ' + new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date)
+      : 'Published catalog';
+    setCatalog(publishedCatalog, 'public', message);
+  } catch {
+    if (state.mode !== previousMode) return;
+    publishedCatalog = null;
+    $('sync-status').textContent = 'The published catalog could not load.';
+    $('retry').hidden = false;
   }
 }
 
@@ -332,34 +290,9 @@ $('show-more').addEventListener('click', () => {
   renderResults();
   $('paper-list').children[previous]?.querySelector('button')?.focus();
 });
-$('open-source').addEventListener('click', () => {
-  $('source-status').textContent = '';
-  $('source-dialog').showModal();
-});
-$('close-source').addEventListener('click', () => $('source-dialog').close());
-$('source-dialog').addEventListener('close', () => {
-  $('connect-form').elements.key.value = '';
-  if ($('connect-form').querySelector('button[type="submit"]').disabled) {
-    beginLoad();
-    $('connect-form').querySelector('button[type="submit"]').disabled = false;
-    $('refresh').disabled = false;
-  }
-});
-$('connect-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const { user, key } = event.currentTarget.elements;
-  const secret = key.value.trim();
-  if (!secret) {
-    $('source-status').textContent = 'Enter a Zotero API key.';
-    return;
-  }
-  void loadCloud({ user: user.value, key: secret }, { connecting: true });
-});
-$('refresh').addEventListener('click', () => void loadCloud(state.credentials || { user: PUBLIC_USER }));
-$('show-public').addEventListener('click', () => {
-  setCatalog(publicSnapshot, 'public', 'Showing the saved public catalog.');
-  void loadCloud({ user: PUBLIC_USER }, { initial: true });
-});
+$('open-source').addEventListener('click', () => $('import-file').click());
+$('show-public').addEventListener('click', () => void showPublished());
+$('retry').addEventListener('click', () => void showPublished());
 $('import-file').addEventListener('change', async (event) => {
   const input = event.currentTarget;
   const file = input.files[0];
@@ -367,25 +300,11 @@ $('import-file').addEventListener('change', async (event) => {
   try {
     const catalog = JSON.parse(await file.text());
     setCatalog(catalog, 'file', 'Loaded from a local file.');
-    beginLoad();
-    $('refresh').disabled = false;
-    $('connect-form').querySelector('button[type="submit"]').disabled = false;
-    $('source-dialog').close();
   } catch (error) {
-    $('source-status').textContent = 'Import failed. ' + error.message;
+    $('sync-status').textContent = 'Import failed. ' + error.message;
   } finally {
     input.value = '';
   }
 });
 
-let publicSnapshot = { papers: [], collections: [] };
-try {
-  const response = await fetch('publications.json');
-  if (response.ok) publicSnapshot = await response.json();
-} catch {
-  // The public Zotero feed can still load if the saved catalog is unavailable.
-}
-if (!activeLoad) {
-  setCatalog(publicSnapshot, 'public', 'Showing the saved public catalog.');
-  void loadCloud({ user: PUBLIC_USER }, { initial: true });
-}
+void showPublished();

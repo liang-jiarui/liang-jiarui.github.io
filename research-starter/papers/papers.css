@@ -25,8 +25,6 @@ button, input, select {
 button:hover { background: var(--tint); }
 button:disabled { cursor: wait; opacity: .65; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.primary { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 650; }
-.primary:hover { background: #0a503e; }
 h1, h2, h3, p, ul { margin: 0; }
 h2 { font-size: 1rem; }
 .skip-link { position: absolute; z-index: 2; top: .5rem; left: .5rem; transform: translateY(-200%); background: #fff; padding: .45rem .7rem; }
@@ -61,6 +59,7 @@ main { max-width: 105rem; margin-inline: auto; padding: 1.35rem clamp(.65rem, 2v
 #collection-tree { max-height: min(70vh, 48rem); overflow: auto; }
 .collection-list { padding: 0; list-style: none; }
 .collection-list .collection-list { margin-inline-start: .6rem; padding-inline-start: .25rem; border-inline-start: 1px solid var(--line); }
+.publication-list .collection-button { padding-block: .55rem; }
 .collection-button, .paper-select {
   width: 100%;
   min-height: 2.5rem;
@@ -106,19 +105,6 @@ main { max-width: 105rem; margin-inline: auto; padding: 1.35rem clamp(.65rem, 2v
 .detail-links { display: flex; flex-wrap: wrap; gap: .55rem; }
 .detail-links a { display: inline-block; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: 7px; font-size: .875rem; font-weight: 650; }
 .detail-links a:hover { background: var(--tint); color: var(--accent); }
-
-dialog { width: min(31rem, calc(100% - 1.3rem)); max-height: calc(100% - 1.3rem); overflow: auto; padding: 1.1rem; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
-dialog::backdrop { background: #132a23a0; }
-.dialog-heading { display: flex; justify-content: space-between; gap: .6rem; align-items: center; }
-.dialog-heading h2 { font-size: 1.25rem; }
-dialog form, .file-source { display: grid; gap: .55rem; padding-top: .8rem; }
-dialog h3 { font-size: 1rem; }
-dialog p, dialog label { color: var(--muted); font-size: .9rem; }
-dialog label { display: grid; gap: .18rem; }
-dialog form button { justify-self: start; }
-.file-source { border-top: 1px solid var(--line); margin-top: .9rem; }
-.file-source input { min-width: 0; width: 100%; }
-#source-status:not(:empty) { margin-top: .65rem; }
 
 @media (max-width: 62rem) {
   .workspace { grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); }

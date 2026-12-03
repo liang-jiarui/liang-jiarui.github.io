@@ -6,7 +6,9 @@ import json
 import re
 import sqlite3
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 PAPER_TYPES = (
     "journalArticle", "preprint", "conferencePaper", "thesis", "report",
@@ -16,6 +18,16 @@ FIELDS = (
     "title", "date", "DOI", "url", "publicationTitle", "proceedingsTitle",
     "bookTitle", "repository", "university", "institution", "publisher",
 )
+VENUE_FIELDS = FIELDS[4:]
+PUBLIC_FIELDS = ("itemType", "title", "date", *VENUE_FIELDS)
+TITLE_SEARCH_TYPES = {"journalArticle", "book", "bookSection", "conferencePaper", "thesis"}
+CREATOR_ROLES = {"author", "contributor", "editor"}
+ARTICLE_PARAMS = {
+    "kns.cnki.net": {"dbcode", "dbname", "filename"},
+    "gb.global.cnki.net": {"dbcode", "dbname", "filename"},
+    "www.scopus.com": {"eid"},
+    "zzxx.cnjournals.com": {"file_no"},
+}
 
 
 def catalog(db):
@@ -83,26 +95,92 @@ def catalog(db):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--database", type=Path, default=Path.home() / "Zotero" / "zotero.sqlite")
-    args = parser.parse_args()
-    database = args.database.expanduser().resolve(strict=True)
-    output = database.with_name("researchstarter-library.json")
-    with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as db:
-        db.execute("BEGIN")
-        data = catalog(db)
+def public_url(value):
+    try:
+        url = urlsplit(value.strip())
+    except ValueError:
+        return ""
+    host = url.hostname or ""
+    if (url.scheme not in {"http", "https"} or url.netloc.lower() != host
+            or not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", host)
+            or host.endswith((".local", ".localhost", ".internal", ".test", ".invalid", ".lan", ".example"))):
+        return ""
+    params = {
+        name.lower(): value
+        for name, value in parse_qsl(url.query)
+        if name.lower() in ARTICLE_PARAMS.get(host, ())
+        and re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", value)
+    }
+    if url.query and not params:
+        return ""
+    return urlunsplit((url.scheme, host, url.path, urlencode(params), ""))
+
+
+def public_catalog(data):
+    papers = []
+    for item in data["papers"]:
+        doi = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", item.get("DOI", "").strip(), flags=re.I)
+        doi = doi if re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", doi) else ""
+        url = "" if doi else public_url(item.get("url", ""))
+        has_publication = (
+            item["itemType"] in TITLE_SEARCH_TYPES
+            and any(item.get(field, "").strip() for field in VENUE_FIELDS)
+            and re.search(r"\b(?:1\d{3}|2[01]\d{2})\b", item.get("date", ""))
+        )
+        if not (doi or url or has_publication):
+            continue
+        paper = {field: item[field].strip() for field in PUBLIC_FIELDS if item.get(field, "").strip()}
+        if doi:
+            paper["DOI"] = doi
+        if url:
+            paper["url"] = url
+        paper["creators"] = [
+            person for person in item["creators"] if person["creatorType"] in CREATOR_ROLES
+        ]
+        papers.append(paper)
+    return papers
+
+
+def export(output, data, *, public):
     with tempfile.NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=output.parent, delete=False
     ) as snapshot:
         pending = Path(snapshot.name)
         try:
-            json.dump(data, snapshot, ensure_ascii=False, separators=(",", ":"))
-            snapshot.write("\n")
+            if public:
+                snapshot.write('{"exportedAt": ' + json.dumps(data["exportedAt"]) + ', "papers": [\n')
+                snapshot.write(",\n".join(json.dumps(paper, ensure_ascii=False) for paper in data["papers"]))
+                snapshot.write("\n]}\n")
+            else:
+                json.dump(data, snapshot, ensure_ascii=False, separators=(",", ":"))
+                snapshot.write("\n")
             snapshot.close()
             pending.replace(output)
         finally:
             pending.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--database", type=Path, default=Path.home() / "Zotero" / "zotero.sqlite")
+    parser.add_argument("--public", action="store_true", help="Write the GitHub Pages catalog instead of a private snapshot")
+    args = parser.parse_args()
+    database = args.database.expanduser().resolve(strict=True)
+    with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as db:
+        db.execute("BEGIN")
+        data = catalog(db)
+    output = database.with_name("researchstarter-library.json")
+    if args.public:
+        output = Path(__file__).resolve().parents[1] / "research-starter/papers/catalog.json"
+        papers = public_catalog(data)
+        if not papers:
+            parser.exit(1, "No publishable records found. The published catalog was left intact.\n")
+        if output.is_file() and papers == json.loads(output.read_text(encoding="utf-8"))["papers"]:
+            print(f"The public catalog already contains these {len(papers):,} records.")
+            return
+        print(f"Selected {len(papers):,} public bibliographic records from {len(data['papers']):,} local records.")
+        data = {"exportedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "papers": papers}
+    export(output, data, public=args.public)
     print(f"Exported {len(data['papers']):,} papers to {output}")
 
 

@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>Tang 2026 · 全球 CO 反演归档与同版本验证</h1>
-<p>将公开归档的 <strong>60 个 NetCDF、720 个实验月</strong>按 2° × 2.5° 原生格盒和月天数积分，与补充表 S1、S2 的 <strong>120 个逐年全球值</strong>逐项比较。三套归档及论文都把火灾峰值放在 <strong>2021 年</strong>。Column-FixOH 的归档积分为 <strong>496.667 Tg CO</strong>，论文表 S2 为 <strong>477.9 Tg CO</strong>，相差 <strong>+18.767 Tg CO</strong>。120 个年度数值在论文显示精度下均有差异。<a href="https://acp.copernicus.org/articles/26/5531/2026/">论文</a> · <a href="https://doi.org/10.5194/acp-26-5531-2026-supplement">补充表</a> · <a href="https://doi.org/10.5281/zenodo.17221834">作者归档</a></p>
+<p>将公开归档的 <strong>60 个 NetCDF、720 个实验月</strong>按 2° × 2.5° 原生格盒和月天数积分，与补充表 S1、S2 的 <strong>780 个逐年全球和区域值</strong>逐项比较。其中 120 个全球值均有差异。三套归档及论文都把火灾峰值放在 <strong>2021 年</strong>。Column-FixOH 的归档积分为 <strong>496.667 Tg CO</strong>，论文表 S2 为 <strong>477.9 Tg CO</strong>，相差 <strong>+18.767 Tg CO</strong>。<a href="https://acp.copernicus.org/articles/26/5531/2026/">论文</a> · <a href="https://doi.org/10.5194/acp-26-5531-2026-supplement">补充表</a> · <a href="https://doi.org/10.5281/zenodo.17221834">作者归档</a></p>
 <p><img src="figures/global-budgets-side-by-side.png" alt="左栏为论文表 S1 和 S2 的全球年值，右栏为 EMH 对三组归档排放的积分，同排共用纵轴" loading="lazy" /></p>
 <table>
 <thead>
@@ -87,22 +87,64 @@
 </tbody>
 </table>
 <p>Column-FixOH 与 Profile-FixOH 的 <strong>20 对同年文件 SHA-256 和 ZIP CRC 均相同</strong>，而论文两组年度值不同。三组全球人为趋势方向一致。Column-VarOH 火源趋势的归档积分为 <strong>+0.76 Tg CO/年²</strong>，论文 Table 3 为 <strong>−0.1 Tg CO/年²</strong>。NMVOC 氧化的两个可比多年均值分别为 <strong>407.48 对 407.6</strong> 和 <strong>391.28 对 391.4 Tg CO/年</strong>。<a href="tables/annual-global-comparison.csv">逐年 120 个参考值及差值</a> · <a href="tables/table-2-3-global-comparison.csv">Tables 2–3 多年均值与趋势</a> · <a href="tables/column-profile-identical-files.csv">重复文件校验</a> · <a href="tables/archive-four-sectors.csv">归档四部门</a> · <a href="tables/archive-summary.json">数据签名与复算摘要</a></p>
-<h2>Fig. 4a–i 的逐格趋势</h2>
+<h2>区域年表与独立排放清单</h2>
+<p>左栏逐点来自 Tables S1–S2，右栏用相同的 20 年、三种实验和 Fig. S1e–f 的可见区域边界，在归档通量上积分。5 个人为区域、6 个火源区域和两个全球总量都列入比较。区域掩膜按论文图的颜色映射到原生格点，并报告像素配准 ±1 像素和高纬火区北边界外延的影响。780 项中 10 项在显示精度下相同。<a href="tables/regional-annual-comparison.csv">逐年差值和掩膜敏感性</a> · <a href="tables/figure-s1-region-cells.csv">还原的掩膜</a> · <a href="tables/regional-means-and-trends.csv">区域均值及趋势</a></p>
+<table>
+<thead>
+<tr>
+<th>对照</th>
+<th>左栏论文年表与右栏 EMH 积分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig. 3 人为排放三组反演</td>
+<td><a href="figures/anthropogenic-regional-side-by-side.png"><img src="figures/anthropogenic-regional-side-by-side.png" alt="Table S1 和归档积分的区域序列" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>Fig. 5 火源排放三组反演</td>
+<td><a href="figures/biomass_burning-regional-side-by-side.png"><img src="figures/biomass_burning-regional-side-by-side.png" alt="Table S2 和归档积分的区域序列" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>2021 年 Column-FixOH 北美高纬火源的论文值为 <strong>79.1 Tg CO</strong>，名义掩膜积分为 <strong>60.23 Tg CO</strong>，所试掩膜范围为 <strong>60.23–81.43 Tg CO</strong>。同年的北亚高纬是 <strong>129.1 对 132.67 Tg CO</strong>，掩膜范围为 <strong>132.26–133.10 Tg CO</strong>。全球积分不依赖区域掩膜。</p>
+<p>用原生 0.5° CEDS-CMIP7 和 0.25° GFED5.1 文件另做独立积分。CEDS 2003–2023 年的全球均值为 <strong>480.202 Tg CO/年</strong>，GFED5 2003–2022 年为 <strong>518.288 Tg CO/年</strong>，分别复现论文的 <strong>480.2</strong> 和 <strong>518.3</strong>。GFED5 序列的全局峰值出现在 2015 年，2021 年为 <strong>517.636 Tg CO</strong>。<a href="figures/native-inventory-baselines.png">独立清单图</a> · <a href="tables/independent-inventory-regional-monthly.csv">月度区域数据</a> · <a href="https://geos-chem.s3.amazonaws.com/index.html#HEMCO/CEDS/">原始 CEDS</a> · <a href="https://www.globalfiredata.org/data.html">原始 GFED</a></p>
+<h2>Fig. 4a–l 的逐格趋势</h2>
 <table>
 <thead>
 <tr>
 <th>论文 Fig. 4</th>
-<th>EMH 对公开归档的前三行复算</th>
+<th>EMH 对公开归档的 12 幅图复算</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/tang-figure-04.png"><img src="figures/tang-figure-04.png" alt="论文 Fig. 4，人为、火源、生物源 NMVOC 与总趋势" loading="lazy" /></a></td>
-<td><a href="figures/archive-co-trends.png"><img src="figures/archive-co-trends.png" alt="相同三套实验的人为、火源与 NMVOC 逐格趋势" loading="lazy" /></a></td>
+<td><a href="figures/archive-co-trends.png"><img src="figures/archive-co-trends.png" alt="相同三套实验的人为、火源、NMVOC 和三源合计逐格趋势" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
-<p>右栏对 240 个月的通量逐格回归，使用论文相同的色标范围。人为与 NMVOC 的回归剔除了火源占三类通量总和一半以上的月份。右栏两列固定 OH 结果逐格相同，对应同样的公开归档文件。左栏论文图版为 CC BY 4.0。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section3">论文 Fig. 4</a> · <a href="tables/archive-co-trends.csv">右栏逐格数据</a></p>
+<p>右栏对 240 个月的通量逐格回归，使用论文相同的色标范围。人为与 NMVOC 的回归剔除了火源占三类通量总和一半以上的月份。总趋势采用三源合计，附表也给出含 CH₄ 氧化的四源口径。对原图上颜色可辨、绝对趋势至少为 1 × 10¹⁰ molecules cm⁻² s⁻¹ yr⁻¹ 的格点，12 幅空间图的趋势同号率为 <strong>96.3%–100%</strong>。对色标饱和格点只判符号。右栏两列固定 OH 结果逐格相同，对应同样的公开归档文件。左栏论文图版为 CC BY 4.0。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section3">论文 Fig. 4</a> · <a href="tables/archive-co-trends.csv">逐格数据</a> · <a href="tables/figure-4-colour-class-comparison.csv">原图色阶比较</a></p>
+<h2>Fig. 6 和 Fig. 7 的排放部分</h2>
+<table>
+<thead>
+<tr>
+<th>论文</th>
+<th>EMH 归档复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/tang-figure-06.png"><img src="figures/tang-figure-06.png" alt="论文 Fig. 6 的月循环" loading="lazy" /></a></td>
+<td><a href="figures/fire-seasonality-and-monthly-trends.png"><img src="figures/fire-seasonality-and-monthly-trends.png" alt="归档火源月循环及逐月趋势" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td><a href="figures/tang-figure-07.png"><img src="figures/tang-figure-07.png" alt="论文 Fig. 7 的逐月排放和柱 CO 趋势" loading="lazy" /></a></td>
+<td><a href="tables/regional-fire-monthly.csv">5040 个火源月通量</a> · <a href="tables/regional-means-and-trends.csv">含和去除 2021 年的逐月斜率及标准误</a></td>
+</tr>
+</tbody>
+</table>
+<p>去除 2021 年，Column-FixOH 的北美高纬 6–8 月斜率均为负，北亚高纬三个同月的斜率均为正。以年度总量回归，北美高纬斜率由 <strong>+0.409 降到 −0.164 Tg CO/年²</strong>，北亚高纬由 <strong>+1.613 降到 +0.508 Tg CO/年²</strong>。Table S2 采用同一回归口径时，去除 2021 年分别为 <strong>−0.181</strong> 和 <strong>+0.557 Tg CO/年²</strong>。Fig. 7 的柱浓度归因需要逐月浓度敏感性积分。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section3">论文 Fig. 6、Fig. 7</a></p>
 <h2>2021 年 7 月同版本重跑</h2>
 <p><code>tang_2026_202107_column_fixoh</code> 用 v35n、原生 MERRA-2、全球 2° × 2.5°、47 层，将公开 Column-FixOH 的 2021 年 7 月人为和火源 CO 通量换算为每格 kg CO/s 后读入模式。化学采用 2013 年 7 月 OH、EMH 规定的 CO 生成场与气候态重启。实验在独立的 tagged-CO 构建中只修改了人为通量日期检查，使其接受当月文件。</p>
 <p>Slurm <strong>355756</strong> 完成 <strong>744 小时正向和 744 小时伴随</strong>。核对了 7 月 1 日至 31 日逐日读取的原生气象场、逐时排放日志、伴随火源梯度、8 月 1 日 00 UTC 重启和观测配对检查点。模式 7 月读入的全球火源为 <strong>109.748 Tg CO</strong>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co">Gallery 案例与状态</a></p>
@@ -142,6 +184,9 @@
 </tbody>
 </table>
 <p>柱量单位为 10¹⁸ molecules/cm²。对 44–74°N、170–50°W、15:00–23:00 UTC 使用论文的云标签、太阳天顶角和柱量筛选条件。将逐时模式剖面配对到像元时间、压力层、V9J 先验和对数空间的总柱平均核。每格至少三个像元，格点等权计算均值和 RMSE。这两个日窗检验归档排放驱动的正向浓度。论文 Table 1 的指标涵盖 2003–2022 年的反演前后表现。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section2">论文 §2.1、§2.2</a> · <a href="https://asdc.larc.nasa.gov/documents/mopitt/guide/v9_users_guide_20220203.pdf">MOPITT V9 用户手册</a> · <a href="tables/mopitt-collocation.csv">逐格配对</a> · <a href="tables/mopitt-metrics.json">观测文件与误差统计</a></p>
+<h2>2021 年 7 月独立地面 CO 检验</h2>
+<p><img src="figures/noaa-july-surface-side-by-side.png" alt="左栏为 NOAA 站点观测均值，右栏为同位置、同采样时刻和海拔的模式均值" loading="lazy" /></p>
+<p>同版本模式场配对到 <strong>47 站的 345 个 NOAA GML 瓶样</strong>。逐样点 RMSE 为 <strong>30.15 ppb</strong>，平均偏差为 <strong>+7.17 ppb</strong>。以站点均值等权统计，RMSE 为 <strong>19.33 ppb</strong>，平均偏差为 <strong>+6.40 ppb</strong>。使用 CO_X2025 标尺及通过 NOAA <code>...</code> 质控的地面瓶样，按实际海拔和相邻模式整点插值。柱观测用于论文的模式约束，地面瓶样用于独立浓度检验。<a href="https://doi.org/10.15138/33bv-s284">NOAA CO 瓶样</a> · <a href="tables/noaa-july-surface-events.csv">逐样点</a> · <a href="tables/noaa-july-surface-stations.csv">逐站</a> · <a href="tables/noaa-july-surface-summary.json">运行与统计</a></p>
 <p>精确重跑论文的 KF 和 4D-Var 需要作者的月初 KF CO 场、逐小时海洋 CO 边界、完整化学生成场与优化配置。公开 Zenodo 档案提供月通量。<a href="https://doi.org/10.5281/zenodo.17221834">作者归档</a></p>
 <p>归档复算运行 ID 为 <code>360f9e8dd12841c483b361e464e0e5d3</code>，入口为 <code>python -m scripts.gcadj.canada_co_validation.tang_archive</code>，输入为作者 <code>CO Emissions.zip</code> 及公开补充 PDF。模式首跑 Slurm 355755 因旧驱动的人为通量年月检查中止。修正后通过验收的运行 ID 为 <code>c2c6b438bfae431d99030bd1e8750cc8</code>，卫星配对入口为 <code>python -m scripts.gcadj.canada_co_validation.mopitt</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh">Gallery 运行记录</a></p>
 </article></main></body></html>

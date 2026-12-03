@@ -1836,6 +1836,98 @@
     }
   },
   {
+    "id": "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior",
+    "task": "byrne_2024_canada_fire",
+    "name": "byrne_202307_full_gfed_prior",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Byrne 2024 · 加拿大野火碳排放",
+    "task_about": "",
+    "title": "Byrne 2024 · full July GFED4.1s prior CO replay",
+    "description": "Run the complete July 2023 window with the authors' daily GFED prior and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day.",
+    "compset": "Tang v35n tagged CO · Byrne GFED prior",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "Full July TROPOMI evaluation",
+    "role": "validation",
+    "category": "applications",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T05:10:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Byrne 2024 · 加拿大火季碳排放与 CO 复现",
+        "path": "reports/library/byrne-2024-canada-fire-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior",
+      "preview": "python -m src.simulations reproduce @byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior"
+      ]
+    }
+  },
+  {
+    "id": "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior",
+    "task": "byrne_2024_canada_fire",
+    "name": "byrne_202307_full_gfed_posterior",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Byrne 2024 · 加拿大野火碳排放",
+    "task_about": "",
+    "title": "Byrne 2024 · full July GFED4.1s posterior CO replay",
+    "description": "Run the complete July 2023 window with the authors' daily GFED posterior Exp01 and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day.",
+    "compset": "Tang v35n tagged CO · Byrne GFED posterior Exp01",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "Full July TROPOMI evaluation",
+    "role": "validation",
+    "category": "applications",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T05:10:16Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Byrne 2024 · 加拿大火季碳排放与 CO 复现",
+        "path": "reports/library/byrne-2024-canada-fire-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior",
+      "preview": "python -m src.simulations reproduce @byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/applications/byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior"
+      ]
+    }
+  },
+  {
     "id": "@cesm_gc_completed/cesm/cesm2_1_5/BHIST_f09_g17_1cd2d20519",
     "task": "cesm_gc_completed",
     "name": "cesm_gc_1cd2d20519_BHIST_f09_g17",
@@ -5768,9 +5860,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:30:09Z",
-    "model_date": "0003-09-15",
-    "model_date_observed_at": "2026-12-03T05:05:18Z",
+    "estimated_finish_at": "2026-12-04T03:27:51Z",
+    "model_date": "0003-10-22",
+    "model_date_observed_at": "2026-12-03T05:10:14Z",
     "run_notices": [
       {
         "run_id": "legacy-2ca4d49b06b7f60d574c6098755b990a",
@@ -5921,9 +6013,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:29:35Z",
-    "model_date": "0003-09-14",
-    "model_date_observed_at": "2026-12-03T05:05:21Z",
+    "estimated_finish_at": "2026-12-04T03:30:18Z",
+    "model_date": "0003-10-21",
+    "model_date_observed_at": "2026-12-03T05:10:19Z",
     "run_notices": [
       {
         "run_id": "legacy-4adab0e69c5b625e2ff9252393046020",
@@ -29028,9 +29120,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:16:41Z",
-    "model_date": "0717-10-30",
-    "model_date_observed_at": "2026-12-03T05:05:25Z",
+    "estimated_finish_at": "2026-12-07T15:00:18Z",
+    "model_date": "0718-01-09",
+    "model_date_observed_at": "2026-12-03T05:10:24Z",
     "run_notices": [
       {
         "run_id": "legacy-3b0cf0201eba99100eaa5c98b89f4d7a",
@@ -30116,9 +30208,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T04:49:32Z",
-    "model_date": "0097-10-20",
-    "model_date_observed_at": "2026-12-03T05:05:28Z",
+    "estimated_finish_at": "2026-12-09T04:49:30Z",
+    "model_date": "0097-12-14",
+    "model_date_observed_at": "2026-12-03T05:10:23Z",
     "run_notices": [
       {
         "run_id": "legacy-9ab3904980ebb51a2276f6698ba355da",
@@ -65902,9 +65994,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T18:04:44Z",
-    "model_date": "2018-09-23",
-    "model_date_observed_at": "2026-12-03T05:06:04Z",
+    "estimated_finish_at": "2026-12-03T16:05:16Z",
+    "model_date": "2018-10-12",
+    "model_date_observed_at": "2026-12-03T05:10:44Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",

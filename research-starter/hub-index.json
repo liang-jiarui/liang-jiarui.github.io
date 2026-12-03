@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:02:09Z",
+  "updated_at": "2026-12-03T05:11:05Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -1582,6 +1582,50 @@
         "simulation"
       ],
       "description": "表 3 ECA CNST-forcing（C4MIP / DECK piControl）。生地化 CO2 为 1850，辐射 CO2 为 1850，其余强迫为 1850。1850-01-01 至 2015-01-01；15 年 × 11 段。候选复现设置，尚未建例或积分。"
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · full July GFED4.1s posterior CO replay",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_posterior",
+      "keywords": [
+        "2023-07-01T00:00:00Z",
+        "2023-08-01T00:00:00Z",
+        "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior",
+        "Byrne 2024 · 加拿大野火碳排放",
+        "Full July TROPOMI evaluation",
+        "Tang v35n tagged CO · Byrne GFED posterior Exp01",
+        "byrne_202307_full_gfed_posterior",
+        "byrne_2024_canada_fire",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "Run the complete July 2023 window with the authors' daily GFED posterior Exp01 and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day."
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · full July GFED4.1s prior CO replay",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_prior",
+      "keywords": [
+        "2023-07-01T00:00:00Z",
+        "2023-08-01T00:00:00Z",
+        "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior",
+        "Byrne 2024 · 加拿大野火碳排放",
+        "Full July TROPOMI evaluation",
+        "Tang v35n tagged CO · Byrne GFED prior",
+        "byrne_202307_full_gfed_prior",
+        "byrne_2024_canada_fire",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "Run the complete July 2023 window with the authors' daily GFED prior and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day."
     },
     {
       "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_posterior",
@@ -38483,7 +38527,7 @@
         "Wildfire"
       ],
       "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
-      "content_hash": "6f100ee23938441e20e5268304e76c9e1dd2b919b8c3d1b032e2128ad69b4d43"
+      "content_hash": "dd319c68702c522182c93e358fc24b74f7209b6df8b1782033dae4678a8d4dcc"
     },
     {
       "id": "paper-replicates:paper reproduction:clow-2025-james",
@@ -38759,13 +38803,23 @@
   ],
   "recent": [
     {
-      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp1_to_5_26_bcpi_2030_2050",
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Nawaz 2026 · 固定 2.6 W/m² 的五条 SSP 路径与日本七日 BCPI 响应",
-      "description": "用同一个 168 小时日本灵敏度场，在相同减缓档位比较 SSP1 到 SSP5，并核对五条路径的 2040 年全球 NOₓ 与论文表 1。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_ssp1_to_5_26_bcpi_2030_2050",
-      "date": "2026-12-03T05:02:09Z",
+      "title": "Byrne 2024 · full July GFED4.1s posterior CO replay",
+      "description": "Run the complete July 2023 window with the authors' daily GFED posterior Exp01 and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_posterior",
+      "date": "2026-12-03T05:11:05Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · full July GFED4.1s prior CO replay",
+      "description": "Run the complete July 2023 window with the authors' daily GFED prior and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_prior",
+      "date": "2026-12-03T05:11:05Z",
       "change": "added"
     },
     {
@@ -38775,8 +38829,18 @@
       "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
       "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
       "url": "paper-replicates/#byrne-2024-canada-fire",
-      "date": "2026-12-03T04:52:55Z",
+      "date": "2026-12-03T05:11:05Z",
       "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp1_to_5_26_bcpi_2030_2050",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Nawaz 2026 · 固定 2.6 W/m² 的五条 SSP 路径与日本七日 BCPI 响应",
+      "description": "用同一个 168 小时日本灵敏度场，在相同减缓档位比较 SSP1 到 SSP5，并核对五条路径的 2040 年全球 NOₓ 与论文表 1。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_ssp1_to_5_26_bcpi_2030_2050",
+      "date": "2026-12-03T05:02:09Z",
+      "change": "added"
     },
     {
       "id": "paper-replicates:paper reproduction:tang-2026-mopitt-co",
@@ -39013,26 +39077,6 @@
       "title": "C03_Y2017_GC · RAMS–CMAQ/ISAM",
       "description": "2017 RAMS 气象、2017 GEOS-Chem 侧边界。D01 125 km，D02 5 km。五月起转，六月至八月验收。",
       "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Framscmaq%2FCMAQv6.0_ISAM%2FC03_Y2017_GC",
-      "date": "2026-12-03T04:17:04Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/ramscmaq/CMAQv6.0_ISAM/C04_Y2017_Static",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "C04_Y2017_Static · RAMS–CMAQ/ISAM",
-      "description": "2017 RAMS 气象、CAMx 静态常值侧边界。D01 125 km，D02 5 km。五月起转，六月至八月验收。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Framscmaq%2FCMAQv6.0_ISAM%2FC04_Y2017_Static",
-      "date": "2026-12-03T04:17:04Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/ramscmaq/CMAQv6.0_ISAM/C05_Y2020_GC",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "C05_Y2020_GC · RAMS–CMAQ/ISAM",
-      "description": "2020 RAMS 气象、2020 GEOS-Chem 侧边界。D01 125 km，D02 5 km。五月起转，六月至八月验收。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Framscmaq%2FCMAQv6.0_ISAM%2FC05_Y2020_GC",
       "date": "2026-12-03T04:17:04Z",
       "change": "added"
     },

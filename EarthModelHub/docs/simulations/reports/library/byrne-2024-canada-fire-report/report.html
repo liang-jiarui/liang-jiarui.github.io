@@ -84,6 +84,7 @@
 </tbody>
 </table>
 <p>按作者释放的 <strong>56 个后验文件</strong>重建了 12 个 MOPITT 年份与 44 个 TROPOMI 成员。对重叠年份，先分别取各传感器的成员均值，再等权合成。2019–2022 年每年有 8 个有效 TROPOMI 成员，2023 年有 12 个。2010–2022 年均值为 <strong>121.297 Tg C</strong>。原作图脚本给缺失的四个早期 GFAS 解填 0 并仍除以 12，历史均值为 <strong>114.049 Tg C</strong>。论文补充材料明确指出这四年的 GFAS 结果存在错误。本报告同时保存两种算法及全部成员值。使用图件专用归档计算的 2023 年 12 成员均值为 <strong>646.963 Tg C</strong>。<a href="figures/paper-s02.png">论文 Fig. S2</a> · <a href="tables/historical-forest-carbon.csv">逐年序列和权重</a> · <a href="tables/historical-inversion-members.csv">56 个成员的积分</a></p>
+<p>沿用 Fig. 1d 的 2022 年属地化石碳排放，2023 年加拿大森林火季排放约为加拿大全年化石排放的 <strong>4.34 倍</strong>。图中十国仅中国、美国、印度的年度排放高于这次火季中心估计。<a href="tables/figure-1d-carbon-comparison.csv">国家与火季相同单位比较</a></p>
 <h2>Fig. 1a、b 的火季柱 CO</h2>
 <p>读取作者归档的五张季节 XCO 网格，按作者代码对 2019–2022 四年求等权平均。在 195 个共同有效的加拿大森林格点上，以格盒面积加权的平均值从 <strong>88.40 增至 114.19 ppb</strong>，升高 <strong>25.79 ppb</strong>。这幅图是论文观测季节图的复算，下面的两日对照则使用原始像元和 EMH 检查点。<a href="tables/seasonal-xco.json">作者五张 XCO 网格的摘要与校验值</a> · <a href="https://doi.org/10.1038/s41586-024-07878-z">论文 Fig. 1a、b</a></p>
 <p><img src="figures/seasonal-xco-side-by-side.png" alt="左栏为 2019–2022 年均 TROPOMI XCO，右栏为 2023 年，浅色轮廓为加拿大森林掩膜" loading="lazy" /></p>
@@ -107,6 +108,20 @@
 </tbody>
 </table>
 <p>以 2003–2022 年为气候基准，2023 年加拿大森林的 1–9 月降水少 <strong>10.97 cm</strong>，5–9 月平均气温高 <strong>1.800 °C</strong>，VPD 高 <strong>0.603 hPa</strong>。论文重点列举的两处异常也可复算。魁北克西部降水少 <strong>23.71 cm（49.4%）</strong>，大奴湖附近降水少 **8.05 cm（27.0%）**且气温高 <strong>2.561 °C</strong>。Fig. 3 发布的 2023 年森林格均降水、温度 Z 分数为 <strong>−1.081、+2.278</strong>。CMIP6 的右图同时展示作者脚本含 10 月的窗口与正文指定的日历窗口，并给出两个情景的逐十年数值。<a href="tables/climate-anomalies.csv">气候异常统计</a> · <a href="tables/climate-summary.json">区域与数据摘要</a> · <a href="tables/cmip6-climate-z-scores.csv">CMIP6 两种月窗口</a></p>
+<table>
+<thead>
+<tr>
+<th>论文 2003–2022 年气候态</th>
+<th>EMH 原网格气候态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper-s05.png"><img src="figures/paper-s05.png" alt="论文 Fig. S5 的降水、温度、VPD 和 GFED 气候态" loading="lazy" /></a></td>
+<td><a href="figures/figure-s05-climate-baseline.png"><img src="figures/figure-s05-climate-baseline.png" alt="从发布网格复算的同四项气候态" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
 <h2>Fig. 4 和 Fig. S14 的空间碳排放</h2>
 <table>
 <thead>
@@ -148,7 +163,23 @@
 </tbody>
 </table>
 <p>逐条核对经纬度、日序号及观测值后，按作者作图脚本在 20–86°N、170°W–75°E 使用归档全时段，共 <strong>1,555,379 条配对超观测</strong>。文件日序号为 <strong>90–271</strong>。论文图注写 5–9 月，归档全时段才能复算印出的先验统计。以观测减模式为符号，GFED 先验为 <strong>+3.70 ± 32.36 ppb</strong>，四种后验的联合配对为 <strong>+1.07 ± 19.97 ppb</strong>。下方两组 EMH 运行则按模式减观测统计偏差。<a href="tables/cmsflux-yhx-grid.csv">逐格 CMS-Flux 残差</a> · <a href="tables/cmsflux-yhx-daily.csv">逐日与四配置统计</a> · <a href="tables/cmsflux-yhx-inputs.json">数据校验</a></p>
-<p>补充 Table 1 的地表释放栏有 <strong>13/18</strong> 对均值与标准差在显示精度下一致。最明显的差异在 GFED 的 7 天代表性误差配置，归档标准差为 <strong>21.48 ppb</strong>，纸面为 <strong>23.2 ppb</strong>。表中三套清单的 3 天与 7 天代表性误差行数值相同，归档中两组残差不同。<a href="tables/supplement-table-1-comparison.csv">补充 Table 1 逐项对照</a></p>
+<p>补充 Table 1 的地表释放栏有 <strong>13/18</strong> 对均值与标准差在显示精度下一致。最明显的差异在 GFED 的 7 天代表性误差配置，归档标准差为 <strong>21.48 ppb</strong>，纸面为 <strong>23.2 ppb</strong>。表中三套清单的 3 天与 7 天代表性误差行数值相同，归档中两组残差不同。高空注入组的 <strong>15 个后验行已全部计算，13 个在显示精度下一致</strong>。高空先验的全成员均值仍需补齐三个文件。<a href="tables/supplement-table-1-comparison.csv">补充 Table 1 逐项对照</a></p>
+<h2>Fig. S1 的 OH 灵敏度</h2>
+<table>
+<thead>
+<tr>
+<th>论文 OH 灵敏度</th>
+<th>当前可读取的配对成员</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper-s01.png"><img src="figures/paper-s01.png" alt="论文 Fig. S1 的两种 OH 场与 12 成员排放灵敏度" loading="lazy" /></a></td>
+<td><a href="figures/figure-s01-oh-sensitivity.png"><img src="figures/figure-s01-oh-sensitivity.png" alt="现有配对成员中两种 OH 场的 2023 年森林碳排放" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>目前校验通过的 4 对成员中，换用论文的较低 OH 场，均值从 <strong>644.10 降至 415.01 Tg C</strong>，降幅 <strong>35.57%</strong>。论文的 <strong>37%</strong> 取自全套 12 个成员。其余 8 个成员的下载未通过分段读取，已列出缺失文件名。<a href="tables/oh-forest-carbon.csv">OH 匹配成员</a> · <a href="tables/oh-forest-carbon-summary.json">待补齐的档案成员</a></p>
 <h2>EMH 正向与伴随重跑</h2>
 <p>用 Tang v35n 的 MERRA-2、全球 2° × 2.5°、47 层 tagged-CO 配置，从 2023-07-01 00 UTC 连续积分至 2023-08-01 00 UTC。用作者原生格盒面积和 28/12 的分子量比，把 <code>Prior_GFED</code> 和 <code>Posterior_exp01</code> 的逐日火源换算为每格 kg CO/s。两组都用 EMH 的 CEDS-CMIP-2025-04-18、规定化学场和七月初气候态重启。EMH 每日火源在日内均匀分配并注入逐时 PBL。论文的 CMS-Flux 使用 CEDS-2021-04-21、MOMO-Chem 化学生成和损耗、三小时变化及地表火源释放。<a href="https://doi.org/10.1038/s41586-024-07878-z">论文 Methods</a></p>
 <table>

@@ -5863,6 +5863,82 @@
     }
   },
   {
+    "id": "@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
+    "task": "cmaq_v6_official_12se1",
+    "name": "cmaq_v6_cb6r5_stage_official_12se1",
+    "model": "ramscmaq",
+    "version": "CMAQv6.0_ISAM",
+    "task_title": "EPA CMAQ v6 官方 12SE1 基准",
+    "task_about": "在 EMH 上用原始 EPA 发布脚本复跑美国东南部 48 小时基准，分别核对 CB6r5–STAGE 与 CRACMM3–ISAM–STAGE 的官方参考输出。",
+    "title": "EPA CMAQ v6 · CB6r5–STAGE · 12SE1 · 48 小时",
+    "description": "与 CMAS 官方 CB6r5–STAGE 输出逐小时逐格对照。使用 12 km WRF/MCIP 气象及 EPA 发布的原始两日运行脚本。",
+    "compset": "",
+    "res": "",
+    "group": "CB6r5 / STAGE",
+    "role": "experiment",
+    "category": "models",
+    "period": {
+      "start": "2022-07-01T00:00:00Z",
+      "end": "2022-07-03T00:00:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T13:09:20Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
+      "preview": "python -m src.simulations reproduce @cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ramscmaq/CMAQv6.0_ISAM"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1"
+      ]
+    }
+  },
+  {
+    "id": "@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
+    "task": "cmaq_v6_official_12se1",
+    "name": "cmaq_v6_cracmm3_isam_official_12se1",
+    "model": "ramscmaq",
+    "version": "CMAQv6.0_ISAM",
+    "task_title": "EPA CMAQ v6 官方 12SE1 基准",
+    "task_about": "在 EMH 上用原始 EPA 发布脚本复跑美国东南部 48 小时基准，分别核对 CB6r5–STAGE 与 CRACMM3–ISAM–STAGE 的官方参考输出。",
+    "title": "EPA CMAQ v6 · CRACMM3–ISAM–STAGE · 12SE1 · 48 小时",
+    "description": "与 CMAS 官方 CRACMM3–ISAM 输出对照臭氧标签、总体浓度及标签闭合。使用 EPA 发布的 ISAM 两日运行脚本与源区配置。",
+    "compset": "",
+    "res": "",
+    "group": "CRACMM3 / ISAM / STAGE",
+    "role": "experiment",
+    "category": "models",
+    "period": {
+      "start": "2022-07-01T00:00:00Z",
+      "end": "2022-07-03T00:00:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-03T13:09:20Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
+      "preview": "python -m src.simulations reproduce @cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ramscmaq/CMAQv6.0_ISAM"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1"
+      ]
+    }
+  },
+  {
     "id": "@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
     "task": "cmip6_aerchemmip_ne4",
     "name": "c6_ne4_aerchem_control",
@@ -5886,9 +5962,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:28:56Z",
-    "model_date": "0013-06-19",
-    "model_date_observed_at": "2026-12-03T13:05:23Z",
+    "estimated_finish_at": "2026-12-04T03:29:55Z",
+    "model_date": "0013-07-28",
+    "model_date_observed_at": "2026-12-03T13:10:40Z",
     "run_notices": [
       {
         "run_id": "legacy-099c5b7a04f17bc769ca33d5ba22e018",
@@ -6043,8 +6119,8 @@
     "source_success": false,
     "running": true,
     "estimated_finish_at": "2026-12-04T03:27:52Z",
-    "model_date": "0013-06-20",
-    "model_date_observed_at": "2026-12-03T13:05:25Z",
+    "model_date": "0013-07-29",
+    "model_date_observed_at": "2026-12-03T13:10:40Z",
     "run_notices": [
       {
         "run_id": "legacy-8dba4018d365ba34cb72f54e04566033",
@@ -29152,9 +29228,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:23:14Z",
-    "model_date": "0736-04-23",
-    "model_date_observed_at": "2026-12-03T13:05:35Z",
+    "estimated_finish_at": "2026-12-07T14:54:34Z",
+    "model_date": "0736-07-04",
+    "model_date_observed_at": "2026-12-03T13:10:56Z",
     "run_notices": [
       {
         "run_id": "legacy-3b0cf0201eba99100eaa5c98b89f4d7a",
@@ -30240,9 +30316,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T01:49:50Z",
-    "model_date": "0111-05-09",
-    "model_date_observed_at": "2026-12-03T13:05:38Z",
+    "estimated_finish_at": "2026-12-09T02:08:59Z",
+    "model_date": "0111-07-08",
+    "model_date_observed_at": "2026-12-03T13:10:55Z",
     "run_notices": [
       {
         "run_id": "legacy-a2a99681100dd2a09b61d87728ab3f02",
@@ -66233,9 +66309,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-03T17:48:00Z",
-    "model_date": "2022-03-20",
-    "model_date_observed_at": "2026-12-03T13:06:25Z",
+    "estimated_finish_at": "2026-12-03T18:43:28Z",
+    "model_date": "2022-03-27",
+    "model_date_observed_at": "2026-12-03T13:10:58Z",
     "run_notices": [
       {
         "run_id": "legacy-98581e4084a265e6a849d158ac5a057d",

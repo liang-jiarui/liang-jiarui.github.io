@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T08:57:46Z",
+  "updated_at": "2026-12-03T13:12:43Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -3303,6 +3303,46 @@
         "simulation"
       ],
       "description": "amd64_20261117"
+    },
+    {
+      "id": "emh:simulation:@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "EPA CMAQ v6 · CB6r5–STAGE · 12SE1 · 48 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cb6r5_stage_official_12se1",
+      "keywords": [
+        "2022-07-01T00:00:00Z",
+        "2022-07-03T00:00:00Z",
+        "@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
+        "CB6r5 / STAGE",
+        "CMAQv6.0_ISAM",
+        "EPA CMAQ v6 官方 12SE1 基准",
+        "cmaq_v6_cb6r5_stage_official_12se1",
+        "cmaq_v6_official_12se1",
+        "experiment",
+        "ramscmaq"
+      ],
+      "description": "与 CMAS 官方 CB6r5–STAGE 输出逐小时逐格对照。使用 12 km WRF/MCIP 气象及 EPA 发布的原始两日运行脚本。"
+    },
+    {
+      "id": "emh:simulation:@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "EPA CMAQ v6 · CRACMM3–ISAM–STAGE · 12SE1 · 48 小时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cracmm3_isam_official_12se1",
+      "keywords": [
+        "2022-07-01T00:00:00Z",
+        "2022-07-03T00:00:00Z",
+        "@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
+        "CMAQv6.0_ISAM",
+        "CRACMM3 / ISAM / STAGE",
+        "EPA CMAQ v6 官方 12SE1 基准",
+        "cmaq_v6_cracmm3_isam_official_12se1",
+        "cmaq_v6_official_12se1",
+        "experiment",
+        "ramscmaq"
+      ],
+      "description": "与 CMAS 官方 CRACMM3–ISAM 输出对照臭氧标签、总体浓度及标签闭合。使用 EPA 发布的 ISAM 两日运行脚本与源区配置。"
     },
     {
       "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-2xfire",
@@ -31630,6 +31670,17 @@
       ]
     },
     {
+      "id": "emh:task:cmaq_v6_official_12se1",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "EPA CMAQ v6 官方 12SE1 基准",
+      "url": "../EarthModelHub/docs/simulations/?task=cmaq_v6_official_12se1",
+      "keywords": [
+        "cmaq_v6_official_12se1"
+      ],
+      "description": "在 EMH 上用原始 EPA 发布脚本复跑美国东南部 48 小时基准，分别核对 CB6r5–STAGE 与 CRACMM3–ISAM–STAGE 的官方参考输出。"
+    },
+    {
       "id": "emh:task:cmip6_aerchemmip_ne4",
       "hub": "EMH",
       "type": "Task",
@@ -38876,6 +38927,36 @@
   ],
   "recent": [
     {
+      "id": "emh:task:cmaq_v6_official_12se1",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "EPA CMAQ v6 官方 12SE1 基准",
+      "description": "在 EMH 上用原始 EPA 发布脚本复跑美国东南部 48 小时基准，分别核对 CB6r5–STAGE 与 CRACMM3–ISAM–STAGE 的官方参考输出。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmaq_v6_official_12se1",
+      "date": "2026-12-03T13:12:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "EPA CMAQ v6 · CB6r5–STAGE · 12SE1 · 48 小时",
+      "description": "与 CMAS 官方 CB6r5–STAGE 输出逐小时逐格对照。使用 12 km WRF/MCIP 气象及 EPA 发布的原始两日运行脚本。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cb6r5_stage_official_12se1",
+      "date": "2026-12-03T13:12:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "EPA CMAQ v6 · CRACMM3–ISAM–STAGE · 12SE1 · 48 小时",
+      "description": "与 CMAS 官方 CRACMM3–ISAM 输出对照臭氧标签、总体浓度及标签闭合。使用 EPA 发布的 ISAM 两日运行脚本与源区配置。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cracmm3_isam_official_12se1",
+      "date": "2026-12-03T13:12:43Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:rams_cmaq_isam_smokes",
       "hub": "EMH",
       "type": "Task",
@@ -39120,36 +39201,6 @@
       "type": "Task",
       "title": "Tang 2026 · MOPITT global CO",
       "url": "../EarthModelHub/docs/simulations/?task=tang_2026_mopitt_co",
-      "date": "2026-12-03T04:27:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_posterior",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Byrne 2024 · GFED4.1s 3-day posterior fire CO replay",
-      "description": "Apply the public CMS-Flux Posterior_exp01 daily fire CO fields in the MERRA-2 tagged-CO build for the same comparison as the prior replay.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_gfed_posterior",
-      "date": "2026-12-03T04:27:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_prior",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Byrne 2024 · GFED4.1s prior fire CO replay",
-      "description": "Apply the public CMS-Flux daily GFED prior fire CO fields in the MERRA-2 tagged-CO build and compare with independent aircraft CO and TROPOMI CO.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_gfed_prior",
-      "date": "2026-12-03T04:27:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_2023_archive",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Byrne 2024 · Canadian forest carbon budget and uncertainty",
-      "description": "Integrate the 12 published posterior CO and CO2 fields and their three Monte Carlo ensembles using the original Canadian forest mask.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_2023_archive",
       "date": "2026-12-03T04:27:18Z",
       "change": "added"
     },

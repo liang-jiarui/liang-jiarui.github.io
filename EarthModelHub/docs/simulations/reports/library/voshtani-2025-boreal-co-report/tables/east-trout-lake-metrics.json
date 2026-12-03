@@ -1,0 +1,72 @@
+{
+  "observation_doi": "10.15138/39HR-9N34",
+  "observation_sha256": "178ddb29e6ba5fa90f83a99ccdbe536142543b8942295160ac94f915947e7df2",
+  "observation_scale": "CO_X2025",
+  "paper_figure": "Voshtani et al. (2025), Fig. 13a,b",
+  "jobs": {
+    "gfed4": {
+      "run_id": "695a25ff837444b9966b7c8d33813f3d",
+      "slurm_job_id": "355752",
+      "period": {
+        "start": "2023-07-01T00:00:00Z",
+        "end": "2023-07-17T00:00:00Z",
+        "end_exclusive": true
+      }
+    },
+    "gfed5": {
+      "run_id": "a90f20bdd8f848e897ac2bae1df4b338",
+      "slurm_job_id": "355751",
+      "period": {
+        "start": "2023-07-01T00:00:00Z",
+        "end": "2023-07-17T00:00:00Z",
+        "end_exclusive": true
+      }
+    }
+  },
+  "metrics": [
+    {
+      "date": "2023-07-07",
+      "inventory": "gfed4",
+      "samples": 12,
+      "observed_mean_ppb": 96.09666633605957,
+      "observed_max_ppb": 99.12000274658203,
+      "model_mean_ppb": 184.09188593924844,
+      "model_max_ppb": 227.9029637847708,
+      "bias_ppb": 87.99521960318886,
+      "rmse_ppb": 107.55478004174559
+    },
+    {
+      "date": "2023-07-07",
+      "inventory": "gfed5",
+      "samples": 12,
+      "observed_mean_ppb": 96.09666633605957,
+      "observed_max_ppb": 99.12000274658203,
+      "model_mean_ppb": 85.70075242374844,
+      "model_max_ppb": 89.73942691064592,
+      "bias_ppb": -10.395913912311114,
+      "rmse_ppb": 11.950901937238903
+    },
+    {
+      "date": "2023-07-16",
+      "inventory": "gfed4",
+      "samples": 12,
+      "observed_mean_ppb": 211.4633331298828,
+      "observed_max_ppb": 263.92999267578125,
+      "model_mean_ppb": 268.13580988706593,
+      "model_max_ppb": 301.30801739462254,
+      "bias_ppb": 56.6724767571831,
+      "rmse_ppb": 79.7450384655838
+    },
+    {
+      "date": "2023-07-16",
+      "inventory": "gfed5",
+      "samples": 12,
+      "observed_mean_ppb": 211.4633331298828,
+      "observed_max_ppb": 263.92999267578125,
+      "model_mean_ppb": 255.7346791149048,
+      "model_max_ppb": 305.49626191711104,
+      "bias_ppb": 44.27134598502204,
+      "rmse_ppb": 83.7396555295554
+    }
+  ]
+}

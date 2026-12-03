@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voshtani 2025 · Reproduction report · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Paper reproduction</p><article><h1>2023 年加拿大野火 · GC-adjoint CO 剖面验证</h1>
+<p>East Trout Lake 两次 NOAA 飞行各提供 12 个 CO 样点。7 月 7 日，GFED5.1NRT 把 Tang v35n 的剖面 RMSE 从 <strong>107.6 降到 12.0 ppb</strong>。7 月 16 日，两套清单的 RMSE 都在 <strong>80 ppb 左右</strong>。海拔 2.46 km 的实测低值为 <strong>126.8 ppb</strong>，两套模拟都接近 <strong>300 ppb</strong>。这两次飞行检验了七月前向场中的烟羽时序和垂直结构。<a href="https://acp.copernicus.org/articles/25/15527/2025/#section4">Voshtani 等（2025），Fig. 13a,b</a> · <a href="https://doi.org/10.15138/39HR-9N34">NOAA GML 观测</a></p>
+<h2>飞机剖面</h2>
+<table>
+<thead>
+<tr>
+<th>2023 年 UTC 日期</th>
+<th style="text-align:right">观测均值</th>
+<th style="text-align:right">GFED4.1s 偏差</th>
+<th style="text-align:right">GFED4.1s RMSE</th>
+<th style="text-align:right">GFED5.1NRT 偏差</th>
+<th style="text-align:right">GFED5.1NRT RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07-07</td>
+<td style="text-align:right">96.1</td>
+<td style="text-align:right">+88.0</td>
+<td style="text-align:right">107.6</td>
+<td style="text-align:right">−10.4</td>
+<td style="text-align:right">12.0</td>
+</tr>
+<tr>
+<td>07-16</td>
+<td style="text-align:right">211.5</td>
+<td style="text-align:right">+56.7</td>
+<td style="text-align:right">79.7</td>
+<td style="text-align:right">+44.3</td>
+<td style="text-align:right">83.7</td>
+</tr>
+</tbody>
+</table>
+<p>单位均为干空气 ppb，偏差取模式减观测。7 月 7 日 GFED4.1s 在约 0.8–2.5 km 形成 220 ppb 以上的 CO，观测在同一高度范围为 96–99 ppb。7 月 16 日，两套模拟在 3.5 km 以上均偏低，在 2.5 km 左右均偏高。两趟飞行来自同一模式网格，代表这两次天气过程。<a href="tables/east-trout-lake-samples.csv">逐样点 CSV</a> · <a href="tables/east-trout-lake-metrics.json">误差及运行元数据</a></p>
+<p><img src="figures/east-trout-lake-profiles.png" alt="两次 East Trout Lake 飞行的 NOAA 观测与 GFED4.1s、GFED5.1NRT 模拟 CO，均插值到实际采样时刻和高度" loading="lazy" /></p>
+<p>复用 EMH 的 Tang v35n tagged-CO 二进制，用 MERRA-2 在全球 2° × 2.5°、47 层上积分 2023-07-01 00:00 至 2023-07-17 00:00 UTC。两组采用相同的 CEDS-CMIP-2025-04-18、气候态 CO 初始场以及 2013 年 7 月规定的 OH 和 CO 生成场。GFED4.1s 沿用 FCSD_HCO 的 1.05 CO 系数和月内均匀排放，GFED5.1NRT 用 Reprocessed 逐日排放。七月初直接从既有初值启动。Voshtani 等采用较长预热、GEOS-Chem Classic 14.1.1 的 OH 及 CHEEREIO 后验，本实验评价 EMH 的两组先验前向场。<a href="../../library/gcadj-modern-co-fire/report.html">EMH tagged-CO 设置和梯度验收</a> · <a href="https://acp.copernicus.org/articles/25/15527/2025/#section2">Voshtani 等模型和观测配置</a></p>
+<p>使用 NOAA GML 2026 年 8 月发布的 CO_X2025 数据和 <code>...</code> 质控标记。24 个样点均落在 54° N、105° W 的模式网格。将模式前向 <code>kg/box</code> 检查点通过输送后的双精度干气压和模式格点面积换算成干空气混合比。用 MERRA-2 瞬时温湿度、气压和地形位势按测高公式恢复层中心海拔，再在观测高度和相邻整点间线性插值。样点表保留原始 UTC 时间、位置和 NOAA 事件号。<a href="https://gml.noaa.gov/data/dataset.php?item=etl-co-aircraft-pfp">NOAA 数据入口</a></p>
+<h2>Byrne 等（2024）的排放基准</h2>
+<p>按作者发布的 195 格加拿大森林掩膜，把 CO 与 CO₂ 的逐日后验通量乘网格面积，并对 12 组后验取均值，得到 <strong>646.854 Tg C</strong>。所用日档覆盖 <strong>5 月 1 日至 9 月 29 日</strong>，积分取整复现论文火季中心值 <strong>647 Tg C</strong>。论文的 <strong>570–727 Tg C</strong> 区间另含作者的蒙特卡洛不确定性。该中心值来自作者 CMS-Flux 后验文件的复算。<a href="https://doi.org/10.1038/s41586-024-07878-z">Byrne 等论文</a> · <a href="https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=doi:10.48577/jpl.V5GR9F">作者通量和掩膜</a> · <a href="https://doi.org/10.5281/zenodo.12709398">作者代码</a> · <a href="tables/byrne-reference.json">12 组积分与输入哈希</a></p>
+<p>同一掩膜内，7 月 <strong>仅 CO</strong> 的质量如下，单位为 <strong>Tg CO</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>七月清单或反演</th>
+<th style="text-align:right">火源 CO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byrne GFED4.1s 先验</td>
+<td style="text-align:right">37.82</td>
+</tr>
+<tr>
+<td>Byrne 12 组后验均值</td>
+<td style="text-align:right">42.52</td>
+</tr>
+<tr>
+<td>EMH GFED4.1s，FCSD_HCO 配置</td>
+<td style="text-align:right">39.64</td>
+</tr>
+<tr>
+<td>EMH GFED5.1NRT</td>
+<td style="text-align:right">30.11</td>
+</tr>
+</tbody>
+</table>
+<p>GFED5.1NRT 的加拿大森林掩膜月总量比本地 GFED4.1s 少 24.0%，同月全球火源总量高 7.6%。局地剖面对到达时间、格内稀释及垂直分布也敏感。<a href="../../library/gcadj-modern-co-fire/report.html">月总量与日通量</a></p>
+<h2>运行与复算</h2>
+<table>
+<thead>
+<tr>
+<th>Gallery 案例</th>
+<th style="text-align:right">Slurm 作业</th>
+<th>运行 ID</th>
+<th>终点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed4</code></td>
+<td style="text-align:right">355752</td>
+<td><code>695a25ff837444b9966b7c8d33813f3d</code></td>
+<td>Completed · 2023-07-17 00 UTC</td>
+</tr>
+<tr>
+<td><code>@voshtani_2025_boreal_co/gcadj/gcadj_hemco_tang_2023/etl_202307_gfed5</code></td>
+<td style="text-align:right">355751</td>
+<td><code>a90f20bdd8f848e897ac2bae1df4b338</code></td>
+<td>Completed · 2023-07-17 00 UTC</td>
+</tr>
+</tbody>
+</table>
+<p>两组均检查了 384 个正向小时、384 个反向小时的原生 CEDS 和火排放日志，核对了六组气象、终点重启、逐格伴随梯度及各 24 个目标时刻原生检查点文件。原始日志和哈希在对应案例 <code>attempts/&lt;运行 ID&gt;/validation.json</code>。计算时使用已有模型构建，新增代码用于登记运行及读取观测和诊断。</p>
+<p>在仓库根目录执行以下命令。飞机匹配使用装有 NumPy、netCDF4、Matplotlib 和 PyYAML 的环境。</p>
+<pre><code class="language-bash">prefix/mamba/envs/hub/bin/python -m scripts.gcadj.canada_co_validation.byrne_reference
+case_root=cases/gcadj/gcadj_hemco_tang_2023
+python -m scripts.gcadj.canada_co_validation.collocate \
+    --gfed4 &quot;$case_root/etl_202307_gfed4/attempts/695a25ff837444b9966b7c8d33813f3d&quot; \
+    --gfed5 &quot;$case_root/etl_202307_gfed5/attempts/a90f20bdd8f848e897ac2bae1df4b338&quot;
+</code></pre>
+<h2>同系列论文的复现入口</h2>
+<ul>
+<li><strong>2023 年火季 CO 反演。</strong> Byrne 等用全球 2° × 2.5°、MERRA-2 的 CMS-Flux 4D-Var。可用同一加拿大森林范围及 TROPOMI 平均核对照七月至火季的柱 CO 和后验 CO 通量。Voshtani 等 Fig. 13 的 NOAA 飞机，以及同期塔站，可作为独立浓度检验。<a href="https://doi.org/10.1038/s41586-024-07878-z">Byrne 等（2024）</a> · <a href="https://doi.org/10.5194/acp-25-15527-2025">Voshtani 等（2025）</a></li>
+<li><strong>Tang v35n 同版本基准。</strong> Tang 等（2026）用同类 tagged-CO、MERRA-2 和相同网格做了 2003–2022 的 MOPITT 4D-Var。EMH 由公开文件复算的 2021 年 Column-FixOH 火源峰值为 <strong>496.67 Tg CO</strong>，对应论文约 500 Tg。归档中 Column-FixOH 与 Profile-FixOH 的 20 对年度文件校验和相同，适合先用 Column-FixOH 的 2021 峰值和独立观测指标核对。<a href="https://acp.copernicus.org/articles/26/5531/2026/">Tang 等（2026）</a> · <a href="../../library/gcadj-paper-comparisons/report.html">EMH 归档核对</a></li>
+<li><strong>FullChem NOₓ。</strong> Dong 等（2026）对 2023 年 1 月和 7 月华东做了 GEOS-Chem adjoint 反演，并用独立 OMI 柱检验。这个目标对应华东嵌套域及 S5P-OFFL、POMINO 两套 NO₂ 反演，适合评价 NOₓ 化学和反演。<a href="https://doi.org/10.1016/j.atmosres.2026.109391">Dong 等（2026）</a></li>
+</ul>
+</article></main></body></html>

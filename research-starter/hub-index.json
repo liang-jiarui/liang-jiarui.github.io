@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:17:04Z",
+  "updated_at": "2026-12-03T04:27:18Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -1382,6 +1382,72 @@
         "simulation"
       ],
       "description": "表 3 ECA CNST-forcing（C4MIP / DECK piControl）。生地化 CO2 为 1850，辐射 CO2 为 1850，其余强迫为 1850。1850-01-01 至 2015-01-01；15 年 × 11 段。候选复现设置，尚未建例或积分。"
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_posterior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · GFED4.1s 3-day posterior fire CO replay",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_gfed_posterior",
+      "keywords": [
+        "2023-07-01T00:00:00Z",
+        "2023-07-17T00:00:00Z",
+        "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_posterior",
+        "Byrne 2024 · 加拿大野火碳排放",
+        "July tagged CO with author fire emissions",
+        "Tang v35n tagged CO · Byrne GFED posterior exp01",
+        "byrne_202307_gfed_posterior",
+        "byrne_2024_canada_fire",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "Apply the public CMS-Flux Posterior_exp01 daily fire CO fields in the MERRA-2 tagged-CO build for the same comparison as the prior replay."
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_prior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · GFED4.1s prior fire CO replay",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_gfed_prior",
+      "keywords": [
+        "2023-07-01T00:00:00Z",
+        "2023-07-17T00:00:00Z",
+        "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_prior",
+        "Byrne 2024 · 加拿大野火碳排放",
+        "July tagged CO with author fire emissions",
+        "Tang v35n tagged CO · Byrne GFED prior",
+        "byrne_202307_gfed_prior",
+        "byrne_2024_canada_fire",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "Apply the public CMS-Flux daily GFED prior fire CO fields in the MERRA-2 tagged-CO build and compare with independent aircraft CO and TROPOMI CO."
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_2023_archive",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · Canadian forest carbon budget and uncertainty",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_2023_archive",
+      "keywords": [
+        "2023-05-01",
+        "2023-09-30",
+        "2° × 2.5°",
+        "@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_2023_archive",
+        "Archived CMS-Flux posterior integration",
+        "Byrne 2024 · 加拿大野火碳排放",
+        "Published carbon budget",
+        "byrne_2023_archive",
+        "byrne_2024_canada_fire",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "validation"
+      ],
+      "description": "Integrate the 12 published posterior CO and CO2 fields and their three Monte Carlo ensembles using the original Canadian forest mask."
     },
     {
       "id": "emh:simulation:@cesm_gc_completed/cesm/CESM_GC_2_3_alpha17e/FC2010climo_6f4c61eff2",
@@ -28227,6 +28293,50 @@
       "description": "论文正向基准。将原始清单直接插值到模式网格，参与六区域地表 CO 和 XCO 对照。"
     },
     {
+      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2026 · 2003–2022 global CO posterior budgets",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_2003_2022_archive",
+      "keywords": [
+        "2003-01-01",
+        "2022-12-31",
+        "2° × 2.5°",
+        "@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
+        "Archived v35n monthly posterior integration",
+        "Published and archived global budgets",
+        "Tang 2026 · MOPITT global CO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "tang_2026_2003_2022_archive",
+        "tang_2026_mopitt_co",
+        "validation"
+      ],
+      "description": "Integrate all 60 annual archive files and compare published Tables 2 and 3 and Tables S1 and S2 to the same global sums and trends."
+    },
+    {
+      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_202107_column_fixoh",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2026 · July 2021 Column-FixOH combustion CO replay",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh",
+      "keywords": [
+        "2021-07-01T00:00:00Z",
+        "2021-08-01T00:00:00Z",
+        "@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_202107_column_fixoh",
+        "July 2021 same-version forward and adjoint replay",
+        "Tang 2026 · MOPITT global CO",
+        "Tang v35n tagged CO · Column-FixOH combustion CO",
+        "gcadj",
+        "gcadj_hemco_tang_2023",
+        "tang_2026_202107_column_fixoh",
+        "tang_2026_mopitt_co",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "Run the same v35n grid with the archived Column-FixOH anthropogenic and fire CO fluxes, prescribed July 2013 OH and the EMH CO production and initial fields."
+    },
+    {
       "id": "emh:simulation:@trendy_v15_gcb2026/cesm/clm6_0/ad",
       "hub": "EMH",
       "type": "Simulation",
@@ -31123,6 +31233,16 @@
       "description": "说明 E3SM v1.1 生物地球化学配置，并比较 CTC 与 ECA 对历史强迫的生态系统和气候响应。"
     },
     {
+      "id": "emh:task:byrne_2024_canada_fire",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Byrne 2024 · 加拿大野火碳排放",
+      "url": "../EarthModelHub/docs/simulations/?task=byrne_2024_canada_fire",
+      "keywords": [
+        "byrne_2024_canada_fire"
+      ]
+    },
+    {
       "id": "emh:task:cesm_gc_completed",
       "hub": "EMH",
       "type": "Task",
@@ -31833,6 +31953,16 @@
         "tang_2023_gcadj_hemco"
       ],
       "description": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。"
+    },
+    {
+      "id": "emh:task:tang_2026_mopitt_co",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Tang 2026 · MOPITT global CO",
+      "url": "../EarthModelHub/docs/simulations/?task=tang_2026_mopitt_co",
+      "keywords": [
+        "tang_2026_mopitt_co"
+      ]
     },
     {
       "id": "emh:task:trendy_v15_gcb2026",
@@ -38312,6 +38442,74 @@
   ],
   "recent": [
     {
+      "id": "emh:task:byrne_2024_canada_fire",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Byrne 2024 · 加拿大野火碳排放",
+      "url": "../EarthModelHub/docs/simulations/?task=byrne_2024_canada_fire",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:tang_2026_mopitt_co",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Tang 2026 · MOPITT global CO",
+      "url": "../EarthModelHub/docs/simulations/?task=tang_2026_mopitt_co",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_posterior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · GFED4.1s 3-day posterior fire CO replay",
+      "description": "Apply the public CMS-Flux Posterior_exp01 daily fire CO fields in the MERRA-2 tagged-CO build for the same comparison as the prior replay.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_gfed_posterior",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_gfed_prior",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · GFED4.1s prior fire CO replay",
+      "description": "Apply the public CMS-Flux daily GFED prior fire CO fields in the MERRA-2 tagged-CO build and compare with independent aircraft CO and TROPOMI CO.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_gfed_prior",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_2023_archive",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Byrne 2024 · Canadian forest carbon budget and uncertainty",
+      "description": "Integrate the 12 published posterior CO and CO2 fields and their three Monte Carlo ensembles using the original Canadian forest mask.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_2023_archive",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2026 · 2003–2022 global CO posterior budgets",
+      "description": "Integrate all 60 annual archive files and compare published Tables 2 and 3 and Tables S1 and S2 to the same global sums and trends.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_2003_2022_archive",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_202107_column_fixoh",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2026 · July 2021 Column-FixOH combustion CO replay",
+      "description": "Run the same v35n grid with the archived Column-FixOH anthropogenic and fire CO fluxes, prescribed July 2013 OH and the EMH CO production and initial fields.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh",
+      "date": "2026-12-03T04:27:18Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@bth_ozone_camx/ramscmaq/CMAQv6.0_ISAM/C01_Y2014_GC",
       "hub": "EMH",
       "type": "Simulation",
@@ -38488,76 +38686,6 @@
       "description": "按原始 NetCDF 坐标、格点面积及九个人为部门核算排放，核对 Dataverse 校验值。对全部 24 个表 1 情景另检验等面积求和能否还原其一位小数的数值。",
       "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_v35_nawaz_2026%2Faudit_aim_emissions_2030_2050",
       "date": "2026-12-03T03:41:02Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed4",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 · GEOS-FP · GFED4.1s",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED4.1s 检查全球 FullChem 正向及伴随积分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_2023_geosfp_gfed4",
-      "date": "2026-12-03T02:51:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_geosfp_gfed5",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 · GEOS-FP · GFED5.1NRT",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED5.1NRT 检查全球 FullChem 正向及伴随积分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_2023_geosfp_gfed5",
-      "date": "2026-12-03T02:51:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed4",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 · MERRA-2 · GFED4.1s",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED4.1s 检查全球 FullChem 正向及伴随积分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_2023_merra2_gfed4",
-      "date": "2026-12-03T02:51:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_2023_merra2_gfed5",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 · MERRA-2 · GFED5.1NRT",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED5.1NRT 检查全球 FullChem 正向及伴随积分。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_2023_merra2_gfed5",
-      "date": "2026-12-03T02:51:55Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-2xfire",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · AerChemMIP · piClim-2xfire",
-      "description": "规定火源气体与气溶胶排放倍增，配对 piClim-control。此次 EAM ne4 积分采用 F1850 库存海温与海冰。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-2xfire",
-      "date": "2026-12-03T02:51:55Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_aerchemmip_ne4/e3sm/E3SM_v3_0_2/piClim-control",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 · AerChemMIP · piClim-control",
-      "description": "1850 固定强迫对照，配对火排放倍增试验。此次 EAM ne4 积分采用 F1850 库存海温与海冰。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_aerchemmip_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiClim-control",
-      "date": "2026-12-03T02:51:55Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@cmip6_esgf_reference/cmip6/CNRM-ESM2-1/piClim-2xfire",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CNRM-ESM2-1 · piClim-2xfire",
-      "description": "工业化前固定海温和海冰下的火排放倍增，配对 r1i1p1f2 piClim-control。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_esgf_reference%2Fcmip6%2FCNRM-ESM2-1%2FpiClim-2xfire",
-      "date": "2026-12-03T02:48:05Z",
       "change": "added"
     },
     {

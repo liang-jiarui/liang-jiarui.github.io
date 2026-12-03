@@ -6,8 +6,8 @@
   <meta name="description" content="Browse Zotero papers in the ResearchStarter literature gallery.">
   <title>Paper Library · ResearchStarter</title>
   <link rel="stylesheet" href="../hub-nav.css">
-  <link rel="stylesheet" href="papers.css">
-  <script type="module" src="papers.js?v=local-catalog"></script>
+  <link rel="stylesheet" href="papers.css?v=collections">
+  <script type="module" src="papers.js?v=collections"></script>
 </head>
 <body>
   <a class="skip-link" href="#paper-search">Skip to paper search</a>
@@ -29,9 +29,10 @@
     <header class="page-header">
       <div>
         <h1>Paper Library</h1>
-        <p>Browse the Zotero bibliography and open the original articles.</p>
+        <p>Browse papers in their Zotero collections and open the original articles.</p>
       </div>
       <div class="source-actions">
+        <button type="button" id="organize-folders" aria-controls="folder-editor" aria-expanded="false" disabled>Organize folders</button>
         <button type="button" id="open-source">Import Zotero file</button>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
@@ -40,19 +41,61 @@
     <div class="source-bar">
       <span class="source-name"><span class="source-dot"></span><span id="source-name">Zotero catalog</span></span>
       <p id="sync-status" role="status">Loading papers…</p>
+      <strong id="folder-draft-indicator" hidden>Previewing a folder draft</strong>
       <button type="button" id="retry" hidden>Retry</button>
       <button type="button" id="show-public" hidden>Return to the published catalog</button>
     </div>
 
+    <section class="folder-editor" id="folder-editor" aria-labelledby="folder-editor-heading" hidden>
+      <div class="folder-editor__header">
+        <div>
+          <h2 id="folder-editor-heading">Folder draft</h2>
+          <p>Edit a preview in this browser and download the plan for Zotero.</p>
+        </div>
+        <div class="folder-editor__actions">
+          <button type="button" id="new-folder">New folder</button>
+          <button type="button" id="download-plan" disabled>Download plan</button>
+          <button type="button" id="import-plan">Open plan</button>
+          <button type="button" id="reset-draft" disabled>Reset draft</button>
+        </div>
+      </div>
+      <p id="folder-draft-status" role="status"></p>
+      <p id="folder-editor-hint">Select a folder in the tree to rename or move it.</p>
+      <form id="folder-form" hidden>
+        <h3 id="folder-form-heading">Edit selected folder</h3>
+        <div class="folder-form__fields">
+          <label>Folder name <input name="name" required></label>
+          <label>Find a parent <input id="parent-filter" type="search" autocomplete="off"></label>
+          <label>Parent folder <select name="parent"></select></label>
+          <button type="submit">Save draft change</button>
+          <button type="button" id="cancel-new-folder" hidden>Cancel</button>
+        </div>
+      </form>
+      <details id="folder-changes" hidden>
+        <summary id="folder-change-count"></summary>
+        <ul id="folder-change-list"></ul>
+      </details>
+    </section>
+
     <div class="workspace">
       <aside class="collections" aria-labelledby="collection-heading">
-        <h2 id="collection-heading">Journals and publications</h2>
+        <div class="collection-heading">
+          <h2 id="collection-heading">Zotero collections</h2>
+          <span id="collection-count" class="count"></span>
+        </div>
+        <div class="collection-tools">
+          <label class="visually-hidden" for="collection-search">Find a collection</label>
+          <input id="collection-search" type="search" placeholder="Find a collection" autocomplete="off">
+          <button type="button" id="expand-collections">Expand all</button>
+          <label class="include-subcollections"><input id="include-subcollections" type="checkbox"> Include subcollections</label>
+        </div>
         <div id="collection-tree"></div>
       </aside>
 
       <section class="results" aria-labelledby="results-heading">
         <div class="results-controls">
           <h2 id="results-heading">Papers</h2>
+          <p id="folder-path" class="folder-path" hidden></p>
           <search>
             <label for="paper-search" class="visually-hidden">Search papers</label>
             <input id="paper-search" type="search" placeholder="Search title, author, journal or DOI" autocomplete="off">

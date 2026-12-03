@@ -23,7 +23,7 @@ button, input, select {
   padding: .4rem .65rem;
 }
 button:hover { background: var(--tint); }
-button:disabled { cursor: wait; opacity: .65; }
+button:disabled { cursor: default; opacity: .65; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3, p, ul { margin: 0; }
 h2 { font-size: 1rem; }
@@ -44,9 +44,30 @@ main { max-width: 105rem; margin-inline: auto; padding: 1.35rem clamp(.65rem, 2v
 .source-dot { inline-size: .42rem; block-size: .42rem; border-radius: 50%; background: currentColor; }
 .source-bar button { margin-inline-start: auto; min-height: 2rem; padding: .2rem .55rem; }
 
+.folder-editor {
+  display: grid;
+  gap: .65rem;
+  padding: .85rem 1rem;
+  margin-block-end: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.folder-editor__header, .folder-editor__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.folder-editor__header { justify-content: space-between; }
+.folder-editor p { color: var(--muted); font-size: .875rem; }
+.folder-editor h3 { font-size: .9rem; margin-block-end: .35rem; }
+.folder-form__fields { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+.folder-form__fields label { flex: 1 1 10rem; min-width: 0; display: grid; gap: .2rem; color: var(--muted); font-size: .875rem; }
+.folder-form__fields input, .folder-form__fields select { width: 100%; min-width: 0; }
+.folder-editor summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+#folder-change-list { margin-block-start: .4rem; max-height: 12rem; overflow: auto; }
+#folder-draft-status:empty { display: none; }
+#organize-folders[aria-expanded="true"], #download-plan:not(:disabled) { background: var(--tint); border-color: var(--accent); color: var(--accent); }
+
 .workspace {
   display: grid;
-  grid-template-columns: minmax(12rem, 17rem) minmax(0, 1.35fr) minmax(18rem, 1fr);
+  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1.35fr) minmax(18rem, 1fr);
   min-height: 34rem;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -55,11 +76,19 @@ main { max-width: 105rem; margin-inline: auto; padding: 1.35rem clamp(.65rem, 2v
   box-shadow: 0 10px 30px #16342f14;
 }
 .collections { min-width: 0; background: var(--soft); padding: .85rem .6rem; border-right: 1px solid var(--line); }
-.collections h2 { padding: .25rem .48rem .6rem; }
+.collection-heading { display: flex; align-items: center; justify-content: space-between; gap: .35rem; padding: .25rem .48rem .6rem; }
+.collection-heading .count { font-size: .875rem; }
+.collection-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; margin: 0 .2rem .6rem; }
+.collection-tools input, .collection-tools button { min-width: 0; font-size: .875rem; }
+.include-subcollections { display: flex; align-items: center; gap: .35rem; grid-column: 1 / -1; font-size: .875rem; color: var(--muted); }
+.include-subcollections input { min-height: 0; accent-color: var(--accent); }
 #collection-tree { max-height: min(70vh, 48rem); overflow: auto; }
 .collection-list { padding: 0; list-style: none; }
-.collection-list .collection-list { margin-inline-start: .6rem; padding-inline-start: .25rem; border-inline-start: 1px solid var(--line); }
-.publication-list .collection-button { padding-block: .55rem; }
+.collection-list .collection-list { margin-inline-start: .6rem; padding-inline-start: .12rem; border-inline-start: 1px solid var(--line); }
+.collection-line { display: grid; grid-template-columns: 1.65rem minmax(0, 1fr); align-items: start; }
+.collection-toggle { display: grid; place-items: center; margin-block-start: .18rem; min-height: 2rem; border: 0; padding: 0; background: transparent; }
+.collection-toggle::before { content: ""; width: .36rem; height: .36rem; border: solid var(--accent); border-width: 0 .12rem .12rem 0; transform: rotate(-45deg); }
+.collection-toggle[aria-expanded="true"]::before { transform: translateY(-.1rem) rotate(45deg); }
 .collection-button, .paper-select {
   width: 100%;
   min-height: 2.5rem;
@@ -70,6 +99,7 @@ main { max-width: 105rem; margin-inline: auto; padding: 1.35rem clamp(.65rem, 2v
 .collection-button { display: flex; justify-content: space-between; align-items: start; gap: .4rem; padding: .45rem .5rem; font-size: .875rem; overflow-wrap: anywhere; }
 .collection-button[aria-pressed="true"], .paper-row:has(.paper-select[aria-pressed="true"]) { background: var(--tint); box-shadow: inset 3px 0 var(--accent); }
 .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.folder-path { color: var(--accent); font-size: .875rem; overflow-wrap: anywhere; }
 
 .results-controls { display: grid; gap: .55rem; padding: .85rem .9rem .65rem; border-bottom: 1px solid var(--line); }
 .results input { width: 100%; }

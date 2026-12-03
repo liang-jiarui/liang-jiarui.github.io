@@ -1,3 +1,5 @@
+import { FolderBrowser, normalizeTree } from './folders.js';
+
 const PAGE_SIZE = 25;
 const TYPES = {
   journalArticle: 'Journal article', preprint: 'Preprint', conferencePaper: 'Conference paper',
@@ -10,7 +12,11 @@ const sourceLabels = {
   file: 'Imported Zotero library · This tab'
 };
 const $ = (id) => document.getElementById(id);
-const state = { mode: 'public', papers: [], collections: [], folder: '', limit: PAGE_SIZE, byFolder: new Map() };
+const state = { mode: 'public', papers: [], limit: PAGE_SIZE };
+const folders = new FolderBrowser(() => {
+  state.limit = PAGE_SIZE;
+  renderResults();
+});
 let publishedCatalog;
 
 function element(tag, value, className) {
@@ -70,8 +76,7 @@ function normalizeCatalog(catalog, mode) {
     const sourceLink = doiLink || external(record.url || record.URL);
     const key = isCSL ? String(record.id || '').match(/\/items\/([A-Z0-9]{8})$/)?.[1] : record.key;
     const hasLocalKey = /^[A-Z0-9]{8}$/.test(key || '') && mode !== 'public';
-    const folders = mode === 'public' ? [venue].filter(Boolean)
-      : Array.isArray(record.collections) ? record.collections : [];
+    const folders = Array.isArray(record.collections) ? record.collections : [];
     return [{
       id: index, title, kind: TYPES[type], authors, year, date, venue, doi: doiLink ? doi : '',
       added: String(record.dateAdded || ''), folders,
@@ -81,29 +86,14 @@ function normalizeCatalog(catalog, mode) {
       search: [title, authors.join(' '), venue, doi, year, TYPES[type]].join(' ').toLocaleLowerCase()
     }];
   });
-  const collections = mode === 'public'
-    ? [...new Set(papers.map((paper) => paper.venue).filter(Boolean))].map((name) => ({ key: name, name }))
-    : collectionRecords.filter((entry) => typeof entry?.key === 'string' && typeof entry.name === 'string');
-  collections.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-  return { papers, collections };
+  return { papers, collections: normalizeTree(collectionRecords) };
 }
 
 function setCatalog(catalog, mode, message) {
   const next = normalizeCatalog(catalog, mode);
   const modeChanged = state.mode !== mode;
   const selected = state.selected;
-  Object.assign(state, next, { mode, limit: PAGE_SIZE, folder: modeChanged ? '' : state.folder });
-  state.byFolder = new Map(state.collections.map((folder) => [folder.key, { ...folder, ids: new Set() }]));
-  for (const paper of state.papers) {
-    for (const key of paper.folders) {
-      let folder = state.byFolder.get(key);
-      while (folder && !folder.ids.has(paper.id)) {
-        folder.ids.add(paper.id);
-        folder = state.byFolder.get(folder.parentCollection);
-      }
-    }
-  }
-  if (!state.byFolder.has(state.folder)) state.folder = '';
+  Object.assign(state, { papers: next.papers, mode, limit: PAGE_SIZE });
   state.selected = modeChanged || !selected ? null : state.papers.find((paper) => paper.title === selected.title);
   if (modeChanged) $('paper-search').value = '';
 
@@ -113,59 +103,16 @@ function setCatalog(catalog, mode, message) {
   addedOption.hidden = !state.papers.some((paper) => paper.added);
   if (addedOption.hidden && $('sort').value === 'added') $('sort').value = 'year';
   $('source-name').textContent = sourceLabels[mode];
-  $('collection-heading').textContent = mode === 'public' ? 'Journals and publications' : 'Collections';
   $('sync-status').textContent = message;
   $('show-public').hidden = mode === 'public';
   $('retry').hidden = true;
-  renderCollections();
-  renderResults();
+  folders.load(next.collections, next.papers, Array.isArray(catalog.collections));
 }
 
 function setOptions(select, values, label, reset) {
   const previous = select.value;
   select.replaceChildren(new Option(label, ''), ...values.map((value) => new Option(value, value)));
   if (!reset && values.includes(previous)) select.value = previous;
-}
-
-function renderCollections() {
-  const tree = element('ul', '', state.mode === 'public' ? 'collection-list publication-list' : 'collection-list');
-  const children = new Map();
-  const seen = new Set();
-
-  function addFolder(list, key, name, count) {
-    const item = element('li');
-    const button = element('button', '', 'collection-button');
-    button.type = 'button';
-    button.dataset.folder = key;
-    button.setAttribute('aria-pressed', String(state.folder === key));
-    button.append(element('span', name), element('span', count.toLocaleString(), 'count'));
-    item.append(button);
-    list.append(item);
-    return item;
-  }
-
-  function appendFolder(list, folder) {
-    if (seen.has(folder.key)) return;
-    seen.add(folder.key);
-    const item = addFolder(list, folder.key, folder.name, folder.ids.size);
-    if (!children.has(folder.key)) return;
-    const branch = element('ul', '', 'collection-list');
-    children.get(folder.key).forEach((child) => appendFolder(branch, child));
-    if (branch.childElementCount) item.append(branch);
-  }
-
-  for (const folder of state.byFolder.values()) {
-    if (!folder.ids.size) continue;
-    const parent = state.byFolder.has(folder.parentCollection) ? folder.parentCollection : '';
-    if (!children.has(parent)) children.set(parent, []);
-    children.get(parent).push(folder);
-  }
-  addFolder(tree, '', 'All papers', state.papers.length);
-  (children.get('') || []).forEach((folder) => appendFolder(tree, folder));
-  for (const folder of state.byFolder.values()) {
-    if (folder.ids.size && !seen.has(folder.key)) appendFolder(tree, folder);
-  }
-  $('collection-tree').replaceChildren(tree);
 }
 
 function renderDetails(paper) {
@@ -185,7 +132,7 @@ function renderDetails(paper) {
     ['Publication', paper.venue],
     ['Date', paper.date],
     ['DOI', paper.doi],
-    ['Collections', state.mode === 'file' ? paper.folders.map((key) => state.byFolder.get(key)?.name).filter(Boolean).join(', ') : '']
+    ['Collections', folders.names(paper.folders).join(', ')]
   ]) {
     if (value) fields.append(element('dt', label), element('dd', value));
   }
@@ -201,10 +148,10 @@ function renderResults() {
   const words = $('paper-search').value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   const year = $('year').value;
   const type = $('type').value;
-  const folder = state.byFolder.get(state.folder);
+  const folderPapers = folders.selectedPapers();
   const order = $('sort').value;
   const visible = state.papers.filter((paper) =>
-    (!folder || folder.ids.has(paper.id)) && (!year || year === paper.year) &&
+    (!folderPapers || folderPapers.has(paper.id)) && (!year || year === paper.year) &&
     (!type || paper.kind === type) && words.every((word) => paper.search.includes(word)));
   visible.sort((a, b) => {
     if (order === 'year' && b.year !== a.year) return b.year.localeCompare(a.year);
@@ -234,7 +181,10 @@ function renderResults() {
     row.append(pick, source);
     rows.append(row);
   }
-  if (!visible.length) rows.append(element('li', 'No papers match the current filters.', 'notice'));
+  if (!visible.length) {
+    const message = folderPapers?.size === 0 ? 'No papers in this collection.' : 'No papers match the current filters.';
+    rows.append(element('li', message, 'notice'));
+  }
   $('paper-list').replaceChildren(rows);
   const count = visible.length.toLocaleString();
   const total = state.papers.length.toLocaleString();
@@ -268,16 +218,6 @@ async function showPublished() {
   }
 }
 
-$('collection-tree').addEventListener('click', (event) => {
-  const button = event.target.closest('[data-folder]');
-  if (!button) return;
-  $('collection-tree').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
-  button.setAttribute('aria-pressed', 'true');
-  state.folder = button.dataset.folder;
-  state.limit = PAGE_SIZE;
-  renderResults();
-});
-
 for (const id of ['paper-search', 'year', 'type', 'sort']) {
   $(id).addEventListener(id === 'paper-search' ? 'input' : 'change', () => {
     state.limit = PAGE_SIZE;
@@ -291,6 +231,7 @@ $('show-more').addEventListener('click', () => {
   $('paper-list').children[previous]?.querySelector('button')?.focus();
 });
 $('open-source').addEventListener('click', () => $('import-file').click());
+$('import-plan').addEventListener('click', () => $('import-file').click());
 $('show-public').addEventListener('click', () => void showPublished());
 $('retry').addEventListener('click', () => void showPublished());
 $('import-file').addEventListener('change', async (event) => {
@@ -299,7 +240,7 @@ $('import-file').addEventListener('change', async (event) => {
   if (!file) return;
   try {
     const catalog = JSON.parse(await file.text());
-    setCatalog(catalog, 'file', 'Loaded from a local file.');
+    if (!folders.importPlan(catalog)) setCatalog(catalog, 'file', 'Loaded from a local file.');
   } catch (error) {
     $('sync-status').textContent = 'Import failed. ' + error.message;
   } finally {

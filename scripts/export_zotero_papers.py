@@ -137,6 +137,7 @@ def public_catalog(data):
         paper["creators"] = [
             person for person in item["creators"] if person["creatorType"] in CREATOR_ROLES
         ]
+        paper["collections"] = item["collections"]
         papers.append(paper)
     return papers
 
@@ -150,6 +151,8 @@ def export(output, data, *, public):
             if public:
                 snapshot.write('{"exportedAt": ' + json.dumps(data["exportedAt"]) + ', "papers": [\n')
                 snapshot.write(",\n".join(json.dumps(paper, ensure_ascii=False) for paper in data["papers"]))
+                snapshot.write('\n], "collections": [\n')
+                snapshot.write(",\n".join(json.dumps(folder, ensure_ascii=False) for folder in data["collections"]))
                 snapshot.write("\n]}\n")
             else:
                 json.dump(data, snapshot, ensure_ascii=False, separators=(",", ":"))
@@ -175,11 +178,16 @@ def main():
         papers = public_catalog(data)
         if not papers:
             parser.exit(1, "No publishable records found. The published catalog was left intact.\n")
-        if output.is_file() and papers == json.loads(output.read_text(encoding="utf-8"))["papers"]:
-            print(f"The public catalog already contains these {len(papers):,} records.")
+        current = json.loads(output.read_text(encoding="utf-8")) if output.is_file() else {}
+        if papers == current.get("papers") and data["collections"] == current.get("collections"):
+            print(f"The public catalog already contains these {len(papers):,} records and their collections.")
             return
         print(f"Selected {len(papers):,} public bibliographic records from {len(data['papers']):,} local records.")
-        data = {"exportedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "papers": papers}
+        data = {
+            "exportedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "papers": papers,
+            "collections": data["collections"],
+        }
     export(output, data, public=args.public)
     print(f"Exported {len(data['papers']):,} papers to {output}")
 

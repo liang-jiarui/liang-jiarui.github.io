@@ -147,8 +147,11 @@
 <p>去除 2021 年，Column-FixOH 的北美高纬 6–8 月斜率均为负，北亚高纬三个同月的斜率均为正。以年度总量回归，北美高纬斜率由 <strong>+0.409 降到 −0.164 Tg CO/年²</strong>，北亚高纬由 <strong>+1.613 降到 +0.508 Tg CO/年²</strong>。Table S2 采用同一回归口径时，去除 2021 年分别为 <strong>−0.181</strong> 和 <strong>+0.557 Tg CO/年²</strong>。Fig. 7 的柱浓度归因需要逐月浓度敏感性积分。<a href="https://acp.copernicus.org/articles/26/5531/2026/#section3">论文 Fig. 6、Fig. 7</a></p>
 <h2>2021 年 7 月同版本重跑</h2>
 <p><code>tang_2026_202107_column_fixoh</code> 用 v35n、原生 MERRA-2、全球 2° × 2.5°、47 层，将公开 Column-FixOH 的 2021 年 7 月人为和火源 CO 通量换算为每格 kg CO/s 后读入模式。化学采用 2013 年 7 月 OH、EMH 规定的 CO 生成场与气候态重启。实验在独立的 tagged-CO 构建中只修改了人为通量日期检查，使其接受当月文件。</p>
-<p>Slurm <strong>355756</strong> 完成 <strong>744 小时正向和 744 小时伴随</strong>。核对了 7 月 1 日至 31 日逐日读取的原生气象场、逐时排放日志、伴随火源梯度、8 月 1 日 00 UTC 重启和观测配对检查点。模式 7 月读入的全球火源为 <strong>109.748 Tg CO</strong>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co">Gallery 案例与状态</a></p>
+<p>Slurm <strong>355775</strong> 完成 <strong>744 小时正向和 744 小时伴随</strong>。核对了逐日原生气象、逐时排放日志、伴随火源梯度、8 月 1 日 00 UTC 重启，并保存了全月 <strong>744 对</strong> CO 和气压检查点。模式 7 月读入的全球火源为 <strong>109.748 Tg CO</strong>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co">Gallery 案例与状态</a></p>
 <h2>MOPITT V9J 柱 CO 对照</h2>
+<p><img src="figures/mopitt-july-global-land.png" alt="左栏为全球陆地 MOPITT 月平均柱 CO，右栏为配对后的模式柱 CO，下方为逐日平均和误差" loading="lazy" /></p>
+<p>31 天全部有配对数据，覆盖 <strong>675,836 个陆地白天像元和 20,900 个格点日</strong>。在格点日等权统计下，平均相对偏差为 <strong>−8.16%</strong>，柱量平均偏差为 <strong>−0.160 × 10¹⁸ molecules/cm²</strong>，RMSE 为 <strong>0.362 × 10¹⁸ molecules/cm²</strong>，相关系数为 <strong>0.829</strong>。按论文筛选云标签与低柱量，并限制陆地和白天。像元用产品的总柱平均核配对到相邻小时，至少三个像元才计入格点日。7 月末 23 UTC 这一小时的观测超出插值窗口。线性化观测算子得到 4 个非正的模拟等效柱量，统计保留了这 4 个值，并在格点日表中标记。<a href="tables/mopitt-july-land-grid-days.csv">逐格逐日配对</a> · <a href="tables/mopitt-july-land-daily.csv">逐日覆盖与偏差</a> · <a href="tables/mopitt-july-land.json">整月统计</a></p>
+<h3>西部北美两日剖面取样</h3>
 <p><img src="figures/mopitt-co-side-by-side.png" alt="2021 年 7 月 7 日和 16 日的 MOPITT V9J 柱 CO 在左，应用同像元平均核的 EMH v35n 在右，两日共用色标" loading="lazy" /></p>
 <table>
 <thead>
@@ -187,6 +190,37 @@
 <h2>2021 年 7 月独立地面 CO 检验</h2>
 <p><img src="figures/noaa-july-surface-side-by-side.png" alt="左栏为 NOAA 站点观测均值，右栏为同位置、同采样时刻和海拔的模式均值" loading="lazy" /></p>
 <p>同版本模式场配对到 <strong>47 站的 345 个 NOAA GML 瓶样</strong>。逐样点 RMSE 为 <strong>30.15 ppb</strong>，平均偏差为 <strong>+7.17 ppb</strong>。以站点均值等权统计，RMSE 为 <strong>19.33 ppb</strong>，平均偏差为 <strong>+6.40 ppb</strong>。使用 CO_X2025 标尺及通过 NOAA <code>...</code> 质控的地面瓶样，按实际海拔和相邻模式整点插值。柱观测用于论文的模式约束，地面瓶样用于独立浓度检验。<a href="https://doi.org/10.15138/33bv-s284">NOAA CO 瓶样</a> · <a href="tables/noaa-july-surface-events.csv">逐样点</a> · <a href="tables/noaa-july-surface-stations.csv">逐站</a> · <a href="tables/noaa-july-surface-summary.json">运行与统计</a></p>
-<p>精确重跑论文的 KF 和 4D-Var 需要作者的月初 KF CO 场、逐小时海洋 CO 边界、完整化学生成场与优化配置。公开 Zenodo 档案提供月通量。<a href="https://doi.org/10.5281/zenodo.17221834">作者归档</a></p>
-<p>归档复算运行 ID 为 <code>360f9e8dd12841c483b361e464e0e5d3</code>，入口为 <code>python -m scripts.gcadj.canada_co_validation.tang_archive</code>，输入为作者 <code>CO Emissions.zip</code> 及公开补充 PDF。模式首跑 Slurm 355755 因旧驱动的人为通量年月检查中止。修正后通过验收的运行 ID 为 <code>c2c6b438bfae431d99030bd1e8750cc8</code>，卫星配对入口为 <code>python -m scripts.gcadj.canada_co_validation.mopitt</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh">Gallery 运行记录</a></p>
+<h2>论文结果与当前验收范围</h2>
+<table>
+<thead>
+<tr>
+<th>论文结果</th>
+<th>已经验收的口径或缺少的输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tables 2–3、S1–S2，Figs. 3–5</td>
+<td>全球和区域逐年收支、原生 CEDS-CMIP7 与 GFED5.1 外部对照，以及 12 幅趋势图的逐格颜色比较。归档重复和差值逐项保留。</td>
+</tr>
+<tr>
+<td>Figs. 6–7、S4–S5</td>
+<td>完成火源季节循环及有、无 2021 年的排放趋势。浓度归因需要原试验逐月柱 CO 扰动输出。</td>
+</tr>
+<tr>
+<td>Fig. 2、Table 1</td>
+<td>完成同版本 2021 年 7 月 MOPITT 和 NOAA 的配对。20 年 GC-original、GC-a priori 和三组后验的原始浓度、WDCGG 站点配对及 HIPPO、ATom 廓线映射仍需作者运行产物。</td>
+</tr>
+<tr>
+<td>Figs. 1、11 和 S1–S2</td>
+<td>区域掩膜和报告的 OH 设定已经核对。精确逐格排放缩放需三组原始先验和缩放场。OH 图还需原试验的月平均 OH 格点场。</td>
+</tr>
+<tr>
+<td>Figs. 8–10、Table 4 和 S3</td>
+<td>原论文的浓度趋势、气象与单部门归因需要 20 年正向敏感性模拟和逐小时 KF 海洋边界场。</td>
+</tr>
+</tbody>
+</table>
+<p>公开 v35n 源码含当时的 MOPITT V7 观测模块。论文 2026 年版用 V9J，并从 2002 年 10 月起按顺序 KF 产生各月初值和逐时海洋边界。要重跑原 4D-Var，还需要这些 KF 产品或其完整驱动、三组试验的原始排放和化学生成场、V9J 预处理配置，以及逐月控制和优化参数。公开 Zenodo 档案提供了后验月通量。<a href="https://doi.org/10.5281/zenodo.7512111">Tang 2023 源码发布</a> · <a href="https://acp.copernicus.org/articles/26/5531/2026/#section_data_availability">Tang 2026 数据与代码声明</a> · <a href="https://doi.org/10.5281/zenodo.17221834">作者归档</a></p>
+<p>复算脚本位于 <code>scripts/gcadj/canada_co_validation</code>，包含 <code>tang_archive</code>、<code>tang_regions</code>、<code>tang_trends</code>、<code>tang_inventories</code>、<code>mopitt</code> 和 <code>tang_surface</code>。模式首跑 Slurm 355755 因人为通量年月检查中止。修正后的两日配对来自 355756，整月配对和 NOAA 检验来自 355775。两次完成及首跑失败的日志均在同一案例历史中。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_202107_column_fixoh">Gallery 运行记录</a></p>
 </article></main></body></html>

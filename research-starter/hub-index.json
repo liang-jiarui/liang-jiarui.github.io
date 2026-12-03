@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:36:33Z",
+  "updated_at": "2026-12-03T05:42:37Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -28589,7 +28589,7 @@
         "2° × 2.5°",
         "@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
         "Archived v35n monthly posterior integration",
-        "Published and archived global budgets",
+        "Published and archived global and regional budgets",
         "Tang 2026 · MOPITT global CO",
         "gcadj",
         "gcadj_hemco_tang_2023",
@@ -38511,23 +38511,25 @@
       "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
       "url": "paper-replicates/#byrne-2024-canada-fire",
       "keywords": [
-        "2023 Canadian forest CO and CO₂ emissions",
+        "2010–2022 top-down mean",
+        "2023 bottom-up mean",
         "2024",
         "Bookkeeping and published interval",
         "Carbon monoxide",
         "Central estimate",
         "EMH integration of author archive",
         "GEOS-Chem Adjoint",
-        "Integration of the 12 author posterior fields and 120 Monte Carlo members yields 646.854 Tg C with a 570.380–726.804 Tg C range. EMH's two July replays use the…",
+        "May–September Canadian forest CO and CO₂ emissions",
         "Nature Fig. 1c and text",
         "Partial reproduction",
         "Tg C",
+        "The archive reproduces 647 Tg C (570–727) and the historical 121 Tg C to the published precision. The native-grid 2023 bottom-up range is 233.900–734.762 Tg C.…",
         "Uncertainty lower bound",
         "Uncertainty upper bound",
         "Wildfire"
       ],
-      "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
-      "content_hash": "dd319c68702c522182c93e358fc24b74f7209b6df8b1782033dae4678a8d4dcc"
+      "description": "Reconstruct the four main paper figures, archival CMS-Flux residuals, and a full-month tagged-CO benchmark using the released GFED prior and posterior.",
+      "content_hash": "586327a14b944f5780c3a174889525e2eb4338a2716ca1d6e458887b4e0223a9"
     },
     {
       "id": "paper-replicates:paper reproduction:clow-2025-james",
@@ -38684,21 +38686,21 @@
       "keywords": [
         "2021 global biomass burning CO",
         "2026",
-        "All three archived fire CO time series peak in 2021. For Column-FixOH, the archived 2021 annual fire total is 18.77 Tg higher than the published table. The pub…",
         "Carbon monoxide",
         "Column-FixOH",
         "Column-VarOH",
         "EMH integration of Zenodo archive",
         "GEOS-Chem Adjoint",
         "MOPITT",
+        "Native CEDS-CMIP7 and GFED5.1 integrations reproduce the reported mean rates of 480.2 and 518.3 Tg CO per year. The 2021 Column-FixOH fire budget is 18.77 Tg h…",
         "Partial reproduction",
         "Profile-FixOH",
         "Published Table S2",
         "Published supplement",
         "Tg CO"
       ],
-      "description": "Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.",
-      "content_hash": "52de2b3039d41c3c80c293b0ef8620f1c82e019d73a6d9d4b3d01e41c4d441d0"
+      "description": "Compare 780 regional and global annual values, 12 trend panels and the wildfire seasonal cycle, and evaluate a full July 2021 v35n replay against MOPITT and independent NOAA observations.",
+      "content_hash": "de48d5c5ba9fad197a220ca0482e3685b885086a6d0da1c76db65e43c70f13d3"
     },
     {
       "id": "paper-replicates:paper reproduction:voshtani-2025-boreal-co",
@@ -38803,13 +38805,33 @@
   ],
   "recent": [
     {
+      "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
+      "description": "Reconstruct the four main paper figures, archival CMS-Flux residuals, and a full-month tagged-CO benchmark using the released GFED prior and posterior.",
+      "url": "paper-replicates/#byrne-2024-canada-fire",
+      "date": "2026-12-03T05:42:37Z",
+      "change": "updated"
+    },
+    {
       "id": "paper-replicates:paper reproduction:tang-2026-mopitt-co",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
       "title": "Tang et al. 2026 · Global CO from MOPITT",
-      "description": "Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.",
+      "description": "Compare 780 regional and global annual values, 12 trend panels and the wildfire seasonal cycle, and evaluate a full July 2021 v35n replay against MOPITT and independent NOAA observations.",
       "url": "paper-replicates/#tang-2026-mopitt-co",
-      "date": "2026-12-03T05:36:33Z",
+      "date": "2026-12-03T05:42:37Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Tang 2026 · 2003–2022 global CO posterior budgets",
+      "description": "Integrate all 60 annual archive files and compare published Tables 2 and 3 and Tables S1 and S2 to the same global sums and trends.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_2003_2022_archive",
+      "date": "2026-12-03T05:42:37Z",
       "change": "updated"
     },
     {
@@ -38831,16 +38853,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_prior",
       "date": "2026-12-03T05:11:05Z",
       "change": "added"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
-      "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
-      "url": "paper-replicates/#byrne-2024-canada-fire",
-      "date": "2026-12-03T05:11:05Z",
-      "change": "updated"
     },
     {
       "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp1_to_5_26_bcpi_2030_2050",
@@ -39027,16 +39039,6 @@
       "title": "Byrne 2024 · Canadian forest carbon budget and uncertainty",
       "description": "Integrate the 12 published posterior CO and CO2 fields and their three Monte Carlo ensembles using the original Canadian forest mask.",
       "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_2023_archive",
-      "date": "2026-12-03T04:27:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2026 · 2003–2022 global CO posterior budgets",
-      "description": "Integrate all 60 annual archive files and compare published Tables 2 and 3 and Tables S1 and S2 to the same global sums and trends.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_2003_2022_archive",
       "date": "2026-12-03T04:27:18Z",
       "change": "added"
     },

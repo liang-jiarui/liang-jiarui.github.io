@@ -75,7 +75,7 @@
       "id": "tang-2026-mopitt-co",
       "title": "Tang et al. 2026 · Global CO from MOPITT",
       "year": 2026,
-      "description": "Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.",
+      "description": "Compare 780 regional and global annual values, 12 trend panels and the wildfire seasonal cycle, and evaluate a full July 2021 v35n replay against MOPITT and independent NOAA observations.",
       "status": "Partial reproduction",
       "topics": [
         "Carbon monoxide",
@@ -91,7 +91,7 @@
       ],
       "report_links": [
         {
-          "label": "Published and archived CO budgets and same-version replay",
+          "label": "Published and archived budgets, trends, and full-month observation benchmark",
           "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/report.html",
           "path": "library/tang-2026-mopitt-co-report/report.html"
         }
@@ -106,14 +106,14 @@
           "gcadj"
         ]
       },
-      "report_summary": "All three archived fire CO time series peak in 2021. For Column-FixOH, the archived 2021 annual fire total is 18.77 Tg higher than the published table. The public Column-FixOH and Profile-FixOH files are byte-identical for all 20 years. The July 2021 v35n forward and adjoint replay is complete, with a MOPITT column comparison on two days.",
-      "report_digest": "61bf53e07a136a9d04ad0a2f52d812e7493f65e97f1069df2c26aa4718ef0128",
+      "report_summary": "Native CEDS-CMIP7 and GFED5.1 integrations reproduce the reported mean rates of 480.2 and 518.3 Tg CO per year. The 2021 Column-FixOH fire budget is 18.77 Tg higher in the archive, whose two fixed-OH sets duplicate all 20 files. The July 2021 replay is evaluated at 675,836 land MOPITT pixels and 47 independent NOAA flask sites.",
+      "report_digest": "8e76b0ff7585b8887d88271893636d2a1af1abc6d1a647d2fd67ef72e14e0899",
       "comparison": {
         "title": "2021 global biomass burning CO",
         "unit": "Tg CO",
         "reference_label": "Published Table S2",
         "reproduction_label": "EMH integration of Zenodo archive",
-        "note": "The same monthly grid-cell areas and calendar lengths are used for all three archives. Source checksums and all 120 annual paper–archive comparisons are in the EMH report.",
+        "note": "All 780 global and regional comparisons, the region-mask sensitivity, and the monthly and map products are available in the EMH report.",
         "source_label": "Published supplement",
         "source_url": "https://doi.org/10.5194/acp-26-5531-2026-supplement",
         "rows": [
@@ -149,11 +149,18 @@
           "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/global-budgets-side-by-side.png"
         },
         {
-          "title": "July 2021 MOPITT columns and v35n replay",
-          "alt": "MOPITT V9J columns at left and equivalent v35n columns at right for July 7 and 16, 2021",
-          "width": 1596,
-          "height": 1311,
-          "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/mopitt-co-side-by-side.png"
+          "title": "Published and archived regional fire CO",
+          "alt": "Published Table S2 at left and the three archive integrations at right for seven regional or global fire budgets",
+          "width": 1503,
+          "height": 2007,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/biomass_burning-regional-side-by-side.png"
+        },
+        {
+          "title": "Full July 2021 MOPITT column evaluation",
+          "alt": "MOPITT V9J columns at left and equivalent v35n columns at right, with daily bias and RMSE",
+          "width": 1870,
+          "height": 1105,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/mopitt-july-global-land.png"
         }
       ]
     },
@@ -406,7 +413,7 @@
       "id": "byrne-2024-canada-fire",
       "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
       "year": 2024,
-      "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
+      "description": "Reconstruct the four main paper figures, archival CMS-Flux residuals, and a full-month tagged-CO benchmark using the released GFED prior and posterior.",
       "status": "Partial reproduction",
       "topics": [
         "Wildfire",
@@ -416,13 +423,13 @@
       "paper_url": "https://doi.org/10.1038/s41586-024-07878-z",
       "emh_links": [
         {
-          "label": "Canadian fire carbon budget and two tagged-CO replays",
+          "label": "Canadian fire carbon budget, historical inversion archive, and full July replays",
           "url": "../../EarthModelHub/docs/simulations/index.html?task=byrne_2024_canada_fire"
         }
       ],
       "report_links": [
         {
-          "label": "Carbon budget, aircraft profiles, and TROPOMI XCO",
+          "label": "Carbon budgets, climate figures, CMS-Flux residuals and observed CO",
           "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/report.html",
           "path": "library/byrne-2024-canada-fire-report/report.html"
         }
@@ -437,14 +444,14 @@
           "gcadj"
         ]
       },
-      "report_summary": "Integration of the 12 author posterior fields and 120 Monte Carlo members yields 646.854 Tg C with a 570.380–726.804 Tg C range. EMH's two July replays use the published prior and posterior fire fluxes and are evaluated against TROPOMI XCO and NOAA aircraft CO.",
-      "report_digest": "cda167298821ce586b2e4cdfe2e8ffa6390043cecd705a16ec7c240b254c62dd",
+      "report_summary": "The archive reproduces 647 Tg C (570–727) and the historical 121 Tg C to the published precision. The native-grid 2023 bottom-up range is 233.900–734.762 Tg C. Across 31 July days the EMH TROPOMI RMSE changes from 61.60 to 54.01 ppb, with a paired-day interval of −16.38 to +1.48 ppb for the change.",
+      "report_digest": "b58652754f690e7eb89a721a0376eb937c61592015c978d2cb2798746bb83000",
       "comparison": {
-        "title": "2023 Canadian forest CO and CO₂ emissions",
+        "title": "May–September Canadian forest CO and CO₂ emissions",
         "unit": "Tg C",
         "reference_label": "Nature Fig. 1c and text",
         "reproduction_label": "EMH integration of author archive",
-        "note": "Published posterior CO and CO₂ are summed on the Canadian forest mask. Each prior has four inversion configurations and 40 Monte Carlo members.",
+        "note": "The posterior and bottom-up archives use their respective 2° × 2.5° and 0.5° × 0.625° forest grids. The historical top-down mean uses the available inversion members and averages the two sensors on overlapping years.",
         "source_label": "Bookkeeping and published interval",
         "source_url": "https://doi.org/10.1038/s41586-024-07878-z",
         "rows": [
@@ -468,6 +475,20 @@
             "reference_digits": 0,
             "reproduced": 726.804,
             "reproduced_digits": 3
+          },
+          {
+            "label": "2023 bottom-up mean",
+            "reference": 469,
+            "reference_digits": 0,
+            "reproduced": 468.758,
+            "reproduced_digits": 3
+          },
+          {
+            "label": "2010–2022 top-down mean",
+            "reference": 121,
+            "reference_digits": 0,
+            "reproduced": 121.297,
+            "reproduced_digits": 3
           }
         ]
       },
@@ -480,11 +501,18 @@
           "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/fire-carbon-budget-side-by-side.png"
         },
         {
-          "title": "TROPOMI XCO and the four EMH replays",
-          "alt": "Two days of TROPOMI grid-cell means alongside GFED4.1s, GFED5.1NRT and the two Byrne fire fluxes",
-          "width": 2625,
-          "height": 1085,
-          "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/tropomi-xco-side-by-side.png"
+          "title": "Historical fire budgets and the 2023 estimate",
+          "alt": "Three bottom-up series and two ways of weighting the archived MOPITT and TROPOMI estimates, followed by their historical distributions and the 2023 posterior",
+          "width": 1925,
+          "height": 804,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/figure-1c-history-reconstruction.png"
+        },
+        {
+          "title": "Full July TROPOMI evaluation",
+          "alt": "Daily XCO, bias, spatial RMSE, and matched forest cells for the EMH prior and posterior replays",
+          "width": 1835,
+          "height": 1080,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/tropomi-july-side-by-side.png"
         }
       ]
     },

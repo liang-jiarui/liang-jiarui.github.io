@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tang et al. 2026 · Global CO from MOPITT · Paper Replicates</title>
+  <style data-research-nav>
+.research-nav {
+  --nav-accent: #344354;
+  --nav-selected: #e9eef4;
+  --nav-selected-border: #d4dde8;
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid #dce2e9;
+  color: #233140;
+  font: .875rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.research-nav[data-page="obshub"] {
+  --nav-accent: #225c89;
+  --nav-selected: #eaf3fc;
+  --nav-selected-border: #d4e4f3;
+}
+
+.research-nav[data-page="mlhub"] {
+  --nav-accent: #583b84;
+  --nav-selected: #f1ebf9;
+  --nav-selected-border: #e2d8ef;
+}
+
+.research-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: .3125rem clamp(.5rem, 2vw, 1.25rem);
+}
+
+.research-nav__hubs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .125rem;
+}
+
+.research-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: .25rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #455366;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.research-nav .research-nav__home {
+  color: #233140;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.research-nav a:hover {
+  color: var(--nav-accent);
+  text-decoration: underline;
+}
+
+.research-nav a[aria-current="page"] {
+  border-color: var(--nav-selected-border);
+  background: var(--nav-selected);
+  color: var(--nav-accent);
+  font-weight: 700;
+}
+
+.research-nav a:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 1px;
+}
+
+.research-nav ~ header #hubs {
+  display: none;
+}
+
+@media (max-width: 25rem) {
+  .research-nav {
+    font-size: .75rem;
+  }
+
+  .research-nav a {
+    padding-inline: .25rem;
+  }
+}
+</style>
+  <link rel="stylesheet" href="../../../gallery.css?v=02f5fb75389b">
+  <link rel="stylesheet" href="../../paper-replicates.css?v=7b1b2be5e92f">
+</head>
+<body class="rep-page">
+  <a class="skip-link" href="#report">Skip to replication report</a>
+  <nav data-research-nav class="research-nav" data-page="paper-replicates" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../../EarthModelHub/docs/simulations/index.html">EMH</a><a href="../../../../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../index.html" aria-current="page">Paper Replicates</a><a href="../../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+  <main id="report" class="rep-wrap rep-report" tabindex="-1">
+    <a class="rep-report-back" href="../../index.html#tang-2026-mopitt-co">← Paper Replicates</a>
+    <header class="rep-report-head"><h1>Tang et al. 2026 · Global CO from MOPITT</h1><p class="rep-card-meta"><span class="rep-status" data-tone="partial">Partial reproduction</span><span>Carbon monoxide · MOPITT · GEOS-Chem Adjoint</span></p><p>Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.</p></header>
+    <div class="rep-report-grid"><div class="rep-report-content"><section class="rep-panel"><h2>Reproduction summary</h2><p>All three archived time series peak in 2021 for biomass burning. The published and archived global fire totals differ by 18.77 Tg for Column-FixOH in 2021. The public Column-FixOH and Profile-FixOH files are byte-identical for all 20 years.</p></section><section class="rep-panel"><h2>Quantitative comparison</h2><figure class="rep-figure">
+  <figcaption class="rep-figure-title">2021 global biomass burning CO <small>Tg CO</small></figcaption>
+  <div class="rep-pair">
+  <p class="rep-pair-label">Column-FixOH</p>
+  <div class="rep-pair-bars" aria-hidden="true" style="--zero:0%"><div class="rep-bar-track"><span class="rep-bar" data-series="reference" style="--left:0%;--width:92.6881%"></span></div><div class="rep-bar-track"><span class="rep-bar" data-series="reproduced" style="--left:0%;--width:96.3285%"></span></div></div>
+  <p class="rep-pair-values"><span data-series="reference">Published Table S2 <strong>477.9</strong></span><span data-series="reproduced">EMH integration of Zenodo archive <strong>496.67</strong></span></p>
+</div><div class="rep-pair">
+  <p class="rep-pair-label">Profile-FixOH</p>
+  <div class="rep-pair-bars" aria-hidden="true" style="--zero:0%"><div class="rep-bar-track"><span class="rep-bar" data-series="reference" style="--left:0%;--width:100%"></span></div><div class="rep-bar-track"><span class="rep-bar" data-series="reproduced" style="--left:0%;--width:96.3285%"></span></div></div>
+  <p class="rep-pair-values"><span data-series="reference">Published Table S2 <strong>515.6</strong></span><span data-series="reproduced">EMH integration of Zenodo archive <strong>496.67</strong></span></p>
+</div><div class="rep-pair">
+  <p class="rep-pair-label">Column-VarOH</p>
+  <div class="rep-pair-bars" aria-hidden="true" style="--zero:0%"><div class="rep-bar-track"><span class="rep-bar" data-series="reference" style="--left:0%;--width:77.851%"></span></div><div class="rep-bar-track"><span class="rep-bar" data-series="reproduced" style="--left:0%;--width:87.372%"></span></div></div>
+  <p class="rep-pair-values"><span data-series="reference">Published Table S2 <strong>401.4</strong></span><span data-series="reproduced">EMH integration of Zenodo archive <strong>450.49</strong></span></p>
+</div><div class="rep-figure-caption"><p>The same monthly grid-cell areas and calendar lengths are used for all three archives. Source checksums and all 120 annual paper–archive comparisons are in the EMH report.</p><p><a href="https://doi.org/10.5194/acp-26-5531-2026-supplement">Published supplement</a></p></div>
+</figure></section><section class="rep-panel"><h2>Reproduced figures</h2><figure class="rep-figure rep-image-figure">
+  <figcaption class="rep-figure-title">Published and archived global CO budgets</figcaption>
+  <a href="../../../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/global-budgets-side-by-side.png"><img src="../../../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/global-budgets-side-by-side.png" alt="Published annual anthropogenic and fire CO series appear at left and the re-integrated Zenodo series at right" width="2014"
+    height="1235" loading="lazy" decoding="async"></a>
+</figure></section><section class="rep-panel"><h2>EMH simulation evidence</h2><figure class="rep-figure">
+  <figcaption class="rep-figure-title">EMH case records</figcaption>
+  <div class="rep-case-bar" aria-hidden="true"><span class="rep-case-completed" style="--width:0%"></span></div>
+  <p class="rep-case-values"><span><strong>0</strong> recorded source completions</span>
+    <span><strong>2</strong> registered cases</span></p>
+  <p class="rep-figure-caption">Models in the catalog include gcadj.</p>
+</figure></section></div><aside class="rep-panel rep-report-aside"><h2>Sources</h2><div class="rep-card-actions"><a class="rep-button" href="https://doi.org/10.5194/acp-26-5531-2026">Open paper</a><a class="rep-button" href="../../../../EarthModelHub/docs/simulations/reports/index.html?browse=projects&amp;project=paper-replicates%2Ftang-2026-mopitt-co">Browse in Reports</a></div><section><h3>EMH cases</h3><ul><li><a href="../../../../EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co">Tang v35n budget and July 2021 benchmark</a></li></ul></section><section><h3>Reports</h3><ul><li><a href="../../../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/report.html">Published and archived CO budgets and same-version replay</a></li></ul></section></aside></div>
+  </main>
+</body>
+</html>

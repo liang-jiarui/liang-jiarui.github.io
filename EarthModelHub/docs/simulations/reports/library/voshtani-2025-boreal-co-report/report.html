@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voshtani 2025 · Reproduction report · EarthModelHub</title><style>
+<title>Voshtani 2025 · 加拿大野火飞机 CO 剖面 · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
   header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
@@ -51,7 +51,21 @@
 </tbody>
 </table>
 <p>单位均为干空气 ppb，偏差取模式减观测。7 月 7 日 GFED4.1s 在约 0.8–2.5 km 形成 220 ppb 以上的 CO，观测在同一高度范围为 96–99 ppb。7 月 16 日，两套模拟在 3.5 km 以上均偏低，在 2.5 km 左右均偏高。两趟飞行来自同一模式网格，代表这两次天气过程。<a href="tables/east-trout-lake-samples.csv">逐样点 CSV</a> · <a href="tables/east-trout-lake-metrics.json">误差及运行元数据</a></p>
-<p><img src="figures/east-trout-lake-profiles.png" alt="两次 East Trout Lake 飞行的 NOAA 观测与 GFED4.1s、GFED5.1NRT 模拟 CO，均插值到实际采样时刻和高度" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>论文 Fig. 13，比较面板 a、b</th>
+<th>EMH 同日的 NOAA 样点与两组 GFED 模拟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/voshtani-figure-13.png"><img src="figures/voshtani-figure-13.png" alt="Voshtani 等图 13 的 4 次飞行与作者先验、后验 CO 剖面" loading="lazy" /></a></td>
+<td><a href="figures/east-trout-lake-profiles.png"><img src="figures/east-trout-lake-profiles.png" alt="两次 East Trout Lake 飞行的 NOAA 观测与 GFED4.1s、GFED5.1NRT 模拟 CO，均插值到实际采样时刻和高度" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<p>左栏图版来自 Voshtani 等（2025），CC BY 4.0。右栏为 Tang v35n 在 7 月两次飞行的比较。<a href="https://acp.copernicus.org/articles/25/15527/2025/#section4">论文 Fig. 13</a></p>
 <p>复用 EMH 的 Tang v35n tagged-CO 二进制，用 MERRA-2 在全球 2° × 2.5°、47 层上积分 2023-07-01 00:00 至 2023-07-17 00:00 UTC。两组采用相同的 CEDS-CMIP-2025-04-18、气候态 CO 初始场以及 2013 年 7 月规定的 OH 和 CO 生成场。GFED4.1s 沿用 FCSD_HCO 的 1.05 CO 系数和月内均匀排放，GFED5.1NRT 用 Reprocessed 逐日排放。七月初直接从既有初值启动。Voshtani 等采用较长预热、GEOS-Chem Classic 14.1.1 的 OH 及 CHEEREIO 后验，本实验评价 EMH 的两组先验前向场。<a href="../../library/gcadj-modern-co-fire/report.html">EMH tagged-CO 设置和梯度验收</a> · <a href="https://acp.copernicus.org/articles/25/15527/2025/#section2">Voshtani 等模型和观测配置</a></p>
 <p>使用 NOAA GML 2026 年 8 月发布的 CO_X2025 数据和 <code>...</code> 质控标记。24 个样点均落在 54° N、105° W 的模式网格。将模式前向 <code>kg/box</code> 检查点通过输送后的双精度干气压和模式格点面积换算成干空气混合比。用 MERRA-2 瞬时温湿度、气压和地形位势按测高公式恢复层中心海拔，再在观测高度和相邻整点间线性插值。样点表保留原始 UTC 时间、位置和 NOAA 事件号。<a href="https://gml.noaa.gov/data/dataset.php?item=etl-co-aircraft-pfp">NOAA 数据入口</a></p>
 <h2>Byrne 等（2024）的排放基准</h2>

@@ -72,6 +72,85 @@
       "report_digest": ""
     },
     {
+      "id": "tang-2026-mopitt-co",
+      "title": "Tang et al. 2026 · Global CO from MOPITT",
+      "year": 2026,
+      "description": "Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.",
+      "status": "Partial reproduction",
+      "topics": [
+        "Carbon monoxide",
+        "MOPITT",
+        "GEOS-Chem Adjoint"
+      ],
+      "paper_url": "https://doi.org/10.5194/acp-26-5531-2026",
+      "emh_links": [
+        {
+          "label": "Tang v35n budget and July 2021 benchmark",
+          "url": "../../EarthModelHub/docs/simulations/index.html?task=tang_2026_mopitt_co"
+        }
+      ],
+      "report_links": [
+        {
+          "label": "Published and archived CO budgets and same-version replay",
+          "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/report.html",
+          "path": "library/tang-2026-mopitt-co-report/report.html"
+        }
+      ],
+      "emh_tasks": [
+        "tang_2026_mopitt_co"
+      ],
+      "emh_evidence": {
+        "cases": 2,
+        "source_completed": 0,
+        "models": [
+          "gcadj"
+        ]
+      },
+      "report_summary": "All three archived time series peak in 2021 for biomass burning. The published and archived global fire totals differ by 18.77 Tg for Column-FixOH in 2021. The public Column-FixOH and Profile-FixOH files are byte-identical for all 20 years.",
+      "report_digest": "eb56332ef6a5e52cb7252c1d87ab8bef4986cd06779edee7cb09bc0708d6cde3",
+      "comparison": {
+        "title": "2021 global biomass burning CO",
+        "unit": "Tg CO",
+        "reference_label": "Published Table S2",
+        "reproduction_label": "EMH integration of Zenodo archive",
+        "note": "The same monthly grid-cell areas and calendar lengths are used for all three archives. Source checksums and all 120 annual paper–archive comparisons are in the EMH report.",
+        "source_label": "Published supplement",
+        "source_url": "https://doi.org/10.5194/acp-26-5531-2026-supplement",
+        "rows": [
+          {
+            "label": "Column-FixOH",
+            "reference": 477.9,
+            "reference_digits": 1,
+            "reproduced": 496.67,
+            "reproduced_digits": 2
+          },
+          {
+            "label": "Profile-FixOH",
+            "reference": 515.6,
+            "reference_digits": 1,
+            "reproduced": 496.67,
+            "reproduced_digits": 2
+          },
+          {
+            "label": "Column-VarOH",
+            "reference": 401.4,
+            "reference_digits": 1,
+            "reproduced": 450.49,
+            "reproduced_digits": 2
+          }
+        ]
+      },
+      "emh_figures": [
+        {
+          "title": "Published and archived global CO budgets",
+          "alt": "Published annual anthropogenic and fire CO series appear at left and the re-integrated Zenodo series at right",
+          "width": 2014,
+          "height": 1235,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/tang-2026-mopitt-co-report/figures/global-budgets-side-by-side.png"
+        }
+      ]
+    },
+    {
       "id": "zhang-2026-oscar-fire",
       "title": "Zhang et al. 2026 · OSCAR-fire v1.0",
       "year": 2026,
@@ -229,6 +308,178 @@
           }
         ]
       }
+    },
+    {
+      "id": "voshtani-2025-boreal-co",
+      "title": "Voshtani et al. 2025 · Aircraft CO profiles during the Canadian fires",
+      "year": 2025,
+      "description": "Sample the two EMH GFED replays at the aircraft locations, times and altitudes from Fig. 13a and b.",
+      "status": "Observation benchmark",
+      "topics": [
+        "Wildfire",
+        "Carbon monoxide",
+        "Aircraft observations"
+      ],
+      "paper_url": "https://doi.org/10.5194/acp-25-15527-2025",
+      "emh_links": [
+        {
+          "label": "Two July v35n aircraft validation cases",
+          "url": "../../EarthModelHub/docs/simulations/index.html?task=voshtani_2025_boreal_co"
+        }
+      ],
+      "report_links": [
+        {
+          "label": "Paper Fig. 13 beside the two EMH GFED profiles",
+          "url": "../../EarthModelHub/docs/simulations/reports/library/voshtani-2025-boreal-co-report/report.html",
+          "path": "library/voshtani-2025-boreal-co-report/report.html"
+        }
+      ],
+      "emh_tasks": [
+        "voshtani_2025_boreal_co"
+      ],
+      "emh_evidence": {
+        "cases": 2,
+        "source_completed": 0,
+        "models": [
+          "gcadj"
+        ]
+      },
+      "report_summary": "The 7 July profile RMSE drops from 107.6 ppb with GFED4.1s to 12.0 ppb with GFED5.1NRT. The 16 July RMSE remains 79.7 and 83.7 ppb. Each date uses 12 quality-controlled NOAA CO observations.",
+      "report_digest": "db0229880a5671eb33a01ff833ca515fa0b130a5c396daf0aef50ccc87637ea4",
+      "comparison": {
+        "title": "Mean CO along each NOAA aircraft profile",
+        "unit": "ppb",
+        "reference_label": "NOAA measurements",
+        "reproduction_label": "EMH tagged-CO replay",
+        "note": "Two July flights near East Trout Lake contribute 12 samples each. Profiles use dry-air CO on the NOAA CO_X2025 scale.",
+        "source_label": "NOAA GML aircraft archive",
+        "source_url": "https://doi.org/10.15138/39HR-9N34",
+        "rows": [
+          {
+            "label": "7 July 2023 · GFED4.1s",
+            "reference": 96.1,
+            "reference_digits": 1,
+            "reproduced": 184.1,
+            "reproduced_digits": 1
+          },
+          {
+            "label": "7 July 2023 · GFED5.1NRT",
+            "reference": 96.1,
+            "reference_digits": 1,
+            "reproduced": 85.7,
+            "reproduced_digits": 1
+          },
+          {
+            "label": "16 July 2023 · GFED4.1s",
+            "reference": 211.5,
+            "reference_digits": 1,
+            "reproduced": 268.1,
+            "reproduced_digits": 1
+          },
+          {
+            "label": "16 July 2023 · GFED5.1NRT",
+            "reference": 211.5,
+            "reference_digits": 1,
+            "reproduced": 255.7,
+            "reproduced_digits": 1
+          }
+        ]
+      },
+      "emh_figures": [
+        {
+          "title": "Paired East Trout Lake aircraft profiles",
+          "alt": "Two July 2023 CO profiles compare NOAA aircraft observations with GFED4.1s and GFED5.1NRT",
+          "width": 1803,
+          "height": 990,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/voshtani-2025-boreal-co-report/figures/east-trout-lake-profiles.png"
+        }
+      ]
+    },
+    {
+      "id": "byrne-2024-canada-fire",
+      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
+      "year": 2024,
+      "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
+      "status": "Partial reproduction",
+      "topics": [
+        "Wildfire",
+        "Carbon monoxide",
+        "GEOS-Chem Adjoint"
+      ],
+      "paper_url": "https://doi.org/10.1038/s41586-024-07878-z",
+      "emh_links": [
+        {
+          "label": "Canadian fire carbon budget and two tagged-CO replays",
+          "url": "../../EarthModelHub/docs/simulations/index.html?task=byrne_2024_canada_fire"
+        }
+      ],
+      "report_links": [
+        {
+          "label": "Carbon budget, aircraft profiles, and TROPOMI XCO",
+          "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/report.html",
+          "path": "library/byrne-2024-canada-fire-report/report.html"
+        }
+      ],
+      "emh_tasks": [
+        "byrne_2024_canada_fire"
+      ],
+      "emh_evidence": {
+        "cases": 3,
+        "source_completed": 0,
+        "models": [
+          "gcadj"
+        ]
+      },
+      "report_summary": "Integration of the 12 author posterior fields and 120 Monte Carlo members yields 646.854 Tg C with a 570.380–726.804 Tg C range. EMH's two July replays use the published prior and posterior fire fluxes and are evaluated against TROPOMI XCO and NOAA aircraft CO.",
+      "report_digest": "d33024f8b78b760aace93df98e58d72cc0b53865851e5f4c0dc4b9d9fb805946",
+      "comparison": {
+        "title": "2023 Canadian forest CO and CO₂ emissions",
+        "unit": "Tg C",
+        "reference_label": "Nature Fig. 1c and text",
+        "reproduction_label": "EMH integration of author archive",
+        "note": "Published posterior CO and CO₂ are summed on the Canadian forest mask. Each prior has four inversion configurations and 40 Monte Carlo members.",
+        "source_label": "Bookkeeping and published interval",
+        "source_url": "https://doi.org/10.1038/s41586-024-07878-z",
+        "rows": [
+          {
+            "label": "Central estimate",
+            "reference": 647,
+            "reference_digits": 0,
+            "reproduced": 646.854,
+            "reproduced_digits": 3
+          },
+          {
+            "label": "Uncertainty lower bound",
+            "reference": 570,
+            "reference_digits": 0,
+            "reproduced": 570.38,
+            "reproduced_digits": 3
+          },
+          {
+            "label": "Uncertainty upper bound",
+            "reference": 727,
+            "reference_digits": 0,
+            "reproduced": 726.804,
+            "reproduced_digits": 3
+          }
+        ]
+      },
+      "emh_figures": [
+        {
+          "title": "Published and recomputed carbon budget",
+          "alt": "Two panels show the published carbon estimate and EMH's recomputation over the three fire priors",
+          "width": 1900,
+          "height": 760,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/fire-carbon-budget-side-by-side.png"
+        },
+        {
+          "title": "TROPOMI XCO and the four EMH replays",
+          "alt": "Two days of TROPOMI grid-cell means alongside GFED4.1s, GFED5.1NRT and the two Byrne fire fluxes",
+          "width": 2625,
+          "height": 1085,
+          "url": "../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/tropomi-xco-side-by-side.png"
+        }
+      ]
     },
     {
       "id": "zelinka-2023-acp",

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byrne 2024 · 加拿大火季碳排放与 CO 复现 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Paper reproduction</p><article><h1>Byrne 2024 · 加拿大野火碳排放与 CO 复现</h1>
+<p>加拿大森林火季的 <strong>2023 年后验 CO 与 CO₂ 合计为 646.854 Tg C</strong>，三组先验的一倍标准差区间取包络为 <strong>570.380–726.804 Tg C</strong>。中心值和区间取整均复现论文的 <strong>647（570–727）Tg C</strong>。右栏来自 NASA JPL 发布的反演通量和蒙特卡洛成员积分。<a href="https://doi.org/10.1038/s41586-024-07878-z">论文 Fig. 1c 与 Extended Data Fig. 1</a> · <a href="https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=doi:10.48577/jpl.V5GR9F">数据</a> · <a href="https://doi.org/10.5281/zenodo.12709398">代码</a></p>
+<p><img src="figures/fire-carbon-budget-side-by-side.png" alt="左栏为论文 2023 年火季中心值和区间，右栏为 EMH 对 GFED、GFAS、QFED 及总体的复算，纵轴相同" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>2023 年加拿大森林火源</th>
+<th style="text-align:right">论文报告（Tg C）</th>
+<th style="text-align:right">EMH 公开归档复算（Tg C）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后验中心估计</td>
+<td style="text-align:right">647</td>
+<td style="text-align:right">646.854</td>
+</tr>
+<tr>
+<td>后验区间下限</td>
+<td style="text-align:right">570</td>
+<td style="text-align:right">570.380</td>
+</tr>
+<tr>
+<td>后验区间上限</td>
+<td style="text-align:right">727</td>
+<td style="text-align:right">726.804</td>
+</tr>
+<tr>
+<td>底层清单范围</td>
+<td style="text-align:right">234–735</td>
+<td style="text-align:right">246.617–755.900</td>
+</tr>
+<tr>
+<td>底层清单均值</td>
+<td style="text-align:right">469</td>
+<td style="text-align:right">487.013</td>
+</tr>
+</tbody>
+</table>
+<p>复算使用 195 个森林格点。日文件保留 5 月 1 日至 9 月 29 日的 152 天。按三套火清单分别平均四组后验，并把四组解的方差与同一清单 40 个蒙特卡洛成员的方差相加。每个成员先配对积分 CO 与 CO₂，以保留二者协方差。底层清单一栏使用同一份公开逐日 NetCDF 的先验字段，表中保留与论文正文的差异。<a href="tables/fire-carbon-budget.json">12 组先验与后验、三组标准差和数据校验值</a> · <a href="tables/monte-carlo-totals.csv">120 个蒙特卡洛成员</a></p>
+<h2>EMH 正向与伴随重跑</h2>
+<p>用 Tang v35n 的全球 MERRA-2、2° × 2.5°、47 层 tagged-CO 配置。从 2023-07-01 00 UTC 积分至 2023-07-17 00 UTC。用作者 NetCDF 的原生面积与 28/12 的分子量比例，把 <code>Prior_GFED</code> 和 <code>Posterior_exp01</code> 的逐日火源从碳通量换算为每格 kg CO/s。两组共用 EMH 的 CEDS-CMIP-2025-04-18、规定化学场、七月初气候态重启和逐时 PBL 注入。论文的 647 Tg C 由 CMS-Flux 4D-Var 生成，本节的模式浓度由已发布火源驱动的 EMH 重跑得到。</p>
+<table>
+<thead>
+<tr>
+<th>Gallery 案例</th>
+<th>数据与运行证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byrne_2023_archive</code></td>
+<td>归档复算 <code>4194100cca3b45699bd9dcd152c33484</code></td>
+</tr>
+<tr>
+<td><code>byrne_202307_gfed_prior</code></td>
+<td>Slurm 355754 · <code>37b82366c4614e149e60a14b8f8ced6a</code></td>
+</tr>
+<tr>
+<td><code>byrne_202307_gfed_posterior</code></td>
+<td>Slurm 355753 · <code>79e58f0eb7e849a58719ce782c7edaa2</code></td>
+</tr>
+</tbody>
+</table>
+<p>两组模式均有 384 小时正向、384 小时反向、7 月 17 日 00 UTC 重启及两次飞行时段的原生 CO 和气压检查点。与 EMH 日常清单比较时，作者公开的月通量仍按同一森林掩膜、只统计 CO 的质量。7 月 GFED 先验为 37.82 Tg CO，12 组后验均值为 42.52 Tg CO。EMH 的 FCSD_HCO GFED4.1s 与 GFED5.1NRT 分别为 39.64 和 30.11 Tg CO。<a href="../../library/gcadj-modern-co-fire/report.html">EMH 月度清单与梯度</a></p>
+<h2>TROPOMI 地图与误差</h2>
+<p>左侧取 TROPOMI 观测，右侧四列是同像元、同压力层和同一小时区间的 EMH 正向计算。应用产品柱平均核前，按卫星与模式的压力层重叠拆分原生检查点中的 CO 质量。以像元表面气压和水汽柱计算干空气柱，得到 XCO。只保留 17–22 UTC、<code>qa_value &gt; 0.5</code>、加拿大森林掩膜和至少 10 个像元的网格。各网格日在误差统计中等权。<a href="https://www.tropomi.eu/data-products/carbon-monoxide">TROPOMI CO 产品和平均核</a> · <a href="tables/tropomi-collocations.csv">逐格配对数据</a> · <a href="tables/tropomi-metrics.json">统计及轨道文件名</a></p>
+<p><img src="figures/tropomi-xco-side-by-side.png" alt="两天的 TROPOMI XCO 在左，右侧为现有两套 GFED 及 Byrne 先验与后验四个模式结果" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>2023 年 XCO</th>
+<th style="text-align:right">共同比较格点</th>
+<th style="text-align:right">EMH GFED4.1s RMSE</th>
+<th style="text-align:right">EMH GFED5.1NRT RMSE</th>
+<th style="text-align:right">Byrne GFED 先验 RMSE</th>
+<th style="text-align:right">Byrne GFED 后验 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月 7 日</td>
+<td style="text-align:right">187</td>
+<td style="text-align:right">33.4</td>
+<td style="text-align:right">29.8</td>
+<td style="text-align:right">31.8</td>
+<td style="text-align:right">38.8</td>
+</tr>
+<tr>
+<td>7 月 16 日</td>
+<td style="text-align:right">164</td>
+<td style="text-align:right">55.8</td>
+<td style="text-align:right">68.6</td>
+<td style="text-align:right">116.5</td>
+<td style="text-align:right">53.4</td>
+</tr>
+</tbody>
+</table>
+<p>单位为 ppb。后验火源在 7 月 16 日降低了 EMH 的空间 RMSE，7 月 7 日则改善了区域平均偏差（−17.3 到 −4.9 ppb），空间 RMSE 上升。比较使用两天实际轨道的共同取样区域。后验火源曾由 TROPOMI 约束，NOAA 飞机提供另一种独立检验。<a href="../../library/voshtani-2025-boreal-co-report/report.html">同日的独立 NOAA 剖面与现有 GFED 案例</a></p>
+<h2>独立飞机检验</h2>
+<table>
+<thead>
+<tr>
+<th>2023 年 NOAA 飞行</th>
+<th style="text-align:right">样点数</th>
+<th style="text-align:right">Byrne 先验 RMSE</th>
+<th style="text-align:right">Byrne 后验 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月 7 日</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">11.8 ppb</td>
+<td style="text-align:right">10.1 ppb</td>
+</tr>
+<tr>
+<td>7 月 16 日</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">123.7 ppb</td>
+<td style="text-align:right">74.1 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>7 月 16 日的后验剖面仍偏高，平均偏差由 +89.6 降到 +51.6 ppb。图中所有模拟点都配对到 NOAA 的原始采样时刻和海拔。<a href="tables/aircraft-samples.csv">逐点对照与事件号</a> · <a href="tables/aircraft-metrics.json">飞机误差</a></p>
+<p><img src="figures/aircraft-prior-posterior.png" alt="两次 NOAA 飞行剖面与 Byrne 先验、后验火源的 EMH 重跑" loading="lazy" /></p>
+<p>复算入口为 <code>python -m scripts.gcadj.canada_co_validation.byrne_archive</code>。原始档案只需论文数据发布包中的森林掩膜、两份 2023 年 CO 和 CO₂ 通量文件，以及两份对应的 Monte Carlo 文件。模式重跑通过 <code>src.simulations runs launch</code> 提交相应完整案例 ID 和 <code>scripts/gcadj/canada_co_validation/run_aircraft.sbatch</code>。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=byrne_2024_canada_fire">Gallery 案例与状态</a></p>
+</article></main></body></html>

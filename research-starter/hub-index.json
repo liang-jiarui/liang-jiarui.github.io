@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:36:25Z",
+  "updated_at": "2026-12-03T04:42:24Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -38439,6 +38439,31 @@
       "description": "Use the same 2023 CNEMC monthly station dataset to validate EarthModelHub cases CESM/CAM e07 and E3SM/EAM e15 and e17. Each case's validation YAML references the case.yaml in its directory and reads the FireEarth history archive."
     },
     {
+      "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
+      "url": "paper-replicates/#byrne-2024-canada-fire",
+      "keywords": [
+        "2023 Canadian forest CO and CO₂ emissions",
+        "2024",
+        "Bookkeeping and published interval",
+        "Carbon monoxide",
+        "Central estimate",
+        "EMH integration of author archive",
+        "GEOS-Chem Adjoint",
+        "Integration of the 12 author posterior fields and 120 Monte Carlo members yields 646.854 Tg C with a 570.380–726.804 Tg C range. EMH's two July replays use the…",
+        "Nature Fig. 1c and text",
+        "Partial reproduction",
+        "Tg C",
+        "Uncertainty lower bound",
+        "Uncertainty upper bound",
+        "Wildfire"
+      ],
+      "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
+      "content_hash": "7db296f64eb8e5cb65d5f4109f58e5bf469e06239ccc1aad87793d2f1e8eb0e8"
+    },
+    {
       "id": "paper-replicates:paper reproduction:clow-2025-james",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -38585,6 +38610,57 @@
       "content_hash": "d0242af29ada8d0ad57218231c3aaa877c81b153eca3e499a875133dc050764e"
     },
     {
+      "id": "paper-replicates:paper reproduction:tang-2026-mopitt-co",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Tang et al. 2026 · Global CO from MOPITT",
+      "url": "paper-replicates/#tang-2026-mopitt-co",
+      "keywords": [
+        "2021 global biomass burning CO",
+        "2026",
+        "All three archived time series peak in 2021 for biomass burning. The published and archived global fire totals differ by 18.77 Tg for Column-FixOH in 2021. The…",
+        "Carbon monoxide",
+        "Column-FixOH",
+        "Column-VarOH",
+        "EMH integration of Zenodo archive",
+        "GEOS-Chem Adjoint",
+        "MOPITT",
+        "Partial reproduction",
+        "Profile-FixOH",
+        "Published Table S2",
+        "Published supplement",
+        "Tg CO"
+      ],
+      "description": "Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.",
+      "content_hash": "62dd42e31d0b98f399456b827f3663b1e0aa7e3335eb1be98981279e0f5df9eb"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:voshtani-2025-boreal-co",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Voshtani et al. 2025 · Aircraft CO profiles during the Canadian fires",
+      "url": "paper-replicates/#voshtani-2025-boreal-co",
+      "keywords": [
+        "16 July 2023 · GFED4.1s",
+        "16 July 2023 · GFED5.1NRT",
+        "2025",
+        "7 July 2023 · GFED4.1s",
+        "7 July 2023 · GFED5.1NRT",
+        "Aircraft observations",
+        "Carbon monoxide",
+        "EMH tagged-CO replay",
+        "Mean CO along each NOAA aircraft profile",
+        "NOAA GML aircraft archive",
+        "NOAA measurements",
+        "Observation benchmark",
+        "The 7 July profile RMSE drops from 107.6 ppb with GFED4.1s to 12.0 ppb with GFED5.1NRT. The 16 July RMSE remains 79.7 and 83.7 ppb. Each date uses 12 quality-c…",
+        "Wildfire",
+        "ppb"
+      ],
+      "description": "Sample the two EMH GFED replays at the aircraft locations, times and altitudes from Fig. 13a and b.",
+      "content_hash": "25acae959a795ee716e622af19872a19aeb0d8538eebd865ff94b4fd39706c66"
+    },
+    {
       "id": "paper-replicates:paper reproduction:zelinka-2023-acp",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -38660,6 +38736,36 @@
     }
   ],
   "recent": [
+    {
+      "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
+      "description": "Recompute Canada's 2023 forest fire carbon budget and replay the paper's GFED fire CO fields with tagged-CO v35n.",
+      "url": "paper-replicates/#byrne-2024-canada-fire",
+      "date": "2026-12-03T04:42:24Z",
+      "change": "added"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:tang-2026-mopitt-co",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Tang et al. 2026 · Global CO from MOPITT",
+      "description": "Compare the published and archived 2003–2022 posterior budgets, and replay July 2021 with v35n and the published Column-FixOH combustion CO fluxes.",
+      "url": "paper-replicates/#tang-2026-mopitt-co",
+      "date": "2026-12-03T04:42:24Z",
+      "change": "added"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:voshtani-2025-boreal-co",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Voshtani et al. 2025 · Aircraft CO profiles during the Canadian fires",
+      "description": "Sample the two EMH GFED replays at the aircraft locations, times and altitudes from Fig. 13a and b.",
+      "url": "paper-replicates/#voshtani-2025-boreal-co",
+      "date": "2026-12-03T04:42:24Z",
+      "change": "added"
+    },
     {
       "id": "emh:simulation:@bth_ozone_camx/wrf/WRF_v4.8.0/fnl_2014_d01_125km",
       "hub": "EMH",

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Byrne et al. 2024 · Canadian wildfire carbon emissions · Paper Replicates</title>
+  <style data-research-nav>
+.research-nav {
+  --nav-accent: #344354;
+  --nav-selected: #e9eef4;
+  --nav-selected-border: #d4dde8;
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid #dce2e9;
+  color: #233140;
+  font: .875rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.research-nav[data-page="obshub"] {
+  --nav-accent: #225c89;
+  --nav-selected: #eaf3fc;
+  --nav-selected-border: #d4e4f3;
+}
+
+.research-nav[data-page="mlhub"] {
+  --nav-accent: #583b84;
+  --nav-selected: #f1ebf9;
+  --nav-selected-border: #e2d8ef;
+}
+
+.research-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: .3125rem clamp(.5rem, 2vw, 1.25rem);
+}
+
+.research-nav__hubs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .125rem;
+}
+
+.research-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: .25rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #455366;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.research-nav .research-nav__home {
+  color: #233140;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.research-nav a:hover {
+  color: var(--nav-accent);
+  text-decoration: underline;
+}
+
+.research-nav a[aria-current="page"] {
+  border-color: var(--nav-selected-border);
+  background: var(--nav-selected);
+  color: var(--nav-accent);
+  font-weight: 700;
+}
+
+.research-nav a:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 1px;
+}
+
+.research-nav ~ header #hubs {
+  display: none;
+}
+
+@media (max-width: 25rem) {
+  .research-nav {
+    font-size: .75rem;
+  }
+
+  .research-nav a {
+    padding-inline: .25rem;
+  }
+}
+</style>
+  <link rel="stylesheet" href="../../../gallery.css?v=02f5fb75389b">
+  <link rel="stylesheet" href="../../paper-replicates.css?v=7b1b2be5e92f">
+</head>
+<body class="rep-page">
+  <a class="skip-link" href="#report">Skip to replication report</a>
+  <nav data-research-nav class="research-nav" data-page="paper-replicates" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../../EarthModelHub/docs/simulations/index.html">EMH</a><a href="../../../../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../index.html" aria-current="page">Paper Replicates</a><a href="../../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+  <main id="report" class="rep-wrap rep-report" tabindex="-1">
+    <a class="rep-report-back" href="../../index.html#byrne-2024-canada-fire">← Paper Replicates</a>
+    <header class="rep-report-head"><h1>Byrne et al. 2024 · Canadian wildfire carbon emissions</h1><p class="rep-card-meta"><span class="rep-status" data-tone="partial">Partial reproduction</span><span>Wildfire · Carbon monoxide · GEOS-Chem Adjoint</span></p><p>Recompute Canada&#x27;s 2023 forest fire carbon budget and replay the paper&#x27;s GFED fire CO fields with tagged-CO v35n.</p></header>
+    <div class="rep-report-grid"><div class="rep-report-content"><section class="rep-panel"><h2>Reproduction summary</h2><p>Integration of the 12 author posterior fields and 120 Monte Carlo members yields 646.854 Tg C with a 570.380–726.804 Tg C range. EMH&#x27;s two July replays use the published prior and posterior fire fluxes and are evaluated against TROPOMI XCO and NOAA aircraft CO.</p></section><section class="rep-panel"><h2>Quantitative comparison</h2><figure class="rep-figure">
+  <figcaption class="rep-figure-title">2023 Canadian forest CO and CO₂ emissions <small>Tg C</small></figcaption>
+  <div class="rep-pair">
+  <p class="rep-pair-label">Central estimate</p>
+  <div class="rep-pair-bars" aria-hidden="true" style="--zero:0%"><div class="rep-bar-track"><span class="rep-bar" data-series="reference" style="--left:0%;--width:88.9959%"></span></div><div class="rep-bar-track"><span class="rep-bar" data-series="reproduced" style="--left:0%;--width:88.9758%"></span></div></div>
+  <p class="rep-pair-values"><span data-series="reference">Nature Fig. 1c and text <strong>647</strong></span><span data-series="reproduced">EMH integration of author archive <strong>646.854</strong></span></p>
+</div><div class="rep-pair">
+  <p class="rep-pair-label">Uncertainty lower bound</p>
+  <div class="rep-pair-bars" aria-hidden="true" style="--zero:0%"><div class="rep-bar-track"><span class="rep-bar" data-series="reference" style="--left:0%;--width:78.4044%"></span></div><div class="rep-bar-track"><span class="rep-bar" data-series="reproduced" style="--left:0%;--width:78.4567%"></span></div></div>
+  <p class="rep-pair-values"><span data-series="reference">Nature Fig. 1c and text <strong>570</strong></span><span data-series="reproduced">EMH integration of author archive <strong>570.380</strong></span></p>
+</div><div class="rep-pair">
+  <p class="rep-pair-label">Uncertainty upper bound</p>
+  <div class="rep-pair-bars" aria-hidden="true" style="--zero:0%"><div class="rep-bar-track"><span class="rep-bar" data-series="reference" style="--left:0%;--width:100%"></span></div><div class="rep-bar-track"><span class="rep-bar" data-series="reproduced" style="--left:0%;--width:99.973%"></span></div></div>
+  <p class="rep-pair-values"><span data-series="reference">Nature Fig. 1c and text <strong>727</strong></span><span data-series="reproduced">EMH integration of author archive <strong>726.804</strong></span></p>
+</div><div class="rep-figure-caption"><p>Published posterior CO and CO₂ are summed on the Canadian forest mask. Each prior has four inversion configurations and 40 Monte Carlo members.</p><p><a href="https://doi.org/10.1038/s41586-024-07878-z">Bookkeeping and published interval</a></p></div>
+</figure></section><section class="rep-panel"><h2>Reproduced figures</h2><figure class="rep-figure rep-image-figure">
+  <figcaption class="rep-figure-title">Published and recomputed carbon budget</figcaption>
+  <a href="../../../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/fire-carbon-budget-side-by-side.png"><img src="../../../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/fire-carbon-budget-side-by-side.png" alt="Two panels show the published carbon estimate and EMH&#x27;s recomputation over the three fire priors" width="1900"
+    height="760" loading="lazy" decoding="async"></a>
+</figure><figure class="rep-figure rep-image-figure">
+  <figcaption class="rep-figure-title">TROPOMI XCO and the four EMH replays</figcaption>
+  <a href="../../../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/tropomi-xco-side-by-side.png"><img src="../../../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/figures/tropomi-xco-side-by-side.png" alt="Two days of TROPOMI grid-cell means alongside GFED4.1s, GFED5.1NRT and the two Byrne fire fluxes" width="2625"
+    height="1085" loading="lazy" decoding="async"></a>
+</figure></section><section class="rep-panel"><h2>EMH simulation evidence</h2><figure class="rep-figure">
+  <figcaption class="rep-figure-title">EMH case records</figcaption>
+  <div class="rep-case-bar" aria-hidden="true"><span class="rep-case-completed" style="--width:0%"></span></div>
+  <p class="rep-case-values"><span><strong>0</strong> recorded source completions</span>
+    <span><strong>3</strong> registered cases</span></p>
+  <p class="rep-figure-caption">Models in the catalog include gcadj.</p>
+</figure></section></div><aside class="rep-panel rep-report-aside"><h2>Sources</h2><div class="rep-card-actions"><a class="rep-button" href="https://doi.org/10.1038/s41586-024-07878-z">Open paper</a><a class="rep-button" href="../../../../EarthModelHub/docs/simulations/reports/index.html?browse=projects&amp;project=paper-replicates%2Fbyrne-2024-canada-fire">Browse in Reports</a></div><section><h3>EMH cases</h3><ul><li><a href="../../../../EarthModelHub/docs/simulations/index.html?task=byrne_2024_canada_fire">Canadian fire carbon budget and two tagged-CO replays</a></li></ul></section><section><h3>Reports</h3><ul><li><a href="../../../../EarthModelHub/docs/simulations/reports/library/byrne-2024-canada-fire-report/report.html">Carbon budget, aircraft profiles, and TROPOMI XCO</a></li></ul></section></aside></div>
+  </main>
+</body>
+</html>

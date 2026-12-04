@@ -29272,9 +29272,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:19:35Z",
-    "model_date": "0775-03-04",
-    "model_date_observed_at": "2026-12-04T06:00:22Z",
+    "estimated_finish_at": "2026-12-07T14:48:42Z",
+    "model_date": "0775-05-14",
+    "model_date_observed_at": "2026-12-04T06:05:27Z",
     "run_notices": [
       {
         "run_id": "legacy-d2b4fede0972d0c81dba0e0df79bc0f8",
@@ -30360,6 +30360,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
+    "estimated_finish_at": "2026-12-12T05:53:27Z",
+    "model_date": "0141-01-12",
+    "model_date_observed_at": "2026-12-04T06:05:22Z",
     "run_notices": [
       {
         "run_id": "legacy-1db0e02a08bf2d7f33920cb9b4158ece",
@@ -30710,9 +30713,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T10:48:24Z",
-    "model_date": "0009-02-12",
-    "model_date_observed_at": "2026-12-04T06:00:21Z",
+    "estimated_finish_at": "2026-12-09T11:36:36Z",
+    "model_date": "0009-05-09",
+    "model_date_observed_at": "2026-12-04T06:05:27Z",
     "run_notices": [
       {
         "run_id": "legacy-836e4f74372925e4df51ac3788cf2ad6",
@@ -30917,9 +30920,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T09:22:22Z",
-    "model_date": "0004-06-22",
-    "model_date_observed_at": "2026-12-04T06:00:20Z",
+    "estimated_finish_at": "2027-01-03T10:11:09Z",
+    "model_date": "0004-07-07",
+    "model_date_observed_at": "2026-12-04T06:05:23Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -38306,7 +38309,7 @@
     "links": [],
     "reports": [
       {
-        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套本地数值回归",
         "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
       }
     ],
@@ -38368,7 +38371,7 @@
     "links": [],
     "reports": [
       {
-        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套本地数值回归",
         "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
       }
     ],
@@ -38403,13 +38406,16 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-04T06:02:00Z"
+    },
     "run_notices": [
       {
         "run_id": "003ac363d3ad45d98252200baeb10308",
-        "status": "running",
-        "started_at": "2026-12-04T05:46:24Z",
-        "finished_at": ""
+        "status": "completed",
+        "started_at": "2026-12-04T05:46:27Z",
+        "finished_at": "2026-12-04T06:02:00Z"
       },
       {
         "run_id": "99579bb0ee6d492898540108fa45fb38",
@@ -38425,12 +38431,13 @@
       }
     ],
     "created_at": "2026-12-04T05:43:37Z",
+    "result_time": "2026-12-04T06:02:00Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "reports": [
       {
-        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套本地数值回归",
         "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
       }
     ],
@@ -38439,6 +38446,9 @@
       "preview": "python -m src.simulations reproduce @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8 --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/gc_nested_benchmark/omp8/attempt-03"
+      ],
       "case_configs": [
         "EarthModelHub/config/tasks/work/gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8"
       ]
@@ -38465,22 +38475,26 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-04T06:01:37Z"
+    },
     "run_notices": [
       {
         "run_id": "056c394ff06e4cee9a9fa00406429709",
-        "status": "running",
-        "started_at": "2026-12-04T05:52:06Z",
-        "finished_at": ""
+        "status": "completed",
+        "started_at": "2026-12-04T05:52:07Z",
+        "finished_at": "2026-12-04T06:01:37Z"
       }
     ],
-    "created_at": "2026-12-04T05:52:06Z",
+    "created_at": "2026-12-04T05:52:07Z",
+    "result_time": "2026-12-04T06:01:37Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "reports": [
       {
-        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套本地数值回归",
         "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
       }
     ],
@@ -38489,6 +38503,9 @@
       "preview": "python -m src.simulations reproduce @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16 --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/gc_nested_benchmark/omp16/attempt-01"
+      ],
       "case_configs": [
         "EarthModelHub/config/tasks/work/gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16"
       ]
@@ -39242,7 +39259,7 @@
     "task_title": "GEOS-Chem Classic 官方 1 个月 benchmark",
     "task_about": "对照 GEOS-Chem Support Team 的 GCClassic 14.8.0 发布基准，复跑 2019 年 7 月的 MERRA-2 全球全化学模拟。",
     "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
-    "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。",
+    "description": "采用官方运行目录、起始重启和气象，保留 HEMCO 在线自然排放，复跑后逐格对照 AWS 基准的诊断与终点重启。",
     "compset": "FullChem Benchmark",
     "res": "4° × 5°, 72 layers",
     "group": "GCClassic FullChem · 1 month",
@@ -39254,7 +39271,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-04T05:53:04Z",
+    "created_at": "2026-12-04T06:05:02Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -39262,6 +39279,10 @@
       {
         "label": "GEOS-Chem Classic 14.8.0 官方 benchmark 复现",
         "path": "reports/library/case-benchmark-4x5-merra2-201907-fa5083fe9d23/report.html"
+      },
+      {
+        "label": "GEOS-Chem 官方 benchmark 与嵌套测试",
+        "path": "reports/library/geos-chem-official-nested-check/report.html"
       }
     ],
     "commands": {
@@ -39272,8 +39293,8 @@
       "models": [
         "EarthModelHub/model/geoschem/gc_14_8_0"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/models/gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907"
+      "cases": [
+        "EarthModelHub/cases/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907"
       ]
     }
   },
@@ -39305,6 +39326,12 @@
       {
         "label": "GEOS-Chem 14.8.0 集成测试",
         "url": "https://github.com/geoschem/geos-chem/blob/a4551f9442183bb572b23e9c2d362e2d34420d3a/test/integration/GCClassic/integrationTestCreate.sh"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GEOS-Chem 官方 benchmark 与嵌套测试",
+        "path": "reports/library/geos-chem-official-nested-check/report.html"
       }
     ],
     "commands": {

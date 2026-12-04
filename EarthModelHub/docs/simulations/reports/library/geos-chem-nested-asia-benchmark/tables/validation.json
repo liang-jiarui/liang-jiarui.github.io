@@ -1,0 +1,58 @@
+{
+  "endpoint_utc": "2019-12-01T06:00:00",
+  "grid_lon_lat_lev": [
+    145,
+    133,
+    47
+  ],
+  "absolute_tolerance_ppbv": 1e-05,
+  "relative_tolerance": 1e-06,
+  "fields": {
+    "O3": {
+      "cells": 906395,
+      "different_cells": 55,
+      "mean_bias_ppbv": -2.577289670148538e-07,
+      "rmse_ppbv": 4.8531720590789336e-05,
+      "max_abs_ppbv": 0.020041746040533326,
+      "within_tolerance": false
+    },
+    "CO": {
+      "cells": 906395,
+      "different_cells": 0,
+      "mean_bias_ppbv": 0.0,
+      "rmse_ppbv": 0.0,
+      "max_abs_ppbv": 0.0,
+      "within_tolerance": true
+    },
+    "NO2": {
+      "cells": 906395,
+      "different_cells": 0,
+      "mean_bias_ppbv": 0.0,
+      "rmse_ppbv": 0.0,
+      "max_abs_ppbv": 0.0,
+      "within_tolerance": true
+    }
+  },
+  "passed": false,
+  "threads": [
+    8,
+    16
+  ],
+  "elapsed_seconds": {
+    "omp8": 932.9,
+    "omp16": 569.9
+  },
+  "restart_sha256": {
+    "omp8": "5a87d96ffa629545d38ffc5c18a3d86e7eb6a8110ba44ae5cf91b7d1dd0397fe",
+    "omp16": "667fa189c72297aeff2f3e479afa15f788ae875e1575cc74ede8c772e15d2c17"
+  },
+  "input_sha256": {
+    "geos": "e6e751e733def71b823fcead4887328ebe7a556727348a48d64e02221ed0d3d4",
+    "input.geos": "aafa2d091acf0ff203b0cfe7f89c36db3c121c47b80afc4b293fcc7ead26458f",
+    "HISTORY.rc": "9bccab84c163fe4db0eb90ffab2a47d2810ef384663cbe6098f5e2867232a9aa",
+    "HEMCO_Config.rc": "9f196d2a86765a3a37a4d140661e4f13dfa2ffedaf534e359ca339bcae68a0d8",
+    "HEMCO_Diagn.rc": "cf97993b021c280435953ded57a1f6efcc0e3ffa04791cf4f9be929691d2e4a3",
+    "GEOSChem.Restart.20191201_0000z.nc4": "96eddd08b50817b320310b258188f387460135dddaccae0fbf7cd557fd5896d9",
+    "BC_2x25_AS/BC.20191201": "cbb5b6c80c8db0fba63580f716b2f1eb5aea3cdcf5e18796c79615834afa1ba0"
+  }
+}

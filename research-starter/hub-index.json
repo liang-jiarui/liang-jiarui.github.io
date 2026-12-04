@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:00:59Z",
+  "updated_at": "2026-12-04T06:06:33Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -18084,7 +18084,7 @@
         "geoschem",
         "simulation"
       ],
-      "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。"
+      "description": "采用官方运行目录、起始重启和气象，保留 HEMCO 在线自然排放，复跑后逐格对照 AWS 基准的诊断与终点重启。"
     },
     {
       "id": "emh:simulation:@gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
@@ -39344,6 +39344,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
+      "description": "采用官方运行目录、起始重启和气象，保留 HEMCO 在线自然排放，复跑后逐格对照 AWS 基准的诊断与终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_1month%2Fgeoschem%2Fgc_14_8_0%2Fbenchmark_4x5_merra2_201907",
+      "date": "2026-12-04T06:06:33Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:gcclassic_official_nested",
       "hub": "EMH",
       "type": "Task",
@@ -39382,16 +39392,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_v9_01_03_fisher%2Fbenchmark_fisher_200811",
       "date": "2026-12-04T05:57:44Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
-      "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_1month%2Fgeoschem%2Fgc_14_8_0%2Fbenchmark_4x5_merra2_201907",
-      "date": "2026-12-04T05:57:44Z",
-      "change": "updated"
     },
     {
       "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",

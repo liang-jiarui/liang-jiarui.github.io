@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark</h1>
+<h2>历史配置与本地短跑</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>历史亚洲嵌套配置</th>
+<th>本地 OpenMP 配对短跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>积分时段（UTC）</td>
+<td>2020-12-01 00:00 至 2021-05-01 00:00</td>
+<td>2019-12-01 00:00 至 06:00</td>
+</tr>
+<tr>
+<td>化学与气象</td>
+<td>v12.3.0 tropchem、MERRA-2</td>
+<td>同版本、同气象产品</td>
+</tr>
+<tr>
+<td>嵌套域</td>
+<td>0.5° × 0.625°，格点中心 60–150°E、11°S–55°N，四边各 3 格缓冲</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>父网格</td>
+<td>全球 2° × 2.5°，每 3 小时，旧版 BPCH</td>
+<td>读取同版本全球归档的 <code>BC.20191201</code></td>
+</tr>
+<tr>
+<td>初值</td>
+<td>缺少 <code>GEOSChem.Restart.20201201_0000z.nc4</code></td>
+<td>读取同版本全球归档的 <code>GEOSChem.Restart.20191201_0000z.nc4</code></td>
+</tr>
+<tr>
+<td>排放</td>
+<td>启用 SoilNOx 和 GFED，关闭 FINN</td>
+<td>沿用开关，MIX NO 与 BOND 使用现有归档输入</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>保存的控制文件设定终点 restart，来源目录无终点产物</td>
+<td>两支均设定写出 06:00 restart，关闭输出周期超过积分时长的集合</td>
+</tr>
+</tbody>
+</table>
+<p>原时段的旧格式边界场及初值缺失。历史目录没有可供逐格比较的结果。这里将 2019 年的六小时配对积分用作 OpenMP 数值回归，范围是指定时间、网格和输入版本。官方发布版的一月和一年 benchmark 另有诊断及观测约定。 <a href="https://geos-chem.readthedocs.io/en/stable/supplemental-guides/nested-grid-guide.html">GC Classic 嵌套说明</a> · <a href="https://gcpy.readthedocs.io/en/latest/Benchmarking.html">GCPy benchmark 方法</a></p>
+<h2>Slurm 与验收</h2>
+<table>
+<thead>
+<tr>
+<th>尝试</th>
+<th style="text-align:right">1 线程作业</th>
+<th style="text-align:right">8 线程作业</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次</td>
+<td style="text-align:right">356400</td>
+<td style="text-align:right">356401</td>
+<td>诊断输出间隔长于六小时，失败于 HISTORY 初始化</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td style="text-align:right">356402</td>
+<td style="text-align:right">356403</td>
+<td>EMH 配置路径变量未在原生运行前展开，失败于 HEMCO 初始化</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td style="text-align:right">356406</td>
+<td style="text-align:right">356405</td>
+<td>已读入 00:00 的初值与 145 个物种的边界场，积分进行中</td>
+</tr>
+</tbody>
+</table>
+<p>验收逐一核对 Slurm 退出码、模拟日志、终点 restart 的 UTC 时间和网格，并比较 O₃、CO、NO₂ 全层全域的逐格差值。绝对容差选为 10⁻⁵ ppbv，相对容差选为 10⁻⁶。</p>
+</article></main></body></html>

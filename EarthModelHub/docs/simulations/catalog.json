@@ -29272,9 +29272,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:56:59Z",
-    "model_date": "0774-08-04",
-    "model_date_observed_at": "2026-12-04T05:45:24Z",
+    "estimated_finish_at": "2026-12-07T14:28:27Z",
+    "model_date": "0774-10-17",
+    "model_date_observed_at": "2026-12-04T05:50:39Z",
     "run_notices": [
       {
         "run_id": "legacy-d2b4fede0972d0c81dba0e0df79bc0f8",
@@ -30360,9 +30360,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-12T05:33:51Z",
-    "model_date": "0140-09-24",
-    "model_date_observed_at": "2026-12-04T05:45:23Z",
+    "estimated_finish_at": "2026-12-12T05:40:14Z",
+    "model_date": "0140-10-31",
+    "model_date_observed_at": "2026-12-04T05:50:40Z",
     "run_notices": [
       {
         "run_id": "legacy-8faeec06b6ecdc123eaa8b4b744aed88",
@@ -30713,9 +30713,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T11:55:37Z",
-    "model_date": "0008-06-01",
-    "model_date_observed_at": "2026-12-04T05:45:23Z",
+    "estimated_finish_at": "2026-12-09T13:32:36Z",
+    "model_date": "0008-08-26",
+    "model_date_observed_at": "2026-12-04T05:50:40Z",
     "run_notices": [
       {
         "run_id": "legacy-836e4f74372925e4df51ac3788cf2ad6",
@@ -30920,9 +30920,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T06:57:20Z",
-    "model_date": "0004-05-08",
-    "model_date_observed_at": "2026-12-04T05:45:13Z",
+    "estimated_finish_at": "2027-01-03T06:33:09Z",
+    "model_date": "0004-05-24",
+    "model_date_observed_at": "2026-12-04T05:50:27Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -38307,6 +38307,12 @@
       "FINN": "off"
     },
     "links": [],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @gc_legacy/geoschem/gc_12_3_0/nested__base__merra2_05x0625_tropchem_as",
       "preview": "python -m src.simulations reproduce @gc_legacy/geoschem/gc_12_3_0/nested__base__merra2_05x0625_tropchem_as --dry-run"
@@ -38338,12 +38344,14 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "failed": true,
-    "run_notice": {
-      "status": "failed",
-      "finished_at": "2026-12-04T05:44:23Z"
-    },
+    "running": true,
     "run_notices": [
+      {
+        "run_id": "972c1cd88adf40d3ac92d5454b7e28f5",
+        "status": "running",
+        "started_at": "2026-12-04T05:46:24Z",
+        "finished_at": ""
+      },
       {
         "run_id": "2558a8bd0c6645388d3ecf5b2fcf65e4",
         "status": "failed",
@@ -38361,6 +38369,12 @@
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp1",
       "preview": "python -m src.simulations reproduce @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp1 --dry-run"
@@ -38392,12 +38406,14 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "failed": true,
-    "run_notice": {
-      "status": "failed",
-      "finished_at": "2026-12-04T05:44:23Z"
-    },
+    "running": true,
     "run_notices": [
+      {
+        "run_id": "003ac363d3ad45d98252200baeb10308",
+        "status": "running",
+        "started_at": "2026-12-04T05:46:24Z",
+        "finished_at": ""
+      },
       {
         "run_id": "99579bb0ee6d492898540108fa45fb38",
         "status": "failed",
@@ -38415,6 +38431,12 @@
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8",
       "preview": "python -m src.simulations reproduce @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8 --dry-run"
@@ -39189,6 +39211,12 @@
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic 14.8.0 官方 benchmark 复现",
+        "path": "reports/library/case-benchmark-4x5-merra2-201907-fa5083fe9d23/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
       "preview": "python -m src.simulations reproduce @gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907 --dry-run"
@@ -39323,6 +39351,12 @@
         "url": "https://github.com/geoschem/GCClassic/releases/tag/14.6.3"
       }
     ],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic · Tagged CO benchmark",
+        "path": "reports/library/geoschem-tagco-benchmark/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",
       "preview": "python -m src.simulations reproduce @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901 --dry-run"
@@ -39367,6 +39401,12 @@
         "url": "https://doi.org/10.5194/gmd-10-4129-2017"
       }
     ],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic · Tagged CO benchmark",
+        "path": "reports/library/geoschem-tagco-benchmark/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh",
       "preview": "python -m src.simulations reproduce @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh --dry-run"
@@ -39375,8 +39415,8 @@
       "models": [
         "EarthModelHub/model/geoschem/gc_14_6_3"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/models/geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh"
+      "cases": [
+        "EarthModelHub/cases/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh"
       ]
     }
   },
@@ -39413,6 +39453,12 @@
       {
         "label": "CO-only benchmark diagnostics and observations",
         "url": "https://github.com/jennyfisher/CO_Benchmark"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic · Tagged CO benchmark",
+        "path": "reports/library/geoschem-tagco-benchmark/report.html"
       }
     ],
     "commands": {

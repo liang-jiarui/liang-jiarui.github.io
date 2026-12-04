@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:02:18Z",
+  "updated_at": "2026-12-04T02:34:44Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -616,7 +616,7 @@
         "全球 2°×2.5°，72 层",
         "被动 CO 初值敏感度 · 仅 PBL 混合"
       ],
-      "description": "后续拟采用的气象与网格。原版 v36 的 3 小时正向积分结束，PBL 伴随回算发生段错误，尚无完成的梯度对比。另有同气象与网格的已通过正向短测。"
+      "description": "Slurm 作业 352976_16 完成原版 v36 的 3 小时正向积分，PBL 伴随回算首次加载检查点时发生段错误，未生成梯度。另有同气象与网格的已通过正向短测。"
     },
     {
       "id": "emh:simulation:@benchmark/geoschem/gc_14_0_0_rc3_hyd_1_1_0/benchmark_akinjole_2026_s1",
@@ -39114,6 +39114,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@benchmark/gcadj/gcadj_v36/benchmark_geosfp_2x25_pbl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v36 · GEOS-FP 2°×2.5° PBL 梯度候选",
+      "description": "Slurm 作业 352976_16 完成原版 v36 的 3 小时正向积分，PBL 伴随回算首次加载检查点时发生段错误，未生成梯度。另有同气象与网格的已通过正向短测。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v36%2Fbenchmark_geosfp_2x25_pbl",
+      "date": "2026-12-04T02:34:44Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:fireearth_gcb2026_bgc_crop",
       "hub": "EMH",
       "type": "Task",
@@ -39380,16 +39390,6 @@
       "title": "2017 京津冀 WRF 气象 · D01 125 km",
       "description": "FNL 驱动的 WRF-ARW 气象对照。对应 WRF–CAMx C03、C04 的 D01。",
       "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Fwrf%2FWRF_v4.8.0%2Ffnl_2017_d01_125km",
-      "date": "2026-12-03T04:36:25Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/wrf/WRF_v4.8.0/fnl_2017_d02_5km",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2017 京津冀 WRF 气象 · D02 5 km",
-      "description": "FNL 驱动的 WRF-ARW 气象对照。对应 WRF–CAMx C03、C04 的 D02。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Fwrf%2FWRF_v4.8.0%2Ffnl_2017_d02_5km",
       "date": "2026-12-03T04:36:25Z",
       "change": "added"
     },

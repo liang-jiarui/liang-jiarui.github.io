@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Classic 14.8.0 官方 benchmark 复现</h1>
-<p>EMH 作业 <code>356443</code> 正在积分，右栏将在终点输出通过结构检查后更新。</p>
+<p>EMH 作业 <code>356443</code> 已到达模拟终点。 已核对 9 个月度诊断文件、2 个终点重启及其变量和坐标。</p>
 <table>
 <thead>
 <tr>
@@ -49,11 +49,11 @@
 </tr>
 <tr>
 <td>终点 2019-08-01 00:00 UTC</td>
-<td>终点 待终点核对</td>
+<td>终点 2019-08-01 00:00 UTC</td>
 </tr>
 <tr>
 <td>积分耗时 3:03:42</td>
-<td>积分耗时 待核对</td>
+<td>积分耗时 1:56:45</td>
 </tr>
 <tr>
 <td>GNU Fortran 12.2</td>
@@ -77,14 +77,15 @@
 <tbody>
 <tr>
 <td><img src="figures/o3-official.png" alt="地表 O₃ 官方月均" loading="lazy" /></td>
-<td>待完成积分与对照</td>
+<td><img src="figures/o3-emh.png" alt="地表 O₃ EMH 月均" loading="lazy" /></td>
 </tr>
 <tr>
 <td>全球均值 29.17553 ppb</td>
-<td>—</td>
+<td>全球均值 29.17555 ppb</td>
 </tr>
 </tbody>
 </table>
+<p>地表逐格 RMSE 为 0.0006634 ppb，最大绝对差为 0.02277 ppb。<a href="figures/o3-pair.png">下载左右对照 PNG</a> · <a href="figures/o3-difference.png">查看 EMH − 官方差值图</a></p>
 <h3>地表 CO</h3>
 <table>
 <thead>
@@ -96,14 +97,15 @@
 <tbody>
 <tr>
 <td><img src="figures/co-official.png" alt="地表 CO 官方月均" loading="lazy" /></td>
-<td>待完成积分与对照</td>
+<td><img src="figures/co-emh.png" alt="地表 CO EMH 月均" loading="lazy" /></td>
 </tr>
 <tr>
 <td>全球均值 77.19426 ppb</td>
-<td>—</td>
+<td>全球均值 77.19425 ppb</td>
 </tr>
 </tbody>
 </table>
+<p>地表逐格 RMSE 为 0.0002065 ppb，最大绝对差为 0.005826 ppb。<a href="figures/co-pair.png">下载左右对照 PNG</a> · <a href="figures/co-difference.png">查看 EMH − 官方差值图</a></p>
 <h3>地表 NO₂</h3>
 <table>
 <thead>
@@ -115,15 +117,59 @@
 <tbody>
 <tr>
 <td><img src="figures/no2-official.png" alt="地表 NO₂ 官方月均" loading="lazy" /></td>
-<td>待完成积分与对照</td>
+<td><img src="figures/no2-emh.png" alt="地表 NO₂ EMH 月均" loading="lazy" /></td>
 </tr>
 <tr>
 <td>全球均值 0.23544 ppb</td>
-<td>—</td>
+<td>全球均值 0.23544 ppb</td>
 </tr>
 </tbody>
 </table>
+<p>地表逐格 RMSE 为 1.705e-05 ppb，最大绝对差为 0.0006076 ppb。<a href="figures/no2-pair.png">下载左右对照 PNG</a> · <a href="figures/no2-difference.png">查看 EMH − 官方差值图</a></p>
 <p><a href="tables/figure-pairs.json">图件来源和配对数据</a></p>
 <h2>验收</h2>
 <p>验收先核对诊断文件、维度、变量、坐标和单位，再对照 O₃、CO、NO₂ 的地表月均场与三维终点重启。EMH 采用相对 RMSE（以官方场的 RMS 归一化）≤ 0.1% 且有限值掩膜一致，作为这六项的验收阈值。</p>
+<p><strong>通过</strong></p>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th style="text-align:right">相对 RMSE</th>
+<th style="text-align:right">掩膜差异格点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O3 surface monthly</td>
+<td style="text-align:right">0.0021%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O3 3-D final restart</td>
+<td style="text-align:right">0.0003%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>CO surface monthly</td>
+<td style="text-align:right">0.0002%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>CO 3-D final restart</td>
+<td style="text-align:right">0.0014%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NO2 surface monthly</td>
+<td style="text-align:right">0.0033%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NO2 3-D final restart</td>
+<td style="text-align:right">0.0049%</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/field-comparison.csv">全部 2006 个含经纬度的变量对照表</a></p>
 </article></main></body></html>

@@ -1,4 +1,4 @@
-import { FolderBrowser, normalizeTree } from './folders.js';
+import { FolderBrowser, normalizeTree } from './folders.js?v=collection-columns';
 
 const PAGE_SIZE = 25;
 const TYPES = {
@@ -174,7 +174,7 @@ function renderResults() {
       $('paper-list').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
       pick.setAttribute('aria-pressed', 'true');
       renderDetails(paper);
-      if (matchMedia('(max-width: 62rem)').matches) $('paper-details').focus();
+      if (matchMedia('(max-width: 74rem)').matches) $('paper-details').focus();
     });
     const source = link(paper.linkLabel, paper.href);
     source.setAttribute('aria-label', paper.linkLabel + ' for ' + paper.title);

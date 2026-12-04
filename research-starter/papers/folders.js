@@ -1,6 +1,7 @@
 const PLAN_FORMAT = 'researchstarter-zotero-collections';
 const ALL = '';
 const UNFILED = 'unfiled';
+const FOLDER_COLORS = 8;
 const collator = new Intl.Collator('en-US', { numeric: true, sensitivity: 'base' });
 const $ = (id) => document.getElementById(id);
 
@@ -64,17 +65,25 @@ export class FolderBrowser {
         return;
       }
       const button = event.target.closest('[data-folder]');
-      if (!button) return;
-      this.selected = button.dataset.folder;
-      this.createFolder = false;
-      this.refreshSelection();
-      this.focusTreeButton('folder', this.selected);
+      if (button) this.selectFolder(button.dataset.folder, 'collection-tree', 'folder');
+    });
+    $('collection-roots').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-group]');
+      if (button) {
+        $('collection-search').value = '';
+        this.selectFolder(button.dataset.group, 'collection-roots', 'group');
+      }
     });
     $('collection-search').addEventListener('input', () => this.renderTree());
     $('include-subcollections').addEventListener('change', () => this.refreshSelection());
     $('expand-collections').addEventListener('click', () => {
-      const branches = this.branches();
-      this.expanded = branches.every((key) => this.expanded.has(key)) ? new Set() : new Set(branches);
+      const root = this.root(this.selected);
+      const branches = this.branches(root);
+      const collapse = branches.every((key) => this.expanded.has(key));
+      for (const key of branches) {
+        if (collapse && this.nodes.get(key).parentCollection) this.expanded.delete(key);
+        else this.expanded.add(key);
+      }
       this.renderTree();
     });
     $('organize-folders').addEventListener('click', () => this.toggleEditor($('folder-editor').hidden));
@@ -104,6 +113,9 @@ export class FolderBrowser {
   load(base, papers, editable) {
     const sameSource = JSON.stringify(base) === JSON.stringify(this.base);
     this.base = base;
+    const originalRoots = base.filter((folder) => !folder.parentCollection)
+      .sort((a, b) => collator.compare(a.name, b.name));
+    this.colors = new Map(originalRoots.map((folder, index) => [folder.key, index % FOLDER_COLORS]));
     this.papers = papers;
     this.editable = editable;
     this.createFolder = false;
@@ -122,6 +134,7 @@ export class FolderBrowser {
       }
     }
     this.setTree(folders);
+    if (!sameSource) this.expanded = new Set((this.children.get(null) || []).map((folder) => folder.key));
     const organize = $('organize-folders');
     organize.disabled = !editable;
     if (!editable) this.toggleEditor(false);
@@ -154,8 +167,14 @@ export class FolderBrowser {
     if (!this.nodes.has(this.selected) && this.selected !== UNFILED) this.selected = ALL;
   }
 
-  branches() {
-    return [...this.children.keys()].filter(Boolean);
+  branches(root) {
+    return [...this.children.keys()].filter((key) => key && (!root || this.root(key) === root));
+  }
+
+  root(key) {
+    let folder = this.nodes.get(key);
+    while (folder?.parentCollection) folder = this.nodes.get(folder.parentCollection);
+    return folder;
   }
 
   path(key) {
@@ -192,8 +211,31 @@ export class FolderBrowser {
     this.onSelectionChange();
   }
 
-  focusTreeButton(attribute, key) {
-    $('collection-tree').querySelector(`[data-${attribute}="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+  selectFolder(key, panel, attribute) {
+    const oldRoot = this.root(this.selected);
+    this.selected = key;
+    this.createFolder = false;
+    let folder = this.nodes.get(key);
+    while (folder) {
+      if (this.children.has(folder.key)) this.expanded.add(folder.key);
+      folder = this.nodes.get(folder.parentCollection);
+    }
+    const tree = $('collection-tree');
+    if (this.root(key) !== oldRoot) tree.scrollTop = 0;
+    this.refreshSelection();
+    const active = $('collection-roots').querySelector('[aria-pressed="true"]');
+    if (active) {
+      const scroller = active.closest('.collection-groups');
+      const viewport = scroller.getBoundingClientRect();
+      const button = active.getBoundingClientRect();
+      if (button.left < viewport.left) scroller.scrollLeft += button.left - viewport.left;
+      else if (button.right > viewport.right) scroller.scrollLeft += button.right - viewport.right;
+    }
+    this.focusTreeButton(attribute, key, panel);
+  }
+
+  focusTreeButton(attribute, key, panel = 'collection-tree') {
+    $(panel).querySelector(`[data-${attribute}="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   }
 
   renderTree() {
@@ -210,20 +252,51 @@ export class FolderBrowser {
         }
       }
     }
-    const tree = element('ul', '', 'collection-list');
-    tree.append(this.folderRow(ALL, 'My Library', this.papers.length));
-    for (const folder of this.children.get(null) || []) {
+    const roots = this.children.get(null) || [];
+    const selectedRoot = this.root(this.selected);
+    const groups = element('ul', '', 'collection-list collection-groups');
+    groups.append(this.groupRow(ALL, 'My Library', this.papers.length, this.selected === ALL));
+    const tree = element('ul', '', 'collection-list directory-groups');
+    const visibleRoot = terms.length ? undefined : selectedRoot;
+    for (const [index, folder] of roots.entries()) {
+      const color = this.colors.get(folder.key) ?? index % FOLDER_COLORS;
+      const group = this.groupRow(folder.key, folder.name, this.members(folder).size, selectedRoot === folder, color);
+      groups.append(group);
+      if (visibleRoot && visibleRoot !== folder) continue;
       const item = this.renderBranch(folder, terms.length ? matching : null);
-      if (item) tree.append(item);
+      if (item) {
+        item.dataset.folderColor = color;
+        item.classList.add('directory-group');
+        tree.append(item);
+      }
     }
     if (terms.length && !matching.size) tree.append(element('li', 'No matching collections.', 'notice'));
-    tree.append(this.folderRow(UNFILED, 'Unfiled Items', this.unfiled.size));
+    if (!roots.length && !terms.length) tree.append(element('li', 'No collections in this library.', 'notice'));
+    groups.append(this.groupRow(UNFILED, 'Unfiled Items', this.unfiled.size, this.selected === UNFILED));
+    const rootPanel = $('collection-roots');
+    const groupScroll = rootPanel.firstElementChild?.scrollLeft || 0;
+    rootPanel.replaceChildren(groups);
+    groups.scrollLeft = groupScroll;
     $('collection-tree').replaceChildren(tree);
     $('collection-count').textContent = this.nodes.size.toLocaleString();
     const expand = $('expand-collections');
-    const branches = this.branches();
+    const branches = this.branches(visibleRoot);
     expand.disabled = !branches.length || Boolean(terms.length);
-    expand.textContent = branches.length && branches.every((key) => this.expanded.has(key)) ? 'Collapse all' : 'Expand all';
+    const deeper = branches.filter((key) => this.nodes.get(key).parentCollection);
+    expand.disabled ||= !deeper.length && branches.every((key) => this.expanded.has(key));
+    expand.textContent = deeper.length && branches.every((key) => this.expanded.has(key)) ? 'Collapse branches' : 'Expand all';
+  }
+
+  groupRow(key, name, count, selected, color) {
+    const item = element('li', '', 'collection-group');
+    if (color !== undefined) item.dataset.folderColor = color;
+    const button = element('button', '', 'collection-button');
+    button.type = 'button';
+    button.dataset.group = key;
+    button.setAttribute('aria-pressed', String(selected));
+    button.append(element('span', name), element('span', count.toLocaleString(), 'count'));
+    item.append(button);
+    return item;
   }
 
   folderRow(key, name, count, toggle) {

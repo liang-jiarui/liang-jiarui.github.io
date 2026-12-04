@@ -6,8 +6,8 @@
   <meta name="description" content="Browse Zotero papers in the ResearchStarter literature gallery.">
   <title>Paper Library · ResearchStarter</title>
   <link rel="stylesheet" href="../hub-nav.css">
-  <link rel="stylesheet" href="papers.css?v=collections">
-  <script type="module" src="papers.js?v=collections"></script>
+  <link rel="stylesheet" href="papers.css?v=collection-columns">
+  <script type="module" src="papers.js?v=collection-columns"></script>
 </head>
 <body>
   <a class="skip-link" href="#paper-search">Skip to paper search</a>
@@ -18,8 +18,8 @@
         <a href="../../EarthModelHub/docs/simulations/index.html">EMH</a>
         <a href="../../ObservationHub/docs/observations/index.html">ObsHub</a>
         <a href="../../MachineLearningHub/docs/gallery/index.html">MLHub</a>
+        <a href="index.html" aria-current="page" data-paper-library>Paper</a>
         <a href="../paper-replicates/index.html">Paper Replicates</a>
-        <a href="index.html" aria-current="page">Paper Library</a>
         <a href="../../EarthModelHub/docs/simulations/reports/index.html">Reports</a>
       </div>
     </div>
@@ -80,17 +80,24 @@
     <div class="workspace">
       <aside class="collections" aria-labelledby="collection-heading">
         <div class="collection-heading">
-          <h2 id="collection-heading">Zotero collections</h2>
+          <h2 id="collection-heading">Collections</h2>
           <span id="collection-count" class="count"></span>
+        </div>
+        <div id="collection-roots"></div>
+      </aside>
+
+      <section class="folder-directory" aria-labelledby="directory-heading">
+        <div class="collection-heading">
+          <h2 id="directory-heading">Browse folders</h2>
         </div>
         <div class="collection-tools">
           <label class="visually-hidden" for="collection-search">Find a collection</label>
           <input id="collection-search" type="search" placeholder="Find a collection" autocomplete="off">
           <button type="button" id="expand-collections">Expand all</button>
-          <label class="include-subcollections"><input id="include-subcollections" type="checkbox"> Include subcollections</label>
+          <label class="include-subcollections"><input id="include-subcollections" type="checkbox" checked> Include subcollections</label>
         </div>
         <div id="collection-tree"></div>
-      </aside>
+      </section>
 
       <section class="results" aria-labelledby="results-heading">
         <div class="results-controls">

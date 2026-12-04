@@ -62,8 +62,10 @@
 </tbody>
 </table>
 <p><a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/RunGCC.txt">官方运行日志</a> · <a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/SetupRunDirectory_RunDirectory.tar.gz">官方运行目录</a> · <a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/RunGCC_OutputDir.tar.gz">官方参考输出</a></p>
+<p>EMH 从官方运行目录提取配置和初始重启，将 ExtData 指向本站输入。初始重启的 SHA-256 与官方归档一致。
+作业通过 Gallery 的 <code>runs launch --sbatch</code> 登记，由 <code>scripts/geoschem/official_benchmark.sbatch</code> 执行。</p>
 <h2>2019 年 7 月地表月均浓度</h2>
-<p>每行共用同一色标，上限取官方场的第 99 百分位。全球均值使用纬度余弦加权。</p>
+<p>每行共用同一色标，上限取官方场的第 99 百分位。全球均值按官方输出的格点面积加权。</p>
 <h3>地表 O₃</h3>
 <table>
 <thead>
@@ -74,8 +76,12 @@
 </thead>
 <tbody>
 <tr>
-<td>参考输出下载中</td>
-<td>待复跑</td>
+<td><img src="figures/o3-official.png" alt="地表 O₃ 官方月均" loading="lazy" /></td>
+<td>待完成积分与对照</td>
+</tr>
+<tr>
+<td>全球均值 29.17553 ppb</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -89,8 +95,12 @@
 </thead>
 <tbody>
 <tr>
-<td>参考输出下载中</td>
-<td>待复跑</td>
+<td><img src="figures/co-official.png" alt="地表 CO 官方月均" loading="lazy" /></td>
+<td>待完成积分与对照</td>
+</tr>
+<tr>
+<td>全球均值 77.19426 ppb</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -104,8 +114,12 @@
 </thead>
 <tbody>
 <tr>
-<td>参考输出下载中</td>
-<td>待复跑</td>
+<td><img src="figures/no2-official.png" alt="地表 NO₂ 官方月均" loading="lazy" /></td>
+<td>待完成积分与对照</td>
+</tr>
+<tr>
+<td>全球均值 0.23544 ppb</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>

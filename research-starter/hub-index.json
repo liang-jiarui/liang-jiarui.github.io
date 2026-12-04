@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:34:44Z",
+  "updated_at": "2026-12-04T05:46:15Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -17711,6 +17711,50 @@
       "description": "see_input.geos · 3；"
     },
     {
+      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "亚洲 MERRA-2 嵌套数值回归 · 1 线程",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp1",
+      "keywords": [
+        "0.5x0.625_AS",
+        "2019-12-01T00:00:00",
+        "2019-12-01T06:00:00",
+        "@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp1",
+        "GEOS-Chem · 旧版与伴随配置",
+        "benchmark",
+        "benchmark_nested_as_6h_omp1",
+        "gc_12_3_0",
+        "gc_legacy",
+        "geoschem",
+        "nested_benchmark",
+        "tropchem"
+      ],
+      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。"
+    },
+    {
+      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "亚洲 MERRA-2 嵌套数值回归 · 8 线程",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp8",
+      "keywords": [
+        "0.5x0.625_AS",
+        "2019-12-01T00:00:00",
+        "2019-12-01T06:00:00",
+        "@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8",
+        "GEOS-Chem · 旧版与伴随配置",
+        "benchmark",
+        "benchmark_nested_as_6h_omp8",
+        "gc_12_3_0",
+        "gc_legacy",
+        "geoschem",
+        "nested_benchmark",
+        "tropchem"
+      ],
+      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。"
+    },
+    {
       "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/global__base__merra2_2x25_tropchem",
       "hub": "EMH",
       "type": "Simulation",
@@ -17999,6 +18043,28 @@
       "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。"
     },
     {
+      "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_1month%2Fgeoschem%2Fgc_14_8_0%2Fbenchmark_4x5_merra2_201907",
+      "keywords": [
+        "2019-07-01T00:00:00Z",
+        "2019-08-01T00:00:00Z",
+        "4° × 5°",
+        "@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
+        "FullChem Benchmark",
+        "GCClassic FullChem · 1 month",
+        "GEOS-Chem Classic 官方 1 个月 benchmark",
+        "benchmark_4x5_merra2_201907",
+        "gc_14_8_0",
+        "gcclassic_official_1month",
+        "geoschem",
+        "simulation"
+      ],
+      "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。"
+    },
+    {
       "id": "emh:simulation:@gchp_history/gchp/gchp_14_1_1/run_14_1_1__Ndep",
       "hub": "EMH",
       "type": "Simulation",
@@ -18043,6 +18109,72 @@
         "simulation"
       ],
       "description": "see_ExtData.rc · fullchem；SoilNOx=off，GFED=on，FINN=off"
+    },
+    {
+      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GEOS-Chem 14.6.3 · Tagged CO January 2019 benchmark",
+      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_14_6_3%2Fbenchmark_tagco_merra2_201901",
+      "keywords": [
+        "2019-01-01",
+        "2019-02-01",
+        "@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",
+        "GEOS-Chem Classic tagCO",
+        "GEOS-Chem Classic · Tagged CO benchmark",
+        "Tagged CO",
+        "benchmark_tagco_merra2_201901",
+        "gc_14_6_3",
+        "geoschem",
+        "geoschem_tagco_benchmark",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "全球原生 tagCO 月积分。采用发布版样例初值、MERRA-2、默认 v5-07-08 OH 和归档 CO 化学生成，提供敏感性试验的对照场。"
+    },
+    {
+      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GEOS-Chem 14.6.3 · Tagged CO with archived GEOS-FP OH",
+      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_14_6_3%2Fbenchmark_tagco_merra2_201901_archived_oh",
+      "keywords": [
+        "2019-01-01",
+        "2019-02-01",
+        "@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh",
+        "GEOS-Chem Classic tagCO",
+        "GEOS-Chem Classic · Tagged CO benchmark",
+        "Tagged CO",
+        "benchmark_tagco_merra2_201901_archived_oh",
+        "gc_14_6_3",
+        "geoschem",
+        "geoschem_tagco_benchmark",
+        "validation",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "固定排放、输送、化学生成与初值，用 2013 年 GEOS-FP 全化学月 OH 替换 tagCO 默认的 v5-07-08 OH，量化 CO 对 OH 的敏感性。"
+    },
+    {
+      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_2009_2011",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fisher 2017 · 原版 Tagged CO benchmark",
+      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_v9_01_03_fisher%2Fbenchmark_fisher_2009_2011",
+      "keywords": [
+        "2009-01-01",
+        "2012-01-01",
+        "@geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_2009_2011",
+        "Fisher et al. (2017)",
+        "GEOS-Chem Classic · Tagged CO benchmark",
+        "GEOS-Chem v9-01-03 · Tagged CO",
+        "benchmark_fisher_2009_2011",
+        "gc_v9_01_03_fisher",
+        "geoschem",
+        "geoschem_tagco_benchmark",
+        "reference",
+        "全球 2° × 2.5°，47 层"
+      ],
+      "description": "GEOS-Chem v9-01-03 的基础 CO-only、改进 CO-only 和全化学三组 2009–2011 年对照。"
     },
     {
       "id": "emh:simulation:@gfed4_fire_1997_2025/cesm/cesm2_3_alpha17e/camchem_fchist_all",
@@ -32331,6 +32463,17 @@
       ]
     },
     {
+      "id": "emh:task:gcclassic_official_1month",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GEOS-Chem Classic 官方 1 个月 benchmark",
+      "url": "../EarthModelHub/docs/simulations/?task=gcclassic_official_1month",
+      "keywords": [
+        "gcclassic_official_1month"
+      ],
+      "description": "对照 GEOS-Chem Support Team 的 GCClassic 14.8.0 发布基准，复跑 2019 年 7 月的 MERRA-2 全球全化学模拟。"
+    },
+    {
       "id": "emh:task:gchp_history",
       "hub": "EMH",
       "type": "Task",
@@ -32340,6 +32483,16 @@
         "gchp_history"
       ],
       "description": "历史配置与实际运行证据；保留原名，以配置中的时段和排放开关为准。"
+    },
+    {
+      "id": "emh:task:geoschem_tagco_benchmark",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GEOS-Chem Classic · Tagged CO benchmark",
+      "url": "../EarthModelHub/docs/simulations/?task=geoschem_tagco_benchmark",
+      "keywords": [
+        "geoschem_tagco_benchmark"
+      ]
     },
     {
       "id": "emh:task:gfed4_fire_1997_2025",
@@ -39114,6 +39267,85 @@
   ],
   "recent": [
     {
+      "id": "emh:task:gcclassic_official_1month",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GEOS-Chem Classic 官方 1 个月 benchmark",
+      "description": "对照 GEOS-Chem Support Team 的 GCClassic 14.8.0 发布基准，复跑 2019 年 7 月的 MERRA-2 全球全化学模拟。",
+      "url": "../EarthModelHub/docs/simulations/?task=gcclassic_official_1month",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:geoschem_tagco_benchmark",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GEOS-Chem Classic · Tagged CO benchmark",
+      "url": "../EarthModelHub/docs/simulations/?task=geoschem_tagco_benchmark",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp1",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "亚洲 MERRA-2 嵌套数值回归 · 1 线程",
+      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp1",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "亚洲 MERRA-2 嵌套数值回归 · 8 线程",
+      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp8",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
+      "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_1month%2Fgeoschem%2Fgc_14_8_0%2Fbenchmark_4x5_merra2_201907",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GEOS-Chem 14.6.3 · Tagged CO January 2019 benchmark",
+      "description": "全球原生 tagCO 月积分。采用发布版样例初值、MERRA-2、默认 v5-07-08 OH 和归档 CO 化学生成，提供敏感性试验的对照场。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_14_6_3%2Fbenchmark_tagco_merra2_201901",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GEOS-Chem 14.6.3 · Tagged CO with archived GEOS-FP OH",
+      "description": "固定排放、输送、化学生成与初值，用 2013 年 GEOS-FP 全化学月 OH 替换 tagCO 默认的 v5-07-08 OH，量化 CO 对 OH 的敏感性。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_14_6_3%2Fbenchmark_tagco_merra2_201901_archived_oh",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_2009_2011",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fisher 2017 · 原版 Tagged CO benchmark",
+      "description": "GEOS-Chem v9-01-03 的基础 CO-only、改进 CO-only 和全化学三组 2009–2011 年对照。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_v9_01_03_fisher%2Fbenchmark_fisher_2009_2011",
+      "date": "2026-12-04T05:46:15Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_v36/benchmark_geosfp_2x25_pbl",
       "hub": "EMH",
       "type": "Simulation",
@@ -39304,46 +39536,6 @@
       "change": "updated"
     },
     {
-      "id": "emh:simulation:@tang_2026_mopitt_co/gcadj/gcadj_hemco_tang_2023/tang_2026_2003_2022_archive",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2026 · 2003–2022 global CO posterior budgets",
-      "description": "Integrate all 60 annual archive files and compare published Tables 2 and 3 and Tables S1 and S2 to the same global sums and trends.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2026_mopitt_co%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ftang_2026_2003_2022_archive",
-      "date": "2026-12-03T05:42:37Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_posterior",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Byrne 2024 · full July GFED4.1s posterior CO replay",
-      "description": "Run the complete July 2023 window with the authors' daily GFED posterior Exp01 and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_posterior",
-      "date": "2026-12-03T05:11:05Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_202307_full_gfed_prior",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Byrne 2024 · full July GFED4.1s prior CO replay",
-      "description": "Run the complete July 2023 window with the authors' daily GFED prior and keep the six hourly CO states covering the Canadian TROPOMI sampling window on each day.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40byrne_2024_canada_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fbyrne_202307_full_gfed_prior",
-      "date": "2026-12-03T05:11:05Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_ssp1_to_5_26_bcpi_2030_2050",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Nawaz 2026 · 固定 2.6 W/m² 的五条 SSP 路径与日本七日 BCPI 响应",
-      "description": "用同一个 168 小时日本灵敏度场，在相同减缓档位比较 SSP1 到 SSP5，并核对五条路径的 2040 年全球 NOₓ 与论文表 1。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nawaz_2026_air_pollution_inequality%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fjapan_ssp1_to_5_26_bcpi_2030_2050",
-      "date": "2026-12-03T05:02:09Z",
-      "change": "added"
-    },
-    {
       "id": "paper-replicates:paper reproduction:voshtani-2025-boreal-co",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -39352,46 +39544,6 @@
       "url": "paper-replicates/#voshtani-2025-boreal-co",
       "date": "2026-12-03T04:52:55Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/wrf/WRF_v4.8.0/fnl_2014_d01_125km",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2014 京津冀 WRF 气象 · D01 125 km",
-      "description": "FNL 驱动的 WRF-ARW 气象对照。对应 WRF–CAMx C01、C02、C09 的 D01。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Fwrf%2FWRF_v4.8.0%2Ffnl_2014_d01_125km",
-      "date": "2026-12-03T04:36:25Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/wrf/WRF_v4.8.0/fnl_2014_d02_25km",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2014 京津冀 WRF 气象 · D02 25 km",
-      "description": "FNL 驱动的 WRF-ARW 气象对照。对应 WRF–CAMx C09 的 D02。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Fwrf%2FWRF_v4.8.0%2Ffnl_2014_d02_25km",
-      "date": "2026-12-03T04:36:25Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/wrf/WRF_v4.8.0/fnl_2014_d02_5km",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2014 京津冀 WRF 气象 · D02 5 km",
-      "description": "FNL 驱动的 WRF-ARW 气象对照。对应 WRF–CAMx C01、C02 的 D02。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Fwrf%2FWRF_v4.8.0%2Ffnl_2014_d02_5km",
-      "date": "2026-12-03T04:36:25Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@bth_ozone_camx/wrf/WRF_v4.8.0/fnl_2017_d01_125km",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "2017 京津冀 WRF 气象 · D01 125 km",
-      "description": "FNL 驱动的 WRF-ARW 气象对照。对应 WRF–CAMx C03、C04 的 D01。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40bth_ozone_camx%2Fwrf%2FWRF_v4.8.0%2Ffnl_2017_d01_125km",
-      "date": "2026-12-03T04:36:25Z",
-      "change": "added"
     },
     {
       "id": "paper-replicates:paper reproduction:zhang-2026-oscar-fire",

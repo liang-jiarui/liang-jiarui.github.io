@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEOS-Chem Classic · Tagged CO benchmark · EarthModelHub</title><style>
+<title>GEOS-Chem Tagged CO · 官方 benchmark 核查 · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
   header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
@@ -17,72 +17,56 @@
   [hidden]{display:none}code{overflow-wrap:anywhere}
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
-<main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Classic · Tagged CO benchmark</h1>
-<p>2026-12-04 · Fisher et al. (2017) 原文与 EarthModelHub 配对试验</p>
-<p>Fisher 等用全化学模拟检验线性 CO-only 模拟的地表和自由对流层 CO。EarthModelHub 用 GEOS-Chem Classic 14.6.3 的 <code>tagCO</code> 重做其中的 OH 敏感性检验，采用同一套 2019 年 1 月 MERRA-2 输送、排放、CO 化学生成和初值。原文 v9-01-03 的精确复现仍缺配套输入与参考输出。 <a href="https://doi.org/10.5194/gmd-10-4129-2017">Fisher et al. (2017)</a></p>
-<h2>左右栏对照</h2>
+<main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Tagged CO · 官方 benchmark 核查</h1>
+<p>2026-12-04 · 严格复现状态：缺少可执行的官方 Tagged CO 基准</p>
+<p>GEOS-Chem Support Team（GCST）的发布 benchmark 覆盖 <code>fullchem</code>。Tagged CO 是专项模拟，公开的专项基准由 Fisher 等人提供。已取得作者源码、IDL 诊断和观测资料。原始运行配置、强迫和参考模式输出仍有缺项，因此本报告未给出新的复现数值。 <a href="https://geoschem.github.io/support-team.html">GCST 职责</a> · <a href="https://geoschem.github.io/narrative.html">GEOS-Chem 对 Tagged CO 的说明</a></p>
+<h2>基准范围与复现证据</h2>
 <table>
 <thead>
 <tr>
-<th>Fisher 2017 · 已发表基准</th>
-<th>EarthModelHub · 本次复现</th>
+<th>左栏 · 上游发布与基准要求</th>
+<th>右栏 · 本机核对结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GEOS-Chem v9-01-03，GEOS-5，全球 2° × 2.5°、47 层。三组积分覆盖 2009–2011 年，主文空间图取 2009 年 7 月。</td>
-<td>GEOS-Chem Classic 14.6.3，MERRA-2，同分辨率，2019-01-01 至 2019-02-01 UTC。两组均为原生 <code>tagCO</code>。</td>
+<td><strong>GCST 发布 benchmark</strong>。GEOS-Chem Classic 的 <code>Benchmark</code> 是 <code>Full chemistry</code> 下的选项。</td>
+<td>核对 14.6.3 的 <code>createRunDir.sh</code>，<code>Tagged CO</code> 生成 <code>tagCO</code> 专项运行目录。14.7.0 起，发行版用 <code>carbon</code> 接替独立 <code>tagCO</code>。 <a href="https://github.com/geoschem/geos-chem/blob/14.6.3/run/GCClassic/createRunDir.sh">14.6.3 运行目录生成脚本</a> · <a href="https://geos-chem.readthedocs.io/en/latest/geos-chem-shared-docs/simulations/carbon.html">官方碳气体文档</a></td>
 </tr>
 <tr>
-<td>原文 Fig. 1 给出基础和改进 CO-only 相对全化学的近地表与 500 hPa 偏差。改进方案涉及三维 NMVOC 化学生成，论文另讨论了 OH 对损失的影响。</td>
-<td>配对差值为「2013 GEOS-FP 全化学月 OH − 默认 v5-07-08 OH」。两组均读入同一套三维甲烷与 NMVOC 氧化 CO 生成率。</td>
+<td><strong>Fisher 社区 1 个月基准</strong>。作者 <code>input_bm.1mon_CO</code> 指定 2008 年 11 月、<code>GEOS5_47L</code>、<code>COprod</code> 与 <code>oldOH_COprod</code>，输入文件均为 <code>tagCO_47L.tagvoc.200811.bpch</code>，来自各自运行目录。</td>
+<td>已核对诊断参数。两套原始 BPCH 和 CO 初末预算文件未随仓库发布。 <a href="https://github.com/jennyfisher/CO_Benchmark/blob/12b6e84e8b953a861f2522511ec99cae08696ecc/input_bm.1mon_CO">原始 1 个月配置</a></td>
 </tr>
 <tr>
-<td><a href="https://gmd.copernicus.org/articles/10/4129/2017/gmd-10-4129-2017-f01-web.png"><img src="figures/fisher-2017-fig01.png" alt="Fisher 2017 Fig. 1，CO-only 相对全化学的偏差" loading="lazy" /></a></td>
-<td>等待两组月积分的输出。</td>
-</tr>
-<tr>
-<td><a href="https://gmd.copernicus.org/articles/10/4129/2017/gmd-10-4129-2017-f04-web.png"><img src="figures/fisher-2017-fig04.png" alt="Fisher 2017 Fig. 4，2009 年地表 CO 观测与模拟" loading="lazy" /></a></td>
-<td>该观测对照的模式和观测时间为 2009 年。右栏试验的 2019 年 CO 场用于 OH 单因素诊断。</td>
+<td><strong>Fisher 论文基准</strong>。GEOS-Chem v9-01-03，GEOS-5，全球 2° × 2.5°、47 层。输送 15 分钟，化学 60 分钟。三组分别为基础 CO-only、改进 CO-only、全化学。论文试验覆盖 2009–2011 年，作者年诊断示例选择 2009 年。</td>
+<td>已核对配置中的 <code>oldtagCO.2009</code>、<code>newtagCO.2009</code>、<code>fullchem.2009</code> 和 <code>PSURF.geos5_47L.2x25.2009</code>。模式场和地表气压文件未随诊断代码发布。 <a href="https://github.com/jennyfisher/CO_Benchmark/blob/12b6e84e8b953a861f2522511ec99cae08696ecc/input_bm.1yr_CO">原始年配置</a> · <a href="https://gmd.copernicus.org/articles/10/4129/2017/">论文 §2</a></td>
 </tr>
 </tbody>
 </table>
-<p>原图由 Fisher et al. (2017) 发表，CC BY 3.0。两栏的差值基准、月份和源汇配置不同，各自色标表示各自的比较量。 <a href="https://gmd.copernicus.org/articles/10/4129/2017/">原文</a></p>
-<h2>本机试验配置</h2>
+<h2>左右栏图件</h2>
 <table>
 <thead>
 <tr>
-<th>项目</th>
-<th>设置</th>
+<th>左栏 · 论文基准</th>
+<th>右栏 · 严格复现</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>模式</td>
-<td>Classic 14.6.3 <code>tagCO</code>。输送 600 s，化学 1200 s，开启对流及非局地 PBL 混合。</td>
+<td><a href="https://gmd.copernicus.org/articles/10/4129/2017/gmd-10-4129-2017-f01-web.png"><img src="figures/fisher-2017-fig01.png" alt="Fisher 2017 Fig. 1" loading="lazy" /></a> 2009 年 7 月，地表及 500 hPa 的 CO-only 相对全化学偏差。</td>
+<td><strong>待复现。</strong> 需要同月三套模式 CO 场和比较所用的气压场，或恢复三组原始积分。</td>
 </tr>
 <tr>
-<td>排放与生成</td>
-<td>CEDS <code>v2024-06</code>、GFED4 <code>v2023-03</code> 和发行版启用的区域清单。CH₄、NMVOC 均使用 <code>HEMCO/CH4/v2024-01/GCC_14_Output</code> 的归档 P(CO)。</td>
-</tr>
-<tr>
-<td>初值</td>
-<td>上游 2019-01-01 <code>carbon</code> 样例重启，同一份初值用于两组。</td>
-</tr>
-<tr>
-<td>默认 OH</td>
-<td><code>OH/v2022-11/v5-07-08/OH_3Dglobal.geos5.72L.4x5.nc</code>。</td>
-</tr>
-<tr>
-<td>替换 OH</td>
-<td><code>OH/v2017-04/OH_3Dglobal.geosfp.2x25.nc</code>，输入归档来自 2013 年 GEOS-FP 全化学模拟，作为月气候态读取。</td>
-</tr>
-<tr>
-<td>诊断</td>
-<td>全球面积加权表层 CO、500 hPa CO、终点干空气柱平均 CO，以及 12 个来源标签。</td>
+<td><a href="https://gmd.copernicus.org/articles/10/4129/2017/gmd-10-4129-2017-f04-web.png"><img src="figures/fisher-2017-fig04.png" alt="Fisher 2017 Fig. 4" loading="lazy" /></a> 2009 年地面 CO 观测和三组模拟的季节循环。</td>
+<td><strong>待复现。</strong> 作者观测与站点诊断随仓库提供，三套匹配的月均模式场仍缺。</td>
 </tr>
 </tbody>
 </table>
-<h2>原版复现缺项</h2>
-<p>作者发布了改进模式的 <a href="https://github.com/jennyfisher/GEOS-Chem_TaggedCO_v9.01.03_updated">v9-01-03 源码</a> 和 <a href="https://github.com/jennyfisher/CO_Benchmark">CO_Benchmark 诊断与观测</a>。其中 1 个月 IDL 示例指向 2008 年 11 月的作者 BPCH 文件，年基准示例指向 2009 年三套模式的本地 NetCDF 和地表压力文件。公开仓库还缺这些模式场，以及恢复原条件所需的逐例 <code>input.geos</code>、HEMCO 设置、初值和归档 OH/P(CO)。Tang et al. (2023) 的 2015 年 GC-v12 是另一个对照。 <a href="https://doi.org/10.5194/gmd-16-6377-2023">Tang et al. (2023)</a></p>
+<p>原图来自 Fisher et al. (2017)，CC BY 3.0。 <a href="https://doi.org/10.5194/gmd-10-4129-2017">原文和补充材料</a></p>
+<h2>已取得的材料与缺项</h2>
+<ul>
+<li>作者 v9-01-03 改进代码已检出 <code>3af0596eeaae77eaad5fa9ac737255212c82204a</code>。作者 README 指出配套运行文件、OH 和 P(CO) 需向作者获取。严格重算还需要与各试验对应的 GEOS-5 气象、初值和排放输入。 <a href="https://github.com/jennyfisher/GEOS-Chem_TaggedCO_v9.01.03_updated/tree/3af0596eeaae77eaad5fa9ac737255212c82204a">固定版本源码及 README</a></li>
+<li><code>CO_Benchmark</code> 已检出 <code>12b6e84e8b953a861f2522511ec99cae08696ecc</code>，包含 1 个月及年度 IDL 驱动、地面和飞机观测。 <a href="https://github.com/jennyfisher/CO_Benchmark/tree/12b6e84e8b953a861f2522511ec99cae08696ecc">固定版本诊断及观测</a></li>
+<li>前期 Classic 14.6.3 探索性作业 <code>356407</code> 和 <code>356408</code> 均在初始化时报 <code>SPC_COus</code> 缺失，终态均为 <code>FAILED (31:0)</code>。Gallery 保留两次失败，严格复现未提交作业。 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=geoschem_tagco_benchmark">任务运行记录</a></li>
+</ul>
 </article></main></body></html>

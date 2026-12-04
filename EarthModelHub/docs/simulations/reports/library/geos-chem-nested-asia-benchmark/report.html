@@ -97,5 +97,18 @@
 </tr>
 </tbody>
 </table>
+<p>16 线程作业 356409 使用相同科学配置，作为额外的终点对照。1 线程作业继续保留，便于检查线程数变化对耗时和终点场的影响。</p>
 <p>验收逐一核对 Slurm 退出码、模拟日志、终点 restart 的 UTC 时间和网格，并比较 O₃、CO、NO₂ 全层全域的逐格差值。绝对容差选为 10⁻⁵ ppbv，相对容差选为 10⁻⁶。</p>
+<h2>复跑入口</h2>
+<p>在 EarthModelHub 根目录使用下列命令。将 <code>legacy_root</code> 设置为包含 <code>code/global</code> 和 <code>code/nested</code> 的 v12.3.0 归档根目录，将 <code>extdata</code> 设置为共享 ExtData 根目录。每次重跑使用新建的运行目录。</p>
+<pre><code class="language-bash">threads=8
+directory=&quot;$PWD/run/gc_nested_benchmark/omp$threads/new-attempt&quot;
+python scripts/geoschem/prepare_nested_as_benchmark.py &quot;$directory&quot; \
+  --legacy-root &quot;$legacy_root&quot; --extdata &quot;$extdata&quot;
+python -m src.simulations runs launch \
+  &quot;@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp$threads&quot; \
+  --cwd &quot;$directory&quot; --sbatch -- --cpus-per-task=&quot;$threads&quot; \
+  &quot;$PWD/scripts/geoschem/run_nested_as_benchmark.sbatch&quot; &quot;$PWD&quot;
+</code></pre>
+<p>使用 <code>scripts/geoschem/check_nested_as_benchmark.py</code> 比较两个已完成的运行目录。传入 <code>--threads</code> 标注两支实际线程数，并用 <code>--output</code> 指定 JSON 结果。需要画图时传入 <code>--figure</code>，也可用 <code>--coastline</code> 加入 Natural Earth 海岸线。</p>
 </article></main></body></html>

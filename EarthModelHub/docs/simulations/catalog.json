@@ -29272,9 +29272,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:28:27Z",
-    "model_date": "0774-10-17",
-    "model_date_observed_at": "2026-12-04T05:50:39Z",
+    "estimated_finish_at": "2026-12-07T14:08:10Z",
+    "model_date": "0774-12-30",
+    "model_date_observed_at": "2026-12-04T05:55:49Z",
     "run_notices": [
       {
         "run_id": "legacy-d2b4fede0972d0c81dba0e0df79bc0f8",
@@ -30360,9 +30360,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-12T05:40:14Z",
-    "model_date": "0140-10-31",
-    "model_date_observed_at": "2026-12-04T05:50:40Z",
+    "estimated_finish_at": "2026-12-12T05:10:55Z",
+    "model_date": "0140-12-06",
+    "model_date_observed_at": "2026-12-04T05:55:47Z",
     "run_notices": [
       {
         "run_id": "legacy-8faeec06b6ecdc123eaa8b4b744aed88",
@@ -30713,9 +30713,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T13:32:36Z",
-    "model_date": "0008-08-26",
-    "model_date_observed_at": "2026-12-04T05:50:40Z",
+    "estimated_finish_at": "2026-12-09T12:02:10Z",
+    "model_date": "0008-11-24",
+    "model_date_observed_at": "2026-12-04T05:55:51Z",
     "run_notices": [
       {
         "run_id": "legacy-836e4f74372925e4df51ac3788cf2ad6",
@@ -30920,9 +30920,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T06:33:09Z",
-    "model_date": "0004-05-24",
-    "model_date_observed_at": "2026-12-04T05:50:27Z",
+    "estimated_finish_at": "2027-01-03T10:35:34Z",
+    "model_date": "0004-06-08",
+    "model_date_observed_at": "2026-12-04T05:55:45Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -38448,6 +38448,56 @@
     }
   },
   {
+    "id": "@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16",
+    "task": "gc_legacy",
+    "name": "benchmark_nested_as_6h_omp16",
+    "model": "geoschem",
+    "version": "gc_12_3_0",
+    "task_title": "GEOS-Chem · 旧版与伴随配置",
+    "task_about": "历史配置与实际运行证据；保留原名，以配置中的时段和排放开关为准。",
+    "title": "亚洲 MERRA-2 嵌套数值回归 · 16 线程",
+    "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。",
+    "compset": "tropchem",
+    "res": "0.5x0.625_AS",
+    "group": "nested_benchmark",
+    "role": "benchmark",
+    "category": "work",
+    "period": {
+      "start": "2019-12-01T00:00:00",
+      "end": "2019-12-01T06:00:00"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "056c394ff06e4cee9a9fa00406429709",
+        "status": "running",
+        "started_at": "2026-12-04T05:52:06Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-04T05:52:06Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GEOS-Chem Classic 12.3.0 · 亚洲嵌套 benchmark",
+        "path": "reports/library/geos-chem-nested-asia-benchmark/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16",
+      "preview": "python -m src.simulations reproduce @gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/work/gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16"
+      ]
+    }
+  },
+  {
     "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/smoke_20230701",
     "task": "gcadj_modern_co_fire",
     "name": "smoke_20230701",
@@ -39197,7 +39247,7 @@
     "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
     "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。",
     "compset": "FullChem Benchmark",
-    "res": "4° × 5°",
+    "res": "4° × 5°, 72 layers",
     "group": "GCClassic FullChem · 1 month",
     "role": "simulation",
     "category": "models",
@@ -39207,7 +39257,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-04T05:42:10Z",
+    "created_at": "2026-12-04T05:53:04Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
     "links": [],
@@ -39324,12 +39374,12 @@
     "version": "gc_14_6_3",
     "task_title": "GEOS-Chem Classic · Tagged CO benchmark",
     "task_about": "",
-    "title": "GEOS-Chem 14.6.3 · Tagged CO January 2019 benchmark",
-    "description": "全球原生 tagCO 月积分。采用发布版样例初值、MERRA-2、默认 v5-07-08 OH 和归档 CO 化学生成，提供敏感性试验的对照场。",
+    "title": "GEOS-Chem 14.6.3 · Tagged CO 默认 OH 初始化检查",
+    "description": "探索性月积分在初始化时停止，样例 carbon 重启缺少来源标签字段 SPC_COus。",
     "compset": "GEOS-Chem Classic tagCO",
     "res": "全球 2° × 2.5°，47 层",
-    "group": "Tagged CO",
-    "role": "validation",
+    "group": "探索性运行",
+    "role": "reference",
     "category": "models",
     "period": {
       "start": "2019-01-01",
@@ -39338,8 +39388,21 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-04T05:44:45Z",
-    "created_at_kind": "configuration",
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-04T05:52:22Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "0ef7d609257a4b31938d8746077cbe36",
+        "status": "failed",
+        "started_at": "2026-12-04T05:51:43Z",
+        "finished_at": "2026-12-04T05:52:22Z"
+      }
+    ],
+    "created_at": "2026-12-04T05:51:43Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [
       {
@@ -39351,15 +39414,8 @@
         "url": "https://github.com/geoschem/GCClassic/releases/tag/14.6.3"
       }
     ],
-    "reports": [
-      {
-        "label": "GEOS-Chem Classic · Tagged CO benchmark",
-        "path": "reports/library/geoschem-tagco-benchmark/report.html"
-      }
-    ],
     "commands": {
-      "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",
-      "preview": "python -m src.simulations reproduce @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901 --dry-run"
+      "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901"
     },
     "result_paths": {
       "models": [
@@ -39378,12 +39434,12 @@
     "version": "gc_14_6_3",
     "task_title": "GEOS-Chem Classic · Tagged CO benchmark",
     "task_about": "",
-    "title": "GEOS-Chem 14.6.3 · Tagged CO with archived GEOS-FP OH",
-    "description": "固定排放、输送、化学生成与初值，用 2013 年 GEOS-FP 全化学月 OH 替换 tagCO 默认的 v5-07-08 OH，量化 CO 对 OH 的敏感性。",
+    "title": "GEOS-Chem 14.6.3 · Tagged CO 归档 OH 初始化检查",
+    "description": "探索性月积分在初始化时停止，样例 carbon 重启缺少来源标签字段 SPC_COus。",
     "compset": "GEOS-Chem Classic tagCO",
     "res": "全球 2° × 2.5°，47 层",
-    "group": "Tagged CO",
-    "role": "validation",
+    "group": "探索性运行",
+    "role": "reference",
     "category": "models",
     "period": {
       "start": "2019-01-01",
@@ -39392,8 +39448,21 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-04T05:44:45Z",
-    "created_at_kind": "configuration",
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-04T05:52:54Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "23ab49984b7e400392b19b647680d4ec",
+        "status": "failed",
+        "started_at": "2026-12-04T05:52:24Z",
+        "finished_at": "2026-12-04T05:52:54Z"
+      }
+    ],
+    "created_at": "2026-12-04T05:52:24Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [
       {
@@ -39401,15 +39470,8 @@
         "url": "https://doi.org/10.5194/gmd-10-4129-2017"
       }
     ],
-    "reports": [
-      {
-        "label": "GEOS-Chem Classic · Tagged CO benchmark",
-        "path": "reports/library/geoschem-tagco-benchmark/report.html"
-      }
-    ],
     "commands": {
-      "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh",
-      "preview": "python -m src.simulations reproduce @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh --dry-run"
+      "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh"
     },
     "result_paths": {
       "models": [
@@ -39417,6 +39479,52 @@
       ],
       "cases": [
         "EarthModelHub/cases/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh"
+      ]
+    }
+  },
+  {
+    "id": "@geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_200811",
+    "task": "geoschem_tagco_benchmark",
+    "name": "benchmark_fisher_200811",
+    "model": "geoschem",
+    "version": "gc_v9_01_03_fisher",
+    "task_title": "GEOS-Chem Classic · Tagged CO benchmark",
+    "task_about": "",
+    "title": "Fisher · CO_Benchmark 2008 年 11 月配置",
+    "description": "作者公开的 1 个月诊断配置比较 COprod 与 oldOH_COprod，两组输入为作者存放的 BPCH 月输出。",
+    "compset": "GEOS-Chem v9-01-03 · Tagged CO",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "Fisher et al. (2017)",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2008-11-01",
+      "end": "2008-12-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T05:55:49Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "作者原始 1 个月 benchmark 配置",
+        "url": "https://github.com/jennyfisher/CO_Benchmark/blob/12b6e84e8b953a861f2522511ec99cae08696ecc/input_bm.1mon_CO"
+      }
+    ],
+    "reports": [
+      {
+        "label": "GEOS-Chem Tagged CO · 官方 benchmark 核查",
+        "path": "reports/library/geoschem-tagco-benchmark/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_200811"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_200811"
       ]
     }
   },
@@ -39457,7 +39565,7 @@
     ],
     "reports": [
       {
-        "label": "GEOS-Chem Classic · Tagged CO benchmark",
+        "label": "GEOS-Chem Tagged CO · 官方 benchmark 核查",
         "path": "reports/library/geoschem-tagco-benchmark/report.html"
       }
     ],

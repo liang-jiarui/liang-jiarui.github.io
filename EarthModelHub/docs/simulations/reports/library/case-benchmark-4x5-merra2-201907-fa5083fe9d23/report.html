@@ -65,7 +65,7 @@
 <p>EMH 从官方运行目录提取配置和初始重启，将 ExtData 指向本站输入。初始重启的 SHA-256 与官方归档一致。
 作业通过 Gallery 的 <code>runs launch --sbatch</code> 登记，由 <code>scripts/geoschem/official_benchmark.sbatch</code> 执行。</p>
 <h2>2019 年 7 月地表月均浓度</h2>
-<p>每行共用同一色标，上限取官方场的第 99 百分位。全球均值按官方输出的格点面积加权。</p>
+<p>每行对照同一物种、同一时段的最低模式层浓度。左右图使用相同网格、投影、单位和色标。色标上限取官方场的第 99 百分位，全球均值按官方输出的格点面积加权。</p>
 <h3>地表 O₃</h3>
 <table>
 <thead>
@@ -123,6 +123,7 @@
 </tr>
 </tbody>
 </table>
+<p><a href="tables/figure-pairs.json">图件来源和配对数据</a></p>
 <h2>验收</h2>
 <p>验收先核对诊断文件、维度、变量、坐标和单位，再对照 O₃、CO、NO₂ 的地表月均场与三维终点重启。EMH 采用相对 RMSE（以官方场的 RMS 归一化）≤ 0.1% 且有限值掩膜一致，作为这六项的验收阈值。</p>
 </article></main></body></html>

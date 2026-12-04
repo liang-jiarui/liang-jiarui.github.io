@@ -6004,9 +6004,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:26:50Z",
-    "model_date": "0029-02-16",
-    "model_date_observed_at": "2026-12-04T01:55:17Z",
+    "estimated_finish_at": "2026-12-04T03:26:55Z",
+    "model_date": "0029-03-25",
+    "model_date_observed_at": "2026-12-04T02:00:16Z",
     "run_notices": [
       {
         "run_id": "legacy-1534c8402934fdb1c9b4c51dc5a5a396",
@@ -6160,9 +6160,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-04T03:25:48Z",
-    "model_date": "0029-02-22",
-    "model_date_observed_at": "2026-12-04T01:55:12Z",
+    "estimated_finish_at": "2026-12-04T03:26:01Z",
+    "model_date": "0029-04-01",
+    "model_date_observed_at": "2026-12-04T02:00:21Z",
     "run_notices": [
       {
         "run_id": "legacy-bf17beba4febf4769d75ef2bfb4169e9",
@@ -29270,9 +29270,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:24:16Z",
-    "model_date": "0765-10-16",
-    "model_date_observed_at": "2026-12-04T01:55:24Z",
+    "estimated_finish_at": "2026-12-07T14:20:40Z",
+    "model_date": "0765-12-28",
+    "model_date_observed_at": "2026-12-04T02:00:33Z",
     "run_notices": [
       {
         "run_id": "legacy-d2b4fede0972d0c81dba0e0df79bc0f8",
@@ -30358,9 +30358,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T05:06:19Z",
-    "model_date": "0134-11-20",
-    "model_date_observed_at": "2026-12-04T01:55:24Z",
+    "estimated_finish_at": "2026-12-09T04:58:06Z",
+    "model_date": "0135-01-16",
+    "model_date_observed_at": "2026-12-04T02:00:30Z",
     "run_notices": [
       {
         "run_id": "legacy-8faeec06b6ecdc123eaa8b4b744aed88",
@@ -30685,6 +30685,318 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/fireearth_elm_cn_crop_f19_ssp245_2024_2100"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/ad",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_clm50_gcb2026_bgc_crop_f19_ad",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · CLM5.0 · GCB2026 · 360-year AD spinup",
+    "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Cold start with fixed 1850 boundary conditions.",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "CLM5.0 · Land Spinup",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0360-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/ad",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/ad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/ad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/postad",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_clm50_gcb2026_bgc_crop_f19_postad",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · CLM5.0 · GCB2026 · 600-year post-AD spinup",
+    "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-360 AD restart and disable accelerated decomposition.",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "CLM5.0 · Land Spinup",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0960-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/postad",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/postad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/postad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1850_1900",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_clm50_gcb2026_bgc_crop_f19_hist_1850_1900",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · CLM5.0 · GCB2026 · Historical 1850–1900",
+    "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-960 post-AD land state. CO₂, land use and N deposition follow the historical series.",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "CLM5.0 · Land Transient",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1900-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1850_1900",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1850_1900"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1901_2025",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_clm50_gcb2026_bgc_crop_f19_hist_1901_2025",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · CLM5.0 · GCB2026 · Historical 1901–2025",
+    "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–2025 year-matched. Resume from the 1901 restart with year-matched meteorology.",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "CLM5.0 · Land Transient",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2025-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1901_2025",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1901_2025 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1901_2025"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_elm_cn_gcb2026_bgc_crop_f19_ad",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · ELM-CN · GCB2026 · 360-year AD spinup",
+    "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Cold start with fixed 1850 boundary conditions.",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "f19_f19",
+    "group": "ELM-CN · Land Spinup",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0360-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/postad",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_elm_cn_gcb2026_bgc_crop_f19_postad",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · ELM-CN · GCB2026 · 600-year post-AD spinup",
+    "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-360 AD restart and disable accelerated decomposition.",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "f19_f19",
+    "group": "ELM-CN · Land Spinup",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0960-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/postad",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/postad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/postad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1850_1900",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_elm_cn_gcb2026_bgc_crop_f19_hist_1850_1900",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · ELM-CN · GCB2026 · Historical 1850–1900",
+    "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-960 post-AD land state. CO₂, land use and N deposition follow the historical series.",
+    "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "f19_f19",
+    "group": "ELM-CN · Land Transient",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1900-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1850_1900",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1850_1900"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1901_2025",
+    "task": "fireearth_gcb2026_bgc_crop",
+    "name": "fireearth_elm_cn_gcb2026_bgc_crop_f19_hist_1901_2025",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "FireEarth · GCB2026 BGCCROP f19",
+    "task_about": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
+    "title": "FireEarth · ELM-CN · GCB2026 · Historical 1901–2025",
+    "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–2025 year-matched. Resume from the 1901 restart with year-matched meteorology.",
+    "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "f19_f19",
+    "group": "ELM-CN · Land Transient",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2025-12-31",
+      "frequency": "monthly"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T01:58:52Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1901_2025",
+      "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1901_2025 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1901_2025"
       ]
     }
   },

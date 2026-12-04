@@ -29272,9 +29272,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:34:04Z",
-    "model_date": "0781-04-27",
-    "model_date_observed_at": "2026-12-04T08:40:38Z",
+    "estimated_finish_at": "2026-12-07T15:22:33Z",
+    "model_date": "0781-07-03",
+    "model_date_observed_at": "2026-12-04T08:45:39Z",
     "run_notices": [
       {
         "run_id": "legacy-d2b4fede0972d0c81dba0e0df79bc0f8",
@@ -30360,9 +30360,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T16:36:45Z",
-    "model_date": "0144-09-23",
-    "model_date_observed_at": "2026-12-04T08:40:37Z",
+    "estimated_finish_at": "2026-12-09T23:15:05Z",
+    "model_date": "0144-11-03",
+    "model_date_observed_at": "2026-12-04T08:45:40Z",
     "run_notices": [
       {
         "run_id": "legacy-1db0e02a08bf2d7f33920cb9b4158ece",
@@ -30713,9 +30713,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-11T03:15:48Z",
-    "model_date": "0003-07-23",
-    "model_date_observed_at": "2026-12-04T08:40:36Z",
+    "estimated_finish_at": "2026-12-11T03:04:58Z",
+    "model_date": "0003-09-29",
+    "model_date_observed_at": "2026-12-04T08:45:42Z",
     "run_notices": [
       {
         "run_id": "legacy-d6f66d0d72917606601c45281ec6f1ba",
@@ -30971,9 +30971,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T11:48:03Z",
-    "model_date": "0005-10-15",
-    "model_date_observed_at": "2026-12-04T08:40:26Z",
+    "estimated_finish_at": "2027-01-03T08:58:04Z",
+    "model_date": "0005-10-30",
+    "model_date_observed_at": "2026-12-04T08:45:24Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -39326,7 +39326,11 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-04T08:41:10Z",
+      "scope": "validation"
+    },
     "run_notices": [
       {
         "run_id": "342f92cdfe1942ec96b8c7b2629b6b72",
@@ -39348,12 +39352,6 @@
         "started_at": "2026-12-04T06:37:04Z",
         "finished_at": "2026-12-04T06:38:33Z",
         "scope": "integration"
-      },
-      {
-        "run_id": "observed-running",
-        "status": "running",
-        "started_at": "",
-        "finished_at": ""
       }
     ],
     "created_at": "2026-12-04T06:37:04Z",
@@ -39375,6 +39373,10 @@
       "check": "python -m src.simulations check @gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907"
     },
     "result_paths": {
+      "archives": [
+        "EarthModelHub/archive/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
+        "EarthModelHub/archive/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907/342f92cdfe1942ec96b8c7b2629b6b72"
+      ],
       "models": [
         "EarthModelHub/model/geoschem/gc_14_8_0"
       ],

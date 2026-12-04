@@ -605,6 +605,72 @@
 </table>
 <p>EAM 全球 30 年对照净通量为 +16.663 W/m²，倍增为 +16.301 W/m²。独立从两支月平均量算得的差为 −0.362 W/m²。相对六模式均值的偏差为 −0.125 W/m²，72 个等面积区域与六模式均值的空间相关为 0.64，均方根差为 0.42 W/m²。模式输出的地表 CO 与 NO 通量差换算为年量分别为 306.52 和 14.27 Tg/年，可与输入清单的增量对照。三段均核验了 0011、0021 和 0031 年 1 月 1 日的大气、陆面和耦合器重启以及 CIME 归档成功记录。<a href="tables/eam_validation.csv">EAM 辐射闭合与边界复算</a></p>
 <p>在全球平均上，最接近 EAM 的公开结果是 EC-Earth3-AerChem，净值之差为 −0.032 W/m²。EAM 相对六模式均值的短波、长波偏差分别为 −0.147 和 +0.022 W/m²。EAM 在非洲和东南大西洋给出 −1.506 和 −1.265 W/m²。这些比较同时受到原生网格、气溶胶物理、火排放清单和边界气候态差异影响。</p>
+<h2>固定海温对照的背景辐射收支</h2>
+<p>六个公开对照的 30 年全球 TOA 净通量介于 −0.167 至 +1.482 W/m²，均值为 +0.473 W/m²。EAM ne4 对照为 +16.663 W/m²，比六模式均值高 16.19 W/m²。其中，EAM 吸收短波相对六模式均值的差为 +9.301 W/m²，向外长波的差为 −6.889 W/m²。其首、末十年的对照均值分别为 +16.733 和 +16.534 W/m²。规定海温和海冰限制了海洋对辐射失衡的调整。这一持续的背景偏差限制了对绝对能量收支的外推。火排放 ERF 由同一配置下两支的通量差估计。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>30 年对照</th>
+<th>30 年火源倍增</th>
+<th>对照首十年</th>
+<th>对照末十年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNRM-ESM2-1</td>
+<td>+1.482</td>
+<td>+1.261</td>
+<td>+1.431</td>
+<td>+1.560</td>
+</tr>
+<tr>
+<td>EC-Earth3-AerChem</td>
+<td>−0.167</td>
+<td>−0.497</td>
+<td>−0.207</td>
+<td>−0.155</td>
+</tr>
+<tr>
+<td>GISS-E2-1-G</td>
+<td>−0.131</td>
+<td>−0.335</td>
+<td>−0.062</td>
+<td>−0.160</td>
+</tr>
+<tr>
+<td>MIROC6</td>
+<td>+0.954</td>
+<td>+0.504</td>
+<td>+0.952</td>
+<td>+0.985</td>
+</tr>
+<tr>
+<td>MPI-ESM-1-2-HAM</td>
+<td>+0.863</td>
+<td>+0.452</td>
+<td>+0.885</td>
+<td>+0.887</td>
+</tr>
+<tr>
+<td>UKESM1-0-LL</td>
+<td>−0.160</td>
+<td>+0.036</td>
+<td>−0.104</td>
+<td>−0.129</td>
+</tr>
+<tr>
+<td>EAM v3.0.2 ne4</td>
+<td>+16.663</td>
+<td>+16.301</td>
+<td>+16.733</td>
+<td>+16.534</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/absolute-toa.png" alt="各模式两支的绝对净通量与对照首末十年变化" loading="lazy" /></p>
+<p>图 12　左图比较两支的绝对辐射收支，右图比较同一对照末十年与首十年的变化，单位均为 W/m²。<a href="tables/absolute_toa.csv">入射短波、反射短波、向外长波与绝对净通量</a></p>
 <p>另用 4 个模式独立发布的模式顶净通量 rtmt 差值复算。与三项 TOA 通量重构值相比，全球绝对偏差最大的是 MIROC6，仅 1.81e-06 W/m²。</p>
-<p>报告数据截至北京时间 2026-12-04 12:23。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip">AerChemMIP Gallery</a></p>
+<p>报告数据截至北京时间 2026-12-04 13:22。<a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip6%2Faerchemmip">AerChemMIP Gallery</a></p>
 </article></main></body></html>

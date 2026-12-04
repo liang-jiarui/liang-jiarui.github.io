@@ -195,27 +195,106 @@
       .case-row{grid-template-columns:1fr;gap:4px}
     }
   </style>
+<style data-research-nav>
+.research-nav {
+  --nav-accent: #344354;
+  --nav-selected: #e9eef4;
+  --nav-selected-border: #d4dde8;
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid #dce2e9;
+  color: #233140;
+  font: .875rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.research-nav[data-page="obshub"] {
+  --nav-accent: #225c89;
+  --nav-selected: #eaf3fc;
+  --nav-selected-border: #d4e4f3;
+}
+
+.research-nav[data-page="mlhub"] {
+  --nav-accent: #583b84;
+  --nav-selected: #f1ebf9;
+  --nav-selected-border: #e2d8ef;
+}
+
+.research-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: .3125rem clamp(.5rem, 2vw, 1.25rem);
+}
+
+.research-nav__hubs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .125rem;
+}
+
+.research-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: .25rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #455366;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.research-nav .research-nav__home {
+  color: #233140;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.research-nav a:hover {
+  color: var(--nav-accent);
+  text-decoration: underline;
+}
+
+.research-nav a[aria-current="page"] {
+  border-color: var(--nav-selected-border);
+  background: var(--nav-selected);
+  color: var(--nav-accent);
+  font-weight: 700;
+}
+
+.research-nav a:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 1px;
+}
+
+.research-nav ~ header #hubs {
+  display: none;
+}
+
+@media (max-width: 25rem) {
+  .research-nav {
+    font-size: .75rem;
+  }
+
+  .research-nav a {
+    padding-inline: .25rem;
+  }
+}
+</style>
 <!-- PAPER_REPLICATES --><style>
   #reports.cards { grid-auto-rows: max-content }
   #report-notices { max-height: min(18vh, 160px) }
   .site-nav { display: flex; flex-wrap: wrap; gap: 6px 14px }
 </style><!-- /PAPER_REPLICATES -->
-  <link rel="stylesheet" href="/research-starter/hub-nav.css?v=shared-menu" data-research-nav>
 </head>
 <body>
-<nav data-research-nav class="research-nav" data-page="reports" aria-label="Research galleries">
-  <div class="research-nav__inner">
-    <a href="/research-starter/" data-hub="home" class="research-nav__home">ResearchStarter</a>
-    <div class="research-nav__hubs">
-      <a href="/EarthModelHub/docs/simulations/index.html" data-hub="emh">EMH</a>
-      <a href="/ObservationHub/docs/observations/index.html" data-hub="obshub">ObsHub</a>
-      <a href="/MachineLearningHub/docs/gallery/index.html" data-hub="mlhub">MLHub</a>
-      <a href="/research-starter/papers/" data-hub="papers" data-paper-library>Paper</a>
-      <a href="/research-starter/paper-replicates/index.html" data-hub="paper-replicates">Paper Replicates</a>
-      <a href="/EarthModelHub/docs/simulations/reports/index.html" data-hub="reports" aria-current="page">Reports</a>
-    </div>
-  </div>
-</nav>
+<nav data-research-nav class="research-nav" data-page="reports" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../index.html">EMH</a><a href="../../../../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../../../research-starter/paper-replicates/index.html">Paper Replicates</a><a href="index.html" aria-current="page">Reports</a></div></div></nav>
   <header>
     <div class="brand"><span class="mark" aria-hidden="true">◒</span>EarthModelHub <span class="quiet">/ SIMULATIONS</span></div>
     <nav class="site-nav" aria-label="EarthModelHub"><a href="../index.html">Gallery</a><!-- PAPER_REPLICATES --><a href="?browse=projects&amp;project=paper-replicates">Replication reports</a><!-- /PAPER_REPLICATES -->

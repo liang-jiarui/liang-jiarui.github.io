@@ -29272,9 +29272,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T14:08:10Z",
-    "model_date": "0774-12-30",
-    "model_date_observed_at": "2026-12-04T05:55:49Z",
+    "estimated_finish_at": "2026-12-07T14:19:35Z",
+    "model_date": "0775-03-04",
+    "model_date_observed_at": "2026-12-04T06:00:22Z",
     "run_notices": [
       {
         "run_id": "legacy-d2b4fede0972d0c81dba0e0df79bc0f8",
@@ -30360,14 +30360,11 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-12T05:10:55Z",
-    "model_date": "0140-12-06",
-    "model_date_observed_at": "2026-12-04T05:55:47Z",
     "run_notices": [
       {
-        "run_id": "legacy-8faeec06b6ecdc123eaa8b4b744aed88",
+        "run_id": "legacy-1db0e02a08bf2d7f33920cb9b4158ece",
         "status": "running",
-        "started_at": "2026-12-03T23:44:06Z",
+        "started_at": "2026-12-04T06:00:04Z",
         "finished_at": ""
       }
     ],
@@ -30713,9 +30710,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T12:02:10Z",
-    "model_date": "0008-11-24",
-    "model_date_observed_at": "2026-12-04T05:55:51Z",
+    "estimated_finish_at": "2026-12-09T10:48:24Z",
+    "model_date": "0009-02-12",
+    "model_date_observed_at": "2026-12-04T06:00:21Z",
     "run_notices": [
       {
         "run_id": "legacy-836e4f74372925e4df51ac3788cf2ad6",
@@ -30920,9 +30917,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T10:35:34Z",
-    "model_date": "0004-06-08",
-    "model_date_observed_at": "2026-12-04T05:55:45Z",
+    "estimated_finish_at": "2027-01-03T09:22:22Z",
+    "model_date": "0004-06-22",
+    "model_date_observed_at": "2026-12-04T06:00:20Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -39277,6 +39274,49 @@
       ],
       "case_configs": [
         "EarthModelHub/config/tasks/models/gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907"
+      ]
+    }
+  },
+  {
+    "id": "@gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
+    "task": "gcclassic_official_nested",
+    "name": "nested_na_merra2_fullchem_20min",
+    "model": "geoschem",
+    "version": "gc_14_8_0",
+    "task_title": "GEOS-Chem Classic · 官方嵌套集成测试",
+    "task_about": "使用官方 v14.8.0 集成测试套件的北美嵌套配置，核对同版本发布基准与嵌套测试的适用范围。",
+    "title": "GCClassic 14.8.0 · 官方北美嵌套集成测试",
+    "description": "官方 integrationTestCreate.sh 的 MERRA-2、北美 0.5°×0.625°、47 层标准 FullChem 20 分钟测试。",
+    "compset": "FullChem",
+    "res": "0.5x0.625_NA_L47",
+    "group": "official_integration",
+    "role": "simulation",
+    "category": "models",
+    "period": {
+      "start": "2019-07-01T00:00:00Z",
+      "end": "2019-07-01T00:20:00Z"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-04T05:59:46Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "GEOS-Chem 14.8.0 集成测试",
+        "url": "https://github.com/geoschem/geos-chem/blob/a4551f9442183bb572b23e9c2d362e2d34420d3a/test/integration/GCClassic/integrationTestCreate.sh"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
+      "preview": "python -m src.simulations reproduce @gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/geoschem/gc_14_8_0"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min"
       ]
     }
   },

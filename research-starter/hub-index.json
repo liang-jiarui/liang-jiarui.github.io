@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:57:44Z",
+  "updated_at": "2026-12-04T06:00:59Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -18087,6 +18087,28 @@
       "description": "采用官方运行目录、起始重启和气象，复跑后逐格对照 AWS 基准的诊断与终点重启。"
     },
     {
+      "id": "emh:simulation:@gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GCClassic 14.8.0 · 官方北美嵌套集成测试",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_nested%2Fgeoschem%2Fgc_14_8_0%2Fnested_na_merra2_fullchem_20min",
+      "keywords": [
+        "0.5x0.625_NA_L47",
+        "2019-07-01T00:00:00Z",
+        "2019-07-01T00:20:00Z",
+        "@gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
+        "FullChem",
+        "GEOS-Chem Classic · 官方嵌套集成测试",
+        "gc_14_8_0",
+        "gcclassic_official_nested",
+        "geoschem",
+        "nested_na_merra2_fullchem_20min",
+        "official_integration",
+        "simulation"
+      ],
+      "description": "官方 integrationTestCreate.sh 的 MERRA-2、北美 0.5°×0.625°、47 层标准 FullChem 20 分钟测试。"
+    },
+    {
       "id": "emh:simulation:@gchp_history/gchp/gchp_14_1_1/run_14_1_1__Ndep",
       "hub": "EMH",
       "type": "Simulation",
@@ -32518,6 +32540,17 @@
       "description": "对照 GEOS-Chem Support Team 的 GCClassic 14.8.0 发布基准，复跑 2019 年 7 月的 MERRA-2 全球全化学模拟。"
     },
     {
+      "id": "emh:task:gcclassic_official_nested",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GEOS-Chem Classic · 官方嵌套集成测试",
+      "url": "../EarthModelHub/docs/simulations/?task=gcclassic_official_nested",
+      "keywords": [
+        "gcclassic_official_nested"
+      ],
+      "description": "使用官方 v14.8.0 集成测试套件的北美嵌套配置，核对同版本发布基准与嵌套测试的适用范围。"
+    },
+    {
       "id": "emh:task:gchp_history",
       "hub": "EMH",
       "type": "Task",
@@ -39311,6 +39344,26 @@
   ],
   "recent": [
     {
+      "id": "emh:task:gcclassic_official_nested",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GEOS-Chem Classic · 官方嵌套集成测试",
+      "description": "使用官方 v14.8.0 集成测试套件的北美嵌套配置，核对同版本发布基准与嵌套测试的适用范围。",
+      "url": "../EarthModelHub/docs/simulations/?task=gcclassic_official_nested",
+      "date": "2026-12-04T06:00:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GCClassic 14.8.0 · 官方北美嵌套集成测试",
+      "description": "官方 integrationTestCreate.sh 的 MERRA-2、北美 0.5°×0.625°、47 层标准 FullChem 20 分钟测试。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_nested%2Fgeoschem%2Fgc_14_8_0%2Fnested_na_merra2_fullchem_20min",
+      "date": "2026-12-04T06:00:59Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16",
       "hub": "EMH",
       "type": "Simulation",
@@ -39537,26 +39590,6 @@
       "description": "与 CMAS 官方 CRACMM3–ISAM 输出对照臭氧标签、总体浓度及标签闭合。使用 EPA 发布的 ISAM 两日运行脚本与源区配置。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cracmm3_isam_official_12se1",
       "date": "2026-12-03T13:12:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:rams_cmaq_isam_smokes",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "RAMS–CMAQ/ISAM 组件短测",
-      "description": "分别验证 RAMS 原生理想化积分、CMAQ 基础化学积分及 ISAM 臭氧归因。CMAQ 使用 EPA 基准的 WRF/MCIP 气象。端到端 RAMS 气象驱动需独立验证转换接口。",
-      "url": "../EarthModelHub/docs/simulations/?task=rams_cmaq_isam_smokes",
-      "date": "2026-12-03T08:57:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@rams_cmaq_isam_smokes/ramscmaq/CMAQv6.0_ISAM/cmaq_cb6r5_12se1_1h",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMAQ v6 CB6r5/AE7 · 12SE1 · 1 小时",
-      "description": "EPA 12SE1 基准输入，WRF/MCIP 气象，关闭 ISAM 的化学对照。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40rams_cmaq_isam_smokes%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_cb6r5_12se1_1h",
-      "date": "2026-12-03T08:57:46Z",
       "change": "added"
     },
     {

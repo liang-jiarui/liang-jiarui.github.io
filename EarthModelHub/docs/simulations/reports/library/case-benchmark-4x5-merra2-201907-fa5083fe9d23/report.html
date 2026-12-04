@@ -17,7 +17,7 @@
   [hidden]{display:none}code{overflow-wrap:anywhere}
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
-<main><p class="tag">Simulation report</p><article><h1>GEOS-Chem Classic 14.8.0 官方 benchmark 复现</h1>
+<main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Classic 14.8.0 官方 benchmark 复现</h1>
 <p>正在准备官方运行目录和输入数据。</p>
 <table>
 <thead>
@@ -32,8 +32,16 @@
 <td>GCClassic <code>14.8.0</code>，同一 FullChem Benchmark 配置</td>
 </tr>
 <tr>
-<td>全球 4°×5°，MERRA-2</td>
-<td>全球 4°×5°，MERRA-2</td>
+<td>全球 4°×5°、72 层，MERRA-2</td>
+<td>全球 4°×5°、72 层，MERRA-2</td>
+</tr>
+<tr>
+<td>输送 600 s，化学与排放 1200 s</td>
+<td>输送 600 s，化学与排放 1200 s</td>
+</tr>
+<tr>
+<td>沙尘、生物源 VOC、海盐及土壤 NOₓ 在线计算</td>
+<td>沿用同一 HEMCO 在线开关</td>
 </tr>
 <tr>
 <td>初始重启 2019-07-01 00:00 UTC</td>
@@ -46,6 +54,10 @@
 <tr>
 <td>积分耗时 3:03:42</td>
 <td>积分耗时 待核对</td>
+</tr>
+<tr>
+<td>GNU Fortran 12.2</td>
+<td>GNU Fortran 15.2</td>
 </tr>
 </tbody>
 </table>

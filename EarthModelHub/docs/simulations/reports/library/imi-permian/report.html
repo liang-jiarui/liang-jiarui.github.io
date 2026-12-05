@@ -21,9 +21,13 @@
 <p>EMH 登记了两个 Permian 案例。IMI 2.3.0 的官方一周示例验证卫星资料、GEOS-Chem 模板、HEMCO 先验排放和预览产物。IMI 1.0 的月反演对应 Varon 等人的 2018 年 5 月 EDF 先验案例，目前是待验收的 benchmark 候选。 <a href="https://github.com/geoschem/integrated_methane_inversion/blob/imi-2.3.0/config.yml">IMI 2.3.0 示例</a> · <a href="https://doi.org/10.5194/gmd-15-5787-2022">Varon et al. (2022)</a></p>
 <h2>一周预览 smoke</h2>
 <p>案例 <code>@imi_permian/imi/imi-2.3.0/permian_1week_preview</code>。日期为 2018 年 5 月 1 日至 8 日，结束日不计入。区域沿用官方配置的 31–33°N、105–103°W，GEOS-FP 网格为 0.25° × 0.3125°。观测使用 Blended TROPOMI+GOSAT，集群镜像按官方对象清单核对文件名及大小。关闭外部点源图层，预览的观测、先验与 DOFS 算法保留上游设置。验收要求包括有效观测、状态向量、HEMCO 诊断和 preview 图件。 <a href="https://imi.readthedocs.io/en/latest/other/common-configurations.html">官方预览步骤</a></p>
-<p>首次 Slurm 作业 <strong>357832</strong> 编译了 GEOS-Chem 14.7.1。计算节点访问下载代理失败，状态向量与预览终点未生成。第二次作业 <strong>357837</strong> 生成了 <strong>75 个状态元素</strong>，随后 HEMCO 因集群镜像缺少墨西哥掩码等输入退出。缺失的先验资料按上游文件版本补齐后复跑，历次状态见 Gallery。</p>
+<p>首次 Slurm 作业 <strong>357832</strong> 编译了 GEOS-Chem 14.7.1。计算节点访问下载代理失败，状态向量与预览终点未生成。第二次作业 <strong>357837</strong> 生成了 <strong>75 个状态元素</strong>，随后 HEMCO 因集群镜像缺少墨西哥掩码等输入退出。第三次作业 <strong>357840</strong> 补齐了上游先验资料，HEMCO 完成 7 日排放诊断。Preview 读取旧下载留下的 .nc.part 文件后退出。作业 <strong>357844</strong> 从清单建立独立观测目录，随后遇到 NumPy 2 移除的数组接口。运行环境已固定为上游声明的 NumPy 1.26.4。</p>
+<p>作业 <strong>357849</strong> 通过。HEMCO 子作业 <strong>357850</strong> 写出了 <strong>7 份逐日诊断</strong>。Preview 子作业 <strong>357852</strong> 报告预览区内 <strong>38,631 条有效观测</strong>、<strong>71 个网格状态元素</strong>和预期 DOFS <strong>1.93</strong>。上游日志的 75 个元素还计入 4 个边界条件参数。 <a href="tables/preview-endpoint.json">运行验收数据</a></p>
+<p><img src="figures/preview_observations.png" alt="Blended TROPOMI+GOSAT 柱甲烷观测" loading="lazy" /></p>
+<p><img src="figures/preview_prior_emissions.png" alt="HEMCO 甲烷先验排放" loading="lazy" /></p>
+<p><img src="figures/preview_prior_sectoral_emissions.png" alt="HEMCO 分部门甲烷先验排放" loading="lazy" /></p>
 <h2>2018 年 5 月 EDF 月反演</h2>
-<p>案例 <code>@imi_permian/imi/imi-1.0.0-beta.2/permian_201805_edf</code>。论文给出 235 个盆地格点和 8 个缓冲单元。观测窗口为 2018 年 5 月 1 日至 6 月 1 日，结束日不计入。EMH 已核对论文归档版本，并取得 Zhang 等人发布的 EDF 人为排放网格。仍需复原论文的合并先验、原版 TROPOMI 轨道集合和参考端点。 <a href="https://doi.org/10.5281/zenodo.6578547">IMI 归档</a> · <a href="https://doi.org/10.7910/DVN/NWQGHU">EDF 清单</a></p>
+<p>案例 <code>@imi_permian/imi/imi-1.0.0-beta.2/permian_201805_edf</code>。论文给出 235 个盆地格点和 8 个缓冲单元。观测窗口为 2018 年 5 月 1 日至 6 月 1 日，结束日不计入。EMH 已核对论文归档版本，并取得 Zhang 等人发布的 EDF 人为排放网格。2018 年 5 月 1 日的公开 TROPOMI 目录同时列出多个处理版本。仍需锁定论文实际使用的轨道版本、合并先验和原始参考端点。 <a href="https://doi.org/10.5281/zenodo.6578547">IMI 归档</a> · <a href="https://doi.org/10.7910/DVN/NWQGHU">EDF 清单</a></p>
 <h3>状态向量核对</h3>
 <p>发布包自带 notebook 的保存输出为 208 个元素。用发布的 shapefile 和 GEOS-FP 地表资料重建后，得到 <strong>200 个盆地格点和 8 个缓冲单元</strong>。200 格均位于论文盆地范围内，论文图另含 35 格。从论文图 1 数字化可恢复 <strong>235 个可见盆地格点及 8 个缓冲分类</strong>。图件能校验盆地范围和可见分组，沿海格点的缺值规则及作者原始单元顺序仍待核实。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#Ch1.F1">论文图 1</a></p>
 <p><img src="figures/state-vector-comparison.png" alt="左侧是论文图 1 数字化的盆地格点，右侧是释放版 notebook 的重建结果" loading="lazy" /></p>
@@ -87,5 +91,5 @@
 </tr>
 </tbody>
 </table>
-<p>左栏来自 Varon et al. (2022) 图 6–7，CC BY 4.0。论文数值用于之后的独立核查。核查通过后补充数值证据 JSON 和签核记录。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#section4">原图与数值</a></p>
+<p>左栏来自 Varon et al. (2022) 图 6–7，CC BY 4.0。独立核查按文中显示精度比较盆地总排放、DOFS、偏差和 RMSE，按两位小数核对缩放系数范围。空间图件另需锁定域、掩码、单位和色标。核查通过后补充数值证据 JSON 和签核记录。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#section4">原图与数值</a></p>
 </article></main></body></html>

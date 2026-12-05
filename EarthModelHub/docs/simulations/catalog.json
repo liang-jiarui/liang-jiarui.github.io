@@ -1,5 +1,601 @@
 [
   {
+    "id": "@advanced_model_checks/cesm/cesm3_0_beta06/smoke",
+    "task": "advanced_model_checks",
+    "name": "advanced_cesm_smoke",
+    "model": "cesm",
+    "version": "cesm3_0_beta06",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "CESM3 · 短测",
+    "description": "CIME 耦合器和 X 组件的一天积分，验证耦合器终点重启",
+    "compset": "X",
+    "res": "f19_f19_mg17",
+    "group": "CESM3",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 0.7155480998487573,
+      "source": "run_record"
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T04:01:27Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "da1d0cd48f4f4154930d5de404ffe5aa",
+        "status": "completed",
+        "started_at": "2026-12-05T03:55:57Z",
+        "finished_at": "2026-12-05T04:01:27Z"
+      },
+      {
+        "run_id": "a0834606979f4cf89f1f989c13adf0e9",
+        "status": "failed",
+        "started_at": "2026-12-05T03:51:06Z",
+        "finished_at": "2026-12-05T03:52:40Z"
+      },
+      {
+        "run_id": "15b420a1874e47d2aa2e3ed7992b9e94",
+        "status": "failed",
+        "started_at": "2026-12-05T03:49:12Z",
+        "finished_at": "2026-12-05T03:49:16Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:49:11Z",
+    "result_time": "2026-12-05T04:01:27Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/cesm/cesm3_0_beta06/smoke"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm3_0_beta06"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm3_0_beta06/advanced_cesm_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
+    "task": "advanced_model_checks",
+    "name": "advanced_cesm_benchmark",
+    "model": "cesm",
+    "version": "cesm3_0_beta06",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "CESM3 · 数值基准",
+    "description": "两次独立冷启动逐变量比较 X 配置的耦合器终点重启",
+    "compset": "X",
+    "res": "f19_f19_mg17",
+    "group": "CESM3",
+    "role": "benchmark",
+    "category": "benchmark",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "7fe87be60def41cc86e0da8a757320e8",
+        "status": "running",
+        "started_at": "2026-12-05T04:01:49Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "8e8815600ead42e0932b7ee328dc2de9",
+        "status": "failed",
+        "started_at": "2026-12-05T03:52:20Z",
+        "finished_at": "2026-12-05T03:54:00Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:52:19Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/cesm/cesm3_0_beta06/benchmark"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm3_0_beta06"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm3_0_beta06/advanced_cesm_benchmark"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/ctsm/ctsm5_4/smoke",
+    "task": "advanced_model_checks",
+    "name": "advanced_ctsm_smoke",
+    "model": "ctsm",
+    "version": "ctsm5_4",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "CTSM · 短测",
+    "description": "CRU-JRA 强迫的陆面、植被、作物与径流积分，关闭 C14",
+    "compset": "I1850Clm60BgcCropCrujra",
+    "res": "f19_f19_mg17",
+    "group": "CTSM",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1850-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "ddeacd28d8f5450594f171cd9632ee19",
+        "status": "running",
+        "started_at": "2026-12-05T04:00:40Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "04786cc1470c48ec8e429b5c98285bbf",
+        "status": "failed",
+        "started_at": "2026-12-05T03:50:11Z",
+        "finished_at": "2026-12-05T03:59:50Z"
+      },
+      {
+        "run_id": "d18913e209844743a88421a59ed85c7e",
+        "status": "failed",
+        "started_at": "2026-12-05T03:48:27Z",
+        "finished_at": "2026-12-05T03:48:28Z"
+      },
+      {
+        "run_id": "838d99ab59dd400a9d2b509355fc012d",
+        "status": "failed",
+        "started_at": "2026-12-05T03:42:13Z",
+        "finished_at": "2026-12-05T03:47:15Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:42:13Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/ctsm/ctsm5_4/smoke"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ctsm/ctsm5_4/advanced_ctsm_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/ctsm/ctsm5_4/benchmark",
+    "task": "advanced_model_checks",
+    "name": "advanced_ctsm_benchmark",
+    "model": "ctsm",
+    "version": "ctsm5_4",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "CTSM · 数值基准",
+    "description": "两次独立冷启动逐变量比较陆面和耦合器的一天终点状态，关闭 C14",
+    "compset": "I1850Clm60BgcCropCrujra",
+    "res": "f19_f19_mg17",
+    "group": "CTSM",
+    "role": "benchmark",
+    "category": "benchmark",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1850-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "251fb7e5167b4751a0f7552c2cfc9e31",
+        "status": "running",
+        "started_at": "2026-12-05T04:00:40Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "94d9deef22294442be67f2fac47f8f6c",
+        "status": "failed",
+        "started_at": "2026-12-05T03:48:27Z",
+        "finished_at": "2026-12-05T03:58:28Z"
+      },
+      {
+        "run_id": "8199eb7b11ac4bad8a23b838fcb7d2ac",
+        "status": "failed",
+        "started_at": "2026-12-05T03:45:43Z",
+        "finished_at": "2026-12-05T03:47:15Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:45:43Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/ctsm/ctsm5_4/benchmark"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/ctsm/ctsm5_4/advanced_ctsm_benchmark"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/cheereio/v1.3.1/smoke",
+    "task": "advanced_model_checks",
+    "name": "advanced_cheereio_smoke",
+    "model": "cheereio",
+    "version": "v1.3.1",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "CHEEREIO · 短测",
+    "description": "LETKF 与发布包的离线同化回归",
+    "compset": "",
+    "res": "",
+    "group": "CHEEREIO",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T03:53:56Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "2127097fcbe14097897f878dbfafe8be",
+        "status": "completed",
+        "started_at": "2026-12-05T03:52:57Z",
+        "finished_at": "2026-12-05T03:53:56Z"
+      },
+      {
+        "run_id": "e402744c6f84494d9a4065bbd3aedff6",
+        "status": "completed",
+        "started_at": "2026-12-05T03:45:43Z",
+        "finished_at": "2026-12-05T03:46:32Z"
+      },
+      {
+        "run_id": "2976f363b1ed4708b3cbcc6ae52ed3cc",
+        "status": "failed",
+        "started_at": "2026-12-05T03:42:13Z",
+        "finished_at": "2026-12-05T03:43:04Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:42:13Z",
+    "result_time": "2026-12-05T03:53:56Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/cheereio/v1.3.1/smoke"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cheereio/v1.3.1/advanced_cheereio_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/cheereio/v1.3.1/benchmark",
+    "task": "advanced_model_checks",
+    "name": "advanced_cheereio_benchmark",
+    "model": "cheereio",
+    "version": "v1.3.1",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "CHEEREIO · 数值基准",
+    "description": "LETKF 与发布包的离线同化回归",
+    "compset": "",
+    "res": "",
+    "group": "CHEEREIO",
+    "role": "benchmark",
+    "category": "benchmark",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T03:55:28Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "6890eec25e454938bd6543633404917e",
+        "status": "completed",
+        "started_at": "2026-12-05T03:54:18Z",
+        "finished_at": "2026-12-05T03:55:28Z"
+      },
+      {
+        "run_id": "d95302434e6b45e0bb7a276e96b2dae7",
+        "status": "completed",
+        "started_at": "2026-12-05T03:46:03Z",
+        "finished_at": "2026-12-05T03:46:46Z"
+      },
+      {
+        "run_id": "491f2defa58f4be9b464853c60fa683f",
+        "status": "failed",
+        "started_at": "2026-12-05T03:42:33Z",
+        "finished_at": "2026-12-05T03:43:04Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:42:33Z",
+    "result_time": "2026-12-05T03:55:28Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/cheereio/v1.3.1/benchmark"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cheereio/v1.3.1/advanced_cheereio_benchmark"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/wrfcamx/CAMx_v6.20/smoke",
+    "task": "advanced_model_checks",
+    "name": "advanced_wrfcamx_smoke",
+    "model": "wrfcamx",
+    "version": "CAMx_v6.20",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "WRF–CAMx · 短测",
+    "description": "京津冀 C01 单日 CAMx 化学重放，使用存档的 WRF 转换气象",
+    "compset": "",
+    "res": "",
+    "group": "WRF–CAMx",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2014-05-01T00:00:00Z",
+      "end": "2014-05-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 1.3468457395734137,
+      "source": "run_record"
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T03:55:53Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "ed6e2c9ff5794f66b81fa7a68d2cf992",
+        "status": "completed",
+        "started_at": "2026-12-05T03:52:57Z",
+        "finished_at": "2026-12-05T03:55:53Z"
+      },
+      {
+        "run_id": "bce4b1d4682148b39829cabaa9c6994c",
+        "status": "completed",
+        "started_at": "2026-12-05T03:42:13Z",
+        "finished_at": "2026-12-05T03:44:53Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:42:13Z",
+    "result_time": "2026-12-05T03:55:53Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/wrfcamx/CAMx_v6.20/smoke"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrfcamx/CAMx_v6.20/advanced_wrfcamx_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/wrfcamx/CAMx_v6.20/benchmark",
+    "task": "advanced_model_checks",
+    "name": "advanced_wrfcamx_benchmark",
+    "model": "wrfcamx",
+    "version": "CAMx_v6.20",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "WRF–CAMx · 数值基准",
+    "description": "京津冀 C01 单日 CAMx 化学重放，使用存档的 WRF 转换气象",
+    "compset": "",
+    "res": "",
+    "group": "WRF–CAMx",
+    "role": "benchmark",
+    "category": "benchmark",
+    "period": {
+      "start": "2014-05-01T00:00:00Z",
+      "end": "2014-05-02T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 1.0868662510486349,
+      "source": "run_record"
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T03:59:52Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "ad049a3de5384c3f96ce8c6105ad2690",
+        "status": "completed",
+        "started_at": "2026-12-05T03:56:14Z",
+        "finished_at": "2026-12-05T03:59:52Z"
+      },
+      {
+        "run_id": "5ab83c95b7bf4db49503055e9af429f4",
+        "status": "completed",
+        "started_at": "2026-12-05T03:42:33Z",
+        "finished_at": "2026-12-05T03:46:00Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:42:33Z",
+    "result_time": "2026-12-05T03:59:52Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/wrfcamx/CAMx_v6.20/benchmark"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrfcamx/CAMx_v6.20/advanced_wrfcamx_benchmark"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/wrfcmaq/CMAQv6.0/smoke",
+    "task": "advanced_model_checks",
+    "name": "advanced_wrfcmaq_smoke",
+    "model": "wrfcmaq",
+    "version": "CMAQv6.0",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "WRF–CMAQ · 短测",
+    "description": "2018 12NE3 双向耦合，一小时终点检查",
+    "compset": "",
+    "res": "",
+    "group": "WRF–CMAQ",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2018-07-01T00:00:00Z",
+      "end": "2018-07-01T01:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "4075eb5f80ca4cf98a333cfc14df936e",
+        "status": "running",
+        "started_at": "2026-12-05T04:04:05Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "32d71b95338a4577ae3f1b76ff1f207b",
+        "status": "failed",
+        "started_at": "2026-12-05T04:02:33Z",
+        "finished_at": "2026-12-05T04:03:00Z"
+      },
+      {
+        "run_id": "f12d3f602551496eaf140254e37592cd",
+        "status": "failed",
+        "started_at": "2026-12-05T04:00:41Z",
+        "finished_at": "2026-12-05T04:01:29Z"
+      },
+      {
+        "run_id": "500a25bb583840f2ad8786eeebcd1949",
+        "status": "failed",
+        "started_at": "2026-12-05T03:48:29Z",
+        "finished_at": "2026-12-05T03:57:30Z"
+      },
+      {
+        "run_id": "7c2c72394aeb43c2afafb21551905160",
+        "status": "failed",
+        "started_at": "2026-12-05T03:42:53Z",
+        "finished_at": "2026-12-05T03:43:07Z"
+      }
+    ],
+    "created_at": "2026-12-05T03:42:52Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/wrfcmaq/CMAQv6.0/smoke"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfcmaq/CMAQv6.0"
+      ],
+      "cases": [
+        "EarthModelHub/cases/wrfcmaq/CMAQv6.0/advanced_wrfcmaq_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@advanced_model_checks/wrfcmaq/CMAQv6.0/benchmark",
+    "task": "advanced_model_checks",
+    "name": "advanced_wrfcmaq_benchmark",
+    "model": "wrfcmaq",
+    "version": "CMAQv6.0",
+    "task_title": "五个模型的短测与数值基准",
+    "task_about": "",
+    "title": "WRF–CMAQ · 数值基准",
+    "description": "2018 12NE3 双向耦合，一小时终点检查",
+    "compset": "",
+    "res": "",
+    "group": "WRF–CMAQ",
+    "role": "benchmark",
+    "category": "benchmark",
+    "period": {
+      "start": "2018-07-01T00:00:00Z",
+      "end": "2018-07-01T01:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "32f418fb8f7048d98c848538427b603f",
+        "status": "running",
+        "started_at": "2026-12-05T04:05:16Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "1a4654693b79470bb913aa67c2e682d2",
+        "status": "failed",
+        "started_at": "2026-12-05T04:03:25Z",
+        "finished_at": "2026-12-05T04:03:50Z"
+      }
+    ],
+    "created_at": "2026-12-05T04:03:24Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @advanced_model_checks/wrfcmaq/CMAQv6.0/benchmark"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/wrfcmaq/CMAQv6.0"
+      ],
+      "cases": [
+        "EarthModelHub/cases/wrfcmaq/CMAQv6.0/advanced_wrfcmaq_benchmark"
+      ]
+    }
+  },
+  {
     "id": "@bth_ozone_camx/wrfcamx/CAMx_v6.20/C01_Y2014_GC",
     "task": "bth_ozone_camx",
     "name": "C01_Y2014_GC",
@@ -6844,10 +7440,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.500209400960962,
-    "estimated_finish_at": "2026-12-05T10:57:31Z",
-    "model_date": "0003-06-20",
-    "model_date_observed_at": "2026-12-05T03:30:39Z",
+    "live_speed_sypd": 27.383851158821827,
+    "estimated_finish_at": "2026-12-05T10:59:24Z",
+    "model_date": "0004-02-26",
+    "model_date_observed_at": "2026-12-05T04:06:47Z",
     "run_notices": [
       {
         "run_id": "legacy-d44c5497512de72f460f00b2505a6868",
@@ -6910,10 +7506,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.60763209393346,
-    "estimated_finish_at": "2026-12-05T10:55:34Z",
-    "model_date": "0003-06-21",
-    "model_date_observed_at": "2026-12-05T03:30:35Z",
+    "live_speed_sypd": 27.414345425145683,
+    "estimated_finish_at": "2026-12-05T10:58:40Z",
+    "model_date": "0004-02-28",
+    "model_date_observed_at": "2026-12-05T04:06:48Z",
     "run_notices": [
       {
         "run_id": "legacy-1ba17a532a0dd37252a604e92a7ed6ee",
@@ -6976,10 +7572,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.368629451674067,
-    "estimated_finish_at": "2026-12-05T11:00:14Z",
-    "model_date": "0003-06-16",
-    "model_date_observed_at": "2026-12-05T03:30:38Z",
+    "live_speed_sypd": 27.04906766848399,
+    "estimated_finish_at": "2026-12-05T11:05:29Z",
+    "model_date": "0004-02-20",
+    "model_date_observed_at": "2026-12-05T04:06:53Z",
     "run_notices": [
       {
         "run_id": "legacy-c3c1886ad05b032b07c9c105aef2454b",
@@ -31479,10 +32075,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.07671232876712,
-    "estimated_finish_at": "2026-12-07T18:29:47Z",
-    "model_date": "0824-05-05",
-    "model_date_observed_at": "2026-12-05T03:30:56Z",
+    "live_speed_sypd": 53.31951788135981,
+    "estimated_finish_at": "2026-12-07T17:02:08Z",
+    "model_date": "0825-09-02",
+    "model_date_observed_at": "2026-12-05T04:07:15Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -32576,10 +33172,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.284172250554576,
-    "estimated_finish_at": "2026-12-09T12:21:49Z",
-    "model_date": "0176-04-11",
-    "model_date_observed_at": "2026-12-05T03:30:56Z",
+    "live_speed_sypd": 42.63190356895383,
+    "estimated_finish_at": "2026-12-09T11:30:40Z",
+    "model_date": "0177-05-07",
+    "model_date_observed_at": "2026-12-05T04:07:16Z",
     "run_notices": [
       {
         "run_id": "legacy-0a6b205f5c636f37f694fc5e77d65103",
@@ -32942,8 +33538,24 @@
       "sypd": 57.98035110323724,
       "source": "comparable_cases"
     },
-    "failed": true,
+    "running": true,
+    "live_speed_sypd": 50.3643252696007,
+    "estimated_finish_at": "2026-12-11T12:11:28Z",
+    "model_date": "0041-11-18",
+    "model_date_observed_at": "2026-12-05T04:07:17Z",
     "run_notices": [
+      {
+        "run_id": "legacy-0c1df464d8fcb3834965b5b8074c1af9",
+        "status": "running",
+        "started_at": "2026-12-05T03:41:32Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "1aca5ee3f73144c29c9800f86d4c7c73",
+        "status": "running",
+        "started_at": "2026-12-05T03:41:17Z",
+        "finished_at": ""
+      },
       {
         "run_id": "legacy-c0bcb2dcbc420ff5ce6cb66cc22315c2",
         "status": "failed",
@@ -33205,10 +33817,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 11.611307096715075,
-    "estimated_finish_at": "2027-01-03T22:36:37Z",
-    "model_date": "0015-01-13",
-    "model_date_observed_at": "2026-12-05T03:30:48Z",
+    "live_speed_sypd": 11.682941632925884,
+    "estimated_finish_at": "2027-01-03T18:13:40Z",
+    "model_date": "0015-04-30",
+    "model_date_observed_at": "2026-12-05T04:07:04Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -73438,6 +74050,9 @@
     "result_paths": {
       "case_configs": [
         "EarthModelHub/config/model/cesm/experiments/cesm3_0_beta06/smoke"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm3_0_beta06"
       ]
     }
   },

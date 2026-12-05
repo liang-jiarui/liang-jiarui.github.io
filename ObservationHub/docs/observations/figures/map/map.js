@@ -57,9 +57,10 @@
   };
   const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stationZoom = 3;
+  const individualZoom = 6;
   const map = L.map("map", {
     crs: L.CRS.EPSG4326, maxBounds: [[-120, -215], [120, 215]], maxBoundsViscosity: 0.45,
-    minZoom: -2, maxZoom: 7, zoomSnap: 0, zoomDelta: 0.75, zoomControl: false,
+    minZoom: -2, maxZoom: 10, zoomSnap: 0, zoomDelta: 0.75, zoomControl: false,
     scrollWheelZoom: false,
     doubleClickZoom: true, touchZoom: true, bounceAtZoomLimits: false,
     inertia: motion, inertiaDeceleration: 2800, inertiaMaxSpeed: 1800, easeLinearity: 0.22, zoomAnimation: motion,
@@ -101,6 +102,7 @@
     const delta = L.DomEvent.getWheelDelta(event);
     if (!delta) return;
     event.preventDefault();
+    if (studyArea.isDrawing()) return;
     wheelPixels += delta;
     wheelPoint = map.mouseEventToContainerPoint(event);
     scheduleWheelZoom();
@@ -134,59 +136,132 @@
     const label = node("label");
     const control = node("input");
     control.type = "checkbox";
+    control.value = layer.id;
     control.checked = linkedLayers ? linkedLayers.has(layer.id) : layer.visible;
     layerOptions.set(layer.id, control);
     label.append(control, document.createTextNode(layer.label));
-    byId("layer-options").append(label);
+    const row = node("div", null, "layer-choice");
+    row.append(label);
+    if (layer.source) {
+      const credit = node("a", layer.source, "layer-credit");
+      credit.href = layer.source_url;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      row.append(credit);
+    }
+    if (layer.min_zoom !== undefined) row.append(node("small", "Shown when zoomed in on China.", "layer-credit"));
+    byId("layer-options").append(row);
 
-    const overview = L.imageOverlay(layer.overview, layer.bounds, {pane: layer.id, alt: ""});
+    const overview = layer.overview ? L.imageOverlay(layer.overview, layer.bounds, {pane: layer.id, alt: ""}) : null;
+    const extent = L.latLngBounds(layer.bounds);
     let detailRequest;
     let renderer;
     let overlay;
-    const detailZoom = 4;
+    let labels;
+    let legend;
+    let visibleFeatures = [];
+    let revision = 0;
+    const partRequests = new Map();
+    const detailZoom = layer.min_zoom ?? (overview ? 4 : map.getMinZoom());
+    const needsDetail = () => control.checked && map.getZoom() >= detailZoom && map.getBounds().intersects(extent);
 
     function removeDetail() {
       overlay?.remove();
+      labels?.remove();
       renderer?.remove();
-      if (overview.getElement()) overview.getElement().hidden = false;
+      if (overview?.getElement()) overview.getElement().hidden = false;
+    }
+
+    function addRegionNames(features) {
+      const items = features.filter(feature => feature.properties.anchor);
+      if (!items.length) return;
+      const labelPane = map.createPane(`${layer.id}-labels`);
+      labelPane.style.zIndex = "640";
+      labelPane.style.pointerEvents = "none";
+      labels = L.layerGroup();
+      legend = node("details", null, "layer-legend");
+      legend.append(node("summary", "Region names"));
+      const list = node("ul");
+      for (const {properties: {anchor, code, name, color}} of items) {
+        const icon = L.divIcon({html: node("span", code), className: "map-region-label", iconSize: [42, 18]});
+        L.marker(anchor, {pane: `${layer.id}-labels`, icon, interactive: false, keyboard: false}).addTo(labels);
+        const item = node("li", `${code} · ${name}`);
+        item.style.setProperty("--region-color", color);
+        list.append(item);
+      }
+      legend.append(list);
+      row.append(legend);
     }
 
     async function update() {
+      const request = ++revision;
       try {
         if (!control.checked) {
+          layerErrors.delete(layer.label);
           removeDetail();
-          overview.remove();
+          overview?.remove();
+          if (legend) legend.hidden = true;
           return;
         }
-        overview.addTo(map);
-        if (map.getZoom() < detailZoom) {
+        overview?.addTo(map);
+        if (!needsDetail()) {
           removeDetail();
           return;
         }
         detailRequest ||= fetchJSON(layer.url);
         const data = await detailRequest;
-        if (!control.checked || map.getZoom() < detailZoom) return;
-        renderer ||= L.canvas({pane: layer.id, padding: 0.16});
-        overlay ||= L.geoJSON(data, {
-          pane: layer.id,
-          interactive: false,
-          renderer,
-          style: feature => ({...layer.style, dashArray: feature.properties.boundary_type === "争议" ? "4 4" : null}),
-        });
+        if (request !== revision || !needsDetail()) return;
+        let visible;
+        if (data.parts) {
+          const view = map.getBounds().pad(0.25);
+          const intersects = ({bbox: [west, south, east, north]}) =>
+            west <= view.getEast() && east >= view.getWest() && south <= view.getNorth() && north >= view.getSouth();
+          const provinces = await Promise.all(data.parts.filter(intersects).map(part => {
+            if (!partRequests.has(part.url)) {
+              partRequests.set(part.url, fetchJSON(part.url).catch(error => {
+                partRequests.delete(part.url);
+                throw error;
+              }));
+            }
+            return partRequests.get(part.url);
+          }));
+          if (request !== revision || !needsDetail()) return;
+          visible = provinces.flatMap(province => province.features.filter(intersects));
+        }
+        if (!overlay) {
+          renderer = L.canvas({pane: layer.id, padding: 0.16});
+          overlay = L.geoJSON(visible ? undefined : data, {
+            pane: layer.id,
+            interactive: false,
+            renderer,
+            style: ({properties}) => ({...layer.style, fillColor: properties.color || layer.style.fillColor,
+              dashArray: properties.boundary_type === "争议" ? "4 4" : null}),
+          });
+          if (data.features) addRegionNames(data.features);
+        }
+        if (visible && (visible.length !== visibleFeatures.length
+            || visible.some((feature, i) => feature !== visibleFeatures[i]))) {
+          overlay.clearLayers().addData(visible);
+          visibleFeatures = visible;
+        }
         renderer.addTo(map);
         overlay.addTo(map);
-        overview.getElement().hidden = true;
+        if (labels) {
+          labels.addTo(map);
+          legend.hidden = false;
+        }
+        if (overview?.getElement()) overview.getElement().hidden = true;
         layerErrors.delete(layer.label);
       } catch (error) {
         detailRequest = undefined;
-        layerErrors.add(layer.label);
+        if (request === revision && control.checked) layerErrors.add(layer.label);
       } finally {
         byId("layer-status").textContent = layerErrors.size ? `Detail unavailable: ${[...layerErrors].join(", ")}` : "";
       }
     }
 
     control.addEventListener("change", update);
-    map.on("zoomend", update);
+    map.on("moveend", update);
     update();
   });
 
@@ -269,7 +344,7 @@
   async function loadNetwork(network) {
     network.data = await loadIndex(network);
     network.group = network.url ? L.markerClusterGroup({
-      maxClusterRadius: 42, showCoverageOnHover: false, animate: false,
+      maxClusterRadius: 42, disableClusteringAtZoom: individualZoom, showCoverageOnHover: false, animate: false,
       iconCreateFunction: cluster => clusterIcon(cluster, network),
     }) : L.layerGroup();
     for (const [code, station] of Object.entries(network.data.stations)) {
@@ -279,13 +354,43 @@
       marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
       marker.on("add", () => markSelected(network, code));
       marker.on("click", event => {
-        if (!studyArea.pick(event.latlng) && !mapTools.measurePoint(event.latlng)) selectStation(network, code);
+        if (studyArea.isDrawing() || mapTools.measurePoint(event.latlng)) return;
+        selectNearbyStation(network, code, event.latlng);
       });
       network.markers.set(code, marker);
     }
     if (network.url) network.group.addLayers([...network.markers.values()]);
     else for (const marker of network.markers.values()) network.group.addLayer(marker);
   }
+
+  function selectNearbyStation(network, code, location) {
+    if (map.getZoom() >= individualZoom) {
+      const point = map.latLngToContainerPoint(location);
+      const list = node("div", null, "nearby-stations");
+      for (const layer of registry.values()) {
+        if (!layer.visible) continue;
+        for (const [candidate, marker] of layer.markers) {
+          if (!marker.getElement() || point.distanceTo(map.latLngToContainerPoint(marker.getLatLng())) > 13) continue;
+          const button = node("button", `${marker.options.title} · ${layer.label}`);
+          button.type = "button";
+          button.addEventListener("click", () => {
+            map.closePopup();
+            selectStation(layer, candidate);
+          });
+          list.append(button);
+        }
+      }
+      if (list.childElementCount > 1) {
+        list.prepend(node("strong", "Nearby stations"));
+        markerPopup.setLatLng(location).setContent(list).openOn(map);
+        list.querySelector("button").focus({preventScroll: true});
+        return;
+      }
+    }
+    selectStation(network, code);
+  }
+
+  const markerPopup = L.popup({maxWidth: 280});
 
   const networkStatus = byId("network-status");
   const networkSwitch = byId("network-switch");
@@ -477,7 +582,7 @@
   function focusStation(network, code, reveal = false) {
     const marker = network.markers.get(code);
     if (!marker) return;
-    const zoom = network.url ? (reveal ? map.getMaxZoom() : 5) : stationZoom;
+    const zoom = network.url ? (reveal ? map.getMaxZoom() : individualZoom) : stationZoom;
     const point = map.project(marker.getLatLng(), zoom);
     const center = map.unproject(point.add([0, map.getSize().y * 0.18]), zoom);
     map.setView(center, zoom, {animate: false});

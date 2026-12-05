@@ -8,6 +8,9 @@
     const strip = byId("area-strip");
     const badge = byId("area-badge");
     const status = byId("area-status");
+    const container = map.getContainer();
+    const surface = L.DomUtil.create("div", "area-draw-surface", container);
+    surface.hidden = true;
     const pane = map.createPane("study-area");
     pane.style.zIndex = "380";
     pane.style.pointerEvents = "none";
@@ -19,9 +22,9 @@
     ];
     let active;
     let drawing;
-    let corner;
-    let crosshair;
-    let doubleClickZoom;
+    let drag;
+    let preview;
+    let suspended = [];
 
     function coordinates(bounds) {
       return [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()];
@@ -72,55 +75,99 @@
     }
 
     function stop() {
-      if (strip.hidden) return;
+      if (!drawing) return;
       strip.hidden = true;
+      surface.hidden = true;
       drawing.draw.setAttribute("aria-expanded", "false");
       drawing = undefined;
-      map.getContainer().classList.remove("selecting-area");
-      crosshair?.remove();
-      crosshair = undefined;
-      corner = undefined;
-      if (doubleClickZoom) map.doubleClickZoom.enable();
+      clearDrag();
+      for (const interaction of suspended) interaction.enable();
+      suspended = [];
     }
 
     function start(slot) {
       stop();
       map.fire("studyareastart");
+      map.stop();
       tools.open = false;
       strip.hidden = false;
+      surface.hidden = false;
       drawing = slot;
       slot.draw.setAttribute("aria-expanded", "true");
-      map.getContainer().classList.add("selecting-area");
-      status.textContent = `Area ${slot.id} · Choose the first corner.`;
-      doubleClickZoom = map.doubleClickZoom.enabled();
-      map.doubleClickZoom.disable();
-      map.getContainer().focus({preventScroll: true});
+      instruction();
+      suspended = [map.dragging, map.boxZoom, map.doubleClickZoom, map.touchZoom].filter(handler => handler?.enabled());
+      for (const interaction of suspended) interaction.disable();
+      container.focus({preventScroll: true});
     }
 
-    function pick(point) {
-      if (strip.hidden) return false;
-      if (Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180) {
-        status.textContent = "Choose a corner within the world map.";
-        return true;
-      }
-      if (!corner) {
-        corner = point;
-        crosshair = L.circleMarker(point, {pane: "study-area", interactive: false, color: drawing.color,
-          radius: 5, weight: 2, fillColor: "#fff", fillOpacity: 1}).addTo(map);
-        status.textContent = `Area ${drawing.id} · Choose the opposite corner.`;
-      } else {
-        const bounds = readBounds(coordinates(L.latLngBounds(corner, point)));
-        if (!bounds) {
-          status.textContent = "Choose a corner with a different latitude and longitude.";
-          return true;
-        }
-        const slot = drawing;
-        stop();
-        update(slot, bounds);
-        map.getContainer().focus({preventScroll: true});
-      }
-      return true;
+    function instruction() {
+      status.textContent = `Area ${drawing.id} · Drag on the map to draw a rectangle.`;
     }
+
+    function clearDrag() {
+      const pointerId = drag?.id;
+      drag = undefined;
+      if (pointerId !== undefined && surface.hasPointerCapture(pointerId)) surface.releasePointerCapture(pointerId);
+      preview?.remove();
+      preview = undefined;
+    }
+
+    function position(point) {
+      const size = map.getSize();
+      const {lat, lng} = map.containerPointToLatLng([
+        Math.max(0, Math.min(size.x, point.x)), Math.max(0, Math.min(size.y, point.y)),
+      ]);
+      return L.latLng(Math.max(-90, Math.min(90, lat)), Math.max(-180, Math.min(180, lng)));
+    }
+
+    function dragBounds(event) {
+      const next = map.mouseEventToContainerPoint(event);
+      if (Math.abs(next.x - drag.point.x) < 5 || Math.abs(next.y - drag.point.y) < 5) return;
+      return readBounds(coordinates(L.latLngBounds(position(drag.point), position(next))));
+    }
+
+    surface.addEventListener("pointerdown", event => {
+      if (drag || !event.isPrimary || event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      drag = {id: event.pointerId, point: map.mouseEventToContainerPoint(event)};
+      surface.setPointerCapture(event.pointerId);
+      status.textContent = `Area ${drawing.id} · Release to fix the selection.`;
+    });
+    surface.addEventListener("pointermove", event => {
+      if (drag?.id !== event.pointerId) return;
+      const bounds = dragBounds(event);
+      if (!bounds) {
+        preview?.remove();
+        return;
+      }
+      preview ||= L.rectangle(bounds, {pane: "study-area", interactive: false, color: drawing.color,
+        fillOpacity: 0.15, weight: 1.8});
+      preview.setBounds(bounds).addTo(map);
+    });
+    surface.addEventListener("pointerup", event => {
+      if (drag?.id !== event.pointerId) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const bounds = dragBounds(event);
+      if (!bounds) {
+        clearDrag();
+        instruction();
+        return;
+      }
+      const slot = drawing;
+      stop();
+      update(slot, bounds);
+      container.focus({preventScroll: true});
+    });
+    for (const name of ["pointercancel", "lostpointercapture"]) {
+      surface.addEventListener(name, event => {
+        if (drag?.id !== event.pointerId) return;
+        clearDrag();
+        instruction();
+      });
+    }
+    L.DomEvent.disableClickPropagation(surface);
 
     function lock(slot) {
       stop();
@@ -166,12 +213,10 @@
       tools.open = false;
       map.getContainer().focus({preventScroll: true});
     });
-    byId("area-center").addEventListener("click", () => pick(map.getCenter()));
     byId("cancel-area").addEventListener("click", () => {
       stop();
       summary.focus({preventScroll: true});
     });
-    map.on("click", event => pick(event.latlng));
     map.on("measurestart", stop);
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.defaultPrevented || strip.hidden || tools.open ||
@@ -195,7 +240,7 @@
         return bounds ? coordinates(bounds).map(value => value.toFixed(5)).join(",") : "";
       },
       fit: fitBoth,
-      pick,
+      isDrawing: () => Boolean(drawing),
     };
   };
 })();

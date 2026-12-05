@@ -12,6 +12,9 @@
   const status = byId("series-status");
   const source = byId("record-source");
   const chart = byId("chart");
+  const compareToggle = byId("compare-toggle");
+  const compareInfo = byId("compare-info");
+  const exportCsv = byId("export-csv");
   const number = new Intl.NumberFormat("en");
   const isMapped = site => Number.isFinite(site.lat) && Number.isFinite(site.lon);
   const variableLabel = ({name, code}) => name.toLowerCase() === code.toLowerCase() ? name : `${name} (${code})`;
@@ -21,7 +24,11 @@
   let selectedVariable = params.get("variable");
   let stationRequest = 0;
   let stationRows = [];
+  let stationCitations = [];
   let matchingRows = [];
+  let reference;
+  let referenceRevision = 0;
+  let visibleTraces = [];
 
   function node(tag, label, className) {
     const element = document.createElement(tag);
@@ -160,13 +167,14 @@
   const markerIcon = L.divIcon({className: "station-marker", iconSize: [28, 28]});
   const registry = new Map();
   function markSelected(network, code) {
-    const active = selectedStation?.code === code && selectedStation.network === network;
+    const active = sameStation(selectedStation, {network, code});
     const marker = network.markers.get(code);
     marker?.setZIndexOffset(active ? 1000 : 0);
     const icon = marker?.getElement();
     if (icon) {
       icon.style.setProperty("--network-color", network.color);
       icon.classList.toggle("selected", active);
+      icon.classList.toggle("reference", sameStation(reference, {network, code}));
       icon.setAttribute("aria-pressed", String(active));
     }
   }
@@ -181,8 +189,17 @@
     return L.divIcon({html: badge, className: "", iconSize: [size, size]});
   }
 
+  async function loadIndex(network) {
+    if (!network.url) return {stations, variables};
+    network.indexRequest ||= fetchJSON(network.url).catch(error => {
+      network.indexRequest = undefined;
+      throw error;
+    });
+    return network.indexRequest;
+  }
+
   async function loadNetwork(network) {
-    network.data = network.url ? await fetchJSON(network.url) : {stations, variables};
+    network.data = await loadIndex(network);
     network.group = network.url ? L.markerClusterGroup({
       maxClusterRadius: 42, showCoverageOnHover: false, animate: false,
       iconCreateFunction: cluster => clusterIcon(cluster, network),
@@ -238,6 +255,116 @@
     registry.set(network.id, network);
   }
 
+  const finder = byId("station-finder");
+  const finderForm = byId("station-search");
+  const queryInput = byId("station-query");
+  const finderResults = byId("finder-results");
+  const finderStatus = byId("finder-status");
+  const finderSummary = finder.querySelector("summary");
+  const layerPicker = document.querySelector(".layer-picker");
+  let finderRevision = 0;
+  const searchable = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+  function focusStation(network, code, reveal = false) {
+    const marker = network.markers.get(code);
+    if (!marker) return;
+    const zoom = network.url ? (reveal ? map.getMaxZoom() : 5) : stationZoom;
+    const point = map.project(marker.getLatLng(), zoom);
+    const center = map.unproject(point.add([0, map.getSize().y * 0.18]), zoom);
+    map.setView(center, zoom, {animate: false});
+    if (reveal && network.url) {
+      const parent = network.group.getVisibleParent(marker);
+      if (parent && parent !== marker) parent.spiderfy();
+    }
+  }
+
+  async function searchStations() {
+    const revision = ++finderRevision;
+    const query = searchable(queryInput.value.trim());
+    finderResults.replaceChildren();
+    finderStatus.textContent = "";
+    if (!query) return;
+    const tokens = query.split(/\s+/);
+    const candidates = [...registry.values()];
+    finderStatus.textContent = "Searching station indexes…";
+    const results = await Promise.allSettled(candidates.map(loadIndex));
+    if (revision !== finderRevision || !finder.open) return;
+
+    const matches = [];
+    results.forEach((result, index) => {
+      if (result.status !== "fulfilled") return;
+      const network = candidates[index];
+      for (const [code, site] of Object.entries(result.value.stations)) {
+        const id = searchable(code);
+        const name = searchable(site.name);
+        const location = searchable(site.country || "");
+        if (!tokens.every(token => `${id} ${name} ${location}`.includes(token))) continue;
+        const rank = id === query ? 0 : id.startsWith(query) ? 1 : name.startsWith(query) ? 2 : 3;
+        matches.push({network, code, site, rank});
+      }
+    });
+    matches.sort((a, b) => a.rank - b.rank || a.code.localeCompare(b.code, "en", {numeric: true}));
+    const partial = results.some(result => result.status === "rejected");
+    finderStatus.textContent = matches.length
+      ? [matches.length > 12 ? `Showing 12 of ${number.format(matches.length)} matches` : "", partial ? "Some station indexes are unavailable." : ""].filter(Boolean).join(" · ")
+      : partial ? "No matches in the available indexes." : "No matching stations.";
+    finderResults.replaceChildren(...matches.slice(0, 12).map(({network, code, site}) => {
+      const item = node("li");
+      const button = node("button");
+      button.type = "button";
+      button.append(node("strong", site.name === code ? code : `${code} · ${site.name}`),
+                    node("small", [network.label, site.country].filter(Boolean).join(" · ")));
+      button.addEventListener("click", async () => {
+        finder.open = false;
+        finderSummary.focus({preventScroll: true});
+        await setNetworkVisible(network, true);
+        if (network.visible) {
+          selectStation(network, code);
+          focusStation(network, code, true);
+        }
+      });
+      item.append(button);
+      return item;
+    }));
+  }
+
+  finder.addEventListener("toggle", () => {
+    if (!finder.open) {
+      finderRevision += 1;
+      return;
+    }
+    layerPicker.open = false;
+    queryInput.focus({preventScroll: true});
+    searchStations();
+  });
+  layerPicker.addEventListener("toggle", () => { if (layerPicker.open) finder.open = false; });
+  queryInput.addEventListener("input", searchStations);
+
+  async function chooseFirst(event) {
+    event.preventDefault();
+    if (!finderResults.firstElementChild && queryInput.value.trim()) await searchStations();
+    if (finder.open) finderResults.querySelector("button")?.click();
+  }
+
+  finderForm.addEventListener("submit", chooseFirst);
+  queryInput.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Enter") chooseFirst(event);
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      finderResults.querySelector("button")?.focus();
+    }
+  });
+  finder.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    finder.open = false;
+    finderSummary.focus({preventScroll: true});
+  });
+  document.addEventListener("pointerdown", event => {
+    if (finder.open && !finder.contains(event.target)) finder.open = false;
+  });
+
   function toggleChart(open) {
     seriesBody.hidden = !open;
     toggleSeries.setAttribute("aria-expanded", String(open));
@@ -260,20 +387,100 @@
     return label;
   }
 
+  function sameStation(left, right) {
+    return Boolean(left && right && left.network === right.network && left.code === right.code);
+  }
+
+  function stationKey({network, code}) {
+    return network.id === "noaa" ? code : `${network.id}:${code}`;
+  }
+
+  function linkedStation(key) {
+    const [id, code] = key.includes(":") ? key.split(":", 2) : ["noaa", key];
+    return {network: registry.get(id), code};
+  }
+
   function saveSelection() {
-    if (location.protocol === "file:") return;
+    if (location.protocol === "file:" || !selectedStation) return;
     const url = new URL(location.href);
-    const {network, code} = selectedStation;
-    url.searchParams.set("station", network.id === "noaa" ? code : `${network.id}:${code}`);
+    url.searchParams.set("station", stationKey(selectedStation));
     if (selectedVariable) url.searchParams.set("variable", selectedVariable);
     else url.searchParams.delete("variable");
+    if (reference) url.searchParams.set("compare", stationKey(reference));
+    else url.searchParams.delete("compare");
     history.replaceState(null, "", url);
+  }
+
+  async function stationRecord(network, code, index = network.data) {
+    const url = index.stations[code].url;
+    if (!requests.has(url)) requests.set(url, fetchJSON(url).catch(error => {
+      requests.delete(url);
+      throw error;
+    }));
+    const data = await requests.get(url);
+    return Array.isArray(data) ? {series: data, citations: []} : data[code];
+  }
+
+  function matchingReference(row) {
+    if (!reference || sameStation(reference, selectedStation) || reference.network !== selectedStation.network) return;
+    const matches = reference.rows.filter(other => other.variable === row.variable &&
+      other.unit === row.unit && other.frequency === row.frequency && other.points.length);
+    return matches.find(other => other.method === row.method && other.network === row.network) || matches[0];
+  }
+
+  function showComparison(row, other, refPoints) {
+    compareToggle.textContent = reference ? "Clear comparison" : "Compare";
+    compareToggle.title = reference ? "Remove the pinned station" : "Pin this station, then choose a second station";
+    compareInfo.hidden = !reference;
+    compareInfo.replaceChildren();
+    if (!reference) return;
+    if (sameStation(reference, selectedStation)) {
+      compareInfo.textContent = `${reference.code} pinned · choose another station`;
+    } else if (!other || !refPoints.length) {
+      compareInfo.textContent = other
+        ? `${reference.code} has no values in this period.`
+        : `${reference.code} has no matching variable, unit and frequency in this station layer.`;
+    } else {
+      const current = node("span", selectedStation.code, "comparison-key");
+      const pinned = node("span", reference.code, "comparison-key reference");
+      current.title = `${row.network} · ${row.method}`;
+      pinned.title = `${other.network} · ${other.method}`;
+      compareInfo.append(current, pinned);
+      if (row.method !== other.method) compareInfo.append(node("span", "Different measurement methods"));
+    }
+  }
+
+  function exportTraces() {
+    const headers = ["station_id", "station_name", "network", "variable", "date", "value", "unit", "frequency",
+                     "method", "source_url", "credit", "citations"];
+    const rows = visibleTraces.flatMap(({station, row, points, citations}) => points.map((point, index) =>
+      [stationKey(station), station.network.data.stations[station.code].name, row.network, row.variable,
+       point.date, point.value, row.unit, row.frequency,
+       row.method, row.source, row.file, index === 0 ? citations.join(" | ") : ""]));
+    const cell = value => {
+      const text = String(value ?? "");
+      const safe = typeof value === "string" && /^[=+\-@\t\r\n]/.test(text) ? "'" + text : text;
+      return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+    };
+    const csv = [headers, ...rows].map(values => values.map(cell).join(",")).join("\r\n") + "\r\n";
+    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], {type: "text/csv;charset=utf-8"}));
+    const link = node("a");
+    link.href = url;
+    link.download = `obshub-${stationKey(selectedStation)}-${selectedVariable}.csv`.replace(/[^\w.-]/g, "-");
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
   }
 
   function renderChart() {
     window.renderObservationCharts(chart, null);
+    visibleTraces = [];
+    exportCsv.hidden = true;
     const row = matchingRows[Number(recordSelect.value)];
     if (!row) return;
+    compareToggle.hidden = false;
     const {network, code} = selectedStation;
     const variable = network.data.variables[selectedVariable];
     const archive = byId("station-archive");
@@ -285,30 +492,53 @@
     byId("record-credit").textContent = source.title;
     source.hidden = false;
     const end = (row.end || "").slice(0, 10);
+    const years = Number(periodSelect.value);
     const cutoff = new Date(end);
-    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - Number(periodSelect.value));
-    const points = row.points.map(([stamp, value]) => ({
+    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - years);
+    const pointsFor = record => record.points.map(([stamp, value]) => ({
       date: typeof stamp === "number" ? new Date(stamp * 1000).toISOString() : stamp,
       value,
-    })).filter(point => !periodSelect.value || new Date(point.date) > cutoff);
+    })).filter(point => !years || (Date.parse(point.date) > cutoff && point.date.slice(0, 10) <= end));
+    const points = pointsFor(row);
+    const other = matchingReference(row);
+    const refPoints = other ? pointsFor(other) : [];
+    showComparison(row, other, refPoints);
     if (!points.length) {
       status.textContent = "No values in this period. The data source has the full record.";
       return;
     }
-    const sampleCount = `${number.format(points.length)} of ${number.format(row.values)} values shown`;
+    visibleTraces.push({station: selectedStation, row, points, citations: stationCitations});
+    if (refPoints.length) {
+      visibleTraces.push({station: reference, row: other, points: refPoints, citations: reference.citations});
+    }
+    exportCsv.hidden = false;
+    exportCsv.title = "Download the displayed time series as CSV";
+    const chartPoints = visibleTraces.flatMap((trace, index) => trace.points.map(point => ({
+      ...point,
+      reference: index === 1,
+      label: `${trace.station.code} · ${trace.row.method}`,
+    })));
+    const sampleCount = visibleTraces.map(trace => {
+      const shown = `${number.format(trace.points.length)} of ${number.format(trace.row.values)} values shown`;
+      return refPoints.length ? `${trace.station.code}: ${shown}` : shown;
+    }).join(" · ");
     status.textContent = "";
-    if (points.every(point => point.date === points[0].date)) {
+    if (chartPoints.every(point => point.date === chartPoints[0].date)) {
       status.textContent = `${variableLabel(variable)} · ${row.frequency} · ${sampleCount}`;
-      chart.append(node("p", `${points[0].date} · ${points.map(point => number.format(point.value)).join(", ")} ${row.unit}`));
+      for (const trace of visibleTraces) {
+        const values = trace.points.map(point => number.format(point.value)).join(", ");
+        chart.append(node("p", `${trace.station.code} · ${trace.points[0].date} · ${values} ${row.unit}`));
+      }
       return;
     }
     window.renderObservationCharts(chart, {
       unit: row.unit,
       raw_title: variableOptions.querySelector(":checked").getAttribute("aria-label"),
-      raw_series: points,
+      raw_series: chartPoints,
+      raw_connect: row.frequency === "Monthly",
       raw_period_label: row.frequency !== "Monthly" ? "Observation time (UTC)" : network.id === "ndep" ? "Month" : "Month (UTC)",
       raw_note: [network.id === "noaa" ? row.frequency : row.method, sampleCount,
-        periodSelect.value ? `Through ${end} UTC` : ""].filter(Boolean).join(" · "),
+        years ? `Through ${end}` : ""].filter(Boolean).join(" · "),
     });
   }
 
@@ -333,6 +563,9 @@
     const previous = selectedStation;
     selectedStation = {network, code};
     stationRows = [];
+    stationCitations = [];
+    matchingRows = [];
+    visibleTraces = [];
     const site = network.data.stations[code];
     const {variables} = network.data;
     if (previous) markSelected(previous.network, previous.code);
@@ -350,16 +583,15 @@
     byId("record-details").open = false;
     byId("data-credit").hidden = true;
     byId("data-credit").open = false;
+    compareToggle.hidden = compareInfo.hidden = exportCsv.hidden = true;
     status.textContent = "Loading station records…";
     source.hidden = true;
     window.renderObservationCharts(chart, null);
     const request = ++stationRequest;
     try {
-      if (!requests.has(site.url)) requests.set(site.url, fetchJSON(site.url));
-      const data = await requests.get(site.url);
+      const {series: rows, citations} = await stationRecord(network, code);
       if (stationRequest !== request) return;
-      const rows = Array.isArray(data) ? data : data[code].series;
-      const citations = Array.isArray(data) ? [] : data[code].citations;
+      stationCitations = citations;
       if (citations.length) {
         byId("citation-list").replaceChildren(...citations.map(citation => node("li", citation)));
         byId("data-credit").hidden = false;
@@ -389,7 +621,6 @@
       const options = variableOptions.getBoundingClientRect();
       variableOptions.scrollTop += Math.max(0, chip.bottom - options.bottom);
     } catch (error) {
-      requests.delete(site.url);
       if (stationRequest !== request) return;
       status.textContent = location.protocol === "file:"
         ? "Open this page through the Gallery web server to load map layers and station records."
@@ -401,10 +632,41 @@
   toggleSeries.addEventListener("click", () => toggleChart(seriesBody.hidden));
   recordSelect.addEventListener("change", renderChart);
   periodSelect.addEventListener("change", renderChart);
+  exportCsv.addEventListener("click", exportTraces);
+
+  function setReference(next) {
+    const previous = reference;
+    reference = next;
+    if (previous) markSelected(previous.network, previous.code);
+    if (reference) markSelected(reference.network, reference.code);
+    saveSelection();
+    if (matchingRows.length) renderChart();
+  }
+
+  compareToggle.addEventListener("click", () => {
+    referenceRevision += 1;
+    setReference(reference ? undefined : {...selectedStation, rows: stationRows, citations: stationCitations});
+  });
+
+  async function restoreReference() {
+    const key = params.get("compare");
+    if (!key) return;
+    const {network, code} = linkedStation(key);
+    const revision = referenceRevision;
+    if (!network) return;
+    try {
+      const index = await loadIndex(network);
+      if (!Object.hasOwn(index.stations, code)) return;
+      const record = await stationRecord(network, code, index);
+      if (referenceRevision === revision) setReference({network, code, rows: record.series, citations: record.citations});
+    } catch (error) {
+      if (referenceRevision === revision) saveSelection();
+    }
+  }
+
   async function openInitialStation() {
-    const link = params.get("station") || "";
-    const [id, linkedCode] = link.includes(":") ? link.split(":") : ["noaa", link];
-    let initial = registry.get(id) || registry.get("noaa");
+    const {network, code: linkedCode} = linkedStation(params.get("station") || "");
+    let initial = network || registry.get("noaa");
     const visible = [...registry.values()].filter(network => network.visible || network === initial);
     await Promise.all(visible.map(network => setNetworkVisible(network, true)));
     if (selectedStation) return;
@@ -412,12 +674,8 @@
     const code = [linkedCode, initial.example || "WLG", Object.keys(initial.data.stations)[0]]
       .find(value => Object.hasOwn(initial.data.stations, value));
     selectStation(initial, code);
-    if (linkedCode === code && initial.markers.has(code)) {
-      const zoom = initial.url ? 5 : stationZoom;
-      const point = map.project(initial.markers.get(code).getLatLng(), zoom);
-      const center = map.unproject(point.add([0, map.getSize().y * 0.18]), zoom);
-      map.setView(center, zoom, {animate: false});
-    }
+    if (linkedCode === code) focusStation(initial, code);
   }
   openInitialStation();
+  restoreReference();
 })();

@@ -3,6 +3,7 @@
 
   const ink = "#385149";
   const accent = "#0f6b54";
+  const referenceAccent = "#a75d28";
   const line = "#d5e0d6";
   const band = "#0f6b5427";
   const palette = [[228, 208, 143], [82, 157, 128], [14, 84, 76]];
@@ -314,20 +315,24 @@
           ctx.closePath();
           ctx.fill();
         }
-        ctx.strokeStyle = accent;
+        const traceGroups = raw
+          ? (variable.raw_connect ? [false, true].flatMap(ref =>
+            segments(rows.filter(row => Boolean(row.reference) === ref), row => Number.isFinite(row.value), axis.maxGap)) : [])
+          : segments(rows, row => Number.isFinite(row.value), axis.maxGap);
         ctx.lineWidth = 2;
-        for (const group of (raw ? [] : segments(rows, row => Number.isFinite(row.value), axis.maxGap))) {
+        for (const group of traceGroups) {
+          ctx.strokeStyle = raw && group[0].reference ? referenceAccent : accent;
           ctx.beginPath();
           ctx.moveTo(x(group[0].time), y(group[0].value));
           for (const row of group.slice(1)) ctx.lineTo(x(row.time), y(row.value));
           ctx.stroke();
         }
-        ctx.fillStyle = accent;
         const marks = rows.filter(row => Number.isFinite(row.value)).map(row => {
           const px = x(row.time);
           const py = y(row.value);
           ctx.beginPath();
           ctx.arc(px, py, 2.75, 0, Math.PI * 2);
+          ctx.fillStyle = raw && row.reference ? referenceAccent : accent;
           ctx.fill();
           return {x: px, y: py, text: [row.date, format(row.value, unit), ...(row.label ? [row.label] : []),
             ...(hasRange(row) ? [`${bandLabel} ${format(row.low)}–${format(row.high, unit)}`] : []),

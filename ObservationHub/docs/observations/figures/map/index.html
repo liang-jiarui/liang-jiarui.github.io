@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore NOAA station locations and view archived observations directly on the map.">
+  <meta name="description" content="Find observation stations, compare time series, and download plotted data.">
   <title>Station map · ObservationHub</title>
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=4709286ad2ac">
+  <link rel="stylesheet" href="map.css?v=82c15eb7b2ce">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=6bfeaf10abdb"></script>
-  <script defer src="map.js?v=002495286a11"></script>
+  <script defer src="../../gallery-analysis.js?v=b0ec3a5af5a1"></script>
+  <script defer src="map.js?v=77e70431062c"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -34,6 +34,15 @@
       <p id="layer-status" role="status"></p>
     </div>
     <div class="map-toolbar">
+      <details class="station-finder" id="station-finder">
+        <summary>Find station</summary>
+        <form class="finder-menu" id="station-search" role="search" aria-label="Find an observation station">
+          <label class="sr" for="station-query">Station name, code, or city</label>
+          <input type="search" id="station-query" placeholder="Name, code, or city" autocomplete="off">
+          <p id="finder-status" role="status"></p>
+          <ul id="finder-results" aria-label="Matching stations"></ul>
+        </form>
+      </details>
       <div class="views" role="group" aria-label="Map extent">
         <button type="button" id="world-view" title="Reset to world view">World</button>
         <button type="button" id="china-view" title="Focus on China">China</button>
@@ -60,6 +69,13 @@
           <legend id="variable-legend">Variables</legend>
           <div id="variable-options"></div>
         </fieldset>
+        <div class="series-actions">
+          <div id="compare-info" role="status" hidden></div>
+          <div class="series-tools">
+            <button type="button" id="compare-toggle" hidden>Compare</button>
+            <button type="button" id="export-csv" hidden>CSV</button>
+          </div>
+        </div>
         <p id="series-status" role="status"></p>
         <div id="chart"></div>
         <div class="record-footer">

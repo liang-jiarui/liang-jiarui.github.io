@@ -138,9 +138,9 @@
     "task_title": "五个模型的短测与数值基准",
     "task_about": "",
     "title": "CTSM · 短测",
-    "description": "CRU-JRA 强迫的陆面与径流一天冷启动积分，采用规定植被季节变化",
-    "compset": "I1850Clm60SpCrujra",
-    "res": "f19_f19_mg17",
+    "description": "GSWP3 强迫的陆面与径流一天冷启动积分，采用规定植被季节变化并关闭过量地冰",
+    "compset": "I1850Clm60Sp",
+    "res": "f19_g17",
     "group": "CTSM",
     "role": "smoke",
     "category": "smoke",
@@ -154,16 +154,28 @@
     "running": true,
     "run_notices": [
       {
-        "run_id": "a451c988318b424886e91376874c0c43",
+        "run_id": "4a9ad289ec214cee969529b62c6acd6d",
         "status": "running",
-        "started_at": "2026-12-05T04:28:28Z",
+        "started_at": "2026-12-05T04:33:56Z",
         "finished_at": ""
       },
       {
+        "run_id": "a43dd43efa2e4b009dbdd72c2148a710",
+        "status": "failed",
+        "started_at": "2026-12-05T04:31:32Z",
+        "finished_at": "2026-12-05T04:32:55Z"
+      },
+      {
+        "run_id": "a451c988318b424886e91376874c0c43",
+        "status": "failed",
+        "started_at": "2026-12-05T04:28:28Z",
+        "finished_at": "2026-12-05T04:29:55Z"
+      },
+      {
         "run_id": "b517d845316849cb9a4fff8f9deef7f1",
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-05T04:17:50Z",
-        "finished_at": ""
+        "finished_at": "2026-12-05T04:28:16Z"
       },
       {
         "run_id": "ddeacd28d8f5450594f171cd9632ee19",
@@ -216,8 +228,8 @@
     "task_about": "",
     "title": "CTSM · 数值基准",
     "description": "两次独立冷启动逐变量比较规定植被季节变化实验的一天陆面与耦合器终点",
-    "compset": "I1850Clm60SpCrujra",
-    "res": "f19_f19_mg17",
+    "compset": "I1850Clm60Sp",
+    "res": "f19_g17",
     "group": "CTSM",
     "role": "benchmark",
     "category": "benchmark",
@@ -231,16 +243,28 @@
     "running": true,
     "run_notices": [
       {
-        "run_id": "3aa28425fd1b49018593604f1ed0bb8a",
+        "run_id": "26bc4892dd6a46648343ee179391101f",
         "status": "running",
-        "started_at": "2026-12-05T04:28:28Z",
+        "started_at": "2026-12-05T04:33:56Z",
         "finished_at": ""
       },
       {
+        "run_id": "2730fd1ea5b6484c8b10a0672333e428",
+        "status": "failed",
+        "started_at": "2026-12-05T04:31:32Z",
+        "finished_at": "2026-12-05T04:32:55Z"
+      },
+      {
+        "run_id": "3aa28425fd1b49018593604f1ed0bb8a",
+        "status": "failed",
+        "started_at": "2026-12-05T04:28:28Z",
+        "finished_at": "2026-12-05T04:29:55Z"
+      },
+      {
         "run_id": "d2b07d348770483680150d974d3eb9a0",
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-05T04:17:50Z",
-        "finished_at": ""
+        "finished_at": "2026-12-05T04:28:16Z"
       },
       {
         "run_id": "251fb7e5167b4751a0f7552c2cfc9e31",
@@ -7492,10 +7516,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.39908980721293,
-    "estimated_finish_at": "2026-12-05T10:59:08Z",
-    "model_date": "0004-07-15",
-    "model_date_observed_at": "2026-12-05T04:26:46Z",
+    "live_speed_sypd": 27.368629451674067,
+    "estimated_finish_at": "2026-12-05T10:59:37Z",
+    "model_date": "0004-09-22",
+    "model_date_observed_at": "2026-12-05T04:36:46Z",
     "run_notices": [
       {
         "run_id": "legacy-d44c5497512de72f460f00b2505a6868",
@@ -7558,10 +7582,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.51550428939309,
-    "estimated_finish_at": "2026-12-05T10:57:04Z",
-    "model_date": "0004-07-18",
-    "model_date_observed_at": "2026-12-05T04:26:47Z",
+    "live_speed_sypd": 27.592234641566517,
+    "estimated_finish_at": "2026-12-05T10:56:01Z",
+    "model_date": "0004-09-26",
+    "model_date_observed_at": "2026-12-05T04:36:50Z",
     "run_notices": [
       {
         "run_id": "legacy-1ba17a532a0dd37252a604e92a7ed6ee",
@@ -7624,10 +7648,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.211350293542072,
-    "estimated_finish_at": "2026-12-05T11:02:50Z",
-    "model_date": "0004-07-08",
-    "model_date_observed_at": "2026-12-05T04:26:45Z",
+    "live_speed_sypd": 27.34344422700587,
+    "estimated_finish_at": "2026-12-05T11:00:58Z",
+    "model_date": "0004-09-15",
+    "model_date_observed_at": "2026-12-05T04:36:45Z",
     "run_notices": [
       {
         "run_id": "legacy-c3c1886ad05b032b07c9c105aef2454b",
@@ -32127,10 +32151,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.61739229976724,
-    "estimated_finish_at": "2026-12-07T17:50:49Z",
-    "model_date": "0826-05-28",
-    "model_date_observed_at": "2026-12-05T04:27:15Z",
+    "live_speed_sypd": 52.031925355043796,
+    "estimated_finish_at": "2026-12-07T18:32:36Z",
+    "model_date": "0826-10-01",
+    "model_date_observed_at": "2026-12-05T04:37:08Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -33224,10 +33248,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.36874367038005,
-    "estimated_finish_at": "2026-12-09T12:09:15Z",
-    "model_date": "0177-12-07",
-    "model_date_observed_at": "2026-12-05T04:27:15Z",
+    "live_speed_sypd": 42.608219178082194,
+    "estimated_finish_at": "2026-12-09T11:34:06Z",
+    "model_date": "0178-03-26",
+    "model_date_observed_at": "2026-12-05T04:37:10Z",
     "run_notices": [
       {
         "run_id": "legacy-0a6b205f5c636f37f694fc5e77d65103",
@@ -33591,10 +33615,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 50.37554851757164,
-    "estimated_finish_at": "2026-12-11T12:09:26Z",
-    "model_date": "0042-08-01",
-    "model_date_observed_at": "2026-12-05T04:27:20Z",
+    "live_speed_sypd": 50.68645526993463,
+    "estimated_finish_at": "2026-12-11T11:13:29Z",
+    "model_date": "0042-12-07",
+    "model_date_observed_at": "2026-12-05T04:37:11Z",
     "run_notices": [
       {
         "run_id": "legacy-0c1df464d8fcb3834965b5b8074c1af9",
@@ -33869,10 +33893,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 11.730176648259452,
-    "estimated_finish_at": "2027-01-03T15:22:07Z",
-    "model_date": "0015-06-29",
-    "model_date_observed_at": "2026-12-05T04:27:16Z",
+    "live_speed_sypd": 11.715795799497666,
+    "estimated_finish_at": "2027-01-03T16:14:18Z",
+    "model_date": "0015-07-28",
+    "model_date_observed_at": "2026-12-05T04:37:09Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",

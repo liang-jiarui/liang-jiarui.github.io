@@ -303,6 +303,13 @@
         const render = await loadCapture();
         const canvas = await render(document.querySelector(".map-stage"), {
           logging: false, scale: Math.min(window.devicePixelRatio || 1, 2),
+          onclone(document) {
+            document.getElementById("map").style.zIndex = "0";
+            for (const child of document.querySelectorAll(".map-stage details:not([open]) > :not(summary)")) {
+              child.style.display = "none";
+            }
+            for (const summary of document.querySelectorAll(".map-stage summary")) summary.style.listStyle = "none";
+          },
         });
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
         if (!blob) throw new Error("Screenshot could not be encoded");

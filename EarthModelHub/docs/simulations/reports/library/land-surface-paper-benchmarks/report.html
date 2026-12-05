@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORCHIDEE 与 LPJ-wsl · 论文基准复现核对 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark readiness</p><article><h1>ORCHIDEE 与 LPJ-wsl 论文基准核对</h1>
+<table>
+<thead>
+<tr>
+<th>左栏 · 论文给出的参照</th>
+<th>右栏 · EMH 的对应状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ORCHIDEE Urban1，AU-Preston。</strong> 左栏目标是论文图 3 的 Urban1 半小时时间序列。比较同一观测时段的 DJF、JJA 感热、潜热和净辐射日变化。论文规定 40 年循环气象初始化，并在整个城市土壤柱使用 0.1 倍的饱和水力传导率。 <a href="https://gmd.copernicus.org/articles/19/9463/2026/#Ch1.F3">论文图 3</a> · <a href="https://doi.org/10.5281/zenodo.22894416">作者模拟归档</a></td>
+<td><code>@land_surface/orchidee/2.2-urban/benchmark_au_preston</code> 待取得论文生效配置、初始化重启及站点参照成员。已核对的公开源码在所发布的入渗路径中使用固定 50% 不透水面积，而且生效语句只修改第一层。严格配对需要先确定论文实际使用的配置或版本。</td>
+</tr>
+<tr>
+<td><strong>LPJ-wsl，57.25°N、121.25°W。</strong> 论文图 5 对照年龄组试验与无年龄组试验。年龄组方案用 10 年等宽组和 1,000 年初始化，1910 年砍伐格点面积的 25%，1911 年弃耕。对照字段为年度 NPP、Rh 与植被碳。 <a href="https://gmd.copernicus.org/articles/14/2575/2021/#Ch1.F5">论文图 5</a> · <a href="https://doi.org/10.5061/dryad.k6djh9w4x">作者数据</a> · <a href="https://catalogue.ceda.ac.uk/uuid/7ad889f2cc1647efba7e6a356098e4f3/">CRU TS 3.26</a></td>
+<td><code>@land_surface/lpjwsl/v2.0/benchmark_age_event</code> 待取得论文强迫、扰动与初始化配置及图 5 逐年原始序列。机构站点提供 CRU TS 3.26 气象归档，本次尝试的 Dryad 下载 API 返回 HTTP 401。该候选无可核对的同配置 EMH 积分。</td>
+</tr>
+</tbody>
+</table>
+<p>AU-Preston 的独立观测基准使用另一项 Gallery 案例。它比较公开通量观测与 EMH 裸土城市表示，范围为站点观测评估。 <a href="../../library/orchidee-au-preston-observed/report.html">观测基准及左右栏图</a></p>
+<p>两项论文基准仍待同配置积分及独立验收签核。</p>
+</article></main></body></html>

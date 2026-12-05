@@ -82841,5 +82841,338 @@
         "EarthModelHub/config/tasks/models/imi_permian/imi/imi-1.0.0-beta.2/permian_201805_edf"
       ]
     }
+  },
+  {
+    "id": "@land_surface/orchidee/2.2-urban/smoke",
+    "task": "land_surface",
+    "name": "smoke",
+    "model": "orchidee",
+    "version": "2.2-urban",
+    "task_title": "ORCHIDEE 与 LPJ-wsl 离线陆面实验",
+    "task_about": "陆面模式和动态植被模式的单点短测与论文基准。",
+    "title": "ORCHIDEE 2.2 Urban · AU-Preston 单站一天短测",
+    "description": "离线单点冷启动，使用 Urban-PLUMBER 气象强迫、规定植被和壤土。终点核对半小时感热、潜热和日末重启。",
+    "compset": "",
+    "res": "AU-Preston 单站",
+    "group": "ORCHIDEE",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2004-01-01",
+      "end": "2004-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 9.474547007240679,
+      "source": "run_record"
+    },
+    "pe_layout": {
+      "status": "completed",
+      "allocations": [
+        {
+          "nodes": "comput7",
+          "cores": 1
+        }
+      ]
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T07:35:44Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "644d3226b08142c1982b759e0d0406a2",
+        "status": "completed",
+        "started_at": "2026-12-05T07:35:19Z",
+        "finished_at": "2026-12-05T07:35:44Z"
+      },
+      {
+        "run_id": "1756bf24df7748e0b2798ec98b927865",
+        "status": "failed",
+        "started_at": "2026-12-05T07:18:56Z",
+        "finished_at": "2026-12-05T07:18:57Z"
+      },
+      {
+        "run_id": "d314e70552d94651b4a803e8dd1bd882",
+        "status": "failed",
+        "started_at": "2026-12-05T07:12:33Z",
+        "finished_at": "2026-12-05T07:12:34Z"
+      },
+      {
+        "run_id": "923d5a663e4d4e8ab06080d3a511c75c",
+        "status": "failed",
+        "started_at": "2026-12-05T07:09:48Z",
+        "finished_at": "2026-12-05T07:10:16Z"
+      },
+      {
+        "run_id": "d7629bbfa74d4451b4fc9474337c9e9a",
+        "status": "failed",
+        "started_at": "2026-12-05T07:08:35Z",
+        "finished_at": "2026-12-05T07:09:09Z"
+      },
+      {
+        "run_id": "bee4adf4b7ca4e31a4e280a34dd261b4",
+        "status": "failed",
+        "started_at": "2026-12-05T07:07:12Z",
+        "finished_at": "2026-12-05T07:07:43Z"
+      },
+      {
+        "run_id": "ddb701e0fe4d4d469fc60627893d02ab",
+        "status": "failed",
+        "started_at": "2026-12-05T07:06:26Z",
+        "finished_at": "2026-12-05T07:06:27Z"
+      },
+      {
+        "run_id": "08e477673c464792adfb33e6ca18f5a1",
+        "status": "failed",
+        "started_at": "2026-12-05T07:04:51Z",
+        "finished_at": "2026-12-05T07:04:53Z"
+      },
+      {
+        "run_id": "4cd9ec7195f84e39a44554cb080a446e",
+        "status": "failed",
+        "started_at": "2026-12-05T07:01:18Z",
+        "finished_at": "2026-12-05T07:01:19Z"
+      },
+      {
+        "run_id": "dd10632edc994a67b89c350e1f4fde1e",
+        "status": "failed",
+        "started_at": "2026-12-05T06:59:58Z",
+        "finished_at": "2026-12-05T07:00:00Z"
+      }
+    ],
+    "created_at": "2026-12-05T06:59:58Z",
+    "result_time": "2026-12-05T07:35:44Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @land_surface/orchidee/2.2-urban/smoke"
+    }
+  },
+  {
+    "id": "@land_surface/lpjwsl/v2.0/smoke",
+    "task": "land_surface",
+    "name": "smoke",
+    "model": "lpjwsl",
+    "version": "v2.0",
+    "task_title": "ORCHIDEE 与 LPJ-wsl 离线陆面实验",
+    "task_about": "陆面模式和动态植被模式的单点短测与论文基准。",
+    "title": "LPJ-wsl v2.0 · 单格点两年短测",
+    "description": "合成月强迫、自然植被冷启动，验证月径流、NPP 和终点重启。",
+    "compset": "",
+    "res": "0.5° 单格点",
+    "group": "LPJ-wsl",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1901-01-01",
+      "end": "1903-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 3815.4346209490454,
+      "source": "run_record"
+    },
+    "pe_layout": {
+      "status": "completed",
+      "allocations": [
+        {
+          "nodes": "comput7",
+          "cores": 2
+        }
+      ]
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T06:47:17Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "932112c12e6447d38f69fdc1984d821c",
+        "status": "completed",
+        "started_at": "2026-12-05T06:46:31Z",
+        "finished_at": "2026-12-05T06:47:17Z"
+      },
+      {
+        "run_id": "a27197dca0654a9bb4dd9d5306fba786",
+        "status": "failed",
+        "started_at": "2026-12-05T06:40:59Z",
+        "finished_at": "2026-12-05T06:41:48Z"
+      },
+      {
+        "run_id": "3e8cf3dc834441e9bb6535c89460af07",
+        "status": "failed",
+        "started_at": "2026-12-05T06:37:50Z",
+        "finished_at": "2026-12-05T06:38:41Z"
+      },
+      {
+        "run_id": "fe154b4aa09247558f04889c625ee251",
+        "status": "failed",
+        "started_at": "2026-12-05T06:35:33Z",
+        "finished_at": "2026-12-05T06:35:44Z"
+      }
+    ],
+    "created_at": "2026-12-05T06:35:33Z",
+    "result_time": "2026-12-05T06:47:17Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @land_surface/lpjwsl/v2.0/smoke"
+    }
+  },
+  {
+    "id": "@land_surface/orchidee/2.2-urban/benchmark_au_preston",
+    "task": "land_surface",
+    "name": "benchmark_au_preston",
+    "model": "orchidee",
+    "version": "2.2-urban",
+    "task_title": "ORCHIDEE 与 LPJ-wsl 离线陆面实验",
+    "task_about": "陆面模式和动态植被模式的单点短测与论文基准。",
+    "title": "ORCHIDEE 2.2 Urban · AU-Preston 地表能量通量",
+    "description": "复现 Lalonde 等图 3 的 Urban1 曲线，以论文归档的半小时模拟结果为参照。",
+    "compset": "",
+    "res": "AU-Preston 单站",
+    "group": "ORCHIDEE",
+    "role": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "1993-01-01",
+      "end": "2005-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T07:04:54Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "ORCHIDEE 与 LPJ-wsl · 论文基准复现核对",
+        "path": "reports/library/land-surface-paper-benchmarks/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @land_surface/orchidee/2.2-urban/benchmark_au_preston"
+    }
+  },
+  {
+    "id": "@land_surface/lpjwsl/v2.0/benchmark_age_event",
+    "task": "land_surface",
+    "name": "benchmark_age_event",
+    "model": "lpjwsl",
+    "version": "v2.0",
+    "task_title": "ORCHIDEE 与 LPJ-wsl 离线陆面实验",
+    "task_about": "陆面模式和动态植被模式的单点短测与论文基准。",
+    "title": "LPJ-wsl v2.0 · 不列颠哥伦比亚单点森林年龄组扰动",
+    "description": "复现 Calle 和 Poulter 图 5 的 S_age_event，核对 1910 年砍伐 25% 和 1911 年弃耕后的年度碳响应。",
+    "compset": "",
+    "res": "57.25°N, 121.25°W · 0.5° 单格点",
+    "group": "LPJ-wsl",
+    "role": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T07:01:20Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "ORCHIDEE 与 LPJ-wsl · 论文基准复现核对",
+        "path": "reports/library/land-surface-paper-benchmarks/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @land_surface/lpjwsl/v2.0/benchmark_age_event"
+    }
+  },
+  {
+    "id": "@land_surface/orchidee/2.2-urban/benchmark_au_preston_observed",
+    "task": "land_surface",
+    "name": "benchmark_au_preston_observed",
+    "model": "orchidee",
+    "version": "2.2-urban",
+    "task_title": "ORCHIDEE 与 LPJ-wsl 离线陆面实验",
+    "task_about": "陆面模式和动态植被模式的单点短测与论文基准。",
+    "title": "ORCHIDEE 2.2 Urban · AU-Preston 观测基准",
+    "description": "用站点观测检验规定植被和裸土城市表示下的半小时感热、潜热和净辐射。",
+    "compset": "",
+    "res": "AU-Preston 单站",
+    "group": "ORCHIDEE",
+    "role": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "1993-01-02",
+      "end": "2004-11-28",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 12280.113475390102,
+      "source": "run_record"
+    },
+    "pe_layout": {
+      "status": "completed",
+      "allocations": [
+        {
+          "nodes": "comput7",
+          "cores": 1
+        }
+      ]
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T08:06:10Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "df15ccc6160a42f3bdd254459f1783f2",
+        "status": "completed",
+        "started_at": "2026-12-05T08:04:46Z",
+        "finished_at": "2026-12-05T08:06:10Z",
+        "scope": "integration"
+      },
+      {
+        "run_id": "3e8e04540ae94561931d5d798f579b9e",
+        "status": "failed",
+        "started_at": "2026-12-05T08:00:40Z",
+        "finished_at": "2026-12-05T08:04:46Z"
+      }
+    ],
+    "created_at": "2026-12-05T08:00:40Z",
+    "result_time": "2026-12-05T08:06:10Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "ORCHIDEE 2.2 · AU-Preston 观测基准",
+        "path": "reports/library/orchidee-au-preston-observed/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @land_surface/orchidee/2.2-urban/benchmark_au_preston_observed"
+    }
   }
 ]

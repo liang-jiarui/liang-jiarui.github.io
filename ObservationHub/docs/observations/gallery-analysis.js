@@ -150,6 +150,22 @@
     tooltip.setAttribute("aria-hidden", "true");
     tooltip.hidden = true;
     stage.append(canvas, tooltip);
+    const monthPicker = config.months ? element("div", null, "chart-month-picker") : null;
+    if (monthPicker) {
+      monthPicker.setAttribute("role", "group");
+      monthPicker.setAttribute("aria-label", "Select a month on the map");
+      monthPicker.style.gridTemplateColumns = `repeat(${config.months.length}, minmax(0, 1fr))`;
+      for (const {id, name} of config.months) {
+        const button = element("button", name);
+        button.type = "button";
+        button.dataset.month = id;
+        button.setAttribute("aria-label", `Show ${name} ${id.slice(0, 4)} on the map`);
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => config.select(id));
+        monthPicker.append(button);
+      }
+      stage.append(monthPicker);
+    }
     figure.append(element("h4", config.title), stage);
     if (config.legend) figure.append(config.legend);
     if (config.note) figure.append(element("p", config.note, "chart-note"));
@@ -179,6 +195,15 @@
       if (!ctx) return;
       ctx.scale(ratio, ratio);
       drawing = config.draw(ctx, width, height, selectedMonth, baselineMonth);
+      if (monthPicker) {
+        const {left, right, bottom} = drawing.frame;
+        monthPicker.style.left = `${left}px`;
+        monthPicker.style.right = `${width - right}px`;
+        monthPicker.style.top = `${bottom + 5}px`;
+        for (const button of monthPicker.children) {
+          button.setAttribute("aria-pressed", String(button.dataset.month === selectedMonth));
+        }
+      }
       tooltip.hidden = true;
     }
 
@@ -731,6 +756,56 @@
     });
   }
 
+  function areaDifference({unit, area_difference: {rows, coverage, colors, note, select}}) {
+    const gap = row => coverage ? row.coverageGap : row.medianGap;
+    const measured = coverage ? "Coverage difference" : "Median difference";
+    const side = row => coverage ? row.coverage : row.value;
+    const sideUnit = coverage ? "%" : unit;
+    const signed = new Intl.NumberFormat("en", {maximumSignificantDigits: 5, signDisplay: "exceptZero"});
+    const deltaText = value => Number.isFinite(value) ? signed.format(value) : "—";
+    const values = rows.map(gap).filter(Number.isFinite);
+    const peak = Math.max(0, ...values.map(Math.abs)) || 1;
+    const yt = ticks([-peak, peak], 4, {extend: true});
+    const months = rows.map(({date}) => ({id: date, name: monthName.format(Date.parse(date + "-01T00:00:00Z"))}));
+    return chart({title: `Monthly ${measured.toLowerCase()} (A − B)`, note, select, months, monthlyCursor: true, wide: true,
+      headers: ["Month", `Area A (${sideUnit})`, `Area B (${sideUnit})`, `A − B (${unit})`],
+      rows: rows.map(row => [row.date, format(side(row.a)), format(side(row.b)), deltaText(gap(row))]),
+      draw(ctx, width, height, selected) {
+        const frame = drawAxes(ctx, width, height, {xValues: rows.map((_, index) => index + .5),
+          yValues: yt, xDomain: [0, rows.length], yDomain: [yt[0], yt[yt.length - 1]], xText: () => "", yLabel: unit});
+        const {x, y} = frame;
+        const zero = y(0);
+        const barWidth = Math.max(1, (x(1) - x(0)) * .65);
+        const activeMonth = rows.findIndex(row => row.date === selected);
+        if (activeMonth >= 0) {
+          ctx.fillStyle = "#3182a626";
+          ctx.fillRect(x(activeMonth), frame.top, x(1) - x(0), frame.bottom - frame.top);
+        }
+        ctx.strokeStyle = "#536b62";
+        ctx.beginPath();
+        ctx.moveTo(frame.left, zero);
+        ctx.lineTo(frame.right, zero);
+        ctx.stroke();
+        const marks = rows.map((row, index) => {
+          const center = x(index + .5);
+          const value = gap(row);
+          if (Number.isFinite(value)) {
+            const position = y(value);
+            ctx.fillStyle = value < 0 ? colors[1] : value > 0 ? colors[0] : "#536b62";
+            ctx.fillRect(center - barWidth / 2, Math.min(position, zero), barWidth, Math.max(1, Math.abs(position - zero)));
+          }
+          return {id: row.date, x: center, span: (x(1) - x(0)) / 2, text: [
+            `${months[index].name} ${row.date.slice(0, 4)}`,
+            `Area A · ${format(side(row.a), sideUnit)}`,
+            `Area B · ${format(side(row.b), sideUnit)}`,
+            Number.isFinite(value) ? `A − B · ${deltaText(value)} ${unit}` : "A − B · Unavailable",
+          ]};
+        });
+        return {frame, marks};
+      },
+    });
+  }
+
   function pairedChart({unit, paired: {points, base, current, select}}) {
     const ends = ticks(extent(points.flatMap(point => [point.x, point.y])), 4, {extend: true});
     const domain = [ends[0], ends[ends.length - 1]];
@@ -782,6 +857,7 @@
       if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
       if (variable.histogram_traces?.length) charts.push(stationHistogram(variable));
       if (variable.area_comparison) charts.push(areaComparison(variable));
+      if (variable.area_difference) charts.push(areaDifference(variable));
       if (variable.paired) charts.push(pairedChart(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
       const hasTrend = series.length > 1 && series.some(row => Number.isFinite(row.value)) &&

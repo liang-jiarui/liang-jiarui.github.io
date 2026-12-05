@@ -8,14 +8,14 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=234ccd38c182">
+  <link rel="stylesheet" href="map.css?v=545eaaa7b57a">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=98522c23dede"></script>
-  <script defer src="replay.js?v=dd817d60336f"></script>
+  <script defer src="../../gallery-analysis.js?v=92ce2deca911"></script>
+  <script defer src="replay.js?v=1e3038c687f3"></script>
   <script defer src="tools.js?v=1d7947b1b198"></script>
   <script defer src="area.js?v=c14062ba423f"></script>
-  <script defer src="map.js?v=2e98de6240c4"></script>
+  <script defer src="map.js?v=de4b27fd3875"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -62,7 +62,7 @@
         <button type="button" id="world-view" title="Reset to world view">World</button>
         <button type="button" id="china-view" title="Focus on China">China</button>
       </div>
-      <details id="map-tools" class="map-tools">
+      <details id="map-tools" class="map-tools" open>
         <summary>Tools</summary>
         <div class="map-tool-menu">
           <div class="map-tool-actions">
@@ -171,11 +171,16 @@
               <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
               <button type="button" data-region="trend" aria-pressed="false">Year trend</button>
               <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
+              <button type="button" data-region="difference" aria-pressed="false" id="region-difference" hidden>Difference</button>
               <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
             </div>
             <select id="coverage-unit" aria-label="Show coverage as" hidden>
               <option value="count">Station count</option>
               <option value="percent">% of area stations</option>
+            </select>
+            <select id="difference-measure" aria-label="A/B difference measure" hidden>
+              <option value="median">Median values</option>
+              <option value="coverage">Coverage rates</option>
             </select>
           </div>
           <ol id="region-bins" aria-label="Distribution of mapped station values"></ol>

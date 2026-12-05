@@ -357,6 +357,7 @@
     linkedMode: params.get("region"),
     linkedSpeed: params.get("speed"),
     linkedCoverage: params.get("coverage"),
+    linkedDifference: params.get("difference"),
     onSettings: saveSelection,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
@@ -576,13 +577,15 @@
       url.searchParams.set("month", activeFrame.month);
       if (activeFrame.baselineMonth) url.searchParams.set("baseline", activeFrame.baselineMonth);
       else url.searchParams.delete("baseline");
-      const {region, speed, coverage} = replay.settings();
+      const {region, speed, coverage, difference} = replay.settings();
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
       if (speed !== "1") url.searchParams.set("speed", speed);
       else url.searchParams.delete("speed");
       if (coverage === "percent") url.searchParams.set("coverage", coverage);
       else url.searchParams.delete("coverage");
+      if (region === "difference" && difference === "coverage") url.searchParams.set("difference", difference);
+      else url.searchParams.delete("difference");
     } else {
       url.searchParams.delete("metric");
       url.searchParams.delete("month");
@@ -590,6 +593,7 @@
       url.searchParams.delete("region");
       url.searchParams.delete("speed");
       url.searchParams.delete("coverage");
+      url.searchParams.delete("difference");
     }
     return url;
   }

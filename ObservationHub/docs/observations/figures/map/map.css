@@ -63,12 +63,13 @@ button, summary { cursor: pointer; }
 #map .leaflet-control-zoom a.leaflet-disabled { color: #71817d; }
 #map .leaflet-control-zoom a:focus-visible { outline-offset: -3px; }
 .station-marker { display: grid; place-items: center; }
-.station-marker::before { content: ""; width: .8rem; height: .8rem; border: 2px solid #fff; border-radius: 50%; background: var(--network-color, var(--station)); box-shadow: 0 0 0 1px #10443e5e; }
+.station-marker::before { content: ""; width: .64rem; height: .64rem; border: 1.5px solid #fff; border-radius: 50%; background: var(--network-color, var(--station)); box-shadow: 0 0 0 1px #10443e5e; }
 .station-marker:is(:hover, :focus-visible)::before { box-shadow: 0 0 0 4px #145d5159; }
 .station-marker.selected::before { box-shadow: 0 0 0 3px #17363390; }
 .station-marker.reference::before { outline: 2px solid var(--comparison); outline-offset: 2px; }
-.station-marker.month-muted::before { width: .63rem; height: .63rem; }
-.station-cluster { display: grid; place-items: center; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; background: var(--network-color); color: var(--cluster-ink, #fff); box-shadow: 0 2px 6px #17363350; font: 700 .74rem/1 system-ui, sans-serif; }
+.station-marker.month-muted::before { width: .52rem; height: .52rem; }
+.station-cluster { display: grid; place-items: center; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 50%; background: var(--network-color); color: var(--cluster-ink, #fff); box-shadow: 0 1px 4px #17363343; font: 680 .65rem/1 system-ui, sans-serif; }
+.station-dots { position: absolute; pointer-events: none; max-width: none; }
 .map-region-label { display: grid; place-items: center; color: #183c37; text-shadow: 0 0 2px #fff, 0 0 4px #fff; font: 740 .68rem/1 system-ui, sans-serif; pointer-events: none; }
 .nearby-stations { display: grid; gap: .22rem; max-height: 13rem; overflow-y: auto; }
 .nearby-stations button { border: 1px solid var(--control-line); border-radius: .3rem; padding: .21rem .35rem; background: transparent; text-align: start; }
@@ -180,6 +181,8 @@ input[type="checkbox"] { accent-color: var(--teal); }
 [data-picked-overview] #region-chart .analysis-chart + .analysis-chart { margin-top: .4rem; }
 #replay-search { min-width: 0; width: 7.5rem; padding: .13rem .35rem; border: 1px solid var(--control-line); border-radius: .32rem; background: transparent; }
 #replay-method { margin-top: .24rem; color: var(--muted); font-size: .7rem; }
+.dataset-summary { margin-top: .15rem; color: var(--muted); font-size: .7rem; }
+#network-summary { margin-top: .35rem; font-size: .74rem; }
 .replay-options, .replay-controls, .replay-summary { display: flex; align-items: center; gap: .48rem; }
 .replay-options { justify-content: space-between; flex-wrap: wrap; }
 #metric-count { color: var(--muted); font-size: .69rem; }
@@ -225,6 +228,26 @@ input[type="checkbox"] { accent-color: var(--teal); }
 #region-chart .analysis-chart h4 { font-size: .79rem; }
 #region-chart .chart-note, #region-chart .chart-legend, #region-chart .chart-data { margin-top: .16rem; font-size: .7rem; }
 #region-chart .chart-tablewrap { max-height: 6rem; }
+[data-pollutants] #pollutant-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; grid-column: 1 / -1; }
+#pollutant-charts section { min-width: 0; }
+#pollutant-charts h3 { margin: 0 0 .35rem; font-size: .88rem; }
+#pollutant-charts .pollutant-plot { --chart-height: 8rem; }
+#pollutant-charts .analysis-chart { padding: 0; border: 0; min-width: 0; }
+#pollutant-charts .analysis-chart + .analysis-chart { margin-top: .55rem; }
+#pollutant-charts .chart-tablewrap { max-height: 6rem; }
+#pollutant-charts .analysis-chart h4 { font-size: .78rem; }
+.station-view { display: flex; flex-wrap: wrap; gap: .25rem; }
+.station-view button { min-height: 1.65rem; padding: .14rem .37rem; border: 1px solid var(--control-line); border-radius: .34rem; background: transparent; font-size: .73rem; }
+.station-view button[aria-pressed="true"] { color: var(--teal); background: var(--control-hover); border-color: var(--teal); }
+
+@media (min-width: 54.01rem) {
+  .replay-panel[data-pollutants] { width: min(47rem, 58vw); background: rgb(255 255 255 / .85); }
+  .replay-panel[data-pollutants] .replay-choices { max-height: 2.5rem; }
+}
+
+@media (max-width: 37rem) {
+  [data-pollutants] #pollutant-charts { grid-template-columns: minmax(0, 1fr); }
+}
 .chart-month-picker { position: absolute; display: grid; }
 .chart-month-picker button { min-width: 0; min-height: 1.25rem; padding: 0; border: 0; border-radius: .2rem; background: transparent; color: var(--muted); font-size: clamp(.56rem, 2.25vw, .64rem); }
 .chart-month-picker button:hover, .chart-month-picker button[aria-pressed="true"] { background: rgb(210 229 241 / .72); color: #285b84; font-weight: 650; }

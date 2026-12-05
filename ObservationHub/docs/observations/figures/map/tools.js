@@ -43,7 +43,7 @@
     return segments;
   }
 
-  window.createObservationMapTools = ({map, registry, motion, getSelections, getViewLink,
+  window.createObservationMapTools = ({map, registry, motion, getSelections, getViewLink, networkOnMap,
     getFrame, focusStation, selectStation, downloadCsv, stationKey, frameObservation, scope}) => {
     const byId = id => document.getElementById(id);
     function element(tag, label, className) {
@@ -63,7 +63,7 @@
     const measurePair = byId("measure-pair");
     const measureClear = byId("measure-clear");
     const locationOf = site => L.latLng(site.lat, site.lon);
-    const activeNetworks = () => [...registry.values()].filter(network => network.visible && network.group && map.hasLayer(network.group));
+    const activeNetworks = () => [...registry.values()].filter(networkOnMap);
     byId("jump-tools").addEventListener("click", () => {
       byId("map-tools").scrollIntoView({block: "nearest"});
       byId("analyze-region").focus({preventScroll: true});

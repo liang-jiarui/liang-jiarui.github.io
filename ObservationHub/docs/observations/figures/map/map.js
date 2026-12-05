@@ -278,6 +278,31 @@
   const markerIcon = L.divIcon({className: "station-marker", iconSize: [28, 28]});
   const registry = new Map();
   const faded = "#b5c3bf";
+  let pointView = params.get("points") === "all" ? "all" : "clusters";
+  const pointButtons = [...document.querySelectorAll("[data-point-view]")];
+  const networkOnMap = network => network.visible && network.group && (pointView === "all" || map.hasLayer(network.group));
+
+  function stationFill({network, code}) {
+    const metric = activeFrame?.metric;
+    if (!metric) return network.color;
+    return metric.network === network.id ? replay.color(activeFrame, activeFrame.values[code]).fill : faded;
+  }
+
+  const stationDots = window.createObservationStationDots({
+    map, fill: stationFill,
+    selected: record => sameStation(selectedStation, record),
+    reference: record => sameStation(reference, record),
+    select(location, matches) {
+      if (studyArea.isDrawing() || regionPicker.active() || !byId("measure-strip").hidden) return;
+      if (matches.length > 1) showStationPicker(location, matches, "Nearby stations");
+      else selectStation(matches[0].network, matches[0].code);
+    },
+  });
+  function syncStationDots() {
+    if (pointView !== "all") return;
+    stationDots.setStations([...registry.values()].filter(networkOnMap).flatMap(network =>
+      [...network.markers].map(([code, marker]) => ({network, code, marker}))));
+  }
 
   function paintStation(network, code, marker) {
     const icon = marker?.getElement();
@@ -287,8 +312,7 @@
     const extra = inFrame
       ? ` · ${frameObservation(activeFrame, code)}`
       : "";
-    icon.style.setProperty("--network-color", inFrame
-      ? replay.color(activeFrame, activeFrame.values[code]).fill : metric ? faded : network.color);
+    icon.style.setProperty("--network-color", stationFill({network, code}));
     icon.classList.toggle("month-muted", Boolean(metric && !inFrame));
     const label = marker.options.title + extra;
     icon.title = label;
@@ -296,6 +320,7 @@
   }
 
   function markSelected(network, code) {
+    stationDots.refresh();
     const active = sameStation(selectedStation, {network, code});
     const marker = network.markers.get(code);
     marker?.setZIndexOffset(active ? 1000 : 0);
@@ -310,7 +335,7 @@
 
   function clusterIcon(cluster, network) {
     const count = cluster.getChildCount();
-    const size = count > 99 ? 39 : 32;
+    const size = count > 999 ? 31 : count > 99 ? 27 : 22;
     const badge = node("span", number.format(count), "station-cluster");
     badge.style.width = badge.style.height = `${size}px`;
     badge.title = `${count} ${network.label} stations`;
@@ -414,6 +439,11 @@
   }
 
   function syncAntarctica() {
+    if (pointView === "all") {
+      antarctica.remove();
+      antarcticStations = [];
+      return;
+    }
     const stations = [];
     for (const network of registry.values()) {
       if (!network.visible || !network.group || !map.hasLayer(network.group)) continue;
@@ -434,8 +464,8 @@
     if (antarcticStations.length !== stations.length || stations.some((station, index) =>
       station.marker !== antarcticStations[index].marker)) {
       const badge = node("span", String(stations.length), "station-cluster");
-      badge.style.cssText = "width:32px;height:32px;--network-color:var(--station)";
-      antarctica.setIcon(L.divIcon({html: badge, className: "antarctic-group", iconSize: [32, 32]}));
+      badge.style.cssText = "width:22px;height:22px;--network-color:var(--station)";
+      antarctica.setIcon(L.divIcon({html: badge, className: "antarctic-group", iconSize: [22, 22]}));
       antarcticStations = stations;
     }
     antarctica.addTo(map);
@@ -446,13 +476,42 @@
     }
   });
   map.on("zoomend observationnetworkchange", syncAntarctica);
+  map.on("observationnetworkchange", syncStationDots);
+
+  function setPointView(view) {
+    pointView = view;
+    for (const button of pointButtons) button.setAttribute("aria-pressed", String(button.dataset.pointView === view));
+    for (const network of registry.values()) {
+      if (!network.group) continue;
+      if (view === "clusters" && network.visible) network.group.addTo(map);
+      else network.group.remove();
+    }
+    stationDots.use(view === "all");
+    map.fire("observationnetworkchange");
+  }
+  for (const button of pointButtons) button.addEventListener("click", () => {
+    if (button.dataset.pointView === pointView) return;
+    setPointView(button.dataset.pointView);
+    saveSelection();
+  });
 
   const networkStatus = byId("network-status");
   const networkSwitch = byId("network-switch");
   const showAll = byId("show-all-networks");
+  const networkSummary = byId("network-summary");
+
+  function datasetSummary(id) {
+    const {stations, start, end} = registry.get(id).summary;
+    const dates = start && end && start !== end ? `${start} – ${end}` : start || end;
+    const count = `${number.format(stations)} mapped ${stations === 1 ? "station" : "stations"}`;
+    return dates ? `${count} · ${dates}` : count;
+  }
 
   function syncNetworkControls() {
     const active = [...registry.values()].filter(network => network.visible);
+    const summary = active.length === 1 ? `${active[0].label} · ${datasetSummary(active[0].id)}` : "";
+    if (networkSummary.textContent !== summary) networkSummary.textContent = summary;
+    networkSummary.hidden = !summary;
     showAll.setAttribute("aria-pressed", String(active.length === registry.size));
     for (const network of registry.values()) {
       network.toggle.title = `${network.visible ? "Hide" : "Show"} ${network.label}`;
@@ -472,15 +531,15 @@
     if (!visible) {
       if (network.group && map.hasLayer(network.group)) {
         network.group.remove();
-        map.fire("observationnetworkchange");
       }
+      map.fire("observationnetworkchange");
       return;
     }
     const request = network.request ||= loadNetwork(network);
     try {
       await request;
-      if (network.visible && !map.hasLayer(network.group)) {
-        network.group.addTo(map);
+      if (network.visible) {
+        if (pointView === "clusters" && !map.hasLayer(network.group)) network.group.addTo(map);
         map.fire("observationnetworkchange");
       }
     } catch (error) {
@@ -580,8 +639,13 @@
     },
     viewBounds: () => map.getBounds(),
     onSettings: saveSelection,
+    datasetSummary,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
+    },
+    async prepareRegionalNetwork(id) {
+      const network = registry.get(id);
+      network.data ||= await loadIndex(network);
     },
     stationsInScope(networkId, bounds = studyArea.bounds(), contains) {
       const {stations} = registry.get(networkId).data;
@@ -597,7 +661,7 @@
     isNetworkVisible: id => registry.get(id)?.visible,
     async onPrepare(metric, previous, keepStation) {
       const network = registry.get(metric.network);
-      if (!network.visible || !network.group || !map.hasLayer(network.group)) await setNetworkVisible(network, true);
+      if (!networkOnMap(network)) await setNetworkVisible(network, true);
       if (!network.visible || replay.current() !== metric) return false;
       if (!keepStation && !studyArea.isFixed() && previous?.network !== metric.network) {
         if (network.extent) focusRegion(network);
@@ -615,10 +679,14 @@
     onFrame(frame) {
       const switchedLayer = activeFrame?.metric.network !== frame?.metric.network;
       activeFrame = frame;
-      for (const network of registry.values()) {
-        if (!network.visible || !network.group || (!switchedLayer && network.id !== frame?.metric.network)) continue;
-        network.group.refreshClusters?.();
-        for (const [code, marker] of network.markers) paintStation(network, code, marker);
+      if (pointView === "all") {
+        stationDots.refresh();
+      } else {
+        for (const network of registry.values()) {
+          if (!network.visible || !network.group || (!switchedLayer && network.id !== frame?.metric.network)) continue;
+          network.group.refreshClusters?.();
+          for (const [code, marker] of network.markers) paintStation(network, code, marker);
+        }
       }
       syncChartMonth();
       saveSelection();
@@ -637,6 +705,11 @@
   });
   byId("analyze-region").addEventListener("click", () => {
     replay.analyzeRegion();
+    byId("region-summary").scrollIntoView({block: "nearest"});
+    byId("region-summary").focus({preventScroll: true});
+  });
+  byId("compare-pollutants").addEventListener("click", () => {
+    replay.comparePollutants();
     byId("region-summary").scrollIntoView({block: "nearest"});
     byId("region-summary").focus({preventScroll: true});
   });
@@ -721,7 +794,7 @@
     const point = map.project(marker.getLatLng(), zoom);
     const center = map.unproject(point.add([0, map.getSize().y * 0.18]), zoom);
     map.setView(center, zoom, {animate: false});
-    if (reveal && network.url) {
+    if (reveal && network.url && pointView === "clusters") {
       const parent = network.group.getVisibleParent(marker);
       if (parent && parent !== marker) parent.spiderfy();
     }
@@ -849,6 +922,8 @@
 
   function selectionUrl() {
     const url = new URL(location.href);
+    if (pointView === "all") url.searchParams.set("points", pointView);
+    else url.searchParams.delete("points");
     if (selectedStation) url.searchParams.set("station", stationKey(selectedStation));
     if (selectedVariable) url.searchParams.set("variable", selectedVariable);
     else url.searchParams.delete("variable");
@@ -1348,7 +1423,7 @@
 
   const mapTools = window.createObservationMapTools({
     map, registry, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
-    downloadCsv, stationKey, frameObservation, scope: studyArea,
+    downloadCsv, stationKey, frameObservation, scope: studyArea, networkOnMap,
     getSelections() {
       const selections = sameStation(selectedStation, reference) ? [selectedStation] : [selectedStation, reference];
       return selections.filter(Boolean).flatMap(selection => {
@@ -1357,6 +1432,7 @@
       });
     },
   });
+  setPointView(pointView);
 
   async function openInitialStation() {
     const {network, code: linkedCode} = linkedStation(params.get("station") || "");

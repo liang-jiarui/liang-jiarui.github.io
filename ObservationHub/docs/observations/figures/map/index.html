@@ -7,10 +7,10 @@
   <title>Station map · ObservationHub</title>
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=5a55944aed40">
+  <link rel="stylesheet" href="map.css?v=ab8020b9e60b">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="../../gallery-analysis.js?v=6bfeaf10abdb"></script>
-  <script defer src="map.js?v=9cf39700393d"></script>
+  <script defer src="map.js?v=1f1c07eff513"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,20 +34,31 @@
       <section class="panel map-panel" aria-label="Station locations and map layers">
         <div class="map-toolbar">
           <div class="views" role="group" aria-label="Map extent">
-            <button type="button" id="world-view">World</button>
-            <button type="button" id="china-view">China</button>
+            <button type="button" id="world-view" title="Reset to world view">World</button>
+            <button type="button" id="china-view" title="Focus on China">China</button>
           </div>
           <details class="layer-picker">
             <summary>Layers</summary>
             <div id="layer-options"></div>
           </details>
         </div>
-        <div id="map" role="region" aria-label="Interactive station map"></div>
+        <div class="map-surface">
+          <div id="map" role="region" aria-label="Interactive station map" aria-describedby="map-help"></div>
+          <div class="map-selection" id="map-selection" hidden>
+            <div class="map-selection-site">
+              <i class="key selected" aria-hidden="true"></i>
+              <strong id="map-station-name"></strong>
+            </div>
+            <a href="#time-series">View time series</a>
+          </div>
+        </div>
         <div class="map-caption">
           <span><i class="key" aria-hidden="true"></i> NOAA station</span>
-          <span><i class="key selected" aria-hidden="true"></i> Selected</span>
+          <p id="map-help">
+            <span class="mouse-hint">Drag to pan · Scroll or double-click to zoom</span>
+            <span class="touch-hint">Drag to pan · Pinch to zoom</span>
+          </p>
           <span id="layer-status" role="status"></span>
-          <a class="series-jump" href="#time-series">View time series</a>
         </div>
       </section>
 
@@ -65,7 +76,7 @@
       </section>
     </div>
 
-    <section class="panel series-panel" id="time-series" aria-labelledby="series-title">
+    <section class="panel series-panel" id="time-series" aria-labelledby="series-title" tabindex="-1">
       <header class="series-header">
         <div>
           <h2 id="series-title">Time series</h2>

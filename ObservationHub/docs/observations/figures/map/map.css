@@ -48,17 +48,29 @@ h2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.024em; }
 #layer-options { position: absolute; inset: calc(100% + .4rem) 0 auto auto; min-width: 12rem; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: .45rem; background: white; box-shadow: 0 5px 20px #17363322; }
 #layer-options label { display: flex; align-items: center; gap: .45rem; padding: .28rem 0; white-space: nowrap; cursor: pointer; }
 input[type="checkbox"] { accent-color: var(--teal); }
-#map { isolation: isolate; height: clamp(21rem, 53vh, 33rem); background: #dce8ee; }
+.map-surface { position: relative; }
+#map { isolation: isolate; height: clamp(24rem, 59svh, 40rem); background: #dce8ee; }
+#map:focus-visible { outline-offset: -3px; }
 #map .leaflet-control-attribution { color: var(--muted); }
-.station-marker { border: 2px solid #fff; border-radius: 50%; background: var(--station); box-shadow: 0 0 0 1px #10443e5e; }
-.station-marker:hover, .station-marker:focus-visible { box-shadow: 0 0 0 4px #145d5159; }
-.station-marker.selected, .key.selected { background: var(--selected); }
-.station-marker.selected { box-shadow: 0 0 0 3px #a04d2066; }
-.map-caption { min-height: 2.5rem; color: var(--muted); font-size: .875rem; }
+#map .leaflet-control-zoom { overflow: hidden; margin: 0 .75rem .55rem 0; border: 1px solid #adbfba; border-radius: .65rem; box-shadow: 0 3px 12px #152e2b24; }
+#map .leaflet-control-zoom a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; line-height: 1; color: var(--ink); font-family: inherit; }
+#map .leaflet-control-zoom a.leaflet-disabled { color: #71817d; }
+#map .leaflet-control-zoom a:focus-visible { outline-offset: -3px; }
+#map .leaflet-zoom-anim .leaflet-zoom-animated { transition-duration: .16s; }
+.station-marker { display: grid; place-items: center; }
+.station-marker::before { content: ""; width: .85rem; height: .85rem; border: 2px solid #fff; border-radius: 50%; background: var(--station); box-shadow: 0 0 0 1px #10443e5e; }
+.station-marker:is(:hover, :focus-visible)::before { box-shadow: 0 0 0 4px #145d5159; }
+.station-marker.selected::before, .key.selected { background: var(--selected); }
+.station-marker.selected::before { box-shadow: 0 0 0 3px #a04d2066; }
+.map-selection { position: absolute; z-index: 1; inset: auto auto 1.9rem .75rem; display: grid; gap: .05rem; max-width: min(21rem, calc(100% - 5rem)); padding: .5rem .7rem; border: 1px solid #b6c8c1; border-radius: .6rem; background: #fff; box-shadow: 0 3px 12px #152e2b24; }
+.map-selection-site { display: flex; align-items: center; gap: .45rem; min-width: 0; font-size: .9rem; }
+.map-selection-site strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-selection a { justify-self: start; padding: .2rem .15rem; font-size: .875rem; }
+.map-caption { min-height: 2.5rem; justify-content: space-between; color: var(--muted); font-size: .875rem; }
 .map-caption > span { display: inline-flex; gap: .35rem; align-items: center; }
 #layer-status:empty { display: none; }
-.series-jump { margin-inline-start: auto; }
-.key { width: .65rem; height: .65rem; border-radius: 50%; background: var(--station); }
+.touch-hint { display: none; }
+.key { flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--station); }
 .station-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .station-filters { display: grid; gap: .32rem; padding: .85rem .9rem .7rem; }
 .station-filters label, .series-controls label { font-size: .88rem; font-weight: 650; }
@@ -87,6 +99,11 @@ input[type="checkbox"] { accent-color: var(--teal); }
 footer { padding-block: .8rem 1.5rem; font-size: .82rem; overflow-wrap: anywhere; }
 @media (max-width: 51rem) {
   .workspace, .series-controls { grid-template-columns: minmax(0, 1fr); }
-  #map { height: clamp(18rem, 48vh, 28rem); }
+  #map { height: clamp(21rem, 56svh, 32rem); }
   #station-list { max-height: 12.5rem; }
+}
+@media (pointer: coarse) {
+  .mouse-hint { display: none; }
+  .touch-hint { display: inline; }
+  .map-selection a { padding-block: .42rem; }
 }

@@ -38,20 +38,59 @@
 
   const world = [[-90, -180], [90, 180]];
   const china = [[3, 72], [55, 136]];
+  const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stationZoom = 3;
   const map = L.map("map", {
-    crs: L.CRS.EPSG4326, maxBounds: [[-100, -200], [100, 200]], maxBoundsViscosity: 1,
-    minZoom: -2, maxZoom: 7, zoomSnap: 0.25, scrollWheelZoom: false,
+    crs: L.CRS.EPSG4326, maxBounds: [[-100, -200], [100, 200]], maxBoundsViscosity: 0.85,
+    minZoom: -2, maxZoom: 7, zoomSnap: 0, zoomDelta: 0.75, zoomControl: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: true, touchZoom: true, bounceAtZoomLimits: false,
+    inertia: motion, inertiaMaxSpeed: 1400, zoomAnimation: motion,
   });
+  L.control.zoom({position: "bottomright"}).addTo(map);
   L.control.scale({imperial: false}).addTo(map);
-  map.setView([0, 0], 0);
 
-  function fit(bounds) {
-    map.fitBounds(bounds, {padding: [12, 12], animate: false});
+  // Keep wheel input that arrives during a zoom animation for the next frame.
+  let wheelPixels = 0;
+  let wheelPoint;
+  let wheelFrame;
+  let zooming = false;
+
+  function scheduleWheelZoom() {
+    if (!wheelPixels || wheelFrame || zooming) return;
+    wheelFrame = requestAnimationFrame(() => {
+      wheelFrame = undefined;
+      if (!wheelPixels || zooming) return;
+      const change = Math.max(-2, Math.min(2, wheelPixels / 150));
+      const current = map.getZoom();
+      const target = Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), current + change));
+      wheelPixels = 0;
+      if (target !== current) map.setZoomAround(wheelPoint, target, {animate: motion});
+    });
   }
 
-  fit(world);
-  byId("world-view").addEventListener("click", () => fit(world));
-  byId("china-view").addEventListener("click", () => fit(china));
+  map.on("zoomstart", () => { zooming = true; });
+  map.on("zoomend", () => {
+    zooming = false;
+    scheduleWheelZoom();
+  });
+  map.on("dragstart", () => { wheelPixels = 0; });
+  map.getContainer().addEventListener("wheel", event => {
+    const delta = L.DomEvent.getWheelDelta(event);
+    if (!delta) return;
+    event.preventDefault();
+    wheelPixels += delta;
+    wheelPoint = map.mouseEventToContainerPoint(event);
+    scheduleWheelZoom();
+  }, {passive: false});
+
+  function fit(bounds, animate) {
+    map.fitBounds(bounds, {padding: [16, 16], animate});
+  }
+
+  fit(world, false);
+  byId("world-view").addEventListener("click", () => fit(world, motion));
+  byId("china-view").addEventListener("click", () => fit(china, motion));
   byId("layer-source").textContent = layerSource;
 
   const layerErrors = new Set();
@@ -80,7 +119,7 @@
         overlay ||= L.geoJSON(data, {
           pane: layer.id,
           interactive: false,
-          renderer: L.canvas({pane: layer.id}),
+          renderer: L.canvas({pane: layer.id, padding: 0.3}),
           style: feature => ({...layer.style, dashArray: feature.properties.boundary_type === "争议" ? "4 4" : null}),
         });
         overlay.addTo(map);
@@ -98,13 +137,13 @@
     update();
   });
 
-  const markerIcon = L.divIcon({className: "station-marker", iconSize: [14, 14]});
+  const markerIcon = L.divIcon({className: "station-marker", iconSize: [28, 28]});
   const markers = new Map();
   for (const [code, station] of stationEntries) {
     if (!isMapped(station)) continue;
     const label = `${code} · ${station.name}`;
     const marker = L.marker([station.lat, station.lon], {icon: markerIcon, title: label});
-    marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -7]});
+    marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
     marker.on("add", () => markSelected(code));
     marker.on("click", () => selectStation(code));
     markers.set(code, marker);
@@ -134,8 +173,8 @@
     button.addEventListener("click", () => {
       selectStation(code);
       const marker = markers.get(code);
-      if (marker && !map.getBounds().pad(-0.06).contains(marker.getLatLng())) {
-        map.panTo(marker.getLatLng(), {animate: false});
+      if (marker) {
+        map.setView(marker.getLatLng(), Math.max(map.getZoom(), stationZoom), {animate: motion});
       }
     });
     li.append(button);
@@ -234,7 +273,11 @@
     if (previous) markSelected(previous);
     markSelected(code);
     saveSelection();
-    byId("series-title").textContent = `${code} · ${site.name}`;
+    const name = site.name === code ? code : `${code} · ${site.name}`;
+    byId("map-station-name").textContent = name;
+    byId("map-station-name").title = name;
+    byId("map-selection").hidden = false;
+    byId("series-title").textContent = name;
     const coords = isMapped(site) ? `${site.lat.toFixed(3)}°, ${site.lon.toFixed(3)}°` : "Coordinates unavailable";
     byId("station-meta").textContent = [site.country, coords, `${site.series} records`].filter(Boolean).join(" · ");
     const archive = byId("station-archive");
@@ -275,5 +318,7 @@
   const linkedStation = params.get("station");
   const initial = [linkedStation, "WLG", stationEntries[0][0]].find(code => Object.hasOwn(stations, code));
   selectStation(initial);
-  if (linkedStation === initial && markers.has(initial)) map.setView(markers.get(initial).getLatLng(), 3, {animate: false});
+  if (linkedStation === initial && markers.has(initial)) {
+    map.setView(markers.get(initial).getLatLng(), stationZoom, {animate: false});
+  }
 })();

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T00:22:28Z",
+  "updated_at": "2026-12-05T01:05:59Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -6496,6 +6496,50 @@
       "description": "从冷启动积分 1 天，验证 EAM、ELM、MPAS-Ocean、MPAS-Seaice 和 MOSART 的耦合及终点重启归档。"
     },
     {
+      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 个月",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1m",
+      "keywords": [
+        "0001-01-01",
+        "0001-02-01",
+        "@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m",
+        "E3SM · ne4 全耦合短测",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "e3sm",
+        "e3sm_coupled_smoke",
+        "ne4pg2_oQU480",
+        "smoke",
+        "wcycl1850ns_ne4_1m",
+        "全耦合短测"
+      ],
+      "description": "从冷启动通过 SSH 直接积分 1 个月，检查月平均输出及终点重启归档。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1y",
+      "keywords": [
+        "0001-01-01",
+        "0002-01-01",
+        "@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y",
+        "E3SM · ne4 全耦合短测",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "e3sm",
+        "e3sm_coupled_smoke",
+        "ne4pg2_oQU480",
+        "smoke",
+        "wcycl1850ns_ne4_1y",
+        "全耦合短测"
+      ],
+      "description": "从冷启动通过 SSH 直接积分 1 年，检查十二个月的平均输出及终点重启归档。"
+    },
+    {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
       "hub": "EMH",
       "type": "Simulation",
@@ -6559,7 +6603,7 @@
         "e3sm_ocean_smoke",
         "smoke"
       ],
-      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU240 耦合映射。冷启动积分 1 天并写出终点重启。"
+      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU240。冷启动积分 1 天并写出终点重启。"
     },
     {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
@@ -6581,7 +6625,7 @@
         "e3sm_ocean_smoke",
         "smoke"
       ],
-      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU480 耦合映射。冷启动积分 1 天并写出终点重启。"
+      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU480。冷启动积分 1 天并写出终点重启。"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -8490,6 +8534,236 @@
       "description": "test"
     },
     {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1930",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1930_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_ALL_1930_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1940",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1940_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_ALL_1940_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1960",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1960_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_ALL_1960_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1970",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1970_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_ALL_1970_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1980",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1980_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_ALL_1980_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1930",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1930_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_NoFIRE_1930_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1940",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1940_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_NoFIRE_1940_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1960",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1960_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_NoFIRE_1960_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1970",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1970_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_NoFIRE_1970_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1980",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1980_20260704",
+      "keywords": [
+        "2000-01-01",
+        "2001-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
+        "FCSD_HCO",
+        "FireEarth · chapter4",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "test/atm/HEMCO_surface_fire_emis_20260704",
+        "test_FCSD_HCO_NoFIRE_1980_20260704"
+      ],
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year."
+    },
+    {
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/e01_test_20260920_ISSP245Clm50BgcCrop_f19_f19_mg17_20240101-20240105",
       "hub": "EMH",
       "type": "Simulation",
@@ -8752,6 +9026,227 @@
         "simulation"
       ],
       "description": "FireEarth 工作案例，任务 fireearth_chapter4。案例 fe_test_e2_lnd_met2023_hold2023_20260925。组 chapter4/v20260919/test/lnd/hold2023_20260925。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE hybrid。参考案例 e1_lnd_all_20260724，参考日期 2024-01-01。2024-01-01 至 2049-01-01（终点不含）。每段 25 年，RESUBMIT 0，合计 25 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · ALL · 1850–1900",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe1_lnd_all_1850_1900",
+      "keywords": [
+        "1850-01-01",
+        "1901-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_1900",
+        "e1_lnd_all_1850_1900",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1850-01-01 to 1901-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850Fire · 1850–1900",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe2_lnd_1850fire_1850_1900",
+      "keywords": [
+        "1850-01-01",
+        "1901-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_1900",
+        "e2_lnd_1850fire_1850_1900",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1850-01-01 to 1901-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · NoFire · 1850–1900",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe3_lnd_nofire_1850_1900",
+      "keywords": [
+        "1850-01-01",
+        "1901-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_1900",
+        "e3_lnd_nofire_1850_1900",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1850-01-01 to 1901-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · ALL · 1901–2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e1_lnd_all",
+      "keywords": [
+        "1901-01-01",
+        "2024-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_2023",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "v20260919_e1_lnd_all"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1901-01-01 to 2024-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850Fire · 1901–2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e2_lnd_1850fire",
+      "keywords": [
+        "1901-01-01",
+        "2024-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_2023",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "v20260919_e2_lnd_1850fire"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1901-01-01 to 2024-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · NoFire · 1901–2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e3_lnd_nofire",
+      "keywords": [
+        "1901-01-01",
+        "2024-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_2023",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "v20260919_e3_lnd_nofire"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1901-01-01 to 2024-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · Regular spinup · 201–1400",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup1850_crujra",
+      "keywords": [
+        "0201-01-01",
+        "1401-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
+        "FireEarth · chapter4",
+        "I1850Clm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_spinup",
+        "e_X_lnd_spinup1850_crujra",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, Regular spinup. Configured integration 0201-01-01 to 1401-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · Accelerated spinup · 1–200",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup_AD_crujra",
+      "keywords": [
+        "0001-01-01",
+        "0201-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
+        "FireEarth · chapter4",
+        "I1850Clm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/1850_spinup",
+        "e_X_lnd_spinup_AD_crujra",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, Accelerated spinup. Configured integration 0001-01-01 to 0201-01-01 (exclusive)."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850 Ndep · 1850–1900",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1850_1900%2Fv20261030_e4_clm_1850ndep_1850_1900",
+      "keywords": [
+        "1850-01-01",
+        "1901-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/20261030/1850_1900",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "incomplete",
+        "simulation",
+        "v20261030_e4_clm_1850ndep_1850_1900"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1850-01-01 to 1901-01-01 (exclusive). Slurm job 310536 was cancelled on 2026-11-03. No endpoint restart was produced."
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850 Ndep · 1901–2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1901_2023%2Fv20261030_e4_clm_1850ndep_1901_2023",
+      "keywords": [
+        "1901-01-01",
+        "2024-01-01",
+        "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
+        "FireEarth · chapter4",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "chapter4/v20260919/a_GFED4/lnd/20261030/1901_2023",
+        "f19_f19_mg17",
+        "fireearth_chapter4",
+        "simulation",
+        "v20261030_e4_clm_1850ndep_1901_2023"
+      ],
+      "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1901-01-01 to 2024-01-01 (exclusive). The continuation was held after cancellation of the parent run."
     },
     {
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e10_atm_FCSD_HCO_NoFIRE_1890",
@@ -10000,6 +10495,7 @@
         "cesm",
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP245",
+        "completed",
         "f19_f19_mg17",
         "fireearth_chapter4",
         "simulation",
@@ -10022,6 +10518,7 @@
         "cesm",
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP245",
+        "completed",
         "f19_f19_mg17",
         "fireearth_chapter4",
         "simulation",
@@ -10089,6 +10586,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP245",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e61_atm_FCSD_HCO_ALL_SSP245_2050"
@@ -10111,6 +10609,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP245",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e62_atm_FCSD_HCO_NoFIRE_SSP245_2050"
@@ -10309,6 +10808,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP245",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e71_atm_FCSD_HCO_ALL_SSP245_2100"
@@ -10331,6 +10831,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP245",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e72_atm_FCSD_HCO_NoFIRE_SSP245_2100"
@@ -10353,6 +10854,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP370",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e73_atm_FCSD_HCO_ALL_SSP370_2030"
@@ -10375,6 +10877,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP370",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e74_atm_FCSD_HCO_NoFIRE_SSP370_2030"
@@ -10441,6 +10944,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP370",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e77_atm_FCSD_HCO_ALL_SSP370_2050"
@@ -10463,6 +10967,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP370",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e78_atm_FCSD_HCO_NoFIRE_SSP370_2050"
@@ -10661,6 +11166,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP370",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e87_atm_FCSD_HCO_ALL_SSP370_2100"
@@ -10683,6 +11189,7 @@
         "cesm2_3_alpha17e",
         "chapter4/v20261119/GFED4_month/atm/2030_2100_SSP370",
         "f19_f19_mg17",
+        "failed",
         "fireearth_chapter4",
         "simulation",
         "v20260919_e88_atm_FCSD_HCO_NoFIRE_SSP370_2100"
@@ -13953,7 +14460,7 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fad",
       "keywords": [
         "0351-01-01",
-        "0360-12-31",
+        "0361-01-01",
         "@fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad",
         "CLM5.0 自旋",
         "FireEarth · CLM5.0 自旋 360＋600 年",
@@ -13975,7 +14482,7 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm_spinup%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad",
       "keywords": [
         "0361-01-01",
-        "0960-12-31",
+        "0961-01-01",
         "@fireearth_clm_spinup/cesm/cesm2_3_alpha17e/postad",
         "CLM5.0 自旋",
         "FireEarth · CLM5.0 自旋 360＋600 年",
@@ -15664,67 +16171,70 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E36 · IHistClm50BgcCrop",
+      "title": "CLM5 · ALL · 1850–2023",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "keywords": [
         "1850-01-01",
-        "1874-01-01",
+        "2024-01-01",
         "@fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
         "FireEarth · test",
         "IHistClm50BgcCrop",
         "cesm",
         "cesm2_3_alpha17e",
+        "completed",
         "f19_f19_mg17",
         "fe_e1_lnd_all_20260724",
         "fireearth_test",
         "simulation",
         "test/lnd/ndep_1850_2023_20260724"
       ],
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_e1_lnd_all_20260724。组 test/lnd/ndep_1850_2023_20260724。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE branch。参考案例 e1_lnd_all_20260724，参考日期 2000-01-01。1850-01-01 至 1874-01-01（终点不含）。每段 24 年，RESUBMIT 0，合计 24 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。"
+      "description": "FireEarth CLM5.0, ALL nitrogen deposition. Completed in three stages: 1850–1900, 1901–1999 and 2000–2023. The XML below is the saved final 24-year continuation configuration."
     },
     {
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E37 · IHistClm50BgcCrop",
+      "title": "CLM5 · 1850Fire · 1850–2023",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "keywords": [
         "1850-01-01",
-        "1874-01-01",
+        "2024-01-01",
         "@fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
         "FireEarth · test",
         "IHistClm50BgcCrop",
         "cesm",
         "cesm2_3_alpha17e",
+        "completed",
         "f19_f19_mg17",
         "fe_e2_lnd_1850fire_20260724",
         "fireearth_test",
         "simulation",
         "test/lnd/ndep_1850_2023_20260724"
       ],
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_e2_lnd_1850fire_20260724。组 test/lnd/ndep_1850_2023_20260724。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE branch。参考案例 e2_lnd_1850fire_20260724，参考日期 2000-01-01。1850-01-01 至 1874-01-01（终点不含）。每段 24 年，RESUBMIT 0，合计 24 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。"
+      "description": "FireEarth CLM5.0, 1850Fire nitrogen deposition. Completed in three stages: 1850–1900, 1901–1999 and 2000–2023. The XML below is the saved final 24-year continuation configuration."
     },
     {
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E38 · IHistClm50BgcCrop",
+      "title": "CLM5 · NoFire · 1850–2023",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "keywords": [
         "1850-01-01",
-        "1874-01-01",
+        "2024-01-01",
         "@fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
         "FireEarth · test",
         "IHistClm50BgcCrop",
         "cesm",
         "cesm2_3_alpha17e",
+        "completed",
         "f19_f19_mg17",
         "fe_e3_lnd_nofire_20260724",
         "fireearth_test",
         "simulation",
         "test/lnd/ndep_1850_2023_20260724"
       ],
-      "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_e3_lnd_nofire_20260724。组 test/lnd/ndep_1850_2023_20260724。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE branch。参考案例 e3_lnd_nofire_20260724，参考日期 2000-01-01。1850-01-01 至 1874-01-01（终点不含）。每段 24 年，RESUBMIT 0，合计 24 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。"
+      "description": "FireEarth CLM5.0, NoFire nitrogen deposition. Completed in three stages: 1850–1900, 1901–1999 and 2000–2023. The XML below is the saved final 24-year continuation configuration."
     },
     {
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e39_test_e_X_lnd_hist1850_1900_crujra_oneyear_20260705_IHistClm50BgcCrop_f19_f19_mg17_18500101-18500105",
@@ -21435,6 +21945,28 @@
         "historical_runs",
         "reference",
         "smoke_FCHIST"
+      ],
+      "description": "Historical experiment with recorded run evidence."
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fire_Ndep · CLM5 · Fixed 1850 Ndep · 2000–2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_lnd_all_1850ndep",
+      "keywords": [
+        "2000-01-01",
+        "2024-01-01",
+        "@historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep",
+        "Historical runs",
+        "IHistClm50BgcCrop",
+        "cesm",
+        "cesm2_3_alpha17e",
+        "completed",
+        "e1_lnd_all_1850ndep",
+        "f19_f19_mg17",
+        "historical_runs",
+        "reference"
       ],
       "description": "Historical experiment with recorded run evidence."
     },
@@ -39229,7 +39761,7 @@
         "Ocean biogeochemistry"
       ],
       "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
-      "content_hash": "3053532934ee67aab52a9101f193c32fa356e903e669ac94f2e4ae245e2eaa7d"
+      "content_hash": "09f7f74a59f933872a3042b1cf1131358ead536e062beddd9470e0637c0cc0bf"
     },
     {
       "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
@@ -39488,62 +40020,264 @@
   ],
   "recent": [
     {
-      "id": "emh:task:e3sm_ocean_smoke",
+      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m",
       "hub": "EMH",
-      "type": "Task",
-      "title": "E3SM · MPAS-Ocean 粗分辨率短测",
-      "url": "../EarthModelHub/docs/simulations/?task=e3sm_ocean_smoke",
-      "date": "2026-12-05T00:22:28Z",
+      "type": "Simulation",
+      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 个月",
+      "description": "从冷启动通过 SSH 直接积分 1 个月，检查月平均输出及终点重启归档。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1m",
+      "date": "2026-12-05T01:05:59Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
+      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · CORE-II · 240 km · 1 天",
-      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu240_1d",
-      "date": "2026-12-05T00:22:28Z",
+      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 年",
+      "description": "从冷启动通过 SSH 直接积分 1 年，检查十二个月的平均输出及终点重启归档。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1y",
+      "date": "2026-12-05T01:05:59Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 天",
-      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu480_1d",
-      "date": "2026-12-05T00:22:28Z",
+      "title": "BB4MIPS anchor · ALL · 1930",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1930_20260704",
+      "date": "2026-12-05T01:05:59Z",
       "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1940",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1940_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1960",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1960_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1970",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1970_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · ALL · 1980",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1980_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1930",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1930_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1940",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1940_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1960",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1960_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1970",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1970_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "BB4MIPS anchor · NoFIRE · 1980",
+      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1980_20260704",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · ALL · 1850–1900",
+      "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe1_lnd_all_1850_1900",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850Fire · 1850–1900",
+      "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe2_lnd_1850fire_1850_1900",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · NoFire · 1850–1900",
+      "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe3_lnd_nofire_1850_1900",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · ALL · 1901–2023",
+      "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e1_lnd_all",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850Fire · 1901–2023",
+      "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e2_lnd_1850fire",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · NoFire · 1901–2023",
+      "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e3_lnd_nofire",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · Regular spinup · 201–1400",
+      "description": "FireEarth chapter 4 CLM5.0, Regular spinup. Configured integration 0201-01-01 to 1401-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup1850_crujra",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · Accelerated spinup · 1–200",
+      "description": "FireEarth chapter 4 CLM5.0, Accelerated spinup. Configured integration 0001-01-01 to 0201-01-01 (exclusive).",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup_AD_crujra",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850 Ndep · 1850–1900",
+      "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1850-01-01 to 1901-01-01 (exclusive). Slurm job 310536 was cancelled on 2026-11-03. No endpoint restart was produced.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1850_1900%2Fv20261030_e4_clm_1850ndep_1850_1900",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM5 · 1850 Ndep · 1901–2023",
+      "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1901-01-01 to 2024-01-01 (exclusive). The continuation was held after cancellation of the parent run.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1901_2023%2Fv20261030_e4_clm_1850ndep_1901_2023",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "Fire_Ndep · CLM5 · Fixed 1850 Ndep · 2000–2023",
+      "description": "Historical experiment with recorded run evidence.",
+      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_lnd_all_1850ndep",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "added"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:clow-2025-james",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
+      "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
+      "url": "paper-replicates/#clow-2025-james",
+      "date": "2026-12-05T01:05:59Z",
+      "change": "updated"
     },
     {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
       "hub": "EMH",
       "type": "Simulation",
       "title": "E3SM · MPAS-Ocean · JRA55-do · 240 km · 1 天",
-      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU240 耦合映射。冷启动积分 1 天并写出终点重启。",
+      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU240。冷启动积分 1 天并写出终点重启。",
       "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu240_1d",
-      "date": "2026-12-05T00:22:28Z",
-      "change": "added"
+      "date": "2026-12-05T01:05:59Z",
+      "change": "updated"
     },
     {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
       "hub": "EMH",
       "type": "Simulation",
       "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
-      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU480 耦合映射。冷启动积分 1 天并写出终点重启。",
+      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU480。冷启动积分 1 天并写出终点重启。",
       "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
-      "date": "2026-12-05T00:22:28Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:e3sm_coupled_smoke",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "E3SM · ne4 全耦合短测",
-      "url": "../EarthModelHub/docs/simulations/?task=e3sm_coupled_smoke",
-      "date": "2026-12-05T00:07:56Z",
-      "change": "added"
+      "date": "2026-12-05T01:05:59Z",
+      "change": "updated"
     },
     {
       "id": "obshub:dataset:noaa_station_observations",
@@ -39553,195 +40287,6 @@
       "description": "Browse atmospheric composition measurements from the NOAA GML trace-gas archive and the SUNVEx/RECAP-CA fixed ground sites. Filter by station or variable, view a sample of recorded values, and download the full record from NOAA.",
       "url": "../ObservationHub/docs/observations/?dataset=noaa_station_observations",
       "date": "2026-12-05T00:07:56Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 天",
-      "description": "从冷启动积分 1 天，验证 EAM、ELM、MPAS-Ocean、MPAS-Seaice 和 MOSART 的耦合及终点重启归档。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1d",
-      "date": "2026-12-05T00:07:56Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GCClassic 14.8.0 · 官方 1 个月 FullChem benchmark",
-      "description": "采用官方运行目录、起始重启和气象，保留 HEMCO 在线自然排放，复跑后逐格对照 AWS 基准的诊断与终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_1month%2Fgeoschem%2Fgc_14_8_0%2Fbenchmark_4x5_merra2_201907",
-      "date": "2026-12-04T06:06:33Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:gcclassic_official_nested",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "GEOS-Chem Classic · 官方嵌套集成测试",
-      "description": "使用官方 v14.8.0 集成测试套件的北美嵌套配置，核对同版本发布基准与嵌套测试的适用范围。",
-      "url": "../EarthModelHub/docs/simulations/?task=gcclassic_official_nested",
-      "date": "2026-12-04T06:00:59Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcclassic_official_nested/geoschem/gc_14_8_0/nested_na_merra2_fullchem_20min",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GCClassic 14.8.0 · 官方北美嵌套集成测试",
-      "description": "官方 integrationTestCreate.sh 的 MERRA-2、北美 0.5°×0.625°、47 层标准 FullChem 20 分钟测试。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcclassic_official_nested%2Fgeoschem%2Fgc_14_8_0%2Fnested_na_merra2_fullchem_20min",
-      "date": "2026-12-04T06:00:59Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp16",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "亚洲 MERRA-2 嵌套数值回归 · 16 线程",
-      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp16",
-      "date": "2026-12-04T05:57:44Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_200811",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fisher · CO_Benchmark 2008 年 11 月配置",
-      "description": "作者公开的 1 个月诊断配置比较 COprod 与 oldOH_COprod，两组输入为作者存放的 BPCH 月输出。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_v9_01_03_fisher%2Fbenchmark_fisher_200811",
-      "date": "2026-12-04T05:57:44Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GEOS-Chem 14.6.3 · Tagged CO 默认 OH 初始化检查",
-      "description": "探索性月积分在初始化时停止，样例 carbon 重启缺少来源标签字段 SPC_COus。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_14_6_3%2Fbenchmark_tagco_merra2_201901",
-      "date": "2026-12-04T05:57:44Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_14_6_3/benchmark_tagco_merra2_201901_archived_oh",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GEOS-Chem 14.6.3 · Tagged CO 归档 OH 初始化检查",
-      "description": "探索性月积分在初始化时停止，样例 carbon 重启缺少来源标签字段 SPC_COus。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_14_6_3%2Fbenchmark_tagco_merra2_201901_archived_oh",
-      "date": "2026-12-04T05:57:44Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:gcclassic_official_1month",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "GEOS-Chem Classic 官方 1 个月 benchmark",
-      "description": "对照 GEOS-Chem Support Team 的 GCClassic 14.8.0 发布基准，复跑 2019 年 7 月的 MERRA-2 全球全化学模拟。",
-      "url": "../EarthModelHub/docs/simulations/?task=gcclassic_official_1month",
-      "date": "2026-12-04T05:46:15Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:geoschem_tagco_benchmark",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "GEOS-Chem Classic · Tagged CO benchmark",
-      "url": "../EarthModelHub/docs/simulations/?task=geoschem_tagco_benchmark",
-      "date": "2026-12-04T05:46:15Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "亚洲 MERRA-2 嵌套数值回归 · 1 线程",
-      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp1",
-      "date": "2026-12-04T05:46:15Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gc_legacy/geoschem/gc_12_3_0/benchmark_nested_as_6h_omp8",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "亚洲 MERRA-2 嵌套数值回归 · 8 线程",
-      "description": "GC Classic 12.3.0，2019-12-01 六小时配对短跑。使用同版本全球归档的初值和旧格式 2°×2.5° 边界场。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gc_legacy%2Fgeoschem%2Fgc_12_3_0%2Fbenchmark_nested_as_6h_omp8",
-      "date": "2026-12-04T05:46:15Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@geoschem_tagco_benchmark/geoschem/gc_v9_01_03_fisher/benchmark_fisher_2009_2011",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Fisher 2017 · 原版 Tagged CO benchmark",
-      "description": "GEOS-Chem v9-01-03 的基础 CO-only、改进 CO-only 和全化学三组 2009–2011 年对照。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40geoschem_tagco_benchmark%2Fgeoschem%2Fgc_v9_01_03_fisher%2Fbenchmark_fisher_2009_2011",
-      "date": "2026-12-04T05:46:15Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@benchmark/gcadj/gcadj_v36/benchmark_geosfp_2x25_pbl",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "GC-adjoint v36 · GEOS-FP 2°×2.5° PBL 梯度候选",
-      "description": "Slurm 作业 352976_16 完成原版 v36 的 3 小时正向积分，PBL 伴随回算首次加载检查点时发生段错误，未生成梯度。另有同气象与网格的已通过正向短测。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40benchmark%2Fgcadj%2Fgcadj_v36%2Fbenchmark_geosfp_2x25_pbl",
-      "date": "2026-12-04T02:34:44Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:fireearth_gcb2026_bgc_crop",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "FireEarth · GCB2026 BGCCROP f19",
-      "description": "Paired CLM5.0 and ELM-CN rainfed crop simulations with GCB2026 CRU–JRA-3Q f19 forcing. Each has 360 years of AD spinup, 600 years of post-AD spinup and two historical stages from 1850 to 2025.",
-      "url": "../EarthModelHub/docs/simulations/?task=fireearth_gcb2026_bgc_crop",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · CLM5.0 · GCB2026 · 360-year AD spinup",
-      "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Cold start with fixed 1850 boundary conditions.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fcesm%2Fcesm2_3_alpha17e%2Fad",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1850_1900",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · CLM5.0 · GCB2026 · Historical 1850–1900",
-      "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-960 post-AD land state. CO₂, land use and N deposition follow the historical series.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fcesm%2Fcesm2_3_alpha17e%2Fhist_1850_1900",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/hist_1901_2025",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · CLM5.0 · GCB2026 · Historical 1901–2025",
-      "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–2025 year-matched. Resume from the 1901 restart with year-matched meteorology.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fcesm%2Fcesm2_3_alpha17e%2Fhist_1901_2025",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · CLM5.0 · GCB2026 · 600-year post-AD spinup",
-      "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-360 AD restart and disable accelerated decomposition.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad",
-      "date": "2026-12-04T02:02:18Z",
       "change": "added"
     },
     {
@@ -40072,16 +40617,6 @@
       "description": "Level 2 methane NetCDF files for 2009–2025, including the 2021 data used in the course.",
       "url": "../ObservationHub/docs/observations/?dataset=gosat_ch4_ocpr_v9",
       "date": "2026-12-02T05:52:47Z",
-      "change": "updated"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:clow-2025-james",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
-      "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
-      "url": "paper-replicates/#clow-2025-james",
-      "date": "2026-12-02T02:05:30Z",
       "change": "updated"
     },
     {

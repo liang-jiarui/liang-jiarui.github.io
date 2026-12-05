@@ -122,12 +122,16 @@
     button.addEventListener("click", () => showDetails(row, tr, button));
     variable.append(button, node("small", [row.unit, typeLabel(row.kind)].filter(Boolean).join(" · ")));
     const method = node("td", `${row.network} · ${row.frequency}`);
+    method.dataset.label = "Program and method";
     method.append(node("small", row.method));
     const start = row.start?.slice(0, 10);
     const end = row.end?.slice(0, 10);
     const period = node("td", start === end ? start || "—" : `${start} – ${end}`, "nowrap");
+    period.dataset.label = "Available values (UTC)";
     const count = node("td", `${number.format(row.values)} / ${number.format(row.rows)}`, "nowrap");
+    count.dataset.label = "Values / source rows";
     const source = node("td", null, "nowrap");
+    source.dataset.label = "Data file";
     source.append(dataLink(row));
     tr.append(th, variable, method, period, count, source);
     return tr;

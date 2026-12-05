@@ -1,33 +1,36 @@
 :root {
   color-scheme: light;
-  --ink: #19362f;
-  --muted: #486559;
-  --green: #11664d;
-  --line: #cedbd3;
-  --pale: #edf4ee;
+  --ink: #152e2b;
+  --muted: #526765;
+  --green: #145d51;
+  --line: #dce6e3;
+  --pale: #e7f2ee;
   font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   color: var(--ink);
-  background: #f7f9f5;
+  background: #f4f7f6;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
 a { color: var(--green); text-underline-offset: .22em; }
 a:hover { color: #063e31; }
-:focus-visible { outline: 3px solid #cb8128; outline-offset: 3px; }
-.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .7rem max(1rem, calc((100% - 80rem) / 2)); background: #fff; border-bottom: 1px solid var(--line); }
+:focus-visible { outline: 2px solid #21796d; outline-offset: 3px; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; min-height: 4.25rem; padding: .55rem max(1rem, calc((100% - 86rem) / 2)); color: #f2f9f6; background: #173633; }
 .brand { display: inline-flex; gap: .55rem; align-items: center; font-weight: 750; color: var(--ink); text-decoration: none; }
-.brand span { width: 1.65rem; line-height: 1.65rem; text-align: center; background: var(--ink); color: white; border-radius: 50%; }
+.masthead :is(.brand, a:hover) { color: #f2f9f6; }
+.masthead :focus-visible { outline-color: #9fe0c9; }
+.brand span { width: 1.8rem; line-height: 1.8rem; text-align: center; background: #d9efe6; color: #173633; border-radius: 50%; }
 .masthead nav, .links, .dataset-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; }
 .masthead nav { font-size: .9rem; }
-.library, .reading { width: min(100% - 2.25rem, 78rem); margin: clamp(1.6rem, 4vw, 3.2rem) auto 4rem; }
+.masthead nav a { color: #cee0db; }
+.library, .reading { width: min(100% - 2.25rem, 86rem); margin: clamp(1.35rem, 4vw, 2.6rem) auto 4rem; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.35; }
 h1 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.035em; }
 h2 { font-size: clamp(1.25rem, 2.5vw, 1.7rem); }
 p + p { margin-top: .65rem; }
 .intro { max-width: 60rem; margin: .7rem 0 1.5rem; color: var(--muted); }
-.tools { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem 1rem; margin: 1.4rem 0; }
+.tools { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem 1rem; margin: 1.15rem 0; padding: .75rem; border: 1px solid var(--line); border-radius: .7rem; background: white; }
 .tools label { display: grid; gap: .2rem; color: var(--muted); font-size: .83rem; }
 .tools label:first-child { flex: 1 1 14rem; }
 button, input, select { font: inherit; color: inherit; }
@@ -40,7 +43,8 @@ button { cursor: pointer; }
 .meta, .dataset-links, figcaption, .figure-data { color: var(--muted); font-size: .86rem; }
 #result { align-self: end; padding-block: .5rem; font-variant-numeric: tabular-nums; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.1rem; }
-.report-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: .6rem; background: white; overflow: hidden; }
+.report-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: .72rem; background: white; overflow: hidden; }
+.report-card:is(:hover, :focus-within) { border-color: #a9c4ba; }
 .card-link { display: flex; flex: 1; flex-direction: column; text-decoration: none; color: var(--ink); }
 .card-link:hover h2, .card-link:focus-visible h2 { text-decoration: underline; }
 .card-link:focus-visible { outline-offset: -3px; }
@@ -83,6 +87,13 @@ thead { background: var(--pale); }
   .toc strong { display: block; }
   .list .report-card, .list .card-body { display: block; }
   .list .card-body h2 { margin: .25rem 0; }
+}
+@media (max-width: 470px) {
+  .masthead { gap: .32rem .65rem; }
+  .library, .reading { width: calc(100% - 2rem); }
+  .tools label:first-child { flex-basis: 100%; }
+  .tools label:nth-child(2) { flex: 1 1 7rem; }
+  #result { padding: 0; font-size: .77rem; }
 }
 @media print {
   :root { background: white; color: black; font-size: 11pt; }

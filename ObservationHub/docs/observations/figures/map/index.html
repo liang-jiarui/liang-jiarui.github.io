@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=73badc9933ea">
+  <link rel="stylesheet" href="map.css?v=234ccd38c182">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=338b0ab98d46"></script>
-  <script defer src="replay.js?v=d41a37eda55f"></script>
+  <script defer src="../../gallery-analysis.js?v=98522c23dede"></script>
+  <script defer src="replay.js?v=dd817d60336f"></script>
   <script defer src="tools.js?v=1d7947b1b198"></script>
   <script defer src="area.js?v=c14062ba423f"></script>
   <script defer src="map.js?v=2e98de6240c4"></script>
@@ -166,18 +166,18 @@
         <summary id="region-summary">In view</summary>
         <div class="replay-region-body">
           <div id="region-stats"></div>
-          <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
-            <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
-            <button type="button" data-region="trend" aria-pressed="false">Year trend</button>
-            <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
-            <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
-          </div>
-          <label id="region-coverage-unit" class="region-coverage-unit" hidden>Show coverage as
-            <select id="coverage-unit">
+          <div class="region-controls">
+            <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
+              <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
+              <button type="button" data-region="trend" aria-pressed="false">Year trend</button>
+              <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
+              <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
+            </div>
+            <select id="coverage-unit" aria-label="Show coverage as" hidden>
               <option value="count">Station count</option>
               <option value="percent">% of area stations</option>
             </select>
-          </label>
+          </div>
           <ol id="region-bins" aria-label="Distribution of mapped station values"></ol>
           <div id="region-chart" aria-label="Regional observation chart" hidden></div>
           <button type="button" id="region-csv" aria-label="Download stations in view as CSV"

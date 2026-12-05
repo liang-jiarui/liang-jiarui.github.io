@@ -6,6 +6,7 @@
   const missing = "#899c99";
   const number = new Intl.NumberFormat("en", {maximumFractionDigits: 3});
   const signed = new Intl.NumberFormat("en", {maximumFractionDigits: 3, signDisplay: "exceptZero"});
+  const percentText = new Intl.NumberFormat("en", {style: "percent", maximumFractionDigits: 1});
   const monthText = new Intl.DateTimeFormat("en", {month: "short", year: "numeric", timeZone: "UTC"});
   const labelMonth = month => monthText.format(new Date(`${month}-01T00:00:00Z`));
   const validMonth = month => /^\d{4}-(?:0[1-9]|1[0-2])$/.test(month || "");
@@ -175,7 +176,7 @@
         }
         values.sort((a, b) => a - b);
         return {date: stamp(year, index), value: quantile(values, .5), low: quantile(values, .25),
-          high: quantile(values, .75), count: values.length};
+          high: quantile(values, .75), count: values.length, coverage: coveragePercent(values.length, sites.length)};
       });
       const summary = {key, series, contributors};
       yearSummaries.set(id, summary);
@@ -204,11 +205,13 @@
         label.dataset.area = selection.id;
         label.textContent = `Area ${selection.id}`;
         const total = selection.sites.length;
-        const percent = coveragePercent(row.count, total);
         const value = regionMode === "coverage"
-          ? (Number.isFinite(percent) ? ` · ${number.format(percent)}%` : "")
+          ? (Number.isFinite(row.coverage) ? ` · ${percentText.format(row.coverage / 100)}` : "")
           : (Number.isFinite(row.value) ? ` · Median ${format(row.value)} ${frame.metric.unit}` : "");
-        caption.append(label, ` ${number.format(row.count)} / ${number.format(total)} ${frame.baselineMonth ? "paired" : "reporting"}${value}`);
+        const count = total
+          ? `${number.format(row.count)} / ${number.format(total)} ${frame.baselineMonth ? "paired" : "reporting"}${value}`
+          : "No mapped stations";
+        caption.append(label, " ", count);
         return caption;
       }));
     }
@@ -270,6 +273,7 @@
     function updateRegion() {
       const multiple = scope.regions().length === 2;
       const active = scope.active();
+      panel.toggleAttribute("data-comparison", multiple && yearlyMode());
       byId("region-summary").textContent = multiple ? (yearlyMode() ? "Area comparison" : `Area ${active}`)
         : active === "B" ? "Area B" : active ? "Selected area" : "In view";
       if (!region.open || panel.hidden) return;
@@ -278,7 +282,7 @@
         regionStats.textContent = "Waiting for monthly observations…";
         regionBins.replaceChildren();
         regionChart.hidden = true;
-        byId("region-coverage-unit").hidden = true;
+        coverageUnit.hidden = true;
         showRegionalChart(null, null);
         regionCsv.disabled = true;
         return;
@@ -300,7 +304,7 @@
       regionBins.hidden = !isHistogram;
       regionChart.hidden = isHistogram;
       const yearly = !isHistogram && !isPaired;
-      byId("region-coverage-unit").hidden = regionMode !== "coverage";
+      coverageUnit.hidden = regionMode !== "coverage";
       regionCsv.disabled = !(yearly ? selections.some(selection => selection.sites.length) : n) || downloading;
       regionCsv.title = yearly ? "Download yearly area statistics as CSV" : "Download station values as CSV";
       regionCsv.setAttribute("aria-label", regionCsv.title);
@@ -361,7 +365,7 @@
       return summary.series.map((row, index) => [frame.metric.network, frame.metric.variable, row.date,
         frame.baselineMonth, frame.metric.unit, row.value, row.low, row.high, row.count, sites.length,
         ...coordinates, index === 0 ? sourceUrls : "", index === 0 ? sourceCredits : "",
-        index === 0 ? sourceCitations : "", coveragePercent(row.count, sites.length)]);
+        index === 0 ? sourceCitations : "", row.coverage]);
     }
 
     regionCsv.addEventListener("click", async () => {

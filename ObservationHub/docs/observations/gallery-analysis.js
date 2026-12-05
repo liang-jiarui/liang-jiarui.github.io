@@ -656,9 +656,8 @@
   }
 
   function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note}}) {
-    const share = (count, total) => total ? count / total * 100 : undefined;
     const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
-      ...row, value: coverage ? percent ? share(row.count, trace.total) : row.count : row.value,
+      ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
     })))}));
     const hasRange = row => Number.isFinite(row.low) && Number.isFinite(row.high);
     const series = data[0].rows;
@@ -681,7 +680,7 @@
         countLabel, "Mapped", "Coverage (%)"],
       rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
         ...(!coverage ? [format(row.value), format(row.low), format(row.high)] : []),
-        row.count, trace.total, format(share(row.count, trace.total))])),
+        row.count, trace.total, format(row.coverage)])),
       draw(ctx, width, height, selected) {
         const axis = timeAxis(series, "Month", width);
         const frame = drawAxes(ctx, width, height, {xValues: axis.ticks, yValues: yt,
@@ -722,7 +721,7 @@
           x: x(time), span: (frame.right - frame.left) / series.length,
           text: [date, ...data.map(trace => {
             const row = trace.rows[index];
-            const displayed = coverage ? `${row.count} / ${trace.total} · ${format(share(row.count, trace.total), "%")}`
+            const displayed = coverage ? `${row.count} / ${trace.total} · ${format(row.coverage, "%")}`
               : `${format(row.value, unit)} · ${row.count} ${countLabel.toLowerCase()}`;
             return `${trace.label} · ${displayed}`;
           })],

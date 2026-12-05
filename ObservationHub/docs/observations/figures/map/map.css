@@ -169,12 +169,12 @@ input[type="checkbox"] { accent-color: var(--teal); }
 #region-stats { color: var(--muted); font-size: .73rem; }
 .region-area-stat { display: block; }
 .region-area-stat strong { display: inline-block; min-width: 3.1rem; color: var(--area-tone); }
-.region-coverage-unit { display: flex; gap: .35rem; align-items: center; margin-block: .2rem; font-size: .7rem; color: var(--muted); }
-#coverage-unit { min-width: 0; padding: .08rem .22rem; border: 1px solid var(--line); border-radius: .3rem; background: #fff; }
+.region-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .22rem .31rem; margin: .25rem 0 .16rem; }
+#coverage-unit { min-width: 0; padding: .08rem .22rem; border: 1px solid var(--line); border-radius: .3rem; background: #fff; font-size: .7rem; }
 .area-chart-legend { display: flex; flex-wrap: wrap; gap: .18rem .8rem; }
 .area-chart-legend > span { display: inline-flex; gap: .3rem; align-items: center; }
 .area-chart-legend i { width: .9rem; }
-.region-views { display: flex; flex-wrap: wrap; gap: .22rem; margin: .25rem 0 .16rem; }
+.region-views { display: flex; flex-wrap: wrap; gap: .22rem; }
 .region-views button { min-height: 1.45rem; padding: .08rem .32rem; font-size: .7rem; }
 #region-chart { --chart-height: 9rem; margin: .2rem 0 .4rem; }
 #region-chart .analysis-chart { padding: 0; border: none; }
@@ -295,13 +295,17 @@ noscript { position: absolute; top: 5rem; left: 1rem; padding: .6rem; background
     grid-template-rows: minmax(12rem, 1fr) auto min(22rem, 35dvh);
   }
   .replay-region-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 .35rem; }
-  #region-views, #region-coverage-unit, #region-bins, #region-chart { grid-column: 1 / -1; }
+  .region-controls, #region-bins, #region-chart { grid-column: 1 / -1; }
   #region-bins { margin-bottom: .12rem; }
   #region-csv { grid-column: 2; grid-row: 1; }
   .map-workspace:has(#month-replay:not([hidden]) #region-chart:not([hidden])):not(:has(#series-body[hidden])) {
     grid-template-rows: minmax(12rem, 1fr) auto min(17rem, 27dvh);
   }
   .replay-region-body:has(#region-chart:not([hidden])) { max-height: min(12.25rem, 27dvh); overflow-y: auto; overscroll-behavior: contain; }
+  .map-workspace:has(#month-replay[data-comparison]:not([hidden]) #region-chart:not([hidden])):not(:has(#series-body[hidden])) {
+    grid-template-rows: minmax(12rem, 1fr) auto min(15rem, 23dvh);
+  }
+  [data-comparison] .replay-region-body:has(#region-chart:not([hidden])) { max-height: min(14rem, 31dvh); }
   #region-chart { --chart-height: 7.2rem; }
 }
 @media (max-width: 27rem) {

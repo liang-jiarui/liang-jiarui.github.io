@@ -1469,6 +1469,46 @@
       }
     },
     {
+      "id": "noaa_station_observations",
+      "title": "NOAA fixed-site atmospheric composition observations",
+      "category": "Climate and greenhouse gases",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "NOAA Global Monitoring Laboratory, Chemical Sciences Laboratory and partners",
+      "description": "Browse atmospheric composition measurements from the NOAA GML trace-gas archive and the SUNVEx/RECAP-CA fixed ground sites. Filter by station or variable, view a sample of recorded values, and download the full record from NOAA.",
+      "path": "data/climate/noaa_station_observations",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://gml.noaa.gov/dv/data.html"
+        },
+        {
+          "label": "GML trace-gas archive",
+          "url": "https://gml.noaa.gov/aftp/data/trace_gases/"
+        },
+        {
+          "label": "HATS PERSEUS flask archive",
+          "url": "https://gml.noaa.gov/aftp/data/hats/PERSEUS/"
+        },
+        {
+          "label": "SUNVEx and RECAP-CA project",
+          "url": "https://csl.noaa.gov/projects/sunvex/"
+        }
+      ],
+      "coverage": "Global GML fixed sites and the two SUNVEx/RECAP-CA ground sites.",
+      "listing": {
+        "label": "NOAA station observations",
+        "variables": [
+          "Greenhouse gases",
+          "Halocarbons",
+          "VOCs",
+          "O₃"
+        ],
+        "region": "Global"
+      },
+      "station_browser": "figures/noaa-stations/index.html"
+    },
+    {
       "id": "noaa_gml_surface_flask",
       "title": "NOAA GML fixed-site flask CO₂, CH₄ and N₂O",
       "category": "Climate and greenhouse gases",
@@ -1506,6 +1546,7 @@
         "region": "Global",
         "years": "1967–2025"
       },
+      "station_browser": "figures/noaa-stations/index.html",
       "figure_report": {
         "label": "Methane seasonal amplitude (Liu et al., 2025, Fig. 1) and NOAA station figures",
         "page": "figures/noaa-flask/index.html"

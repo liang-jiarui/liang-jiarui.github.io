@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:06:33Z",
+  "updated_at": "2026-12-05T00:07:56Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -6472,6 +6472,28 @@
         "v0.1.0"
       ],
       "description": "沿用历史 CO₂ 序列至 2014 年，自 2015 年起采用 SSP5-8.5 的 CO₂ 浓度。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1d",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-02",
+        "@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1d",
+        "E3SM · ne4 全耦合短测",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "e3sm",
+        "e3sm_coupled_smoke",
+        "ne4pg2_oQU480",
+        "smoke",
+        "wcycl1850ns_ne4_1d",
+        "全耦合短测"
+      ],
+      "description": "从冷启动积分 1 天，验证 EAM、ELM、MPAS-Ocean、MPAS-Seaice 和 MOSART 的耦合及终点重启归档。"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -32275,6 +32297,16 @@
       "description": "全球平均单箱能量平衡模型的开发实验。三组理想化案例参考 CMIP6 DECK 强迫设计，历史与情景案例仅施加 CO₂ 浓度强迫。"
     },
     {
+      "id": "emh:task:e3sm_coupled_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM · ne4 全耦合短测",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_coupled_smoke",
+      "keywords": [
+        "e3sm_coupled_smoke"
+      ]
+    },
+    {
       "id": "emh:task:elm_v1_cnp_validation",
       "hub": "EMH",
       "type": "Task",
@@ -38635,6 +38667,20 @@
       "description": "Annual station ZIP files, their extracted contents, a station history table and documentation. Sampling intervals include hourly and three-hourly records."
     },
     {
+      "id": "obshub:dataset:noaa_station_observations",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA fixed-site atmospheric composition observations",
+      "url": "../ObservationHub/docs/observations/?dataset=noaa_station_observations",
+      "keywords": [
+        "Climate and greenhouse gases",
+        "Global GML fixed sites and the two SUNVEx/RECAP-CA ground sites.",
+        "NOAA Global Monitoring Laboratory, Chemical Sciences Laboratory and partners",
+        "Station observations"
+      ],
+      "description": "Browse atmospheric composition measurements from the NOAA GML trace-gas archive and the SUNVEx/RECAP-CA fixed ground sites. Filter by station or variable, view a sample of recorded values, and download the full record from NOAA."
+    },
+    {
       "id": "obshub:dataset:oco2_xco2_l2_lite",
       "hub": "ObsHub",
       "type": "Dataset",
@@ -39344,6 +39390,35 @@
   ],
   "recent": [
     {
+      "id": "emh:task:e3sm_coupled_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM · ne4 全耦合短测",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_coupled_smoke",
+      "date": "2026-12-05T00:07:56Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:noaa_station_observations",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA fixed-site atmospheric composition observations",
+      "description": "Browse atmospheric composition measurements from the NOAA GML trace-gas archive and the SUNVEx/RECAP-CA fixed ground sites. Filter by station or variable, view a sample of recorded values, and download the full record from NOAA.",
+      "url": "../ObservationHub/docs/observations/?dataset=noaa_station_observations",
+      "date": "2026-12-05T00:07:56Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 天",
+      "description": "从冷启动积分 1 天，验证 EAM、ELM、MPAS-Ocean、MPAS-Seaice 和 MOSART 的耦合及终点重启归档。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1d",
+      "date": "2026-12-05T00:07:56Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
       "hub": "EMH",
       "type": "Simulation",
@@ -39569,26 +39644,6 @@
       "title": "EPA CMAQ v6 官方 12SE1 基准",
       "description": "在 EMH 上用原始 EPA 发布脚本复跑美国东南部 48 小时基准，分别核对 CB6r5–STAGE 与 CRACMM3–ISAM–STAGE 的官方参考输出。",
       "url": "../EarthModelHub/docs/simulations/?task=cmaq_v6_official_12se1",
-      "date": "2026-12-03T13:12:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cb6r5_stage_official_12se1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "EPA CMAQ v6 · CB6r5–STAGE · 12SE1 · 48 小时",
-      "description": "与 CMAS 官方 CB6r5–STAGE 输出逐小时逐格对照。使用 12 km WRF/MCIP 气象及 EPA 发布的原始两日运行脚本。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cb6r5_stage_official_12se1",
-      "date": "2026-12-03T13:12:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmaq_v6_official_12se1/ramscmaq/CMAQv6.0_ISAM/cmaq_v6_cracmm3_isam_official_12se1",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "EPA CMAQ v6 · CRACMM3–ISAM–STAGE · 12SE1 · 48 小时",
-      "description": "与 CMAS 官方 CRACMM3–ISAM 输出对照臭氧标签、总体浓度及标签闭合。使用 EPA 发布的 ISAM 两日运行脚本与源区配置。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmaq_v6_official_12se1%2Framscmaq%2FCMAQv6.0_ISAM%2Fcmaq_v6_cracmm3_isam_official_12se1",
       "date": "2026-12-03T13:12:43Z",
       "change": "added"
     },
@@ -39919,16 +39974,6 @@
       "title": "GOSAT CH₄ OCPR v9 shared archive",
       "description": "Level 2 methane NetCDF files for 2009–2025, including the 2021 data used in the course.",
       "url": "../ObservationHub/docs/observations/?dataset=gosat_ch4_ocpr_v9",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "updated"
-    },
-    {
-      "id": "obshub:dataset:mopitt_co_l2_v9",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Terra MOPITT Level 2 CO v9 shared archive",
-      "description": "Level 2 carbon monoxide HDF-EOS5 files for 2000–2024.",
-      "url": "../ObservationHub/docs/observations/?dataset=mopitt_co_l2_v9",
       "date": "2026-12-02T05:52:47Z",
       "change": "updated"
     },

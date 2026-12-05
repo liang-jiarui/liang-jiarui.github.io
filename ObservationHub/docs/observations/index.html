@@ -1924,6 +1924,46 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
       }
     },
     {
+      "id": "noaa_station_observations",
+      "title": "NOAA fixed-site atmospheric composition observations",
+      "category": "Climate and greenhouse gases",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "NOAA Global Monitoring Laboratory, Chemical Sciences Laboratory and partners",
+      "description": "Browse atmospheric composition measurements from the NOAA GML trace-gas archive and the SUNVEx/RECAP-CA fixed ground sites. Filter by station or variable, view a sample of recorded values, and download the full record from NOAA.",
+      "path": "data/climate/noaa_station_observations",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://gml.noaa.gov/dv/data.html"
+        },
+        {
+          "label": "GML trace-gas archive",
+          "url": "https://gml.noaa.gov/aftp/data/trace_gases/"
+        },
+        {
+          "label": "HATS PERSEUS flask archive",
+          "url": "https://gml.noaa.gov/aftp/data/hats/PERSEUS/"
+        },
+        {
+          "label": "SUNVEx and RECAP-CA project",
+          "url": "https://csl.noaa.gov/projects/sunvex/"
+        }
+      ],
+      "coverage": "Global GML fixed sites and the two SUNVEx/RECAP-CA ground sites.",
+      "listing": {
+        "label": "NOAA station observations",
+        "variables": [
+          "Greenhouse gases",
+          "Halocarbons",
+          "VOCs",
+          "O₃"
+        ],
+        "region": "Global"
+      },
+      "station_browser": "figures/noaa-stations/index.html"
+    },
+    {
       "id": "noaa_gml_surface_flask",
       "title": "NOAA GML fixed-site flask CO₂, CH₄ and N₂O",
       "category": "Climate and greenhouse gases",
@@ -1961,6 +2001,7 @@ dialog h3 { font-size: .9375rem; margin: 1.125rem 0 .5rem; }
         "region": "Global",
         "years": "1967–2025"
       },
+      "station_browser": "figures/noaa-stations/index.html",
       "figure_report": {
         "label": "Methane seasonal amplitude (Liu et al., 2025, Fig. 1) and NOAA station figures",
         "page": "figures/noaa-flask/index.html"
@@ -2557,6 +2598,12 @@ function figureReportLink(report, label = report.label) {
   const link = element("a", label, "report-link");
   link.href = report.page;
   link.title = report.label;
+  return link;
+}
+
+function stationBrowserLink(row, label) {
+  const link = element("a", label, "report-link");
+  link.href = row.station_browser;
   return link;
 }
 
@@ -3162,6 +3209,7 @@ function renderRows(rows) {
       const charts = element("div", null, "catalog-charts");
       const profile = profilesByDataset.get(row.id);
       if (profile) charts.append(previewButton(profile, tr));
+      if (row.station_browser) charts.append(stationBrowserLink(row, "Stations"));
       if (row.figure_report) charts.append(figureReportLink(row.figure_report, "Report"));
       preview.append(charts.childElementCount ? charts : "—");
       tr.append(
@@ -3266,6 +3314,7 @@ function renderDetail(row) {
   } else {
     if (row.reference_state) body.append(element("p", row.reference_state, "description"));
     const profile = profilesByDataset.get(row.id);
+    if (row.station_browser) body.append(stationBrowserLink(row, "Browse NOAA station observations"));
     if (row.figure_report) body.append(figureReportLink(row.figure_report));
     if (profile) {
       const figures = datasetFigures(profile, "details-" + profile.id);

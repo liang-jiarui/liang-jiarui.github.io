@@ -13,8 +13,9 @@
   <script defer src="markercluster.js?v=c63de0618342"></script>
   <script defer src="../../gallery-analysis.js?v=4155ef2bf35e"></script>
   <script defer src="replay.js?v=1156da052c9a"></script>
-  <script defer src="tools.js?v=c15f42308626"></script>
-  <script defer src="map.js?v=e607164e7fcb"></script>
+  <script defer src="tools.js?v=561da2fda819"></script>
+  <script defer src="area.js?v=fa046335e669"></script>
+  <script defer src="map.js?v=8bafb720d91d"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -31,6 +32,10 @@
     <div id="map" role="region" aria-label="Interactive observation station map" aria-describedby="map-help"></div>
     <div class="map-caption">
       <div class="network-switch" id="network-switch" role="group" aria-label="Station networks"></div>
+      <div class="area-badge" id="area-badge" hidden>
+        <button type="button" id="fit-area" title="Zoom to the selected area">Selected area</button>
+        <button type="button" id="clear-area" aria-label="Clear selected area">×</button>
+      </div>
       <p class="sr" id="map-help">Choose station networks, then select a marker to see its time series.</p>
       <p id="network-status" role="status"></p>
       <p id="layer-status" role="status"></p>
@@ -55,6 +60,8 @@
           <div class="map-tool-actions">
             <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
             <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
+            <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Select area</button>
+            <button type="button" id="lock-view">Lock current view</button>
             <button type="button" id="fit-selection" disabled>Fit selected</button>
             <button type="button" id="fit-networks" disabled>Fit networks</button>
             <button type="button" id="share-map">Copy view link</button>
@@ -109,6 +116,14 @@
       </div>
     </section>
 
+    <section id="area-strip" class="measure-strip" aria-label="Select a study area" hidden>
+      <p id="area-status" role="status"></p>
+      <div class="measure-actions">
+        <button type="button" id="area-center">Use map center</button>
+        <button type="button" id="cancel-area">Cancel</button>
+      </div>
+    </section>
+
     <section class="replay-panel" id="month-replay" aria-label="Monthly observation map" hidden>
       <div class="replay-options">
         <label class="sr" for="replay-metric">Map variable</label>
@@ -118,7 +133,14 @@
         <button type="button" id="replay-change" aria-pressed="false" title="Use the displayed month as a comparison baseline" disabled>Compare months</button>
       </div>
       <div class="replay-controls">
+        <button id="replay-prev" type="button" aria-label="Previous month" title="Previous month" disabled>‹</button>
         <button id="replay-play" type="button" disabled>Play</button>
+        <button id="replay-next" type="button" aria-label="Next month" title="Next month" disabled>›</button>
+        <select id="replay-speed" aria-label="Playback speed" title="Playback speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
         <label class="sr" for="replay-month">Observation month</label>
         <input id="replay-month" type="range" min="0" max="11" step="1" value="0" disabled>
         <output id="replay-date" for="replay-month"></output>
@@ -129,10 +151,16 @@
         <span class="replay-missing">Missing</span>
       </div>
       <details class="replay-region" id="replay-region">
-        <summary>In view</summary>
+        <summary id="region-summary">In view</summary>
         <div class="replay-region-body">
           <p id="region-stats"></p>
+          <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
+            <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
+            <button type="button" data-region="trend" aria-pressed="false">Year trend</button>
+            <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
+          </div>
           <ol id="region-bins" aria-label="Distribution of mapped station values"></ol>
+          <div id="region-chart" aria-label="Regional observation chart" hidden></div>
           <button type="button" id="region-csv" aria-label="Download stations in view as CSV"
                   title="Download stations in view as CSV" disabled>CSV</button>
         </div>

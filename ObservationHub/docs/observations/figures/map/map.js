@@ -109,6 +109,7 @@
     zoom >= map.getMinZoom() && zoom <= map.getMaxZoom();
   if (linkedView) map.setView([lat, lon], zoom, {animate: false});
   else fit(world, false);
+  const studyArea = window.createStudyArea({map, motion, initial: params.get("area")});
   byId("world-view").addEventListener("click", () => fit(world, motion));
   byId("china-view").addEventListener("click", () => fit(china, motion));
   byId("layer-source").textContent = layerSource;
@@ -268,7 +269,7 @@
       marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
       marker.on("add", () => markSelected(network, code));
       marker.on("click", event => {
-        if (!mapTools.measurePoint(event.latlng)) selectStation(network, code);
+        if (!studyArea.pick(event.latlng) && !mapTools.measurePoint(event.latlng)) selectStation(network, code);
       });
       network.markers.set(code, marker);
     }
@@ -350,8 +351,12 @@
     networks,
     fetchJSON,
     downloadCsv,
-    inView(networkId) {
-      const bounds = map.getBounds();
+    scope: studyArea,
+    linkedMode: params.get("region"),
+    linkedSpeed: params.get("speed"),
+    onSettings: saveSelection,
+    stationsInScope(networkId) {
+      const bounds = studyArea.bounds();
       const {stations} = registry.get(networkId).data;
       return Object.entries(stations).filter(([, site]) => isMapped(site) && bounds.contains([site.lat, site.lon]));
     },
@@ -360,7 +365,7 @@
       const network = registry.get(metric.network);
       if (!network.visible || !network.group) await setNetworkVisible(network, true);
       if (!network.visible || replay.current() !== metric) return false;
-      if (!keepStation && previous?.network !== metric.network) {
+      if (!keepStation && !studyArea.isFixed() && previous?.network !== metric.network) {
         if (network.extent === "china" && !L.latLngBounds(china).contains(map.getCenter())) fit(china, motion);
         if (network.extent !== "china" && map.getZoom() > 2) fit(world, motion);
       }
@@ -388,6 +393,10 @@
   });
   map.on("dragstart zoomstart", replay.pause);
   map.on("moveend", replay.updateRegion);
+  map.on("studyareachange", () => {
+    replay.updateRegion();
+    saveSelection();
+  });
 
   const finder = byId("station-finder");
   const finderForm = byId("station-search");
@@ -546,15 +555,25 @@
     if (periodSelect.value) url.searchParams.set("period", periodSelect.value);
     else url.searchParams.delete("period");
     if (url.searchParams.has("record") && matchingRows.length) url.searchParams.set("record", recordSelect.value);
+    const area = studyArea.value();
+    if (area) url.searchParams.set("area", area);
+    else url.searchParams.delete("area");
     if (activeFrame) {
       url.searchParams.set("metric", activeFrame.metric.id);
       url.searchParams.set("month", activeFrame.month);
       if (activeFrame.baselineMonth) url.searchParams.set("baseline", activeFrame.baselineMonth);
       else url.searchParams.delete("baseline");
+      const {region, speed} = replay.settings();
+      if (region) url.searchParams.set("region", region);
+      else url.searchParams.delete("region");
+      if (speed !== "1") url.searchParams.set("speed", speed);
+      else url.searchParams.delete("speed");
     } else {
       url.searchParams.delete("metric");
       url.searchParams.delete("month");
       url.searchParams.delete("baseline");
+      url.searchParams.delete("region");
+      url.searchParams.delete("speed");
     }
     return url;
   }
@@ -1002,7 +1021,7 @@
 
   const mapTools = window.createObservationMapTools({
     map, registry, finder, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
-    downloadCsv, stationKey, frameObservation,
+    downloadCsv, stationKey, frameObservation, scope: studyArea,
     getSelections() {
       const selections = sameStation(selectedStation, reference) ? [selectedStation] : [selectedStation, reference];
       return selections.filter(Boolean).flatMap(selection => {
@@ -1034,7 +1053,8 @@
     const code = [linkedCode, initial.example || "WLG", Object.keys(initial.data.stations)[0]]
       .find(value => Object.hasOwn(initial.data.stations, value));
     selectStation(initial, code, true);
-    if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
+    if (!linkedView && studyArea.isFixed()) studyArea.fit();
+    else if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
   }
   openInitialStation().then(() => {
     const id = params.get("metric");

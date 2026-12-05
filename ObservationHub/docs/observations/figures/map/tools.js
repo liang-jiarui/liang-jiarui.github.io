@@ -44,7 +44,7 @@
   }
 
   window.createObservationMapTools = ({map, registry, finder, motion, getSelections, getViewLink,
-    getFrame, focusStation, selectStation, downloadCsv, stationKey, frameObservation}) => {
+    getFrame, focusStation, selectStation, downloadCsv, stationKey, frameObservation, scope}) => {
     const byId = id => document.getElementById(id);
     function element(tag, label, className) {
       const node = document.createElement(tag);
@@ -130,7 +130,7 @@
     }
 
     function refreshVisible() {
-      const bounds = map.getBounds();
+      const bounds = scope.bounds();
       const center = map.getCenter();
       const frame = getFrame();
       const networks = activeNetworks();
@@ -150,7 +150,7 @@
       });
       const total = visible.length;
       byId("visible-status").textContent = total ? `${number.format(total)} mapped ${total === 1 ? "station" : "stations"}`
-        : networks.length ? "No mapped stations in this view." : "Turn on a station network.";
+        : networks.length ? "No mapped stations in this area." : "Turn on a station network.";
       byId("visible-networks").replaceChildren(...counts.map(([network, stations]) => {
         const row = element("li");
         const track = element("span", null, "visible-track");
@@ -189,7 +189,8 @@
     byId("visible-prev").addEventListener("click", () => { page -= 1; renderStationList(); });
     byId("visible-next").addEventListener("click", () => { page += 1; renderStationList(); });
     byId("visible-csv").addEventListener("click", () => {
-      downloadCsv("obshub-stations-in-view.csv", ["station_id", "station_name", "network", "location", "latitude", "longitude"],
+      const filename = scope.isFixed() ? "obshub-stations-in-area.csv" : "obshub-stations-in-view.csv";
+      downloadCsv(filename, ["station_id", "station_name", "network", "location", "latitude", "longitude"],
         visible.map(({network, code, site}) => [stationKey({network, code}), site.name, network.label, site.country, site.lat, site.lon]));
     });
 
@@ -218,6 +219,7 @@
       measureButton.setAttribute("aria-expanded", String(open));
       map.getContainer().classList.toggle("measuring", open);
       if (open) {
+        map.fire("measurestart");
         tools.open = false;
         setVisible(false);
         doubleClickZoom = map.doubleClickZoom.enabled();
@@ -254,6 +256,7 @@
       summary.focus({preventScroll: true});
     });
     map.on("click", event => measurePoint(event.latlng));
+    map.on("studyareastart", () => setMeasure(false));
 
     byId("share-map").addEventListener("click", async () => {
       const url = getViewLink();
@@ -316,9 +319,11 @@
       fitSelection.disabled = !selections.length;
       fitNetworks.disabled = !activeNetworks().some(network => network.markers.size);
       measurePair.hidden = selections.length !== 2;
+      const label = scope.isFixed() ? "Stations in area" : "Stations in view";
+      showVisible.textContent = byId("visible-title").textContent = label;
       if (!flyout.hidden) refreshVisible();
     }
-    map.on("moveend observationnetworkchange", refresh);
+    map.on("moveend observationnetworkchange studyareachange", refresh);
     return {refresh, measurePoint};
   };
 })();

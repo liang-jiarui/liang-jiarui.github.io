@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T05:03:30Z",
+  "updated_at": "2026-12-05T05:33:16Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -14810,6 +14810,138 @@
         "simulation"
       ],
       "description": "EAM ne4 30 年扰动，CO₂ 为配对对照的四倍，共用对照的初值和海洋边界。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · AD 360 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra25_ad",
+      "keywords": [
+        "0001-01-01",
+        "0361-01-01",
+        "@fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad",
+        "CRU–JRA v2.5",
+        "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+        "I1850Clm60BgcCropCrujra",
+        "cesm",
+        "clm6_0",
+        "f09_g17",
+        "fireearth_clm6_crujra",
+        "fireearth_clm6_crujra25_ad",
+        "simulation"
+      ],
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · 历史 1850–2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra25_hist",
+      "keywords": [
+        "1850-01-01",
+        "2024-01-01",
+        "@fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist",
+        "CRU–JRA v2.5",
+        "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+        "IHistClm60BgcCropCrujra",
+        "cesm",
+        "clm6_0",
+        "f09_g17",
+        "fireearth_clm6_crujra",
+        "fireearth_clm6_crujra25_hist",
+        "simulation"
+      ],
+      "description": "先积分 1850–1900，随后用同一 case 的 1901 重启切换到逐年气象。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · Post-AD 600 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra25_postad",
+      "keywords": [
+        "0361-01-01",
+        "0961-01-01",
+        "@fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad",
+        "CRU–JRA v2.5",
+        "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+        "I1850Clm60BgcCropCrujra",
+        "cesm",
+        "clm6_0",
+        "f09_g17",
+        "fireearth_clm6_crujra",
+        "fireearth_clm6_crujra25_postad",
+        "simulation"
+      ],
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · AD 360 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra3q_ad",
+      "keywords": [
+        "0001-01-01",
+        "0361-01-01",
+        "@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad",
+        "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+        "I1850Clm60BgcCropCrujra",
+        "TRENDY CRU–JRA-3Q",
+        "cesm",
+        "clm6_0",
+        "f09_g17",
+        "fireearth_clm6_crujra",
+        "fireearth_clm6_crujra3q_ad",
+        "simulation"
+      ],
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · 历史 1850–2025",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra3q_hist",
+      "keywords": [
+        "1850-01-01",
+        "2026-01-01",
+        "@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist",
+        "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+        "IHistClm60BgcCropCrujra",
+        "TRENDY CRU–JRA-3Q",
+        "cesm",
+        "clm6_0",
+        "f09_g17",
+        "fireearth_clm6_crujra",
+        "fireearth_clm6_crujra3q_hist",
+        "simulation"
+      ],
+      "description": "先积分 1850–1900，随后用同一 case 的 1901 重启切换到逐年气象。"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · Post-AD 600 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra3q_postad",
+      "keywords": [
+        "0361-01-01",
+        "0961-01-01",
+        "@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad",
+        "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+        "I1850Clm60BgcCropCrujra",
+        "TRENDY CRU–JRA-3Q",
+        "cesm",
+        "clm6_0",
+        "f09_g17",
+        "fireearth_clm6_crujra",
+        "fireearth_clm6_crujra3q_postad",
+        "simulation"
+      ],
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。"
     },
     {
       "id": "emh:simulation:@fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad",
@@ -33531,6 +33663,17 @@
       ]
     },
     {
+      "id": "emh:task:fireearth_clm6_crujra",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+      "url": "../EarthModelHub/docs/simulations/?task=fireearth_clm6_crujra",
+      "keywords": [
+        "fireearth_clm6_crujra"
+      ],
+      "description": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。"
+    },
+    {
       "id": "emh:task:fireearth_clm_spinup",
       "hub": "EMH",
       "type": "Task",
@@ -40673,6 +40816,76 @@
   ],
   "recent": [
     {
+      "id": "emh:task:fireearth_clm6_crujra",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+      "description": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+      "url": "../EarthModelHub/docs/simulations/?task=fireearth_clm6_crujra",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · AD 360 年",
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra25_ad",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · 历史 1850–2023",
+      "description": "先积分 1850–1900，随后用同一 case 的 1901 重启切换到逐年气象。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra25_hist",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · Post-AD 600 年",
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra25_postad",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · AD 360 年",
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra3q_ad",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · 历史 1850–2025",
+      "description": "先积分 1850–1900，随后用同一 case 的 1901 重启切换到逐年气象。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra3q_hist",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · Post-AD 600 年",
+      "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_clm6_crujra%2Fcesm%2Fclm6_0%2Fcrujra3q_postad",
+      "date": "2026-12-05T05:33:16Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@advanced_model_checks/ctsm/ctsm5_4/benchmark",
       "hub": "EMH",
       "type": "Simulation",
@@ -40918,76 +41131,6 @@
       "title": "CMIP6 DECK · 1pctCO2 · 完整协议 150 年",
       "description": "从正式 piControl 的同网格 0101-01-01 重启分支。规定 CO₂ 从 284.317 ppm 起按每年 1% 复利增加，整个 150 年持续递增，沿用控制支的其余外强迫。",
       "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 DECK · abrupt-4xCO2 · 完整协议 150 年",
-      "description": "从正式 piControl 的同网格 0101-01-01 重启分支。起点将规定 CO₂ 提至 1137.268 ppm，保持 150 年，沿用控制支的其余外强迫。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2Fabrupt-4xCO2",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CMIP6 DECK · piControl · 完整协议 500 年",
-      "description": "同网格自旋后积分 500 年。固定 1850 背景和 284.317 ppm CO₂，保留 0101-01-01 重启，并输出两条扰动对应时段的控制诊断。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · 480 km · 1940 年 JRA55-do → ERA5",
-      "description": "参考 IPSL 历史试验的强迫切换，单海洋积分从 1939-12-31 开始，使用本地 1958 年 JRA55-do 样本，1940-01-01 06 UTC 从首个完整 ERA5 预报通量时段切换。两段使用同一网格、径流方案和规定海冰，保存每日重启及六小时大气耦合诊断。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_era5_oqu480_switch",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@migration_smoke/cesm/cesm2_1_5/one_day",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CESM2 · F2000climo 一天",
-      "description": "CIME",
-      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fcesm%2Fcesm2_1_5%2Fone_day",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@migration_smoke/daoshu/v0.1.0/box_1y",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "DAOSHU · 固定 CO₂ 一年",
-      "description": "C++",
-      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fdaoshu%2Fv0.1.0%2Fbox_1y",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@migration_smoke/e3sm/E3SM_v3_0_2/one_day",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · F2010 一天",
-      "description": "CIME",
-      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fone_day",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@migration_smoke/fair/fair_v2.2.5/box_20y",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FaIR · 1% CO₂ 短测",
-      "description": "Python",
-      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Ffair%2Ffair_v2.2.5%2Fbox_20y",
       "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },

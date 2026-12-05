@@ -7576,10 +7576,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.252198028250564,
-    "estimated_finish_at": "2026-12-05T11:01:11Z",
-    "model_date": "0005-07-24",
-    "model_date_observed_at": "2026-12-05T05:20:51Z",
+    "live_speed_sypd": 27.282545687524788,
+    "estimated_finish_at": "2026-12-05T11:00:49Z",
+    "model_date": "0005-10-04",
+    "model_date_observed_at": "2026-12-05T05:31:16Z",
     "run_notices": [
       {
         "run_id": "legacy-d44c5497512de72f460f00b2505a6868",
@@ -7642,10 +7642,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.51550428939309,
-    "estimated_finish_at": "2026-12-05T10:57:08Z",
-    "model_date": "0005-07-29",
-    "model_date_observed_at": "2026-12-05T05:20:46Z",
+    "live_speed_sypd": 27.475538160469668,
+    "estimated_finish_at": "2026-12-05T10:57:38Z",
+    "model_date": "0005-10-10",
+    "model_date_observed_at": "2026-12-05T05:31:16Z",
     "run_notices": [
       {
         "run_id": "legacy-1ba17a532a0dd37252a604e92a7ed6ee",
@@ -7708,10 +7708,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.211350293542072,
-    "estimated_finish_at": "2026-12-05T11:02:52Z",
-    "model_date": "0005-07-16",
-    "model_date_observed_at": "2026-12-05T05:20:51Z",
+    "live_speed_sypd": 27.252198028250564,
+    "estimated_finish_at": "2026-12-05T11:02:25Z",
+    "model_date": "0005-09-26",
+    "model_date_observed_at": "2026-12-05T05:31:21Z",
     "run_notices": [
       {
         "run_id": "legacy-c3c1886ad05b032b07c9c105aef2454b",
@@ -32122,6 +32122,228 @@
     }
   },
   {
+    "id": "@fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad",
+    "task": "fireearth_clm6_crujra",
+    "name": "fireearth_clm6_crujra25_ad",
+    "model": "cesm",
+    "version": "clm6_0",
+    "task_title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+    "task_about": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+    "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · AD 360 年",
+    "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+    "compset": "I1850Clm60BgcCropCrujra",
+    "res": "f09_g17",
+    "group": "CRU–JRA v2.5",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0361-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T05:31:45Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad",
+      "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra25_ad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad",
+    "task": "fireearth_clm6_crujra",
+    "name": "fireearth_clm6_crujra25_postad",
+    "model": "cesm",
+    "version": "clm6_0",
+    "task_title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+    "task_about": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+    "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · Post-AD 600 年",
+    "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+    "compset": "I1850Clm60BgcCropCrujra",
+    "res": "f09_g17",
+    "group": "CRU–JRA v2.5",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0961-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T05:31:54Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad",
+      "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra25_postad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist",
+    "task": "fireearth_clm6_crujra",
+    "name": "fireearth_clm6_crujra25_hist",
+    "model": "cesm",
+    "version": "clm6_0",
+    "task_title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+    "task_about": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+    "title": "CLM6 BGC-CROP · CRU–JRA v2.5 · 历史 1850–2023",
+    "description": "先积分 1850–1900，随后用同一 case 的 1901 重启切换到逐年气象。",
+    "compset": "IHistClm60BgcCropCrujra",
+    "res": "f09_g17",
+    "group": "CRU–JRA v2.5",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2024-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T05:30:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist",
+      "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad",
+    "task": "fireearth_clm6_crujra",
+    "name": "fireearth_clm6_crujra3q_ad",
+    "model": "cesm",
+    "version": "clm6_0",
+    "task_title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+    "task_about": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+    "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · AD 360 年",
+    "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+    "compset": "I1850Clm60BgcCropCrujra",
+    "res": "f09_g17",
+    "group": "TRENDY CRU–JRA-3Q",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0361-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T05:30:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad",
+      "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad",
+    "task": "fireearth_clm6_crujra",
+    "name": "fireearth_clm6_crujra3q_postad",
+    "model": "cesm",
+    "version": "clm6_0",
+    "task_title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+    "task_about": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+    "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · Post-AD 600 年",
+    "description": "固定 1850 边界条件，循环 1901–1920 气象。",
+    "compset": "I1850Clm60BgcCropCrujra",
+    "res": "f09_g17",
+    "group": "TRENDY CRU–JRA-3Q",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0961-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T05:30:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad",
+      "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist",
+    "task": "fireearth_clm6_crujra",
+    "name": "fireearth_clm6_crujra3q_hist",
+    "model": "cesm",
+    "version": "clm6_0",
+    "task_title": "FireEarth · CLM6 BGC-CROP · CRU–JRA 气象对照",
+    "task_about": "独立 CTSM 5.4.002，全球 f09。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
+    "title": "CLM6 BGC-CROP · TRENDY CRU–JRA-3Q · 历史 1850–2025",
+    "description": "先积分 1850–1900，随后用同一 case 的 1901 重启切换到逐年气象。",
+    "compset": "IHistClm60BgcCropCrujra",
+    "res": "f09_g17",
+    "group": "TRENDY CRU–JRA-3Q",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2026-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T05:30:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist",
+      "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist"
+      ]
+    }
+  },
+  {
     "id": "@fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad",
     "task": "fireearth_clm_spinup",
     "name": "fireearth_clm50_f19_ad360",
@@ -32211,10 +32433,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.28767123287671,
-    "estimated_finish_at": "2026-12-07T19:25:54Z",
-    "model_date": "0828-05-04",
-    "model_date_observed_at": "2026-12-05T05:21:08Z",
+    "live_speed_sypd": 51.84250001903645,
+    "estimated_finish_at": "2026-12-07T18:46:23Z",
+    "model_date": "0828-09-11",
+    "model_date_observed_at": "2026-12-05T05:31:23Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -33308,10 +33530,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.50032361966694,
-    "estimated_finish_at": "2026-12-09T11:49:56Z",
-    "model_date": "0179-07-11",
-    "model_date_observed_at": "2026-12-05T05:21:08Z",
+    "live_speed_sypd": 42.17591603868566,
+    "estimated_finish_at": "2026-12-09T12:37:15Z",
+    "model_date": "0179-10-29",
+    "model_date_observed_at": "2026-12-05T05:31:26Z",
     "run_notices": [
       {
         "run_id": "legacy-0a6b205f5c636f37f694fc5e77d65103",
@@ -33675,10 +33897,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 50.846387815308624,
-    "estimated_finish_at": "2026-12-11T10:44:53Z",
-    "model_date": "0044-06-29",
-    "model_date_observed_at": "2026-12-05T05:21:09Z",
+    "live_speed_sypd": 51.10984060191643,
+    "estimated_finish_at": "2026-12-11T09:58:49Z",
+    "model_date": "0044-11-08",
+    "model_date_observed_at": "2026-12-05T05:31:29Z",
     "run_notices": [
       {
         "run_id": "legacy-0c1df464d8fcb3834965b5b8074c1af9",
@@ -33953,10 +34175,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 11.736711565612241,
-    "estimated_finish_at": "2027-01-03T14:58:49Z",
-    "model_date": "0015-12-05",
-    "model_date_observed_at": "2026-12-05T05:21:02Z",
+    "live_speed_sypd": 11.676392898826709,
+    "estimated_finish_at": "2027-01-03T18:37:33Z",
+    "model_date": "0016-01-04",
+    "model_date_observed_at": "2026-12-05T05:31:11Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",

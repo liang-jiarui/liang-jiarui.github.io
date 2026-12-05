@@ -2,7 +2,7 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const {stations, variables, layers, networks, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
+  const {stations, variables, layers, networks, monthly, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
   const variableOptions = byId("variable-options");
   const recordSelect = byId("record");
@@ -29,6 +29,7 @@
   let reference;
   let referenceRevision = 0;
   let visibleTraces = [];
+  let activeFrame;
 
   function node(tag, label, className) {
     const element = document.createElement(tag);
@@ -166,13 +167,31 @@
 
   const markerIcon = L.divIcon({className: "station-marker", iconSize: [28, 28]});
   const registry = new Map();
+  const faded = "#b5c3bf";
+
+  function paintStation(network, code, marker) {
+    const icon = marker?.getElement();
+    if (!icon) return;
+    const metric = activeFrame?.metric;
+    const inFrame = metric?.network === network.id;
+    const value = inFrame ? activeFrame.values[code] : undefined;
+    const extra = inFrame
+      ? ` · ${replay.labelMonth(activeFrame.month)} · ${Number.isFinite(value) ? replay.format(value) + " " + metric.unit : "No observation"}`
+      : "";
+    icon.style.setProperty("--network-color", inFrame ? replay.color(metric, value).fill : metric ? faded : network.color);
+    icon.classList.toggle("month-muted", Boolean(metric && !inFrame));
+    const label = marker.options.title + extra;
+    icon.title = label;
+    marker.getTooltip().getContent().textContent = label;
+  }
+
   function markSelected(network, code) {
     const active = sameStation(selectedStation, {network, code});
     const marker = network.markers.get(code);
     marker?.setZIndexOffset(active ? 1000 : 0);
     const icon = marker?.getElement();
     if (icon) {
-      icon.style.setProperty("--network-color", network.color);
+      paintStation(network, code, marker);
       icon.classList.toggle("selected", active);
       icon.classList.toggle("reference", sameStation(reference, {network, code}));
       icon.setAttribute("aria-pressed", String(active));
@@ -183,9 +202,29 @@
     const count = cluster.getChildCount();
     const size = count > 99 ? 39 : 32;
     const badge = node("span", number.format(count), "station-cluster");
-    badge.style.setProperty("--network-color", network.color);
     badge.style.width = badge.style.height = `${size}px`;
     badge.title = `${count} ${network.label} stations`;
+    const metric = activeFrame?.metric;
+    if (metric?.network === network.id) {
+      let reported = 0;
+      let total = 0;
+      for (const marker of cluster.getAllChildMarkers()) {
+        const value = activeFrame.values[marker.options.stationCode];
+        if (!Number.isFinite(value)) continue;
+        reported += 1;
+        total += value;
+      }
+      const mean = reported ? total / reported : undefined;
+      const {fill, ink} = replay.color(metric, mean);
+      badge.style.setProperty("--network-color", fill);
+      badge.style.setProperty("--cluster-ink", ink);
+      badge.title = reported
+        ? `${badge.title} · Mean of ${reported} reporting: ${replay.format(mean)} ${metric.unit}`
+        : `${badge.title} · No observations this month`;
+    } else {
+      badge.style.setProperty("--network-color", metric ? faded : network.color);
+      if (metric) badge.style.setProperty("--cluster-ink", "#435e56");
+    }
     return L.divIcon({html: badge, className: "", iconSize: [size, size]});
   }
 
@@ -207,7 +246,7 @@
     for (const [code, station] of Object.entries(network.data.stations)) {
       if (!isMapped(station)) continue;
       const label = `${code} · ${station.name}`;
-      const marker = L.marker([station.lat, station.lon], {icon: markerIcon, title: label});
+      const marker = L.marker([station.lat, station.lon], {icon: markerIcon, title: label, stationCode: code});
       marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
       marker.on("add", () => markSelected(network, code));
       marker.on("click", () => selectStation(network, code));
@@ -248,12 +287,66 @@
     button.setAttribute("aria-pressed", "false");
     const network = {...config, button, markers: new Map()};
     button.addEventListener("click", async () => {
+      if (network.visible && replay.current()?.network === network.id) replay.close();
       await setNetworkVisible(network, !network.visible);
       if (network.visible && network.extent === "china" && map.getZoom() < 2) fit(china, motion);
     });
     byId("network-switch").append(button);
     registry.set(network.id, network);
   }
+
+  function syncChartMonth() {
+    const note = byId("current-month-value");
+    const row = matchingRows[Number(recordSelect.value)];
+    const frame = activeFrame;
+    if (!frame || !selectedStation || selectedStation.network.id !== frame.metric.network ||
+        row?.variable !== frame.metric.variable || row.frequency !== "Monthly") {
+      note.hidden = true;
+      window.setObservationChartMonth(chart);
+      return;
+    }
+    const value = frame.values[selectedStation.code];
+    const observation = Number.isFinite(value) ? `${replay.format(value)} ${frame.metric.unit}` : "No observation";
+    note.textContent = `${replay.labelMonth(frame.month)} · ${observation}`;
+    note.hidden = false;
+    window.setObservationChartMonth(chart, frame.month);
+  }
+
+  const replay = window.createObservationReplay({
+    metrics: monthly,
+    networks,
+    fetchJSON,
+    preferredMetric: () => selectedStation ? `${selectedStation.network.id}-${selectedVariable}` : undefined,
+    async onPrepare(metric, previous, keepStation) {
+      const network = registry.get(metric.network);
+      if (!network.visible || !network.group) await setNetworkVisible(network, true);
+      if (!network.visible || replay.current() !== metric) return false;
+      if (!keepStation && previous?.network !== metric.network) {
+        if (network.extent === "china" && !L.latLngBounds(china).contains(map.getCenter())) fit(china, motion);
+        if (network.extent !== "china" && map.getZoom() > 2) fit(world, motion);
+      }
+      if (selectedStation?.network === network) {
+        if (selectedVariable !== metric.variable && stationRows.some(row => row.variable === metric.variable)) {
+          selectVariable(metric.variable);
+        }
+      } else if (!keepStation && Object.hasOwn(network.data.stations, network.example)) {
+        selectStation(network, network.example);
+      }
+      return true;
+    },
+    onFrame(frame) {
+      const switchedLayer = activeFrame?.metric.network !== frame?.metric.network;
+      activeFrame = frame;
+      for (const network of registry.values()) {
+        if (!network.visible || !network.group || (!switchedLayer && network.id !== frame?.metric.network)) continue;
+        network.group.refreshClusters?.();
+        for (const [code, marker] of network.markers) paintStation(network, code, marker);
+      }
+      syncChartMonth();
+      saveSelection();
+    },
+  });
+  map.on("dragstart zoomstart", replay.pause);
 
   const finder = byId("station-finder");
   const finderForm = byId("station-search");
@@ -408,6 +501,13 @@
     else url.searchParams.delete("variable");
     if (reference) url.searchParams.set("compare", stationKey(reference));
     else url.searchParams.delete("compare");
+    if (activeFrame) {
+      url.searchParams.set("metric", activeFrame.metric.id);
+      url.searchParams.set("month", activeFrame.month);
+    } else {
+      url.searchParams.delete("metric");
+      url.searchParams.delete("month");
+    }
     history.replaceState(null, "", url);
   }
 
@@ -505,6 +605,7 @@
     showComparison(row, other, refPoints);
     if (!points.length) {
       status.textContent = "No values in this period. The data source has the full record.";
+      syncChartMonth();
       return;
     }
     visibleTraces.push({station: selectedStation, row, points, citations: stationCitations});
@@ -529,6 +630,7 @@
         const values = trace.points.map(point => number.format(point.value)).join(", ");
         chart.append(node("p", `${trace.station.code} · ${trace.points[0].date} · ${values} ${row.unit}`));
       }
+      syncChartMonth();
       return;
     }
     window.renderObservationCharts(chart, {
@@ -536,10 +638,12 @@
       raw_title: variableOptions.querySelector(":checked").getAttribute("aria-label"),
       raw_series: chartPoints,
       raw_connect: row.frequency === "Monthly",
+      raw_timeline: row.frequency === "Monthly",
       raw_period_label: row.frequency !== "Monthly" ? "Observation time (UTC)" : network.id === "ndep" ? "Month" : "Month (UTC)",
       raw_note: [network.id === "noaa" ? row.frequency : row.method, sampleCount,
         years ? `Through ${end}` : ""].filter(Boolean).join(" · "),
     });
+    syncChartMonth();
   }
 
   function selectVariable(key) {
@@ -584,6 +688,7 @@
     byId("data-credit").hidden = true;
     byId("data-credit").open = false;
     compareToggle.hidden = compareInfo.hidden = exportCsv.hidden = true;
+    byId("current-month-value").hidden = true;
     status.textContent = "Loading station records…";
     source.hidden = true;
     window.renderObservationCharts(chart, null);
@@ -610,7 +715,9 @@
         return;
       }
       const withValues = new Set(rows.filter(row => row.points.length).map(row => row.variable));
-      const key = keys.includes(selectedVariable) ? selectedVariable : keys.find(key => withValues.has(key)) || keys[0];
+      const metric = replay.current();
+      const desired = metric?.network === network.id && keys.includes(metric.variable) ? metric.variable : selectedVariable;
+      const key = keys.includes(desired) ? desired : keys.find(key => withValues.has(key)) || keys[0];
       variableOptions.replaceChildren(...keys.map(variableChip));
       byId("variable-legend").textContent = `Variables · ${number.format(keys.length)}`;
       byId("variable-picker").hidden = false;
@@ -676,6 +783,9 @@
     selectStation(initial, code);
     if (linkedCode === code) focusStation(initial, code);
   }
-  openInitialStation();
+  openInitialStation().then(() => {
+    const id = params.get("metric");
+    if (monthly.some(metric => metric.id === id)) replay.open(id, params.get("month"), params.has("station"));
+  });
   restoreReference();
 })();

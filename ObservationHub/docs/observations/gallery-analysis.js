@@ -166,6 +166,7 @@
     figure.append(details);
 
     let drawing;
+    let selectedMonth;
     function paint() {
       const {width, height} = canvas.getBoundingClientRect();
       if (width < 100 || height < 100) return;
@@ -175,7 +176,7 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       ctx.scale(ratio, ratio);
-      drawing = config.draw(ctx, width, height);
+      drawing = config.draw(ctx, width, height, selectedMonth);
       tooltip.hidden = true;
     }
 
@@ -210,7 +211,11 @@
     canvas.addEventListener("pointermove", showTooltip);
     canvas.addEventListener("pointerdown", showTooltip);
     canvas.addEventListener("pointerleave", () => { tooltip.hidden = true; });
-    return {figure, mount() {
+    return {figure, setMonth(month) {
+      if (!config.monthlyCursor || selectedMonth === month) return;
+      selectedMonth = month;
+      paint();
+    }, mount() {
       paint();
       if (typeof ResizeObserver === "function") {
         const observer = new ResizeObserver(paint);
@@ -289,10 +294,11 @@
       legend.append(swatch, document.createTextNode(bandLabel));
     }
     return chart({title: raw ? variable.raw_title || "Individual values over time" : (variable.series_title || "Time series"), wide: true, legend,
+      monthlyCursor: raw && variable.raw_timeline,
       note: raw ? variable.raw_note || (rows.length + " source records shown. Repeated values can overlap.") : variable.series_note,
       headers: [period, `Value (${unit})`, ...(showRange ? [`${bandLabel} lower`, `${bandLabel} upper`] : []), raw ? "Source label" : countLabel(variable)],
       rows: rows.map(row => [row.date, raw ? String(row.value) : format(row.value), ...(showRange ? [format(row.low), format(row.high)] : []), raw ? row.label || "—" : format(row.count)]),
-      draw(ctx, width, height) {
+      draw(ctx, width, height, selectedMonth) {
         const axis = timeAxis(rows, period, width);
         const observed = rows.flatMap(row => hasRange(row) ? [row.value, row.low, row.high] : [row.value]);
         const yt = ticks(extent(observed), 5, {extend: true});
@@ -301,6 +307,14 @@
           yDomain: [yt[0], yt[yt.length - 1]], xText: axis.text, yLabel: unit,
         });
         const {x, y} = frame;
+        if (selectedMonth) {
+          const cursor = x(Date.parse(`${selectedMonth}-01T00:00:00Z`));
+          if (cursor >= frame.left && cursor <= frame.right) {
+            ctx.fillStyle = "#3182a64d";
+            const left = Math.max(frame.left, cursor - 2.5);
+            ctx.fillRect(left, frame.top, Math.min(frame.right, cursor + 2.5) - left, frame.bottom - frame.top);
+          }
+        }
         ctx.fillStyle = band;
         for (const group of segments(rows, hasRange, axis.maxGap)) {
           if (group.length === 1) {
@@ -334,6 +348,13 @@
           ctx.arc(px, py, 2.75, 0, Math.PI * 2);
           ctx.fillStyle = raw && row.reference ? referenceAccent : accent;
           ctx.fill();
+          if (selectedMonth && row.date.startsWith(selectedMonth)) {
+            ctx.beginPath();
+            ctx.arc(px, py, 4.75, 0, Math.PI * 2);
+            ctx.strokeStyle = "#246987";
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
           return {x: px, y: py, text: [row.date, format(row.value, unit), ...(row.label ? [row.label] : []),
             ...(hasRange(row) ? [`${bandLabel} ${format(row.low)}–${format(row.high, unit)}`] : []),
             ...(Number.isFinite(row.count) ? [`${countLabel(variable)} ${format(row.count)}`] : [])]};
@@ -493,7 +514,7 @@
   }
 
   window.renderObservationCharts = (container, variable, coastline = []) => {
-    for (const cleanup of active.get(container) || []) cleanup();
+    for (const cleanup of active.get(container)?.cleanups || []) cleanup();
     const charts = [];
     if (variable) {
       const series = seriesData(variable.series);
@@ -513,6 +534,10 @@
       if (changes) charts.push(changes);
     }
     container.replaceChildren(...charts.map(item => item.figure));
-    active.set(container, charts.map(item => item.mount()));
+    active.set(container, {charts, cleanups: charts.map(item => item.mount())});
+  };
+
+  window.setObservationChartMonth = (container, month) => {
+    for (const chart of active.get(container)?.charts || []) chart.setMonth(month);
   };
 })();

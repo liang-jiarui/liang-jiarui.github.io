@@ -208,11 +208,19 @@
       const top = y > tooltip.offsetHeight + 8 ? y - tooltip.offsetHeight - 8 : y + 12;
       tooltip.style.left = `${left}px`;
       tooltip.style.top = `${top}px`;
+      return closest;
     }
 
     canvas.addEventListener("pointermove", showTooltip);
     canvas.addEventListener("pointerdown", showTooltip);
     canvas.addEventListener("pointerleave", () => { tooltip.hidden = true; });
+    if (config.select) {
+      canvas.style.cursor = "crosshair";
+      canvas.addEventListener("click", event => {
+        const mark = showTooltip(event);
+        if (mark) config.select(mark.id);
+      });
+    }
     return {figure, setMonth(month, baseline) {
       if (!config.monthlyCursor || (selectedMonth === month && baselineMonth === baseline)) return;
       selectedMonth = month;
@@ -305,7 +313,7 @@
       legend.append(swatch, document.createTextNode(bandLabel));
     }
     return chart({title: raw ? variable.raw_title || "Individual values over time" : (variable.series_title || "Time series"), wide: true, legend,
-      monthlyCursor: raw && variable.raw_timeline,
+      monthlyCursor: variable.monthly_cursor || (raw && variable.raw_timeline),
       note: raw ? variable.raw_note || (rows.length + " source records shown. Repeated values can overlap.") : variable.series_note,
       headers: [period, `Value (${unit})`, ...(showRange ? [`${bandLabel} lower`, `${bandLabel} upper`] : []),
         ...(raw ? ["Source label"] : showCount ? [countLabel(variable)] : [])],
@@ -316,7 +324,8 @@
         const axis = timeAxis(rows, period, width);
         const observed = rows.flatMap(row => hasRange(row) ? [row.value, row.low, row.high] : [row.value]);
         if (variable.zero_line) observed.push(0);
-        const yt = ticks(extent(observed), 5, {extend: true});
+        const domain = variable.count_series ? [0, Math.max(1, ...observed)] : extent(observed);
+        const yt = ticks(domain, 5, {extend: true, minimumStep: variable.count_series ? 1 : 0});
         const frame = drawAxes(ctx, width, height, {
           xValues: axis.ticks, yValues: yt, xDomain: axis.extent,
           yDomain: [yt[0], yt[yt.length - 1]], xText: axis.text, yLabel: unit,
@@ -641,6 +650,44 @@
     });
   }
 
+  function pairedChart({unit, paired: {points, base, current, select}}) {
+    const ends = ticks(extent(points.flatMap(point => [point.x, point.y])), 4, {extend: true});
+    const domain = [ends[0], ends[ends.length - 1]];
+    const signed = new Intl.NumberFormat("en", {maximumSignificantDigits: 5, signDisplay: "exceptZero"});
+    return chart({
+      title: "Paired stations", select,
+      note: "The dashed line shows equal values. Select a point to open its station.",
+      headers: ["Station", `${base} (${unit})`, `${current} (${unit})`, "Change"],
+      rows: points.map(point => [point.label, format(point.x), format(point.y), signed.format(point.change)]),
+      draw(ctx, width, height) {
+        const frame = drawAxes(ctx, width, height, {xValues: ends, yValues: ends, xDomain: domain, yDomain: domain,
+          xLabel: base, yLabel: `${current} · ${unit}`});
+        ctx.strokeStyle = "#617b72";
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(frame.left, frame.bottom);
+        ctx.lineTo(frame.right, frame.top);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const marks = [];
+        ctx.strokeStyle = "#3d565073";
+        const radius = points.length > 250 ? 2.15 : 3.3;
+        for (const point of points) {
+          const x = frame.x(point.x);
+          const y = frame.y(point.y);
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, 2 * Math.PI);
+          ctx.fillStyle = point.color;
+          ctx.fill();
+          ctx.stroke();
+          marks.push({id: point.id, x, y, text: [point.label, `${base} · ${format(point.x, unit)}`,
+            `${current} · ${format(point.y, unit)}`, `Change ${signed.format(point.change)} ${unit}`]});
+        }
+        return {frame, marks};
+      },
+    });
+  }
+
   window.renderObservationCharts = (container, variable, coastline = []) => {
     for (const cleanup of active.get(container)?.cleanups || []) cleanup();
     const charts = [];
@@ -653,6 +700,7 @@
         Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
       if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
       if (variable.histogram_traces?.length) charts.push(stationHistogram(variable));
+      if (variable.paired) charts.push(pairedChart(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
       const hasTrend = series.length > 1 && series.some(row => Number.isFinite(row.value)) &&
         (variable.show_series || !raw.length || series.some(row => row.count > 1));

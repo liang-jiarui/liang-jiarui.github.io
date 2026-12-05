@@ -355,6 +355,9 @@
     linkedMode: params.get("region"),
     linkedSpeed: params.get("speed"),
     onSettings: saveSelection,
+    selectPair(networkId, code) {
+      selectStation(registry.get(networkId), code);
+    },
     stationsInScope(networkId) {
       const bounds = studyArea.bounds();
       const {stations} = registry.get(networkId).data;

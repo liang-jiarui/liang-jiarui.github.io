@@ -23,7 +23,12 @@
     }
 
     function update(bounds) {
-      area = bounds;
+      if (bounds) {
+        const [south, west, north, east] = coordinates(bounds).map(value => Number(value.toFixed(5)));
+        area = south < north && west < east ? L.latLngBounds([south, west], [north, east]) : undefined;
+      } else {
+        area = undefined;
+      }
       if (area) {
         shape ||= L.rectangle(area, {pane: "study-area", interactive: false, color: "#285b84",
           fillColor: "#5787b5", fillOpacity: 0.13, weight: 2, dashArray: "6 4"});

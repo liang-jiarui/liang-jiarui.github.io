@@ -19295,7 +19295,7 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "Fire_Ndep · 已跑通案例",
     "task_about": "",
-    "title": "CLM5.0 · f19 · CRU-JRA 2.5 · Post-AD 1001–1050 · Fire_Ndep",
+    "title": "CLM5.0 · f19 · CRU-JRA 2.5 · Post-AD 1400y · Fire_Ndep",
     "description": "paper/lnd",
     "compset": "I1850Clm50BgcCrop",
     "res": "f19_f19_mg17",
@@ -19306,7 +19306,12 @@
       "start": "1001-01-01",
       "length": "50 nyears"
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "0001-01-01",
+      "end": "1401-01-01",
+      "length": "1400 years",
+      "end_exclusive": true
+    },
     "source_success": true,
     "simulation_speed": {
       "sypd": 57.98035110323724,
@@ -19522,7 +19527,8 @@
           "cores": 64
         }
       ]
-    }
+    },
+    "source_run_status": "completed"
   },
   {
     "id": "@fire_ndep_completed/cesm/cesm2_3_alpha17e/e_X_lnd_spinup_AD_crujra_88f16dcffa",
@@ -19532,7 +19538,7 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "Fire_Ndep · 已跑通案例",
     "task_about": "",
-    "title": "CLM5.0 · f19 · CRU-JRA 2.5 · AD 301–350 · Fire_Ndep",
+    "title": "CLM5.0 · f19 · CRU-JRA 2.5 · AD 400y · Fire_Ndep",
     "description": "paper/lnd",
     "compset": "I1850Clm50BgcCrop",
     "res": "f19_f19_mg17",
@@ -19543,7 +19549,12 @@
       "start": "0301-01-01",
       "length": "50 nyears"
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "0001-01-01",
+      "end": "0401-01-01",
+      "length": "400 years",
+      "end_exclusive": true
+    },
     "source_success": true,
     "simulation_speed": {
       "sypd": 57.98035110323724,
@@ -19627,7 +19638,8 @@
           "cores": 64
         }
       ]
-    }
+    },
+    "source_run_status": "completed"
   },
   {
     "id": "@fire_ndep_completed/cesm/cesm2_3_alpha17e/e_X_lnd_hist1901_crujra_test_2fe2efe1a5",
@@ -40519,7 +40531,7 @@
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · utils",
     "task_about": "",
-    "title": "ELM-CN · f19 · CRU-JRA 2.5 · AD 1–50 · No crop",
+    "title": "ELM-CN · f19 · CRU-JRA 2.5 · AD 400y · No crop",
     "description": "ELM-CN（默认补磷），作物关闭、灌溉关闭，CRU-JRA v2.5。 FireEarth 工作案例，任务 fireearth_utils。案例 fe_I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001。组 utils/lnd/1850_spinup。配置 I1850CRUELMBGC / f19_f19。RUN_TYPE startup。参考案例 case.std，参考日期 0001-01-01。0001-01-01 至 0051-01-01（终点不含）。每段 50 年，RESUBMIT 0，合计 50 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
     "compset": "I1850CRUELMBGC",
     "res": "f19_f19",
@@ -40531,7 +40543,12 @@
       "end": "0051-01-01",
       "end_exclusive": true
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "0001-01-01",
+      "end": "0401-01-01",
+      "length": "400 years",
+      "end_exclusive": true
+    },
     "source_success": true,
     "simulation_speed": {
       "sypd": 139.67,
@@ -40579,7 +40596,8 @@
           "cores": 64
         }
       ]
-    }
+    },
+    "source_run_status": "completed"
   },
   {
     "id": "@fireearth_utils/e3sm/E3SM_v3_0_2/e02_spinup_postAD_CRUJRA_f19_20261001_I1850CRUELMBGC_f19_f19_0201-0250",
@@ -40653,7 +40671,7 @@
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · utils",
     "task_about": "",
-    "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 401–450 · No crop",
+    "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 1400y · No crop",
     "description": "ELM-CN（默认补磷），作物关闭、灌溉关闭，CRU-JRA v2.5。 FireEarth 工作案例，任务 fireearth_utils。案例 fe_I1850CRUELMBGC_spinup_postAD_CRUJRA_f19_20261014。组 utils/lnd/1850_spinup。配置 I1850CRUELMBGC / f19_f19。RUN_TYPE hybrid。参考案例 I1850CRUELMBGC_spinup_AD_CRUJRA_f19_20261001，参考日期 0401-01-01。0401-01-01 至 0451-01-01（终点不含）。每段 50 年，RESUBMIT 0，合计 50 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
     "compset": "I1850CRUELMBGC",
     "res": "f19_f19",
@@ -40665,7 +40683,12 @@
       "end": "0451-01-01",
       "end_exclusive": true
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "0401-01-01",
+      "end": "1801-01-01",
+      "length": "1400 years",
+      "end_exclusive": true
+    },
     "source_success": true,
     "simulation_speed": {
       "sypd": 118.81,
@@ -40707,7 +40730,8 @@
           "cores": 64
         }
       ]
-    }
+    },
+    "source_run_status": "completed"
   },
   {
     "id": "@friedlingstein_2023_gcb2023/cesm/clm5_0/ad",

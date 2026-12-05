@@ -60,7 +60,13 @@
         ],
         "surface_concentrations": "camx/result.avrg.grd01",
         "chemical_inputs": "C08_Y2023_Static_InvEmis_20230601_d02.tar"
-      }
+      },
+      "pollutant_products": [
+        {
+          "file": "camx/result.avrg.grd01",
+          "sha256": "37fad901d1445250020c800f7a875d41ba291f14323e7578502b358e98b1f42c"
+        }
+      ]
     },
     {
       "case_id": "@cmaq_gfs/wrfcmaq/CMAQv6.0/chemistry_20180701",
@@ -123,6 +129,47 @@
           "job": 357873,
           "state": "FAILED",
           "reason": "Original build of WRF-CMAQ opened an offline MCIP file during coupled startup"
+        }
+      ],
+      "validation": {
+        "passed": true,
+        "actual_period": {
+          "start": "2018-07-01T00:00:00Z",
+          "end": "2018-07-01T06:00:00Z"
+        },
+        "wrf_domains": {
+          "d01": {
+            "samples": 7,
+            "first": "2018-07-01_00:00:00",
+            "last": "2018-07-01_06:00:00",
+            "files": 1
+          }
+        },
+        "wrf_variables": [
+          "T2",
+          "U10",
+          "V10",
+          "PSFC",
+          "PBLH",
+          "RAINC",
+          "RAINNC"
+        ],
+        "ozone_file": "cmaq/output/CCTM_ACONC_v6_intel_Bench_2018_12NE3_20180701.nc",
+        "aerosol_file": "cmaq/output/CCTM_ELMO1_DEFAULT_v6_intel_Bench_2018_12NE3_20180701.nc",
+        "cmaq_restart": [
+          2018182,
+          60000
+        ],
+        "epa_wrf_grid": "wrfv4.4_inputs"
+      },
+      "pollutant_products": [
+        {
+          "file": "cmaq/output/CCTM_ACONC_v6_intel_Bench_2018_12NE3_20180701.nc",
+          "sha256": "4264749fbcdef49e87ce6fe16d8d1e1e5c8879550c42ef4544ce137ca55c0dc7"
+        },
+        {
+          "file": "cmaq/output/CCTM_ELMO1_DEFAULT_v6_intel_Bench_2018_12NE3_20180701.nc",
+          "sha256": "db3a319a66ac74a5cf3d7997f0400daff69d5a3e38b89af5f5cd13c8f3625041"
         }
       ]
     }

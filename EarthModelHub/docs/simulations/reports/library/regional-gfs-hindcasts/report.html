@@ -362,11 +362,80 @@
 <li>CMAQ 用 ACONC 中的 <code>O3</code>（ppmV 转 ppb）和 ELMO1_DEFAULT 中的小时平均 <code>PM25</code>（µg/m³）。按 I/O API 和 AQS 的小时开始标志在 00–05 UTC 配对。 <a href="https://www.epa.gov/hesc/web-access-rsig-data">EPA RSIG AQS 数据接口</a> · <a href="https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Appendix/CMAQ_UG_appendixF_elmo_output.md">CMAQ ELMO 用户指南</a></li>
 <li>对每个案例和污染物计算均值偏差（模拟减观测）、MAE、RMSE 及归一化平均偏差（NMB，偏差之和除以观测之和）。每个有效站点时次权重相同。图中对每站参与配对的小时取均值，左右采用相同色标。</li>
 </ul>
-<h3>北京 PM₂.₅ 低偏差核查</h3>
-<p>12 个北京站落入 6 个 25 km 格点。GFS 驱动的 CAMx 给出 2.53 µg/m³ 的配对均值，观测为 38.57 µg/m³。同一时段、同一父网格、同一批站点上，采用存档气象的原 C08 父网格产物也出现低估，配对均值为 1.98 µg/m³、NMB 为 −94.9%。该对照说明低偏差在 C08 存档中已存在。现有两例可用于化学链路和短窗口误差验证，误差仅代表各自的时段、网格与排放配置。</p>
+<h3>积分核查与站点结果</h3>
+<p>CAMx 作业 <code>357874</code> 正常结束。WRF 产出七个小时端点，CAMx 产出六个小时平均浓度场。CMAQ 作业 <code>357875</code> 正常结束，WRF 产出七个小时端点，CMAQ 的浓度重启到达 06 UTC，O₃ 和 ELMO PM₂.₅ 都有六个同时间的小时平均场。两条链的地表污染物字段均通过有限值和非负值检查。</p>
+<table>
+<thead>
+<tr>
+<th>应用</th>
+<th>污染物</th>
+<th style="text-align:right">站点数</th>
+<th style="text-align:right">站点时次</th>
+<th style="text-align:right">观测均值</th>
+<th style="text-align:right">模拟均值</th>
+<th style="text-align:right">偏差</th>
+<th style="text-align:right">MAE</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">NMB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WRF-CAMx-GFS，北京</td>
+<td>O₃（ppb）</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">53.59</td>
+<td style="text-align:right">45.48</td>
+<td style="text-align:right">−8.11</td>
+<td style="text-align:right">11.04</td>
+<td style="text-align:right">13.77</td>
+<td style="text-align:right">−15.1%</td>
+</tr>
+<tr>
+<td>WRF-CAMx-GFS，北京</td>
+<td>PM₂.₅（µg/m³）</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">38.57</td>
+<td style="text-align:right">2.53</td>
+<td style="text-align:right">−36.04</td>
+<td style="text-align:right">36.04</td>
+<td style="text-align:right">39.89</td>
+<td style="text-align:right">−93.4%</td>
+</tr>
+<tr>
+<td>CMAQ-GFS，12NE3</td>
+<td>O₃（ppb）</td>
+<td style="text-align:right">302</td>
+<td style="text-align:right">1,774</td>
+<td style="text-align:right">34.28</td>
+<td style="text-align:right">32.02</td>
+<td style="text-align:right">−2.26</td>
+<td style="text-align:right">12.46</td>
+<td style="text-align:right">15.30</td>
+<td style="text-align:right">−6.6%</td>
+</tr>
+<tr>
+<td>CMAQ-GFS，12NE3</td>
+<td>PM₂.₅（µg/m³）</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">1,064</td>
+<td style="text-align:right">15.34</td>
+<td style="text-align:right">12.52</td>
+<td style="text-align:right">−2.82</td>
+<td style="text-align:right">6.33</td>
+<td style="text-align:right">8.65</td>
+<td style="text-align:right">−18.4%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/pollutant-station-pairs.png" alt="两个化学回报窗口的污染物站点观测与模拟，同一行使用相同色标" loading="lazy" /></p>
+<p>12 个北京站落入 6 个 25 km 格点。同一时段、同一网格、同一批站点上，使用存档气象的原 C08 父网格模拟也出现明显的 PM₂.₅ 低估，配对均值为 1.98 µg/m³、NMB 为 −94.9%。该对照表明低偏差在 C08 存档中已存在。12NE3 的 O₃ 和 PM₂.₅ 的 MAE 均超过平均偏差绝对值的两倍，说明区域平均偏差会掩盖部分站点时次误差。两次六小时验证的误差仅代表各自的时段、网格与排放配置。</p>
 <h2>数据与复现</h2>
 <ul>
 <li><a href="tables/station-pairs.csv">逐站逐时配对表</a>含原始观测、GFS 和 WRF 值、插值距离、地形高度、边界带标识。<a href="tables/station-metrics.csv">误差汇总</a>包含全体、内部和逐站结果。</li>
+<li><a href="tables/pollutant-station-pairs.csv">O₃ 和 PM₂.₅ 逐站逐时配对</a>包含网格行列、观测和模拟浓度及 UTC 时间。<a href="tables/pollutant-metrics.json">污染物误差汇总</a>另列归一化平均误差。</li>
 <li><a href="tables/input-provenance.json">输入和运行凭据</a>记录六个历史 GFS 文件、四个 ISD 文件及其 SHA-256，以及两次 Slurm 作业和输出核查。</li>
 <li><a href="tables/pollutant-provenance.json">化学回报输入和运行凭据</a>记录 GFS 子集的查询地址、化学场和监测文件的 SHA-256、两条链的具体运行及前次尝试。</li>
 <li>EarthModelHub 中使用 <code>python -m src.model.regional_gfs fetch &lt;案例 ID&gt;</code> 与 <code>python -m src.model.regional_gfs submit &lt;案例 ID&gt;</code> 重跑。<code>scripts/wrf/validate_gfs_stations.py</code> 读取相应 <code>wrfout</code>、原生 GFS 子集和观测 CSV，重建配对及图表。</li>

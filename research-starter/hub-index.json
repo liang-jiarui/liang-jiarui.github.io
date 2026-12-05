@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:33:20Z",
+  "updated_at": "2026-12-05T08:48:38Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -31589,7 +31589,7 @@
       "keywords": [
         "2023-06-01T00:00:00Z",
         "2023-06-01T06:00:00Z",
-        "25 km · BTH C08 d02",
+        "25 km · BTH C08 父网格",
         "@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601",
         "Air quality station evaluation",
         "CAMx_v6.20",
@@ -40968,7 +40968,7 @@
         "Wildfire"
       ],
       "description": "Reconstruct the four main paper figures, archival CMS-Flux residuals, and a full-month tagged-CO benchmark using the released GFED prior and posterior.",
-      "content_hash": "56fb13b6f966df24468b1328a4e50f5256967e6b80611a93214a353b39e8f736"
+      "content_hash": "12e659a4a9abe9a5e8d49d37621e7cbd4473c69140afee89ce0fdc717f2b8aac"
     },
     {
       "id": "paper-replicates:paper reproduction:clow-2025-james",
@@ -41024,7 +41024,7 @@
         "The EMH report tracks figures redrawn from new FaIR outputs and the remaining ensemble constraints and figures. Open the EMH report for the comparisons and sup…"
       ],
       "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
-      "content_hash": "e4c749af197d4d5d8ef7d72defac278e8c2fe2b556232bfed56f8d23c4686b51"
+      "content_hash": "a70422a78fe7ea740fc68644f823b1f29438a9bbb320dd8e098ee8366163a97c"
     },
     {
       "id": "paper-replicates:paper reproduction:mahfouz-2025-acp",
@@ -41244,6 +41244,36 @@
   ],
   "recent": [
     {
+      "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
+      "description": "Reconstruct the four main paper figures, archival CMS-Flux residuals, and a full-month tagged-CO benchmark using the released GFED prior and posterior.",
+      "url": "paper-replicates/#byrne-2024-canada-fire",
+      "date": "2026-12-05T08:48:38Z",
+      "change": "updated"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:leach-2021-fair-v2",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Leach et al. 2021 · FaIR v2 climate response",
+      "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
+      "url": "paper-replicates/#leach-2021-fair-v2",
+      "date": "2026-12-05T08:48:38Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-CAMx-GFS · 2023-06-01 京津冀 O₃ 与 PM₂.₅ 回报",
+      "description": "GFS 驱动 WRF，使用 C08 的京津冀排放、化学重启和侧边界运行 CAMx CB05/CF；对照同期空气质量站观测。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40wrfcamx_gfs%2Fwrfcamx%2FCAMx_v6.20%2Fchemistry_20230601",
+      "date": "2026-12-05T08:48:38Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:cmaq_gfs",
       "hub": "EMH",
       "type": "Task",
@@ -41380,16 +41410,6 @@
       "title": "ORCHIDEE 2.2 Urban · AU-Preston 单站一天短测",
       "description": "离线单点冷启动，使用 Urban-PLUMBER 气象强迫、规定植被和壤土。终点核对半小时感热、潜热和日末重启。",
       "url": "../EarthModelHub/docs/simulations/?q=%40land_surface%2Forchidee%2F2.2-urban%2Fsmoke",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-CAMx-GFS · 2023-06-01 京津冀 O₃ 与 PM₂.₅ 回报",
-      "description": "GFS 驱动 WRF，使用 C08 的京津冀排放、化学重启和侧边界运行 CAMx CB05/CF；对照同期空气质量站观测。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40wrfcamx_gfs%2Fwrfcamx%2FCAMx_v6.20%2Fchemistry_20230601",
       "date": "2026-12-05T08:33:20Z",
       "change": "added"
     },
@@ -41582,16 +41602,6 @@
       "url": "../ObservationHub/docs/observations/?dataset=noaa_station_observations",
       "date": "2026-12-05T00:07:56Z",
       "change": "added"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Byrne et al. 2024 · Canadian wildfire carbon emissions",
-      "description": "Reconstruct the four main paper figures, archival CMS-Flux residuals, and a full-month tagged-CO benchmark using the released GFED prior and posterior.",
-      "url": "paper-replicates/#byrne-2024-canada-fire",
-      "date": "2026-12-03T05:48:12Z",
-      "change": "updated"
     },
     {
       "id": "paper-replicates:paper reproduction:tang-2026-mopitt-co",
@@ -41860,16 +41870,6 @@
       "title": "Lawrence et al. 2019 · CLM5 land surface experiments",
       "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
       "url": "paper-replicates/#lawrence-2019-clm5",
-      "date": "2026-12-02T02:05:30Z",
-      "change": "updated"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:leach-2021-fair-v2",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Leach et al. 2021 · FaIR v2 climate response",
-      "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
-      "url": "paper-replicates/#leach-2021-fair-v2",
       "date": "2026-12-02T02:05:30Z",
       "change": "updated"
     },

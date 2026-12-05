@@ -1,0 +1,152 @@
+{
+  "runs": [
+    {
+      "case_id": "@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601",
+      "slurm_job": 357874,
+      "run_id": "90536c5238a94184b3845129ee22dff3",
+      "run_directory": "cases/wrfcamx/CAMx_v6.20/gfs_chemistry_20230601/runs/90536c5238a94184b3845129ee22dff3",
+      "gfs": {
+        "cycle": "2023-05-31T18:00:00Z",
+        "files": [
+          {
+            "name": "gfs.0p25.2023053118.f006.nc",
+            "sha256": "7e04643f1bfdb5f1c6f314eaf6f2c9e2901c0f1ecc50ad8672733161809f5776",
+            "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/d084001/2023/20230531/gfs.0p25.2023053118.f006.grib2?var=Temperature_isobaric&var=u-component_of_wind_isobaric&var=v-component_of_wind_isobaric&var=Relative_humidity_isobaric&var=Geopotential_height_isobaric&var=MSLP_Eta_model_reduction_msl&var=Pressure_surface&var=Land_cover_0__sea_1__land_surface&var=Ice_cover_surface&var=Temperature_surface&var=Geopotential_height_surface&var=Water_equivalent_of_accumulated_snow_depth_surface&var=Snow_depth_surface&var=Temperature_height_above_ground&var=Relative_humidity_height_above_ground&var=u-component_of_wind_height_above_ground&var=v-component_of_wind_height_above_ground&var=Volumetric_Soil_Moisture_Content_depth_below_surface_layer&var=Soil_temperature_depth_below_surface_layer&north=49&south=28&west=101&east=135&horizStride=2&accept=netcdf&time=2023-06-01T00%3A00%3A00Z"
+          },
+          {
+            "name": "gfs.0p25.2023053118.f009.nc",
+            "sha256": "08b821fcb90ae9a82841e386bc66637833ffe37b30537b8f45e0e85cbe7258c1",
+            "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/d084001/2023/20230531/gfs.0p25.2023053118.f009.grib2?var=Temperature_isobaric&var=u-component_of_wind_isobaric&var=v-component_of_wind_isobaric&var=Relative_humidity_isobaric&var=Geopotential_height_isobaric&var=MSLP_Eta_model_reduction_msl&var=Pressure_surface&var=Land_cover_0__sea_1__land_surface&var=Ice_cover_surface&var=Temperature_surface&var=Geopotential_height_surface&var=Water_equivalent_of_accumulated_snow_depth_surface&var=Snow_depth_surface&var=Temperature_height_above_ground&var=Relative_humidity_height_above_ground&var=u-component_of_wind_height_above_ground&var=v-component_of_wind_height_above_ground&var=Volumetric_Soil_Moisture_Content_depth_below_surface_layer&var=Soil_temperature_depth_below_surface_layer&north=49&south=28&west=101&east=135&horizStride=2&accept=netcdf&time=2023-06-01T03%3A00%3A00Z"
+          },
+          {
+            "name": "gfs.0p25.2023053118.f012.nc",
+            "sha256": "876b3b29a3a6f76d4c984a01714ee036241b0937bd5c91795cf37e512f2a7ee1",
+            "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/d084001/2023/20230531/gfs.0p25.2023053118.f012.grib2?var=Temperature_isobaric&var=u-component_of_wind_isobaric&var=v-component_of_wind_isobaric&var=Relative_humidity_isobaric&var=Geopotential_height_isobaric&var=MSLP_Eta_model_reduction_msl&var=Pressure_surface&var=Land_cover_0__sea_1__land_surface&var=Ice_cover_surface&var=Temperature_surface&var=Geopotential_height_surface&var=Water_equivalent_of_accumulated_snow_depth_surface&var=Snow_depth_surface&var=Temperature_height_above_ground&var=Relative_humidity_height_above_ground&var=u-component_of_wind_height_above_ground&var=v-component_of_wind_height_above_ground&var=Volumetric_Soil_Moisture_Content_depth_below_surface_layer&var=Soil_temperature_depth_below_surface_layer&north=49&south=28&west=101&east=135&horizStride=2&accept=netcdf&time=2023-06-01T06%3A00%3A00Z"
+          }
+        ]
+      },
+      "camx_inputs": {
+        "path": "input/model/wrfcamx/replay/C08_Y2023_Static_InvEmis_20230601_d02.tar",
+        "sha256": "14454e1c526780063fad10682b2be3afd153e5d3cd07df8ea478a45f2ade4f1f",
+        "source": "@bth_ozone_camx/wrfcamx/CAMx_v6.20/C08_Y2023_Static_InvEmis"
+      },
+      "archived_c08_comparison": {
+        "path": "input/model/wrfcamx/benchmark/cnemc-20230601/CAMx.v6.20.tansuo.d01.20230601.avrg.grd01",
+        "sha256": "d2b9845774c9acd31302036f4c5389dbf1078a71de8486f0f9fa228315eaeb73",
+        "source": "C08 case archive: d02/data/camx/CAMx.v6.20.tansuo.d01.20230601.avrg.grd01"
+      },
+      "validation": {
+        "passed": true,
+        "actual_period": {
+          "start": "2023-06-01T00:00:00Z",
+          "end": "2023-06-01T06:00:00Z"
+        },
+        "wrf_domains": {
+          "d01": {
+            "samples": 7,
+            "first": "2023-06-01_00:00:00",
+            "last": "2023-06-01_06:00:00",
+            "files": 7
+          }
+        },
+        "wrf_variables": [
+          "T2",
+          "U10",
+          "V10",
+          "PSFC",
+          "PBLH",
+          "RAINC",
+          "RAINNC"
+        ],
+        "surface_concentrations": "camx/result.avrg.grd01",
+        "chemical_inputs": "C08_Y2023_Static_InvEmis_20230601_d02.tar"
+      }
+    },
+    {
+      "case_id": "@cmaq_gfs/wrfcmaq/CMAQv6.0/chemistry_20180701",
+      "slurm_job": 357875,
+      "run_id": "f50478ff619841abaa6b456e7c0d0c9e",
+      "run_directory": "cases/wrfcmaq/CMAQv6.0/gfs_chemistry_20180701/runs/f50478ff619841abaa6b456e7c0d0c9e",
+      "gfs": {
+        "cycle": "2018-06-30T18:00:00Z",
+        "files": [
+          {
+            "name": "gfs.0p25.2018063018.f006.nc",
+            "sha256": "152d5f5e9605efab401e02018f631e31107fb94a826fbff15e1562f35a587374",
+            "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/d084001/2018/20180630/gfs.0p25.2018063018.f006.grib2?var=Temperature_isobaric&var=u-component_of_wind_isobaric&var=v-component_of_wind_isobaric&var=Relative_humidity_isobaric&var=Geopotential_height_isobaric&var=MSLP_Eta_model_reduction_msl&var=Pressure_surface&var=Land_cover_0__sea_1__land_surface&var=Ice_cover_surface&var=Temperature_surface&var=Geopotential_height_surface&var=Water_equivalent_of_accumulated_snow_depth_surface&var=Snow_depth_surface&var=Temperature_height_above_ground&var=Relative_humidity_height_above_ground&var=u-component_of_wind_height_above_ground&var=v-component_of_wind_height_above_ground&var=Volumetric_Soil_Moisture_Content_depth_below_surface_layer&var=Soil_temperature_depth_below_surface_layer&north=49&south=30&west=-88&east=-64&horizStride=2&accept=netcdf&time=2018-07-01T00%3A00%3A00Z"
+          },
+          {
+            "name": "gfs.0p25.2018063018.f009.nc",
+            "sha256": "35a42ef7ba043419ad2b9ade0175ed8196cf2db9693d18bc99a918ff7dbaa730",
+            "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/d084001/2018/20180630/gfs.0p25.2018063018.f009.grib2?var=Temperature_isobaric&var=u-component_of_wind_isobaric&var=v-component_of_wind_isobaric&var=Relative_humidity_isobaric&var=Geopotential_height_isobaric&var=MSLP_Eta_model_reduction_msl&var=Pressure_surface&var=Land_cover_0__sea_1__land_surface&var=Ice_cover_surface&var=Temperature_surface&var=Geopotential_height_surface&var=Water_equivalent_of_accumulated_snow_depth_surface&var=Snow_depth_surface&var=Temperature_height_above_ground&var=Relative_humidity_height_above_ground&var=u-component_of_wind_height_above_ground&var=v-component_of_wind_height_above_ground&var=Volumetric_Soil_Moisture_Content_depth_below_surface_layer&var=Soil_temperature_depth_below_surface_layer&north=49&south=30&west=-88&east=-64&horizStride=2&accept=netcdf&time=2018-07-01T03%3A00%3A00Z"
+          },
+          {
+            "name": "gfs.0p25.2018063018.f012.nc",
+            "sha256": "d148a8aaddabc08ec6bc83b3e30269e4d007de9c25d023c78a0dcd371cdbd320",
+            "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/d084001/2018/20180630/gfs.0p25.2018063018.f012.grib2?var=Temperature_isobaric&var=u-component_of_wind_isobaric&var=v-component_of_wind_isobaric&var=Relative_humidity_isobaric&var=Geopotential_height_isobaric&var=MSLP_Eta_model_reduction_msl&var=Pressure_surface&var=Land_cover_0__sea_1__land_surface&var=Ice_cover_surface&var=Temperature_surface&var=Geopotential_height_surface&var=Water_equivalent_of_accumulated_snow_depth_surface&var=Snow_depth_surface&var=Temperature_height_above_ground&var=Relative_humidity_height_above_ground&var=u-component_of_wind_height_above_ground&var=v-component_of_wind_height_above_ground&var=Volumetric_Soil_Moisture_Content_depth_below_surface_layer&var=Soil_temperature_depth_below_surface_layer&north=49&south=30&west=-88&east=-64&horizStride=2&accept=netcdf&time=2018-07-01T06%3A00%3A00Z"
+          }
+        ]
+      },
+      "chemistry_input_citation": "https://usepa.github.io/CMAQ/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_benchmark_cracmm2_stage.html",
+      "chemistry_initial_conditions": {
+        "path": "input/model/wrfcmaq/CMAQv5.5_2018_12NE3_Benchmark_cracmm2_stage_2Day_Input/2018_12NE3/icbc/CCTM_ICON_v55_CRACMM2_STAGE_12NE3_20180701.nc",
+        "sha256": "02d215b678f9fb08eb249c5bfac93197c980441844065755c300e7206daba02b"
+      },
+      "chemistry_boundary_conditions": {
+        "path": "input/model/wrfcmaq/CMAQv5.5_2018_12NE3_Benchmark_cracmm2_stage_2Day_Input/2018_12NE3/icbc/BCON_v55_CRACMM2_STAGE_2018_12NE3_20180701.nc",
+        "sha256": "297b45a458883c9e0693b3806f894dd95a39868541e74a1fe52e098d5a0e723b"
+      },
+      "coupled_wrf_executable": {
+        "path": "cases/wrfcmaq/CMAQv6.0/advanced_wrfcmaq_smoke/runs/500a25bb583840f2ad8786eeebcd1949/coupled-build/main/wrf.exe",
+        "sha256": "da82b4610f02b6e736d8b9d061a09bfa314f3a9b9616189a4789e5f2b2d8cead"
+      },
+      "initial_wrf_weather": {
+        "path": "cases/wrfcmaq/CMAQv6.0/gfs_chemistry_20180701/runs/f50478ff619841abaa6b456e7c0d0c9e/wrfinput_d01",
+        "sha256": "f40c57dd9e2908cd782b6370bd2d7de8ffb660bc70b427e190d904038b2028a3"
+      },
+      "lateral_wrf_weather": {
+        "path": "cases/wrfcmaq/CMAQv6.0/gfs_chemistry_20180701/runs/f50478ff619841abaa6b456e7c0d0c9e/wrfbdy_d01",
+        "sha256": "19895cc9031742025c519ecd8105837e8b333042890111f6b8cc2c78d7cb4aae"
+      },
+      "previous_failed_jobs": [
+        {
+          "job": 357871,
+          "state": "FAILED",
+          "reason": "Geogrid mass-point coordinates offset by half a grid cell"
+        },
+        {
+          "job": 357872,
+          "state": "FAILED",
+          "reason": "Open MPI core binding rejected the site CPU allocation"
+        },
+        {
+          "job": 357873,
+          "state": "FAILED",
+          "reason": "Original build of WRF-CMAQ opened an offline MCIP file during coupled startup"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "path": "input/raw/air-quality/cnemc-20230601/china_sites_20230601.csv",
+      "sha256": "4af27635f7eb0729c81c524e2cb46be34b1f6a6f817387ad34c60cb9070d77f7",
+      "source": "https://quotsoft.net/air/data/china_sites_20230601.csv"
+    },
+    {
+      "path": "input/model/wrfcamx/benchmark/cnemc-beijing-201405/station.xlsx",
+      "sha256": "6edfc92649b4a8000fec5a163127ea2ab4386527cdb458f2d5fe571bd7ad2895",
+      "source": "https://doi.org/10.5281/zenodo.10823812"
+    },
+    {
+      "path": "input/model/wrfcmaq/benchmark/aqs-20180701/aqs-rsig-20180701.tsv",
+      "sha256": "bfe713deccc53373ebd059204f3e3f092b6f1964b8ca16f0d814ca6456c0d217",
+      "source": "EPA RSIG coverage aqs.ozone, 2018-07-01 UTC"
+    },
+    {
+      "path": "input/model/wrfcmaq/benchmark/aqs-20180701/aqs-pm25-rsig-20180701.tsv",
+      "sha256": "14d4e9db525171e951ddd7c62711e6d0f16e7bcf60be7862ab03634988ed7a29",
+      "source": "EPA RSIG coverage aqs.pm25, 2018-07-01 UTC"
+    }
+  ]
+}

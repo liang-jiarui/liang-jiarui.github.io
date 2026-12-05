@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WRF-CAMx-GFS 与 CMAQ-GFS · 配置及 2023 年站点对照 · EarthModelHub</title><style>
+<title>WRF-CAMx-GFS 与 CMAQ-GFS · 气象和空气质量站点验证 · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
   header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
@@ -17,11 +17,11 @@
   [hidden]{display:none}code{overflow-wrap:anywhere}
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
-<main><p class="tag">Simulation report</p><article><h1>WRF-CAMx-GFS 与 CMAQ-GFS 配置及 2023 年站点回报试验</h1>
+<main><p class="tag">Simulation report</p><article><h1>WRF-CAMx-GFS 与 CMAQ-GFS 配置及站点验证</h1>
 <p><strong>2026-12-05</strong></p>
-<p>两条应用链共用 NOAA NCEP GFS 驱动的 WRF 区域气象。WRF-CAMx-GFS 将 WRF 气象转换为 CAMx 输入并积分惰性示踪剂。CMAQ-GFS 用 MCIP 生成 CMAQ 网格、逐小时气象及边界。站点对照评价两条链共用的 WRF 地面气象。区域污染物浓度的站点评价需要真实排放、污染物初边界场和化学输送积分。</p>
+<p>两条应用链使用 NOAA NCEP GFS 初始化 WRF 区域气象。实时预报短测分别检查 CAMx 示踪剂输送和 CMAQ 的 MCIP 气象处理。2023 年两次气象回报对照 NOAA ISD 站点。O₃ 和 PM₂.₅ 验证使用匹配历史排放和化学初边界的京津冀 CAMx 与美国东北部 CMAQ 案例。</p>
 <p>两次 2023 年回报均完成，每次从四站获得 11 组站点时次。相对同一批站点的原生 GFS 基线，7 月案例的 WRF 气温 RMSE 从 2.81 降到 2.10 °C，12 月案例的风速 RMSE 从 2.49 降到 2.19 m/s。7 月风速和 12 月气温的误差则增大。这里的 30 km WRF 属于区域重积分，原生 GFS 在约 40°N 的格距约为南北 28 km、东西 21 km。</p>
-<h2>模拟配置</h2>
+<h2>实时短测和 2023 年气象回报配置</h2>
 <table>
 <thead>
 <tr>
@@ -306,10 +306,70 @@
 <p><img src="figures/station-evaluation.png" alt="两个回报窗口的 WRF 与 NOAA ISD 配对散点图" loading="lazy" /></p>
 <p>每列采用两次回报共用的横纵轴范围，虚线表示 1∶1，圆点和三角形分别表示内部和边界带站点。站压图使用经过高度订正的 WRF 值。</p>
 <p>仅用酒泉和张掖的六组内部配对复算，7 月气温 RMSE 仍由 3.13 降至 1.80 °C，12 月风速由 1.26 降至 1.08 m/s。张掖匹配的 WRF 格点比测站高约 187 m。应用高度订正后，两次 WRF 站压 RMSE 分别由 9.87、12.22 hPa 降至 1.03、2.12 hPa，说明这一配置下的直接站压偏差对地形高度差敏感。验证样本涵盖两个六小时窗口，适用范围为流程验证和个例诊断。</p>
+<h2>O₃ 和 PM₂.₅ 化学回报</h2>
+<p>两个案例都用前一日 18 UTC 起报的 GFS <code>+6/+9/+12 h</code> 驱动，模拟 00–06 UTC，每三小时更新气象侧边界。分别从 NCAR GDEX 的 0.25° GFS 档案提取区域子集，经隔点采样至 0.5° 后写入 WPS。CAMx 使用 101–135°E、28–49°N，CMAQ 使用 88–64°W、30–49°N。历史化学场和排放与各自模拟日期匹配。CMAQ 选用 2018 年窗口以匹配 EPA 公开排放、化学初边界和同期观测。 <a href="https://gdex.ucar.edu/datasets/d084001/">NCAR GDEX d084001</a> · <a href="https://usepa.github.io/CMAQ/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_benchmark_cracmm2_stage.html">EPA 12NE3 CRACMM2 输入说明</a></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>WRF-CAMx-GFS</th>
+<th>CMAQ-GFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效时段</td>
+<td>2023-06-01 00–06 UTC，京津冀，北京时 08–14</td>
+<td>2018-07-01 00–06 UTC，美国东北部 12NE3</td>
+</tr>
+<tr>
+<td>Gallery 案例</td>
+<td><code>@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601</code></td>
+<td><code>@cmaq_gfs/wrfcmaq/CMAQv6.0/chemistry_20180701</code></td>
+</tr>
+<tr>
+<td>气象与网格</td>
+<td>WPS 4.7、WRF 4.8，25 km，交错网格 76×71，23 个质量层，顶压 100 hPa。WRF 步长 150 秒，4 个 MPI 进程。</td>
+<td>WPS 4.7、WRF 4.5.1，12 km，交错网格 113×118，35 个质量层，顶压 50 hPa。WRF 步长 60 秒，8 个 MPI 进程。WPS 质量格点逐点与 EPA 网格核对，容差 0.003°。</td>
+</tr>
+<tr>
+<td>WRF 物理</td>
+<td>Thompson 微物理、RRTMG 长短波、YSU 边界层、Noah 陆面、MM5 近地层、Kain–Fritsch 对流。</td>
+<td>Morrison 双矩微物理、RRTMG 长短波、ACM2 边界层、Pleim–Xiu 陆面和近地层、Kain–Fritsch 对流。使用 NLCD40，关闭网格和地表同化及 SST 时变更新。</td>
+</tr>
+<tr>
+<td>化学积分</td>
+<td>CAMx 6.20，C08 的 25 km 父网格，65×60×14，CB05 气相化学和 CF 气溶胶。WRFCAMx 4.2 将每小时 WRF 输出转换为三维气象、地表气象、OB70 垂直扩散及云雨场。PPM 平流、EBI 化学求解、Zhang 干沉降、开启湿沉降，最大步长 15 分钟。</td>
+<td>原生双向 WRF–CMAQ 6.0，100×105×35，CRACMM3。每 5 个 WRF 步交换气象与化学，开启短波气溶胶反馈。独立生成的 GFS WRF 初边界驱动耦合积分。</td>
+</tr>
+<tr>
+<td>排放和化学场</td>
+<td>复用京津冀 C08 同日网格排放、土地利用、光解文件、前一日化学重启及同期化学侧边界。沿用网格化排放，关闭独立点源输入和 OSAT。</td>
+<td>复用 EPA 12NE3 同期网格及点源排放、化学初值和侧边界，经案例运行脚本的物种映射进入 CRACMM3。</td>
+</tr>
+<tr>
+<td>站点观测</td>
+<td>中国环境监测总站（CNEMC）日档的北京站点，保留小时 O₃ 和 PM₂.₅。</td>
+<td>EPA AQS 通过 RSIG 的 <code>aqs.ozone</code> 和 <code>aqs.pm25</code>，保留浓度域内站点。</td>
+</tr>
+</tbody>
+</table>
+<p>CMAQ 新生成的 <code>wrfinput</code> 与 EPA 存档质量点坐标最大差约 3.1×10⁻⁵°，起始 2 米气温最大差 8.00 K。耦合运行的 <code>wrfinput_d01</code> 和 <code>wrfbdy_d01</code> 均链接到本次 GFS 初始化文件。CMAQ 光解模块根据水汽及凝结物诊断三维云量。排放映射对 <code>NMOG</code> 的分子量使用程序默认值 1.0，复现时可在运行日志中核对。</p>
+<h3>污染物配对及误差定义</h3>
+<ul>
+<li>将站点经纬度投影至模型 Lambert 网格，提取包含站点的最低质量层网格单元，排除域外及最外一圈格点。若同一站点同一变量同一小时有多个有效观测，则取算术均值。</li>
+<li>CAMx 用 UAM-IV 的小时结束标志配对，CNEMC 北京时减 8 小时，使用北京时间 09–14 的小时结束标签。观测 O₃ 从 µg/m³ 按 25 °C、1013.25 hPa 换算成 ppb。CAMx 模式 O₃ 的 ppm 转为 ppb。CAMx 干 PM₂.₅ 为 <code>PSO4 + PNO3 + PNH4 + PEC + POA + FCRS + FPRM + SOA1–SOA7 + SOPA + SOPB</code>，按照细粒径组分相加，排除气溶胶水和粗粒径。 <a href="https://quotsoft.net/air/data/china_sites_20230601.csv">CNEMC 数据档案镜像</a> · <a href="https://doi.org/10.5281/zenodo.10823812">站点坐标</a> · <a href="https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/201808/t20180815_629602.html">生态环境部标准状态修订</a> · <a href="https://www.camx.com/about/faq/">CAMx PM₂.₅ 组分说明</a></li>
+<li>CMAQ 用 ACONC 中的 <code>O3</code>（ppmV 转 ppb）和 ELMO1_DEFAULT 中的小时平均 <code>PM25</code>（µg/m³）。按 I/O API 和 AQS 的小时开始标志在 00–05 UTC 配对。 <a href="https://www.epa.gov/hesc/web-access-rsig-data">EPA RSIG AQS 数据接口</a> · <a href="https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Appendix/CMAQ_UG_appendixF_elmo_output.md">CMAQ ELMO 用户指南</a></li>
+<li>对每个案例和污染物计算均值偏差（模拟减观测）、MAE、RMSE 及归一化平均偏差（NMB，偏差之和除以观测之和）。每个有效站点时次权重相同。图中对每站参与配对的小时取均值，左右采用相同色标。</li>
+</ul>
+<h3>北京 PM₂.₅ 低偏差核查</h3>
+<p>12 个北京站落入 6 个 25 km 格点。GFS 驱动的 CAMx 给出 2.53 µg/m³ 的配对均值，观测为 38.57 µg/m³。同一时段、同一父网格、同一批站点上，采用存档气象的原 C08 父网格产物也出现低估，配对均值为 1.98 µg/m³、NMB 为 −94.9%。该对照说明低偏差在 C08 存档中已存在。现有两例可用于化学链路和短窗口误差验证，误差仅代表各自的时段、网格与排放配置。</p>
 <h2>数据与复现</h2>
 <ul>
 <li><a href="tables/station-pairs.csv">逐站逐时配对表</a>含原始观测、GFS 和 WRF 值、插值距离、地形高度、边界带标识。<a href="tables/station-metrics.csv">误差汇总</a>包含全体、内部和逐站结果。</li>
 <li><a href="tables/input-provenance.json">输入和运行凭据</a>记录六个历史 GFS 文件、四个 ISD 文件及其 SHA-256，以及两次 Slurm 作业和输出核查。</li>
+<li><a href="tables/pollutant-provenance.json">化学回报输入和运行凭据</a>记录 GFS 子集的查询地址、化学场和监测文件的 SHA-256、两条链的具体运行及前次尝试。</li>
 <li>EarthModelHub 中使用 <code>python -m src.model.regional_gfs fetch &lt;案例 ID&gt;</code> 与 <code>python -m src.model.regional_gfs submit &lt;案例 ID&gt;</code> 重跑。<code>scripts/wrf/validate_gfs_stations.py</code> 读取相应 <code>wrfout</code>、原生 GFS 子集和观测 CSV，重建配对及图表。</li>
+<li><code>scripts/wrf/validate_air_quality.py</code> 读取运行凭据中的 CAMx 和 CMAQ 目录及四个观测输入，重建 O₃、PM₂.₅ 配对、汇总与对照图。</li>
 </ul>
 </article></main></body></html>

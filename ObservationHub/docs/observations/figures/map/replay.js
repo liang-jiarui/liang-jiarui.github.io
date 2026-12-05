@@ -83,6 +83,8 @@
     const nextMonth = byId("replay-next");
     const speed = byId("replay-speed");
     const date = byId("replay-date");
+    const colorKey = byId("replay-color-key");
+    const colorTitle = byId("replay-color-title");
     const status = byId("replay-status");
     const legend = byId("replay-legend");
     const changeButton = byId("replay-change");
@@ -670,6 +672,7 @@
     });
 
     function compareAreas(mode = "trend", metricId) {
+      setColorKey(false);
       scopeSelect.value = "compare";
       if (pollutantMode() && !panel.hidden) {
         comparePollutants();
@@ -684,6 +687,7 @@
     }
 
     function analyzeRegion() {
+      setColorKey(false);
       if (panel.hidden) {
         scopeSelect.value = scope.isFixed() ? scope.active() : "global";
         regionMode = "trend";
@@ -695,6 +699,7 @@
     }
 
     function analyzeGeometry(key, metricId) {
+      setColorKey(false);
       scopeSelect.value = key;
       if (pollutantMode() && !panel.hidden) {
         comparePollutants();
@@ -718,6 +723,7 @@
 
     function comparePollutants() {
       if (!commonYears.length) return;
+      setColorKey(false);
       if (panel.hidden && scopeSelect.value === "auto") {
         scopeSelect.value = selectedGeometry("rectangle") ? "rectangle" : selectedGeometry("picked") ? "picked"
           : scope.regions().length === 2 ? "compare" : scope.active() || "global";
@@ -879,6 +885,7 @@
         .map(([code, value]) => [code, difference(value, baseline[code])])) : observed;
       const label = labelMonth(month);
       date.textContent = label;
+      colorTitle.textContent = `${metric.name} · ${label}`;
       slider.setAttribute("aria-valuetext", baselineMonth ? `${label}, compared with ${labelMonth(baselineMonth)}` : label);
       status.textContent = baselineMonth
         ? `${number.format(Object.keys(values).length)} paired · vs ${labelMonth(baselineMonth)} · ${metric.unit}`
@@ -905,7 +912,7 @@
       return files.get(url);
     }
 
-    async function load(next, targetYear, targetMonth, keepStation = false) {
+    async function load(next, targetYear, targetMonth, keepStation = false, latest = false) {
       const request = ++revision;
       const previous = metric;
       metric = next;
@@ -917,6 +924,7 @@
       onFrame(null);
       slider.disabled = play.disabled = previousMonth.disabled = nextMonth.disabled = changeButton.disabled = true;
       date.textContent = "";
+      colorTitle.textContent = metric.name;
       slider.removeAttribute("aria-valuetext");
       metricSelect.value = metric.id;
       markChoice(metricList, "metric", metric.id);
@@ -948,9 +956,10 @@
         if (!ready) throw new Error("Station network unavailable");
         frames = data;
         baseline = pinned ? comparison[monthIndex(pinned)] : undefined;
-        const first = frames.findIndex(values => Object.keys(values).length);
+        const defaultMonth = latest ? frames.findLastIndex(values => Object.keys(values).length)
+          : frames.findIndex(values => Object.keys(values).length);
         slider.value = String(Number.isInteger(targetMonth) && targetMonth >= 0 && targetMonth < 12
-          ? targetMonth : Math.max(0, first));
+          ? targetMonth : Math.max(0, defaultMonth));
         slider.disabled = play.disabled = false;
         paint();
       } catch (error) {
@@ -959,7 +968,13 @@
       }
     }
 
-    function open(id, month, keepStation = false, linkedBaseline) {
+    function setColorKey(show) {
+      panel.toggleAttribute("data-color-key", show);
+      colorKey.hidden = !show;
+      if (show) region.open = false;
+    }
+
+    function open(id, month, keepStation = false, linkedBaseline, compact = false) {
       const requested = metrics.find(item => item.id === id);
       const preferred = metrics.find(item => item.id === preferredMetric());
       const previous = metric && isNetworkVisible(metric.network) ? metric : undefined;
@@ -971,15 +986,30 @@
       const nextYear = validMonth(month) ? month.slice(0, 4) : same ? year : undefined;
       const nextMonth = validMonth(month) ? monthIndex(month) : same ? Number(slider.value) : undefined;
       if (validMonth(linkedBaseline) && !pollutantMode()) baselineMonth = linkedBaseline;
+      setColorKey(compact);
       panel.hidden = false;
       button.setAttribute("aria-pressed", "true");
       load(next, nextYear, nextMonth, keepStation);
+    }
+
+    function showNetwork(network, compact) {
+      const variants = rankedMetrics.filter(item => item.network === network.id);
+      const next = [network.default_map_variable, ...(network.preferred || [])]
+        .map(variable => variants.find(item => item.variable === variable)).find(Boolean) || variants[0];
+      if (!next) return;
+      if (pollutantMode() && (compact || !pollutants.includes(next))) regionMode = "trend";
+      baselineMonth = undefined;
+      setColorKey(compact);
+      panel.hidden = false;
+      button.setAttribute("aria-pressed", "true");
+      load(next, undefined, undefined, true, true);
     }
 
     function close() {
       revision += 1;
       stop();
       panel.hidden = true;
+      setColorKey(false);
       button.setAttribute("aria-pressed", "false");
       currentFrame = undefined;
       regionChart.hidden = true;
@@ -987,7 +1017,18 @@
       onFrame(null);
     }
 
-    button.addEventListener("click", () => { if (panel.hidden) open(); else close(); });
+    button.addEventListener("click", () => {
+      if (panel.hidden) open();
+      else if (!colorKey.hidden) {
+        setColorKey(false);
+        updateRegion();
+        onSettings();
+      } else close();
+    });
+    byId("replay-dismiss").addEventListener("click", () => {
+      close();
+      button.focus({preventScroll: true});
+    });
     function chooseMetric(next) {
       if (!next || next === metric) return;
       if (pollutantMode() && !pollutants.includes(next)) regionMode = "trend";
@@ -1055,7 +1096,8 @@
     });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
-    return {open, close, pause: stop, updateRegion, compareAreas, comparePollutants, analyzeRegion, analyzeGeometry, restoreGeometry,
+    return {open, close, showNetwork, pause: stop, updateRegion, compareAreas, comparePollutants, analyzeRegion, analyzeGeometry, restoreGeometry,
+      compact: () => !colorKey.hidden,
       labelMonth, color, format: formatValue, signed: formatChange,
       settings: () => ({region: region.open && regionMode !== "distribution" ? regionMode : "", speed: speed.value,
         coverage: coverageUnit.value, difference: differenceMeasure.value, regionScope: scopeSelect.value}),

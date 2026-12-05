@@ -278,7 +278,8 @@
   const markerIcon = L.divIcon({className: "station-marker", iconSize: [28, 28]});
   const registry = new Map();
   const faded = "#b5c3bf";
-  let pointView = params.get("points") === "all" ? "all" : "clusters";
+  let pointView = params.get("points") === "clusters" ? "clusters" : "all";
+  let networkSelectionChanged = false;
   const pointButtons = [...document.querySelectorAll("[data-point-view]")];
   const networkOnMap = network => network.visible && network.group && (pointView === "all" || map.hasLayer(network.group));
 
@@ -576,14 +577,22 @@
     chip.style.setProperty("--network-color", config.color);
     toggle.type = name.type = "button";
     toggle.setAttribute("aria-label", `${config.label} visibility`);
-    name.title = `Show only ${config.label}`;
+    name.title = `Show only ${config.label}, colored by the latest monthly data`;
     const network = {...config, toggle, name, visible: false, markers: new Map()};
-    toggle.addEventListener("click", () => changeNetwork(network, !network.visible));
+    toggle.addEventListener("click", () => {
+      networkSelectionChanged = true;
+      changeNetwork(network, !network.visible).then(saveSelection);
+    });
     name.addEventListener("click", async () => {
+      networkSelectionChanged = true;
+      const compact = !replay.current() || replay.compact();
       for (const other of registry.values()) {
         if (other !== network) changeNetwork(other, false);
       }
-      await changeNetwork(network, true);
+      const ready = changeNetwork(network, true);
+      replay.showNetwork(network, compact);
+      saveSelection();
+      await ready;
       if (network.visible && [...registry.values()].every(other => other === network || !other.visible)
           && !studyArea.isFixed()) focusRegion(network);
     });
@@ -592,7 +601,10 @@
     registry.set(network.id, network);
   }
   showAll.addEventListener("click", () => {
+    networkSelectionChanged = true;
+    if (replay.current()) replay.close();
     for (const network of registry.values()) changeNetwork(network, true);
+    saveSelection();
   });
 
   function frameObservation(frame, code) {
@@ -922,8 +934,13 @@
 
   function selectionUrl() {
     const url = new URL(location.href);
-    if (pointView === "all") url.searchParams.set("points", pointView);
+    if (pointView === "clusters") url.searchParams.set("points", pointView);
     else url.searchParams.delete("points");
+    if (networkSelectionChanged || params.has("networks")) {
+      const visible = [...registry.values()].filter(network => network.visible);
+      if (visible.length === registry.size) url.searchParams.delete("networks");
+      else url.searchParams.set("networks", visible.map(network => network.id).join(","));
+    }
     if (selectedStation) url.searchParams.set("station", stationKey(selectedStation));
     if (selectedVariable) url.searchParams.set("variable", selectedVariable);
     else url.searchParams.delete("variable");
@@ -956,6 +973,8 @@
       url.searchParams.set("month", activeFrame.month);
       if (activeFrame.baselineMonth) url.searchParams.set("baseline", activeFrame.baselineMonth);
       else url.searchParams.delete("baseline");
+      if (replay.compact()) url.searchParams.set("colors", "compact");
+      else url.searchParams.delete("colors");
       const {region, regionScope, speed, coverage, difference} = replay.settings();
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
@@ -971,6 +990,7 @@
       url.searchParams.delete("metric");
       url.searchParams.delete("month");
       url.searchParams.delete("baseline");
+      url.searchParams.delete("colors");
       url.searchParams.delete("region");
       url.searchParams.delete("scope");
       url.searchParams.delete("speed");
@@ -1465,10 +1485,14 @@
     if (params.get("focusArea") === "A" && geometries[0]) studyArea.assign("A", geometries[0]);
   });
   Promise.all([openInitialStation(), regionPicker.restore(params.get("picked")), restoredAreas]).then(() => {
+    if (networkSelectionChanged) return;
+    const scoped = registry.get(params.get("networks"));
+    if (scoped?.visible && !linkedView && !studyArea.isFixed() && !regionPicker.selection()) focusRegion(scoped);
     const id = params.get("metric");
     replay.restoreGeometry();
     if (monthly.some(metric => metric.id === id)) {
-      replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"));
+      replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"),
+        params.get("colors") === "compact");
     } else if (studyArea.regions().length === 2 && params.has("regionA") && params.has("regionB")) {
       replay.compareAreas("overview");
     } else if (regionPicker.selection()) {

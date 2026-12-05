@@ -175,6 +175,9 @@ input[type="checkbox"] { accent-color: var(--teal); }
 .area-draw-surface { position: absolute; inset: 0; z-index: 750; cursor: crosshair; touch-action: none; }
 
 .replay-panel { position: absolute; z-index: 1; inset: auto .85rem 2.7rem auto; width: min(23rem, calc(100% - 1.7rem)); max-height: calc(100% - 5.9rem); overflow: auto; padding: .58rem .68rem; border: 1px solid #adbfba; border-radius: .65rem; background: var(--panel-bg); box-shadow: var(--shadow); font-size: .78rem; }
+#replay-color-key { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: .2rem; }
+#replay-color-key button { min-height: 1.35rem; line-height: 1; }
+.replay-panel[data-color-key] :is(.replay-options, .replay-choices, .replay-year-row, #replay-method, #replay-dataset, .replay-controls, .replay-region) { display: none; }
 .region-scope { display: flex; flex-wrap: wrap; align-items: center; gap: .34rem; grid-column: 1 / -1; margin-bottom: .28rem; }
 #region-scope { min-width: 0; max-width: 100%; padding: .12rem .3rem; border: 1px solid var(--control-line); border-radius: .3rem; background: transparent; }
 [data-picked-overview] #region-chart { --chart-height: 7.5rem; }
@@ -206,7 +209,7 @@ input[type="checkbox"] { accent-color: var(--teal); }
 .replay-legend { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: .21rem; }
 .replay-panel[data-change] .replay-legend { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .replay-legend > span { padding-top: .1rem; border-top: .32rem solid var(--bin); text-align: center; color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.replay-panel:has(#replay-region[open]) .replay-legend, .range-compact { display: none; }
+.range-compact { display: none; }
 .replay-summary { justify-content: space-between; color: var(--muted); font-size: .72rem; }
 .replay-missing { display: inline-flex; align-items: center; gap: .24rem; }
 .replay-missing::before { content: ""; width: .48rem; height: .48rem; border-radius: 50%; background: #899c99; }

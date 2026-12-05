@@ -80116,8 +80116,8 @@
     "name": "c6_coupled_ne4_picontrol_10y",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
-    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4",
-    "task_about": "",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+    "task_about": "三组十年先导共享短测的 0002-01-01 重启，检查控制漂移、CO₂ 强迫和归档。",
     "title": "CMIP6 DECK · piControl · E3SM 全耦合 ne4 · 10 年先导",
     "description": "固定 1850 年强迫与 284.317 ppm CO₂，量化配对试验的控制漂移。",
     "compset": "WCYCL1850NS",
@@ -80135,10 +80135,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 27.848509266720384,
-    "estimated_finish_at": "2026-12-05T10:50:58Z",
-    "model_date": "0002-01-06",
-    "model_date_observed_at": "2026-12-05T02:14:36Z",
+    "live_speed_sypd": 27.687933018889215,
+    "estimated_finish_at": "2026-12-05T10:53:58Z",
+    "model_date": "0002-03-14",
+    "model_date_observed_at": "2026-12-05T02:24:09Z",
     "run_notices": [
       {
         "run_id": "legacy-d44c5497512de72f460f00b2505a6868",
@@ -80175,8 +80175,8 @@
     "name": "c6_coupled_ne4_abrupt_4xco2_10y",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
-    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4",
-    "task_about": "",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+    "task_about": "三组十年先导共享短测的 0002-01-01 重启，检查控制漂移、CO₂ 强迫和归档。",
     "title": "CMIP6 DECK · abrupt-4xCO2 · E3SM 全耦合 ne4 · 10 年先导",
     "description": "分支起点将 CO₂ 提至 1137.268 ppm 并保持，其余条件与同网格控制一致。",
     "compset": "WCYCL1850NS",
@@ -80194,10 +80194,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 27.848509266720384,
-    "estimated_finish_at": "2026-12-05T10:50:58Z",
-    "model_date": "0002-01-06",
-    "model_date_observed_at": "2026-12-05T02:14:36Z",
+    "live_speed_sypd": 27.642393655371308,
+    "estimated_finish_at": "2026-12-05T10:54:49Z",
+    "model_date": "0002-03-14",
+    "model_date_observed_at": "2026-12-05T02:24:10Z",
     "run_notices": [
       {
         "run_id": "legacy-1ba17a532a0dd37252a604e92a7ed6ee",
@@ -80234,8 +80234,8 @@
     "name": "c6_coupled_ne4_1pctco2_10y",
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
-    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4",
-    "task_about": "",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+    "task_about": "三组十年先导共享短测的 0002-01-01 重启，检查控制漂移、CO₂ 强迫和归档。",
     "title": "CMIP6 DECK · 1pctCO2 · E3SM 全耦合 ne4 · 10 年先导",
     "description": "从 284.317 ppm 起将规定 CO₂ 每年增加 1%，其余条件与同网格控制一致。",
     "compset": "WCYCL1850NS",
@@ -80253,10 +80253,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 27.052837573385517,
-    "estimated_finish_at": "2026-12-05T11:06:10Z",
-    "model_date": "0002-01-06",
-    "model_date_observed_at": "2026-12-05T02:14:37Z",
+    "live_speed_sypd": 27.461724415793714,
+    "estimated_finish_at": "2026-12-05T10:58:15Z",
+    "model_date": "0002-03-14",
+    "model_date_observed_at": "2026-12-05T02:24:14Z",
     "run_notices": [
       {
         "run_id": "legacy-c3c1886ad05b032b07c9c105aef2454b",
@@ -80284,6 +80284,144 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c6_coupled_ne4_1pctco2_10y"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl",
+    "task": "cmip6_deck_coupled_ne4_protocol",
+    "name": "c6_deck_coupled_ne4_picontrol",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+    "task_about": "同网格自旋后的 500 年 piControl 与两个 150 年 CO₂ 分支。完整协议配置待自旋和重启验收。",
+    "title": "CMIP6 DECK · piControl · 完整协议 500 年",
+    "description": "同网格自旋后积分 500 年。固定 1850 背景和 284.317 ppm CO₂，保留 0101-01-01 重启，并输出两条扰动对应时段的控制诊断。",
+    "compset": "WCYCL1850",
+    "res": "ne4pg2_oQU480",
+    "group": "DECK 完整协议",
+    "role": "control",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0501-01-01",
+      "frequency": "monthly",
+      "scope": "完整协议 500 年，待初始重启验收",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T02:22:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 DECK 协议",
+        "url": "https://gmd.copernicus.org/articles/9/1937/2016/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl",
+      "preview": "python -m src.simulations reproduce @cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/e3sm-coupled-ne4/cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+    "task": "cmip6_deck_coupled_ne4_protocol",
+    "name": "c6_deck_coupled_ne4_abrupt_4xco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+    "task_about": "同网格自旋后的 500 年 piControl 与两个 150 年 CO₂ 分支。完整协议配置待自旋和重启验收。",
+    "title": "CMIP6 DECK · abrupt-4xCO2 · 完整协议 150 年",
+    "description": "从正式 piControl 的同网格 0101-01-01 重启分支。起点将规定 CO₂ 提至 1137.268 ppm，保持 150 年，沿用控制支的其余外强迫。",
+    "compset": "WCYCL1850-4xCO2",
+    "res": "ne4pg2_oQU480",
+    "group": "DECK 完整协议",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0101-01-01",
+      "end": "0251-01-01",
+      "frequency": "monthly",
+      "scope": "完整协议 150 年，待初始重启验收",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T02:22:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 DECK 协议",
+        "url": "https://gmd.copernicus.org/articles/9/1937/2016/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/e3sm-coupled-ne4/cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2",
+    "task": "cmip6_deck_coupled_ne4_protocol",
+    "name": "c6_deck_coupled_ne4_1pctco2",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+    "task_about": "同网格自旋后的 500 年 piControl 与两个 150 年 CO₂ 分支。完整协议配置待自旋和重启验收。",
+    "title": "CMIP6 DECK · 1pctCO2 · 完整协议 150 年",
+    "description": "从正式 piControl 的同网格 0101-01-01 重启分支。规定 CO₂ 从 284.317 ppm 起按每年 1% 复利增加，整个 150 年持续递增，沿用控制支的其余外强迫。",
+    "compset": "WCYCL1850-1pctCO2",
+    "res": "ne4pg2_oQU480",
+    "group": "DECK 完整协议",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0101-01-01",
+      "end": "0251-01-01",
+      "frequency": "monthly",
+      "scope": "完整协议 150 年，待初始重启验收",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T02:22:50Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CMIP6 DECK 协议",
+        "url": "https://gmd.copernicus.org/articles/9/1937/2016/"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2",
+      "preview": "python -m src.simulations reproduce @cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/e3sm-coupled-ne4/cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2"
       ]
     }
   }

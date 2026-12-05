@@ -73,6 +73,8 @@
     const metricSelect = byId("replay-metric");
     const metricSearch = byId("replay-search");
     const metricMethod = byId("replay-method");
+    const metricList = byId("metric-choices");
+    const yearList = byId("year-choices");
     const yearSelect = byId("replay-year");
     const slider = byId("replay-month");
     const play = byId("replay-play");
@@ -101,21 +103,67 @@
     button.setAttribute("aria-controls", panel.id);
     byId("network-switch").append(button);
 
-    function metricChoices(selected) {
-      const query = metricSearch.value.trim().toLowerCase();
-      const matches = [];
-      metricSelect.replaceChildren();
-      for (const network of networks) {
-        const choices = metrics.filter(item => item.network === network.id && (item.id === selected ||
-          `${item.label} ${item.name} ${item.variable} ${network.label}`.toLowerCase().includes(query)));
-        if (!choices.length) continue;
-        const group = document.createElement("optgroup");
-        group.label = network.label;
-        group.append(...choices.map(item => new Option(item.label, item.id)));
-        matches.push(...choices.filter(item => item.id !== selected));
-        metricSelect.append(group);
+    const networkLabels = new Map(networks.map(network => [network.id, network.label]));
+    const shortNetworks = {noaa: "NOAA", cnemc: "CNEMC", beijing: "Beijing", ndep: "Ndep", isd: "ISD",
+      "xu-pm25": "Global", "xu-o3": "Global"};
+    const featured = ["noaa-ch4", "noaa-co2", "noaa-n2o", "noaa-sf6", "cnemc-o3", "cnemc-pm25",
+      "xu-o3-o3", "xu-pm25-pm25", "ndep-nh4", "ndep-no3", "isd-temperature", "isd-wind"];
+    const rankedMetrics = [...metrics].sort((a, b) => {
+      const rank = id => featured.includes(id) ? featured.indexOf(id) : featured.length;
+      return rank(a.id) - rank(b.id) || a.label.localeCompare(b.label, "en", {numeric: true});
+    });
+    const metricsById = new Map(metrics.map(item => [item.id, item]));
+    metricSelect.append(...rankedMetrics.map(item => new Option(item.label, item.id)));
+
+    function markChoice(list, key, value) {
+      let active;
+      for (const button of list.children) {
+        const selected = button.dataset[key] === value;
+        button.setAttribute("aria-pressed", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        if (selected) active = button;
       }
-      if (selected) metricSelect.value = selected;
+      if (!active && list.firstElementChild) list.firstElementChild.tabIndex = 0;
+    }
+
+    for (const list of [metricList, yearList]) {
+      list.addEventListener("keydown", event => {
+        if (!event.target.matches("button")) return;
+        const names = {
+          ArrowRight: "nextElementSibling", ArrowDown: "nextElementSibling",
+          ArrowLeft: "previousElementSibling", ArrowUp: "previousElementSibling",
+        };
+        const target = event.key === "Home" ? list.firstElementChild
+          : event.key === "End" ? list.lastElementChild : event.target[names[event.key]];
+        if (!target) return;
+        event.preventDefault();
+        event.target.tabIndex = -1;
+        target.tabIndex = 0;
+        target.focus();
+      });
+    }
+
+    function metricChoices(selected) {
+      const query = metricSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = rankedMetrics.filter(item => {
+        const searchable = `${item.label} ${item.name} ${item.variable} ${networkLabels.get(item.network)} ${shortNetworks[item.network] || ""}`
+          .toLowerCase();
+        return query.every(term => searchable.includes(term));
+      });
+      const buttons = matches.map(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.metric = item.id;
+        button.title = `${item.name} · ${networkLabels.get(item.network)}`;
+        button.setAttribute("aria-label", `${item.label} · ${button.title}`);
+        const label = document.createElement("small");
+        label.textContent = shortNetworks[item.network] || networkLabels.get(item.network);
+        button.append(document.createTextNode(item.label), label);
+        return button;
+      });
+      metricList.replaceChildren(...buttons);
+      byId("metric-count").textContent = `${number.format(matches.length)} variables`;
+      markChoice(metricList, "metric", selected);
       return matches;
     }
     metricChoices();
@@ -204,9 +252,9 @@
       return {series, contributors};
     }
 
-    function summarizeYear(frame, {id, sites}) {
+    function summarizeYear(frame, {id, key: selectionKey, sites}) {
       const cacheSlot = `${id}:${frame.baselineMonth ? "paired" : "observed"}`;
-      const key = JSON.stringify([id, scopeSelect.value, selectedGeometry(scopeSelect.value)?.key, frame.metric.id, year, frame.baselineMonth,
+      const key = JSON.stringify([id, selectionKey, scopeSelect.value, frame.metric.id, year, frame.baselineMonth,
         sites.map(([code]) => code)]);
       if (yearSummaries.get(cacheSlot)?.key === key) return yearSummaries.get(cacheSlot);
       const summary = {key, ...summarizeMonths(frame, sites, frames, year)};
@@ -224,7 +272,7 @@
       const active = fixed.find(region => region.id === (["A", "B"].includes(setting) ? setting : scope.active()));
       const area = ["auto", "compare", "A", "B"].includes(setting);
       const bounds = geographicBounds[setting] || viewBounds();
-      const useBoth = yearly && fixed.length === 2 && ["auto", "compare"].includes(setting);
+      const useBoth = (yearly || historyMode()) && fixed.length === 2 && ["auto", "compare"].includes(setting);
       const geometry = selectedGeometry(setting);
       const selected = useBoth ? fixed : [geometry || area && active || {id: "", bounds, color: "#0f6b54"}];
       const eligible = frame.metric.stations && new Set(frame.metric.stations);
@@ -248,9 +296,14 @@
       return {series, bins, years, contributors: new Set(summaries.flatMap(summary => [...summary.contributors]))};
     }
 
-    function renderHistory(frame, selection) {
+    const areaLabel = selection => selection.id
+      ? `Area ${selection.id}${selection.name ? ` · ${selection.name}` : ""}`
+      : selection.name || scopeSelect.selectedOptions[0].textContent;
+
+    function renderHistory(frame, selections) {
       const mode = regionMode;
-      const key = JSON.stringify([mode, selection.key, frame.metric.id, year, frame.baselineMonth, selection.sites.map(([code]) => code)]);
+      const key = JSON.stringify([mode, frame.metric.id, year, frame.baselineMonth,
+        selections.map(selection => [selection.id, selection.key, areaLabel(selection), selection.sites.map(([code]) => code)])]);
       if (historyPlot?.key === key) {
         if (historyPlot.ready) window.setObservationChartMonth(regionChart, frame.month);
         else regionCsv.disabled = true;
@@ -261,24 +314,35 @@
       regionCsv.disabled = true;
       window.renderObservationCharts(regionChart, null);
       regionChart.textContent = "Loading regional history…";
-      historicalSummary(frame, selection, year).then(({series, bins, years}) => {
+      Promise.all(selections.map(selection => historicalSummary(frame, selection, year))).then(results => {
         if (historyPlot !== plot || panel.hidden || !region.open) return;
         plot.ready = true;
+        const [{series, years}] = results;
+        const compared = selections.length === 2;
+        const hasData = results.some(result => result.bins.length);
         const period = years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0];
         const baselineNote = frame.baselineMonth ? ` Values show change from ${labelMonth(frame.baselineMonth)}.` : "";
+        const note = `${period} · Monthly median and interquartile range.${baselineNote}`;
         const unit = frame.metric.unit;
+        const traces = selections.map((selection, index) => ({
+          label: areaLabel(selection), color: selection.color, dashed: selection.id === "B", total: selection.sites.length,
+          series: results[index].series, bins: results[index].bins,
+        }));
         const seasonal = {
-          seasonal_traces: [{label: selection.name || (selection.id ? `Area ${selection.id}` : scopeSelect.selectedOptions[0].textContent), bins}],
-          seasonal_title: "Regional seasonal cycle",
+          seasonal_traces: traces,
+          seasonal_title: compared ? "A/B seasonal cycles" : "Regional seasonal cycle",
           seasonal_note: `${period} · Mean and range of regional medians for each calendar month.${baselineNote}`,
         };
-        const timeSeries = {
+        const timeSeries = compared ? {area_comparison: {
+          title: "A/B multi-year regional medians", traces, note,
+          countLabel: frame.baselineMonth ? "Paired" : "Reporting", zero: Boolean(frame.baselineMonth),
+        }} : {
           series, series_only: true, show_series: true, monthly_cursor: true,
-          series_title: "Multi-year regional median", series_note: `${period} · Monthly median and interquartile range.${baselineNote}`,
+          series_title: "Multi-year regional median", series_note: note,
           observation_label: "Reporting station", zero_line: Boolean(frame.baselineMonth),
         };
-        showRegionalChart(key, bins.length ? {unit, ...(mode !== "history" && seasonal), ...(mode !== "seasonal" && timeSeries)} : null);
-        regionCsv.disabled = !bins.length || downloading;
+        showRegionalChart(key, hasData ? {unit, ...(mode !== "history" && seasonal), ...(mode !== "seasonal" && timeSeries)} : null);
+        regionCsv.disabled = !hasData || downloading;
         window.setObservationChartMonth(regionChart, currentFrame?.month);
       }).catch(() => {
         if (historyPlot !== plot) return;
@@ -296,7 +360,7 @@
         caption.className = "region-area-stat";
         const label = document.createElement("strong");
         label.dataset.area = selection.id;
-        label.textContent = `Area ${selection.id}`;
+        label.textContent = areaLabel(selection);
         const total = selection.sites.length;
         const value = regionMode === "coverage"
           ? (Number.isFinite(row.coverage) ? ` · ${percentText.format(row.coverage / 100)}` : "")
@@ -325,7 +389,7 @@
       if (multiple || percent) {
         if (multiple) setComparisonStats(rollups, frame);
         const traces = rollups.map(({selection, series}) => ({
-          label: selection.name || (selection.id ? `Area ${selection.id}` : byId("region-summary").textContent),
+          label: areaLabel(selection),
           color: selection.color || "#0f6b54",
           dashed: selection.id === "B", total: selection.sites.length, series,
         }));
@@ -408,17 +472,17 @@
         if (option.disabled && scopeSelect.value === id) scopeSelect.value = "auto";
       }
       const selectedScope = scopeSelect.value;
+      const multiple = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
       const overviewButton = regionViews.querySelector('[data-region="overview"]');
-      overviewButton.hidden = !selectedGeometry(selectedScope);
+      overviewButton.hidden = !multiple && !selectedGeometry(selectedScope);
       if (overviewButton.hidden && regionMode === "overview") regionMode = "trend";
       panel.toggleAttribute("data-picked-overview", regionMode === "overview");
-      const multiple = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
       const active = selectedScope === "auto" || selectedScope === "compare" ? scope.active()
         : ["A", "B"].includes(selectedScope) ? selectedScope : undefined;
       if (!multiple && regionMode === "difference") regionMode = "trend";
       byId("region-difference").hidden = !multiple;
-      panel.toggleAttribute("data-comparison", multiple && yearlyMode());
-      byId("region-summary").textContent = multiple ? (yearlyMode() ? "Area comparison" : `Area ${active}`)
+      panel.toggleAttribute("data-comparison", multiple && (yearlyMode() || historyMode()));
+      byId("region-summary").textContent = multiple ? (yearlyMode() || historyMode() ? "Area comparison" : `Area ${active}`)
         : active ? `Area ${active}` : selectedScope === "auto" ? "In view" : scopeSelect.selectedOptions[0].textContent;
       if (!region.open || panel.hidden || !historyMode()) historyPlot = undefined;
       if (!region.open || panel.hidden) return;
@@ -457,7 +521,10 @@
         : yearly ? "Download yearly area statistics as CSV" : "Download station values as CSV";
       regionCsv.setAttribute("aria-label", regionCsv.title);
       if (historyMode()) {
-        renderHistory(frame, selections[0]);
+        if (selections.length === 2) setComparisonStats(selections.map(selection => ({
+          selection, ...summarizeYear(frame, selection),
+        })), frame);
+        renderHistory(frame, selections);
       } else if (isHistogram) {
         regionHistogram(frame, amounts);
         showRegionalChart(null, null);
@@ -500,12 +567,12 @@
       onSettings();
     });
 
-    function compareAreas() {
+    function compareAreas(mode = "trend", metricId) {
       scopeSelect.value = "compare";
-      regionMode = "trend";
+      regionMode = mode;
       region.open = true;
       stop();
-      if (panel.hidden) open(undefined, undefined, true);
+      if (panel.hidden) open(metricId, undefined, true);
       updateRegion();
       onSettings();
     }
@@ -532,9 +599,9 @@
     }
 
     function restoreGeometry() {
-      if (!selectedGeometry(linkedScope)) return;
+      if (!selectedGeometry(linkedScope) && !(linkedScope === "compare" && scope.regions().length === 2)) return;
       scopeSelect.value = linkedScope;
-      regionMode = ["trend", "coverage", "distribution", "history", "seasonal", "overview"].includes(linkedMode)
+      regionMode = ["trend", "coverage", "distribution", "history", "seasonal", "overview", "difference", "paired"].includes(linkedMode)
         ? linkedMode : "overview";
       region.open = true;
     }
@@ -578,17 +645,22 @@
         if (!credits.has(url)) credits.set(url, fetchJSON(url));
         const attribution = await credits.get(url);
         if (history) {
-          const {series, bins, contributors} = await historicalSummary(frame, selections[0], endYear);
-          const metadata = exportAttribution(frame, contributors, attribution);
+          const results = await Promise.all(selections.map(selection => historicalSummary(frame, selection, endYear)));
           const seasonal = history === "seasonal";
           const fields = seasonal ? ["calendar_month", "mean_of_monthly_medians", "minimum", "maximum", "months", "first", "last"]
             : ["month", "median", "p25", "p75", "reporting"];
-          const values = seasonal ? bins.map(bin => [bin.month, bin.value, bin.low, bin.high, bin.count, bin.start, bin.end])
-            : series.map(row => [row.date, row.value, row.low, row.high, row.count]);
           downloadCsv(`obshub-${prefix}-${frame.metric.id}-${endYear}-${history}.csv`, [
+            ...(multiple ? ["area", "region"] : []),
             ...fields, "unit", "baseline_month", "south", "west", "north", "east", "source_urls", "credits", "citations",
-          ], values.map((row, index) => [...row, frame.metric.unit, frame.baselineMonth || "",
-            ...coordinates(selections[0].bounds), ...(index ? ["", "", ""] : metadata)]));
+          ], results.flatMap(({series, bins, contributors}, index) => {
+            const selection = selections[index];
+            const metadata = exportAttribution(frame, contributors, attribution);
+            const values = seasonal ? bins.map(bin => [bin.month, bin.value, bin.low, bin.high, bin.count, bin.start, bin.end])
+              : series.map(row => [row.date, row.value, row.low, row.high, row.count]);
+            return values.map((row, offset) => [...(multiple ? [selection.id, selection.name || ""] : []),
+              ...row, frame.metric.unit, frame.baselineMonth || "", ...coordinates(selection.bounds),
+              ...(offset ? ["", "", ""] : metadata)]);
+          }));
         } else if (gaps) {
           const metadata = exportAttribution(frame, gaps.contributors, attribution);
           const [areaA, areaB] = selections;
@@ -685,13 +757,22 @@
       slider.disabled = play.disabled = previousMonth.disabled = nextMonth.disabled = changeButton.disabled = true;
       date.textContent = "";
       slider.removeAttribute("aria-valuetext");
-      metricChoices(metric.id);
+      metricSelect.value = metric.id;
+      markChoice(metricList, "metric", metric.id);
       metricMethod.hidden = !metric.method;
       metricMethod.textContent = metric.method || "";
       const years = Object.keys(metric.years).sort((a, b) => Number(b) - Number(a));
       year = years.includes(targetYear) ? targetYear : years[0];
       yearSelect.replaceChildren(...years.map(value => new Option(value, value, false, value === year)));
-      yearSelect.hidden = years.length === 1;
+      if (previous !== next || !yearList.childElementCount) {
+        yearList.replaceChildren(...years.map(value => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.year = button.textContent = value;
+          return button;
+        }));
+      }
+      markChoice(yearList, "year", year);
       status.textContent = "Loading monthly observations…";
       renderLegend();
       updateRegion();
@@ -744,16 +825,24 @@
 
     button.addEventListener("click", () => { if (panel.hidden) open(); else close(); });
     metricSelect.addEventListener("change", () => {
-      const next = metrics.find(item => item.id === metricSelect.value);
-      load(next, year, Number(slider.value));
+      const next = metricsById.get(metricSelect.value);
+      if (next && next !== metric) load(next, year, Number(slider.value));
+    });
+    metricList.addEventListener("click", event => {
+      const next = metricsById.get(event.target.closest("button")?.dataset.metric);
+      if (next && next !== metric) load(next, year, Number(slider.value));
     });
     metricSearch.addEventListener("input", () => metricChoices(metric?.id));
     metricSearch.addEventListener("keydown", event => {
       if (event.key !== "Enter" || event.isComposing || !metric) return;
-      const next = metricChoices(metric.id)[0];
-      if (next) load(next, year, Number(slider.value));
+      const first = metricList.querySelector("button");
+      if (first) first.click();
     });
     yearSelect.addEventListener("change", () => load(metric, yearSelect.value, Number(slider.value)));
+    yearList.addEventListener("click", event => {
+      const next = event.target.closest("button")?.dataset.year;
+      if (next && next !== year) load(metric, next, Number(slider.value));
+    });
     changeButton.addEventListener("click", () => {
       if (!currentFrame) return;
       stop();

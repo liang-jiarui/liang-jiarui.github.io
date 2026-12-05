@@ -430,7 +430,10 @@
   function seasonalChart({unit, seasonal_traces: traces, seasonal_title: title, seasonal_note: note}) {
     const months = Array.from({length: 12}, (_, index) => index + 1);
     const labelMonth = month => monthName.format(new Date(Date.UTC(2000, month - 1)));
-    return chart({title, note, wide: true, monthlyCursor: true,
+    const legend = traces.length > 1 ? areaLegend(traces.map((trace, index) => ({
+      ...trace, color: trace.color || (index ? referenceAccent : accent),
+    }))) : undefined;
+    return chart({title, note, legend, wide: true, monthlyCursor: true,
       headers: ["Station", "Month", `Mean (${unit})`, "Min", "Max", "Observations", "First", "Last"],
       rows: traces.flatMap(({label, bins}) => bins.map(bin => [
         label, labelMonth(bin.month), format(bin.value), format(bin.low), format(bin.high), bin.count, bin.start, bin.end,
@@ -448,12 +451,13 @@
         if (baseline && baseline !== month) drawMonthCursor(ctx, frame, x(baseline), "#a75d2840");
         if (month) drawMonthCursor(ctx, frame, x(month), "#3182a64d");
         const marks = [];
-        for (const [index, {label, bins}] of traces.entries()) {
+        for (const [index, {label, bins, color, dashed}] of traces.entries()) {
           const offset = traces.length > 1 ? (index ? 3 : -3) : 0;
-          const tone = index ? referenceAccent : accent;
+          const tone = color || (index ? referenceAccent : accent);
           ctx.strokeStyle = tone;
           ctx.fillStyle = tone;
           ctx.lineWidth = 2;
+          ctx.setLineDash(dashed ? [4, 3] : []);
           ctx.beginPath();
           for (const [i, bin] of bins.entries()) {
             const px = x(bin.month) + offset;
@@ -461,6 +465,7 @@
             else ctx.moveTo(px, y(bin.value));
           }
           ctx.stroke();
+          ctx.setLineDash([]);
           for (const bin of bins) {
             const px = x(bin.month) + offset;
             const py = y(bin.value);
@@ -680,6 +685,19 @@
     });
   }
 
+  function areaLegend(traces) {
+    const legend = element("div", null, "chart-legend area-chart-legend");
+    for (const trace of traces) {
+      const entry = element("span");
+      const swatch = element("i");
+      swatch.style.borderTop = `2px ${trace.dashed ? "dashed" : "solid"} ${trace.color}`;
+      swatch.setAttribute("aria-hidden", "true");
+      entry.append(swatch, document.createTextNode(trace.label));
+      legend.append(entry);
+    }
+    return legend;
+  }
+
   function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note}}) {
     const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
       ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
@@ -691,15 +709,7 @@
     if (zero && !coverage && values.length) values.push(0);
     const limits = percent ? [0, 100] : coverage ? [0, Math.max(1, ...values)] : values.length ? extent(values) : [0, 1];
     const yt = ticks(limits, 4, {extend: true, minimumStep: coverage && !percent ? 1 : 0});
-    const legend = element("div", null, "chart-legend area-chart-legend");
-    for (const trace of data) {
-      const entry = element("span");
-      const swatch = element("i");
-      swatch.style.borderTop = `2px ${trace.dashed ? "dashed" : "solid"} ${trace.color}`;
-      swatch.setAttribute("aria-hidden", "true");
-      entry.append(swatch, document.createTextNode(trace.label));
-      legend.append(entry);
-    }
+    const legend = areaLegend(traces);
     return chart({title, legend, note, monthlyCursor: true, wide: true,
       headers: ["Area", "Month", ...(!coverage ? [`Median (${unit})`, "P25", "P75"] : []),
         countLabel, "Mapped", "Coverage (%)"],
@@ -854,9 +864,9 @@
         Number.isFinite(point.lon) && Number.isFinite(point.lat));
       const bins = (variable.distribution?.bins || []).filter(row => Number.isFinite(row.count) &&
         Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
+      if (variable.area_comparison) charts.push(areaComparison(variable));
       if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
       if (variable.histogram_traces?.length) charts.push(stationHistogram(variable));
-      if (variable.area_comparison) charts.push(areaComparison(variable));
       if (variable.area_difference) charts.push(areaDifference(variable));
       if (variable.paired) charts.push(pairedChart(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));

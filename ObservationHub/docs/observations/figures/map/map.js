@@ -354,7 +354,8 @@
   async function loadNetwork(network) {
     network.data = await loadIndex(network);
     network.group = network.url ? L.markerClusterGroup({
-      maxClusterRadius: 42, disableClusteringAtZoom: individualZoom, showCoverageOnHover: false, animate: false,
+      maxClusterRadius: network.id.startsWith("xu-") ? 54 : 42,
+      disableClusteringAtZoom: individualZoom, showCoverageOnHover: false, animate: false,
       iconCreateFunction: cluster => clusterIcon(cluster, network),
     }) : L.layerGroup();
     for (const [code, station] of Object.entries(network.data.stations)) {
@@ -681,6 +682,16 @@
       if (!map.getBounds().intersects(region.bounds)) fit(region.bounds, motion);
       analyzeBoundary("picked", region);
     },
+    onAssign(id, region, ready) {
+      studyArea.assign(id, region);
+      const pair = studyArea.regions();
+      if (ready && pair.length === 2) {
+        const provinces = pair.every(area => area.key?.startsWith("province:"));
+        replay.compareAreas("overview", provinces && registry.get("cnemc").visible ? "cnemc-o3" : undefined);
+        byId("region-summary").scrollIntoView({block: "nearest"});
+      }
+      saveSelection();
+    },
     onClear() {
       replay.updateRegion();
       saveSelection();
@@ -853,7 +864,14 @@
       if (bounds) url.searchParams.set(key, bounds);
       else url.searchParams.delete(key);
     }
-    if (studyArea.active() === "B") url.searchParams.set("focusArea", "B");
+    for (const id of ["A", "B"]) {
+      const geometry = studyArea.regions().find(region => region.id === id)?.key;
+      if (geometry) url.searchParams.set(`region${id}`, geometry);
+      else url.searchParams.delete(`region${id}`);
+    }
+    if (studyArea.active() === "B" || studyArea.active() === "A" && studyArea.regions().some(region => region.id === "B" && region.key)) {
+      url.searchParams.set("focusArea", studyArea.active());
+    }
     else url.searchParams.delete("focusArea");
     const picked = regionPicker.selection();
     if (picked) url.searchParams.set("picked", picked.key);
@@ -1364,11 +1382,19 @@
     if (!linkedView && studyArea.isFixed()) studyArea.fit();
     else if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
   }
-  Promise.all([openInitialStation(), regionPicker.restore(params.get("picked"))]).then(() => {
+  const restoredAreas = Promise.all(["A", "B"].map(id => regionPicker.resolve(params.get(`region${id}`)))).then(geometries => {
+    geometries.forEach((geometry, index) => {
+      if (geometry) studyArea.assign(index === 0 ? "A" : "B", geometry);
+    });
+    if (params.get("focusArea") === "A" && geometries[0]) studyArea.assign("A", geometries[0]);
+  });
+  Promise.all([openInitialStation(), regionPicker.restore(params.get("picked")), restoredAreas]).then(() => {
     const id = params.get("metric");
     replay.restoreGeometry();
     if (monthly.some(metric => metric.id === id)) {
       replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"));
+    } else if (studyArea.regions().length === 2 && params.has("regionA") && params.has("regionB")) {
+      replay.compareAreas("overview");
     } else if (regionPicker.selection()) {
       analyzeBoundary("picked", regionPicker.selection());
     } else if (studyArea.rectangle()) {

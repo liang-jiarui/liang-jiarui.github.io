@@ -42,10 +42,12 @@
     })).sort((a, b) => a.name.localeCompare(b.name, "en"));
   }
 
-  window.createObservationRegionPicker = ({map, loadRegions, showLayer, onPick, onClear}) => {
+  window.createObservationRegionPicker = ({map, loadRegions, showLayer, onPick, onAssign, onClear}) => {
     const byId = id => document.getElementById(id);
     const container = map.getContainer();
     const toggle = byId("pick-region");
+    const pairToggle = byId("pick-region-pair");
+    const targets = byId("pick-area-targets");
     const panel = byId("region-picker");
     const type = byId("pick-region-type");
     const name = byId("pick-region-name");
@@ -65,6 +67,8 @@
     let cursor;
     let frame;
     let revision = 0;
+    let target;
+    const assignments = new Set();
 
     function load(kind) {
       if (!index.has(kind)) {
@@ -76,12 +80,24 @@
       return index.get(kind);
     }
 
+    function prompt() {
+      return target ? `Click a region to set Area ${target}.` : "Click a region on the map.";
+    }
+
+    function setTarget(id) {
+      target = id;
+      targets.hidden = !target;
+      for (const button of targets.children) button.setAttribute("aria-pressed", String(button.dataset.pickArea === target));
+      if (choices.length) status.textContent = prompt();
+      name.value = "";
+    }
+
     function setHover(region) {
       if (hovered === region) return;
       preview?.remove();
       hovered = region;
-      status.textContent = region?.name || (choices.length ? "Click a region on the map." : "");
-      if (region && region !== selected) {
+      status.textContent = region ? (target ? `Area ${target} · ${region.name}` : region.name) : choices.length ? prompt() : "";
+      if (region && (target || region !== selected)) {
         preview = L.geoJSON(region.features, {...style, weight: 1.6, fillOpacity: 0.1}).addTo(map);
       }
     }
@@ -90,6 +106,7 @@
       revision += 1;
       panel.hidden = true;
       toggle.setAttribute("aria-pressed", "false");
+      pairToggle.setAttribute("aria-pressed", "false");
       container.classList.remove("picking-region");
       choices = [];
       setHover(undefined);
@@ -111,7 +128,7 @@
         name.append(...choices.map(region => new Option(region.name, region.key)));
         name.disabled = false;
         showLayer(type.value);
-        status.textContent = "Click a region on the map.";
+        status.textContent = prompt();
       } catch (error) {
         if (request === revision) status.textContent = "Boundaries unavailable. Reopen the picker to retry.";
       }
@@ -127,6 +144,14 @@
     }
 
     function pick(region) {
+      if (target) {
+        const assigned = target;
+        assignments.add(assigned);
+        setHover(undefined);
+        setTarget(assigned === "A" ? "B" : "A");
+        onAssign(assigned, region, assigned === "B" || assignments.size === 2);
+        return;
+      }
       display(region);
       setHover(undefined);
       name.value = region.key;
@@ -138,18 +163,30 @@
       return choices.find(region => region.contains(normalized));
     }
 
-    toggle.addEventListener("click", () => {
-      if (!panel.hidden) {
+    function start(pair) {
+      if (!panel.hidden && Boolean(target) === pair) {
         stop();
         return;
       }
       map.fire("regionpickstart");
       panel.hidden = false;
-      toggle.setAttribute("aria-pressed", "true");
+      toggle.setAttribute("aria-pressed", String(!pair));
+      pairToggle.setAttribute("aria-pressed", String(pair));
+      assignments.clear();
+      setTarget(pair ? "A" : undefined);
       container.classList.add("picking-region");
       container.scrollIntoView({block: "nearest"});
       container.focus({preventScroll: true});
       prepare();
+    }
+    toggle.addEventListener("click", () => start(false));
+    pairToggle.addEventListener("click", () => start(true));
+    targets.addEventListener("click", event => {
+      const id = event.target.closest("button")?.dataset.pickArea;
+      if (id) {
+        setHover(undefined);
+        setTarget(id);
+      }
     });
     type.addEventListener("change", prepare);
     name.addEventListener("change", () => {
@@ -187,19 +224,23 @@
       container.focus({preventScroll: true});
     });
 
+    async function resolve(key) {
+      const kind = key?.split(":")[0];
+      if (![...type.options].some(option => option.value === kind)) return;
+      try {
+        return (await load(kind)).find(item => item.key === key);
+      } catch (error) {
+        // A shared link can still open its monthly frame without the boundary asset.
+      }
+    }
+
     return {
       active: () => !panel.hidden,
       selection: () => selected,
+      resolve,
       async restore(key) {
-        const kind = key?.split(":")[0];
-        if (![...type.options].some(option => option.value === kind)) return;
-        try {
-          const regions = await load(kind);
-          const region = regions.find(item => item.key === key);
-          if (region && !selected) display(region);
-        } catch (error) {
-          // A shared link can still open its station and monthly frame without the boundary asset.
-        }
+        const region = await resolve(key);
+        if (region && !selected) display(region);
       },
     };
   };

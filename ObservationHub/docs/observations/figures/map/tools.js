@@ -133,10 +133,12 @@
 
     function refreshVisible() {
       const bounds = scope.bounds();
+      const area = scope.regions().find(region => region.id === scope.active());
       const center = map.getCenter();
       const frame = getFrame();
       const networks = activeNetworks();
-      const counts = networks.map(network => [network, [...network.markers].filter(([, marker]) => bounds.contains(marker.getLatLng()))]);
+      const counts = networks.map(network => [network, [...network.markers].filter(([, marker]) =>
+        area?.contains ? area.contains(marker.getLatLng()) : bounds.contains(marker.getLatLng()))]);
       visible = counts.flatMap(([network, stations]) => stations.map(([code, marker]) => ({
         network, code, site: network.data.stations[code],
         distance: map.distance(center, marker.getLatLng()),

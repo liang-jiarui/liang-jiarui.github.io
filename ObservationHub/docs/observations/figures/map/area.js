@@ -41,9 +41,11 @@
     function drawShape(slot) {
       slot.chip.hidden = !slot.bounds;
       if (slot.bounds) {
-        slot.shape ||= L.rectangle(slot.bounds, {pane: "study-area", interactive: false, color: slot.color,
-          fillOpacity: 0.13, weight: 2, dashArray: slot === box ? "9 3 2 3" : slot.id === "B" ? "2 4" : "7 4"});
-        slot.shape.setBounds(slot.bounds).addTo(map);
+        const style = {pane: "study-area", interactive: false, color: slot.color, fillOpacity: 0.13,
+          weight: 2, dashArray: slot === box ? "9 3 2 3" : slot.id === "B" ? "2 4" : "7 4"};
+        slot.shape ||= slot.geometry ? L.geoJSON(slot.geometry.features, style) : L.rectangle(slot.bounds, style);
+        if (!slot.geometry) slot.shape.setBounds(slot.bounds);
+        slot.shape.addTo(map);
       } else slot.shape?.remove();
     }
 
@@ -52,6 +54,7 @@
       const both = slots.every(slot => slot.bounds);
       for (const slot of slots) {
         drawShape(slot);
+        slot.fit.textContent = slot.geometry ? `Area ${slot.id} · ${slot.geometry.name}` : `Area ${slot.id}`;
         slot.fit.setAttribute("aria-pressed", String(slot === active));
       }
       badge.hidden = !active;
@@ -72,8 +75,13 @@
       if (bounds.isValid()) fit(bounds);
     }
 
-    function update(slot, bounds) {
+    function update(slot, bounds, geometry) {
+      if (slot.geometry !== geometry) {
+        slot.shape?.remove();
+        slot.shape = undefined;
+      }
       slot.bounds = bounds;
+      slot.geometry = geometry;
       if (slot === box) {
         drawShape(box);
         map.fire("analysisboxchange", {bounds});
@@ -232,7 +240,13 @@
       map.getContainer().focus({preventScroll: true});
     });
     byId("swap-areas").addEventListener("click", () => {
-      [slots[0].bounds, slots[1].bounds] = [slots[1].bounds, slots[0].bounds];
+      const [areaA, areaB] = slots;
+      [areaA.bounds, areaB.bounds] = [areaB.bounds, areaA.bounds];
+      [areaA.geometry, areaB.geometry] = [areaB.geometry, areaA.geometry];
+      for (const slot of slots) {
+        slot.shape?.remove();
+        slot.shape = undefined;
+      }
       refresh();
       map.getContainer().focus({preventScroll: true});
     });
@@ -259,10 +273,17 @@
       bounds: () => active?.bounds || map.getBounds(),
       isFixed: () => Boolean(active),
       active: () => active?.id,
-      regions: () => slots.filter(slot => slot.bounds).map(({id, bounds, color}) => ({id, bounds, color})),
+      regions: () => slots.filter(slot => slot.bounds).map(({id, bounds, color, geometry}) => ({
+        id, bounds, color, name: geometry?.name, key: geometry?.key, contains: geometry?.contains,
+      })),
+      assign(id, geometry) {
+        const slot = slots.find(item => item.id === id);
+        if (slot && geometry) update(slot, geometry.bounds, geometry);
+      },
       rectangle: () => box.bounds ? {key: box.id, name: box.name, bounds: box.bounds, color: box.color} : undefined,
       value(id) {
-        const bounds = id === box.id ? box.bounds : slots.find(slot => slot.id === id)?.bounds;
+        const slot = id === box.id ? box : slots.find(item => item.id === id);
+        const bounds = slot?.geometry ? undefined : slot?.bounds;
         return bounds ? coordinates(bounds).map(value => value.toFixed(5)).join(",") : "";
       },
       fit: fitBoth,

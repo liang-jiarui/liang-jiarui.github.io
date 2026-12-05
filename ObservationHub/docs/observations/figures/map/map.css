@@ -182,12 +182,19 @@ input[type="checkbox"] { accent-color: var(--teal); }
 #replay-method { margin-top: .24rem; color: var(--muted); font-size: .7rem; }
 .replay-options, .replay-controls, .replay-summary { display: flex; align-items: center; gap: .48rem; }
 .replay-options { justify-content: space-between; flex-wrap: wrap; }
-#replay-metric { flex: 1; max-width: 100%; }
+#metric-count { color: var(--muted); font-size: .69rem; }
+.replay-choices { display: flex; gap: .22rem; overscroll-behavior: contain; padding: .14rem .18rem; }
+#metric-choices { align-content: start; flex-wrap: wrap; max-height: 3.85rem; overflow-y: auto; margin-block: .17rem .25rem; }
+.replay-choices button { flex: none; white-space: nowrap; font-size: .71rem; }
+.replay-choices button small { margin-inline-start: .22rem; color: var(--muted); font-size: .61rem; }
+.replay-year-row { display: flex; align-items: baseline; gap: .36rem; }
+.replay-year-row strong { font-size: .73rem; }
+#year-choices { overflow-x: auto; scrollbar-width: thin; }
 .replay-options select, .replay-panel button { min-height: 1.65rem; padding: .15rem .39rem; border: 1px solid #aec1b9; border-radius: .32rem; background: transparent; }
 #replay-play { min-width: 3.1rem; color: var(--teal); font-weight: 660; }
 #replay-change { margin-inline-start: auto; color: var(--teal); }
 .replay-panel button:disabled { opacity: .55; cursor: default; }
-.replay-panel button[aria-pressed="true"], .series-tools button[aria-pressed="true"] { border-color: var(--teal); background: var(--control-hover); color: var(--teal); }
+.replay-panel button[aria-pressed="true"], .series-tools button[aria-pressed="true"], #pick-area-targets button[aria-pressed="true"] { border-color: var(--teal); background: var(--control-hover); color: var(--teal); }
 .replay-controls { margin-block: .28rem .4rem; }
 .replay-controls button:is(#replay-prev, #replay-next) { min-width: 1.5rem; padding-inline: .18rem; font-size: 1rem; line-height: 1; }
 #replay-speed { min-height: 1.65rem; max-width: 3.7rem; padding: .1rem; border: 1px solid var(--line); border-radius: .32rem; background: transparent; font-size: .71rem; }

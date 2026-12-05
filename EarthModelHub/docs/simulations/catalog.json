@@ -32094,8 +32094,12 @@
       "end": "0201-01-01",
       "end_exclusive": true
     },
-    "source_actual_period": {},
-    "source_success": false,
+    "source_actual_period": {
+      "start": "0001-01-01",
+      "end": "0201-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
     "created_at": "2026-12-05T00:55:08Z",
     "created_at_kind": "configuration",
     "controls_summary": {},
@@ -32111,7 +32115,17 @@
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra"
       ]
-    }
+    },
+    "source_run_status": "completed",
+    "result_time": "2026-02-23T12:17:26Z",
+    "run_notices": [
+      {
+        "run_id": "fireearth-clm5-ad-slurm-71428",
+        "status": "completed",
+        "started_at": "2026-02-22T15:35:38Z",
+        "finished_at": "2026-02-23T12:17:26Z"
+      }
+    ]
   },
   {
     "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",

@@ -4,6 +4,7 @@
   const ink = "#385149";
   const accent = "#0f6b54";
   const referenceAccent = "#a75d28";
+  const monthAccent = "#246987";
   const line = "#d5e0d6";
   const band = "#0f6b5427";
   const palette = [[228, 208, 143], [82, 157, 128], [14, 84, 76]];
@@ -167,6 +168,7 @@
 
     let drawing;
     let selectedMonth;
+    let baselineMonth;
     function paint() {
       const {width, height} = canvas.getBoundingClientRect();
       if (width < 100 || height < 100) return;
@@ -176,7 +178,7 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       ctx.scale(ratio, ratio);
-      drawing = config.draw(ctx, width, height, selectedMonth);
+      drawing = config.draw(ctx, width, height, selectedMonth, baselineMonth);
       tooltip.hidden = true;
     }
 
@@ -211,9 +213,10 @@
     canvas.addEventListener("pointermove", showTooltip);
     canvas.addEventListener("pointerdown", showTooltip);
     canvas.addEventListener("pointerleave", () => { tooltip.hidden = true; });
-    return {figure, setMonth(month) {
-      if (!config.monthlyCursor || selectedMonth === month) return;
+    return {figure, setMonth(month, baseline) {
+      if (!config.monthlyCursor || (selectedMonth === month && baselineMonth === baseline)) return;
       selectedMonth = month;
+      baselineMonth = baseline;
       paint();
     }, mount() {
       paint();
@@ -281,6 +284,13 @@
     return groups;
   }
 
+  function drawMonthCursor(ctx, frame, cursor, fill) {
+    if (cursor < frame.left || cursor > frame.right) return;
+    ctx.fillStyle = fill;
+    const left = Math.max(frame.left, cursor - 2.5);
+    ctx.fillRect(left, frame.top, Math.min(frame.right, cursor + 2.5) - left, frame.bottom - frame.top);
+  }
+
   function timeSeries(variable, rows, raw = false) {
     const unit = variable.unit;
     const period = (raw && variable.raw_period_label) || variable.period_label || "Period";
@@ -298,7 +308,7 @@
       note: raw ? variable.raw_note || (rows.length + " source records shown. Repeated values can overlap.") : variable.series_note,
       headers: [period, `Value (${unit})`, ...(showRange ? [`${bandLabel} lower`, `${bandLabel} upper`] : []), raw ? "Source label" : countLabel(variable)],
       rows: rows.map(row => [row.date, raw ? String(row.value) : format(row.value), ...(showRange ? [format(row.low), format(row.high)] : []), raw ? row.label || "—" : format(row.count)]),
-      draw(ctx, width, height, selectedMonth) {
+      draw(ctx, width, height, selectedMonth, baselineMonth) {
         const axis = timeAxis(rows, period, width);
         const observed = rows.flatMap(row => hasRange(row) ? [row.value, row.low, row.high] : [row.value]);
         const yt = ticks(extent(observed), 5, {extend: true});
@@ -307,13 +317,11 @@
           yDomain: [yt[0], yt[yt.length - 1]], xText: axis.text, yLabel: unit,
         });
         const {x, y} = frame;
+        if (baselineMonth && baselineMonth !== selectedMonth) {
+          drawMonthCursor(ctx, frame, x(Date.parse(`${baselineMonth}-01T00:00:00Z`)), "#a75d2840");
+        }
         if (selectedMonth) {
-          const cursor = x(Date.parse(`${selectedMonth}-01T00:00:00Z`));
-          if (cursor >= frame.left && cursor <= frame.right) {
-            ctx.fillStyle = "#3182a64d";
-            const left = Math.max(frame.left, cursor - 2.5);
-            ctx.fillRect(left, frame.top, Math.min(frame.right, cursor + 2.5) - left, frame.bottom - frame.top);
-          }
+          drawMonthCursor(ctx, frame, x(Date.parse(`${selectedMonth}-01T00:00:00Z`)), "#3182a64d");
         }
         ctx.fillStyle = band;
         for (const group of segments(rows, hasRange, axis.maxGap)) {
@@ -348,10 +356,12 @@
           ctx.arc(px, py, 2.75, 0, Math.PI * 2);
           ctx.fillStyle = raw && row.reference ? referenceAccent : accent;
           ctx.fill();
-          if (selectedMonth && row.date.startsWith(selectedMonth)) {
+          const selected = selectedMonth && row.date.startsWith(selectedMonth);
+          const baseline = baselineMonth && row.date.startsWith(baselineMonth);
+          if (selected || baseline) {
             ctx.beginPath();
             ctx.arc(px, py, 4.75, 0, Math.PI * 2);
-            ctx.strokeStyle = "#246987";
+            ctx.strokeStyle = selected ? monthAccent : referenceAccent;
             ctx.lineWidth = 1.4;
             ctx.stroke();
           }
@@ -359,6 +369,72 @@
             ...(hasRange(row) ? [`${bandLabel} ${format(row.low)}–${format(row.high, unit)}`] : []),
             ...(Number.isFinite(row.count) ? [`${countLabel(variable)} ${format(row.count)}`] : [])]};
         });
+        return {frame, marks};
+      },
+    });
+  }
+
+  function seasonalChart({unit, seasonal_traces: traces, seasonal_title: title, seasonal_note: note}) {
+    const months = Array.from({length: 12}, (_, index) => index + 1);
+    const labelMonth = month => monthName.format(new Date(Date.UTC(2000, month - 1)));
+    return chart({title, note, wide: true, monthlyCursor: true,
+      headers: ["Station", "Month", `Mean (${unit})`, "Min", "Max", "Observations", "First", "Last"],
+      rows: traces.flatMap(({label, bins}) => bins.map(bin => [
+        label, labelMonth(bin.month), format(bin.value), format(bin.low), format(bin.high), bin.count, bin.start, bin.end,
+      ])),
+      draw(ctx, width, height, selectedMonth, baselineMonth) {
+        const observed = traces.flatMap(({bins}) => bins.flatMap(bin => [bin.low, bin.high]));
+        const yt = ticks(extent(observed), 5, {extend: true});
+        const frame = drawAxes(ctx, width, height, {
+          xValues: months, yValues: yt, xDomain: [0.65, 12.35],
+          yDomain: [yt[0], yt[yt.length - 1]], xText: labelMonth, yLabel: unit,
+        });
+        const month = selectedMonth ? Number(selectedMonth.slice(5)) : undefined;
+        const baseline = baselineMonth ? Number(baselineMonth.slice(5)) : undefined;
+        const {x, y} = frame;
+        if (baseline && baseline !== month) drawMonthCursor(ctx, frame, x(baseline), "#a75d2840");
+        if (month) drawMonthCursor(ctx, frame, x(month), "#3182a64d");
+        const marks = [];
+        for (const [index, {label, bins}] of traces.entries()) {
+          const offset = traces.length > 1 ? (index ? 3 : -3) : 0;
+          const tone = index ? referenceAccent : accent;
+          ctx.strokeStyle = tone;
+          ctx.fillStyle = tone;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (const [i, bin] of bins.entries()) {
+            const px = x(bin.month) + offset;
+            if (bins[i - 1]?.month === bin.month - 1) ctx.lineTo(px, y(bin.value));
+            else ctx.moveTo(px, y(bin.value));
+          }
+          ctx.stroke();
+          for (const bin of bins) {
+            const px = x(bin.month) + offset;
+            const py = y(bin.value);
+            if (bin.low !== bin.high) {
+              const top = y(bin.high);
+              const bottom = y(bin.low);
+              ctx.globalAlpha = .5;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(px - 3, top);
+              ctx.lineTo(px + 3, top);
+              ctx.moveTo(px, top);
+              ctx.lineTo(px, bottom);
+              ctx.moveTo(px - 3, bottom);
+              ctx.lineTo(px + 3, bottom);
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+            ctx.beginPath();
+            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.fill();
+            marks.push({x: px, y: py, text: [
+              `${label} · ${labelMonth(bin.month)}`, `Mean ${format(bin.value, unit)}`,
+              `Min–max ${format(bin.low)}–${format(bin.high, unit)}`, `Observations ${bin.count}`,
+            ]});
+          }
+        }
         return {frame, marks};
       },
     });
@@ -523,6 +599,7 @@
         Number.isFinite(point.lon) && Number.isFinite(point.lat));
       const bins = (variable.distribution?.bins || []).filter(row => Number.isFinite(row.count) &&
         Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
+      if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
       const hasTrend = series.length > 1 && series.some(row => Number.isFinite(row.value)) &&
         (variable.show_series || !raw.length || series.some(row => row.count > 1));
@@ -537,7 +614,7 @@
     active.set(container, {charts, cleanups: charts.map(item => item.mount())});
   };
 
-  window.setObservationChartMonth = (container, month) => {
-    for (const chart of active.get(container)?.charts || []) chart.setMonth(month);
+  window.setObservationChartMonth = (container, month, baseline) => {
+    for (const chart of active.get(container)?.charts || []) chart.setMonth(month, baseline);
   };
 })();

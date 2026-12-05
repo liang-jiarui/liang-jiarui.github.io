@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T00:07:56Z",
+  "updated_at": "2026-12-05T00:22:28Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -6494,6 +6494,94 @@
         "全耦合短测"
       ],
       "description": "从冷启动积分 1 天，验证 EAM、ELM、MPAS-Ocean、MPAS-Seaice 和 MOSART 的耦合及终点重启归档。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · CORE-II · 240 km · 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu240_1d",
+      "keywords": [
+        "2000-01-01",
+        "2000-01-02",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
+        "CMPASO-IAF",
+        "CORE-II",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "T62_oQU240",
+        "cmpaso_iaf_oqu240_1d",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "smoke"
+      ],
+      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu480_1d",
+      "keywords": [
+        "2000-01-01",
+        "2000-01-02",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
+        "CMPASO-IAF",
+        "CORE-II",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "T62_oQU480",
+        "cmpaso_iaf_oqu480_1d",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "smoke"
+      ],
+      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · JRA55-do · 240 km · 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu240_1d",
+      "keywords": [
+        "1958-07-01",
+        "1958-07-02",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
+        "CMPASO-JRA1p4",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "JRA55-do",
+        "T62_oQU240",
+        "cmpaso_jra_oqu240_1d",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "smoke"
+      ],
+      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU240 耦合映射。冷启动积分 1 天并写出终点重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
+      "keywords": [
+        "1958-07-01",
+        "1958-07-02",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
+        "CMPASO-JRA1p4",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "JRA55-do",
+        "T62_oQU480",
+        "cmpaso_jra_oqu480_1d",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "smoke"
+      ],
+      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU480 耦合映射。冷启动积分 1 天并写出终点重启。"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -32307,6 +32395,16 @@
       ]
     },
     {
+      "id": "emh:task:e3sm_ocean_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM · MPAS-Ocean 粗分辨率短测",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_ocean_smoke",
+      "keywords": [
+        "e3sm_ocean_smoke"
+      ]
+    },
+    {
       "id": "emh:task:elm_v1_cnp_validation",
       "hub": "EMH",
       "type": "Task",
@@ -39390,6 +39488,55 @@
   ],
   "recent": [
     {
+      "id": "emh:task:e3sm_ocean_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM · MPAS-Ocean 粗分辨率短测",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_ocean_smoke",
+      "date": "2026-12-05T00:22:28Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · CORE-II · 240 km · 1 天",
+      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu240_1d",
+      "date": "2026-12-05T00:22:28Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 天",
+      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu480_1d",
+      "date": "2026-12-05T00:22:28Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · JRA55-do · 240 km · 1 天",
+      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU240 耦合映射。冷启动积分 1 天并写出终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu240_1d",
+      "date": "2026-12-05T00:22:28Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
+      "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU480 耦合映射。冷启动积分 1 天并写出终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
+      "date": "2026-12-05T00:22:28Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:e3sm_coupled_smoke",
       "hub": "EMH",
       "type": "Task",
@@ -39595,56 +39742,6 @@
       "description": "CLM5.0, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-360 AD restart and disable accelerated decomposition.",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fcesm%2Fcesm2_3_alpha17e%2Fpostad",
       "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · ELM-CN · GCB2026 · 360-year AD spinup",
-      "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Cold start with fixed 1850 boundary conditions.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fe3sm%2FE3SM_v3_0_2%2Fad",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1850_1900",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · ELM-CN · GCB2026 · Historical 1850–1900",
-      "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-960 post-AD land state. CO₂, land use and N deposition follow the historical series.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fe3sm%2FE3SM_v3_0_2%2Fhist_1850_1900",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/hist_1901_2025",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · ELM-CN · GCB2026 · Historical 1901–2025",
-      "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–2025 year-matched. Resume from the 1901 restart with year-matched meteorology.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fe3sm%2FE3SM_v3_0_2%2Fhist_1901_2025",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FireEarth · ELM-CN · GCB2026 · 600-year post-AD spinup",
-      "description": "ELM-CN, BGC-CROP, rainfed, f19. GCB2026 CRU–JRA-3Q, 1901–1920 cycle. Initialize from the year-360 AD restart and disable accelerated decomposition.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_gcb2026_bgc_crop%2Fe3sm%2FE3SM_v3_0_2%2Fpostad",
-      "date": "2026-12-04T02:02:18Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:cmaq_v6_official_12se1",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "EPA CMAQ v6 官方 12SE1 基准",
-      "description": "在 EMH 上用原始 EPA 发布脚本复跑美国东南部 48 小时基准，分别核对 CB6r5–STAGE 与 CRACMM3–ISAM–STAGE 的官方参考输出。",
-      "url": "../EarthModelHub/docs/simulations/?task=cmaq_v6_official_12se1",
-      "date": "2026-12-03T13:12:43Z",
       "change": "added"
     },
     {

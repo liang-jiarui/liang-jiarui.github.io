@@ -12502,7 +12502,20 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T00:19:01Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "f260003375734f34b8ac2447644fa325",
+        "status": "completed",
+        "started_at": "2026-12-05T00:17:59Z",
+        "finished_at": "2026-12-05T00:19:01Z"
+      }
+    ],
     "created_at": "2026-12-05T00:03:54Z",
+    "result_time": "2026-12-05T00:19:01Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -12518,6 +12531,170 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1d"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
+    "task": "e3sm_ocean_smoke",
+    "name": "cmpaso_iaf_oqu240_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MPAS-Ocean · CORE-II · 240 km · 1 天",
+    "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
+    "compset": "CMPASO-IAF",
+    "res": "T62_oQU240",
+    "group": "CORE-II",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2000-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:18:32Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/cmpaso_iaf_oqu240_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
+    "task": "e3sm_ocean_smoke",
+    "name": "cmpaso_iaf_oqu480_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 天",
+    "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
+    "compset": "CMPASO-IAF",
+    "res": "T62_oQU480",
+    "group": "CORE-II",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2000-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:18:52Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/cmpaso_iaf_oqu480_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
+    "task": "e3sm_ocean_smoke",
+    "name": "cmpaso_jra_oqu240_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MPAS-Ocean · JRA55-do · 240 km · 1 天",
+    "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU240 耦合映射。冷启动积分 1 天并写出终点重启。",
+    "compset": "CMPASO-JRA1p4",
+    "res": "T62_oQU240",
+    "group": "JRA55-do",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1958-07-01",
+      "end": "1958-07-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:19:44Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/cmpaso_jra_oqu240_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
+    "task": "e3sm_ocean_smoke",
+    "name": "cmpaso_jra_oqu480_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
+    "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU480 耦合映射。冷启动积分 1 天并写出终点重启。",
+    "compset": "CMPASO-JRA1p4",
+    "res": "T62_oQU480",
+    "group": "JRA55-do",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1958-07-01",
+      "end": "1958-07-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:20:23Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/cmpaso_jra_oqu480_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d"
       ]
     }
   },
@@ -29313,9 +29490,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:12:23Z",
-    "model_date": "0817-03-06",
-    "model_date_observed_at": "2026-12-05T00:15:42Z",
+    "estimated_finish_at": "2026-12-07T15:37:40Z",
+    "model_date": "0817-05-11",
+    "model_date_observed_at": "2026-12-05T00:20:31Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -30401,9 +30578,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T09:11:23Z",
-    "model_date": "0170-08-03",
-    "model_date_observed_at": "2026-12-05T00:15:42Z",
+    "estimated_finish_at": "2026-12-09T09:19:58Z",
+    "model_date": "0170-09-25",
+    "model_date_observed_at": "2026-12-05T00:20:33Z",
     "run_notices": [
       {
         "run_id": "legacy-846c213f379337470b179bd2135c2253",
@@ -30754,9 +30931,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-11T11:48:47Z",
-    "model_date": "0035-05-30",
-    "model_date_observed_at": "2026-12-05T00:15:44Z",
+    "estimated_finish_at": "2026-12-11T12:13:28Z",
+    "model_date": "0035-07-28",
+    "model_date_observed_at": "2026-12-05T00:20:34Z",
     "run_notices": [
       {
         "run_id": "legacy-3d52072d8fb1d2c5fcfa63bc4805e588",
@@ -31012,9 +31189,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T10:36:21Z",
-    "model_date": "0013-06-13",
-    "model_date_observed_at": "2026-12-05T00:15:40Z",
+    "estimated_finish_at": "2027-01-03T12:11:27Z",
+    "model_date": "0013-06-27",
+    "model_date_observed_at": "2026-12-05T00:20:26Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",

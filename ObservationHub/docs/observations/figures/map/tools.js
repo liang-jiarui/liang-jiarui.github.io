@@ -64,10 +64,6 @@
     const measureClear = byId("measure-clear");
     const locationOf = site => L.latLng(site.lat, site.lon);
     const activeNetworks = () => [...registry.values()].filter(networkOnMap);
-    byId("jump-tools").addEventListener("click", () => {
-      byId("map-tools").scrollIntoView({block: "nearest"});
-      byId("analyze-region").focus({preventScroll: true});
-    });
     const more = byId("more-map-tools");
     const menus = [more, byId("map-layer-picker"), byId("region-shortcuts")];
     document.addEventListener("pointerdown", event => {

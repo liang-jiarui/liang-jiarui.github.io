@@ -76,11 +76,18 @@
   });
   L.control.zoom({position: "topright"}).addTo(map);
   L.control.scale({position: "bottomright", imperial: false, updateWhenIdle: true}).addTo(map);
+  const mapContainer = map.getContainer();
+  const mapStage = mapContainer.parentElement;
+  const mapControls = byId("map-controls");
   new ResizeObserver(() => {
-    const container = map.getContainer();
-    container.parentElement.style.setProperty("--map-display-height", `${container.clientHeight}px`);
+    mapStage.style.setProperty("--map-display-height", `${mapContainer.clientHeight}px`);
     map.invalidateSize({debounceMoveend: true});
-  }).observe(map.getContainer());
+  }).observe(mapContainer);
+  const controlLayout = new ResizeObserver(() => {
+    mapStage.style.setProperty("--map-display-top", `${mapContainer.offsetTop}px`);
+    mapStage.style.setProperty("--map-controls-bottom", `${mapControls.offsetTop + mapControls.offsetHeight}px`);
+  });
+  for (const element of [mapControls, mapStage.querySelector(".map-toolbar"), mapContainer]) controlLayout.observe(element);
   // Keep wheel input that arrives during a zoom animation for the next frame.
   let wheelPixels = 0;
   let wheelPoint;

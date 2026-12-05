@@ -258,6 +258,10 @@ noscript { position: absolute; top: 5rem; left: 1rem; padding: .6rem; background
   #map { position: relative; inset: auto; }
   .map-caption { top: 3rem; left: .55rem; max-width: calc(100% - 4rem); }
   .map-toolbar { top: .55rem; right: .55rem; }
+  .map-tool-menu {
+    top: max(calc(100% + .35rem), calc(var(--map-caption-end, 7rem) - .2rem));
+    max-height: min(14rem, 34dvh); overflow-y: auto; overscroll-behavior: contain;
+  }
   #map .leaflet-control-zoom { margin: 3.35rem .55rem 0 0; }
   .map-flyout { inset: auto .55rem .55rem auto; width: min(23rem, calc(100% - 1.1rem)); }
   .visible-list { max-height: min(11.5rem, 23dvh); }

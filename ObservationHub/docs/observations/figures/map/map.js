@@ -63,6 +63,10 @@
   L.control.zoom({position: "topright"}).addTo(map);
   L.control.scale({position: "bottomright", imperial: false, updateWhenIdle: true}).addTo(map);
   new ResizeObserver(() => map.invalidateSize({debounceMoveend: true})).observe(map.getContainer());
+  const mapCaption = document.querySelector(".map-caption");
+  new ResizeObserver(() => {
+    byId("main").style.setProperty("--map-caption-end", `${mapCaption.offsetTop + mapCaption.offsetHeight}px`);
+  }).observe(mapCaption);
 
   // Keep wheel input that arrives during a zoom animation for the next frame.
   let wheelPixels = 0;

@@ -43,7 +43,7 @@
     return segments;
   }
 
-  window.createObservationMapTools = ({map, registry, finder, motion, getSelections, getViewLink,
+  window.createObservationMapTools = ({map, registry, motion, getSelections, getViewLink,
     getFrame, focusStation, selectStation, downloadCsv, stationKey, frameObservation, scope}) => {
     const byId = id => document.getElementById(id);
     function element(tag, label, className) {
@@ -52,8 +52,6 @@
       if (className) node.className = className;
       return node;
     }
-    const tools = byId("map-tools");
-    const summary = tools.querySelector("summary");
     const flyout = byId("visible-stations");
     const showVisible = byId("show-visible");
     const fitSelection = byId("fit-selection");
@@ -66,6 +64,10 @@
     const measureClear = byId("measure-clear");
     const locationOf = site => L.latLng(site.lat, site.lon);
     const activeNetworks = () => [...registry.values()].filter(network => network.visible && network.group && map.hasLayer(network.group));
+    byId("jump-tools").addEventListener("click", () => {
+      byId("map-tools").scrollIntoView({block: "nearest"});
+      byId("analyze-region").focus({preventScroll: true});
+    });
     const pane = map.createPane("measurement");
     pane.style.zIndex = "510";
     pane.style.pointerEvents = "none";
@@ -83,17 +85,17 @@
     }
 
     fitSelection.addEventListener("click", () => {
-      tools.open = false;
       const selections = getSelections();
       const [station] = selections;
       if (selections.length === 1 && station.network.visible) focusStation(station.network, station.code, true);
       else fit(selections.map(({site}) => locationOf(site)));
       map.getContainer().focus({preventScroll: true});
+      map.getContainer().scrollIntoView({block: "nearest"});
     });
     fitNetworks.addEventListener("click", () => {
-      tools.open = false;
       fit(activeNetworks().flatMap(network => [...network.markers.values()].map(marker => marker.getLatLng())));
       map.getContainer().focus({preventScroll: true});
+      map.getContainer().scrollIntoView({block: "nearest"});
     });
 
     function renderStationList() {
@@ -173,8 +175,8 @@
       showVisible.setAttribute("aria-expanded", String(open));
       if (open) {
         page = 0;
-        tools.open = false;
         setMeasure(false);
+        map.getContainer().scrollIntoView({block: "nearest"});
         refreshVisible();
         byId("close-visible").focus({preventScroll: true});
       }
@@ -183,7 +185,7 @@
     showVisible.addEventListener("click", () => setVisible(flyout.hidden));
     byId("close-visible").addEventListener("click", () => {
       setVisible(false);
-      summary.focus({preventScroll: true});
+      map.getContainer().focus({preventScroll: true});
     });
     sort.addEventListener("change", () => { page = 0; refreshVisible(); });
     byId("visible-prev").addEventListener("click", () => { page -= 1; renderStationList(); });
@@ -222,10 +224,10 @@
       map.getContainer().classList.toggle("measuring", open);
       if (open) {
         map.fire("measurestart");
-        tools.open = false;
         setVisible(false);
         doubleClickZoom = map.doubleClickZoom.enabled();
         map.doubleClickZoom.disable();
+        map.getContainer().scrollIntoView({block: "nearest"});
         map.getContainer().focus({preventScroll: true});
       } else {
         endpoints = [];
@@ -255,7 +257,7 @@
     measureClear.addEventListener("click", () => { endpoints = []; renderMeasure(); });
     byId("measure-done").addEventListener("click", () => {
       setMeasure(false);
-      summary.focus({preventScroll: true});
+      map.getContainer().focus({preventScroll: true});
     });
     map.on("click", event => measurePoint(event.latlng));
     map.on("studyareastart", () => setMeasure(false));
@@ -277,14 +279,53 @@
         field.select();
       }
     });
+
+    const capture = byId("capture-map");
+    const captureStatus = byId("capture-status");
+    function loadCapture() {
+      if (window.html2canvas) return Promise.resolve(window.html2canvas);
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = capture.dataset.captureSrc;
+        script.onload = () => resolve(window.html2canvas);
+        script.onerror = () => {
+          script.remove();
+          reject(new Error("Screenshot library unavailable"));
+        };
+        document.head.append(script);
+      });
+    }
+    capture.addEventListener("click", async () => {
+      capture.disabled = true;
+      captureStatus.hidden = false;
+      captureStatus.textContent = "Preparing screenshot…";
+      try {
+        const render = await loadCapture();
+        const canvas = await render(document.querySelector(".map-stage"), {
+          logging: false, scale: Math.min(window.devicePixelRatio || 1, 2),
+        });
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("Screenshot could not be encoded");
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `observationhub-map-${new Date().toISOString().slice(0, 10)}.png`;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+        captureStatus.textContent = "Screenshot downloaded.";
+      } catch (error) {
+        captureStatus.textContent = "Screenshot unavailable. Try again.";
+      } finally {
+        capture.disabled = false;
+      }
+    });
     const fullscreen = byId("fullscreen-map");
     fullscreen.hidden = !document.fullscreenEnabled;
     fullscreen.addEventListener("click", async () => {
       try {
         if (document.fullscreenElement) await document.exitFullscreen();
         else await document.documentElement.requestFullscreen();
-        tools.open = false;
-        summary.focus({preventScroll: true});
+        map.getContainer().focus({preventScroll: true});
       } catch (error) {
         byId("share-result").hidden = false;
         byId("share-status").textContent = "Full screen is unavailable in this browser.";
@@ -294,26 +335,13 @@
       fullscreen.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
     });
 
-    tools.addEventListener("toggle", () => {
-      if (tools.open) {
-        finder.open = false;
-        refresh();
-      } else {
-        byId("share-result").hidden = true;
-      }
-    });
-    finder.addEventListener("toggle", () => { if (finder.open) tools.open = false; });
-    document.addEventListener("pointerdown", event => {
-      if (tools.open && !tools.contains(event.target)) tools.open = false;
-    });
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (tools.open) tools.open = false;
-      else if (!measure.hidden) setMeasure(false);
+      if (!measure.hidden) setMeasure(false);
       else if (!flyout.hidden) setVisible(false);
       else return;
       event.preventDefault();
-      summary.focus({preventScroll: true});
+      map.getContainer().focus({preventScroll: true});
     });
 
     function refresh() {

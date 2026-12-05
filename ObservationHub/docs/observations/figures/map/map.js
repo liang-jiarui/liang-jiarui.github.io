@@ -68,11 +68,6 @@
   L.control.zoom({position: "topright"}).addTo(map);
   L.control.scale({position: "bottomright", imperial: false, updateWhenIdle: true}).addTo(map);
   new ResizeObserver(() => map.invalidateSize({debounceMoveend: true})).observe(map.getContainer());
-  const mapCaption = document.querySelector(".map-caption");
-  new ResizeObserver(() => {
-    byId("main").style.setProperty("--map-caption-end", `${mapCaption.offsetTop + mapCaption.offsetHeight}px`);
-  }).observe(mapCaption);
-
   // Keep wheel input that arrives during a zoom animation for the next frame.
   let wheelPixels = 0;
   let wheelPoint;
@@ -366,24 +361,16 @@
   function selectNearbyStation(network, code, location) {
     if (map.getZoom() >= individualZoom) {
       const point = map.latLngToContainerPoint(location);
-      const list = node("div", null, "nearby-stations");
+      const matches = [];
       for (const layer of registry.values()) {
         if (!layer.visible) continue;
         for (const [candidate, marker] of layer.markers) {
           if (!marker.getElement() || point.distanceTo(map.latLngToContainerPoint(marker.getLatLng())) > 13) continue;
-          const button = node("button", `${marker.options.title} · ${layer.label}`);
-          button.type = "button";
-          button.addEventListener("click", () => {
-            map.closePopup();
-            selectStation(layer, candidate);
-          });
-          list.append(button);
+          matches.push({network: layer, code: candidate, marker});
         }
       }
-      if (list.childElementCount > 1) {
-        list.prepend(node("strong", "Nearby stations"));
-        markerPopup.setLatLng(location).setContent(list).openOn(map);
-        list.querySelector("button").focus({preventScroll: true});
+      if (matches.length > 1) {
+        showStationPicker(location, matches, "Nearby stations");
         return;
       }
     }
@@ -391,6 +378,58 @@
   }
 
   const markerPopup = L.popup({maxWidth: 280});
+  const antarctica = L.marker([-77, 0], {title: "Antarctic stations", zIndexOffset: 200});
+  let antarcticStations = [];
+  function showStationPicker(location, stations, heading, reveal = false) {
+    const list = node("div", null, "nearby-stations");
+    list.append(node("strong", heading));
+    for (const {network, code, marker} of stations) {
+      const button = node("button", `${marker.options.title} · ${network.label}`);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        map.closePopup();
+        selectStation(network, code);
+        if (reveal) focusStation(network, code, true);
+      });
+      list.append(button);
+    }
+    markerPopup.setLatLng(location).setContent(list).openOn(map);
+    list.querySelector("button").focus({preventScroll: true});
+  }
+
+  function syncAntarctica() {
+    const stations = [];
+    for (const network of registry.values()) {
+      if (!network.visible || !network.group || !map.hasLayer(network.group)) continue;
+      for (const [code, marker] of network.markers) {
+        if (marker.getLatLng().lat <= -60) stations.push({network, code, marker});
+      }
+    }
+    const grouped = map.getZoom() < 2.35 && stations.length > 1;
+    for (const {network, marker} of stations) {
+      if (grouped && network.group.hasLayer(marker)) network.group.removeLayer(marker);
+      if (!grouped && !network.group.hasLayer(marker)) network.group.addLayer(marker);
+    }
+    if (!grouped) {
+      antarctica.remove();
+      antarcticStations = [];
+      return;
+    }
+    if (antarcticStations.length !== stations.length || stations.some((station, index) =>
+      station.marker !== antarcticStations[index].marker)) {
+      const badge = node("span", String(stations.length), "station-cluster");
+      badge.style.cssText = "width:32px;height:32px;--network-color:var(--station)";
+      antarctica.setIcon(L.divIcon({html: badge, className: "antarctic-group", iconSize: [32, 32]}));
+      antarcticStations = stations;
+    }
+    antarctica.addTo(map);
+  }
+  antarctica.on("click", event => {
+    if (!studyArea.isDrawing() && !mapTools.measurePoint(event.latlng)) {
+      showStationPicker(event.latlng, antarcticStations, "Antarctic stations", true);
+    }
+  });
+  map.on("zoomend observationnetworkchange", syncAntarctica);
 
   const networkStatus = byId("network-status");
   const networkSwitch = byId("network-switch");
@@ -515,9 +554,14 @@
     downloadCsv,
     scope: studyArea,
     linkedMode: params.get("region"),
+    linkedScope: params.get("scope"),
     linkedSpeed: params.get("speed"),
     linkedCoverage: params.get("coverage"),
     linkedDifference: params.get("difference"),
+    geographicBounds: {
+      global: L.latLngBounds(world), china: L.latLngBounds(china), antarctica: L.latLngBounds([[-90, -180], [-60, 180]]),
+    },
+    viewBounds: () => map.getBounds(),
     onSettings: saveSelection,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
@@ -526,7 +570,9 @@
       const {stations} = registry.get(networkId).data;
       return Object.entries(stations).filter(([, site]) => isMapped(site) && bounds.contains([site.lat, site.lon]));
     },
-    preferredMetric: () => selectedStation?.network.visible ? `${selectedStation.network.id}-${selectedVariable}` : undefined,
+    preferredMetric: () => selectedStation?.network.visible
+      ? monthly.find(metric => metric.network === selectedStation.network.id && metric.variable === selectedVariable)?.id
+      : undefined,
     isNetworkVisible: id => registry.get(id)?.visible,
     async onPrepare(metric, previous, keepStation) {
       const network = registry.get(metric.network);
@@ -568,6 +614,11 @@
     replay.compareAreas();
     byId("region-summary").focus({preventScroll: true});
   });
+  byId("analyze-region").addEventListener("click", () => {
+    replay.analyzeRegion();
+    byId("region-summary").scrollIntoView({block: "nearest"});
+    byId("region-summary").focus({preventScroll: true});
+  });
 
   const finder = byId("station-finder");
   const finderForm = byId("station-search");
@@ -575,7 +626,6 @@
   const finderResults = byId("finder-results");
   const finderStatus = byId("finder-status");
   const finderSummary = finder.querySelector("summary");
-  const layerPicker = document.querySelector(".layer-picker");
   let finderRevision = 0;
   const searchable = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
@@ -647,11 +697,9 @@
       finderRevision += 1;
       return;
     }
-    layerPicker.open = false;
     queryInput.focus({preventScroll: true});
     searchStations();
   });
-  layerPicker.addEventListener("toggle", () => { if (layerPicker.open) finder.open = false; });
   queryInput.addEventListener("input", searchStations);
 
   async function chooseFirst(event) {
@@ -738,9 +786,11 @@
       url.searchParams.set("month", activeFrame.month);
       if (activeFrame.baselineMonth) url.searchParams.set("baseline", activeFrame.baselineMonth);
       else url.searchParams.delete("baseline");
-      const {region, speed, coverage, difference} = replay.settings();
+      const {region, regionScope, speed, coverage, difference} = replay.settings();
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
+      if (regionScope !== "auto") url.searchParams.set("scope", regionScope);
+      else url.searchParams.delete("scope");
       if (speed !== "1") url.searchParams.set("speed", speed);
       else url.searchParams.delete("speed");
       if (coverage === "percent") url.searchParams.set("coverage", coverage);
@@ -752,6 +802,7 @@
       url.searchParams.delete("month");
       url.searchParams.delete("baseline");
       url.searchParams.delete("region");
+      url.searchParams.delete("scope");
       url.searchParams.delete("speed");
       url.searchParams.delete("coverage");
       url.searchParams.delete("difference");
@@ -1201,7 +1252,7 @@
   }
 
   const mapTools = window.createObservationMapTools({
-    map, registry, finder, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
+    map, registry, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
     downloadCsv, stationKey, frameObservation, scope: studyArea,
     getSelections() {
       const selections = sameStation(selectedStation, reference) ? [selectedStation] : [selectedStation, reference];

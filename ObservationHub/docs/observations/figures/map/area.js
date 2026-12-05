@@ -3,8 +3,6 @@
 
   window.createStudyArea = ({map, motion, initial, initialB, initialFocus}) => {
     const byId = id => document.getElementById(id);
-    const tools = byId("map-tools");
-    const summary = tools.querySelector("summary");
     const strip = byId("area-strip");
     const badge = byId("area-badge");
     const status = byId("area-status");
@@ -89,7 +87,6 @@
       stop();
       map.fire("studyareastart");
       map.stop();
-      tools.open = false;
       strip.hidden = false;
       surface.hidden = false;
       drawing = slot;
@@ -97,6 +94,7 @@
       instruction();
       suspended = [map.dragging, map.boxZoom, map.doubleClickZoom, map.touchZoom].filter(handler => handler?.enabled());
       for (const interaction of suspended) interaction.disable();
+      container.scrollIntoView({block: "nearest"});
       container.focus({preventScroll: true});
     }
 
@@ -180,7 +178,6 @@
         return;
       }
       update(slot, visible);
-      tools.open = false;
       map.getContainer().focus({preventScroll: true});
     }
 
@@ -203,27 +200,25 @@
       if (slot) start(slot);
     });
     byId("fit-areas").addEventListener("click", () => {
-      tools.open = false;
       fitBoth();
       map.getContainer().focus({preventScroll: true});
     });
     byId("swap-areas").addEventListener("click", () => {
       [slots[0].bounds, slots[1].bounds] = [slots[1].bounds, slots[0].bounds];
       refresh();
-      tools.open = false;
       map.getContainer().focus({preventScroll: true});
     });
     byId("cancel-area").addEventListener("click", () => {
       stop();
-      summary.focus({preventScroll: true});
+      container.focus({preventScroll: true});
     });
     map.on("measurestart", stop);
     document.addEventListener("keydown", event => {
-      if (event.key !== "Escape" || event.defaultPrevented || strip.hidden || tools.open ||
+      if (event.key !== "Escape" || event.defaultPrevented || strip.hidden ||
           byId("station-finder").open) return;
       stop();
       event.preventDefault();
-      summary.focus({preventScroll: true});
+      container.focus({preventScroll: true});
     });
 
     slots[0].bounds = readBounds(initial?.split(","));

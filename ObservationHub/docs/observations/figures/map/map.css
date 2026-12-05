@@ -124,13 +124,16 @@ noscript { position: absolute; top: 5rem; left: 1rem; padding: .6rem; background
 @media (max-width: 38rem) {
   .masthead { gap: .15rem .6rem; padding: .36rem .57rem; }
   .masthead nav a { padding-inline: .32rem; }
-  .map-caption { top: 3.4rem; left: .55rem; max-width: calc(100% - 4rem); }
+  .map-workspace { display: grid; grid-template-rows: minmax(0, 1fr) min(25rem, 50dvh); background: #edf3f0; }
+  .map-workspace:has(#series-body[hidden]) { grid-template-rows: minmax(0, 1fr) auto; }
+  #map { position: relative; inset: auto; }
+  .map-caption { top: .55rem; left: .55rem; max-width: calc(100% - 14.4rem); }
   .map-toolbar { top: .55rem; right: .55rem; }
   #map .leaflet-control-zoom { margin: 3.35rem .55rem 0 0; }
-  .series-panel { inset: auto .55rem 1.2rem; width: auto; max-height: min(57%, calc(100% - 7rem)); padding: .57rem .64rem; }
+  .series-panel { position: relative; inset: auto; width: auto; min-height: 0; max-height: none; margin: .42rem .55rem .5rem; padding: .57rem .64rem; }
   #chart { --chart-height: 7.7rem; }
   #variable-options { max-height: 4.6rem; }
 }
-@media (max-height: 36rem) and (max-width: 38rem) {
-  .series-panel { max-height: 59%; }
+@media (max-width: 22rem) {
+  .map-caption { top: 3.4rem; max-width: calc(100% - 4rem); }
 }

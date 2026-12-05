@@ -4,10 +4,11 @@
   const byId = id => document.getElementById(id);
   const {stations, variables, layers, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
-  const variableSelect = byId("variable");
+  const variableOptions = byId("variable-options");
   const recordSelect = byId("record");
   const periodSelect = byId("period");
-  const stationList = byId("station-list");
+  const seriesBody = byId("series-body");
+  const toggleSeries = byId("toggle-series");
   const status = byId("series-status");
   const source = byId("record-source");
   const chart = byId("chart");
@@ -15,7 +16,8 @@
   const stationEntries = Object.entries(stations).sort(([a], [b]) => a.localeCompare(b));
   const isMapped = site => Number.isFinite(site.lat) && Number.isFinite(site.lon);
   const variableLabel = ({name, code}) => name.toLowerCase() === code.toLowerCase() ? name : `${name} (${code})`;
-  const defaultVariables = ["ch4", "co2"];
+  const commonVariables = ["ch4", "co2", "n2o", "sf6", "o3", "co", "h2", "no2", "so2"];
+  const variableSymbols = {ch4: "CH₄", co2: "CO₂", n2o: "N₂O", sf6: "SF₆", o3: "O₃", h2: "H₂", no2: "NO₂", so2: "SO₂"};
   const requests = new Map();
   let selectedStation;
   let selectedVariable = params.get("variable");
@@ -47,8 +49,9 @@
     doubleClickZoom: true, touchZoom: true, bounceAtZoomLimits: false,
     inertia: motion, inertiaMaxSpeed: 1400, zoomAnimation: motion,
   });
-  L.control.zoom({position: "bottomright"}).addTo(map);
-  L.control.scale({imperial: false}).addTo(map);
+  L.control.zoom({position: "topright"}).addTo(map);
+  L.control.scale({position: "bottomright", imperial: false}).addTo(map);
+  new ResizeObserver(() => map.invalidateSize({debounceMoveend: true})).observe(map.getContainer());
 
   // Keep wheel input that arrives during a zoom animation for the next frame.
   let wheelPixels = 0;
@@ -147,6 +150,7 @@
     marker.on("add", () => markSelected(code));
     marker.on("click", () => selectStation(code));
     markers.set(code, marker);
+    marker.addTo(map);
   }
 
   function markSelected(code) {
@@ -158,54 +162,28 @@
       icon.classList.toggle("selected", active);
       icon.setAttribute("aria-pressed", String(active));
     }
-    stationList.querySelector(`[data-station="${CSS.escape(code)}"]`)?.setAttribute("aria-pressed", String(active));
   }
 
-  function stationButton(code, station) {
-    const li = node("li");
-    const button = node("button");
-    button.type = "button";
-    button.dataset.station = code;
-    button.setAttribute("aria-pressed", String(selectedStation === code));
-    const name = node("span", station.name, "station-name");
-    if (station.country) name.append(node("small", station.country));
-    button.append(node("span", code, "station-code"), name);
-    button.addEventListener("click", () => {
-      selectStation(code);
-      const marker = markers.get(code);
-      if (marker) {
-        map.setView(marker.getLatLng(), Math.max(map.getZoom(), stationZoom), {animate: motion});
-      }
-    });
-    li.append(button);
-    return li;
+  function toggleChart(open) {
+    seriesBody.hidden = !open;
+    toggleSeries.setAttribute("aria-expanded", String(open));
+    toggleSeries.textContent = open ? "Hide chart" : "Show chart";
   }
 
-  const programSelect = byId("program");
-  const programs = [...new Set(stationEntries.flatMap(([, station]) => station.programs))].sort();
-  programSelect.append(...programs.map(program => new Option(`NOAA ${program}`, program)));
-
-  function filterStations() {
-    const words = byId("station-search").value.trim().toLowerCase().split(/\s+/);
-    const program = programSelect.value;
-    const matches = [];
-    let mapped = 0;
-    for (const [code, station] of stationEntries) {
-      const text = `${code} ${station.name} ${station.country || ""}`.toLowerCase();
-      const match = words.every(word => text.includes(word)) && (!program || station.programs.includes(program));
-      const marker = markers.get(code);
-      if (match) {
-        matches.push(stationButton(code, station));
-        if (marker) {
-          marker.addTo(map);
-          mapped += 1;
-        }
-      } else {
-        marker?.remove();
-      }
-    }
-    stationList.replaceChildren(...matches);
-    byId("station-count").textContent = matches.length ? `${matches.length} stations · ${mapped} mapped` : "No matching stations.";
+  function variableChip(key) {
+    const variable = variables[key];
+    const label = node("label", null, "variable-chip");
+    const ptr = variable.kind === "PTR ions";
+    label.title = ptr ? `${variableLabel(variable)} · PTR ion` : variableLabel(variable);
+    const input = node("input");
+    input.type = "radio";
+    input.name = "variable";
+    input.value = key;
+    input.setAttribute("aria-label", label.title);
+    const code = variableSymbols[key] || variable.code;
+    const caption = variable.kind === "Isotopic quantities" ? variable.name : ptr ? `PTR ${code}` : code;
+    label.append(input, node("span", caption));
+    return label;
   }
 
   function saveSelection() {
@@ -219,14 +197,13 @@
 
   function renderChart() {
     window.renderObservationCharts(chart, null);
-    source.replaceChildren();
     const row = matchingRows[Number(recordSelect.value)];
     if (!row) return;
     const archive = byId("station-archive");
     archive.href = `../noaa-stations/index.html?${new URLSearchParams({station: selectedStation, variable: selectedVariable})}`;
-    const link = node("a", "NOAA source record");
-    link.href = row.source;
-    source.append(link, node("span", `${row.file}${row.column ? ` · ${row.column}` : ""}`));
+    source.href = row.source;
+    source.title = [row.file, row.column].filter(Boolean).join(" · ");
+    source.hidden = false;
     const end = (row.end || "").slice(0, 10);
     const cutoff = new Date(end);
     cutoff.setUTCFullYear(cutoff.getUTCFullYear() - Number(periodSelect.value));
@@ -234,27 +211,30 @@
       date: typeof stamp === "number" ? new Date(stamp * 1000).toISOString() : stamp,
       value,
     })).filter(point => !periodSelect.value || new Date(point.date) > cutoff);
-    const summary = `${number.format(points.length)} plotted · ${number.format(row.values)} available after preview filters · ${number.format(row.rows)} source rows`;
     if (!points.length) {
       status.textContent = "No preview values in this period. The NOAA link opens the source record.";
       return;
     }
-    status.textContent = summary;
+    const sampleCount = `${number.format(points.length)} of ${number.format(row.values)} values shown`;
+    status.textContent = "";
     if (points.every(point => point.date === points[0].date)) {
+      status.textContent = `${variableLabel(variables[selectedVariable])} · ${row.frequency} · ${sampleCount}`;
       chart.append(node("p", `${points[0].date} · ${points.map(point => number.format(point.value)).join(", ")} ${row.unit}`));
       return;
     }
     window.renderObservationCharts(chart, {
       unit: row.unit,
-      raw_title: variableLabel(variables[selectedVariable]),
+      raw_title: variableOptions.querySelector(":checked").getAttribute("aria-label"),
       raw_series: points,
       raw_period_label: row.frequency === "Monthly" ? "Month (UTC)" : "Observation time (UTC)",
-      raw_note: periodSelect.value ? `Preview values in the period before the record end (${end} UTC).` : "Preview values from the NOAA source record.",
+      raw_note: [row.frequency, sampleCount, periodSelect.value ? `Through ${end} UTC` : "NOAA archive preview"].join(" · "),
     });
   }
 
-  function selectVariable() {
-    selectedVariable = variableSelect.value;
+  function selectVariable(key) {
+    selectedVariable = key;
+    const radio = variableOptions.querySelector(`input[value="${CSS.escape(key)}"]`);
+    radio.checked = true;
     matchingRows = stationRows.filter(row => row.variable === selectedVariable);
     recordSelect.replaceChildren(...matchingRows.map((row, index) => new Option(
       [row.network, row.frequency, row.method, row.column].filter(Boolean).join(" · "), String(index),
@@ -267,25 +247,27 @@
   }
 
   async function selectStation(code) {
+    toggleChart(true);
+    if (selectedStation === code && stationRows.length) return;
     const previous = selectedStation;
     selectedStation = code;
+    stationRows = [];
     const site = stations[code];
     if (previous) markSelected(previous);
     markSelected(code);
     saveSelection();
     const name = site.name === code ? code : `${code} · ${site.name}`;
-    byId("map-station-name").textContent = name;
-    byId("map-station-name").title = name;
-    byId("map-selection").hidden = false;
     byId("series-title").textContent = name;
-    const coords = isMapped(site) ? `${site.lat.toFixed(3)}°, ${site.lon.toFixed(3)}°` : "Coordinates unavailable";
-    byId("station-meta").textContent = [site.country, coords, `${site.series} records`].filter(Boolean).join(" · ");
+    const coords = isMapped(site) ? `${site.lat.toFixed(2)}°, ${site.lon.toFixed(2)}°` : "Coordinates unavailable";
+    byId("station-meta").textContent = [site.country, coords].filter(Boolean).join(" · ");
     const archive = byId("station-archive");
     archive.hidden = false;
     archive.href = `../noaa-stations/index.html?${new URLSearchParams({station: code})}`;
-    byId("series-controls").hidden = true;
+    byId("variable-picker").hidden = true;
+    byId("record-details").hidden = true;
+    byId("record-details").open = false;
     status.textContent = "Loading station records…";
-    source.replaceChildren();
+    source.hidden = true;
     window.renderObservationCharts(chart, null);
     stationRequest?.abort();
     const request = new AbortController();
@@ -294,13 +276,30 @@
       const rows = requests.get(code) ?? await fetchJSON(site.url, request.signal);
       if (request.signal.aborted) return;
       requests.set(code, rows);
+      const available = new Set(rows.map(row => row.variable));
+      const localCommon = commonVariables.filter(key => available.delete(key));
+      const sorted = [...available].sort((a, b) => {
+        const left = variables[a];
+        const right = variables[b];
+        const byKind = Number(left.kind === "PTR ions") - Number(right.kind === "PTR ions");
+        return byKind || left.code.localeCompare(right.code, "en", {numeric: true});
+      });
+      const keys = [...localCommon, ...sorted];
+      if (!keys.length) {
+        status.textContent = "No variables are available for this station.";
+        return;
+      }
+      const withValues = new Set(rows.filter(row => row.points.length).map(row => row.variable));
+      const key = keys.includes(selectedVariable) ? selectedVariable : keys.find(key => withValues.has(key)) || keys[0];
+      variableOptions.replaceChildren(...keys.map(variableChip));
+      byId("variable-legend").textContent = `Variables · ${number.format(keys.length)}`;
+      byId("variable-picker").hidden = false;
+      byId("record-details").hidden = false;
       stationRows = rows;
-      const keys = [...new Set(rows.map(row => row.variable))].sort((a, b) =>
-        variableLabel(variables[a]).localeCompare(variableLabel(variables[b])));
-      variableSelect.replaceChildren(...keys.map(key => new Option(variableLabel(variables[key]), key)));
-      variableSelect.value = [selectedVariable, ...defaultVariables, keys[0]].find(key => keys.includes(key));
-      byId("series-controls").hidden = false;
-      selectVariable();
+      selectVariable(key);
+      const chip = variableOptions.querySelector(":checked").getBoundingClientRect();
+      const options = variableOptions.getBoundingClientRect();
+      variableOptions.scrollTop += Math.max(0, chip.bottom - options.bottom);
     } catch (error) {
       if (request.signal.aborted) return;
       status.textContent = location.protocol === "file:"
@@ -309,16 +308,16 @@
     }
   }
 
-  variableSelect.addEventListener("change", selectVariable);
+  variableOptions.addEventListener("change", event => selectVariable(event.target.value));
+  toggleSeries.addEventListener("click", () => toggleChart(seriesBody.hidden));
   recordSelect.addEventListener("change", renderChart);
   periodSelect.addEventListener("change", renderChart);
-  byId("station-search").addEventListener("input", filterStations);
-  programSelect.addEventListener("change", filterStations);
-  filterStations();
   const linkedStation = params.get("station");
   const initial = [linkedStation, "WLG", stationEntries[0][0]].find(code => Object.hasOwn(stations, code));
   selectStation(initial);
   if (linkedStation === initial && markers.has(initial)) {
-    map.setView(markers.get(initial).getLatLng(), stationZoom, {animate: false});
+    const point = map.project(markers.get(initial).getLatLng(), stationZoom);
+    const center = map.unproject(point.add([0, map.getSize().y * 0.18]), stationZoom);
+    map.setView(center, stationZoom, {animate: false});
   }
 })();

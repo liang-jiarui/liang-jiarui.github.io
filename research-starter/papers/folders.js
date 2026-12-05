@@ -1,7 +1,6 @@
 const PLAN_FORMAT = 'researchstarter-zotero-collections';
 const ALL = '';
 const UNFILED = 'unfiled';
-const FOLDER_COLORS = 8;
 const collator = new Intl.Collator('en-US', { numeric: true, sensitivity: 'base' });
 const $ = (id) => document.getElementById(id);
 
@@ -77,13 +76,9 @@ export class FolderBrowser {
     $('collection-search').addEventListener('input', () => this.renderTree());
     $('include-subcollections').addEventListener('change', () => this.refreshSelection());
     $('expand-collections').addEventListener('click', () => {
-      const root = this.root(this.selected);
-      const branches = this.branches(root);
-      const collapse = branches.every((key) => this.expanded.has(key));
-      for (const key of branches) {
-        if (collapse && this.nodes.get(key).parentCollection) this.expanded.delete(key);
-        else this.expanded.add(key);
-      }
+      const branches = this.branches();
+      if (branches.every((key) => this.expanded.has(key))) this.expanded.clear();
+      else this.expanded = new Set(branches);
       this.renderTree();
     });
     $('organize-folders').addEventListener('click', () => this.toggleEditor($('folder-editor').hidden));
@@ -113,9 +108,6 @@ export class FolderBrowser {
   load(base, papers, editable) {
     const sameSource = JSON.stringify(base) === JSON.stringify(this.base);
     this.base = base;
-    const originalRoots = base.filter((folder) => !folder.parentCollection)
-      .sort((a, b) => collator.compare(a.name, b.name));
-    this.colors = new Map(originalRoots.map((folder, index) => [folder.key, index % FOLDER_COLORS]));
     this.papers = papers;
     this.editable = editable;
     this.createFolder = false;
@@ -123,6 +115,7 @@ export class FolderBrowser {
       this.selected = ALL;
       this.expanded.clear();
       $('collection-search').value = '';
+      $('collection-tree').scrollTop = 0;
     }
     let folders = this.base;
     if (editable) {
@@ -134,7 +127,6 @@ export class FolderBrowser {
       }
     }
     this.setTree(folders);
-    if (!sameSource) this.expanded = new Set((this.children.get(null) || []).map((folder) => folder.key));
     const organize = $('organize-folders');
     organize.disabled = !editable;
     if (!editable) this.toggleEditor(false);
@@ -167,18 +159,21 @@ export class FolderBrowser {
     if (!this.nodes.has(this.selected) && this.selected !== UNFILED) this.selected = ALL;
   }
 
-  branches(root) {
-    return [...this.children.keys()].filter((key) => key && (!root || this.root(key) === root));
+  branches() {
+    return [...this.children.keys()].filter(Boolean);
   }
 
-  root(key) {
-    let folder = this.nodes.get(key);
-    while (folder?.parentCollection) folder = this.nodes.get(folder.parentCollection);
-    return folder;
+  name(key = this.selected) {
+    if (key === UNFILED) return 'Unfiled items';
+    return this.nodes.get(key)?.name || 'All papers';
+  }
+
+  parentPath() {
+    return this.path(this.nodes.get(this.selected)?.parentCollection);
   }
 
   path(key) {
-    if (key === UNFILED) return 'Unfiled Items';
+    if (key === UNFILED) return this.name(key);
     const names = [];
     let folder = this.nodes.get(key);
     while (folder) {
@@ -202,9 +197,6 @@ export class FolderBrowser {
   }
 
   refreshSelection() {
-    const path = $('folder-path');
-    path.textContent = this.path(this.selected);
-    path.hidden = !this.selected;
     $('folder-draft-indicator').hidden = !this.changes().length;
     this.renderTree();
     this.renderEditor();
@@ -212,7 +204,6 @@ export class FolderBrowser {
   }
 
   selectFolder(key, panel, attribute) {
-    const oldRoot = this.root(this.selected);
     this.selected = key;
     this.createFolder = false;
     let folder = this.nodes.get(key);
@@ -220,18 +211,8 @@ export class FolderBrowser {
       if (this.children.has(folder.key)) this.expanded.add(folder.key);
       folder = this.nodes.get(folder.parentCollection);
     }
-    const tree = $('collection-tree');
-    if (this.root(key) !== oldRoot) tree.scrollTop = 0;
     this.refreshSelection();
-    const active = $('collection-roots').querySelector('[aria-pressed="true"]');
-    if (active) {
-      const scroller = active.closest('.collection-groups');
-      const viewport = scroller.getBoundingClientRect();
-      const button = active.getBoundingClientRect();
-      if (button.left < viewport.left) scroller.scrollLeft += button.left - viewport.left;
-      else if (button.right > viewport.right) scroller.scrollLeft += button.right - viewport.right;
-    }
-    this.focusTreeButton(attribute, key, panel);
+    if (panel) this.focusTreeButton(attribute, key, panel);
   }
 
   focusTreeButton(attribute, key, panel = 'collection-tree') {
@@ -253,48 +234,36 @@ export class FolderBrowser {
       }
     }
     const roots = this.children.get(null) || [];
-    const selectedRoot = this.root(this.selected);
-    const groups = element('ul', '', 'collection-list collection-groups');
-    groups.append(this.groupRow(ALL, 'My Library', this.papers.length, this.selected === ALL));
-    const tree = element('ul', '', 'collection-list directory-groups');
-    const visibleRoot = terms.length ? undefined : selectedRoot;
-    for (const [index, folder] of roots.entries()) {
-      const color = this.colors.get(folder.key) ?? index % FOLDER_COLORS;
-      const group = this.groupRow(folder.key, folder.name, this.members(folder).size, selectedRoot === folder, color);
-      groups.append(group);
-      if (visibleRoot && visibleRoot !== folder) continue;
+    const shortcuts = element('ul', '', 'collection-list collection-groups');
+    shortcuts.append(
+      this.groupRow(ALL, this.papers.length),
+      this.groupRow(UNFILED, this.unfiled.size)
+    );
+    $('collection-roots').replaceChildren(shortcuts);
+
+    const tree = element('ul', '', 'collection-list');
+    for (const folder of roots) {
       const item = this.renderBranch(folder, terms.length ? matching : null);
-      if (item) {
-        item.dataset.folderColor = color;
-        item.classList.add('directory-group');
-        tree.append(item);
-      }
+      if (item) tree.append(item);
     }
     if (terms.length && !matching.size) tree.append(element('li', 'No matching collections.', 'notice'));
     if (!roots.length && !terms.length) tree.append(element('li', 'No collections in this library.', 'notice'));
-    groups.append(this.groupRow(UNFILED, 'Unfiled Items', this.unfiled.size, this.selected === UNFILED));
-    const rootPanel = $('collection-roots');
-    const groupScroll = rootPanel.firstElementChild?.scrollLeft || 0;
-    rootPanel.replaceChildren(groups);
-    groups.scrollLeft = groupScroll;
     $('collection-tree').replaceChildren(tree);
     $('collection-count').textContent = this.nodes.size.toLocaleString();
+
     const expand = $('expand-collections');
-    const branches = this.branches(visibleRoot);
+    const branches = this.branches();
     expand.disabled = !branches.length || Boolean(terms.length);
-    const deeper = branches.filter((key) => this.nodes.get(key).parentCollection);
-    expand.disabled ||= !deeper.length && branches.every((key) => this.expanded.has(key));
-    expand.textContent = deeper.length && branches.every((key) => this.expanded.has(key)) ? 'Collapse branches' : 'Expand all';
+    expand.textContent = branches.length && branches.every((key) => this.expanded.has(key)) ? 'Collapse all' : 'Expand all';
   }
 
-  groupRow(key, name, count, selected, color) {
-    const item = element('li', '', 'collection-group');
-    if (color !== undefined) item.dataset.folderColor = color;
+  groupRow(key, count) {
+    const item = element('li');
     const button = element('button', '', 'collection-button');
     button.type = 'button';
     button.dataset.group = key;
-    button.setAttribute('aria-pressed', String(selected));
-    button.append(element('span', name), element('span', count.toLocaleString(), 'count'));
+    button.setAttribute('aria-pressed', String(this.selected === key));
+    button.append(element('span', this.name(key)), element('span', count.toLocaleString(), 'count'));
     item.append(button);
     return item;
   }

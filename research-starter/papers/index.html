@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse Zotero papers in the ResearchStarter literature gallery.">
+  <meta name="description" content="Search and browse the ResearchStarter paper library by Zotero collection, year or publication type.">
   <title>Paper Library · ResearchStarter</title>
-<link rel="stylesheet" href="papers.css?v=collection-columns">
-  <script type="module" src="papers.js?v=collection-columns"></script>
+  <link rel="stylesheet" href="papers.css?v=library-redesign">
+  <script type="module" src="papers.js?v=library-redesign"></script>
   <link rel="stylesheet" href="/research-starter/hub-nav.css?v=shared-menu" data-research-nav>
 </head>
 <body>
@@ -26,106 +26,133 @@
 </nav>
 
   <main>
-    <header class="page-header">
-      <div>
-        <h1>Paper Library</h1>
-        <p>Browse papers in their Zotero collections and open the original articles.</p>
-      </div>
-      <div class="source-actions">
-        <button type="button" id="organize-folders" aria-controls="folder-editor" aria-expanded="false" disabled>Organize folders</button>
-        <button type="button" id="open-source">Import Zotero file</button>
+    <header class="library-header">
+      <div class="page-width library-header__inner">
+        <div class="library-intro">
+          <h1>Paper Library</h1>
+          <p>Search papers and browse the Zotero collections.</p>
+        </div>
+
+        <search class="library-search">
+          <label for="paper-search" class="visually-hidden">Search papers</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="paper-search" type="search" aria-keyshortcuts="/" placeholder="Search title, author, journal or DOI" autocomplete="off">
+          <kbd id="search-shortcut" aria-hidden="true">/</kbd>
+          <button type="button" id="clear-search" class="icon-button" aria-label="Clear paper search" hidden>×</button>
+        </search>
+
+        <div class="source-bar">
+          <span id="source-name">Published Zotero catalog</span>
+          <p id="sync-status" role="status">Loading papers…</p>
+          <strong id="folder-draft-indicator" hidden>Folder draft active</strong>
+          <button type="button" id="retry" hidden>Retry</button>
+          <button type="button" id="show-public" hidden>Return to published catalog</button>
+        </div>
+
+        <details class="library-tools" id="library-tools">
+          <summary>Library tools</summary>
+          <div class="library-tools__menu">
+            <button type="button" id="open-source">Import Zotero file</button>
+            <button type="button" id="organize-folders" aria-controls="folder-editor" aria-expanded="false" disabled>Organize folders</button>
+            <a href="catalog.json" download>Download published catalog</a>
+          </div>
+        </details>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
     </header>
 
-    <div class="source-bar">
-      <span class="source-name"><span class="source-dot"></span><span id="source-name">Zotero catalog</span></span>
-      <p id="sync-status" role="status">Loading papers…</p>
-      <strong id="folder-draft-indicator" hidden>Previewing a folder draft</strong>
-      <button type="button" id="retry" hidden>Retry</button>
-      <button type="button" id="show-public" hidden>Return to the published catalog</button>
-    </div>
-
-    <section class="folder-editor" id="folder-editor" aria-labelledby="folder-editor-heading" hidden>
-      <div class="folder-editor__header">
-        <div>
-          <h2 id="folder-editor-heading">Folder draft</h2>
-          <p>Edit a preview in this browser and download the plan for Zotero.</p>
-        </div>
-        <div class="folder-editor__actions">
-          <button type="button" id="new-folder">New folder</button>
-          <button type="button" id="download-plan" disabled>Download plan</button>
-          <button type="button" id="import-plan">Open plan</button>
-          <button type="button" id="reset-draft" disabled>Reset draft</button>
-        </div>
-      </div>
-      <p id="folder-draft-status" role="status"></p>
-      <p id="folder-editor-hint">Select a folder in the tree to rename or move it.</p>
-      <form id="folder-form" hidden>
-        <h3 id="folder-form-heading">Edit selected folder</h3>
-        <div class="folder-form__fields">
-          <label>Folder name <input name="name" required></label>
-          <label>Find a parent <input id="parent-filter" type="search" autocomplete="off"></label>
-          <label>Parent folder <select name="parent"></select></label>
-          <button type="submit">Save draft change</button>
-          <button type="button" id="cancel-new-folder" hidden>Cancel</button>
-        </div>
-      </form>
-      <details id="folder-changes" hidden>
-        <summary id="folder-change-count"></summary>
-        <ul id="folder-change-list"></ul>
-      </details>
-    </section>
-
-    <div class="workspace">
-      <aside class="collections" aria-labelledby="collection-heading">
-        <div class="collection-heading">
-          <h2 id="collection-heading">Collections</h2>
-          <span id="collection-count" class="count"></span>
-        </div>
-        <div id="collection-roots"></div>
-      </aside>
-
-      <section class="folder-directory" aria-labelledby="directory-heading">
-        <div class="collection-heading">
-          <h2 id="directory-heading">Browse folders</h2>
-        </div>
-        <div class="collection-tools">
-          <label class="visually-hidden" for="collection-search">Find a collection</label>
-          <input id="collection-search" type="search" placeholder="Find a collection" autocomplete="off">
-          <button type="button" id="expand-collections">Expand all</button>
-          <label class="include-subcollections"><input id="include-subcollections" type="checkbox" checked> Include subcollections</label>
-        </div>
-        <div id="collection-tree"></div>
-      </section>
-
-      <section class="results" aria-labelledby="results-heading">
-        <div class="results-controls">
-          <h2 id="results-heading">Papers</h2>
-          <p id="folder-path" class="folder-path" hidden></p>
-          <search>
-            <label for="paper-search" class="visually-hidden">Search papers</label>
-            <input id="paper-search" type="search" placeholder="Search title, author, journal or DOI" autocomplete="off">
-          </search>
-          <div class="filters">
-            <label>Year <select id="year"><option value="">All years</option></select></label>
-            <label>Type <select id="type"><option value="">All types</option></select></label>
-            <label>Sort <select id="sort">
-              <option value="year">Newest published</option>
-              <option value="added" hidden>Recently added</option>
-              <option value="title">Title A–Z</option>
-            </select></label>
+    <div class="page-width library-content">
+      <section class="folder-editor" id="folder-editor" aria-labelledby="folder-editor-heading" hidden>
+        <div class="folder-editor__header">
+          <div>
+            <h2 id="folder-editor-heading" tabindex="-1">Folder draft</h2>
+            <p>Edit a preview in this browser and download the plan for Zotero.</p>
           </div>
-          <p id="paper-count" role="status"></p>
+          <div class="folder-editor__actions">
+            <button type="button" id="new-folder">New folder</button>
+            <button type="button" id="download-plan" disabled>Download plan</button>
+            <button type="button" id="import-plan">Open plan</button>
+            <button type="button" id="reset-draft" disabled>Reset draft</button>
+            <button type="button" id="close-folder-editor">Close editor</button>
+          </div>
         </div>
-        <ul id="paper-list" class="paper-list" aria-label="Matching papers"></ul>
-        <button type="button" id="show-more" hidden>Show more papers</button>
-        <noscript><p class="notice">Enable JavaScript to search the library, or <a href="catalog.json">download the bibliography</a>.</p></noscript>
+        <p id="folder-draft-status" role="status"></p>
+        <p id="folder-editor-hint">Select a collection below to rename or move it.</p>
+        <form id="folder-form" hidden>
+          <h3 id="folder-form-heading">Edit selected folder</h3>
+          <div class="folder-form__fields">
+            <label>Folder name <input name="name" required></label>
+            <label>Find a parent <input id="parent-filter" type="search" autocomplete="off"></label>
+            <label>Parent folder <select name="parent"></select></label>
+            <button type="submit">Save draft change</button>
+            <button type="button" id="cancel-new-folder" hidden>Cancel</button>
+          </div>
+        </form>
+        <details id="folder-changes" hidden>
+          <summary id="folder-change-count"></summary>
+          <ul id="folder-change-list"></ul>
+        </details>
       </section>
 
-      <section class="paper-details" id="paper-details" aria-label="Paper details" tabindex="-1"></section>
-    </div>
-  </main>
+      <div class="workspace">
+        <aside class="collections" id="collections" aria-labelledby="collection-heading">
+          <div class="collection-heading">
+            <h2 id="collection-heading">Collections</h2>
+            <span id="collection-count" class="count"></span>
+            <button type="button" id="toggle-collections" aria-controls="collection-browser" aria-expanded="false">
+              <span>Browse collections</span>
+            </button>
+          </div>
+          <div id="collection-browser">
+            <label class="visually-hidden" for="collection-search">Find a collection</label>
+            <input id="collection-search" type="search" placeholder="Find a collection" autocomplete="off">
+            <div id="collection-roots"></div>
+            <div class="collection-tools">
+              <label class="include-subcollections"><input id="include-subcollections" type="checkbox" checked> Include subcollections</label>
+              <button type="button" id="expand-collections">Expand all</button>
+            </div>
+            <div id="collection-tree"></div>
+          </div>
+        </aside>
 
+        <section class="results" aria-labelledby="results-heading" aria-busy="true">
+          <div class="results-controls">
+            <div class="results-heading">
+              <p id="folder-path" class="folder-path" hidden></p>
+              <h2 id="results-heading" tabindex="-1">All papers</h2>
+              <p id="paper-count" role="status"></p>
+            </div>
+            <div class="filters" aria-label="Filter and sort papers">
+              <label><span class="visually-hidden">Publication year</span><select id="year" disabled><option value="">All years</option></select></label>
+              <label><span class="visually-hidden">Publication type</span><select id="type" disabled><option value="">All types</option></select></label>
+              <label><span class="visually-hidden">Sort papers</span><select id="sort" disabled>
+                <option value="year">Newest first</option>
+                <option value="added" hidden>Recently added</option>
+                <option value="title">Title A–Z</option>
+              </select></label>
+            </div>
+          </div>
+          <div id="active-filters" class="active-filters" hidden></div>
+          <ul id="paper-list" class="paper-list" aria-label="Matching papers"></ul>
+          <div id="paper-notice" class="paper-notice" hidden>
+            <h3 id="notice-title"></h3>
+            <p id="notice-message"></p>
+            <div id="notice-actions"></div>
+          </div>
+          <button type="button" id="show-more" hidden>Show more papers</button>
+          <noscript><p class="paper-notice">Enable JavaScript to search the library, or <a href="catalog.json">download the bibliography</a>.</p></noscript>
+        </section>
+      </div>
+    </div>
+
+    <dialog class="paper-details" id="paper-details" aria-labelledby="detail-title">
+      <div class="detail-toolbar">
+        <form method="dialog">
+          <button type="submit" class="icon-button" aria-label="Close paper details" autofocus>×</button>
+        </form>
+      </div>
+      <div id="detail-content" class="detail-content"></div>
+    </dialog>
+  </main>
 </body>
 </html>

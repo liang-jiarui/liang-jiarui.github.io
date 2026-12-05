@@ -27,69 +27,56 @@
 <p><img src="figures/preview_prior_emissions.png" alt="HEMCO 甲烷先验排放" loading="lazy" /></p>
 <p><img src="figures/preview_prior_sectoral_emissions.png" alt="HEMCO 分部门甲烷先验排放" loading="lazy" /></p>
 <h2>2018 年 5 月 EDF 月反演</h2>
-<p>案例 <code>@imi_permian/imi/imi-1.0.0-beta.2/permian_201805_edf</code>。论文给出 235 个盆地格点和 8 个缓冲单元。观测窗口为 2018 年 5 月 1 日至 6 月 1 日，结束日不计入。EMH 已核对论文归档版本，并取得 Zhang 等人发布的 EDF 人为排放网格。2018 年 5 月 1 日的公开 TROPOMI 目录同时列出多个处理版本。仍需锁定论文实际使用的轨道版本、合并先验和原始参考端点。 <a href="https://doi.org/10.5281/zenodo.6578547">IMI 归档</a> · <a href="https://doi.org/10.7910/DVN/NWQGHU">EDF 清单</a></p>
-<h3>状态向量核对</h3>
-<p>发布包自带 notebook 的保存输出为 208 个元素。用发布的 shapefile 和 GEOS-FP 地表资料重建后，得到 <strong>200 个盆地格点和 8 个缓冲单元</strong>。200 格均位于论文盆地范围内，论文图另含 35 格。从论文图 1 数字化可恢复 <strong>235 个可见盆地格点及 8 个缓冲分类</strong>。图件能校验盆地范围和可见分组，沿海格点的缺值规则及作者原始单元顺序仍待核实。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#Ch1.F1">论文图 1</a></p>
-<p><img src="figures/state-vector-comparison.png" alt="左侧是论文图 1 数字化的盆地格点，右侧是释放版 notebook 的重建结果" loading="lazy" /></p>
-<p><a href="tables/state-vector-check.json">可下载的网格数值核对</a>。以下是全反演的论文参照。</p>
+<p>案例 <code>@imi_permian/imi/imi-1.0.0-beta.2/permian_201805_edf</code>。本节记录已经完成的输入对照。整月反演与正式 benchmark 验收仍待完成。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#section4">论文第 4 节</a> · <a href="https://doi.org/10.5281/zenodo.6578547">IMI 1.0 源码归档</a></p>
+<h3>状态向量左右对照</h3>
+<p>左栏为 Varon 等人图 1 的数字化结果，右栏为 EMH 用发布版 shapefile、notebook 方法与 GEOS-FP 地表资料重建的结果。每对图使用相同的 0.25° × 0.3125° 网格、经纬度范围、比例和色标。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#Ch1.F1">论文图 1</a></p>
 <table>
 <thead>
 <tr>
-<th>指标</th>
-<th style="text-align:right">论文参照</th>
-<th>EMH</th>
+<th>左列 · 论文参照</th>
+<th>右列 · EMH 重建</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>先验盆地总排放（Tg CH₄/年）</td>
-<td style="text-align:right">2.7</td>
-<td>待运行</td>
+<td><img src="figures/state-vector-roi-paper.png" alt="论文掩码，235 个盆地格点" loading="lazy" /></td>
+<td><img src="figures/state-vector-roi-emh.png" alt="EMH 重建掩码，200 个盆地格点" loading="lazy" /></td>
 </tr>
 <tr>
-<td>后验盆地总排放（Tg CH₄/年）</td>
-<td style="text-align:right">3.9</td>
-<td>待运行</td>
+<td><strong>盆地掩码</strong> · 235 格。</td>
+<td><strong>盆地掩码</strong> · 200 格均与论文重叠。论文独有 35 格，交并比为 <strong>85.11%</strong>。</td>
 </tr>
 <tr>
-<td>后验 DOFS</td>
-<td style="text-align:right">10.8</td>
-<td>待运行</td>
+<td><img src="figures/state-vector-buffers-paper.png" alt="论文的 8 个缓冲分区" loading="lazy" /></td>
+<td><img src="figures/state-vector-buffers-emh.png" alt="EMH 重建的 8 个缓冲分区，已匹配编号" loading="lazy" /></td>
 </tr>
 <tr>
-<td>排放缩放系数范围</td>
-<td style="text-align:right">0.68–2.55</td>
-<td>待运行</td>
-</tr>
-<tr>
-<td>先验与后验 XCH₄ 偏差（ppb）</td>
-<td style="text-align:right">−9.6、−2.1</td>
-<td>待运行</td>
-</tr>
-<tr>
-<td>先验与后验 XCH₄ RMSE（ppb）</td>
-<td style="text-align:right">14.1、11.2</td>
-<td>待运行</td>
+<td><strong>缓冲分区</strong> · 数字化的 8 个分区。</td>
+<td><strong>缓冲分区</strong> · 以共同缓冲格点的最大重叠匹配 8 个标签。2,522 格中 <strong>2,341</strong> 格同组，一致率为 <strong>92.82%</strong>。</td>
 </tr>
 </tbody>
 </table>
+<p>缓冲一致率只计入两边均为缓冲区的格点。原始沿海缺值掩码和单元编号待核实。 <a href="figures/state-vector-roi-paired.png">盆地掩码合图</a> · <a href="figures/state-vector-buffers-paired.png">缓冲分区合图</a> · <a href="tables/state-vector-check.json">格点核查数据</a></p>
+<h3>EDF 与观测输入核查</h3>
 <table>
 <thead>
 <tr>
-<th>论文参照</th>
-<th>EMH</th>
+<th>左列 · 论文参照</th>
+<th>右列 · EMH 证据</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><img src="figures/varon-figure6.png" alt="Varon 等人图 6，先验、后验、缩放系数和平均核对角线" loading="lazy" /></td>
-<td>待生成同网格、同单位、同色标的 EMH 图件</td>
+<td>图 6a 的 HEMCO 合并先验为 <strong>2.7 Tg CH₄/年</strong>。</td>
+<td>对 EDF <code>EI_ME</code> v1.1 用文件面积和 365 日年长积分，235 格内人为源为 <strong>2.793 Tg CH₄/年</strong>，其中油气为 <strong>2.579 Tg CH₄/年</strong>。两个值的口径是 EDF 分量，完整合并先验待确认。 <a href="https://doi.org/10.7910/DVN/NWQGHU">EDF 数据</a></td>
 </tr>
 <tr>
-<td><img src="figures/varon-figure7.png" alt="Varon 等人图 7，先验和后验 XCH₄" loading="lazy" /></td>
-<td>待生成同轨道采样、同单位、同色标的 EMH 图件</td>
+<td>图 5a 报告盆地内 <strong>19,978 条有效观测</strong>。</td>
+<td>AWS 目录按处理日期筛出 <strong>429 条历史 RPRO 候选</strong>，用 Blended 足迹预筛后有 <strong>50 条</strong>可能覆盖反演域。论文 QA 和有效像元数仍待重算。 <a href="tables/may-rpro-audit.json">历史轨道清单</a> · <a href="tables/regional-orbit-screen.json">区域预筛记录</a></td>
 </tr>
 </tbody>
 </table>
-<p>左栏来自 Varon et al. (2022) 图 6–7，CC BY 4.0。独立核查按文中显示精度比较盆地总排放、DOFS、偏差和 RMSE，按两位小数核对缩放系数范围。空间图件另需锁定域、掩码、单位和色标。核查通过后补充数值证据 JSON 和签核记录。 <a href="https://gmd.copernicus.org/articles/15/5787/2022/#section4">原图与数值</a></p>
+<p>GCClassic 13.3.3 已编译。共享盘覆盖预热至终点的 372 份 GEOS-FP 文件，v1 边界档案覆盖全部 62 日。 <a href="tables/met-coverage.json">气象文件核对</a> · <a href="tables/boundary-v1-catalog.json">边界文件清单</a></p>
+<h3>整月结果的论文目标</h3>
+<p>论文的后验排放为 <strong>3.9 Tg CH₄/年</strong>，DOFS 为 <strong>10.8</strong>，XCH₄ RMSE 从 <strong>14.1</strong> 降到 <strong>11.2 ppb</strong>。取得整月 EMH 结果后，这些指标和图件可逐项加入左右栏。 <a href="figures/varon-figure6.png">论文图 6</a> · <a href="figures/varon-figure7.png">论文图 7</a> · <a href="https://gmd.copernicus.org/articles/15/5787/2022/#section4">论文结果</a></p>
 </article></main></body></html>

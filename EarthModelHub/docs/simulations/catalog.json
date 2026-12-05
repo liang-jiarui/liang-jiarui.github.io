@@ -80109,5 +80109,125 @@
     "commands": {
       "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch"
     }
+  },
+  {
+    "id": "@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/piControl",
+    "task": "cmip6_deck_coupled_ne4",
+    "name": "c6_coupled_ne4_picontrol_10y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4",
+    "task_about": "",
+    "title": "CMIP6 DECK · piControl · E3SM 全耦合 ne4 · 10 年先导",
+    "description": "固定 1850 年强迫与 284.317 ppm CO₂，量化配对试验的控制漂移。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_oQU480",
+    "group": "DECK 十年先导",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0002-01-01",
+      "end": "0012-01-01",
+      "frequency": "monthly",
+      "scope": "从已归档的一年冷启动重启出发的 DECK 先导试验",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T01:57:58Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/piControl"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/c6_coupled_ne4_picontrol_10y"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+    "task": "cmip6_deck_coupled_ne4",
+    "name": "c6_coupled_ne4_abrupt_4xco2_10y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4",
+    "task_about": "",
+    "title": "CMIP6 DECK · abrupt-4xCO2 · E3SM 全耦合 ne4 · 10 年先导",
+    "description": "分支起点将 CO₂ 提至 1137.268 ppm 并保持，其余条件与同网格控制一致。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_oQU480",
+    "group": "DECK 十年先导",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0002-01-01",
+      "end": "0012-01-01",
+      "frequency": "monthly",
+      "scope": "从已归档的一年冷启动重启出发的 DECK 先导试验",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T01:54:55Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/e3sm-coupled-ne4/cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2"
+      ]
+    }
+  },
+  {
+    "id": "@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+    "task": "cmip6_deck_coupled_ne4",
+    "name": "c6_coupled_ne4_1pctco2_10y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "CMIP6 DECK · E3SM 全耦合 ne4",
+    "task_about": "",
+    "title": "CMIP6 DECK · 1pctCO2 · E3SM 全耦合 ne4 · 10 年先导",
+    "description": "从 284.317 ppm 起将规定 CO₂ 每年增加 1%，其余条件与同网格控制一致。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_oQU480",
+    "group": "DECK 十年先导",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0002-01-01",
+      "end": "0012-01-01",
+      "frequency": "monthly",
+      "scope": "从已归档的一年冷启动重启出发的 DECK 先导试验",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T01:54:55Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/1pctCO2"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/cmip6/deck/e3sm-coupled-ne4/cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/1pctCO2"
+      ]
+    }
   }
 ]

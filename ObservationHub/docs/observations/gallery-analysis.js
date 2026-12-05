@@ -454,6 +454,44 @@
     });
   }
 
+  function stationHistogram({unit, histogram_traces: traces, histogram_title: title, histogram_note: note}) {
+    const bins = traces[0].bins;
+    const domain = [bins[0].min, bins[bins.length - 1].max];
+    const percent = (bin, trace) => bin.count / trace.count * 100;
+    const shares = traces.flatMap(trace => trace.bins.map(bin => percent(bin, trace)));
+    return chart({title, note, wide: true,
+      headers: ["Station", `Lower edge (${unit})`, `Upper edge (${unit})`, "Count", "Share (%)"],
+      rows: traces.flatMap(trace => trace.bins.map(bin => [
+        trace.label, format(bin.min), format(bin.max), bin.count, format(percent(bin, trace)),
+      ])),
+      draw(ctx, width, height) {
+        const yt = ticks([0, Math.max(...shares)], 4, {extend: true});
+        const frame = drawAxes(ctx, width, height, {
+          xValues: ticks(domain, Math.max(3, Math.floor(width / 75))), yValues: yt,
+          xDomain: domain, yDomain: [0, yt[yt.length - 1]], yLabel: "Share (%)",
+          xText: value => tickNumber.format(value),
+        });
+        const colors = [accent, referenceAccent];
+        const marks = bins.map(({min, max}, i) => {
+          const start = frame.x(min);
+          const end = frame.x(max);
+          const slot = (end - start - 2) / traces.length;
+          const text = [`${format(min)}–${format(max, unit)}`];
+          for (const [index, trace] of traces.entries()) {
+            const bin = trace.bins[i];
+            const share = percent(bin, trace);
+            const top = frame.y(share);
+            ctx.fillStyle = colors[index];
+            ctx.fillRect(start + 1 + slot * index, top, Math.max(1, slot - 1), frame.bottom - top);
+            text.push(`${trace.label} · ${bin.count} / ${trace.count} · ${format(share)}%`);
+          }
+          return {x: (start + end) / 2, span: Math.max(2, (end - start) / 2), text};
+        });
+        return {frame, marks};
+      },
+    });
+  }
+
   function barChart({title, headers, rows, ranges, xAxis, xLabel, yLabel, text, note, integer = true}) {
     return chart({title, headers, rows, note,
       draw(ctx, width, height) {
@@ -614,6 +652,7 @@
       const bins = (variable.distribution?.bins || []).filter(row => Number.isFinite(row.count) &&
         Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
       if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
+      if (variable.histogram_traces?.length) charts.push(stationHistogram(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
       const hasTrend = series.length > 1 && series.some(row => Number.isFinite(row.value)) &&
         (variable.show_series || !raw.length || series.some(row => row.count > 1));

@@ -15,6 +15,7 @@
   const compareToggle = byId("compare-toggle");
   const compareInfo = byId("compare-info");
   const seasonalToggle = byId("seasonal-toggle");
+  const distributionToggle = byId("distribution-toggle");
   const exportCsv = byId("export-csv");
   const number = new Intl.NumberFormat("en");
   const isMapped = site => Number.isFinite(site.lat) && Number.isFinite(site.lon);
@@ -31,7 +32,8 @@
   let referenceRevision = 0;
   let visibleTraces = [];
   let seasonalTraces = [];
-  let seasonalMode = params.get("chart") === "seasonal";
+  let histogramTraces = [];
+  let chartMode = ["seasonal", "distribution"].includes(params.get("chart")) ? params.get("chart") : "";
   let activeFrame;
 
   function node(tag, label, className) {
@@ -100,10 +102,18 @@
     map.fitBounds(bounds, {padding: [16, 16], animate});
   }
 
-  fit(world, false);
+  const camera = params.get("view")?.split(",");
+  const [lat, lon, zoom] = camera?.map(Number) || [];
+  const linkedView = camera?.length === 3 && camera.every(part => part.trim()) &&
+    [lat, lon, zoom].every(Number.isFinite) && Math.abs(lat) <= 120 && Math.abs(lon) <= 215 &&
+    zoom >= map.getMinZoom() && zoom <= map.getMaxZoom();
+  if (linkedView) map.setView([lat, lon], zoom, {animate: false});
+  else fit(world, false);
   byId("world-view").addEventListener("click", () => fit(world, motion));
   byId("china-view").addEventListener("click", () => fit(china, motion));
   byId("layer-source").textContent = layerSource;
+  const linkedLayers = params.has("layers") ? new Set(params.get("layers").split(",")) : undefined;
+  const layerOptions = new Map();
 
   const layerErrors = new Set();
   layers.forEach((layer, index) => {
@@ -113,7 +123,8 @@
     const label = node("label");
     const control = node("input");
     control.type = "checkbox";
-    control.checked = layer.visible;
+    control.checked = linkedLayers ? linkedLayers.has(layer.id) : layer.visible;
+    layerOptions.set(layer.id, control);
     label.append(control, document.createTextNode(layer.label));
     byId("layer-options").append(label);
 
@@ -256,7 +267,9 @@
       const marker = L.marker([station.lat, station.lon], {icon: markerIcon, title: label, stationCode: code});
       marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
       marker.on("add", () => markSelected(network, code));
-      marker.on("click", () => selectStation(network, code));
+      marker.on("click", event => {
+        if (!mapTools.measurePoint(event.latlng)) selectStation(network, code);
+      });
       network.markers.set(code, marker);
     }
     if (network.url) network.group.addLayers([...network.markers.values()]);
@@ -269,6 +282,7 @@
     network.button.setAttribute("aria-pressed", String(visible));
     if (!visible) {
       network.group?.remove();
+      map.fire("observationnetworkchange");
       return;
     }
     try {
@@ -284,6 +298,8 @@
       network.visible = false;
       network.button.setAttribute("aria-pressed", "false");
       networkStatus.textContent = `Could not load ${network.label}. Select it to retry.`;
+    } finally {
+      map.fire("observationnetworkchange");
     }
   }
 
@@ -367,6 +383,7 @@
       }
       syncChartMonth();
       saveSelection();
+      mapTools.refresh();
     },
   });
   map.on("dragstart zoomstart", replay.pause);
@@ -517,16 +534,18 @@
     return {network: registry.get(id), code};
   }
 
-  function saveSelection() {
-    if (location.protocol === "file:" || !selectedStation) return;
+  function selectionUrl() {
     const url = new URL(location.href);
-    url.searchParams.set("station", stationKey(selectedStation));
+    if (selectedStation) url.searchParams.set("station", stationKey(selectedStation));
     if (selectedVariable) url.searchParams.set("variable", selectedVariable);
     else url.searchParams.delete("variable");
     if (reference) url.searchParams.set("compare", stationKey(reference));
     else url.searchParams.delete("compare");
-    if (seasonalMode) url.searchParams.set("chart", "seasonal");
+    if (chartMode) url.searchParams.set("chart", chartMode);
     else url.searchParams.delete("chart");
+    if (periodSelect.value) url.searchParams.set("period", periodSelect.value);
+    else url.searchParams.delete("period");
+    if (url.searchParams.has("record") && matchingRows.length) url.searchParams.set("record", recordSelect.value);
     if (activeFrame) {
       url.searchParams.set("metric", activeFrame.metric.id);
       url.searchParams.set("month", activeFrame.month);
@@ -537,7 +556,22 @@
       url.searchParams.delete("month");
       url.searchParams.delete("baseline");
     }
-    history.replaceState(null, "", url);
+    return url;
+  }
+
+  function saveSelection() {
+    if (location.protocol !== "file:" && selectedStation) history.replaceState(null, "", selectionUrl());
+  }
+
+  function getViewLink() {
+    const url = selectionUrl();
+    const {lat, lng} = map.getCenter();
+    url.searchParams.set("view", [lat.toFixed(5), lng.toFixed(5), map.getZoom().toFixed(4)].join(","));
+    url.searchParams.set("networks", [...registry.values()].filter(network => network.visible).map(network => network.id).join(","));
+    url.searchParams.set("layers", [...layerOptions].filter(([, input]) => input.checked).map(([id]) => id).join(","));
+    if (matchingRows.length) url.searchParams.set("record", recordSelect.value);
+    else url.searchParams.delete("record");
+    return url.href;
   }
 
   async function stationRecord(network, code, index = network.data) {
@@ -605,13 +639,25 @@
     const filename = `obshub-${stationKey(selectedStation)}-${selectedVariable}`;
     const stationHeaders = ["station_id", "station_name", "network", "variable"];
     const sourceHeaders = ["source_url", "credit", "citations"];
-    if (seasonalMode) {
+    if (chartMode === "seasonal") {
       const rows = seasonalTraces.flatMap(({station, row, bins, citations}) => bins.map((bin, index) =>
         [...stationColumns(station, row), bin.month, bin.value, bin.low, bin.high, bin.count, bin.start, bin.end,
          row.unit, row.method, row.source, row.file, index === 0 ? citations.join(" | ") : ""]));
       downloadCsv(`${filename}-seasonal.csv`, [
         ...stationHeaders, "month", "mean", "min", "max", "sample_count", "first_month", "last_month",
         "unit", "method", ...sourceHeaders,
+      ], rows);
+      return;
+    }
+    if (chartMode === "distribution") {
+      const rows = histogramTraces.flatMap(({station, row, points, bins, citations}) =>
+        bins.map(({min, max, count}, index) => [
+          ...stationColumns(station, row), min, max, count, points.length, row.unit, row.frequency,
+          row.method, row.source, row.file, index === 0 ? citations.join(" | ") : "",
+        ]));
+      downloadCsv(`${filename}-distribution.csv`, [
+        ...stationHeaders, "lower_edge", "upper_edge", "count", "sample_count", "unit",
+        "frequency", "method", ...sourceHeaders,
       ], rows);
       return;
     }
@@ -677,20 +723,55 @@
     });
   }
 
+  function renderDistribution(row, variable) {
+    const values = visibleTraces.flatMap(trace => trace.points.map(point => point.value));
+    const minimum = Math.min(...values);
+    const maximum = Math.max(...values);
+    const count = minimum === maximum ? 1 : Math.min(12, Math.max(4, Math.ceil(Math.sqrt(values.length))));
+    const spread = maximum === minimum ? Math.max(Math.abs(minimum) * 0.04, 0.000001) : maximum - minimum;
+    const left = maximum === minimum ? minimum - spread / 2 : minimum;
+    const edges = Array.from({length: count + 1}, (_, index) => left + spread * index / count);
+    if (maximum !== minimum) edges[count] = maximum;
+    histogramTraces = visibleTraces.map(({points, ...trace}) => {
+      const bins = edges.slice(1).map((max, i) => ({min: edges[i], max, count: 0}));
+      const sorted = points.map(point => point.value).sort((a, b) => a - b);
+      for (const value of sorted) {
+        const slot = bins.findIndex(bin => value < bin.max);
+        bins[slot < 0 ? count - 1 : slot].count += 1;
+      }
+      const middle = Math.floor(sorted.length / 2);
+      const median = (sorted[middle] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2;
+      return {...trace, points, bins, median};
+    });
+    const summary = histogramTraces.map(({station, points, median}) =>
+      `${station.code} · ${number.format(points.length)} values · median ${replay.format(median)} ${row.unit}`).join(" / ");
+    const sampled = histogramTraces.some(({row}) => row.values > row.points.length);
+    exportCsv.title = "Download the displayed distribution as CSV";
+    window.renderObservationCharts(chart, {
+      unit: row.unit,
+      histogram_title: `${variableLabel(variable)} distribution`,
+      histogram_traces: histogramTraces.map(trace => ({label: trace.station.code, count: trace.points.length, bins: trace.bins})),
+      histogram_note: `${sampled ? "Sampled records · " : ""}${summary}`,
+    });
+  }
+
   function renderChart() {
     window.renderObservationCharts(chart, null);
     visibleTraces = [];
     seasonalTraces = [];
+    histogramTraces = [];
     exportCsv.hidden = true;
     const row = matchingRows[Number(recordSelect.value)];
     if (!row) return;
     seasonalToggle.hidden = !canSeasonal(row);
-    if (seasonalToggle.hidden && seasonalMode) {
-      seasonalMode = false;
+    if (seasonalToggle.hidden && chartMode === "seasonal") {
+      chartMode = "";
       saveSelection();
     }
+    const seasonalMode = chartMode === "seasonal";
     seasonalToggle.textContent = seasonalMode ? "Time series" : "Seasonal";
     seasonalToggle.setAttribute("aria-pressed", String(seasonalMode));
+    distributionToggle.hidden = true;
     compareToggle.hidden = false;
     const {network, code} = selectedStation;
     const variable = network.data.variables[selectedVariable];
@@ -709,7 +790,7 @@
     const pointsFor = record => record.points.map(([stamp, value]) => ({
       date: typeof stamp === "number" ? new Date(stamp * 1000).toISOString() : stamp,
       value,
-    })).filter(point => !years || (Date.parse(point.date) > cutoff && point.date.slice(0, 10) <= end));
+    })).filter(point => Number.isFinite(point.value) && (!years || (Date.parse(point.date) > cutoff && point.date.slice(0, 10) <= end)));
     const points = pointsFor(row);
     const other = matchingReference(row);
     const refPoints = other ? pointsFor(other) : [];
@@ -724,9 +805,17 @@
       visibleTraces.push({station: reference, row: other, points: refPoints, citations: reference.citations});
     }
     exportCsv.hidden = false;
+    distributionToggle.hidden = false;
+    distributionToggle.textContent = chartMode === "distribution" ? "Time series" : "Distribution";
+    distributionToggle.setAttribute("aria-pressed", String(chartMode === "distribution"));
     status.textContent = "";
     if (seasonalMode) {
       renderSeasonal(row, variable);
+      syncChartMonth();
+      return;
+    }
+    if (chartMode === "distribution") {
+      renderDistribution(row, variable);
       syncChartMonth();
       return;
     }
@@ -762,7 +851,7 @@
     syncChartMonth();
   }
 
-  function selectVariable(key) {
+  function selectVariable(key, linkedRecord) {
     selectedVariable = key;
     const radio = variableOptions.querySelector(`input[value="${CSS.escape(key)}"]`);
     radio.checked = true;
@@ -772,12 +861,12 @@
     )));
     const monthly = matchingRows.findIndex(row => row.frequency === "Monthly" && row.points.length);
     const populated = matchingRows.findIndex(row => row.points.length);
-    recordSelect.selectedIndex = Math.max(0, monthly >= 0 ? monthly : populated);
+    recordSelect.selectedIndex = matchingRows[linkedRecord] ? linkedRecord : Math.max(0, monthly >= 0 ? monthly : populated);
     saveSelection();
     renderChart();
   }
 
-  async function selectStation(network, code) {
+  async function selectStation(network, code, initial = false) {
     toggleChart(true);
     if (selectedStation?.code === code && selectedStation.network === network && stationRows.length) return;
     const previous = selectedStation;
@@ -787,10 +876,12 @@
     matchingRows = [];
     visibleTraces = [];
     seasonalTraces = [];
+    histogramTraces = [];
     const site = network.data.stations[code];
     const {variables} = network.data;
     if (previous) markSelected(previous.network, previous.code);
     markSelected(network, code);
+    mapTools.refresh();
     saveSelection();
     const name = site.name === code ? code : `${code} · ${site.name}`;
     byId("series-title").textContent = name;
@@ -804,7 +895,7 @@
     byId("record-details").open = false;
     byId("data-credit").hidden = true;
     byId("data-credit").open = false;
-    compareToggle.hidden = compareInfo.hidden = exportCsv.hidden = seasonalToggle.hidden = true;
+    compareToggle.hidden = compareInfo.hidden = exportCsv.hidden = seasonalToggle.hidden = distributionToggle.hidden = true;
     byId("current-month-value").hidden = true;
     status.textContent = "Loading station records…";
     source.hidden = true;
@@ -841,7 +932,10 @@
       byId("variable-picker").hidden = false;
       byId("record-details").hidden = false;
       stationRows = rows;
-      selectVariable(key);
+      const linkedRecord = params.get("record");
+      const restoreRecord = initial && code === linkedStation(params.get("station") || "").code &&
+        key === params.get("variable") && /^\d+$/.test(linkedRecord || "");
+      selectVariable(key, restoreRecord ? Number(linkedRecord) : undefined);
       const chip = variableOptions.querySelector(":checked").getBoundingClientRect();
       const options = variableOptions.getBoundingClientRect();
       variableOptions.scrollTop += Math.max(0, chip.bottom - options.bottom);
@@ -855,20 +949,30 @@
 
   variableOptions.addEventListener("change", event => selectVariable(event.target.value));
   toggleSeries.addEventListener("click", () => toggleChart(seriesBody.hidden));
-  recordSelect.addEventListener("change", renderChart);
-  periodSelect.addEventListener("change", renderChart);
-  exportCsv.addEventListener("click", exportTraces);
-  seasonalToggle.addEventListener("click", () => {
-    seasonalMode = !seasonalMode;
+  recordSelect.addEventListener("change", () => {
     renderChart();
     saveSelection();
   });
+  if (["1", "5", "10"].includes(params.get("period"))) periodSelect.value = params.get("period");
+  periodSelect.addEventListener("change", () => {
+    renderChart();
+    saveSelection();
+  });
+  exportCsv.addEventListener("click", exportTraces);
+  for (const [button, mode] of [[seasonalToggle, "seasonal"], [distributionToggle, "distribution"]]) {
+    button.addEventListener("click", () => {
+      chartMode = chartMode === mode ? "" : mode;
+      renderChart();
+      saveSelection();
+    });
+  }
 
   function setReference(next) {
     const previous = reference;
     reference = next;
     if (previous) markSelected(previous.network, previous.code);
     if (reference) markSelected(reference.network, reference.code);
+    mapTools.refresh();
     saveSelection();
     if (matchingRows.length) renderChart();
   }
@@ -888,28 +992,54 @@
       const index = await loadIndex(network);
       if (!Object.hasOwn(index.stations, code)) return;
       const record = await stationRecord(network, code, index);
-      if (referenceRevision === revision) setReference({network, code, rows: record.series, citations: record.citations});
+      if (referenceRevision === revision) {
+        setReference({network, code, rows: record.series, citations: record.citations, site: index.stations[code]});
+      }
     } catch (error) {
       if (referenceRevision === revision) saveSelection();
     }
   }
 
+  const mapTools = window.createObservationMapTools({
+    map, registry, finder, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
+    downloadCsv, stationKey, frameObservation,
+    getSelections() {
+      const selections = sameStation(selectedStation, reference) ? [selectedStation] : [selectedStation, reference];
+      return selections.filter(Boolean).flatMap(selection => {
+        const site = selection.network.data?.stations[selection.code] || selection.site;
+        return site && isMapped(site) ? [{...selection, site}] : [];
+      });
+    },
+  });
+
   async function openInitialStation() {
     const {network, code: linkedCode} = linkedStation(params.get("station") || "");
-    let initial = network || registry.get("noaa");
-    const visible = [...registry.values()].filter(network => network.visible || network === initial);
+    const defaultNetwork = registry.get("noaa");
+    let initial = network || defaultNetwork;
+    const linkedNetworks = params.has("networks") ? new Set(params.get("networks").split(",")) : undefined;
+    const visible = [...registry.values()].filter(network =>
+      linkedNetworks ? linkedNetworks.has(network.id) : network.visible || network === initial);
     await Promise.all(visible.map(network => setNetworkVisible(network, true)));
+    if (linkedNetworks) await Promise.all([...registry.values()].filter(network => !visible.includes(network))
+      .map(network => setNetworkVisible(network, false)));
     if (selectedStation) return;
-    if (!initial.visible) initial = registry.get("noaa");
+    if (!initial.visible && !linkedNetworks) initial = defaultNetwork;
+    try {
+      initial.data ||= await loadIndex(initial);
+    } catch (error) {
+      initial = defaultNetwork;
+      initial.data ||= await loadIndex(initial);
+    }
+    if (selectedStation) return;
     const code = [linkedCode, initial.example || "WLG", Object.keys(initial.data.stations)[0]]
       .find(value => Object.hasOwn(initial.data.stations, value));
-    selectStation(initial, code);
-    if (linkedCode === code) focusStation(initial, code);
+    selectStation(initial, code, true);
+    if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
   }
   openInitialStation().then(() => {
     const id = params.get("metric");
     if (monthly.some(metric => metric.id === id)) {
-      replay.open(id, params.get("month"), params.has("station"), params.get("baseline"));
+      replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"));
     }
   });
   restoreReference();

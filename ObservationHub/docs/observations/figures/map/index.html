@@ -8,12 +8,13 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=5fb41fd4eb4b">
+  <link rel="stylesheet" href="map.css?v=523903532895">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=96f7355d4654"></script>
+  <script defer src="../../gallery-analysis.js?v=4155ef2bf35e"></script>
   <script defer src="replay.js?v=1156da052c9a"></script>
-  <script defer src="map.js?v=10c437731bd2"></script>
+  <script defer src="tools.js?v=c15f42308626"></script>
+  <script defer src="map.js?v=e607164e7fcb"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -48,14 +49,65 @@
         <button type="button" id="world-view" title="Reset to world view">World</button>
         <button type="button" id="china-view" title="Focus on China">China</button>
       </div>
-      <details class="layer-picker">
-        <summary>Layers</summary>
-        <div class="layer-menu">
-          <div id="layer-options"></div>
-          <p>Boundaries from <span id="layer-source"></span>.</p>
+      <details id="map-tools" class="map-tools">
+        <summary>Tools</summary>
+        <div class="map-tool-menu">
+          <div class="map-tool-actions">
+            <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
+            <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
+            <button type="button" id="fit-selection" disabled>Fit selected</button>
+            <button type="button" id="fit-networks" disabled>Fit networks</button>
+            <button type="button" id="share-map">Copy view link</button>
+            <button type="button" id="fullscreen-map" hidden>Full screen</button>
+          </div>
+          <div id="share-result" hidden>
+            <output id="share-status" role="status"></output>
+            <input id="share-url" type="url" readonly aria-label="Link to this map view" hidden>
+          </div>
+          <details class="layer-picker">
+            <summary>Layers</summary>
+            <div class="layer-menu">
+              <div id="layer-options"></div>
+              <p>Boundaries from <span id="layer-source"></span>.</p>
+            </div>
+          </details>
         </div>
       </details>
     </div>
+
+    <section id="visible-stations" class="map-flyout" aria-labelledby="visible-title" hidden>
+      <header class="map-flyout-heading">
+        <h2 id="visible-title">Stations in view</h2>
+        <button type="button" id="visible-csv" title="Download coordinates for the stations in view" disabled>CSV</button>
+        <button type="button" id="close-visible" aria-label="Close stations in view">×</button>
+      </header>
+      <p id="visible-status" role="status"></p>
+      <ul id="visible-networks" class="visible-networks" aria-label="Station counts by network"></ul>
+      <div id="visible-list-controls" class="visible-list-controls" hidden>
+        <label>Sort <select id="visible-sort">
+          <option value="near">Nearest to center</option>
+          <option value="high" hidden>Highest value</option>
+          <option value="low" hidden>Lowest value</option>
+        </select></label>
+        <span id="visible-metric"></span>
+      </div>
+      <ul id="visible-list" class="visible-list" aria-label="Visible stations"></ul>
+      <footer id="visible-pages" class="visible-pages" hidden>
+        <button type="button" id="visible-prev">Previous</button>
+        <span id="visible-range"></span>
+        <button type="button" id="visible-next">Next</button>
+      </footer>
+    </section>
+
+    <section id="measure-strip" class="measure-strip" aria-label="Measure map distance" hidden>
+      <p id="measure-status" role="status"></p>
+      <div class="measure-actions">
+        <button type="button" id="measure-pair" hidden>Use selected stations</button>
+        <button type="button" id="measure-center" title="Add a measurement point at the center of the map">Use map center</button>
+        <button type="button" id="measure-clear">Reset</button>
+        <button type="button" id="measure-done">Done</button>
+      </div>
+    </section>
 
     <section class="replay-panel" id="month-replay" aria-label="Monthly observation map" hidden>
       <div class="replay-options">
@@ -104,6 +156,7 @@
           <div id="compare-info" role="status" hidden></div>
           <div class="series-tools">
             <button type="button" id="seasonal-toggle" aria-pressed="false" hidden>Seasonal</button>
+            <button type="button" id="distribution-toggle" aria-pressed="false" hidden>Distribution</button>
             <button type="button" id="compare-toggle" hidden>Compare</button>
             <button type="button" id="export-csv" hidden>CSV</button>
           </div>

@@ -1,0 +1,324 @@
+(() => {
+  "use strict";
+
+  const number = new Intl.NumberFormat("en", {maximumFractionDigits: 1});
+  const radians = Math.PI / 180;
+
+  // Draw the shorter spherical path without connecting the two edges of the map.
+  function greatCircle(start, end) {
+    function vector({lat, lng}) {
+      const longitude = lng * radians;
+      const latitude = lat * radians;
+      return [Math.cos(latitude) * Math.cos(longitude), Math.cos(latitude) * Math.sin(longitude), Math.sin(latitude)];
+    }
+    const a = vector(start);
+    const b = vector(end);
+    const dot = Math.max(-1, Math.min(1, a.reduce((sum, value, i) => sum + value * b[i], 0)));
+    let tangent = b.map((value, i) => value - dot * a[i]);
+    if (Math.hypot(...tangent) < 1e-8) {
+      if (dot > 0) return [[start.wrap(), end.wrap()]];
+      const axis = Math.abs(a[2]) < 0.9 ? 2 : 0;
+      tangent = a.map((value, i) => Number(i === axis) - a[axis] * value);
+    }
+    const length = Math.hypot(...tangent);
+    const angle = Math.acos(dot);
+    const steps = Math.max(1, Math.ceil(angle / (2 * radians)));
+    const segments = [[start.wrap()]];
+    for (let i = 1; i <= steps; i++) {
+      const fraction = angle * i / steps;
+      const [x, y, z] = a.map((value, j) => value * Math.cos(fraction) + tangent[j] / length * Math.sin(fraction));
+      const next = i === steps ? end.wrap() : L.latLng(Math.atan2(z, Math.hypot(x, y)) / radians, Math.atan2(y, x) / radians);
+      const segment = segments[segments.length - 1];
+      const previous = segment[segment.length - 1];
+      if (Math.abs(next.lng - previous.lng) > 180) {
+        const edge = previous.lng > 0 ? 180 : -180;
+        const width = next.lng + 2 * edge - previous.lng;
+        const lat = width ? previous.lat + (next.lat - previous.lat) * (edge - previous.lng) / width : previous.lat;
+        segment.push(L.latLng(lat, edge));
+        segments.push([L.latLng(lat, -edge), next]);
+      } else {
+        segment.push(next);
+      }
+    }
+    return segments;
+  }
+
+  window.createObservationMapTools = ({map, registry, finder, motion, getSelections, getViewLink,
+    getFrame, focusStation, selectStation, downloadCsv, stationKey, frameObservation}) => {
+    const byId = id => document.getElementById(id);
+    function element(tag, label, className) {
+      const node = document.createElement(tag);
+      if (label != null) node.textContent = label;
+      if (className) node.className = className;
+      return node;
+    }
+    const tools = byId("map-tools");
+    const summary = tools.querySelector("summary");
+    const flyout = byId("visible-stations");
+    const showVisible = byId("show-visible");
+    const fitSelection = byId("fit-selection");
+    const fitNetworks = byId("fit-networks");
+    const sort = byId("visible-sort");
+    const list = byId("visible-list");
+    const measure = byId("measure-strip");
+    const measureButton = byId("measure-map");
+    const measurePair = byId("measure-pair");
+    const measureClear = byId("measure-clear");
+    const locationOf = site => L.latLng(site.lat, site.lon);
+    const activeNetworks = () => [...registry.values()].filter(network => network.visible && network.group && map.hasLayer(network.group));
+    const pane = map.createPane("measurement");
+    pane.style.zIndex = "510";
+    pane.style.pointerEvents = "none";
+    const marks = L.layerGroup().addTo(map);
+    const pageSize = 12;
+    let visible = [];
+    let page = 0;
+    let endpoints = [];
+    let doubleClickZoom;
+
+    function fit(points) {
+      if (points.length) map.fitBounds(L.latLngBounds(points), {
+        paddingTopLeft: [28, 90], paddingBottomRight: [28, 44], maxZoom: 5, animate: motion,
+      });
+    }
+
+    fitSelection.addEventListener("click", () => {
+      tools.open = false;
+      const selections = getSelections();
+      const [station] = selections;
+      if (selections.length === 1 && station.network.visible) focusStation(station.network, station.code, true);
+      else fit(selections.map(({site}) => locationOf(site)));
+      map.getContainer().focus({preventScroll: true});
+    });
+    fitNetworks.addEventListener("click", () => {
+      tools.open = false;
+      fit(activeNetworks().flatMap(network => [...network.markers.values()].map(marker => marker.getLatLng())));
+      map.getContainer().focus({preventScroll: true});
+    });
+
+    function renderStationList() {
+      page = Math.max(0, Math.min(page, Math.ceil(visible.length / pageSize) - 1));
+      const first = page * pageSize;
+      const last = Math.min(first + pageSize, visible.length);
+      const selected = getSelections()[0];
+      const frame = getFrame();
+      const focused = list.contains(document.activeElement) ? document.activeElement.dataset.station : undefined;
+      list.replaceChildren(...visible.slice(first, last).map(entry => {
+        const {network, site, code} = entry;
+        const row = element("li");
+        const button = element("button");
+        button.type = "button";
+        button.dataset.station = stationKey(entry);
+        if (selected?.network === network && selected.code === code) button.setAttribute("aria-current", "true");
+        const value = frame?.metric.network === network.id ? frameObservation(frame, code) : "";
+        button.append(element("strong", code === site.name ? code : `${code} · ${site.name}`),
+          element("small", value || [network.label, site.country].filter(Boolean).join(" · ")));
+        button.addEventListener("click", () => {
+          setVisible(false);
+          selectStation(network, code);
+          focusStation(network, code, true);
+          map.getContainer().focus({preventScroll: true});
+        });
+        row.append(button);
+        return row;
+      }));
+      if (focused) list.querySelector(`[data-station="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
+      byId("visible-pages").hidden = visible.length <= pageSize;
+      byId("visible-range").textContent = `${first + 1}–${last} of ${number.format(visible.length)}`;
+      byId("visible-prev").disabled = page === 0;
+      byId("visible-next").disabled = last >= visible.length;
+    }
+
+    function refreshVisible() {
+      const bounds = map.getBounds();
+      const center = map.getCenter();
+      const frame = getFrame();
+      const networks = activeNetworks();
+      const counts = networks.map(network => [network, [...network.markers].filter(([, marker]) => bounds.contains(marker.getLatLng()))]);
+      visible = counts.flatMap(([network, stations]) => stations.map(([code, marker]) => ({
+        network, code, site: network.data.stations[code],
+        distance: map.distance(center, marker.getLatLng()),
+        value: frame?.metric.network === network.id ? frame.values[code] : undefined,
+      })));
+      for (const option of [...sort.options].slice(1)) option.hidden = !frame;
+      const direction = sort.value === "high" ? -1 : 1;
+      visible.sort(!frame || sort.value === "near" ? (a, b) => a.distance - b.distance : (a, b) => {
+        const aReported = Number.isFinite(a.value);
+        const bReported = Number.isFinite(b.value);
+        return Number(bReported) - Number(aReported) ||
+          (aReported ? direction * (a.value - b.value) : 0) || a.distance - b.distance;
+      });
+      const total = visible.length;
+      byId("visible-status").textContent = total ? `${number.format(total)} mapped ${total === 1 ? "station" : "stations"}`
+        : networks.length ? "No mapped stations in this view." : "Turn on a station network.";
+      byId("visible-networks").replaceChildren(...counts.map(([network, stations]) => {
+        const row = element("li");
+        const track = element("span", null, "visible-track");
+        track.setAttribute("aria-hidden", "true");
+        const fill = element("span");
+        fill.style.width = `${total ? stations.length / total * 100 : 0}%`;
+        fill.style.background = network.color;
+        track.append(fill);
+        row.append(element("span", network.label), track, element("span", number.format(stations.length)));
+        return row;
+      }));
+      byId("visible-list-controls").hidden = !total || !frame;
+      byId("visible-metric").textContent = frame ? `${frame.metric.label} · ${frame.baselineMonth ? "change" : "monthly values"}` : "";
+      byId("visible-csv").disabled = !total;
+      renderStationList();
+    }
+
+    function setVisible(open) {
+      flyout.hidden = !open;
+      showVisible.setAttribute("aria-expanded", String(open));
+      if (open) {
+        page = 0;
+        tools.open = false;
+        setMeasure(false);
+        refreshVisible();
+        byId("close-visible").focus({preventScroll: true});
+      }
+    }
+
+    showVisible.addEventListener("click", () => setVisible(flyout.hidden));
+    byId("close-visible").addEventListener("click", () => {
+      setVisible(false);
+      summary.focus({preventScroll: true});
+    });
+    sort.addEventListener("change", () => { page = 0; refreshVisible(); });
+    byId("visible-prev").addEventListener("click", () => { page -= 1; renderStationList(); });
+    byId("visible-next").addEventListener("click", () => { page += 1; renderStationList(); });
+    byId("visible-csv").addEventListener("click", () => {
+      downloadCsv("obshub-stations-in-view.csv", ["station_id", "station_name", "network", "location", "latitude", "longitude"],
+        visible.map(({network, code, site}) => [stationKey({network, code}), site.name, network.label, site.country, site.lat, site.lon]));
+    });
+
+    function renderMeasure() {
+      marks.clearLayers();
+      for (const point of endpoints) {
+        L.circleMarker(point, {pane: "measurement", radius: 5, color: "#fff", weight: 2,
+          fillColor: "#87471e", fillOpacity: 1, interactive: false}).addTo(marks);
+      }
+      const [start, end] = endpoints;
+      let label = start ? "Choose the second point." : "Choose the first point.";
+      if (end) {
+        L.polyline(greatCircle(start, end), {pane: "measurement", color: "#87471e",
+          weight: 3, dashArray: "7 5", interactive: false}).addTo(marks);
+        const meters = map.distance(start, end);
+        label = meters < 1000 ? `${number.format(meters)} m` : `${number.format(meters / 1000)} km`;
+        label += " · Great-circle distance";
+      }
+      byId("measure-status").textContent = label;
+      measureClear.disabled = !endpoints.length;
+    }
+
+    function setMeasure(open) {
+      if (open === !measure.hidden) return;
+      measure.hidden = !open;
+      measureButton.setAttribute("aria-expanded", String(open));
+      map.getContainer().classList.toggle("measuring", open);
+      if (open) {
+        tools.open = false;
+        setVisible(false);
+        doubleClickZoom = map.doubleClickZoom.enabled();
+        map.doubleClickZoom.disable();
+        map.getContainer().focus({preventScroll: true});
+      } else {
+        endpoints = [];
+        if (doubleClickZoom) map.doubleClickZoom.enable();
+      }
+      renderMeasure();
+    }
+
+    function measurePoint(point) {
+      if (measure.hidden) return false;
+      if (Math.abs(point.lat) > 90) {
+        byId("measure-status").textContent = "Choose a point between 90°S and 90°N.";
+        return true;
+      }
+      const location = point.wrap();
+      endpoints = endpoints.length === 2 ? [location] : [...endpoints, location];
+      renderMeasure();
+      return true;
+    }
+
+    measureButton.addEventListener("click", () => setMeasure(measure.hidden));
+    byId("measure-center").addEventListener("click", () => measurePoint(map.getCenter()));
+    measurePair.addEventListener("click", () => {
+      endpoints = getSelections().map(({site}) => locationOf(site));
+      renderMeasure();
+    });
+    measureClear.addEventListener("click", () => { endpoints = []; renderMeasure(); });
+    byId("measure-done").addEventListener("click", () => {
+      setMeasure(false);
+      summary.focus({preventScroll: true});
+    });
+    map.on("click", event => measurePoint(event.latlng));
+
+    byId("share-map").addEventListener("click", async () => {
+      const url = getViewLink();
+      const field = byId("share-url");
+      const status = byId("share-status");
+      byId("share-result").hidden = false;
+      field.hidden = true;
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = "View link copied.";
+      } catch (error) {
+        field.value = url;
+        field.hidden = false;
+        status.textContent = "Select and copy the view link.";
+        field.select();
+      }
+    });
+    const fullscreen = byId("fullscreen-map");
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+        tools.open = false;
+        summary.focus({preventScroll: true});
+      } catch (error) {
+        byId("share-result").hidden = false;
+        byId("share-status").textContent = "Full screen is unavailable in this browser.";
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      fullscreen.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+    });
+
+    tools.addEventListener("toggle", () => {
+      if (tools.open) {
+        finder.open = false;
+        refresh();
+      } else {
+        byId("share-result").hidden = true;
+      }
+    });
+    finder.addEventListener("toggle", () => { if (finder.open) tools.open = false; });
+    document.addEventListener("pointerdown", event => {
+      if (tools.open && !tools.contains(event.target)) tools.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (tools.open) tools.open = false;
+      else if (!measure.hidden) setMeasure(false);
+      else if (!flyout.hidden) setVisible(false);
+      else return;
+      event.preventDefault();
+      summary.focus({preventScroll: true});
+    });
+
+    function refresh() {
+      const selections = getSelections();
+      fitSelection.disabled = !selections.length;
+      fitNetworks.disabled = !activeNetworks().some(network => network.markers.size);
+      measurePair.hidden = selections.length !== 2;
+      if (!flyout.hidden) refreshVisible();
+    }
+    map.on("moveend observationnetworkchange", refresh);
+    return {refresh, measurePoint};
+  };
+})();

@@ -80048,5 +80048,41 @@
         "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
+  },
+  {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch",
+    "task": "e3sm_ocean_smoke",
+    "name": "cmpaso_jra_era5_oqu480_switch",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MPAS-Ocean · 480 km · 1940 年 JRA55-do → ERA5",
+    "description": "参考 IPSL 历史试验的强迫切换，单海洋积分从 1939-12-31 开始，使用本地 1958 年 JRA55-do 样本，1940-01-01 06 UTC 从首个完整 ERA5 预报通量时段切换。两段使用同一网格、径流方案和规定海冰，保存每日重启及三小时大气耦合诊断。",
+    "compset": "CMPASO-JRA1p4",
+    "res": "T62_oQU480",
+    "group": "JRA55-do → ERA5",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1939-12-31",
+      "end": "1940-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T01:24:56Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "E3SM MPAS-Ocean · 240 km 与 480 km 单海洋短测",
+        "path": "reports/library/e3sm-ocean-smoke/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch"
+    }
   }
 ]

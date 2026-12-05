@@ -296,6 +296,7 @@
     const period = (raw && variable.raw_period_label) || variable.period_label || "Period";
     const hasRange = row => Number.isFinite(row.value) && Number.isFinite(row.low) && Number.isFinite(row.high);
     const showRange = rows.some(hasRange);
+    const showCount = !raw && rows.some(row => Number.isFinite(row.count));
     const bandLabel = variable.band_label || "Reported range";
     const legend = showRange ? element("div", null, "chart-legend") : null;
     if (legend) {
@@ -306,17 +307,30 @@
     return chart({title: raw ? variable.raw_title || "Individual values over time" : (variable.series_title || "Time series"), wide: true, legend,
       monthlyCursor: raw && variable.raw_timeline,
       note: raw ? variable.raw_note || (rows.length + " source records shown. Repeated values can overlap.") : variable.series_note,
-      headers: [period, `Value (${unit})`, ...(showRange ? [`${bandLabel} lower`, `${bandLabel} upper`] : []), raw ? "Source label" : countLabel(variable)],
-      rows: rows.map(row => [row.date, raw ? String(row.value) : format(row.value), ...(showRange ? [format(row.low), format(row.high)] : []), raw ? row.label || "—" : format(row.count)]),
+      headers: [period, `Value (${unit})`, ...(showRange ? [`${bandLabel} lower`, `${bandLabel} upper`] : []),
+        ...(raw ? ["Source label"] : showCount ? [countLabel(variable)] : [])],
+      rows: rows.map(row => [row.date, raw ? String(row.value) : format(row.value),
+        ...(showRange ? [format(row.low), format(row.high)] : []),
+        ...(raw ? [row.label || "—"] : showCount ? [format(row.count)] : [])]),
       draw(ctx, width, height, selectedMonth, baselineMonth) {
         const axis = timeAxis(rows, period, width);
         const observed = rows.flatMap(row => hasRange(row) ? [row.value, row.low, row.high] : [row.value]);
+        if (variable.zero_line) observed.push(0);
         const yt = ticks(extent(observed), 5, {extend: true});
         const frame = drawAxes(ctx, width, height, {
           xValues: axis.ticks, yValues: yt, xDomain: axis.extent,
           yDomain: [yt[0], yt[yt.length - 1]], xText: axis.text, yLabel: unit,
         });
         const {x, y} = frame;
+        if (variable.zero_line) {
+          ctx.strokeStyle = "#738d83";
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(frame.left, y(0));
+          ctx.lineTo(frame.right, y(0));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
         if (baselineMonth && baselineMonth !== selectedMonth) {
           drawMonthCursor(ctx, frame, x(Date.parse(`${baselineMonth}-01T00:00:00Z`)), "#a75d2840");
         }
@@ -607,7 +621,7 @@
       if (bins.length) charts.push(distribution(variable, bins));
       if (hasTrend && raw.length) charts.push(timeSeries(variable, series));
       if (hasTrend && !raw.length) charts.unshift(timeSeries(variable, series));
-      const changes = series.length > 1 && !raw.length ? periodBars(variable, series) : null;
+      const changes = series.length > 1 && !raw.length && !variable.series_only ? periodBars(variable, series) : null;
       if (changes) charts.push(changes);
     }
     container.replaceChildren(...charts.map(item => item.figure));

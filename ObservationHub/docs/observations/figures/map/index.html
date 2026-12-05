@@ -13,9 +13,9 @@
   <script defer src="markercluster.js?v=c63de0618342"></script>
   <script defer src="../../gallery-analysis.js?v=2664cffc8497"></script>
   <script defer src="replay.js?v=4bb0124827e3"></script>
-  <script defer src="tools.js?v=561da2fda819"></script>
-  <script defer src="area.js?v=e0b66ae0fa2f"></script>
-  <script defer src="map.js?v=0a49b456bb3a"></script>
+  <script defer src="tools.js?v=b70c828cfd1a"></script>
+  <script defer src="area.js?v=bab9816b8116"></script>
+  <script defer src="map.js?v=2e98de6240c4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -33,8 +33,15 @@
     <div class="map-caption">
       <div class="network-switch" id="network-switch" role="group" aria-label="Station networks"></div>
       <div class="area-badge" id="area-badge" hidden>
-        <button type="button" id="fit-area" title="Zoom to the selected area">Selected area</button>
-        <button type="button" id="clear-area" aria-label="Clear selected area">×</button>
+        <div class="area-chip" id="area-chip-a" data-area="A" hidden>
+          <button type="button" id="fit-area" title="Zoom to Area A" aria-pressed="false">Area A</button>
+          <button type="button" id="clear-area" aria-label="Clear Area A">×</button>
+        </div>
+        <div class="area-chip" id="area-chip-b" data-area="B" hidden>
+          <button type="button" id="fit-area-b" title="Zoom to Area B" aria-pressed="false">Area B</button>
+          <button type="button" id="clear-area-b" aria-label="Clear Area B">×</button>
+        </div>
+        <button type="button" class="area-compare" id="compare-areas" aria-controls="replay-region" hidden>Compare A/B</button>
       </div>
       <p class="sr" id="map-help">Choose station networks, then select a marker to see its time series.</p>
       <p id="network-status" role="status"></p>
@@ -60,8 +67,12 @@
           <div class="map-tool-actions">
             <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
             <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
-            <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Select area</button>
-            <button type="button" id="lock-view">Lock current view</button>
+            <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
+            <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
+            <button type="button" id="lock-view">Lock view as A</button>
+            <button type="button" id="lock-view-b">Lock view as B</button>
+            <button type="button" id="fit-areas" hidden>Fit both areas</button>
+            <button type="button" id="swap-areas" hidden>Swap A/B</button>
             <button type="button" id="fit-selection" disabled>Fit selected</button>
             <button type="button" id="fit-networks" disabled>Fit networks</button>
             <button type="button" id="share-map">Copy view link</button>
@@ -153,13 +164,19 @@
       <details class="replay-region" id="replay-region">
         <summary id="region-summary">In view</summary>
         <div class="replay-region-body">
-          <p id="region-stats"></p>
+          <div id="region-stats"></div>
           <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
             <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
             <button type="button" data-region="trend" aria-pressed="false">Year trend</button>
             <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
             <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
           </div>
+          <label id="region-coverage-unit" class="region-coverage-unit" hidden>Show coverage as
+            <select id="coverage-unit">
+              <option value="count">Station count</option>
+              <option value="percent">% of area stations</option>
+            </select>
+          </label>
           <ol id="region-bins" aria-label="Distribution of mapped station values"></ol>
           <div id="region-chart" aria-label="Regional observation chart" hidden></div>
           <button type="button" id="region-csv" aria-label="Download stations in view as CSV"

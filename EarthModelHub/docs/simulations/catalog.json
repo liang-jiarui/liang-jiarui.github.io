@@ -5,7 +5,7 @@
     "name": "advanced_cesm_smoke",
     "model": "cesm",
     "version": "cesm3_0_beta06",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
     "title": "CESM3 · 短测",
     "description": "CIME 耦合器和 X 组件的一天积分，验证耦合器终点重启",
@@ -73,15 +73,15 @@
     "name": "advanced_cesm_benchmark",
     "model": "cesm",
     "version": "cesm3_0_beta06",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
-    "title": "CESM3 · 数值基准",
+    "title": "CESM3 · 数值回归",
     "description": "两次独立冷启动逐变量比较 X 配置的耦合器终点重启",
     "compset": "X",
     "res": "f19_f19_mg17",
     "group": "CESM3",
-    "role": "benchmark",
-    "category": "benchmark",
+    "role": "regression",
+    "category": "regression",
     "period": {
       "start": "0001-01-01",
       "end": "0001-01-02",
@@ -135,7 +135,7 @@
     "name": "advanced_ctsm_smoke",
     "model": "ctsm",
     "version": "ctsm5_4",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
     "title": "CTSM · 短测",
     "description": "GSWP3 强迫的陆面与径流一天冷启动积分，采用规定植被季节变化并关闭过量地冰",
@@ -251,15 +251,15 @@
     "name": "advanced_ctsm_benchmark",
     "model": "ctsm",
     "version": "ctsm5_4",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
-    "title": "CTSM · 数值基准",
+    "title": "CTSM · 数值回归",
     "description": "两次独立冷启动逐变量比较规定植被季节变化实验的一天陆面与耦合器终点",
     "compset": "I1850Clm60Sp",
     "res": "f09_g17",
     "group": "CTSM",
-    "role": "benchmark",
-    "category": "benchmark",
+    "role": "regression",
+    "category": "regression",
     "period": {
       "start": "1850-01-01",
       "end": "1850-01-02",
@@ -367,7 +367,7 @@
     "name": "advanced_cheereio_smoke",
     "model": "cheereio",
     "version": "v1.3.1",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
     "title": "CHEEREIO · 短测",
     "description": "LETKF 与发布包的离线同化回归",
@@ -424,15 +424,15 @@
     "name": "advanced_cheereio_benchmark",
     "model": "cheereio",
     "version": "v1.3.1",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
-    "title": "CHEEREIO · 数值基准",
+    "title": "CHEEREIO · 数值回归",
     "description": "LETKF 与发布包的离线同化回归",
     "compset": "",
     "res": "",
     "group": "CHEEREIO",
-    "role": "benchmark",
-    "category": "benchmark",
+    "role": "regression",
+    "category": "regression",
     "period": {},
     "source_actual_period": {},
     "source_success": false,
@@ -481,7 +481,7 @@
     "name": "advanced_wrfcamx_smoke",
     "model": "wrfcamx",
     "version": "CAMx_v6.20",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
     "title": "WRF–CAMx · 短测",
     "description": "京津冀 C01 单日 CAMx 化学重放，使用存档的 WRF 转换气象",
@@ -540,15 +540,15 @@
     "name": "advanced_wrfcamx_benchmark",
     "model": "wrfcamx",
     "version": "CAMx_v6.20",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
-    "title": "WRF–CAMx · 数值基准",
+    "title": "WRF–CAMx · 数值回归",
     "description": "京津冀 C01 单日 CAMx 化学重放，使用存档的 WRF 转换气象",
     "compset": "",
     "res": "",
     "group": "WRF–CAMx",
-    "role": "benchmark",
-    "category": "benchmark",
+    "role": "regression",
+    "category": "regression",
     "period": {
       "start": "2014-05-01T00:00:00Z",
       "end": "2014-05-02T00:00:00Z",
@@ -599,7 +599,7 @@
     "name": "advanced_wrfcmaq_smoke",
     "model": "wrfcmaq",
     "version": "CMAQv6.0",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
     "title": "WRF–CMAQ · 短测",
     "description": "2018 12NE3 双向耦合，一小时终点检查",
@@ -679,15 +679,15 @@
     "name": "advanced_wrfcmaq_benchmark",
     "model": "wrfcmaq",
     "version": "CMAQv6.0",
-    "task_title": "五个模型的短测与数值基准",
+    "task_title": "五个模型的短测与数值回归",
     "task_about": "",
-    "title": "WRF–CMAQ · 数值基准",
+    "title": "WRF–CMAQ · 数值回归",
     "description": "2018 12NE3 双向耦合，一小时终点检查",
     "compset": "",
     "res": "",
     "group": "WRF–CMAQ",
-    "role": "benchmark",
-    "category": "benchmark",
+    "role": "regression",
+    "category": "regression",
     "period": {
       "start": "2018-07-01T00:00:00Z",
       "end": "2018-07-01T01:00:00Z",
@@ -746,6 +746,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01",
       "end": "2014-09-01"
@@ -776,6 +780,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2017-05-01",
       "end": "2017-09-01"
@@ -806,6 +814,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-05-01",
       "end": "2020-09-01"
@@ -836,6 +848,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-01"
@@ -866,6 +882,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01",
       "end": "2014-09-01"
@@ -896,6 +916,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2017-05-01",
       "end": "2017-09-01"
@@ -926,6 +950,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-05-01",
       "end": "2020-09-01"
@@ -956,6 +984,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-01"
@@ -986,6 +1018,10 @@
     "group": "sensitivity",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01",
       "end": "2014-09-01"
@@ -1016,6 +1052,10 @@
     "group": "sensitivity",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-01"
@@ -1166,6 +1206,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01",
       "end": "2014-09-01"
@@ -1204,6 +1248,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2017-05-01",
       "end": "2017-09-01"
@@ -1242,6 +1290,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-05-01",
       "end": "2020-09-01"
@@ -1280,6 +1332,10 @@
     "group": "gcbc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-01"
@@ -1318,6 +1374,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01",
       "end": "2014-09-01"
@@ -1356,6 +1416,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2017-05-01",
       "end": "2017-09-01"
@@ -1394,6 +1458,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-05-01",
       "end": "2020-09-01"
@@ -1432,6 +1500,10 @@
     "group": "static_bc",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-01"
@@ -1470,6 +1542,10 @@
     "group": "sensitivity",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01",
       "end": "2014-09-01"
@@ -1508,6 +1584,10 @@
     "group": "sensitivity",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-01"
@@ -1546,6 +1626,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01T00:00:00",
       "end": "2014-09-02T00:00:00"
@@ -1581,6 +1665,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01T00:00:00",
       "end": "2014-09-02T00:00:00"
@@ -1616,6 +1704,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014-05-01T00:00:00",
       "end": "2014-09-02T00:00:00"
@@ -1651,6 +1743,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2017-05-01T00:00:00",
       "end": "2017-09-02T00:00:00"
@@ -1686,6 +1782,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2017-05-01T00:00:00",
       "end": "2017-09-02T00:00:00"
@@ -1721,6 +1821,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-05-01T00:00:00",
       "end": "2020-09-02T00:00:00"
@@ -1756,6 +1860,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-05-01T00:00:00",
       "end": "2020-09-02T00:00:00"
@@ -1791,6 +1899,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01T00:00:00",
       "end": "2023-09-02T00:00:00"
@@ -1826,6 +1938,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01T00:00:00",
       "end": "2023-09-02T00:00:00"
@@ -1861,6 +1977,10 @@
     "group": "meteorology",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01T00:00:00",
       "end": "2023-09-02T00:00:00"
@@ -2286,6 +2406,10 @@
     "group": "Published carbon budget",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-05-01",
       "end": "2023-09-30"
@@ -2301,7 +2425,8 @@
         "run_id": "4194100cca3b45699bd9dcd152c33484",
         "status": "completed",
         "started_at": "2026-12-03T04:32:24Z",
-        "finished_at": "2026-12-03T04:33:09Z"
+        "finished_at": "2026-12-03T04:33:09Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T04:32:24Z",
@@ -2344,6 +2469,10 @@
     "group": "July tagged CO with author fire emissions",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-07-17T00:00:00Z",
@@ -2360,7 +2489,8 @@
         "run_id": "37b82366c4614e149e60a14b8f8ced6a",
         "status": "completed",
         "started_at": "2026-12-03T04:24:07Z",
-        "finished_at": "2026-12-03T04:32:52Z"
+        "finished_at": "2026-12-03T04:32:52Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T04:24:07Z",
@@ -2403,6 +2533,10 @@
     "group": "July tagged CO with author fire emissions",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-07-17T00:00:00Z",
@@ -2419,7 +2553,8 @@
         "run_id": "79e58f0eb7e849a58719ce782c7edaa2",
         "status": "completed",
         "started_at": "2026-12-03T04:24:07Z",
-        "finished_at": "2026-12-03T04:32:52Z"
+        "finished_at": "2026-12-03T04:32:52Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T04:24:07Z",
@@ -2462,6 +2597,10 @@
     "group": "Full July TROPOMI evaluation",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-08-01T00:00:00Z",
@@ -2478,7 +2617,8 @@
         "run_id": "59472b68e49f45d782c7f41332a7eb54",
         "status": "completed",
         "started_at": "2026-12-03T05:11:19Z",
-        "finished_at": "2026-12-03T05:28:41Z"
+        "finished_at": "2026-12-03T05:28:41Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T05:11:19Z",
@@ -2521,6 +2661,10 @@
     "group": "Full July TROPOMI evaluation",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-08-01T00:00:00Z",
@@ -2537,7 +2681,8 @@
         "run_id": "5bf8d8b5211a4664987810c2f25ba36d",
         "status": "completed",
         "started_at": "2026-12-03T05:11:34Z",
-        "finished_at": "2026-12-03T05:28:39Z"
+        "finished_at": "2026-12-03T05:28:39Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T05:11:34Z",
@@ -5185,6 +5330,10 @@
     "group": "cesm/cesm2_1_5",
     "role": "simulation",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "length": "1 nyears"
@@ -5200,7 +5349,8 @@
         "run_id": "imported-d560a7919cacca669b240a10",
         "status": "completed",
         "started_at": "2026-11-11T05:57:25Z",
-        "finished_at": "2026-11-11T12:04:38Z"
+        "finished_at": "2026-11-11T12:04:38Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-11T05:55:50Z",
@@ -5333,6 +5483,10 @@
     "group": "e3sm/E3SM_v3_0_2",
     "role": "simulation",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "length": "1 nyears"
@@ -5348,7 +5502,8 @@
         "run_id": "legacy-befbd01b5cae07e89ffbc4731628d631",
         "status": "completed",
         "started_at": "2026-11-11T13:50:58Z",
-        "finished_at": "2026-11-16T14:39:59Z"
+        "finished_at": "2026-11-16T14:39:59Z",
+        "scope": "integration"
       },
       {
         "run_id": "legacy-883a6e31588cbdeb6d602948156eb659",
@@ -6697,7 +6852,11 @@
     "res": "",
     "group": "CB6r5 / STAGE",
     "role": "experiment",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2022-07-01T00:00:00Z",
       "end": "2022-07-03T00:00:00Z"
@@ -6717,7 +6876,8 @@
         "run_id": "2b56944e178b41a59ffc761ffd4ed136",
         "status": "completed",
         "started_at": "2026-12-03T13:22:01Z",
-        "finished_at": "2026-12-03T13:44:17Z"
+        "finished_at": "2026-12-03T13:44:17Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T13:22:00Z",
@@ -6760,7 +6920,11 @@
     "res": "",
     "group": "CRACMM3 / ISAM / STAGE",
     "role": "experiment",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2022-07-01T00:00:00Z",
       "end": "2022-07-03T00:00:00Z"
@@ -6780,7 +6944,8 @@
         "run_id": "987a1159ece148298a5865d734506d46",
         "status": "completed",
         "started_at": "2026-12-03T13:39:35Z",
-        "finished_at": "2026-12-03T14:14:03Z"
+        "finished_at": "2026-12-03T14:14:03Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T13:39:34Z",
@@ -6824,6 +6989,10 @@
     "group": "aerchemmip_timeslice",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0031-01-01",
@@ -6845,13 +7014,15 @@
         "run_id": "bc9da87a7c904750a31d5dc63ff0d35e",
         "status": "completed",
         "started_at": "2026-12-03T02:51:50Z",
-        "finished_at": "2026-12-04T04:15:39Z"
+        "finished_at": "2026-12-04T04:15:39Z",
+        "scope": "integration"
       },
       {
         "run_id": "legacy-1534c8402934fdb1c9b4c51dc5a5a396",
         "status": "completed",
         "started_at": "2026-12-03T19:15:59Z",
-        "finished_at": "2026-12-04T04:15:17Z"
+        "finished_at": "2026-12-04T04:15:17Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T01:02:06Z",
@@ -6993,6 +7164,10 @@
     "group": "aerchemmip_timeslice",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0031-01-01",
@@ -7014,13 +7189,15 @@
         "run_id": "1adb76bab7e54b2d910f30e50692a435",
         "status": "completed",
         "started_at": "2026-12-03T02:51:50Z",
-        "finished_at": "2026-12-04T04:16:05Z"
+        "finished_at": "2026-12-04T04:16:05Z",
+        "scope": "integration"
       },
       {
         "run_id": "legacy-bf17beba4febf4769d75ef2bfb4169e9",
         "status": "completed",
         "started_at": "2026-12-03T19:15:14Z",
-        "finished_at": "2026-12-04T04:15:49Z"
+        "finished_at": "2026-12-04T04:15:49Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T02:37:33Z",
@@ -7577,9 +7754,9 @@
     },
     "running": true,
     "live_speed_sypd": 27.282545687524788,
-    "estimated_finish_at": "2026-12-05T11:00:49Z",
-    "model_date": "0005-10-04",
-    "model_date_observed_at": "2026-12-05T05:31:16Z",
+    "estimated_finish_at": "2026-12-05T11:00:47Z",
+    "model_date": "0006-01-12",
+    "model_date_observed_at": "2026-12-05T05:45:42Z",
     "run_notices": [
       {
         "run_id": "legacy-d44c5497512de72f460f00b2505a6868",
@@ -7642,10 +7819,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.475538160469668,
-    "estimated_finish_at": "2026-12-05T10:57:38Z",
-    "model_date": "0005-10-10",
-    "model_date_observed_at": "2026-12-05T05:31:16Z",
+    "live_speed_sypd": 27.414345425145683,
+    "estimated_finish_at": "2026-12-05T10:58:27Z",
+    "model_date": "0006-01-18",
+    "model_date_observed_at": "2026-12-05T05:45:44Z",
     "run_notices": [
       {
         "run_id": "legacy-1ba17a532a0dd37252a604e92a7ed6ee",
@@ -7708,10 +7885,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 27.252198028250564,
-    "estimated_finish_at": "2026-12-05T11:02:25Z",
-    "model_date": "0005-09-26",
-    "model_date_observed_at": "2026-12-05T05:31:21Z",
+    "live_speed_sypd": 26.988891767108054,
+    "estimated_finish_at": "2026-12-05T11:05:43Z",
+    "model_date": "0006-01-02",
+    "model_date_observed_at": "2026-12-05T05:45:44Z",
     "run_notices": [
       {
         "run_id": "legacy-c3c1886ad05b032b07c9c105aef2454b",
@@ -14281,6 +14458,10 @@
     "group": "WACCM-HIST",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -14325,6 +14506,10 @@
     "group": "WACCM-AMIP",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1950-01-01",
       "end": "2015-01-01",
@@ -14369,6 +14554,10 @@
     "group": "WACCM-SD",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1980-01-01",
       "end": "2015-01-01",
@@ -14413,6 +14602,10 @@
     "group": "CAMchem-SD",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2000-01-01",
       "end": "2019-01-01",
@@ -14457,6 +14650,10 @@
     "group": "MOZART-T1",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2013-01-01",
       "end": "2014-01-01",
@@ -14501,6 +14698,10 @@
     "group": "MOZART-T0",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2013-01-01",
       "end": "2014-01-01",
@@ -32004,6 +32205,10 @@
     "group": "chapter5/test/rfmip_ne4",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0031-01-01",
@@ -32025,7 +32230,8 @@
         "run_id": "legacy-07e69591886416075f10f68cf300b91c",
         "status": "completed",
         "started_at": "2026-12-01T20:58:12Z",
-        "finished_at": "2026-12-02T04:42:35Z"
+        "finished_at": "2026-12-02T04:42:35Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-01T05:20:54Z",
@@ -32070,6 +32276,10 @@
     "group": "chapter5/test/rfmip_ne4",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0031-01-01",
@@ -32091,7 +32301,8 @@
         "run_id": "legacy-f83fb691069d785363f475910f24edfe",
         "status": "completed",
         "started_at": "2026-12-01T20:59:47Z",
-        "finished_at": "2026-12-02T04:47:40Z"
+        "finished_at": "2026-12-02T04:47:40Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-01T05:20:54Z",
@@ -32153,6 +32364,12 @@
       "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra25_ad --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/clm6_0/scratch/fireearth_clm6_crujra25_ad/run"
+      ],
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
       "cases": [
         "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra25_ad"
       ]
@@ -32190,6 +32407,12 @@
       "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra25_postad --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/clm6_0/scratch/fireearth_clm6_crujra25_postad/run"
+      ],
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
       "cases": [
         "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra25_postad"
       ]
@@ -32218,8 +32441,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-05T05:30:15Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-05T05:33:38Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -32227,8 +32450,14 @@
       "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist --dry-run"
     },
     "result_paths": {
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra25_hist"
+      "runs": [
+        "EarthModelHub/run/model/cesm/clm6_0/scratch/fireearth_clm6_crujra25_hist/run"
+      ],
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra25_hist"
       ]
     }
   },
@@ -32255,8 +32484,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-05T05:30:15Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-05T05:33:46Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -32264,8 +32493,14 @@
       "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad --dry-run"
     },
     "result_paths": {
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra3q_ad"
+      "runs": [
+        "EarthModelHub/run/model/cesm/clm6_0/scratch/fireearth_clm6_crujra3q_ad/run"
+      ],
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra3q_ad"
       ]
     }
   },
@@ -32292,8 +32527,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-05T05:30:15Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-05T05:33:54Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -32301,8 +32536,14 @@
       "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad --dry-run"
     },
     "result_paths": {
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra3q_postad"
+      "runs": [
+        "EarthModelHub/run/model/cesm/clm6_0/scratch/fireearth_clm6_crujra3q_postad/run"
+      ],
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra3q_postad"
       ]
     }
   },
@@ -32329,8 +32570,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-05T05:30:15Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-05T05:34:02Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -32338,8 +32579,14 @@
       "preview": "python -m src.simulations reproduce @fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist --dry-run"
     },
     "result_paths": {
-      "case_configs": [
-        "EarthModelHub/config/tasks/projects/fireearth/fireearth_clm6_crujra/cesm/clm6_0/crujra3q_hist"
+      "runs": [
+        "EarthModelHub/run/model/cesm/clm6_0/scratch/fireearth_clm6_crujra3q_hist/run"
+      ],
+      "models": [
+        "EarthModelHub/model/ctsm/ctsm5_4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/clm6_0/fireearth_clm6_crujra3q_hist"
       ]
     }
   },
@@ -32433,10 +32680,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.84250001903645,
-    "estimated_finish_at": "2026-12-07T18:46:23Z",
-    "model_date": "0828-09-11",
-    "model_date_observed_at": "2026-12-05T05:31:23Z",
+    "live_speed_sypd": 51.710920069749555,
+    "estimated_finish_at": "2026-12-07T18:55:31Z",
+    "model_date": "0829-03-25",
+    "model_date_observed_at": "2026-12-05T05:46:02Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -33530,10 +33777,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.17591603868566,
-    "estimated_finish_at": "2026-12-09T12:37:15Z",
-    "model_date": "0179-10-29",
-    "model_date_observed_at": "2026-12-05T05:31:26Z",
+    "live_speed_sypd": 42.30771577630655,
+    "estimated_finish_at": "2026-12-09T12:17:48Z",
+    "model_date": "0180-04-05",
+    "model_date_observed_at": "2026-12-05T05:46:00Z",
     "run_notices": [
       {
         "run_id": "legacy-0a6b205f5c636f37f694fc5e77d65103",
@@ -33897,10 +34144,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.10984060191643,
-    "estimated_finish_at": "2026-12-11T09:58:49Z",
-    "model_date": "0044-11-08",
-    "model_date_observed_at": "2026-12-05T05:31:29Z",
+    "live_speed_sypd": 50.94976153107715,
+    "estimated_finish_at": "2026-12-11T10:26:31Z",
+    "model_date": "0045-05-19",
+    "model_date_observed_at": "2026-12-05T05:46:04Z",
     "run_notices": [
       {
         "run_id": "legacy-0c1df464d8fcb3834965b5b8074c1af9",
@@ -34175,10 +34422,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 11.676392898826709,
-    "estimated_finish_at": "2027-01-03T18:37:33Z",
-    "model_date": "0016-01-04",
-    "model_date_observed_at": "2026-12-05T05:31:11Z",
+    "live_speed_sypd": 11.611307096715075,
+    "estimated_finish_at": "2027-01-03T22:36:02Z",
+    "model_date": "0016-02-16",
+    "model_date_observed_at": "2026-12-05T05:45:47Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",
@@ -40668,6 +40915,10 @@
     "group": "E01",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2016-01-01",
       "end": "2017-01-01",
@@ -40760,6 +41011,10 @@
     "group": "E02",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2016-01-01",
       "end": "2017-01-01",
@@ -40852,6 +41107,10 @@
     "group": "E03",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2016-01-01",
       "end": "2017-01-01",
@@ -41270,6 +41529,10 @@
     "group": "classic",
     "role": "simulation",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-12-01T00:00:00",
       "end": "2021-05-01T00:00:00"
@@ -41311,6 +41574,10 @@
     "group": "nested_benchmark",
     "role": "benchmark",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-12-01T00:00:00",
       "end": "2019-12-01T06:00:00"
@@ -41372,6 +41639,10 @@
     "group": "nested_benchmark",
     "role": "benchmark",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-12-01T00:00:00",
       "end": "2019-12-01T06:00:00"
@@ -41387,7 +41658,8 @@
         "run_id": "003ac363d3ad45d98252200baeb10308",
         "status": "completed",
         "started_at": "2026-12-04T05:46:27Z",
-        "finished_at": "2026-12-04T06:02:00Z"
+        "finished_at": "2026-12-04T06:02:00Z",
+        "scope": "integration"
       },
       {
         "run_id": "99579bb0ee6d492898540108fa45fb38",
@@ -41438,6 +41710,10 @@
     "group": "nested_benchmark",
     "role": "benchmark",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-12-01T00:00:00",
       "end": "2019-12-01T06:00:00"
@@ -41453,7 +41729,8 @@
         "run_id": "056c394ff06e4cee9a9fa00406429709",
         "status": "completed",
         "started_at": "2026-12-04T05:52:07Z",
-        "finished_at": "2026-12-04T06:01:37Z"
+        "finished_at": "2026-12-04T06:01:37Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-04T05:52:07Z",
@@ -41790,6 +42067,10 @@
     "group": "2023 年 7 月整月对照",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-08-01T00:00:00Z",
@@ -41806,7 +42087,8 @@
         "run_id": "d4ebc185bad64e41a0d338858fd2cf6a",
         "status": "completed",
         "started_at": "2026-12-02T11:24:17Z",
-        "finished_at": "2026-12-02T11:40:48Z"
+        "finished_at": "2026-12-02T11:40:48Z",
+        "scope": "integration"
       },
       {
         "run_id": "9190004871f34e0c82bf388ef54e5650",
@@ -41857,6 +42139,10 @@
     "group": "2023 年 7 月整月对照",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-08-01T00:00:00Z",
@@ -41873,7 +42159,8 @@
         "run_id": "98ca0f2ea49a4bef8026b726fecc5570",
         "status": "completed",
         "started_at": "2026-12-02T11:24:18Z",
-        "finished_at": "2026-12-02T11:40:33Z"
+        "finished_at": "2026-12-02T11:40:33Z",
+        "scope": "integration"
       },
       {
         "run_id": "8726d003681a4744ae844c6f979744b1",
@@ -41924,6 +42211,10 @@
     "group": "2023 年 7 月整月对照",
     "role": "simulation",
     "category": "projects",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-08-01T00:00:00Z",
@@ -41940,7 +42231,8 @@
         "run_id": "5d0bb9ac7baf44b2b330272dc06bdc31",
         "status": "completed",
         "started_at": "2026-12-02T11:24:18Z",
-        "finished_at": "2026-12-02T11:40:55Z"
+        "finished_at": "2026-12-02T11:40:55Z",
+        "scope": "integration"
       },
       {
         "run_id": "e52fb8f6c7fa4e559d19c58ab24f1856",
@@ -42231,6 +42523,10 @@
     "group": "GCClassic FullChem · 1 month",
     "role": "simulation",
     "category": "benchmark",
+    "benchmark_review": {
+      "status": "accepted",
+      "reference": "GEOS-Chem Classic 14.8.0 官方 AWS 一个月基准"
+    },
     "period": {
       "start": "2019-07-01T00:00:00Z",
       "end": "2019-08-01T00:00:00Z"
@@ -42243,8 +42539,7 @@
     },
     "run_notice": {
       "status": "completed",
-      "finished_at": "2026-12-04T08:41:10Z",
-      "scope": "validation"
+      "finished_at": "2026-12-04T08:41:10Z"
     },
     "run_notices": [
       {
@@ -42252,7 +42547,7 @@
         "status": "completed",
         "started_at": "2026-12-04T06:43:53Z",
         "finished_at": "2026-12-04T08:41:10Z",
-        "scope": "validation"
+        "scope": "integration"
       },
       {
         "run_id": "30a3940b0a3249b19c88f9e20ca6494b",
@@ -42267,6 +42562,13 @@
         "started_at": "2026-12-04T06:37:04Z",
         "finished_at": "2026-12-04T06:38:33Z",
         "scope": "integration"
+      },
+      {
+        "run_id": "benchmark-342f92cdfe1942ec96b8c7b2629b6b72",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "2026-12-05T05:33:48Z",
+        "scope": "benchmark"
       }
     ],
     "created_at": "2026-12-04T06:37:04Z",
@@ -42278,6 +42580,10 @@
       {
         "label": "GEOS-Chem Classic 14.8.0 官方 benchmark 复现",
         "path": "reports/library/case-benchmark-4x5-merra2-201907-fa5083fe9d23/report.html"
+      },
+      {
+        "label": "GEOS-Chem Classic 14.8.0 · 官方一个月左右对照",
+        "path": "reports/library/geos-chem-official-1480-1month/report.html"
       },
       {
         "label": "GEOS-Chem 官方 benchmark 与嵌套测试",
@@ -42315,6 +42621,10 @@
     "group": "official_integration",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-07-01T00:00:00Z",
       "end": "2019-07-01T00:20:00Z"
@@ -42560,6 +42870,10 @@
     "group": "Fisher et al. (2017)",
     "role": "reference",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2008-11-01",
       "end": "2008-12-01",
@@ -42601,6 +42915,10 @@
     "group": "Fisher et al. (2017)",
     "role": "reference",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2009-01-01",
       "end": "2012-01-01",
@@ -48736,6 +49054,10 @@
     "group": "classic",
     "role": "simulation",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2000-01-01T00:00:00",
       "end": "2024-01-01T00:00:00"
@@ -48802,6 +49124,10 @@
     "group": "classic",
     "role": "simulation",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2001-01-01T00:00:00",
       "end": "2010-01-01T00:00:00"
@@ -48821,7 +49147,8 @@
         "run_id": "imported-3be194a8c939a4c93d5bba25",
         "status": "completed",
         "started_at": "",
-        "finished_at": "2026-03-01T12:59:50Z"
+        "finished_at": "2026-03-01T12:59:50Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-3a0e86a995a5f9618820dfd9",
@@ -48887,6 +49214,10 @@
     "group": "classic",
     "role": "simulation",
     "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2011-01-01T00:00:00",
       "end": "2016-01-01T00:00:00"
@@ -48906,7 +49237,8 @@
         "run_id": "imported-14e833ad0de1a4ba030c7d18",
         "status": "completed",
         "started_at": "",
-        "finished_at": "2026-02-28T21:16:44Z"
+        "finished_at": "2026-02-28T21:16:44Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-48921dc8c3050904db82f318",
@@ -50190,6 +50522,10 @@
     "group": "E01",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1901-01-01",
       "end": "2015-01-01",
@@ -52346,6 +52682,10 @@
     "group": "concentration",
     "role": "learning",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0",
       "end": "140"
@@ -52361,7 +52701,8 @@
         "run_id": "0e0e07bc8f6b411186462e37a3f3c5a6",
         "status": "completed",
         "started_at": "2026-11-12T01:33:20Z",
-        "finished_at": "2026-11-12T01:33:25Z"
+        "finished_at": "2026-11-12T01:33:25Z",
+        "scope": "integration"
       },
       {
         "run_id": "c4a30e823e754333879e0242a6413a74",
@@ -52586,6 +52927,10 @@
     "group": "concentration",
     "role": "reference",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2850-01-01",
@@ -52634,6 +52979,10 @@
     "group": "concentration",
     "role": "reference",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2850-01-01",
@@ -52730,6 +53079,10 @@
     "group": "historical",
     "role": "emission",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -52782,6 +53135,10 @@
     "group": "seasonality",
     "role": "reference",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2000-01-01",
       "end": "2020-01-01",
@@ -53103,6 +53460,10 @@
     "group": "固定减缓档位的五条 SSP 路径",
     "role": "analysis",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2030",
       "end": "2050"
@@ -53118,7 +53479,8 @@
         "run_id": "ef061b091ce24ca5a823013b04968c41",
         "status": "completed",
         "started_at": "2026-12-03T05:53:52Z",
-        "finished_at": "2026-12-03T05:54:10Z"
+        "finished_at": "2026-12-03T05:54:10Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T05:53:52Z",
@@ -53169,6 +53531,10 @@
     "group": "SSP 原始排放核验",
     "role": "analysis",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2030",
       "end": "2050"
@@ -53184,13 +53550,15 @@
         "run_id": "6d5c70abde84486da87251e7a0250d33",
         "status": "completed",
         "started_at": "2026-12-03T03:56:59Z",
-        "finished_at": "2026-12-03T05:16:11Z"
+        "finished_at": "2026-12-03T05:16:11Z",
+        "scope": "integration"
       },
       {
         "run_id": "a416c2e2bb0a4fdaaf06cbaaf3a308b3",
         "status": "completed",
         "started_at": "2026-12-03T04:20:24Z",
-        "finished_at": "2026-12-03T04:20:39Z"
+        "finished_at": "2026-12-03T04:20:39Z",
+        "scope": "integration"
       },
       {
         "run_id": "256a5794d3b443d1805f4658d549285f",
@@ -53678,6 +54046,10 @@
     "group": "论文图表复算",
     "role": "analysis",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2040"
     },
@@ -53692,7 +54064,8 @@
         "run_id": "6fab8267cd104d8a9e3b52568a2aa914",
         "status": "completed",
         "started_at": "2026-12-02T11:44:02Z",
-        "finished_at": "2026-12-02T11:44:04Z"
+        "finished_at": "2026-12-02T11:44:04Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T11:44:02Z",
@@ -55228,6 +55601,10 @@
     "group": "deck",
     "role": "concentration",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1750",
       "end": "1890"
@@ -55243,7 +55620,8 @@
         "run_id": "7e245990da164148914ba9a38931ae50",
         "status": "completed",
         "started_at": "2026-11-12T01:51:44Z",
-        "finished_at": "2026-11-12T02:02:02Z"
+        "finished_at": "2026-11-12T02:02:02Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T01:51:44Z",
@@ -55358,6 +55736,10 @@
     "group": "c4mip",
     "role": "carbon_feedback",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1750",
       "end": "1890"
@@ -55373,7 +55755,8 @@
         "run_id": "3be5ff36a32741b29b8a45ab4cc8965e",
         "status": "completed",
         "started_at": "2026-11-12T01:51:46Z",
-        "finished_at": "2026-11-12T02:02:02Z"
+        "finished_at": "2026-11-12T02:02:02Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T01:51:46Z",
@@ -55606,6 +55989,10 @@
     "group": "idealized",
     "role": "1pctCO2",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2100"
@@ -55621,7 +56008,8 @@
         "run_id": "56ac80b20f8542bb8d47b15e1be195a0",
         "status": "completed",
         "started_at": "2026-11-12T14:30:14Z",
-        "finished_at": "2026-11-12T14:47:27Z"
+        "finished_at": "2026-11-12T14:47:27Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:43Z",
@@ -55730,6 +56118,10 @@
     "group": "idealized",
     "role": "1pctCO2-bgc",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2100"
@@ -55745,7 +56137,8 @@
         "run_id": "a5c1d7411ce3482790c22de182fa8f05",
         "status": "completed",
         "started_at": "2026-11-12T14:30:14Z",
-        "finished_at": "2026-11-12T14:46:34Z"
+        "finished_at": "2026-11-12T14:46:34Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:43Z",
@@ -55792,6 +56185,10 @@
     "group": "idealized",
     "role": "1pctCO2-cdr",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "3130"
@@ -55807,7 +56204,8 @@
         "run_id": "c418a907d9e947c388de30d8e53655b0",
         "status": "completed",
         "started_at": "2026-11-12T14:30:14Z",
-        "finished_at": "2026-11-12T15:53:23Z"
+        "finished_at": "2026-11-12T15:53:23Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:43Z",
@@ -55854,6 +56252,10 @@
     "group": "idealized",
     "role": "1pctCO2-rad",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2100"
@@ -55869,7 +56271,8 @@
         "run_id": "684fe31d9636485ca091f3e3bafbe62d",
         "status": "completed",
         "started_at": "2026-11-12T14:30:14Z",
-        "finished_at": "2026-11-12T14:46:45Z"
+        "finished_at": "2026-11-12T14:46:45Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:43Z",
@@ -56040,6 +56443,10 @@
     "group": "idealized",
     "role": "abrupt-0p5xCO2",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2850"
@@ -56055,7 +56462,8 @@
         "run_id": "cca149b746ea4f01a3c1def70003a52d",
         "status": "completed",
         "started_at": "2026-11-12T14:30:14Z",
-        "finished_at": "2026-11-12T15:35:06Z"
+        "finished_at": "2026-11-12T15:35:06Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56102,6 +56510,10 @@
     "group": "idealized",
     "role": "abrupt-2xCO2",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2850"
@@ -56117,7 +56529,8 @@
         "run_id": "430d6d1b0e9d48dda938cb102cc93765",
         "status": "completed",
         "started_at": "2026-11-12T14:41:14Z",
-        "finished_at": "2026-11-12T15:48:30Z"
+        "finished_at": "2026-11-12T15:48:30Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56164,6 +56577,10 @@
     "group": "idealized",
     "role": "abrupt-4xCO2",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2850"
@@ -56179,7 +56596,8 @@
         "run_id": "2fe5c23b41ae46b195ecfe925bc80095",
         "status": "completed",
         "started_at": "2026-11-12T14:46:43Z",
-        "finished_at": "2026-11-12T15:54:42Z"
+        "finished_at": "2026-11-12T15:54:42Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56350,6 +56768,10 @@
     "group": "attribution",
     "role": "hist-CO2",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2020"
@@ -56365,7 +56787,8 @@
         "run_id": "0b3b2505a01348ea9cce46085af4a309",
         "status": "completed",
         "started_at": "2026-11-12T15:35:13Z",
-        "finished_at": "2026-11-12T15:46:53Z"
+        "finished_at": "2026-11-12T15:46:53Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56412,6 +56835,10 @@
     "group": "attribution",
     "role": "hist-GHG",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2020"
@@ -56427,7 +56854,8 @@
         "run_id": "d036a34879924eedab8c01ad02b9dedf",
         "status": "completed",
         "started_at": "2026-11-12T15:38:43Z",
-        "finished_at": "2026-11-12T15:50:02Z"
+        "finished_at": "2026-11-12T15:50:02Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56474,6 +56902,10 @@
     "group": "attribution",
     "role": "hist-aer",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2020"
@@ -56489,7 +56921,8 @@
         "run_id": "378a8ba3bfc244a5b965cef9543161cc",
         "status": "completed",
         "started_at": "2026-11-12T15:46:45Z",
-        "finished_at": "2026-11-12T15:58:20Z"
+        "finished_at": "2026-11-12T15:58:20Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56598,6 +57031,10 @@
     "group": "attribution",
     "role": "hist-nat",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2020"
@@ -56613,7 +57050,8 @@
         "run_id": "9fde6848e2904699b6c6bd1bab593bb8",
         "status": "completed",
         "started_at": "2026-11-12T15:48:44Z",
-        "finished_at": "2026-11-12T16:01:22Z"
+        "finished_at": "2026-11-12T16:01:22Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56660,6 +57098,10 @@
     "group": "attribution",
     "role": "hist-noLu",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2014"
@@ -56675,7 +57117,8 @@
         "run_id": "3d1181baeecf499d8086ed9e4ee1e7ed",
         "status": "completed",
         "started_at": "2026-11-12T15:50:13Z",
-        "finished_at": "2026-11-12T16:01:02Z"
+        "finished_at": "2026-11-12T16:01:02Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56784,6 +57227,10 @@
     "group": "standalone",
     "role": "hist-piNTCF",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2014"
@@ -56799,7 +57246,8 @@
         "run_id": "b385a9f6539f4a9ba567dbcbd635e7dd",
         "status": "completed",
         "started_at": "2026-11-12T15:54:43Z",
-        "finished_at": "2026-11-12T16:05:59Z"
+        "finished_at": "2026-11-12T16:05:59Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -56970,6 +57418,10 @@
     "group": "basis",
     "role": "historical",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2014"
@@ -56985,7 +57437,8 @@
         "run_id": "5a4e6c0b4d494eb68b9fb1a701777b21",
         "status": "completed",
         "started_at": "2026-11-12T15:58:43Z",
-        "finished_at": "2026-11-12T16:09:49Z"
+        "finished_at": "2026-11-12T16:09:49Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:44Z",
@@ -57514,6 +57967,10 @@
     "group": "idealized",
     "role": "esm-1pct-brch-1000PgC",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "3000"
@@ -57529,7 +57986,8 @@
         "run_id": "9b941b46ee334f41b7a20ed31075973d",
         "status": "completed",
         "started_at": "2026-11-12T16:04:44Z",
-        "finished_at": "2026-11-12T17:19:55Z"
+        "finished_at": "2026-11-12T17:19:55Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:45Z",
@@ -57576,6 +58034,10 @@
     "group": "idealized",
     "role": "esm-1pct-brch-2000PgC",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "3000"
@@ -57591,7 +58053,8 @@
         "run_id": "37dcc440694f4e9497e573820ee2c769",
         "status": "completed",
         "started_at": "2026-11-12T16:06:14Z",
-        "finished_at": "2026-11-12T17:23:33Z"
+        "finished_at": "2026-11-12T17:23:33Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:45Z",
@@ -57638,6 +58101,10 @@
     "group": "idealized",
     "role": "esm-1pct-brch-750PgC",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "3000"
@@ -57653,7 +58120,8 @@
         "run_id": "f4db6ef033904a5eaa677ce9ba4439dc",
         "status": "completed",
         "started_at": "2026-11-12T16:07:43Z",
-        "finished_at": "2026-11-12T17:25:19Z"
+        "finished_at": "2026-11-12T17:25:19Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:45Z",
@@ -57700,6 +58168,10 @@
     "group": "idealized",
     "role": "esm-bell-750PgC",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2950"
@@ -57715,7 +58187,8 @@
         "run_id": "f2917b7826ed4ac4a3056c2349b4f606",
         "status": "completed",
         "started_at": "2026-11-13T06:23:17Z",
-        "finished_at": "2026-11-13T07:35:12Z"
+        "finished_at": "2026-11-13T07:35:12Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-13T06:23:07Z",
@@ -57762,6 +58235,10 @@
     "group": "idealized",
     "role": "esm-bell-1000PgC",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2950"
@@ -57777,7 +58254,8 @@
         "run_id": "4e9010191b8d44ac8bd6ff9cecdfe5aa",
         "status": "completed",
         "started_at": "2026-11-13T06:23:17Z",
-        "finished_at": "2026-11-13T07:34:44Z"
+        "finished_at": "2026-11-13T07:34:44Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-13T06:23:08Z",
@@ -57824,6 +58302,10 @@
     "group": "idealized",
     "role": "esm-bell-2000PgC",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2950"
@@ -57839,7 +58321,8 @@
         "run_id": "fbcdcc1093d743a4a27a27c5cbb2e24a",
         "status": "completed",
         "started_at": "2026-11-13T06:23:17Z",
-        "finished_at": "2026-11-13T07:34:50Z"
+        "finished_at": "2026-11-13T07:34:50Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-13T06:23:08Z",
@@ -57886,6 +58369,10 @@
     "group": "idealized",
     "role": "esm-1pctCO2",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2100"
@@ -57901,7 +58388,8 @@
         "run_id": "8574611cf906458aaf4dc3d789abd7e9",
         "status": "completed",
         "started_at": "2026-11-12T16:07:43Z",
-        "finished_at": "2026-11-12T16:24:58Z"
+        "finished_at": "2026-11-12T16:24:58Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:45Z",
@@ -58010,6 +58498,10 @@
     "group": "basis",
     "role": "esm-hist",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850",
       "end": "2014"
@@ -58025,7 +58517,8 @@
         "run_id": "83c36bccf99842689620a946621503c7",
         "status": "completed",
         "started_at": "2026-11-12T16:25:14Z",
-        "finished_at": "2026-11-12T16:36:25Z"
+        "finished_at": "2026-11-12T16:36:25Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:45Z",
@@ -59684,6 +60177,10 @@
     "group": "scenario",
     "role": "ssp119",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -59699,7 +60196,8 @@
         "run_id": "af48fe42b6df4c8fbac5ab51753a57f4",
         "status": "completed",
         "started_at": "2026-11-12T18:12:13Z",
-        "finished_at": "2026-11-12T18:18:04Z"
+        "finished_at": "2026-11-12T18:18:04Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:46Z",
@@ -59746,6 +60244,10 @@
     "group": "scenario",
     "role": "ssp126",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -59761,7 +60263,8 @@
         "run_id": "1d3cb8efa61c4ecc8641396ceaa986c8",
         "status": "completed",
         "started_at": "2026-11-12T18:16:13Z",
-        "finished_at": "2026-11-12T18:22:24Z"
+        "finished_at": "2026-11-12T18:22:24Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:46Z",
@@ -59870,6 +60373,10 @@
     "group": "scenario",
     "role": "ssp245",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -59885,7 +60392,8 @@
         "run_id": "3128998bdf4242dca09489a2449e061d",
         "status": "completed",
         "started_at": "2026-11-12T18:20:54Z",
-        "finished_at": "2026-11-12T18:26:52Z"
+        "finished_at": "2026-11-12T18:26:52Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:46Z",
@@ -60328,6 +60836,10 @@
     "group": "scenario",
     "role": "ssp370",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60343,7 +60855,8 @@
         "run_id": "097b61f779544e3e80d90351b26d08a9",
         "status": "completed",
         "started_at": "2026-11-12T18:28:44Z",
-        "finished_at": "2026-11-12T18:34:52Z"
+        "finished_at": "2026-11-12T18:34:52Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -60390,6 +60903,10 @@
     "group": "scenario",
     "role": "ssp370-lowNTCF",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60405,7 +60922,8 @@
         "run_id": "ddea03db55534c569c3404831ef66c8e",
         "status": "completed",
         "started_at": "2026-11-12T18:30:13Z",
-        "finished_at": "2026-11-12T18:36:08Z"
+        "finished_at": "2026-11-12T18:36:08Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -60514,6 +61032,10 @@
     "group": "scenario",
     "role": "ssp434",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60529,7 +61051,8 @@
         "run_id": "05b748ea4f93432181f4a1c59339f82f",
         "status": "completed",
         "started_at": "2026-11-12T18:34:13Z",
-        "finished_at": "2026-11-12T18:40:08Z"
+        "finished_at": "2026-11-12T18:40:08Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -60576,6 +61099,10 @@
     "group": "scenario",
     "role": "ssp460",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60591,7 +61118,8 @@
         "run_id": "a10385fd41af4ce58184e183ce598ba2",
         "status": "completed",
         "started_at": "2026-11-12T18:35:13Z",
-        "finished_at": "2026-11-12T18:41:26Z"
+        "finished_at": "2026-11-12T18:41:26Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -60638,6 +61166,10 @@
     "group": "scenario",
     "role": "ssp534-over",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60653,7 +61185,8 @@
         "run_id": "d4bad64a07b046e7b209d69b9999d95e",
         "status": "completed",
         "started_at": "2026-11-12T18:36:13Z",
-        "finished_at": "2026-11-12T18:42:10Z"
+        "finished_at": "2026-11-12T18:42:10Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -60762,6 +61295,10 @@
     "group": "scenario",
     "role": "ssp585",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60777,7 +61314,8 @@
         "run_id": "778f2d2c2cc44f058ba761ec6c06102e",
         "status": "completed",
         "started_at": "2026-11-12T18:37:13Z",
-        "finished_at": "2026-11-12T18:43:18Z"
+        "finished_at": "2026-11-12T18:43:18Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -60948,6 +61486,10 @@
     "group": "scenario",
     "role": "G6solar",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2014",
       "end": "2100"
@@ -60963,7 +61505,8 @@
         "run_id": "dfa3926f34b74a85b615cdf3b14683f1",
         "status": "completed",
         "started_at": "2026-11-12T18:43:44Z",
-        "finished_at": "2026-11-12T18:50:22Z"
+        "finished_at": "2026-11-12T18:50:22Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:47Z",
@@ -62188,6 +62731,10 @@
     "group": "scenario",
     "role": "ssp119ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62203,7 +62750,8 @@
         "run_id": "a2042c244f1e4b89b23e5d4162c4038b",
         "status": "completed",
         "started_at": "2026-11-12T19:15:44Z",
-        "finished_at": "2026-11-12T19:42:26Z"
+        "finished_at": "2026-11-12T19:42:26Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:48Z",
@@ -62250,6 +62798,10 @@
     "group": "scenario",
     "role": "ssp126ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62265,7 +62817,8 @@
         "run_id": "18429c9e9aed46138bde87b39548484a",
         "status": "completed",
         "started_at": "2026-11-12T19:16:14Z",
-        "finished_at": "2026-11-12T19:42:34Z"
+        "finished_at": "2026-11-12T19:42:34Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:48Z",
@@ -62312,6 +62865,10 @@
     "group": "scenario",
     "role": "ssp245ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62327,7 +62884,8 @@
         "run_id": "3272b81c70f344c9a223ddadde088767",
         "status": "completed",
         "started_at": "2026-11-12T19:16:44Z",
-        "finished_at": "2026-11-12T19:44:09Z"
+        "finished_at": "2026-11-12T19:44:09Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:48Z",
@@ -62436,6 +62994,10 @@
     "group": "scenario",
     "role": "ssp370ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62451,7 +63013,8 @@
         "run_id": "563a3ed1f380412b88c04a03ba5dc281",
         "status": "completed",
         "started_at": "2026-11-12T19:17:44Z",
-        "finished_at": "2026-11-12T19:44:55Z"
+        "finished_at": "2026-11-12T19:44:55Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:48Z",
@@ -62498,6 +63061,10 @@
     "group": "scenario",
     "role": "ssp434ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62513,7 +63080,8 @@
         "run_id": "0ac0955c4d564fbd941734c579f0fa7d",
         "status": "completed",
         "started_at": "2026-11-12T19:37:44Z",
-        "finished_at": "2026-11-12T20:05:14Z"
+        "finished_at": "2026-11-12T20:05:14Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:48Z",
@@ -62560,6 +63128,10 @@
     "group": "scenario",
     "role": "ssp460ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62575,7 +63147,8 @@
         "run_id": "7fbca70c00b941538c00e0020ff22c1e",
         "status": "completed",
         "started_at": "2026-11-12T19:38:14Z",
-        "finished_at": "2026-11-12T20:05:22Z"
+        "finished_at": "2026-11-12T20:05:22Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:49Z",
@@ -62684,6 +63257,10 @@
     "group": "scenario",
     "role": "ssp534-over-ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62699,7 +63276,8 @@
         "run_id": "f26fa88171b748d2978bb7608e346bd3",
         "status": "completed",
         "started_at": "2026-11-12T19:42:45Z",
-        "finished_at": "2026-11-12T20:09:13Z"
+        "finished_at": "2026-11-12T20:09:13Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:49Z",
@@ -62808,6 +63386,10 @@
     "group": "scenario",
     "role": "ssp585ext",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2100",
       "end": "2500"
@@ -62823,7 +63405,8 @@
         "run_id": "0304f11bf1e049e5b25d66d18d8c7eed",
         "status": "completed",
         "started_at": "2026-11-12T19:43:15Z",
-        "finished_at": "2026-11-12T20:09:38Z"
+        "finished_at": "2026-11-12T20:09:38Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-12T13:22:49Z",
@@ -63735,6 +64318,10 @@
     "group": "NorESM2-LM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1600-01-01",
       "end": "2100-01-01",
@@ -63779,6 +64366,10 @@
     "group": "NorESM2-LM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0501-01-01",
@@ -63823,6 +64414,10 @@
     "group": "NorESM2-LM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0166-01-01",
@@ -63867,6 +64462,10 @@
     "group": "NorESM2-LM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -63911,6 +64510,10 @@
     "group": "NorESM2-LM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -63955,6 +64558,10 @@
     "group": "NorESM2-LM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -64351,6 +64958,10 @@
     "group": "NorESM2-MM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1200-01-01",
       "end": "1700-01-01",
@@ -64395,6 +65006,10 @@
     "group": "NorESM2-MM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0151-01-01",
@@ -64439,6 +65054,10 @@
     "group": "NorESM2-MM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "0001-01-01",
       "end": "0151-01-01",
@@ -64483,6 +65102,10 @@
     "group": "NorESM2-MM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -64527,6 +65150,10 @@
     "group": "NorESM2-MM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -64571,6 +65198,10 @@
     "group": "NorESM2-MM",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1850-01-01",
       "end": "2015-01-01",
@@ -65133,6 +65764,10 @@
     "group": "排放与源汇",
     "role": "validation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01",
       "end": "2016-01-01",
@@ -65158,7 +65793,8 @@
         "run_id": "imported-239e660ed3eae8d7d8782298",
         "status": "completed",
         "started_at": "2026-12-02T08:39:22Z",
-        "finished_at": "2026-12-02T08:39:29Z"
+        "finished_at": "2026-12-02T08:39:29Z",
+        "scope": "integration"
       },
       {
         "run_id": "d482d5ab27934febb0f71092f32068bf",
@@ -65217,6 +65853,10 @@
     "group": "排放与源汇",
     "role": "validation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01",
       "end": "2016-01-01",
@@ -65242,7 +65882,8 @@
         "run_id": "b1438344fb414fcd970505124ac64d96",
         "status": "completed",
         "started_at": "2026-12-02T10:20:28Z",
-        "finished_at": "2026-12-02T10:24:31Z"
+        "finished_at": "2026-12-02T10:24:31Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T10:20:28Z",
@@ -65295,6 +65936,10 @@
     "group": "排放与源汇",
     "role": "validation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01",
       "end": "2016-01-01",
@@ -65320,7 +65965,8 @@
         "run_id": "80c2550fdc4246cfb70689e87d2d586d",
         "status": "completed",
         "started_at": "2026-12-02T10:20:28Z",
-        "finished_at": "2026-12-02T10:24:30Z"
+        "finished_at": "2026-12-02T10:24:30Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T10:20:28Z",
@@ -65373,6 +66019,10 @@
     "group": "排放与源汇",
     "role": "validation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01",
       "end": "2016-01-01",
@@ -65398,7 +66048,8 @@
         "run_id": "e499babb50c4468ba3c02b473cedc626",
         "status": "completed",
         "started_at": "2026-12-02T10:20:31Z",
-        "finished_at": "2026-12-02T10:24:34Z"
+        "finished_at": "2026-12-02T10:24:34Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T10:20:31Z",
@@ -65451,6 +66102,10 @@
     "group": "排放与源汇",
     "role": "validation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01",
       "end": "2016-01-01",
@@ -65476,7 +66131,8 @@
         "run_id": "imported-b4b28f45607faec34493ea0b",
         "status": "completed",
         "started_at": "2026-12-02T10:25:57Z",
-        "finished_at": "2026-12-02T10:26:41Z"
+        "finished_at": "2026-12-02T10:26:41Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T10:25:57Z",
@@ -65852,6 +66508,10 @@
     "group": "伴随梯度",
     "role": "validation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -65876,7 +66536,8 @@
         "run_id": "c2bab16db2504b4aa2cb79eaf130bb12",
         "status": "completed",
         "started_at": "2026-12-02T10:16:28Z",
-        "finished_at": "2026-12-02T10:17:45Z"
+        "finished_at": "2026-12-02T10:17:45Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T10:16:28Z",
@@ -67340,6 +68001,10 @@
     "group": "Published and archived global and regional budgets",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2003-01-01",
       "end": "2022-12-31"
@@ -67355,7 +68020,8 @@
         "run_id": "360f9e8dd12841c483b361e464e0e5d3",
         "status": "completed",
         "started_at": "2026-12-03T04:32:24Z",
-        "finished_at": "2026-12-03T04:32:35Z"
+        "finished_at": "2026-12-03T04:32:35Z",
+        "scope": "integration"
       },
       {
         "run_id": "3420a871b8a946f9aff7c1fdfdd680fc",
@@ -67404,6 +68070,10 @@
     "group": "July 2021 same-version forward and adjoint replay",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2021-07-01T00:00:00Z",
       "end": "2021-08-01T00:00:00Z",
@@ -67420,13 +68090,15 @@
         "run_id": "59060f0422c34b8290485fac5ed6aff3",
         "status": "completed",
         "started_at": "2026-12-03T05:11:49Z",
-        "finished_at": "2026-12-03T05:31:33Z"
+        "finished_at": "2026-12-03T05:31:33Z",
+        "scope": "integration"
       },
       {
         "run_id": "c2c6b438bfae431d99030bd1e8750cc8",
         "status": "completed",
         "started_at": "2026-12-03T04:27:37Z",
-        "finished_at": "2026-12-03T04:46:19Z"
+        "finished_at": "2026-12-03T04:46:19Z",
+        "scope": "integration"
       },
       {
         "run_id": "43160fe9a753469cb35cf23a6be9b280",
@@ -68689,6 +69361,10 @@
     "group": "NOAA 飞机 CO 剖面",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-07-17T00:00:00Z",
@@ -68705,7 +69381,8 @@
         "run_id": "695a25ff837444b9966b7c8d33813f3d",
         "status": "completed",
         "started_at": "2026-12-03T04:04:35Z",
-        "finished_at": "2026-12-03T04:13:17Z"
+        "finished_at": "2026-12-03T04:13:17Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T04:04:35Z",
@@ -68748,6 +69425,10 @@
     "group": "NOAA 飞机 CO 剖面",
     "role": "validation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2023-07-01T00:00:00Z",
       "end": "2023-07-17T00:00:00Z",
@@ -68764,7 +69445,8 @@
         "run_id": "a90f20bdd8f848e897ac2bae1df4b338",
         "status": "completed",
         "started_at": "2026-12-03T04:04:35Z",
-        "finished_at": "2026-12-03T04:13:17Z"
+        "finished_at": "2026-12-03T04:13:17Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-03T04:04:35Z",
@@ -69337,6 +70019,10 @@
     "group": "paper_table1",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-01-01",
       "end": "2020-01-01",
@@ -69376,6 +70062,10 @@
     "group": "paper_table1",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-01-01",
       "end": "2020-01-01",
@@ -69415,6 +70105,10 @@
     "group": "paper_table1",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-01-01",
       "end": "2020-01-01",
@@ -69454,6 +70148,10 @@
     "group": "paper_table1",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-01-01",
       "end": "2020-01-01",
@@ -69493,6 +70191,10 @@
     "group": "paper_table1",
     "role": "simulation",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-01-01",
       "end": "2020-01-01",
@@ -71052,6 +71754,10 @@
     "group": "paper_table1",
     "role": "all",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1997-01-01",
       "end": "2023-01-01",
@@ -71096,6 +71802,10 @@
     "group": "paper_table1",
     "role": "nofire",
     "category": "applications",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "1997-01-01",
       "end": "2023-01-01",
@@ -72528,6 +73238,10 @@
     "group": "historical",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2001",
       "end": "2016"
@@ -72547,7 +73261,8 @@
         "run_id": "8ec1620b8efb4dfaa007319ac4db1d33",
         "status": "completed",
         "started_at": "2026-12-02T08:42:12Z",
-        "finished_at": "2026-12-02T08:42:49Z"
+        "finished_at": "2026-12-02T08:42:49Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T08:41:52Z",
@@ -72594,6 +73309,10 @@
     "group": "historical",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2002",
       "end": "2022"
@@ -72613,7 +73332,8 @@
         "run_id": "daa6700a190e48e5aaecba2598b6490f",
         "status": "completed",
         "started_at": "2026-12-02T08:42:30Z",
-        "finished_at": "2026-12-02T08:42:57Z"
+        "finished_at": "2026-12-02T08:42:57Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T08:42:12Z",
@@ -72660,6 +73380,10 @@
     "group": "analytical_recovery",
     "role": "simulation",
     "category": "models",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2002",
       "end": "2302"
@@ -72679,7 +73403,8 @@
         "run_id": "08c9e5f34e314e898563d1a723eb2156",
         "status": "completed",
         "started_at": "2026-12-02T08:49:21Z",
-        "finished_at": "2026-12-02T08:49:27Z"
+        "finished_at": "2026-12-02T08:49:27Z",
+        "scope": "integration"
       },
       {
         "run_id": "36194f8dac5d4ae9994a1faaae55e14e",
@@ -74428,7 +75153,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z"
@@ -74443,7 +75172,8 @@
         "run_id": "recorded-result",
         "status": "completed",
         "started_at": "",
-        "finished_at": "2026-11-27T00:56:27Z"
+        "finished_at": "2026-11-27T00:56:27Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-27T00:56:27Z",
@@ -74505,7 +75235,11 @@
     "res": "全球 4°×5°",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01",
       "end": "2016-01-01",
@@ -74528,7 +75262,8 @@
         "run_id": "f852f7bb013a4c29bfe1568ea246d62a",
         "status": "completed",
         "started_at": "2026-12-02T08:28:21Z",
-        "finished_at": "2026-12-02T08:28:25Z"
+        "finished_at": "2026-12-02T08:28:25Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-26T23:33:16Z",
@@ -74578,7 +75313,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -74603,13 +75342,15 @@
         "run_id": "gcadj-tang-fig6a_ceds_20150101-20261202T095420",
         "status": "completed",
         "started_at": "2026-12-02T01:54:20Z",
-        "finished_at": "2026-12-02T01:54:30Z"
+        "finished_at": "2026-12-02T01:54:30Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6a_ceds_20150101",
         "status": "completed",
         "started_at": "2026-12-02T01:54:20Z",
-        "finished_at": "2026-12-02T01:54:30Z"
+        "finished_at": "2026-12-02T01:54:30Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T01:54:20Z",
@@ -74655,7 +75396,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -74680,13 +75425,15 @@
         "run_id": "gcadj-tang-fig6a_ceds_20150101_l05-20261202T100701",
         "status": "completed",
         "started_at": "2026-12-02T02:07:01Z",
-        "finished_at": "2026-12-02T02:07:37Z"
+        "finished_at": "2026-12-02T02:07:37Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6a_ceds_20150101_l05",
         "status": "completed",
         "started_at": "2026-12-02T02:07:01Z",
-        "finished_at": "2026-12-02T02:07:37Z"
+        "finished_at": "2026-12-02T02:07:37Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:07:01Z",
@@ -74732,7 +75479,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -74757,13 +75508,15 @@
         "run_id": "gcadj-tang-fig6a_ceds_20150101_l15-20261202T100701",
         "status": "completed",
         "started_at": "2026-12-02T02:07:01Z",
-        "finished_at": "2026-12-02T02:07:44Z"
+        "finished_at": "2026-12-02T02:07:44Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6a_ceds_20150101_l15",
         "status": "completed",
         "started_at": "2026-12-02T02:07:01Z",
-        "finished_at": "2026-12-02T02:07:44Z"
+        "finished_at": "2026-12-02T02:07:44Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:07:01Z",
@@ -74809,7 +75562,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -74834,13 +75591,15 @@
         "run_id": "aa6b8c9ab38c4d47bc2b277b611610d2",
         "status": "completed",
         "started_at": "2026-12-02T08:27:46Z",
-        "finished_at": "2026-12-02T08:27:55Z"
+        "finished_at": "2026-12-02T08:27:55Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6b-comput20-20261202T094412",
         "status": "completed",
         "started_at": "2026-12-02T01:44:12Z",
-        "finished_at": "2026-12-02T01:44:21Z"
+        "finished_at": "2026-12-02T01:44:21Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T01:44:12Z",
@@ -74887,7 +75646,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -74912,13 +75675,15 @@
         "run_id": "gcadj-tang-fig6b_ceds_20150101_l05-20261202T100738",
         "status": "completed",
         "started_at": "2026-12-02T02:07:38Z",
-        "finished_at": "2026-12-02T02:08:12Z"
+        "finished_at": "2026-12-02T02:08:12Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6b_ceds_20150101_l05",
         "status": "completed",
         "started_at": "2026-12-02T02:07:38Z",
-        "finished_at": "2026-12-02T02:08:12Z"
+        "finished_at": "2026-12-02T02:08:12Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:07:38Z",
@@ -74964,7 +75729,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -74989,13 +75758,15 @@
         "run_id": "gcadj-tang-fig6b_ceds_20150101_l15-20261202T100745",
         "status": "completed",
         "started_at": "2026-12-02T02:07:45Z",
-        "finished_at": "2026-12-02T02:08:24Z"
+        "finished_at": "2026-12-02T02:08:24Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6b_ceds_20150101_l15",
         "status": "completed",
         "started_at": "2026-12-02T02:07:45Z",
-        "finished_at": "2026-12-02T02:08:24Z"
+        "finished_at": "2026-12-02T02:08:24Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:07:45Z",
@@ -75041,7 +75812,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -75066,13 +75841,15 @@
         "run_id": "gcadj-tang-fig6c_ceds_20150101-20261202T095745",
         "status": "completed",
         "started_at": "2026-12-02T01:57:45Z",
-        "finished_at": "2026-12-02T01:57:58Z"
+        "finished_at": "2026-12-02T01:57:58Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6c_ceds_20150101",
         "status": "completed",
         "started_at": "2026-12-02T01:57:45Z",
-        "finished_at": "2026-12-02T01:57:58Z"
+        "finished_at": "2026-12-02T01:57:58Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T01:57:45Z",
@@ -75118,7 +75895,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -75143,13 +75924,15 @@
         "run_id": "gcadj-tang-fig6c_ceds_20150101_l05-20261202T100814",
         "status": "completed",
         "started_at": "2026-12-02T02:08:14Z",
-        "finished_at": "2026-12-02T02:09:04Z"
+        "finished_at": "2026-12-02T02:09:04Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6c_ceds_20150101_l05",
         "status": "completed",
         "started_at": "2026-12-02T02:08:14Z",
-        "finished_at": "2026-12-02T02:09:04Z"
+        "finished_at": "2026-12-02T02:09:04Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:08:14Z",
@@ -75195,7 +75978,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -75220,13 +76007,15 @@
         "run_id": "gcadj-tang-fig6c_ceds_20150101_l15-20261202T100825",
         "status": "completed",
         "started_at": "2026-12-02T02:08:25Z",
-        "finished_at": "2026-12-02T02:09:16Z"
+        "finished_at": "2026-12-02T02:09:16Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6c_ceds_20150101_l15",
         "status": "completed",
         "started_at": "2026-12-02T02:08:25Z",
-        "finished_at": "2026-12-02T02:09:16Z"
+        "finished_at": "2026-12-02T02:09:16Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:08:25Z",
@@ -75272,7 +76061,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -75297,13 +76090,15 @@
         "run_id": "gcadj-tang-fig6d_ceds_20150101-20261202T095430",
         "status": "completed",
         "started_at": "2026-12-02T01:54:30Z",
-        "finished_at": "2026-12-02T01:54:40Z"
+        "finished_at": "2026-12-02T01:54:40Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6d_ceds_20150101",
         "status": "completed",
         "started_at": "2026-12-02T01:54:30Z",
-        "finished_at": "2026-12-02T01:54:40Z"
+        "finished_at": "2026-12-02T01:54:40Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T01:54:30Z",
@@ -75349,7 +76144,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -75374,13 +76173,15 @@
         "run_id": "gcadj-tang-fig6d_ceds_20150101_l05-20261202T100905",
         "status": "completed",
         "started_at": "2026-12-02T02:09:05Z",
-        "finished_at": "2026-12-02T02:09:45Z"
+        "finished_at": "2026-12-02T02:09:45Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6d_ceds_20150101_l05",
         "status": "completed",
         "started_at": "2026-12-02T02:09:05Z",
-        "finished_at": "2026-12-02T02:09:45Z"
+        "finished_at": "2026-12-02T02:09:45Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:09:05Z",
@@ -75426,7 +76227,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-02T00:00:00Z",
@@ -75451,13 +76256,15 @@
         "run_id": "gcadj-tang-fig6d_ceds_20150101_l15-20261202T100917",
         "status": "completed",
         "started_at": "2026-12-02T02:09:17Z",
-        "finished_at": "2026-12-02T02:10:00Z"
+        "finished_at": "2026-12-02T02:10:00Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6d_ceds_20150101_l15",
         "status": "completed",
         "started_at": "2026-12-02T02:09:17Z",
-        "finished_at": "2026-12-02T02:10:00Z"
+        "finished_at": "2026-12-02T02:10:00Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:09:17Z",
@@ -75503,7 +76310,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-08T00:00:00Z",
@@ -75528,19 +76339,22 @@
         "run_id": "ba2565338ae64151bfa4aace02562fff",
         "status": "completed",
         "started_at": "2026-12-02T08:27:44Z",
-        "finished_at": "2026-12-02T08:28:53Z"
+        "finished_at": "2026-12-02T08:28:53Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6e_ceds_20150101-20261202T100404",
         "status": "completed",
         "started_at": "2026-12-02T02:04:04Z",
-        "finished_at": "2026-12-02T02:05:13Z"
+        "finished_at": "2026-12-02T02:05:13Z",
+        "scope": "integration"
       },
       {
         "run_id": "gcadj-tang-fig6e_ceds_20150101",
         "status": "completed",
         "started_at": "2026-12-02T02:04:04Z",
-        "finished_at": "2026-12-02T02:05:13Z"
+        "finished_at": "2026-12-02T02:05:13Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:04:04Z",
@@ -75587,7 +76401,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-08T00:00:00Z",
@@ -75612,7 +76430,8 @@
         "run_id": "gcadj-tang-fig6e_ceds_20150101_l05-20261202T100946",
         "status": "completed",
         "started_at": "2026-12-02T02:09:46Z",
-        "finished_at": "2026-12-02T02:13:56Z"
+        "finished_at": "2026-12-02T02:13:56Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:09:46Z",
@@ -75658,7 +76477,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-01-08T00:00:00Z",
@@ -75683,7 +76506,8 @@
         "run_id": "gcadj-tang-fig6e_ceds_20150101_l15-20261202T101001",
         "status": "completed",
         "started_at": "2026-12-02T02:10:01Z",
-        "finished_at": "2026-12-02T02:14:33Z"
+        "finished_at": "2026-12-02T02:14:33Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:10:01Z",
@@ -75729,7 +76553,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-02-01T00:00:00Z",
@@ -75754,7 +76582,8 @@
         "run_id": "gcadj-tang-fig6f_ceds_20150101-20261202T101452",
         "status": "completed",
         "started_at": "2026-12-02T02:14:52Z",
-        "finished_at": "2026-12-02T02:19:45Z"
+        "finished_at": "2026-12-02T02:19:45Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:14:52Z",
@@ -75800,7 +76629,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-02-01T00:00:00Z",
@@ -75825,7 +76658,8 @@
         "run_id": "gcadj-tang-fig6f_ceds_20150101_l05-20261202T101747",
         "status": "completed",
         "started_at": "2026-12-02T02:17:47Z",
-        "finished_at": "2026-12-02T02:22:19Z"
+        "finished_at": "2026-12-02T02:22:19Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:17:47Z",
@@ -75871,7 +76705,11 @@
     "res": "全球 4°×5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2015-01-01T00:00:00Z",
       "end": "2015-02-01T00:00:00Z",
@@ -75896,7 +76734,8 @@
         "run_id": "gcadj-tang-fig6f_ceds_20150101_l15-20261202T101747",
         "status": "completed",
         "started_at": "2026-12-02T02:17:47Z",
-        "finished_at": "2026-12-02T02:22:10Z"
+        "finished_at": "2026-12-02T02:22:10Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T02:17:47Z",
@@ -75942,7 +76781,11 @@
     "res": "全球 2°×2.5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-11-01T00:00:00Z",
       "end": "2021-01-01T00:00:00Z"
@@ -75965,7 +76808,8 @@
         "run_id": "hu_2024_yrdc-calendar-20261128",
         "status": "completed",
         "started_at": "2026-11-28T01:14:32Z",
-        "finished_at": "2026-11-29T04:10:53Z"
+        "finished_at": "2026-11-29T04:10:53Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-28T01:14:32Z",
@@ -76012,7 +76856,11 @@
     "res": "全球 2°×2.5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-11-01T02:00:00Z",
       "end": "2020-11-01T04:00:00Z"
@@ -76035,7 +76883,8 @@
         "run_id": "benchmark_learning_forward-20261129-IyNzyN",
         "status": "completed",
         "started_at": "2026-11-29T00:43:55Z",
-        "finished_at": "2026-11-29T00:44:25Z"
+        "finished_at": "2026-11-29T00:44:25Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-29T00:43:55Z",
@@ -76083,7 +76932,11 @@
     "res": "全球 2°×2.5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-11-01T02:00:00Z",
       "end": "2020-11-01T04:00:00Z"
@@ -76106,7 +76959,8 @@
         "run_id": "benchmark_learning_gradient-20261129-IyNzyN",
         "status": "completed",
         "started_at": "2026-11-29T00:46:33Z",
-        "finished_at": "2026-11-29T00:48:56Z"
+        "finished_at": "2026-11-29T00:48:56Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-11-29T00:46:33Z",
@@ -76154,7 +77008,11 @@
     "res": "全球 2°×2.5°，47 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2020-11-01T02:00:00Z",
       "end": "2020-11-01T04:00:00Z"
@@ -76177,7 +77035,8 @@
         "run_id": "benchmark_ceds_no_20201101-355287",
         "status": "completed",
         "started_at": "2026-12-02T01:47:06Z",
-        "finished_at": "2026-12-02T01:53:44Z"
+        "finished_at": "2026-12-02T01:53:44Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-02T01:47:06Z",
@@ -76213,7 +77072,11 @@
     "res": "全球 4°×5°",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2010-01-01T00:00:00Z",
       "end": "2010-01-01T06:00:00Z"
@@ -76257,7 +77120,11 @@
     "res": "全球 2°×2.5°，72 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2013-07-01T00:00:00Z",
       "end": "2013-07-08T00:00:00Z"
@@ -76276,25 +77143,29 @@
         "run_id": "imported-55624fd304ad62c3a12f8352",
         "status": "completed",
         "started_at": "2026-11-27T07:06:02Z",
-        "finished_at": "2026-11-27T07:14:46Z"
+        "finished_at": "2026-11-27T07:14:46Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-a0f38763f1269f25f604ca60",
         "status": "completed",
         "started_at": "2026-11-27T03:09:17Z",
-        "finished_at": "2026-11-27T03:12:17Z"
+        "finished_at": "2026-11-27T03:12:17Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-8ee76e5b06b93322e6896de3",
         "status": "completed",
         "started_at": "2026-11-27T03:09:17Z",
-        "finished_at": "2026-11-27T03:12:17Z"
+        "finished_at": "2026-11-27T03:12:17Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-16b56323799065611f056832",
         "status": "completed",
         "started_at": "2026-11-27T03:09:17Z",
-        "finished_at": "2026-11-27T03:12:17Z"
+        "finished_at": "2026-11-27T03:12:17Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-da6feeb7e8d7c93804910f28",
@@ -76352,7 +77223,11 @@
     "res": "全球 2°×2.5°，72 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2013-07-01T00:00:00Z",
       "end": "2013-08-01T00:00:00Z"
@@ -76371,25 +77246,29 @@
         "run_id": "imported-124afe85e0db605f39d9f402",
         "status": "completed",
         "started_at": "2026-11-27T07:06:02Z",
-        "finished_at": "2026-11-27T07:44:02Z"
+        "finished_at": "2026-11-27T07:44:02Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-631b0819de11e7cb6d5d9c2d",
         "status": "completed",
         "started_at": "2026-11-27T03:12:17Z",
-        "finished_at": "2026-11-27T03:25:05Z"
+        "finished_at": "2026-11-27T03:25:05Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-916f848c44495db16eeeeed3",
         "status": "completed",
         "started_at": "2026-11-27T03:09:17Z",
-        "finished_at": "2026-11-27T03:22:20Z"
+        "finished_at": "2026-11-27T03:22:20Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-2ea966c7efd172004ca96650",
         "status": "completed",
         "started_at": "2026-11-27T03:09:17Z",
-        "finished_at": "2026-11-27T03:22:20Z"
+        "finished_at": "2026-11-27T03:22:20Z",
+        "scope": "integration"
       },
       {
         "run_id": "imported-c01a3fab77c6cf99832484f1",
@@ -76447,7 +77326,11 @@
     "res": "全球 2°×2.5°，72 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2013-07-01T00:00:00Z",
       "end": "2013-07-01T03:00:00Z"
@@ -76518,7 +77401,11 @@
     "res": "全球 4°×5° · 72 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-07-01T00:00:00Z",
       "end": "2019-07-01T00:20:00Z"
@@ -76537,7 +77424,8 @@
         "run_id": "akinjole-2026-s1-352830_0",
         "status": "completed",
         "started_at": "2026-11-27T00:19:43Z",
-        "finished_at": "2026-11-27T00:29:52Z"
+        "finished_at": "2026-11-27T00:29:52Z",
+        "scope": "integration"
       },
       {
         "run_id": "akinjole-2026-s1-352819_0",
@@ -76586,7 +77474,11 @@
     "res": "全球 4°×5° · 72 层",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "start": "2019-07-01T00:00:00Z",
       "end": "2019-07-01T00:20:00Z"
@@ -76605,7 +77497,8 @@
         "run_id": "akinjole-2026-s2-352830_6",
         "status": "completed",
         "started_at": "2026-11-27T00:30:13Z",
-        "finished_at": "2026-11-27T00:40:21Z"
+        "finished_at": "2026-11-27T00:40:21Z",
+        "scope": "integration"
       },
       {
         "run_id": "akinjole-2026-s2-352819_6",
@@ -76654,7 +77547,11 @@
     "res": "101 × 101 个组合",
     "group": "benchmark",
     "role": "validation",
-    "category": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
     "period": {
       "length": "101 × 101 parameter sweep"
     },
@@ -76667,7 +77564,8 @@
         "run_id": "akinjole-2026-s3-352811_0",
         "status": "completed",
         "started_at": "2026-11-27T00:07:13Z",
-        "finished_at": "2026-11-27T00:07:46Z"
+        "finished_at": "2026-11-27T00:07:46Z",
+        "scope": "integration"
       },
       {
         "run_id": "akinjole-2026-s3-352809_0",

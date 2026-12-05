@@ -189,7 +189,8 @@
     byId("visible-prev").addEventListener("click", () => { page -= 1; renderStationList(); });
     byId("visible-next").addEventListener("click", () => { page += 1; renderStationList(); });
     byId("visible-csv").addEventListener("click", () => {
-      const filename = scope.isFixed() ? "obshub-stations-in-area.csv" : "obshub-stations-in-view.csv";
+      const label = scope.regions().length === 2 ? `area-${scope.active().toLowerCase()}` : scope.isFixed() ? "area" : "view";
+      const filename = `obshub-stations-in-${label}.csv`;
       downloadCsv(filename, ["station_id", "station_name", "network", "location", "latitude", "longitude"],
         visible.map(({network, code, site}) => [stationKey({network, code}), site.name, network.label, site.country, site.lat, site.lon]));
     });
@@ -319,7 +320,8 @@
       fitSelection.disabled = !selections.length;
       fitNetworks.disabled = !activeNetworks().some(network => network.markers.size);
       measurePair.hidden = selections.length !== 2;
-      const label = scope.isFixed() ? "Stations in area" : "Stations in view";
+      const label = scope.regions().length === 2 ? `Stations in Area ${scope.active()}`
+        : scope.isFixed() ? "Stations in area" : "Stations in view";
       showVisible.textContent = byId("visible-title").textContent = label;
       if (!flyout.hidden) refreshVisible();
     }

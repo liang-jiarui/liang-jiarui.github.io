@@ -109,7 +109,9 @@
     zoom >= map.getMinZoom() && zoom <= map.getMaxZoom();
   if (linkedView) map.setView([lat, lon], zoom, {animate: false});
   else fit(world, false);
-  const studyArea = window.createStudyArea({map, motion, initial: params.get("area")});
+  const studyArea = window.createStudyArea({
+    map, motion, initial: params.get("area"), initialB: params.get("areaB"), initialFocus: params.get("focusArea"),
+  });
   byId("world-view").addEventListener("click", () => fit(world, motion));
   byId("china-view").addEventListener("click", () => fit(china, motion));
   byId("layer-source").textContent = layerSource;
@@ -354,12 +356,12 @@
     scope: studyArea,
     linkedMode: params.get("region"),
     linkedSpeed: params.get("speed"),
+    linkedCoverage: params.get("coverage"),
     onSettings: saveSelection,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
     },
-    stationsInScope(networkId) {
-      const bounds = studyArea.bounds();
+    stationsInScope(networkId, bounds = studyArea.bounds()) {
       const {stations} = registry.get(networkId).data;
       return Object.entries(stations).filter(([, site]) => isMapped(site) && bounds.contains([site.lat, site.lon]));
     },
@@ -399,6 +401,10 @@
   map.on("studyareachange", () => {
     replay.updateRegion();
     saveSelection();
+  });
+  byId("compare-areas").addEventListener("click", () => {
+    replay.compareAreas();
+    byId("region-summary").focus({preventScroll: true});
   });
 
   const finder = byId("station-finder");
@@ -558,25 +564,32 @@
     if (periodSelect.value) url.searchParams.set("period", periodSelect.value);
     else url.searchParams.delete("period");
     if (url.searchParams.has("record") && matchingRows.length) url.searchParams.set("record", recordSelect.value);
-    const area = studyArea.value();
-    if (area) url.searchParams.set("area", area);
-    else url.searchParams.delete("area");
+    for (const [id, key] of [["A", "area"], ["B", "areaB"]]) {
+      const bounds = studyArea.value(id);
+      if (bounds) url.searchParams.set(key, bounds);
+      else url.searchParams.delete(key);
+    }
+    if (studyArea.active() === "B") url.searchParams.set("focusArea", "B");
+    else url.searchParams.delete("focusArea");
     if (activeFrame) {
       url.searchParams.set("metric", activeFrame.metric.id);
       url.searchParams.set("month", activeFrame.month);
       if (activeFrame.baselineMonth) url.searchParams.set("baseline", activeFrame.baselineMonth);
       else url.searchParams.delete("baseline");
-      const {region, speed} = replay.settings();
+      const {region, speed, coverage} = replay.settings();
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
       if (speed !== "1") url.searchParams.set("speed", speed);
       else url.searchParams.delete("speed");
+      if (coverage === "percent") url.searchParams.set("coverage", coverage);
+      else url.searchParams.delete("coverage");
     } else {
       url.searchParams.delete("metric");
       url.searchParams.delete("month");
       url.searchParams.delete("baseline");
       url.searchParams.delete("region");
       url.searchParams.delete("speed");
+      url.searchParams.delete("coverage");
     }
     return url;
   }

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOS-Chem Classic 14.8.0 · 官方一个月左右对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Classic 14.8.0 官方 benchmark 复现</h1>
+<p>EMH 作业 <code>356443</code> 已到达模拟终点。 已核对 9 个月度诊断文件、2 个终点重启及其变量和坐标。</p>
+<table>
+<thead>
+<tr>
+<th>左栏 · GEOS-Chem 官方 AWS</th>
+<th>右栏 · EarthModelHub Slurm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gcc-4x5-1Mon-14.8.0</code></td>
+<td>GCClassic <code>14.8.0</code>，同一 FullChem Benchmark 配置</td>
+</tr>
+<tr>
+<td>全球 4°×5°、72 层，MERRA-2</td>
+<td>全球 4°×5°、72 层，MERRA-2</td>
+</tr>
+<tr>
+<td>输送 600 s，化学与排放 1200 s</td>
+<td>输送 600 s，化学与排放 1200 s</td>
+</tr>
+<tr>
+<td>沙尘、生物源 VOC、海盐及土壤 NOₓ 在线计算</td>
+<td>沿用同一 HEMCO 在线开关</td>
+</tr>
+<tr>
+<td>初始重启 2019-07-01 00:00 UTC</td>
+<td>同一官方初始重启</td>
+</tr>
+<tr>
+<td>终点 2019-08-01 00:00 UTC</td>
+<td>终点 2019-08-01 00:00 UTC</td>
+</tr>
+<tr>
+<td>积分耗时 3:03:42</td>
+<td>积分耗时 1:56:45</td>
+</tr>
+<tr>
+<td>GNU Fortran 12.2</td>
+<td>GNU Fortran 15.2</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/RunGCC.txt">官方运行日志</a> · <a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/SetupRunDirectory_RunDirectory.tar.gz">官方运行目录</a> · <a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/RunGCC_OutputDir.tar.gz">官方参考输出</a></p>
+<p>EMH 从官方运行目录提取配置和初始重启，将 ExtData 指向本站输入。初始重启的 SHA-256 与官方归档一致。
+作业通过 Gallery 的 <code>runs launch --sbatch</code> 登记，由 <code>scripts/geoschem/official_benchmark.sbatch</code> 执行。</p>
+<h2>2019 年 7 月地表月均浓度</h2>
+<p>每行对照同一物种、同一时段的最低模式层浓度。左右图使用相同网格、投影、单位和色标。色标上限取官方场的第 99 百分位，全球均值按官方输出的格点面积加权。</p>
+<h3>地表 O₃</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/o3-official.png" alt="地表 O₃ 官方月均" loading="lazy" /></td>
+<td><img src="figures/o3-emh.png" alt="地表 O₃ EMH 月均" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 29.17553 ppb</td>
+<td>全球均值 29.17555 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>地表逐格 RMSE 为 0.0006634 ppb，最大绝对差为 0.02277 ppb。<a href="figures/o3-pair.png">下载左右对照 PNG</a> · <a href="figures/o3-difference.png">查看 EMH − 官方差值图</a></p>
+<h3>地表 CO</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/co-official.png" alt="地表 CO 官方月均" loading="lazy" /></td>
+<td><img src="figures/co-emh.png" alt="地表 CO EMH 月均" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 77.19426 ppb</td>
+<td>全球均值 77.19425 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>地表逐格 RMSE 为 0.0002065 ppb，最大绝对差为 0.005826 ppb。<a href="figures/co-pair.png">下载左右对照 PNG</a> · <a href="figures/co-difference.png">查看 EMH − 官方差值图</a></p>
+<h3>地表 NO₂</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/no2-official.png" alt="地表 NO₂ 官方月均" loading="lazy" /></td>
+<td><img src="figures/no2-emh.png" alt="地表 NO₂ EMH 月均" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 0.23544 ppb</td>
+<td>全球均值 0.23544 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>地表逐格 RMSE 为 1.705e-05 ppb，最大绝对差为 0.0006076 ppb。<a href="figures/no2-pair.png">下载左右对照 PNG</a> · <a href="figures/no2-difference.png">查看 EMH − 官方差值图</a></p>
+<p><a href="tables/figure-pairs.json">图件来源和配对数据</a></p>
+<h2>验收</h2>
+<p>验收先核对诊断文件、维度、变量、坐标和单位，再对照 O₃、CO、NO₂ 的地表月均场与三维终点重启。EMH 采用相对 RMSE（以官方场的 RMS 归一化）≤ 0.1% 且有限值掩膜一致，作为这六项的验收阈值。</p>
+<p><strong>通过</strong></p>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th style="text-align:right">相对 RMSE</th>
+<th style="text-align:right">掩膜差异格点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O3 surface monthly</td>
+<td style="text-align:right">0.0021%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O3 3-D final restart</td>
+<td style="text-align:right">0.0003%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>CO surface monthly</td>
+<td style="text-align:right">0.0002%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>CO 3-D final restart</td>
+<td style="text-align:right">0.0014%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NO2 surface monthly</td>
+<td style="text-align:right">0.0033%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NO2 3-D final restart</td>
+<td style="text-align:right">0.0049%</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/field-comparison.csv">全部 2006 个含经纬度的变量对照表</a></p>
+<p>复核在归档中确认作业终点，并用官方和 EMH 的 NetCDF 重新核对 6 项数值、坐标、单位与有效值掩码。三组图同用各物种的公共色标。<a href="tables/review-validation.json">复核数据</a></p>
+</article></main></body></html>

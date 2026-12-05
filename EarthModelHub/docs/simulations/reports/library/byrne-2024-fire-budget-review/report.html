@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byrne 2024 · 加拿大森林火季碳总量与区间左右对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>Byrne 2024 · 加拿大森林火季碳总量及不确定性</h1>
+<p>左图为论文发表的中心值和区间。右图从作者公开的 12 组 CO 与 CO₂ 逐日后验及三套总体 Monte Carlo 成员重新对原加拿大森林掩码积分，保留同一成员的两气体协方差。上下限采用三套火清单各自的不确定性包络。验收比较三个值，0.5 Tg C 对应论文整数取整。此验收覆盖归档通量的积分与不确定性复算。</p>
+<p>案例 <code>@byrne_2024_canada_fire/gcadj/gcadj_hemco_tang_2023/byrne_2023_archive</code>。运行 <code>9538659eb3a946e3bd8f478bf33408f2</code>。
+<a href="https://doi.org/10.1038/s41586-024-07878-z">参照出处</a> · <a href="https://doi.org/10.48577/jpl.V5GR9F">参考数据</a></p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>单位</th>
+<th style="text-align:right">比较数值</th>
+<th style="text-align:right">阈值</th>
+<th style="text-align:right">有效配对</th>
+<th style="text-align:right">掩码差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canadian forest fire carbon · Maximum absolute error</td>
+<td>Tg C</td>
+<td style="text-align:right">0.38047979</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>比较量</th>
+<th style="text-align:right">论文 (Tg C)</th>
+<th style="text-align:right">EMH (Tg C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中心值</td>
+<td style="text-align:right">647</td>
+<td style="text-align:right">646.854</td>
+</tr>
+<tr>
+<td>区间下限</td>
+<td style="text-align:right">570</td>
+<td style="text-align:right">570.380</td>
+</tr>
+<tr>
+<td>区间上限</td>
+<td style="text-align:right">727</td>
+<td style="text-align:right">726.804</td>
+</tr>
+</tbody>
+</table>
+<h2>Canadian forest fire carbon</h2>
+<p>论文的加拿大森林掩码，2023-05-01 至 2023-09-29 共 152 天覆盖。</p>
+<table>
+<thead>
+<tr>
+<th>参考结果</th>
+<th>EMH SSH 复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/byrne-carbon-reference.png" alt="参考结果" loading="lazy" /></td>
+<td><img src="figures/byrne-carbon-emh.png" alt="EMH 结果" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/byrne-carbon-pair.png">下载左右合成图</a></p>
+<p><a href="tables/review-validation.json">逐项数值证据</a></p>
+</article></main></body></html>

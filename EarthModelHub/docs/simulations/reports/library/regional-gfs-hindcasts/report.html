@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRF-CAMx-GFS 与 CMAQ-GFS · 配置及 2023 年站点对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>WRF-CAMx-GFS 与 CMAQ-GFS 配置及 2023 年站点回报试验</h1>
+<p><strong>2026-12-05</strong></p>
+<p>两条应用链共用 NOAA NCEP GFS 驱动的 WRF 区域气象。WRF-CAMx-GFS 将 WRF 气象转换为 CAMx 输入并积分惰性示踪剂。CMAQ-GFS 用 MCIP 生成 CMAQ 网格、逐小时气象及边界。站点对照评价两条链共用的 WRF 地面气象。区域污染物浓度的站点评价需要真实排放、污染物初边界场和化学输送积分。</p>
+<p>两次 2023 年回报均完成，每次从四站获得 11 组站点时次。相对同一批站点的原生 GFS 基线，7 月案例的 WRF 气温 RMSE 从 2.81 降到 2.10 °C，12 月案例的风速 RMSE 从 2.49 降到 2.19 m/s。7 月风速和 12 月气温的误差则增大。这里的 30 km WRF 属于区域重积分，原生 GFS 在约 40°N 的格距约为南北 28 km、东西 21 km。</p>
+<h2>模拟配置</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>实际设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WPS 和 WRF</td>
+<td>WPS 4.7.0、WRF-ARW 4.8.0，Intel MPI，单节点 4 个 WRF 进程。WPS 逐阶段核查 geogrid、气象输入准备和 metgrid，WRF 检查 <code>real.exe</code> 与 <code>wrf.exe</code> 的正常结束日志。</td>
+</tr>
+<tr>
+<td>区域和水平网格</td>
+<td>单域 Lambert 正形圆锥，中心 100°E、40°N，标准纬线 30°N 和 60°N，中央经线 100°E。网格距 30 km，WRF 南北和东西交错网格均为 21 点，质量格点为 20×20，无嵌套。</td>
+</tr>
+<tr>
+<td>垂直与动力</td>
+<td>33 个 eta 界面、32 个质量层，顶压 50 hPa，混合坐标 <code>hybrid_opt=2</code>，非静力，步长 150 秒，外边界宽度 5 格。</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>Lin 微物理 <code>mp_physics=2</code>、RRTM 长波 <code>ra_lw_physics=1</code>、Dudhia 短波 <code>ra_sw_physics=1</code>（辐射每 30 分钟），YSU 边界层 <code>bl_pbl_physics=1</code>、修订 MM5 近地层 <code>sf_sfclay_physics=1</code>、Noah 陆面 <code>sf_surface_physics=2</code>（四层土壤），Kain–Fritsch 对流 <code>cu_physics=1</code>，关闭城市冠层。</td>
+</tr>
+<tr>
+<td>气象边界和输出</td>
+<td>GFS 0.25°，同一 00 UTC 起报的 <code>+12、+15、+18 h</code>，每三小时更新边界。WRF 从 <code>+12 h</code> 冷启动，逐小时输出至 <code>+18 h</code>，含起止时次。</td>
+</tr>
+<tr>
+<td>WRF-CAMx-GFS</td>
+<td>WRF-CAMx 4.2 的 YSU 垂直扩散，<code>Kv</code> 下限 0.1 m²/s，城市下限 1.0 m²/s，关闭次网格云诊断选项。CAMx 7.10 使用 20×20×30 网格，最低 28 层逐层保留，顶部四层两两合并；2 个 CAMx MPI 进程承载主进程和计算进程。PPM 平流，最大步长 15 分钟，边界气象逐小时更新。惰性 <code>TGAS</code> 背景为 1 ppbv，低层四层的 4×4 初始浓度团为 1,000 ppbv。关闭化学、排放和干湿沉降，输出六个小时平均浓度场。</td>
+</tr>
+<tr>
+<td>CMAQ-GFS</td>
+<td>CMAQ 6.0 MCIP，I/O API NetCDF，<code>BTRIM=0</code>、<code>NTHIK=1</code>。CMAQ 质量网格 18×18×32，风场交错网格 19×19×32，三维边界 76 点×32 层。MCIP 使用 WRF 首时次计算前一小时增量，输出时刻从 13 UTC 至 18 UTC。</td>
+</tr>
+</tbody>
+</table>
+<p>物理选项和 WPS 处理方式见 <a href="https://www2.mmm.ucar.edu/wrf/users/wrf_users_guide/build/html/physics.html">WRF 物理文档</a> 和 <a href="https://www2.mmm.ucar.edu/wrf/users/wrf_users_guide/build/html/wps.html">WPS 用户指南</a>。MCIP 输入输出定义见 <a href="https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/CMAQ_UG_ch04_model_inputs.md">EPA CMAQ 用户指南</a>。</p>
+<h2>2026 年实时预报短测</h2>
+<p>两条链均取 2026-12-05 00 UTC 起报，积分 12–18 UTC，即北京时间 12 月 5 日 20:00 至 6 日 02:00。NOAA NOMADS 提供 84–116°E、29–51°N 的区域 GRIB2，WPS 用 <code>Vtable.GFS</code> 解码后插值。两例均通过七个 WRF 时次的网格尺寸、输出时间及七个气象变量有限值检查。 <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/nomads/">NOAA GFS 数据说明</a></p>
+<table>
+<thead>
+<tr>
+<th>应用</th>
+<th>Gallery 案例</th>
+<th style="text-align:right">Slurm</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WRF-CAMx-GFS</td>
+<td><code>@wrfcamx_gfs/wrfcamx/CAMx_v7.10/smoke</code></td>
+<td style="text-align:right"><code>357865</code></td>
+<td>CAMx 积分至 18 UTC，六个 <code>TGAS</code> 小时平均场通过时间和数值核查。最后一个小时平均场的格点最大值约 764 ppbv。</td>
+</tr>
+<tr>
+<td>CMAQ-GFS</td>
+<td><code>@cmaq_gfs/wrfcmaq/CMAQv6.0/smoke</code></td>
+<td style="text-align:right"><code>357861</code></td>
+<td>MCIP 正常结束。交叉点二维、三维气象、三维点网格和边界气象均有六个有效时次。</td>
+</tr>
+</tbody>
+</table>
+<h2>2023 年回报设计</h2>
+<p>用同年夏季和冬季各一个六小时窗口检验流程。起报日期不同，误差汇总应按案例阅读。两次回报只能说明这些站点和时段的样本表现。预报文件取自真实的历史起报档案，回报时将验证时段当作未来可用时段处理。 <a href="https://gdex.ucar.edu/datasets/d084001/">NCAR GDEX d084001</a></p>
+<table>
+<thead>
+<tr>
+<th>应用</th>
+<th>历史起报（UTC）</th>
+<th>回报有效时段（UTC）</th>
+<th>Gallery 案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WRF-CAMx-GFS</td>
+<td>2023-07-07 00:00</td>
+<td>2023-07-07 12:00–18:00</td>
+<td><code>@wrfcamx_gfs/wrfcamx/CAMx_v7.10/hindcast_20230707</code></td>
+</tr>
+<tr>
+<td>CMAQ-GFS</td>
+<td>2023-12-28 00:00</td>
+<td>2023-12-28 12:00–18:00</td>
+<td><code>@cmaq_gfs/wrfcmaq/CMAQv6.0/hindcast_20231228</code></td>
+</tr>
+</tbody>
+</table>
+<p>历史数据用 GDEX 的 NCSS 接口，从每个 GFS GRIB2 档案提取 95–105°E、36–44°N 的 NetCDF 子集。转换保留至少 100 Pa 的等压层温度、湿度、东西风、南北风和位势高度，以及 2 米、10 米和四层土壤所需字段。水域缺失积雪按 WPS 的水面填充值处理，水域缺失土壤数据置为 WPS 缺测值；陆地数据及预报有效时次须通过检查。随后写出 WPS v5 中间文件，再运行 metgrid 和 WRF。 <a href="https://gdex.ucar.edu/datasets/d084001/dataaccess/">GDEX 数据访问与子集说明</a></p>
+<h2>站点配对方法</h2>
+<p>选择 NOAA ISD Global Hourly 的 <code>FM-12</code> 地面天气报告，将站点和 WRF 输出按 UTC 原始时间精确配对。用大圆距离查找最近 WRF 质量格点，限制距离为 25 km，排除最外一圈格点。仍位于五格边界带的配对单独标识，并同时列出全体和内部格点的统计。对每个变量独立剔除缺测值，仅保留通过全部质量检查的 ISD 标志 <code>1</code> 和 <code>5</code>。以同一批站点和时刻的最近原生 GFS 格点作为基线，站压分别使用各自的格点高程作订正。 <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA ISD</a> · <a href="https://www.ncei.noaa.gov/nerms/api/document/5b2ced2e766e4f7091d66ab228a58813/download">ISD 编码与质控</a></p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>WRF</th>
+<th>ISD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 米气温</td>
+<td><code>T2</code> 减 273.15 转成 °C</td>
+<td><code>TMP</code> 除以 10</td>
+</tr>
+<tr>
+<td>地面风速</td>
+<td><code>√(U10² + V10²)</code>，m/s</td>
+<td><code>WND</code> 风速数值除以 10，使用风速独立质控标志</td>
+</tr>
+<tr>
+<td>站压</td>
+<td><code>PSFC</code> 除以 100，hPa</td>
+<td><code>MA1</code> 中的站压数值除以 10，使用站压独立质控标志</td>
+</tr>
+<tr>
+<td>高度订正站压</td>
+<td><code>PSFC</code> 乘以 <code>exp[−g(z站−z格)/(Rd×T2)]</code> 后换算成 hPa</td>
+<td>同一站压观测，用于检验地形高度差对结果的影响</td>
+</tr>
+</tbody>
+</table>
+<p>偏差定义为 WRF 减 ISD，同时计算平均绝对误差和均方根误差。高度订正用 WRF 气温近似两高度间平均温度，结果仍受地形平滑、边界控制、站点代表性和模式冷启动影响。</p>
+<h2>运行结果与站点误差</h2>
+<table>
+<thead>
+<tr>
+<th>回报</th>
+<th style="text-align:right">Slurm</th>
+<th>模型与终点核查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月 7 日 · WRF-CAMx-GFS</td>
+<td style="text-align:right"><code>357868</code></td>
+<td>WRF 输出 12–18 UTC 共七个时次。CAMx 完成 26 个主网格步，输出六个小时平均浓度场。末个小时平均 <code>TGAS</code> 最大值为 559.1 ppbv。</td>
+</tr>
+<tr>
+<td>12 月 28 日 · CMAQ-GFS</td>
+<td style="text-align:right"><code>357867</code></td>
+<td>WRF 输出 12–18 UTC 共七个时次。MCIP 完成 13–18 UTC 共六个时次。同一内部网格和时刻上，<code>TEMP2</code> 和 <code>PRSFC</code> 与 WRF 原值一致，<code>WSPD10</code> 与 WRF 矢量风速的最大绝对差为 9.54×10⁻⁷ m/s。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>NOAA ISD 站点</th>
+<th style="text-align:right">站高（m）</th>
+<th style="text-align:right">WRF 格点高（m）</th>
+<th style="text-align:right">最近格点距离（km）</th>
+<th>位置</th>
+<th>每次回报的有效报告时刻（UTC）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>马鬃山 <code>52323099999</code></td>
+<td style="text-align:right">1770</td>
+<td style="text-align:right">1785</td>
+<td style="text-align:right">13.8</td>
+<td>边界带</td>
+<td>12、15、18</td>
+</tr>
+<tr>
+<td>玉门镇 <code>52436099999</code></td>
+<td style="text-align:right">1527</td>
+<td style="text-align:right">1491</td>
+<td style="text-align:right">16.5</td>
+<td>边界带</td>
+<td>12、18</td>
+</tr>
+<tr>
+<td>酒泉肃州 <code>52533099999</code></td>
+<td style="text-align:right">1478</td>
+<td style="text-align:right">1510</td>
+<td style="text-align:right">13.2</td>
+<td>内部</td>
+<td>12、15、18</td>
+</tr>
+<tr>
+<td>张掖 <code>52652099999</code></td>
+<td style="text-align:right">1462</td>
+<td style="text-align:right">1649</td>
+<td style="text-align:right">11.0</td>
+<td>内部</td>
+<td>12、15、18</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>回报</th>
+<th>验证量</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">GFS RMSE</th>
+<th style="text-align:right">WRF 偏差</th>
+<th style="text-align:right">WRF MAE</th>
+<th style="text-align:right">WRF RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 月 7 日</td>
+<td>2 米气温（°C）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">2.81</td>
+<td style="text-align:right">+0.91</td>
+<td style="text-align:right">1.79</td>
+<td style="text-align:right">2.10</td>
+</tr>
+<tr>
+<td>7 月 7 日</td>
+<td>风速（m/s）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">3.01</td>
+<td style="text-align:right">+1.83</td>
+<td style="text-align:right">2.70</td>
+<td style="text-align:right">3.14</td>
+</tr>
+<tr>
+<td>7 月 7 日</td>
+<td>原始站压（hPa）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">6.10</td>
+<td style="text-align:right">−6.30</td>
+<td style="text-align:right">7.30</td>
+<td style="text-align:right">9.87</td>
+</tr>
+<tr>
+<td>7 月 7 日</td>
+<td>高度订正站压（hPa）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">1.12</td>
+<td style="text-align:right">−0.85</td>
+<td style="text-align:right">0.92</td>
+<td style="text-align:right">1.03</td>
+</tr>
+<tr>
+<td>12 月 28 日</td>
+<td>2 米气温（°C）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">1.31</td>
+<td style="text-align:right">+1.18</td>
+<td style="text-align:right">1.48</td>
+<td style="text-align:right">1.91</td>
+</tr>
+<tr>
+<td>12 月 28 日</td>
+<td>风速（m/s）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">2.49</td>
+<td style="text-align:right">+0.59</td>
+<td style="text-align:right">1.66</td>
+<td style="text-align:right">2.19</td>
+</tr>
+<tr>
+<td>12 月 28 日</td>
+<td>原始站压（hPa）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">7.74</td>
+<td style="text-align:right">−8.19</td>
+<td style="text-align:right">9.18</td>
+<td style="text-align:right">12.22</td>
+</tr>
+<tr>
+<td>12 月 28 日</td>
+<td>高度订正站压（hPa）</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">2.03</td>
+<td style="text-align:right">−2.04</td>
+<td style="text-align:right">2.04</td>
+<td style="text-align:right">2.12</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/station-evaluation.png" alt="两个回报窗口的 WRF 与 NOAA ISD 配对散点图" loading="lazy" /></p>
+<p>每列采用两次回报共用的横纵轴范围，虚线表示 1∶1，圆点和三角形分别表示内部和边界带站点。站压图使用经过高度订正的 WRF 值。</p>
+<p>仅用酒泉和张掖的六组内部配对复算，7 月气温 RMSE 仍由 3.13 降至 1.80 °C，12 月风速由 1.26 降至 1.08 m/s。张掖匹配的 WRF 格点比测站高约 187 m。应用高度订正后，两次 WRF 站压 RMSE 分别由 9.87、12.22 hPa 降至 1.03、2.12 hPa，说明这一配置下的直接站压偏差对地形高度差敏感。验证样本涵盖两个六小时窗口，适用范围为流程验证和个例诊断。</p>
+<h2>数据与复现</h2>
+<ul>
+<li><a href="tables/station-pairs.csv">逐站逐时配对表</a>含原始观测、GFS 和 WRF 值、插值距离、地形高度、边界带标识。<a href="tables/station-metrics.csv">误差汇总</a>包含全体、内部和逐站结果。</li>
+<li><a href="tables/input-provenance.json">输入和运行凭据</a>记录六个历史 GFS 文件、四个 ISD 文件及其 SHA-256，以及两次 Slurm 作业和输出核查。</li>
+<li>EarthModelHub 中使用 <code>python -m src.model.regional_gfs fetch &lt;案例 ID&gt;</code> 与 <code>python -m src.model.regional_gfs submit &lt;案例 ID&gt;</code> 重跑。<code>scripts/wrf/validate_gfs_stations.py</code> 读取相应 <code>wrfout</code>、原生 GFS 子集和观测 CSV，重建配对及图表。</li>
+</ul>
+</article></main></body></html>

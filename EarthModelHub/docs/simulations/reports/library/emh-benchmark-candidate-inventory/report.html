@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMH 存量 Benchmark 候选证据盘点 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>EMH 存量 Benchmark 候选证据盘点</h1>
+<p>盘点范围为首次启用正式验收门槛后的 179 个候选，覆盖 27 个任务。逐个 ID 对照了 Gallery 的运行状态、历次记录、可访问报告、所在机器的预检记录和配置中的参照链接。</p>
+<h2>运行验收结果</h2>
+<p>本轮接收已有运行。核对登记案例、成功记录和时段，并打开原生输出、数值验证表或带终止标记的原始日志。已有的正式签核沿用。运行验收使用实际完成的范围，例如 OSCAR 的先验集合，以及独立诊断或归档再分析。</p>
+<table>
+<thead>
+<tr>
+<th>结论</th>
+<th style="text-align:right">案例数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行验收通过</td>
+<td style="text-align:right">104</td>
+</tr>
+<tr>
+<td>已通过正式 benchmark</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>未定位匹配的完成运行</td>
+<td style="text-align:right">68</td>
+</tr>
+<tr>
+<td>失败或时段不符</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table>
+<p>京津冀 WRF 的 10 套配置已核对 FNL 气象输入，每套覆盖 497 个六小时时次。配置和输入覆盖已确认，仍待完整积分。旧报告中的未通过数值对照和源资料缺项继续保留。</p>
+<p><a href="tables/run-review.csv">下载逐项运行验收结果</a></p>
+<h2>首轮正式 benchmark 证据盘点</h2>
+<table>
+<thead>
+<tr>
+<th>盘点结论</th>
+<th style="text-align:right">案例数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有完成记录，待核对产物和独立参照</td>
+<td style="text-align:right">104</td>
+</tr>
+<tr>
+<td>未定位完成记录，先落实匹配终点</td>
+<td style="text-align:right">68</td>
+</tr>
+<tr>
+<td>优先处理失败或周期不符</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>已按逐项数值验收复核</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/candidate-audit.csv">下载 179 个案例的逐项证据清单</a></p>
+<p>EPA 12SE1 的两个 CMAQ 离线化学案例已逐格复算，FaIR 的 1pctCO₂ 案例已逐年复算。Byrne 火季碳总量和不确定区间已通过 SSH 重算。四个案例已完成独立签核。清单列有对应任务的参照与产物缺项。</p>
+<h2>证据缺项</h2>
+<p>42 个 OSCAR v3.1 候选复核了专题报告的参数范围。现有本地结果以 4 个未经筛选的先验成员生成，论文主色带源于约 1118 个稳定且经约束的成员。两者需先对齐集合定义和算法。</p>
+<p>京津冀的 30 个候选包含 10 组 CAMx、10 组 CMAQ 和 10 组 WRF 气象配置。旧项目的成对比较需补齐各成员的终点及独立站点、官方数据或论文参照。新登记的 CAMx 北京站点日试验有单独的时段和结果。</p>
+<p>GCClassic 14.8.0 北美 20 分钟集成测试已有官方配置，仍需同域、同层、同终点的官方数值产物。GEOS-Chem 12.3.0 亚洲嵌套短测的 OMP 对照属于本地回归，正式验收需要另行落实外部参考。</p>
+<p>EAM ne4 的两个 RFMIP 方法案例已从原生归档复算 360 对月均。配对的海温、海冰和入射短波一致，30 年全球平均强迫为 7.8143 W/m²，落在论文的模型范围内。两组使用 input4MIPs 1870–1879 年边界，正式 RFMIP 对照要求同一个模式的耦合 <code>piControl</code> 气候态，两例继续待核查。 <a href="../../library/fireearth-rfmip-ne4/report.html">既有对照报告</a> · <a href="https://doi.org/10.5194/gmd-9-3447-2016">RFMIP 协议</a> · <a href="https://acp.copernicus.org/articles/20/9591/2020/#Ch1.T2">模型比较表</a></p>
+<p>EAM ne4 的两个 AerChemMIP 火排放案例也已从原生归档复算 360 对月均。倍增火源的全球有效辐射强迫为 −0.3622 W/m²。当前两支均使用 F1850 自带海温海冰，正式对照所需的同版本耦合 <code>piControl</code> 边界仍缺。 <a href="../../library/cmip6-aerchemmip-fire/report.html">既有对照报告</a> · <a href="https://doi.org/10.5194/gmd-10-585-2017">AerChemMIP 协议</a></p>
+<p>Clow 的 POP2 和 MPAS-Ocean 两个一年试验已核对成功日志、归档和 <code>0002-01-01</code> 终点。两例使用 1958 年 JRA 强迫，论文的卫星采样针对 OMIP2 第二圈 2003–2016 年。这两次一年运行仍需同年同口径的独立参照。 <a href="../../library/clow-gomip-jra-1yr/report.html">一年 POP2 积分报告</a> · <a href="https://doi.org/10.1029/2024MS004908">Clow 等（2025）</a></p>
+<p>Nawaz 受体国再分析目前能复算全球中心总量，国别 Figure 3b 仍有最大差异 255.33 个百分点。AIM 的 24 个表值只有在试用等面积求和时全部对到发表精度，球面面积的原生物理总量与表值不同。这组案例仍需各自对应的算子或明确限定复算范围。</p>
+<p>Tang 的论文 Table 1 明确给 APEI CO 加 19% 的共排放修正。原生模块复跑总量 6.172267 Tg CO 能取整为论文的 6.17，但所用代码中的修正处于注释状态。GFED4 复算得 437.133843 Tg CO，取整后与表中的 GC-v12 一致，待复现 GC-Adjoint-HEMCO 列的 435.89 Tg CO。MIX 和 NEI2011 与目标列分别差 0.2711 和 0.1540 Tg CO，仍缺作者预处理输入，NEI 的工作日与周末数组映射也需核对。DICE＋EDGARv43 为 86.5048 Tg CO，目标为 83.02 Tg CO。 <a href="../../library/tang-2023-gcadj-hemco-report/report.html">逐月复算证据</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文 Table 1</a></p>
+</article></main></body></html>

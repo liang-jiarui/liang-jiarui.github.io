@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRF–CMAQ v6.0 · EPA AQS 地表 O₃ 左右对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>WRF–CMAQ v6.0 · EPA AQS 地表臭氧左右对照</h1>
+<p>案例 <code>@advanced_official_benchmarks/wrfcmaq/CMAQv6.0/epa_twoway</code>。运行 <code>6c6cbf1bf0fd4b06a978bfeef56f02cd</code>。在 comput18 上通过 SSH 执行 WRF 4.5.1 与 CMAQ v6.0 双向耦合，2018-07-01 00:00 至 2018-07-02 00:00 UTC，12 km 的 12NE3 网格、CRACMM3、8 MPI 进程。
+案例 <code>@advanced_official_benchmarks/wrfcmaq/CMAQv6.0/epa_twoway</code>。原积分 <code>4b547fecdb9e44ad8a2326cefd8ea759</code> 在 comput18 通过 SSH 执行。独立复核运行 <code>6c6cbf1bf0fd4b06a978bfeef56f02cd</code> 验证原积分日志、终点和逐小时产物。原进程完成积分后在记录参考压缩包摘要时退出。比较窗为 2018-07-01 00:00 至 2018-07-02 00:00 UTC，WRF 4.5.1–CMAQ v6.0 双向耦合，12NE3、CRACMM3、8 MPI 进程。
+EPA RSIG 提供同一日 AQS 44201 小时臭氧观测。按 UTC 小时起点配对 CMAQ ACONC 地表 O₃。将站点投影到原模式网格，跳过边界一圈，保留至少 20 个有效小时的站点。保留 292 站、281 个不同网格和 6797 对站点时次。统计使用全部站点时次，地图按网格合并，时序按小时汇总站点。各对图使用相同站点、小时和 0–126.94335 ppb 的浓度范围。<a href="https://usepa.github.io/CMAQ/DOCS/Users_Guide/CMAQ_UG_ch07_model_outputs.html#aconc">CMAQ ACONC 定义</a></p>
+<p>起始场和气象输入来自 EPA 12NE3 的两日输入包。当前输入缺少非光合植被和 NLDN 资料，运行关闭相应扬尘修正和闪电 NOₓ，并从起始时刻纳入全部有效小时。表中阈值为本案例预先登记的验收要求。 <a href="https://doi.org/10.15139/S3/X5SZM2">EPA 输入包</a></p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th style="text-align:right">结果</th>
+<th style="text-align:right">阈值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute normalized mean bias</td>
+<td style="text-align:right">6.92%</td>
+<td style="text-align:right">20.00%</td>
+</tr>
+<tr>
+<td>Normalized mean error</td>
+<td style="text-align:right">26.20%</td>
+<td style="text-align:right">35.00%</td>
+</tr>
+</tbody>
+</table>
+<p>本次单日站点 O₃ 验收通过。</p>
+<table>
+<thead>
+<tr>
+<th>EPA AQS 站点参照</th>
+<th>EMH WRF–CMAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/reference.png" alt="AQS 站点均值" loading="lazy" /></td>
+<td><img src="figures/emh.png" alt="EMH 对应站点均值" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/pair.png">空间分布左右合成图</a></p>
+<table>
+<thead>
+<tr>
+<th>EPA AQS 小时站网均值</th>
+<th>EMH WRF–CMAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/hourly-reference.png" alt="AQS 小时站网均值" loading="lazy" /></td>
+<td><img src="figures/hourly-emh.png" alt="EMH 小时站网均值" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/hourly-pair.png">小时序列左右合成图</a> · <a href="tables/paired-station-hours.csv">逐站逐时配对</a> · <a href="https://ofmpub.epa.gov/rsig/rsigserver?SERVICE=wcs&amp;VERSION=1.0.0&amp;REQUEST=GetCoverage&amp;FORMAT=ascii&amp;COVERAGE=aqs.ozone&amp;TIME=2018-07-01T00:00:00Z/2018-07-01T23:59:59Z&amp;BBOX=-96,31,-63,54&amp;COMPRESS=1">EPA 查询</a></p>
+</article></main></body></html>

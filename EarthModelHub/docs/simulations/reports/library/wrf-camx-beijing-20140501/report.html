@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRF–CAMx 6.20 · 北京地表 O₃ 左右对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>WRF–CAMx 6.20 · 北京地表 O₃ 小时对照</h1>
+<p>案例 <code>@advanced_official_benchmarks/wrfcamx/CAMx_v6.20/published_ozone</code>。SSH 运行 <code>301114d0672445298f72100ea793b401</code>，从 2014-05-01 00:00 UTC 积分到 2014-05-02 00:00 UTC。采用 C01 存档 WRF 气象、CAMx 6.20、125 km 网格和 1 线程。</p>
+<p>北京时间换算为 UTC，档案小时按一小时区间终点处理，与 CAMx ETFLAG 配对。观测由 μg m⁻³ 按 22.4 L mol⁻¹ 换算为 ppb，CAMx 从 ppm 换算为 ppb。使用公开站点经纬度投影到 CAMx Lambert 原网格。保留 12 站及 288 对有效站点时次，覆盖 1 个网格单元。两图显示共同有效样本及相同色标。</p>
+<p>一天的比较只检验该配置这一窗口内的小时 O₃。125 km 网格内多站共用其模式值，分数按站点时次加权。绝对归一化平均偏差和归一化平均误差均以观测总量为分母。阈值是登记在案例中的一日筛查阈值。</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th style="text-align:right">数值</th>
+<th style="text-align:right">阈值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute normalized mean bias</td>
+<td style="text-align:right">27.60%</td>
+<td style="text-align:right">20.00%</td>
+</tr>
+<tr>
+<td>Normalized mean error</td>
+<td style="text-align:right">35.91%</td>
+<td style="text-align:right">35.00%</td>
+</tr>
+</tbody>
+</table>
+<p>数值验收未通过。</p>
+<table>
+<thead>
+<tr>
+<th>北京站点档案</th>
+<th>EMH / CAMx 6.20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/ozone-reference.png" alt="北京监测站" loading="lazy" /></td>
+<td><img src="figures/ozone-emh.png" alt="EMH 配对值" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/ozone-pair.png">左右合成图</a> · <a href="tables/paired-station-hours.csv">逐站逐时数据</a></p>
+<p><a href="https://doi.org/10.5194/acp-22-8935-2022">使用该空气质量档案的论文</a> · <a href="https://quotsoft.net/air/">北京站点小时档案</a> · <a href="https://doi.org/10.5281/zenodo.10823812">站点经纬度</a></p>
+</article></main></body></html>

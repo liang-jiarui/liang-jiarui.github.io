@@ -51,6 +51,10 @@
 
   const world = [[-90, -180], [90, 180]];
   const china = [[3, 72], [55, 136]];
+  const regionalViews = {
+    china: {bounds: china, zoom: 2},
+    beijing: {bounds: [[39.45, 115.62], [40.72, 117.45]], zoom: 4},
+  };
   const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stationZoom = 3;
   const map = L.map("map", {
@@ -284,46 +288,93 @@
   }
 
   const networkStatus = byId("network-status");
+  const networkSwitch = byId("network-switch");
+  const showAll = byId("show-all-networks");
+
+  function syncNetworkControls() {
+    const active = [...registry.values()].filter(network => network.visible);
+    showAll.setAttribute("aria-pressed", String(active.length === registry.size));
+    for (const network of registry.values()) {
+      network.toggle.title = `${network.visible ? "Hide" : "Show"} ${network.label}`;
+      network.toggle.setAttribute("aria-pressed", String(network.visible));
+      network.name.setAttribute("aria-pressed", String(network.visible && active.length === 1));
+    }
+    const failed = [...registry.values()].filter(network => network.failed).map(network => network.label);
+    const pending = active.filter(network => !network.group).map(network => network.label);
+    networkStatus.textContent = failed.length ? `Unavailable: ${failed.join(", ")}. Click to retry.`
+      : pending.length ? `Loading ${pending.join(", ")}…` : "";
+  }
+
   async function setNetworkVisible(network, visible) {
     network.visible = visible;
-    network.button.setAttribute("aria-pressed", String(visible));
+    network.failed = false;
+    syncNetworkControls();
     if (!visible) {
-      network.group?.remove();
-      map.fire("observationnetworkchange");
+      if (network.group && map.hasLayer(network.group)) {
+        network.group.remove();
+        map.fire("observationnetworkchange");
+      }
       return;
     }
+    const request = network.request ||= loadNetwork(network);
     try {
-      if (!network.request) {
-        networkStatus.textContent = `Loading ${network.label}…`;
-        network.request = loadNetwork(network);
+      await request;
+      if (network.visible && !map.hasLayer(network.group)) {
+        network.group.addTo(map);
+        map.fire("observationnetworkchange");
       }
-      await network.request;
-      if (network.visible) network.group.addTo(map);
-      if (networkStatus.textContent === `Loading ${network.label}…`) networkStatus.textContent = "";
     } catch (error) {
-      network.request = undefined;
-      network.visible = false;
-      network.button.setAttribute("aria-pressed", "false");
-      networkStatus.textContent = `Could not load ${network.label}. Select it to retry.`;
+      if (network.request === request) {
+        network.failed = network.visible;
+        network.visible = false;
+        network.request = undefined;
+      }
     } finally {
-      map.fire("observationnetworkchange");
+      syncNetworkControls();
     }
   }
 
+  function focusRegion(network) {
+    const view = regionalViews[network.extent];
+    if (view && (map.getZoom() < view.zoom || !L.latLngBounds(view.bounds).contains(map.getCenter()))) {
+      fit(view.bounds, motion);
+    }
+  }
+
+  function changeNetwork(network, visible) {
+    if (!visible) {
+      if (replay.current()?.network === network.id) replay.close();
+      if (selectedStation?.network === network) toggleChart(false);
+    }
+    return setNetworkVisible(network, visible);
+  }
+
   for (const config of networks) {
-    const button = node("button", config.label);
-    button.type = "button";
-    button.style.setProperty("--network-color", config.color);
-    button.setAttribute("aria-pressed", "false");
-    const network = {...config, button, markers: new Map()};
-    button.addEventListener("click", async () => {
-      if (network.visible && replay.current()?.network === network.id) replay.close();
-      await setNetworkVisible(network, !network.visible);
-      if (network.visible && network.extent === "china" && map.getZoom() < 2) fit(china, motion);
+    const chip = node("span", null, "network-chip");
+    const toggle = node("button", null, "network-toggle");
+    const name = node("button", config.label, "network-name");
+    chip.dataset.network = config.id;
+    chip.style.setProperty("--network-color", config.color);
+    toggle.type = name.type = "button";
+    toggle.setAttribute("aria-label", `${config.label} visibility`);
+    name.title = `Show only ${config.label}`;
+    const network = {...config, toggle, name, visible: false, markers: new Map()};
+    toggle.addEventListener("click", () => changeNetwork(network, !network.visible));
+    name.addEventListener("click", async () => {
+      for (const other of registry.values()) {
+        if (other !== network) changeNetwork(other, false);
+      }
+      await changeNetwork(network, true);
+      if (network.visible && [...registry.values()].every(other => other === network || !other.visible)
+          && !studyArea.isFixed()) focusRegion(network);
     });
-    byId("network-switch").append(button);
+    chip.append(toggle, name);
+    networkSwitch.append(chip);
     registry.set(network.id, network);
   }
+  showAll.addEventListener("click", () => {
+    for (const network of registry.values()) changeNetwork(network, true);
+  });
 
   function frameObservation(frame, code) {
     const value = frame.observed[code];
@@ -370,14 +421,15 @@
       const {stations} = registry.get(networkId).data;
       return Object.entries(stations).filter(([, site]) => isMapped(site) && bounds.contains([site.lat, site.lon]));
     },
-    preferredMetric: () => selectedStation ? `${selectedStation.network.id}-${selectedVariable}` : undefined,
+    preferredMetric: () => selectedStation?.network.visible ? `${selectedStation.network.id}-${selectedVariable}` : undefined,
+    isNetworkVisible: id => registry.get(id)?.visible,
     async onPrepare(metric, previous, keepStation) {
       const network = registry.get(metric.network);
-      if (!network.visible || !network.group) await setNetworkVisible(network, true);
+      if (!network.visible || !network.group || !map.hasLayer(network.group)) await setNetworkVisible(network, true);
       if (!network.visible || replay.current() !== metric) return false;
       if (!keepStation && !studyArea.isFixed() && previous?.network !== metric.network) {
-        if (network.extent === "china" && !L.latLngBounds(china).contains(map.getCenter())) fit(china, motion);
-        if (network.extent !== "china" && map.getZoom() > 2) fit(world, motion);
+        if (network.extent) focusRegion(network);
+        else if (map.getZoom() > 2) fit(world, motion);
       }
       if (selectedStation?.network === network) {
         if (selectedVariable !== metric.variable && stationRows.some(row => row.variable === metric.variable)) {
@@ -1060,13 +1112,10 @@
     const defaultNetwork = registry.get("noaa");
     let initial = network || defaultNetwork;
     const linkedNetworks = params.has("networks") ? new Set(params.get("networks").split(",")) : undefined;
-    const visible = [...registry.values()].filter(network =>
-      linkedNetworks ? linkedNetworks.has(network.id) : network.visible || network === initial);
-    await Promise.all(visible.map(network => setNetworkVisible(network, true)));
-    if (linkedNetworks) await Promise.all([...registry.values()].filter(network => !visible.includes(network))
-      .map(network => setNetworkVisible(network, false)));
-    if (selectedStation) return;
-    if (!initial.visible && !linkedNetworks) initial = defaultNetwork;
+    for (const config of networks) {
+      const network = registry.get(config.id);
+      setNetworkVisible(network, linkedNetworks ? linkedNetworks.has(network.id) : config.visible || network === initial);
+    }
     try {
       initial.data ||= await loadIndex(initial);
     } catch (error) {
@@ -1076,7 +1125,9 @@
     if (selectedStation) return;
     const code = [linkedCode, initial.example || "WLG", Object.keys(initial.data.stations)[0]]
       .find(value => Object.hasOwn(initial.data.stations, value));
+    const open = initial.visible || Boolean(linkedCode);
     selectStation(initial, code, true);
+    if (!open) toggleChart(false);
     if (!linkedView && studyArea.isFixed()) studyArea.fit();
     else if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
   }

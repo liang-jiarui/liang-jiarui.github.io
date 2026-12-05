@@ -61,7 +61,7 @@
     element.append(full, compact);
   }
 
-  window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, onPrepare, onFrame,
+  window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onPrepare, onFrame,
     stationsInScope, scope, linkedMode, linkedSpeed, linkedCoverage, linkedDifference, onSettings, selectPair, downloadCsv}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
@@ -559,9 +559,12 @@
 
     function open(id, month, keepStation = false, linkedBaseline) {
       const requested = metrics.find(item => item.id === id);
-      const next = requested || metric || metrics.find(item => item.id === preferredMetric()) || metrics[0];
+      const preferred = metrics.find(item => item.id === preferredMetric());
+      const previous = metric && isNetworkVisible(metric.network) ? metric : undefined;
+      const next = requested || preferred || previous || metrics.find(item => isNetworkVisible(item.network)) || metrics[0];
       if (!next) return;
       const same = next === metric;
+      if (!requested && metric && !previous) baselineMonth = undefined;
       const nextYear = validMonth(month) ? month.slice(0, 4) : same ? year : undefined;
       const nextMonth = validMonth(month) ? monthIndex(month) : same ? Number(slider.value) : undefined;
       if (validMonth(linkedBaseline)) baselineMonth = linkedBaseline;

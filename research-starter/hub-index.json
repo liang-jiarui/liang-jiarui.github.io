@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T04:11:31Z",
+  "updated_at": "2026-12-05T04:32:09Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -93,7 +93,7 @@
         "1850-01-02",
         "@advanced_model_checks/ctsm/ctsm5_4/benchmark",
         "CTSM",
-        "I1850Clm60BgcCropCrujra",
+        "I1850Clm60SpCrujra",
         "advanced_ctsm_benchmark",
         "advanced_model_checks",
         "benchmark",
@@ -102,7 +102,7 @@
         "f19_f19_mg17",
         "五个模型的短测与数值基准"
       ],
-      "description": "两次独立冷启动逐变量比较陆面和耦合器的一天终点状态，关闭 C14"
+      "description": "两次独立冷启动逐变量比较规定植被季节变化实验的一天陆面与耦合器终点"
     },
     {
       "id": "emh:simulation:@advanced_model_checks/ctsm/ctsm5_4/smoke",
@@ -115,7 +115,7 @@
         "1850-01-02",
         "@advanced_model_checks/ctsm/ctsm5_4/smoke",
         "CTSM",
-        "I1850Clm60BgcCropCrujra",
+        "I1850Clm60SpCrujra",
         "advanced_ctsm_smoke",
         "advanced_model_checks",
         "ctsm",
@@ -124,7 +124,7 @@
         "smoke",
         "五个模型的短测与数值基准"
       ],
-      "description": "CRU-JRA 强迫的陆面、植被、作物与径流积分，关闭 C14"
+      "description": "CRU-JRA 强迫的陆面与径流一天冷启动积分，采用规定植被季节变化"
     },
     {
       "id": "emh:simulation:@advanced_model_checks/wrfcamx/CAMx_v6.20/benchmark",
@@ -40673,6 +40673,26 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@advanced_model_checks/ctsm/ctsm5_4/benchmark",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CTSM · 数值基准",
+      "description": "两次独立冷启动逐变量比较规定植被季节变化实验的一天陆面与耦合器终点",
+      "url": "../EarthModelHub/docs/simulations/?q=%40advanced_model_checks%2Fctsm%2Fctsm5_4%2Fbenchmark",
+      "date": "2026-12-05T04:32:09Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@advanced_model_checks/ctsm/ctsm5_4/smoke",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CTSM · 短测",
+      "description": "CRU-JRA 强迫的陆面与径流一天冷启动积分，采用规定植被季节变化",
+      "url": "../EarthModelHub/docs/simulations/?q=%40advanced_model_checks%2Fctsm%2Fctsm5_4%2Fsmoke",
+      "date": "2026-12-05T04:32:09Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:advanced_model_checks",
       "hub": "EMH",
       "type": "Task",
@@ -40718,26 +40738,6 @@
       "title": "CHEEREIO · 短测",
       "description": "LETKF 与发布包的离线同化回归",
       "url": "../EarthModelHub/docs/simulations/?q=%40advanced_model_checks%2Fcheereio%2Fv1.3.1%2Fsmoke",
-      "date": "2026-12-05T04:11:31Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@advanced_model_checks/ctsm/ctsm5_4/benchmark",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CTSM · 数值基准",
-      "description": "两次独立冷启动逐变量比较陆面和耦合器的一天终点状态，关闭 C14",
-      "url": "../EarthModelHub/docs/simulations/?q=%40advanced_model_checks%2Fctsm%2Fctsm5_4%2Fbenchmark",
-      "date": "2026-12-05T04:11:31Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@advanced_model_checks/ctsm/ctsm5_4/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CTSM · 短测",
-      "description": "CRU-JRA 强迫的陆面、植被、作物与径流积分，关闭 C14",
-      "url": "../EarthModelHub/docs/simulations/?q=%40advanced_model_checks%2Fctsm%2Fctsm5_4%2Fsmoke",
       "date": "2026-12-05T04:11:31Z",
       "change": "added"
     },

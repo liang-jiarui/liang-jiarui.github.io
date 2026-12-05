@@ -27482,9 +27482,25 @@
       "end_exclusive": true
     },
     "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261615",
+        "status": "completed",
+        "started_at": "2026-09-30T02:02:25Z",
+        "finished_at": "2026-10-02T04:27:46Z"
+      },
+      {
+        "run_id": "fireearth-slurm-261052",
+        "status": "failed",
+        "started_at": "2026-09-26T04:11:01Z",
+        "finished_at": "2026-09-26T15:52:46Z"
+      }
+    ],
+    "created_at": "2026-09-26T04:11:01Z",
+    "result_time": "2026-10-02T04:27:46Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -27492,11 +27508,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e57_atm_FCSD_HCO_ALL_SSP245_2030 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e57_atm_FCSD_HCO_ALL_SSP245_2030"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -27521,9 +27537,25 @@
       "end_exclusive": true
     },
     "source_actual_period": {},
-    "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "source_success": true,
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261617",
+        "status": "completed",
+        "started_at": "2026-09-30T02:12:30Z",
+        "finished_at": "2026-10-02T04:58:52Z"
+      },
+      {
+        "run_id": "fireearth-slurm-261054",
+        "status": "failed",
+        "started_at": "2026-09-26T04:21:40Z",
+        "finished_at": "2026-09-26T16:41:35Z"
+      }
+    ],
+    "created_at": "2026-09-26T04:21:40Z",
+    "result_time": "2026-10-02T04:58:52Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -27531,11 +27563,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e58_atm_FCSD_HCO_NoFIRE_SSP245_2030 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e58_atm_FCSD_HCO_NoFIRE_SSP245_2030"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -27639,8 +27671,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261056",
+        "status": "failed",
+        "started_at": "2026-09-26T15:52:53Z",
+        "finished_at": "2026-09-27T03:34:11Z"
+      }
+    ],
+    "created_at": "2026-09-26T15:52:53Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -27648,11 +27689,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e61_atm_FCSD_HCO_ALL_SSP245_2050 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e61_atm_FCSD_HCO_ALL_SSP245_2050"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -27678,8 +27719,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261058",
+        "status": "failed",
+        "started_at": "2026-09-26T16:41:53Z",
+        "finished_at": "2026-09-27T04:17:45Z"
+      }
+    ],
+    "created_at": "2026-09-26T16:41:53Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -27687,11 +27737,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e62_atm_FCSD_HCO_NoFIRE_SSP245_2050 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e62_atm_FCSD_HCO_NoFIRE_SSP245_2050"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28029,8 +28079,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261060",
+        "status": "failed",
+        "started_at": "2026-09-27T03:34:23Z",
+        "finished_at": "2026-09-27T15:15:47Z"
+      }
+    ],
+    "created_at": "2026-09-27T03:34:23Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28038,11 +28097,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e71_atm_FCSD_HCO_ALL_SSP245_2100 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e71_atm_FCSD_HCO_ALL_SSP245_2100"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28068,8 +28127,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261062",
+        "status": "failed",
+        "started_at": "2026-09-27T04:17:53Z",
+        "finished_at": "2026-09-27T15:52:58Z"
+      }
+    ],
+    "created_at": "2026-09-27T04:17:53Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28077,11 +28145,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e72_atm_FCSD_HCO_NoFIRE_SSP245_2100 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e72_atm_FCSD_HCO_NoFIRE_SSP245_2100"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28107,8 +28175,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261064",
+        "status": "failed",
+        "started_at": "2026-09-27T15:15:55Z",
+        "finished_at": "2026-09-28T02:56:43Z"
+      }
+    ],
+    "created_at": "2026-09-27T15:15:55Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28116,11 +28193,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e73_atm_FCSD_HCO_ALL_SSP370_2030 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e73_atm_FCSD_HCO_ALL_SSP370_2030"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28146,8 +28223,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261070",
+        "status": "failed",
+        "started_at": "2026-09-27T15:53:05Z",
+        "finished_at": "2026-09-28T03:28:57Z"
+      }
+    ],
+    "created_at": "2026-09-27T15:53:05Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28155,11 +28241,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e74_atm_FCSD_HCO_NoFIRE_SSP370_2030 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e74_atm_FCSD_HCO_NoFIRE_SSP370_2030"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28263,8 +28349,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261072",
+        "status": "failed",
+        "started_at": "2026-09-28T02:56:56Z",
+        "finished_at": "2026-09-28T14:38:09Z"
+      }
+    ],
+    "created_at": "2026-09-28T02:56:56Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28272,11 +28367,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e77_atm_FCSD_HCO_ALL_SSP370_2050 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e77_atm_FCSD_HCO_ALL_SSP370_2050"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28302,8 +28397,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261074",
+        "status": "failed",
+        "started_at": "2026-09-28T03:29:06Z",
+        "finished_at": "2026-09-28T15:04:28Z"
+      }
+    ],
+    "created_at": "2026-09-28T03:29:06Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28311,11 +28415,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e78_atm_FCSD_HCO_NoFIRE_SSP370_2050 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e78_atm_FCSD_HCO_NoFIRE_SSP370_2050"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28653,8 +28757,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261090",
+        "status": "failed",
+        "started_at": "2026-09-28T14:38:27Z",
+        "finished_at": "2026-09-29T02:20:02Z"
+      }
+    ],
+    "created_at": "2026-09-28T14:38:27Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28662,11 +28775,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e87_atm_FCSD_HCO_ALL_SSP370_2100 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e87_atm_FCSD_HCO_ALL_SSP370_2100"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -28692,8 +28805,17 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-11-19T03:15:52Z",
-    "created_at_kind": "configuration",
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-261107",
+        "status": "failed",
+        "started_at": "2026-09-28T15:04:36Z",
+        "finished_at": "2026-09-29T02:40:00Z"
+      }
+    ],
+    "created_at": "2026-09-28T15:04:36Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "failed",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -28701,11 +28823,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e88_atm_FCSD_HCO_NoFIRE_SSP370_2100 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e88_atm_FCSD_HCO_NoFIRE_SSP370_2100"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -29648,36 +29770,43 @@
     "category": "projects",
     "period": {
       "start": "0351-01-01",
-      "end": "0360-12-31",
-      "frequency": "annual"
+      "end": "0361-01-01",
+      "frequency": "annual",
+      "end_exclusive": true
     },
     "source_actual_period": {},
     "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "legacy-56aff21fd1e6c7b8f4f4a6a6f6a41cb7",
+        "status": "completed",
+        "started_at": "2026-11-25T04:37:36Z",
+        "finished_at": "2026-11-26T06:50:29Z"
+      }
+    ],
     "created_at": "2026-11-25T04:29:50Z",
+    "result_time": "2026-11-26T06:50:29Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
-    "reports": [
-      {
-        "label": "FireEarth · Land Spinup",
-        "path": "reports/library/fireearth-land-spinup/report.html"
-      }
-    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad",
       "preview": "python -m src.simulations reproduce @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/ad --dry-run"
     },
     "result_paths": {
-      "runs": [
-        "EarthModelHub/run/model/cesm/cesm2_3_alpha17e/scratch/fireearth_clm50_f19_ad360/run"
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/fireearth_clm50_f19_ad360"
       ],
       "models": [
         "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
-      "cases": [
-        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/fireearth_clm50_f19_ad360"
       ]
-    }
+    },
+    "reports": [
+      {
+        "label": "FireEarth · Land Spinup",
+        "path": "reports/library/fireearth-land-spinup/report.html"
+      }
+    ]
   },
   {
     "id": "@fireearth_clm_spinup/cesm/cesm2_3_alpha17e/postad",
@@ -29696,15 +29825,17 @@
     "category": "projects",
     "period": {
       "start": "0361-01-01",
-      "end": "0960-12-31",
-      "frequency": "annual"
+      "end": "0961-01-01",
+      "frequency": "annual",
+      "end_exclusive": true
     },
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:47:07Z",
-    "model_date": "0817-09-25",
-    "model_date_observed_at": "2026-12-05T00:30:43Z",
+    "live_speed_sypd": 52.865753424657534,
+    "estimated_finish_at": "2026-12-07T17:33:11Z",
+    "model_date": "0818-10-28",
+    "model_date_observed_at": "2026-12-05T01:00:26Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -29717,27 +29848,24 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
-    "reports": [
-      {
-        "label": "FireEarth · Land Spinup",
-        "path": "reports/library/fireearth-land-spinup/report.html"
-      }
-    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/postad",
       "preview": "python -m src.simulations reproduce @fireearth_clm_spinup/cesm/cesm2_3_alpha17e/postad --dry-run"
     },
     "result_paths": {
-      "runs": [
-        "EarthModelHub/run/model/cesm/cesm2_3_alpha17e/scratch/fireearth_clm50_f19_postad600/run"
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/fireearth_clm50_f19_postad600"
       ],
       "models": [
         "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
-      "cases": [
-        "EarthModelHub/cases/cesm/cesm2_3_alpha17e/fireearth_clm50_f19_postad600"
       ]
-    }
+    },
+    "reports": [
+      {
+        "label": "FireEarth · Land Spinup",
+        "path": "reports/library/fireearth-land-spinup/report.html"
+      }
+    ]
   },
   {
     "id": "@fireearth_completed/cesm/cesm2_3_alpha17e/test_G1850ECO_Fe_5d_20261105_7ebc94ec66",
@@ -32579,11 +32707,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5282400557586725,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-b6c16fa0db5fddf47ec3bef9",
         "status": "completed",
-        "started_at": "2026-07-04T03:19:12Z",
+        "started_at": "2026-07-04T03:19:09Z",
         "finished_at": "2026-07-06T00:45:11Z"
       }
     ],
@@ -32597,11 +32729,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e08_test_ALL_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e08_test_ALL_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -32735,11 +32867,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5388381302815803,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-1b246a6b6c6babf6d928c460",
         "status": "completed",
-        "started_at": "2026-07-09T22:43:14Z",
+        "started_at": "2026-07-09T22:43:10Z",
         "finished_at": "2026-07-11T19:15:35Z"
       }
     ],
@@ -32753,11 +32889,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e11_test_ALL_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e11_test_ALL_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -32783,11 +32919,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5332345861877431,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-9c208e1bab78967ca1cd01a4",
         "status": "completed",
-        "started_at": "2026-07-11T02:52:22Z",
+        "started_at": "2026-07-11T02:52:20Z",
         "finished_at": "2026-07-12T23:52:50Z"
       }
     ],
@@ -32801,11 +32941,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e12_test_ALL_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e12_test_ALL_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -32831,11 +32971,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5442896830646533,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-53f340333b5659bbb508827d",
         "status": "completed",
-        "started_at": "2026-07-11T23:15:15Z",
+        "started_at": "2026-07-11T23:15:13Z",
         "finished_at": "2026-07-13T19:20:52Z"
       }
     ],
@@ -32849,11 +32993,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e13_test_ALL_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e13_test_ALL_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -32879,11 +33023,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5381400534402969,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-0a332ac016d7d68496b6ad06",
         "status": "completed",
-        "started_at": "2026-07-13T15:47:22Z",
+        "started_at": "2026-07-13T15:47:20Z",
         "finished_at": "2026-07-15T12:23:13Z"
       }
     ],
@@ -32897,11 +33045,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e14_test_ALL_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e14_test_ALL_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -32981,11 +33129,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5011717209215991,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-2a71131849e852a409b0c97c",
         "status": "completed",
-        "started_at": "2026-07-06T03:06:48Z",
+        "started_at": "2026-07-06T03:06:44Z",
         "finished_at": "2026-07-08T03:00:00Z"
       }
     ],
@@ -32999,11 +33151,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e16_test_ALL_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e16_test_ALL_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33029,11 +33181,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5343624758794716,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-1864a7da17b8deab8eb365b4",
         "status": "completed",
-        "started_at": "2026-07-14T21:33:55Z",
+        "started_at": "2026-07-14T21:33:51Z",
         "finished_at": "2026-07-16T18:28:39Z"
       }
     ],
@@ -33047,11 +33203,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e17_test_ALL_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e17_test_ALL_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33077,11 +33233,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5287508261731658,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-88d8c6db5d18353e5bd20a16",
         "status": "completed",
-        "started_at": "2026-07-15T16:40:07Z",
+        "started_at": "2026-07-15T16:40:03Z",
         "finished_at": "2026-07-17T14:03:27Z"
       }
     ],
@@ -33095,11 +33255,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e18_test_ALL_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e18_test_ALL_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33179,11 +33339,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.533946382884052,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-8b0d34426eb060eae4acbc60",
         "status": "completed",
-        "started_at": "2026-07-07T08:59:23Z",
+        "started_at": "2026-07-07T08:59:17Z",
         "finished_at": "2026-07-09T05:56:11Z"
       }
     ],
@@ -33197,11 +33361,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e20_test_ALL_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e20_test_ALL_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33227,11 +33391,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.52024687641126,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-3fe9fd6133c0ee14e46ff198",
         "status": "completed",
-        "started_at": "2026-07-08T03:00:11Z",
+        "started_at": "2026-07-08T03:00:07Z",
         "finished_at": "2026-07-10T01:08:02Z"
       }
     ],
@@ -33245,11 +33413,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e21_test_ALL_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e21_test_ALL_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33365,11 +33533,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5374103538573498,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-382999cd391919e50f0a8dd5",
         "status": "completed",
-        "started_at": "2026-07-04T03:30:18Z",
+        "started_at": "2026-07-04T03:30:14Z",
         "finished_at": "2026-07-06T00:09:45Z"
       }
     ],
@@ -33383,11 +33555,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e23_test_NoFIRE_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e23_test_NoFIRE_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33461,11 +33633,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5204787922964319,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-19ef8eeebf3982967dd1e9db",
         "status": "completed",
-        "started_at": "2026-07-10T01:08:14Z",
+        "started_at": "2026-07-10T01:08:10Z",
         "finished_at": "2026-07-11T23:14:51Z"
       }
     ],
@@ -33479,11 +33655,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e25_test_NoFIRE_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e25_test_NoFIRE_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33509,11 +33685,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5390095699152807,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-8fc85f4c2e9bed3abcf9b781",
         "status": "completed",
-        "started_at": "2026-07-11T19:15:44Z",
+        "started_at": "2026-07-11T19:15:42Z",
         "finished_at": "2026-07-13T15:47:16Z"
       }
     ],
@@ -33527,11 +33707,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e26_test_NoFIRE_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e26_test_NoFIRE_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33557,11 +33737,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5254291917269227,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-2a4801231ffb36a38b76552a",
         "status": "completed",
-        "started_at": "2026-07-12T23:52:59Z",
+        "started_at": "2026-07-12T23:52:56Z",
         "finished_at": "2026-07-14T21:33:33Z"
       }
     ],
@@ -33575,11 +33759,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e27_test_NoFIRE_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e27_test_NoFIRE_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33605,11 +33789,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5296324448912537,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-43551ce241f95b0b262267a6",
         "status": "completed",
-        "started_at": "2026-07-13T19:21:00Z",
+        "started_at": "2026-07-13T19:20:58Z",
         "finished_at": "2026-07-15T16:39:50Z"
       }
     ],
@@ -33623,11 +33811,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e28_test_NoFIRE_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e28_test_NoFIRE_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33707,11 +33895,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5121001440281655,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-5e7bc02a003e6365593fe94b",
         "status": "completed",
-        "started_at": "2026-07-06T03:17:33Z",
+        "started_at": "2026-07-06T03:17:30Z",
         "finished_at": "2026-07-08T02:09:27Z"
       }
     ],
@@ -33725,11 +33917,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e30_test_NoFIRE_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e30_test_NoFIRE_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33755,11 +33947,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5387843677702185,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-d3301c958214f801c7584487",
         "status": "completed",
-        "started_at": "2026-07-15T12:23:27Z",
+        "started_at": "2026-07-15T12:23:24Z",
         "finished_at": "2026-07-17T08:56:05Z"
       }
     ],
@@ -33773,11 +33969,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e31_test_NoFIRE_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e31_test_NoFIRE_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33803,11 +33999,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5421448606047675,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-8116ac846eefdcd1054f101e",
         "status": "completed",
-        "started_at": "2026-07-16T18:28:59Z",
+        "started_at": "2026-07-16T18:28:55Z",
         "finished_at": "2026-07-18T14:45:02Z"
       }
     ],
@@ -33821,11 +34021,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e32_test_NoFIRE_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e32_test_NoFIRE_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33905,11 +34105,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5386835919721181,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-a16e5b25df14bd6026c93bd4",
         "status": "completed",
-        "started_at": "2026-07-08T02:09:40Z",
+        "started_at": "2026-07-08T02:09:37Z",
         "finished_at": "2026-07-09T22:42:48Z"
       }
     ],
@@ -33923,11 +34127,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e34_test_NoFIRE_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e34_test_NoFIRE_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33953,11 +34157,15 @@
     },
     "source_actual_period": {},
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5341972820240142,
+      "source": "run_record"
+    },
     "run_notices": [
       {
         "run_id": "imported-a404eca332a9e8125cf02750",
         "status": "completed",
-        "started_at": "2026-07-09T05:56:40Z",
+        "started_at": "2026-07-09T05:56:38Z",
         "finished_at": "2026-07-11T02:52:16Z"
       }
     ],
@@ -33971,11 +34179,11 @@
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e35_test_NoFIRE_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e35_test_NoFIRE_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   },
@@ -33987,8 +34195,8 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E36 · IHistClm50BgcCrop",
-    "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_e1_lnd_all_20260724。组 test/lnd/ndep_1850_2023_20260724。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE branch。参考案例 e1_lnd_all_20260724，参考日期 2000-01-01。1850-01-01 至 1874-01-01（终点不含）。每段 24 年，RESUBMIT 0，合计 24 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
+    "title": "CLM5 · ALL · 1850–2023",
+    "description": "FireEarth CLM5.0, ALL nitrogen deposition. Completed in three stages: 1850–1900, 1901–1999 and 2000–2023. The XML below is the saved final 24-year continuation configuration.",
     "compset": "IHistClm50BgcCrop",
     "res": "f19_f19_mg17",
     "group": "test/lnd/ndep_1850_2023_20260724",
@@ -33996,12 +34204,26 @@
     "category": "projects",
     "period": {
       "start": "1850-01-01",
-      "end": "1874-01-01",
+      "end": "2024-01-01",
       "end_exclusive": true
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "1850-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 24.984938670265322,
+      "source": "run_record"
+    },
     "run_notices": [
+      {
+        "run_id": "imported-04073b28ce5b99d9e729ff2f",
+        "status": "completed",
+        "started_at": "2026-08-04T01:27:58Z",
+        "finished_at": "2026-08-05T00:31:12Z"
+      },
       {
         "run_id": "legacy-b2da5f3cae97102c5bfd4133a6553a55",
         "status": "failed",
@@ -34018,26 +34240,27 @@
     "created_at": "2026-07-24T06:11:29Z",
     "result_time": "2026-08-05T00:31:12Z",
     "created_at_kind": "creation",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [],
-    "reports": [
-      {
-        "label": "FireEarth · Land Transient",
-        "path": "reports/library/fireearth-land-transient/report.html"
-      }
-    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
-    }
+    },
+    "reports": [
+      {
+        "label": "FireEarth · Land Transient",
+        "path": "reports/library/fireearth-land-transient/report.html"
+      }
+    ]
   },
   {
     "id": "@fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
@@ -34047,8 +34270,8 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E37 · IHistClm50BgcCrop",
-    "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_e2_lnd_1850fire_20260724。组 test/lnd/ndep_1850_2023_20260724。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE branch。参考案例 e2_lnd_1850fire_20260724，参考日期 2000-01-01。1850-01-01 至 1874-01-01（终点不含）。每段 24 年，RESUBMIT 0，合计 24 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
+    "title": "CLM5 · 1850Fire · 1850–2023",
+    "description": "FireEarth CLM5.0, 1850Fire nitrogen deposition. Completed in three stages: 1850–1900, 1901–1999 and 2000–2023. The XML below is the saved final 24-year continuation configuration.",
     "compset": "IHistClm50BgcCrop",
     "res": "f19_f19_mg17",
     "group": "test/lnd/ndep_1850_2023_20260724",
@@ -34056,12 +34279,26 @@
     "category": "projects",
     "period": {
       "start": "1850-01-01",
-      "end": "1874-01-01",
+      "end": "2024-01-01",
       "end_exclusive": true
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "1850-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 26.888315460522048,
+      "source": "run_record"
+    },
     "run_notices": [
+      {
+        "run_id": "imported-fecae22a0d88e8fa5a82e658",
+        "status": "completed",
+        "started_at": "2026-08-04T01:28:07Z",
+        "finished_at": "2026-08-04T22:53:26Z"
+      },
       {
         "run_id": "legacy-60834bc47a9e52d69365c6743cb66e2b",
         "status": "failed",
@@ -34072,26 +34309,27 @@
     "created_at": "2026-07-24T06:37:45Z",
     "result_time": "2026-08-04T22:53:26Z",
     "created_at_kind": "creation",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [],
-    "reports": [
-      {
-        "label": "FireEarth · Land Transient",
-        "path": "reports/library/fireearth-land-transient/report.html"
-      }
-    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
-    }
+    },
+    "reports": [
+      {
+        "label": "FireEarth · Land Transient",
+        "path": "reports/library/fireearth-land-transient/report.html"
+      }
+    ]
   },
   {
     "id": "@fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
@@ -34101,8 +34339,8 @@
     "version": "cesm2_3_alpha17e",
     "task_title": "FireEarth · test",
     "task_about": "",
-    "title": "E38 · IHistClm50BgcCrop",
-    "description": "FireEarth 工作案例，任务 fireearth_test。案例 fe_e3_lnd_nofire_20260724。组 test/lnd/ndep_1850_2023_20260724。配置 IHistClm50BgcCrop / f19_f19_mg17。RUN_TYPE branch。参考案例 e3_lnd_nofire_20260724，参考日期 2000-01-01。1850-01-01 至 1874-01-01（终点不含）。每段 24 年，RESUBMIT 0，合计 24 年。DATM_MODE CLMCRUJRA2024。CO2 284.7 ppm。",
+    "title": "CLM5 · NoFire · 1850–2023",
+    "description": "FireEarth CLM5.0, NoFire nitrogen deposition. Completed in three stages: 1850–1900, 1901–1999 and 2000–2023. The XML below is the saved final 24-year continuation configuration.",
     "compset": "IHistClm50BgcCrop",
     "res": "f19_f19_mg17",
     "group": "test/lnd/ndep_1850_2023_20260724",
@@ -34110,12 +34348,26 @@
     "category": "projects",
     "period": {
       "start": "1850-01-01",
-      "end": "1874-01-01",
+      "end": "2024-01-01",
       "end_exclusive": true
     },
-    "source_actual_period": {},
+    "source_actual_period": {
+      "start": "1850-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
     "source_success": true,
+    "simulation_speed": {
+      "sypd": 26.818763822605053,
+      "source": "run_record"
+    },
     "run_notices": [
+      {
+        "run_id": "imported-780213794d6ada9923a9dd7a",
+        "status": "completed",
+        "started_at": "2026-08-04T01:28:16Z",
+        "finished_at": "2026-08-04T22:56:55Z"
+      },
       {
         "run_id": "legacy-1b3bd16a094214fe37e5231e36481c1e",
         "status": "failed",
@@ -34126,26 +34378,27 @@
     "created_at": "2026-07-24T06:43:08Z",
     "result_time": "2026-08-04T22:56:55Z",
     "created_at_kind": "creation",
+    "source_run_status": "completed",
     "controls_summary": {},
     "links": [],
-    "reports": [
-      {
-        "label": "FireEarth · Land Transient",
-        "path": "reports/library/fireearth-land-transient/report.html"
-      }
-    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "preview": "python -m src.simulations reproduce @fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873 --dry-run"
     },
     "result_paths": {
-      "models": [
-        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
-      ],
       "case_configs": [
         "EarthModelHub/config/tasks/projects/fireearth/fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
-    }
+    },
+    "reports": [
+      {
+        "label": "FireEarth · Land Transient",
+        "path": "reports/library/fireearth-land-transient/report.html"
+      }
+    ]
   },
   {
     "id": "@fireearth_test/cesm/cesm2_3_alpha17e/e39_test_e_X_lnd_hist1850_1900_crujra_oneyear_20260705_IHistClm50BgcCrop_f19_f19_mg17_18500101-18500105",
@@ -75467,6 +75720,1016 @@
       ],
       "models": [
         "EarthModelHub/model/wrfgc/WRF_v4.4"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_ALL_1930_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · ALL · 1930",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5197599818147123,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153946",
+        "status": "completed",
+        "started_at": "2026-07-07T09:10:50Z",
+        "finished_at": "2026-07-09T07:28:56Z"
+      }
+    ],
+    "created_at": "2026-07-07T09:10:50Z",
+    "result_time": "2026-07-09T07:28:56Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_NoFIRE_1930_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · NoFIRE · 1930",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5170458061766589,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153950",
+        "status": "completed",
+        "started_at": "2026-07-07T09:21:15Z",
+        "finished_at": "2026-07-09T07:53:56Z"
+      }
+    ],
+    "created_at": "2026-07-07T09:21:15Z",
+    "result_time": "2026-07-09T07:53:56Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_ALL_1940_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · ALL · 1940",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5163678386036984,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153954",
+        "status": "completed",
+        "started_at": "2026-07-09T07:29:38Z",
+        "finished_at": "2026-07-11T06:05:59Z"
+      }
+    ],
+    "created_at": "2026-07-09T07:29:38Z",
+    "result_time": "2026-07-11T06:05:59Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_NoFIRE_1940_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · NoFIRE · 1940",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5206658352891121,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153958",
+        "status": "completed",
+        "started_at": "2026-07-09T07:54:38Z",
+        "finished_at": "2026-07-11T06:07:54Z"
+      }
+    ],
+    "created_at": "2026-07-09T07:54:38Z",
+    "result_time": "2026-07-11T06:07:54Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_ALL_1960_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · ALL · 1960",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5168083151121292,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153962",
+        "status": "completed",
+        "started_at": "2026-07-11T06:06:42Z",
+        "finished_at": "2026-07-13T04:40:40Z"
+      }
+    ],
+    "created_at": "2026-07-11T06:06:42Z",
+    "result_time": "2026-07-13T04:40:40Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_NoFIRE_1960_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · NoFIRE · 1960",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5204031254731326,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153966",
+        "status": "completed",
+        "started_at": "2026-07-11T06:08:42Z",
+        "finished_at": "2026-07-13T04:23:22Z"
+      }
+    ],
+    "created_at": "2026-07-11T06:08:42Z",
+    "result_time": "2026-07-13T04:23:22Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_ALL_1970_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · ALL · 1970",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5201844030547411,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153970",
+        "status": "completed",
+        "started_at": "2026-07-13T04:23:50Z",
+        "finished_at": "2026-07-15T02:39:40Z"
+      }
+    ],
+    "created_at": "2026-07-13T04:23:50Z",
+    "result_time": "2026-07-15T02:39:40Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_NoFIRE_1970_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · NoFIRE · 1970",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5158543854572076,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153974",
+        "status": "completed",
+        "started_at": "2026-07-13T04:41:20Z",
+        "finished_at": "2026-07-15T03:20:28Z"
+      }
+    ],
+    "created_at": "2026-07-13T04:41:20Z",
+    "result_time": "2026-07-15T03:20:28Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_ALL_1980_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · ALL · 1980",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5190935430123854,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153978",
+        "status": "completed",
+        "started_at": "2026-07-15T02:40:23Z",
+        "finished_at": "2026-07-17T01:02:03Z"
+      }
+    ],
+    "created_at": "2026-07-15T02:40:23Z",
+    "result_time": "2026-07-17T01:02:03Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
+    "task": "fireearth_chapter4",
+    "name": "test_FCSD_HCO_NoFIRE_1980_20260704",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "BB4MIPS anchor · NoFIRE · 1980",
+    "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
+    "compset": "FCSD_HCO",
+    "res": "f19_f19_mg17",
+    "group": "test/atm/HEMCO_surface_fire_emis_20260704",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {
+      "start": "2000-01-01",
+      "end": "2001-01-01",
+      "end_exclusive": true
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 0.5159035343398942,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-153982",
+        "status": "completed",
+        "started_at": "2026-07-15T03:20:53Z",
+        "finished_at": "2026-07-17T01:59:45Z"
+      }
+    ],
+    "created_at": "2026-07-15T03:20:53Z",
+    "result_time": "2026-07-17T01:59:45Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900",
+    "task": "fireearth_chapter4",
+    "name": "e1_lnd_all_1850_1900",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · ALL · 1850–1900",
+    "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_1900",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1901-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900",
+    "task": "fireearth_chapter4",
+    "name": "e2_lnd_1850fire_1850_1900",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · 1850Fire · 1850–1900",
+    "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_1900",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1901-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900",
+    "task": "fireearth_chapter4",
+    "name": "e3_lnd_nofire_1850_1900",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · NoFire · 1850–1900",
+    "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_1900",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1901-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all",
+    "task": "fireearth_chapter4",
+    "name": "v20260919_e1_lnd_all",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · ALL · 1901–2023",
+    "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_2023",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire",
+    "task": "fireearth_chapter4",
+    "name": "v20260919_e2_lnd_1850fire",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · 1850Fire · 1901–2023",
+    "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_2023",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire",
+    "task": "fireearth_chapter4",
+    "name": "v20260919_e3_lnd_nofire",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · NoFire · 1901–2023",
+    "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_2023",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
+    "task": "fireearth_chapter4",
+    "name": "e_X_lnd_spinup1850_crujra",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · Regular spinup · 201–1400",
+    "description": "FireEarth chapter 4 CLM5.0, Regular spinup. Configured integration 0201-01-01 to 1401-01-01 (exclusive).",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_spinup",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0201-01-01",
+      "end": "1401-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
+    "task": "fireearth_chapter4",
+    "name": "e_X_lnd_spinup_AD_crujra",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · Accelerated spinup · 1–200",
+    "description": "FireEarth chapter 4 CLM5.0, Accelerated spinup. Configured integration 0001-01-01 to 0201-01-01 (exclusive).",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/1850_spinup",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0201-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
+    "task": "fireearth_chapter4",
+    "name": "v20261030_e4_clm_1850ndep_1850_1900",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · 1850 Ndep · 1850–1900",
+    "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1850-01-01 to 1901-01-01 (exclusive). Slurm job 310536 was cancelled on 2026-11-03. No endpoint restart was produced.",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/20261030/1850_1900",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1901-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-11-02T22:52:00Z",
+    "created_at_kind": "creation",
+    "source_run_status": "incomplete",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
+    "task": "fireearth_chapter4",
+    "name": "v20261030_e4_clm_1850ndep_1901_2023",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "FireEarth · chapter4",
+    "task_about": "",
+    "title": "CLM5 · 1850 Ndep · 1901–2023",
+    "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1901-01-01 to 2024-01-01 (exclusive). The continuation was held after cancellation of the parent run.",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "chapter4/v20260919/a_GFED4/lnd/20261030/1901_2023",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-05T00:55:08Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
+      "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023 --dry-run"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023"
+      ],
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
+      ]
+    }
+  },
+  {
+    "id": "@historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep",
+    "task": "historical_runs",
+    "name": "e1_lnd_all_1850ndep",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "Historical runs",
+    "task_about": "",
+    "title": "Fire_Ndep · CLM5 · Fixed 1850 Ndep · 2000–2023",
+    "description": "Historical experiment with recorded run evidence.",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "",
+    "role": "reference",
+    "category": "other",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 27.03679931688907,
+      "source": "run_record"
+    },
+    "run_notices": [
+      {
+        "run_id": "fireearth-slurm-115497",
+        "status": "completed",
+        "started_at": "2026-04-17T02:37:53Z",
+        "finished_at": "2026-04-17T23:57:01Z"
+      }
+    ],
+    "created_at": "2026-04-17T02:37:53Z",
+    "result_time": "2026-04-17T23:57:01Z",
+    "created_at_kind": "first_evidence",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_3_alpha17e"
       ]
     }
   }

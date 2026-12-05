@@ -209,6 +209,7 @@ input[type="checkbox"] { accent-color: var(--teal); }
 .replay-legend { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: .21rem; }
 .replay-panel[data-change] .replay-legend { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .replay-legend > span { padding-top: .1rem; border-top: .32rem solid var(--bin); text-align: center; color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.map-stage:has(#network-summary[hidden]) .replay-panel:has(#replay-region[open]) .replay-legend,
 .range-compact { display: none; }
 .replay-summary { justify-content: space-between; color: var(--muted); font-size: .72rem; }
 .replay-missing { display: inline-flex; align-items: center; gap: .24rem; }

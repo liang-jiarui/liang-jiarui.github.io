@@ -3291,6 +3291,16 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Clow 2025 · CESM2 GOMIP JRA 一年结果",
+        "path": "reports/library/clow-gomip-jra-1yr/report.html"
+      },
+      {
+        "label": "Clow 2025 · CESM2 GOMIP JRA 全变量图册",
+        "path": "reports/library/clow-gomip-jra-1yr-atlas/report.html"
+      }
+    ],
     "external_summary": true,
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james/cesm/cesm2_1_5/e02_jra_1yr_0001_GOMIPECOIAF_JRA-1p4-2018_TL319_g17_0001-0001"
@@ -4501,6 +4511,16 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "Clow 2025 · CESM2 GOMIP JRA 一年结果",
+        "path": "reports/library/clow-gomip-jra-1yr/report.html"
+      },
+      {
+        "label": "Clow 2025 · CESM2 GOMIP JRA 全变量图册",
+        "path": "reports/library/clow-gomip-jra-1yr-atlas/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_554a5dbc87",
       "preview": "python -m src.simulations reproduce @clow_2025_james_completed/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr_554a5dbc87 --dry-run"
@@ -12535,6 +12555,120 @@
     }
   },
   {
+    "id": "@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m",
+    "task": "e3sm_coupled_smoke",
+    "name": "wcycl1850ns_ne4_1m",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · ne4 全耦合短测",
+    "task_about": "",
+    "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 个月",
+    "description": "从冷启动通过 SSH 直接积分 1 个月，检查月平均输出及终点重启归档。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_oQU480",
+    "group": "全耦合短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-02-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "60cb14858a954797b244a341042035b2",
+        "status": "running",
+        "started_at": "2026-12-05T00:30:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "c4e039460d0d48c8bc1a01fa5e778600",
+        "status": "failed",
+        "started_at": "2026-12-05T00:29:38Z",
+        "finished_at": "2026-12-05T00:29:38Z"
+      }
+    ],
+    "created_at": "2026-12-05T00:27:31Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/wcycl1850ns_ne4_1m/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y",
+    "task": "e3sm_coupled_smoke",
+    "name": "wcycl1850ns_ne4_1y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · ne4 全耦合短测",
+    "task_about": "",
+    "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 年",
+    "description": "从冷启动通过 SSH 直接积分 1 年，检查十二个月的平均输出及终点重启归档。",
+    "compset": "WCYCL1850NS",
+    "res": "ne4pg2_oQU480",
+    "group": "全耦合短测",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0002-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "run_notices": [
+      {
+        "run_id": "8af494e95cf64ab1a652765e0fc9c54d",
+        "status": "running",
+        "started_at": "2026-12-05T00:30:21Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "68c9ad57c2d1448ca099924aa2159d1d",
+        "status": "failed",
+        "started_at": "2026-12-05T00:29:37Z",
+        "finished_at": "2026-12-05T00:29:38Z"
+      }
+    ],
+    "created_at": "2026-12-05T00:27:31Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/wcycl1850ns_ne4_1y/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y"
+      ]
+    }
+  },
+  {
     "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
     "task": "e3sm_ocean_smoke",
     "name": "cmpaso_iaf_oqu240_1d",
@@ -12556,7 +12690,20 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T00:27:50Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "56ea317b3aca4cacb984c92b0b38031a",
+        "status": "completed",
+        "started_at": "2026-12-05T00:26:06Z",
+        "finished_at": "2026-12-05T00:27:50Z"
+      }
+    ],
     "created_at": "2026-12-05T00:18:32Z",
+    "result_time": "2026-12-05T00:27:50Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -12597,7 +12744,20 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T00:27:49Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "36d0ebce90c34de2a4bb3c2b0eb0da28",
+        "status": "completed",
+        "started_at": "2026-12-05T00:26:06Z",
+        "finished_at": "2026-12-05T00:27:49Z"
+      }
+    ],
     "created_at": "2026-12-05T00:18:52Z",
+    "result_time": "2026-12-05T00:27:49Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -12625,7 +12785,7 @@
     "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
     "task_about": "",
     "title": "E3SM · MPAS-Ocean · JRA55-do · 240 km · 1 天",
-    "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU240 耦合映射。冷启动积分 1 天并写出终点重启。",
+    "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU240。冷启动积分 1 天并写出终点重启。",
     "compset": "CMPASO-JRA1p4",
     "res": "T62_oQU240",
     "group": "JRA55-do",
@@ -12638,7 +12798,20 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T00:28:13Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "c109580cd50d48a1b00ab6e83f853fdd",
+        "status": "completed",
+        "started_at": "2026-12-05T00:27:11Z",
+        "finished_at": "2026-12-05T00:28:13Z"
+      }
+    ],
     "created_at": "2026-12-05T00:19:44Z",
+    "result_time": "2026-12-05T00:28:13Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -12666,7 +12839,7 @@
     "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
     "task_about": "",
     "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
-    "description": "用 CMPASO-JRA1p4 的原生强迫流。数据大气将 TL319 输入插值到 T62，随后使用现成的 T62 到 oQU480 耦合映射。冷启动积分 1 天并写出终点重启。",
+    "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU480。冷启动积分 1 天并写出终点重启。",
     "compset": "CMPASO-JRA1p4",
     "res": "T62_oQU480",
     "group": "JRA55-do",
@@ -12679,7 +12852,20 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-05T00:28:11Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "6e2c99b97fde4e01b6318e89dc75e72e",
+        "status": "completed",
+        "started_at": "2026-12-05T00:27:25Z",
+        "finished_at": "2026-12-05T00:28:11Z"
+      }
+    ],
     "created_at": "2026-12-05T00:20:23Z",
+    "result_time": "2026-12-05T00:28:11Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -29490,9 +29676,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-07T15:37:40Z",
-    "model_date": "0817-05-11",
-    "model_date_observed_at": "2026-12-05T00:20:31Z",
+    "estimated_finish_at": "2026-12-07T15:47:07Z",
+    "model_date": "0817-09-25",
+    "model_date_observed_at": "2026-12-05T00:30:43Z",
     "run_notices": [
       {
         "run_id": "legacy-3725b1c74b17d17e7b015086dd35d69a",
@@ -30578,14 +30764,11 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-09T09:19:58Z",
-    "model_date": "0170-09-25",
-    "model_date_observed_at": "2026-12-05T00:20:33Z",
     "run_notices": [
       {
-        "run_id": "legacy-846c213f379337470b179bd2135c2253",
+        "run_id": "observed-running",
         "status": "running",
-        "started_at": "2026-12-04T18:55:53Z",
+        "started_at": "",
         "finished_at": ""
       }
     ],
@@ -30931,9 +31114,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2026-12-11T12:13:28Z",
-    "model_date": "0035-07-28",
-    "model_date_observed_at": "2026-12-05T00:20:34Z",
+    "estimated_finish_at": "2026-12-11T11:24:34Z",
+    "model_date": "0035-12-06",
+    "model_date_observed_at": "2026-12-05T00:30:46Z",
     "run_notices": [
       {
         "run_id": "legacy-3d52072d8fb1d2c5fcfa63bc4805e588",
@@ -31189,9 +31372,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "estimated_finish_at": "2027-01-03T12:11:27Z",
-    "model_date": "0013-06-27",
-    "model_date_observed_at": "2026-12-05T00:20:26Z",
+    "estimated_finish_at": "2027-01-03T10:36:33Z",
+    "model_date": "0013-07-27",
+    "model_date_observed_at": "2026-12-05T00:30:34Z",
     "run_notices": [
       {
         "run_id": "legacy-d2ec0a847944afc847926ce143935b87",

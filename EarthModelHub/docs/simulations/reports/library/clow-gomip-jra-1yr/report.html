@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clow 2025 · CESM2 GOMIP JRA 一年结果 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>GOMIP JRA 一年 — 1958 强迫下的海洋结果</h1>
+<p>日期：2026-11-12。Case：<code>clow2025_GOMIP_JRA_1yr</code>（startup，<code>STOP_N=1</code>，<code>STOP_OPTION=nyears</code>，<code>NO_LEAP</code>）。Compset <code>GOMIPECOIAF_JRA-1p4-2018</code>，网格 <code>TL319_g17</code>（JRA TL319 大气，POP2 <code>gx1v7</code>，60 层，表层厚度 10 m）。成功作业 <code>334717.261111-135725</code>：13:57 开始，20:04 <code>case.run success</code>，随后 <code>st_archive success</code>。图由 <code>plot_gomip_jra_1yr.py</code> 绘制，标签为英文。</p>
+<p>在 Clow 复现工作区运行。</p>
+<pre><code class="language-bash">python \
+  analysis/20261112_GOMIP_JRA_1yr/plot_gomip_jra_1yr.py
+</code></pre>
+<p>月平均读 <code>archive/cesm/cesm2_1_5/clow2025_GOMIP_JRA_1yr/ocn/hist/clow2025_GOMIP_JRA_1yr.pop.h.0001-MM.nc</code>。面积加权用 <code>TAREA</code>，海洋点为 <code>KMT &gt; 0</code>（86096 个格点）。全年平均按各月天数加权（2 月 28 天）。叶绿素、铁取表层 10 m 那一层（格心在 5 m）。<code>FG_CO2</code>、NPP、河流铁从 <code>mmol/m^3 cm/s</code> 乘 864，得到 <code>mmol m^-2 d^-1</code>。正的 <code>FG_CO2</code> 表示进入海洋。尘通量是细尘加粗尘，从 <code>g/cm^2/s</code> 换到 <code>g m^-2 yr^-1</code>。</p>
+<p><code>user_nl_datm</code> 把 8 条 JRA 流钉在 <code>1958 1958</code>。模式年 <code>0001</code> 走的是 <strong>1958 年的季节循环</strong>，不是 1958–2018，也不是论文要分析的 2003–2016。Restart 在 <code>0002-01-01-00000</code>。计时里海洋长度是 364.96 天：和冒烟一样，第一天从 02:00 起算。</p>
+<hr />
+<h2>1. 这一年在验什么</h2>
+<p>这是论文 hindcast 在 1° 网格上的一年试跑。强迫、网格和生态模块与正式设置相同，长度只有一圈里的一年，而且这一年被限制在已有的 1958 年 JRA 上。ChlOSP / ISCCP 仍未接入。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>这一年接到的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DATM</td>
+<td>JRA55-do v1.4，1958 年 1–12 月</td>
+</tr>
+<tr>
+<td>CICE5</td>
+<td>海冰；<code>ECOSYS_IFRAC</code> 写入月平均</td>
+</tr>
+<tr>
+<td>DROF</td>
+<td>JRA 径流</td>
+</tr>
+<tr>
+<td>POP2 + MARBL</td>
+<td>月平均 SST 相关的 <code>TEMP</code>/<code>SALT</code>、<code>HMXL_DR</code>、表层叶绿素、photoC、<code>FG_CO2</code>、溶解 Fe、尘通量和河流铁</td>
+</tr>
+<tr>
+<td>WW3</td>
+<td>波浪在积分；本报告不画波浪场</td>
+</tr>
+</tbody>
+</table>
+<p>下面被平均的场在全部海洋点上都是有限值。</p>
+<hr />
+<h2>2. 墙钟和 122 年的外推</h2>
+<p>56 核，<code>high_mem</code>。初始化 51 s，积分 21973 s（6.10 小时），合 <strong>60.2 秒/模式日</strong>，3.93 模拟年/墙钟日，342 pe-hour/模拟年。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>秒/模式日</th>
+<th>占积分时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海洋</td>
+<td>53.3</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>海冰</td>
+<td>3.54</td>
+<td>5.9%</td>
+</tr>
+<tr>
+<td>大气数据</td>
+<td>1.22</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>波浪</td>
+<td>1.23</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>耦合器</td>
+<td>0.83</td>
+<td>1.4%</td>
+</tr>
+</tbody>
+</table>
+<p>冒烟那一天的 <code>RUN_LOOP</code> 是 103–107 秒，外推约 11 小时/年、122 年约 55 墙钟日。整年测下来是 60 秒/天：第一天把启动和当天的输出都算进去了，不能代表后面的日循环。按这一年，<strong>122 年约 31 墙钟日、4.2×10⁴ pe-hour</strong>（56 核）。1959–2018 的 JRA 还没齐，这个数只给正式积分的量级。</p>
+<hr />
+<h2>3. 全年物理场</h2>
+<p><img src="figures/01_annual_physics.png" alt="Annual physics" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>全年平均</th>
+<th>读图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SST</td>
+<td>18.18 °C</td>
+<td>暖池、副热带和两极冷水都在；最低 −1.92 °C，中位数 21.3 °C，最高 30.3 °C</td>
+</tr>
+<tr>
+<td>SSS</td>
+<td>34.67 g/kg</td>
+<td>副热带偏高，北极和沿岸偏低；最低 5.1，中位数 34.6，最高 40.2</td>
+</tr>
+<tr>
+<td>MLD（<code>HMXL_DR</code>）</td>
+<td>58.9 m</td>
+<td>深混合在南大洋和北大西洋；中位数 50 m，98 分位 163 m</td>
+</tr>
+<tr>
+<td><code>ECOSYS_IFRAC</code></td>
+<td>0.053</td>
+<td>全年海冰在两极；中位数为 0，98 分位 0.98</td>
+</tr>
+</tbody>
+</table>
+<p>和 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40clow_2025_james_completed%2Fcesm%2Fcesm2_1_5%2Fclow2025_GOMIP_JRA_smoke_4aa2ae1e7d">冒烟第一天</a> 比：那天 SST 18.14 °C、SSS 34.62 g/kg、MLD 34 m。1 月月平均已经是 SST 18.20 °C、MLD 47 m。海温还贴着初始场，混合层在第一个月里加深了。</p>
+<p>全球海温的季节振幅只有 0.36 °C（3 月 18.38 °C，10 月 18.02 °C），因为南北半球对消。纬向–月份图里季节是清楚的：北半球 7–9 月暖，南半球 1–3 月暖。</p>
+<p><img src="figures/04_zonal_month.png" alt="Zonal month" loading="lazy" /></p>
+<p><img src="figures/05_january_anomaly.png" alt="January anomaly" loading="lazy" /></p>
+<p>1 月相对全年：北半球偏冷、南半球偏暖，高纬海温距平大约 ±4 °C。</p>
+<hr />
+<h2>4. 叶绿素、初级生产和海气 CO₂</h2>
+<p><img src="figures/02_annual_bgc.png" alt="Annual BGC" loading="lazy" /></p>
+<p><img src="figures/03_seasonal_cycle.png" alt="Seasonal cycle" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>全年</th>
+<th>1 月</th>
+<th>冒烟第一天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表层 Chl</td>
+<td>0.228 mg m⁻³</td>
+<td>0.257</td>
+<td>0.212</td>
+</tr>
+<tr>
+<td>其中 small / diatom / diazotroph</td>
+<td>0.089 / 0.136 / 0.0034</td>
+<td>0.153 / 0.102 / 0.0030</td>
+<td>0.121 / 0.088 / 0.0034</td>
+</tr>
+<tr>
+<td>NPP</td>
+<td>30.0 mmol C m⁻² d⁻¹</td>
+<td>34.7</td>
+<td>33.5</td>
+</tr>
+<tr>
+<td>其中 sp / diat / diaz</td>
+<td>19.1 / 9.81 / 1.10</td>
+<td>24.0 / 9.61 / 1.01</td>
+<td>22.5 / 10.0 / 1.03</td>
+</tr>
+<tr>
+<td><code>FG_CO2</code>（正为进入海洋）</td>
+<td>+0.34 mmol m⁻² d⁻¹</td>
+<td>+1.16</td>
+<td>+1.45</td>
+</tr>
+<tr>
+<td>表层 Fe</td>
+<td>0.51 nM</td>
+<td>0.53</td>
+<td>0.54（restart）</td>
+</tr>
+</tbody>
+</table>
+<p>全年叶绿素在赤道、沿岸和中高纬偏高，副热带环流内部低。98 分位 1.16 mg m⁻³，最大 21.3，来自个别近岸格点。Chl &gt; 0.05 mg m⁻³ 的格点上，硅藻分数的面积加权平均是 0.31，和冒烟第一天相同。面积平均这一年以硅藻为主（0.136 对小型浮游植物 0.089）。冒烟第一天还是小型浮游植物更高（0.121 对硅藻 0.088）。约 4 个海洋格点的全年叶绿素为负（最低 −0.10 mg m⁻³），其余为正。</p>
+<p>全球叶绿素 6 月最高（0.35 mg m⁻³），2–3 月最低（0.15）。纬向图上，北半球高纬的高值在 4–9 月，南半球高纬在 10–2 月。NPP 跟着走，7 月最低 26.3，1 月和 12 月约 34.5 mmol C m⁻² d⁻¹。</p>
+<p><code>FG_CO2</code> 从 1 月的 +1.16 降到 8–9 月的大约 −0.08 mmol m⁻² d⁻¹，全年仍是弱的净吸收。这是从气候态初值走出的第一年，空间型还带着初值调整，不能当成平衡态的海气碳通量，也不能对论文里 2003–2016 的图。</p>
+<hr />
+<h2>5. 铁和尘</h2>
+<p>表层 Fe 全年 0.51 nM，中位数 0.24 nM，98 分位 2.6 nM，陆架最高 36 nM。开阔大洋副热带偏低，陆架、北大西洋和北极偏高。和冒烟 restart 的 0.54 nM 是同一量级，一年并没有把铁场改掉。</p>
+<p>尘通量（细尘 + 粗尘）全年 1.32 g m⁻² yr⁻¹，中位数 0.13，98 分位 14，最大 92。7 月最高（1.82），4–5 月最低（约 1.1）。粗尘占绝大部分；只看细尘会把全球平均低估到 0.02。</p>
+<p>河流铁的面积平均是 3×10⁻⁶ mmol m⁻² d⁻¹，因为通量集中在少数沿岸格点（最大 0.048）。月平均这一次写出来了；冒烟那天月平均 stream 还没有关闭，所以当时只能从 restart 读铁。</p>
+<hr />
+<h2>6. 和正式 hindcast 的关系</h2>
+<p>这一年说明 56 核上的 <code>GOMIPECOIAF_JRA-1p4-2018</code> 能从 1958 年 1 月走到 12 月，写出 SST、表层叶绿素、海冰分数、NPP、海气 CO₂、溶解铁和尘通量的月平均，并在 <code>0002-01-01</code> 留下 restart。</p>
+<p>还没覆盖的部分：</p>
+<ul>
+<li>强迫只有 1958。1959–2018 的 JRA 大气和径流到齐之前，不能按 122 年提交。</li>
+<li>论文分析的是第二圈的 2003–2016。这一年是第一圈的第一年，而且年份被钉死。</li>
+<li>ChlOSP 和 ISCCP 云量采样不在这个 case 里。</li>
+<li>全球 SST 几乎没离开初始场；混合层和 CO₂ 通量已经在动。一年不够拿来对 MODIS。</li>
+</ul>
+<p>按实测的 6.1 小时/年，两圈 122 年大约 31 墙钟日。</p>
+<p>月平均里其余的场——营养盐、碳酸盐、流速、混合、海冰、翻转流——按变量画在 <a href="../../library/clow-gomip-jra-1yr-atlas/report.html">变量图册</a>。同一批变量的逐月全球平均和 5° 纬度带曲线也在那里。图上的名字和单位是英文。</p>
+<hr />
+<h2>文件</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_gomip_jra_1yr.py</code></td>
+<td>作图脚本</td>
+</tr>
+<tr>
+<td><code>figures/01_annual_physics.png</code> … <code>05_january_anomaly.png</code></td>
+<td>英文图</td>
+</tr>
+<tr>
+<td><a href="tables/monthly_global_means.csv">monthly_global_means.csv</a></td>
+<td>12 个月和全年的面积加权平均</td>
+</tr>
+<tr>
+<td><a href="tables/summary.json">summary.json</a></td>
+<td>元数据、分位数、1 月对照</td>
+</tr>
+<tr>
+<td><a href="../../library/clow-gomip-jra-1yr-atlas/report.html">变量图册</a></td>
+<td>全部变量的英文图和读图说明</td>
+</tr>
+<tr>
+<td><code>figures/atlas/</code></td>
+<td>分组全年平均、深度剖面、经向翻转</td>
+</tr>
+<tr>
+<td><a href="tables/all_variables.csv">all_variables.csv</a></td>
+<td>每个变量的单位、全称和全球平均</td>
+</tr>
+</tbody>
+</table>
+</article></main></body></html>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clow 2025 · CESM2 GOMIP JRA 全变量图册 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>一年结果的变量图册</h1>
+<p><a href="../../library/clow-gomip-jra-1yr/report.html">返回 GOMIP JRA 一年结果报告</a></p>
+<p>这一年的海洋月平均 <code>pop.h</code> 里有 429 个随时间变化的场，海冰月平均里还有面积、厚度、通量和 5 个厚度类别。下面每一张图都是模式年 0001（强迫钉在 JRA 1958）的全年平均，按各月天数加权。图上的名字、单位和色标都是英文，和 netCDF 里的变量名一致。图在 <code>figures/atlas/</code>，每个变量的单位、全称和全球面积平均在 <code>tables/all_variables.csv</code>。</p>
+<p>在 Clow 复现工作区运行。</p>
+<pre><code class="language-bash">python \
+  analysis/20261112_GOMIP_JRA_1yr/plot_all_variables.py
+</code></pre>
+<p>先看这一张。这里的单位已经换成常用单位；后面各组图用的是文件里的原始单位。</p>
+<p><img src="figures/atlas/00_start_here.png" alt="00_start_here.png" loading="lazy" /></p>
+<hr />
+<h2>怎么读</h2>
+<p>文件是 POP2 的 T 网格，384×320，60 层，最深约 5375 m。海洋点是 <code>KMT &gt; 0</code>（86096 个）。浮游生物只保存了上面 150 m（<code>z_t_150m</code>，15 层）。</p>
+<p>三维变量在分组图里画的是<strong>最上一层</strong>。位温 <code>TEMP</code> 的第 0 层中心在 5 m，可以当成海表温度来看。<code>WVEL</code> 写在层与层的界面上，第 0 层是海面，数值接近 0；约 100 m 的垂直速度另外画成 <code>WVEL_100m</code>。主要状态量在后面还有一张深度–纬度剖面。</p>
+<p>图上的数字是面积加权平均。色标用的是 2% 到 98% 分位，免得个别近岸大值把整张图压成一个颜色。有正有负的量用红蓝，红色是正。陆地是灰的。</p>
+<p>名字末尾的 <code>_100m</code> 不是另一个物理量，而是同一个量只在 0–100 m 里积分。<code>ALT_CO2</code> 是 MARBL 平行的一套碳化学，这一年以不带这几个字的 <code>DIC</code>、<code>ALK</code>、<code>FG_CO2</code> 为准。</p>
+<p>单位换算，图册后面用的是左边，首页用的是右边：</p>
+<table>
+<thead>
+<tr>
+<th>文件里</th>
+<th>换成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混合层 <code>HMXL_DR</code>，厘米</td>
+<td>除以 100，米</td>
+</tr>
+<tr>
+<td>速度 <code>UVEL</code>，厘米/秒</td>
+<td>除以 100，米/秒</td>
+</tr>
+<tr>
+<td>溶解铁，mmol/m³</td>
+<td>乘 1000，nM</td>
+</tr>
+<tr>
+<td><code>FG_CO2</code>、<code>photoC_*_zint</code>，mmol/m³ cm/s</td>
+<td>乘 864，mmol m⁻² d⁻¹</td>
+</tr>
+<tr>
+<td>尘，g/cm²/s</td>
+<td>乘 1e4 × 86400 × 365，g m⁻² yr⁻¹</td>
+</tr>
+</tbody>
+</table>
+<p><code>UVEL</code>、<code>VVEL</code> 是网格的 x、y 方向，不是正东、正北。gx1v7 在北大西洋有一个三极点，高纬的箭头不能直接当成地理东向。<code>WVEL</code> 向上为正。热通量 <code>SHF</code> 向下为正，正值加热海洋。<code>FG_CO2</code> 乘 864 之后，正值进入海洋。</p>
+<hr />
+<h2>1. 海洋状态</h2>
+<p><code>TEMP</code> 是位温，<code>insitu_temp</code> 是现场温度，表层两者几乎一样，深海现场温度更高。<code>SALT</code> 是盐度。<code>RHO</code> 是现场密度，<code>PD</code> 是参考到海表的位密。<code>SSH</code> 是海面高度，厘米；副热带偏高、高纬偏低，对应大尺度环流。<code>BSF</code> 是深度积分后的流函数，单位 Sv，用来看环流的闭合。</p>
+<p><code>HMXL</code> 和 <code>HMXL_DR</code> 都是混合层深度，后者用密度阈值，前面的报告用的是 <code>HMXL_DR</code>。<code>HBLT</code> 是 KPP 边界层深度，和混合层接近，但不是同一个定义。<code>XMXL</code> / <code>TMXL</code> 是这个月里混合层的最大和最小，不是年平均本身。<code>IFRAC</code> 是耦合器给的海冰面积比例，<code>ECOSYS_IFRAC</code> 是生态模块用的那一份。</p>
+<p><code>IAGE</code> 是理想年龄：水离开海表之后过了多少年。第一年它还靠近初始场。<code>O2_ZMIN</code> 是整柱溶解氧的最小值，<code>O2_ZMIN_DEPTH</code> 是这个最小值所在的深度。<code>zsatcalc</code>、<code>zsatarag</code> 是方解石和文石的饱和深度。</p>
+<p><img src="figures/atlas/01_state_p01.png" alt="01_state_p01.png" loading="lazy" />
+<img src="figures/atlas/01_state_p02.png" alt="01_state_p02.png" loading="lazy" />
+<img src="figures/atlas/01_state_p03.png" alt="01_state_p03.png" loading="lazy" /></p>
+<h2>2. 海面强迫</h2>
+<p>这些量来自 JRA 大气、径流和海冰，经耦合器交给海洋。海洋在这一年里响应它们，但它们本身是强迫。</p>
+<p><code>SHF</code> 是总热通量，含短波，单位 W/m²。<code>SHF_QSW</code>、<code>QSW_HTP</code> 是短波。<code>SENH_F</code> 感热，<code>LWUP_F</code> / <code>LWDN_F</code> 长波，<code>MELTH_F</code> 是融冰带走或带来的热。<code>QSW_BIN_01</code> 到 <code>06</code> 把短波按水体光学类型分成 6 档，<code>FRACR_BIN_*</code> 是每一档占格子的比例。</p>
+<p><code>EVAP_F</code> 蒸发，<code>PREC_F</code> 雨加雪，<code>SNOW_F</code> 雪，<code>ROFF_F</code> 径流，<code>MELT_F</code> 融水，<code>FW</code> 是淡水通量。<code>SFWF</code> 是用来改盐度的虚盐通量，读淡水收支时优先看 <code>EVAP_F</code>、<code>PREC_F</code>、<code>ROFF_F</code>。<code>TAUX</code>、<code>TAUY</code> 是风应力，单位 dyne/cm²，同样沿网格方向。</p>
+<p><code>ATM_FINE_DUST_FLUX_CPL</code> 和 <code>ATM_COARSE_DUST_FLUX_CPL</code> 是细尘和粗尘。粗尘大得多。<code>IRON_FLUX</code> 是大气铁沉降，<code>NOx_FLUX</code>、<code>NHy_FLUX</code> 是大气氮沉降。</p>
+<p><img src="figures/atlas/02_forcing_p01.png" alt="02_forcing_p01.png" loading="lazy" />
+<img src="figures/atlas/02_forcing_p02.png" alt="02_forcing_p02.png" loading="lazy" />
+<img src="figures/atlas/02_forcing_p03.png" alt="02_forcing_p03.png" loading="lazy" />
+<img src="figures/atlas/02_forcing_p04.png" alt="02_forcing_p04.png" loading="lazy" />
+<img src="figures/atlas/02_forcing_p05.png" alt="02_forcing_p05.png" loading="lazy" /></p>
+<h2>3. 速度和输运</h2>
+<p><code>UVEL</code>、<code>VVEL</code> 是水平速度，厘米/秒。<code>SU</code>、<code>SV</code> 是整层积分后的速度。<code>WVEL</code> 的海面一层接近 0，<code>WVEL_100m</code> 才看得到上层的升降。</p>
+<p><code>UISOP</code>、<code>VISOP</code>、<code>WISOP</code> 是 GM 参数化的 bolus 速度，用来代表网格分辨不了的中尺度涡对水团的搬运。<code>USUBM</code>、<code>VSUBM</code>、<code>WSUBM</code> 是次中尺度参数化的速度。它们不是直接观测到的流速。</p>
+<p><code>UET</code>、<code>VNT</code>、<code>WTT</code> 是热通量，<code>UES</code>、<code>VNS</code>、<code>WTS</code> 是盐通量。<code>ADVT</code>、<code>ADVS</code> 是平流对温度和盐度的整层积分倾向。</p>
+<p><img src="figures/atlas/03_currents_p01.png" alt="03_currents_p01.png" loading="lazy" />
+<img src="figures/atlas/03_currents_p02.png" alt="03_currents_p02.png" loading="lazy" />
+<img src="figures/atlas/03_currents_p03.png" alt="03_currents_p03.png" loading="lazy" /></p>
+<h2>4. 混合</h2>
+<p><code>KAPPA_ISOP</code> 是沿等密度面的扩散系数，<code>KAPPA_THIC</code> 是厚度扩散（GM 的那一部分），单位 cm²/s。<code>VDC_T</code>、<code>VDC_S</code> 是温度和盐度的垂直扩散系数，<code>KVMIX</code> 是潮混合加背景值。<code>DIA_DEPTH</code> 是表层非绝热区的深度，和混合层是一家人。<code>HLS_SUBM</code> 是次中尺度参数化用的水平长度。</p>
+<p><code>pop.h.once</code> 里还有只写一次的背景粘性 <code>VDC_BCK</code>、<code>VVC_BCK</code> 和潮能 <code>TIDAL_QE_2D</code>，不是月平均。</p>
+<p><img src="figures/atlas/04_mixing_p01.png" alt="04_mixing_p01.png" loading="lazy" />
+<img src="figures/atlas/04_mixing_p02.png" alt="04_mixing_p02.png" loading="lazy" /></p>
+<h2>5. 营养盐、氧、碳、铁</h2>
+<p>都是浓度，除了特别标明的通量。表层这一层：</p>
+<table>
+<thead>
+<tr>
+<th>名字</th>
+<th>是什么</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PO4</code> <code>NO3</code> <code>SiO3</code> <code>NH4</code></td>
+<td>磷酸盐、硝酸盐、硅酸盐、铵</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>O2</code></td>
+<td>溶解氧</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>Fe</code></td>
+<td>溶解铁。乘 1000 才是 nM</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>Lig</code></td>
+<td>能结合铁的有机配体</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>Fefree</code></td>
+<td>没有被配体结合的那部分铁</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>DIC</code></td>
+<td>溶解无机碳</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>ALK</code></td>
+<td>碱度</td>
+<td>meq/m³</td>
+</tr>
+<tr>
+<td><code>DOC</code> <code>DON</code> <code>DOP</code></td>
+<td>半活的溶解有机碳、氮、磷</td>
+<td>mmol/m³</td>
+</tr>
+<tr>
+<td><code>DOCr</code> <code>DONr</code> <code>DOPr</code></td>
+<td>难降解的那一档，名字里的 r</td>
+<td>mmol/m³</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/atlas/05_nutrients_p01.png" alt="05_nutrients_p01.png" loading="lazy" />
+<img src="figures/atlas/05_nutrients_p02.png" alt="05_nutrients_p02.png" loading="lazy" /></p>
+<h2>6. 碳酸盐、pH、气体交换、光</h2>
+<p>这一组是由上面的碳、碱度、温度、盐度算出来的，加上海气交换用的系数。</p>
+<p><code>pH_3D</code> 是每一层的 pH，<code>PH</code> 是表层。<code>CO3</code>、<code>HCO3</code>、<code>H2CO3</code> 是碳酸根、碳酸氢根、碳酸。<code>co3_sat_calc</code> 和 <code>co3_sat_arag</code> 是方解石、文石刚好饱和时需要的碳酸根；<code>CO3</code> 比它们小，就是不饱和。<code>pCO2SURF</code> 是海表二氧化碳分压，<code>DpCO2</code> 是海气的差，驱动 <code>FG_CO2</code>。</p>
+<p><code>ECOSYS_XKW</code> 是气体交换速度，<code>SCHMIDT_CO2</code>、<code>SCHMIDT_O2</code> 是 Schmidt 数。<code>O2SAT</code> 是饱和溶解氧，<code>AOU</code> 是表观耗氧量，等于饱和值减去实际 <code>O2</code>，正值表示氧气被消耗过。<code>PAR_avg</code> 是这一层格子里的光合有效辐射。</p>
+<p><img src="figures/atlas/05c_chemistry_p01.png" alt="05c_chemistry_p01.png" loading="lazy" />
+<img src="figures/atlas/05c_chemistry_p02.png" alt="05c_chemistry_p02.png" loading="lazy" /></p>
+<h2>7. 浮游生物</h2>
+<p>MARBL 里有三类浮游植物和一类浮游动物。前缀是名字的一部分：</p>
+<table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sp</code></td>
+<td>小型浮游植物</td>
+</tr>
+<tr>
+<td><code>diat</code></td>
+<td>硅藻</td>
+</tr>
+<tr>
+<td><code>diaz</code></td>
+<td>固氮生物</td>
+</tr>
+<tr>
+<td><code>zoo</code></td>
+<td>浮游动物</td>
+</tr>
+</tbody>
+</table>
+<p><code>spChl</code> 是叶绿素（mg/m³），<code>spC</code> 是碳生物量（mmol/m³），<code>spP</code>、<code>spFe</code> 是体内的磷和铁，<code>spCaCO3</code> 是小型浮游植物造的碳酸钙，<code>diatSi</code> 是硅藻的硅。总叶绿素是 <code>spChl + diatChl + diazChl</code>。这些量只存了上面 150 m。<code>sp_Qp</code> 是小型浮游植物的磷碳比。</p>
+<p><img src="figures/atlas/06_plankton_p01.png" alt="06_plankton_p01.png" loading="lazy" />
+<img src="figures/atlas/06_plankton_p02.png" alt="06_plankton_p02.png" loading="lazy" /></p>
+<h2>8. 生产、摄食、沉降、海气通量</h2>
+<p>这一组最大。名字可以拆开读。</p>
+<ul>
+<li><code>photoC_sp_zint</code>：小型浮游植物的固碳，垂向积分。三类相加就是前面报告里的 NPP。单位仍是 mmol/m³ cm/s，乘 864 得到 mmol C m⁻² d⁻¹。</li>
+<li><code>photoC_NO3_*</code>：其中用硝酸盐完成的那一部分（新生产）。</li>
+<li><code>graze_sp_zint</code>：小型浮游植物被吃掉的量。<code>_poc</code>、<code>_doc</code>、<code>_zoo</code> 表示这些碳分别进了颗粒有机碳、溶解有机碳和浮游动物。</li>
+<li><code>sp_loss</code>、<code>sp_agg</code>：非摄食死亡和聚集。</li>
+<li><code>FG_CO2</code>、<code>STF_O2</code>：海气二氧化碳和氧气通量。正值进入海洋。</li>
+<li><code>*_RIV_FLUX</code>：河流输入。面积平均往往接近 0，因为只落在少数河口格子上。</li>
+<li><code>pocToSed</code>、<code>calcToSed</code>、<code>bsiToSed</code>：到达沉积物的碳、碳酸钙、生物硅。</li>
+<li><code>POC_FLUX_100m</code>：100 m 处的颗粒有机碳通量，常用来表示输出。</li>
+<li><code>NITRIF</code>、<code>DENITRIF</code>：硝化和反硝化。</li>
+<li><code>Fe_scavenge</code>：铁被颗粒清扫。<code>Lig_loss</code> 是配体的损失。</li>
+<li><code>J_DIC</code>：溶解无机碳的源汇项，不是浓度。</li>
+</ul>
+<p><img src="figures/atlas/07_production_p01.png" alt="07_production_p01.png" loading="lazy" />
+<img src="figures/atlas/07_production_p02.png" alt="07_production_p02.png" loading="lazy" />
+<img src="figures/atlas/07_production_p03.png" alt="07_production_p03.png" loading="lazy" />
+<img src="figures/atlas/07_production_p04.png" alt="07_production_p04.png" loading="lazy" />
+<img src="figures/atlas/07_production_p05.png" alt="07_production_p05.png" loading="lazy" />
+<img src="figures/atlas/07_production_p06.png" alt="07_production_p06.png" loading="lazy" />
+<img src="figures/atlas/07_production_p07.png" alt="07_production_p07.png" loading="lazy" />
+<img src="figures/atlas/07_production_p08.png" alt="07_production_p08.png" loading="lazy" />
+<img src="figures/atlas/07_production_p09.png" alt="07_production_p09.png" loading="lazy" />
+<img src="figures/atlas/07_production_p10.png" alt="07_production_p10.png" loading="lazy" />
+<img src="figures/atlas/07_production_p11.png" alt="07_production_p11.png" loading="lazy" />
+<img src="figures/atlas/07_production_p12.png" alt="07_production_p12.png" loading="lazy" />
+<img src="figures/atlas/07_production_p13.png" alt="07_production_p13.png" loading="lazy" />
+<img src="figures/atlas/07_production_p14.png" alt="07_production_p14.png" loading="lazy" /></p>
+<h2>9. 限制因子</h2>
+<p>0 到 1。越接近 0，这种条件越紧缺。<code>sp_Fe_lim_surf</code> 是表层小型浮游植物的铁限制，<code>diat_SiO3_lim_surf</code> 是硅藻的硅限制，<code>*_light_lim_*</code> 是光。<code>_Cweight_avg_100m</code> 是 0–100 m 里按碳生物量加权的平均，比只看表层更接近整层生产力受谁限制。</p>
+<p><img src="figures/atlas/08_limitation_p01.png" alt="08_limitation_p01.png" loading="lazy" />
+<img src="figures/atlas/08_limitation_p02.png" alt="08_limitation_p02.png" loading="lazy" /></p>
+<h2>10. 倾向</h2>
+<p><code>TEND_TEMP</code> 的单位是 °C/s，是温度在变多快，不是温度。乘 86400 才是每天的变化。<code>Jint_100m_*</code> 和 <code>tend_zint_100m_*</code> 是 0–100 m 的源汇或倾向积分。<code>*_RESTORE_TEND</code> 是营养盐向观测恢复的那一项；这一年的生态设置里它通常很小。这一组用来查收支，不适合和状态图放在一起比较大小。</p>
+<p><img src="figures/atlas/09_tendency_p01.png" alt="09_tendency_p01.png" loading="lazy" />
+<img src="figures/atlas/09_tendency_p02.png" alt="09_tendency_p02.png" loading="lazy" />
+<img src="figures/atlas/09_tendency_p03.png" alt="09_tendency_p03.png" loading="lazy" />
+<img src="figures/atlas/09_tendency_p04.png" alt="09_tendency_p04.png" loading="lazy" /></p>
+<h2>11. 平方项</h2>
+<p><code>TEMP2</code>、<code>SSH2</code>、<code>UVEL2</code> 是月平均过程中把变量先平方再平均。月内方差大约是「平方的平均」减「平均的平方」。它们不是第二个温度场。</p>
+<p><img src="figures/atlas/10_moments_p01.png" alt="10_moments_p01.png" loading="lazy" /></p>
+<h2>12. 另一套 CO₂</h2>
+<p>名字里带 <code>ALT_CO2</code> 的 <code>DIC</code>、<code>ALK</code>、通量和倾向，是 MARBL 里平行积分的一套碳化学，用另一条大气 CO₂。看碳循环时用没有这几个字的那一套。</p>
+<p><img src="figures/atlas/11_alt_co2_p01.png" alt="11_alt_co2_p01.png" loading="lazy" />
+<img src="figures/atlas/11_alt_co2_p02.png" alt="11_alt_co2_p02.png" loading="lazy" /></p>
+<h2>13. 网格</h2>
+<p><code>HT</code> 是海底深度，图上已换成米。<code>KMT</code> 是这个格子有多少个湿层。<code>REGION_MASK</code> 是海盆编号，POP 用它把大西洋和印度洋–太平洋分开，后面的翻转流和经向输送也按这个编号分区。经纬度、格点面积、格距也在文件里，没有再各画一张。</p>
+<p><img src="figures/atlas/13_grid_p01.png" alt="13_grid_p01.png" loading="lazy" /></p>
+<h2>14. 海冰</h2>
+<p>CICE 的月平均是另一套文件，<code>cice.h.0001-MM.nc</code>。网格和海洋 T 网格一致。开阔大洋上冰厚是 0，这是真的没有冰，不是缺测。</p>
+<table>
+<thead>
+<tr>
+<th>名字</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aice</code></td>
+<td>格子里有冰的面积比例</td>
+</tr>
+<tr>
+<td><code>hi</code></td>
+<td>格子平均冰厚，米。厚冰只占格子的一部分时，这个数会比冰本身薄</td>
+</tr>
+<tr>
+<td><code>hs</code></td>
+<td>格子平均雪厚</td>
+</tr>
+<tr>
+<td><code>Tsfc</code></td>
+<td>冰或雪的表面温度</td>
+</tr>
+<tr>
+<td><code>uvel</code> <code>vvel</code></td>
+<td>冰的漂移速度，米/秒，沿网格方向</td>
+</tr>
+<tr>
+<td><code>congel</code></td>
+<td>冰底冻结，cm/day</td>
+</tr>
+<tr>
+<td><code>frazil</code></td>
+<td>水内冰</td>
+</tr>
+<tr>
+<td><code>meltt</code> <code>meltb</code> <code>meltl</code></td>
+<td>冰面、冰底、侧向融化</td>
+</tr>
+<tr>
+<td><code>strength</code></td>
+<td>抗压强度</td>
+</tr>
+<tr>
+<td><code>fresh</code> <code>fsalt</code> <code>fhocn</code></td>
+<td>海冰交给海洋的淡水、盐和热</td>
+</tr>
+</tbody>
+</table>
+<p><code>aicen</code>、<code>vicen</code>、<code>vsnon</code> 把冰分成 5 个厚度档，1 最薄，5 最厚。<code>aice</code> 大约是五档面积之和。图上的 <code>aicen_cat3</code> 就是第 3 档。</p>
+<p><img src="figures/atlas/14_ice_p01.png" alt="14_ice_p01.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p02.png" alt="14_ice_p02.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p03.png" alt="14_ice_p03.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p04.png" alt="14_ice_p04.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p05.png" alt="14_ice_p05.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p06.png" alt="14_ice_p06.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p07.png" alt="14_ice_p07.png" loading="lazy" />
+<img src="figures/atlas/14_ice_p08.png" alt="14_ice_p08.png" loading="lazy" /></p>
+<h2>15. 深度–纬度剖面</h2>
+<p>每一张是这个量的纬向平均：在每个纬度带里按格点面积平均，再对 12 个月做天数加权。纵轴是深度，向上为海面。叶绿素和浮游生物只到 150 m，温度、营养盐到海底。</p>
+<p>gx1v7 的北极点不在地理北极，大约北纬 65° 以北，「同一纬度」会跨过不同海盆，那里的纬向平均只能当示意。</p>
+<p><img src="figures/atlas/15_section_p01.png" alt="15_section_p01.png" loading="lazy" />
+<img src="figures/atlas/15_section_p02.png" alt="15_section_p02.png" loading="lazy" />
+<img src="figures/atlas/15_section_p03.png" alt="15_section_p03.png" loading="lazy" />
+<img src="figures/atlas/15_section_p04.png" alt="15_section_p04.png" loading="lazy" />
+<img src="figures/atlas/15_section_p05.png" alt="15_section_p05.png" loading="lazy" />
+<img src="figures/atlas/15_section_p06.png" alt="15_section_p06.png" loading="lazy" /></p>
+<h2>16. 经向翻转和经向输送</h2>
+<p><code>MOC</code> 的单位是 Sv（10⁶ m³/s）。全球这一张去掉了边缘海。三块分开画：欧拉平均是格子上的速度贡献的，Eddy-Induced 是 bolus 参数化，Submeso 是次中尺度。第四张是三者之和。这是 1958 年这一年的平均，不是转完两圈之后的 AMOC。</p>
+<p><code>N_HEAT</code> 是向北的热输送，单位 PW（10¹⁵ W）。<code>N_SALT</code> 是向北的盐输送。每张图的左面是全球，右面是大西洋扇区。线的颜色对应总输送、欧拉平流、涡、bolus 和次中尺度。</p>
+<p><img src="figures/atlas/16_moc_global.png" alt="16_moc_global.png" loading="lazy" />
+<img src="figures/atlas/17_northward_heat.png" alt="17_northward_heat.png" loading="lazy" />
+<img src="figures/atlas/17_northward_salt.png" alt="17_northward_salt.png" loading="lazy" /></p>
+<hr />
+<h2>17. 逐月变化</h2>
+<p>每个点是该月的海洋（或海冰）面积加权平均。虚线是按天数加权的全年平均。三维变量仍取最上一层，和地图同一层。分组图用文件里的原始单位。首页换成米、nM 和 mmol m⁻² d⁻¹，方便和前面的报告对照。</p>
+<p><code>SSH</code> 和 <code>UVEL</code> 的全球平均接近 0：海面高度的全球平均被去掉了，网格速度在全球正负抵消。这两个量的季节和纬度结构要看地图和下面的纬向曲线，不要读全球平均那条线。</p>
+<p><img src="figures/monthly/00_start.png" alt="00_start.png" loading="lazy" />
+<img src="figures/monthly/01_state_p01.png" alt="01_state_p01.png" loading="lazy" />
+<img src="figures/monthly/01_state_p02.png" alt="01_state_p02.png" loading="lazy" />
+<img src="figures/monthly/01_state_p03.png" alt="01_state_p03.png" loading="lazy" />
+<img src="figures/monthly/02_forcing_p01.png" alt="02_forcing_p01.png" loading="lazy" />
+<img src="figures/monthly/02_forcing_p02.png" alt="02_forcing_p02.png" loading="lazy" />
+<img src="figures/monthly/02_forcing_p03.png" alt="02_forcing_p03.png" loading="lazy" />
+<img src="figures/monthly/02_forcing_p04.png" alt="02_forcing_p04.png" loading="lazy" />
+<img src="figures/monthly/02_forcing_p05.png" alt="02_forcing_p05.png" loading="lazy" />
+<img src="figures/monthly/03_currents_p01.png" alt="03_currents_p01.png" loading="lazy" />
+<img src="figures/monthly/03_currents_p02.png" alt="03_currents_p02.png" loading="lazy" />
+<img src="figures/monthly/03_currents_p03.png" alt="03_currents_p03.png" loading="lazy" />
+<img src="figures/monthly/04_mixing_p01.png" alt="04_mixing_p01.png" loading="lazy" />
+<img src="figures/monthly/04_mixing_p02.png" alt="04_mixing_p02.png" loading="lazy" />
+<img src="figures/monthly/05_nutrients_p01.png" alt="05_nutrients_p01.png" loading="lazy" />
+<img src="figures/monthly/05_nutrients_p02.png" alt="05_nutrients_p02.png" loading="lazy" />
+<img src="figures/monthly/05c_chemistry_p01.png" alt="05c_chemistry_p01.png" loading="lazy" />
+<img src="figures/monthly/05c_chemistry_p02.png" alt="05c_chemistry_p02.png" loading="lazy" />
+<img src="figures/monthly/06_plankton_p01.png" alt="06_plankton_p01.png" loading="lazy" />
+<img src="figures/monthly/06_plankton_p02.png" alt="06_plankton_p02.png" loading="lazy" />
+<img src="figures/monthly/07_production_p01.png" alt="07_production_p01.png" loading="lazy" />
+<img src="figures/monthly/07_production_p02.png" alt="07_production_p02.png" loading="lazy" />
+<img src="figures/monthly/07_production_p03.png" alt="07_production_p03.png" loading="lazy" />
+<img src="figures/monthly/07_production_p04.png" alt="07_production_p04.png" loading="lazy" />
+<img src="figures/monthly/07_production_p05.png" alt="07_production_p05.png" loading="lazy" />
+<img src="figures/monthly/07_production_p06.png" alt="07_production_p06.png" loading="lazy" />
+<img src="figures/monthly/07_production_p07.png" alt="07_production_p07.png" loading="lazy" />
+<img src="figures/monthly/07_production_p08.png" alt="07_production_p08.png" loading="lazy" />
+<img src="figures/monthly/07_production_p09.png" alt="07_production_p09.png" loading="lazy" />
+<img src="figures/monthly/07_production_p10.png" alt="07_production_p10.png" loading="lazy" />
+<img src="figures/monthly/07_production_p11.png" alt="07_production_p11.png" loading="lazy" />
+<img src="figures/monthly/07_production_p12.png" alt="07_production_p12.png" loading="lazy" />
+<img src="figures/monthly/07_production_p13.png" alt="07_production_p13.png" loading="lazy" />
+<img src="figures/monthly/07_production_p14.png" alt="07_production_p14.png" loading="lazy" />
+<img src="figures/monthly/08_limitation_p01.png" alt="08_limitation_p01.png" loading="lazy" />
+<img src="figures/monthly/08_limitation_p02.png" alt="08_limitation_p02.png" loading="lazy" />
+<img src="figures/monthly/09_tendency_p01.png" alt="09_tendency_p01.png" loading="lazy" />
+<img src="figures/monthly/09_tendency_p02.png" alt="09_tendency_p02.png" loading="lazy" />
+<img src="figures/monthly/09_tendency_p03.png" alt="09_tendency_p03.png" loading="lazy" />
+<img src="figures/monthly/09_tendency_p04.png" alt="09_tendency_p04.png" loading="lazy" />
+<img src="figures/monthly/10_moments_p01.png" alt="10_moments_p01.png" loading="lazy" />
+<img src="figures/monthly/11_alt_co2_p01.png" alt="11_alt_co2_p01.png" loading="lazy" />
+<img src="figures/monthly/11_alt_co2_p02.png" alt="11_alt_co2_p02.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p01.png" alt="14_ice_p01.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p02.png" alt="14_ice_p02.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p03.png" alt="14_ice_p03.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p04.png" alt="14_ice_p04.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p05.png" alt="14_ice_p05.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p06.png" alt="14_ice_p06.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p07.png" alt="14_ice_p07.png" loading="lazy" />
+<img src="figures/monthly/14_ice_p08.png" alt="14_ice_p08.png" loading="lazy" /></p>
+<h2>18. 分纬度带</h2>
+<p>横轴是纬度，每 5° 一档，档内按格点面积平均。彩色细线是 1–12 月，黑线是全年。图例在每页底部。北纬约 65° 以北，gx1v7 的三极网格会让同一纬度跨过不同海盆，那里的曲线只能当示意。</p>
+<p>读图时可以先看首页。海温全年都是赤道高、两极低，南北半球的暖季错开。叶绿素在南半球高纬偏 1 月、北半球高纬偏 6 月。海冰面积也是两个半球冬夏相反。混合层在各自半球的冷季更深。</p>
+<p><img src="figures/zonal/00_start.png" alt="00_start.png" loading="lazy" />
+<img src="figures/zonal/01_state_p01.png" alt="01_state_p01.png" loading="lazy" />
+<img src="figures/zonal/01_state_p02.png" alt="01_state_p02.png" loading="lazy" />
+<img src="figures/zonal/01_state_p03.png" alt="01_state_p03.png" loading="lazy" />
+<img src="figures/zonal/02_forcing_p01.png" alt="02_forcing_p01.png" loading="lazy" />
+<img src="figures/zonal/02_forcing_p02.png" alt="02_forcing_p02.png" loading="lazy" />
+<img src="figures/zonal/02_forcing_p03.png" alt="02_forcing_p03.png" loading="lazy" />
+<img src="figures/zonal/02_forcing_p04.png" alt="02_forcing_p04.png" loading="lazy" />
+<img src="figures/zonal/02_forcing_p05.png" alt="02_forcing_p05.png" loading="lazy" />
+<img src="figures/zonal/03_currents_p01.png" alt="03_currents_p01.png" loading="lazy" />
+<img src="figures/zonal/03_currents_p02.png" alt="03_currents_p02.png" loading="lazy" />
+<img src="figures/zonal/03_currents_p03.png" alt="03_currents_p03.png" loading="lazy" />
+<img src="figures/zonal/04_mixing_p01.png" alt="04_mixing_p01.png" loading="lazy" />
+<img src="figures/zonal/04_mixing_p02.png" alt="04_mixing_p02.png" loading="lazy" />
+<img src="figures/zonal/05_nutrients_p01.png" alt="05_nutrients_p01.png" loading="lazy" />
+<img src="figures/zonal/05_nutrients_p02.png" alt="05_nutrients_p02.png" loading="lazy" />
+<img src="figures/zonal/05c_chemistry_p01.png" alt="05c_chemistry_p01.png" loading="lazy" />
+<img src="figures/zonal/05c_chemistry_p02.png" alt="05c_chemistry_p02.png" loading="lazy" />
+<img src="figures/zonal/06_plankton_p01.png" alt="06_plankton_p01.png" loading="lazy" />
+<img src="figures/zonal/06_plankton_p02.png" alt="06_plankton_p02.png" loading="lazy" />
+<img src="figures/zonal/07_production_p01.png" alt="07_production_p01.png" loading="lazy" />
+<img src="figures/zonal/07_production_p02.png" alt="07_production_p02.png" loading="lazy" />
+<img src="figures/zonal/07_production_p03.png" alt="07_production_p03.png" loading="lazy" />
+<img src="figures/zonal/07_production_p04.png" alt="07_production_p04.png" loading="lazy" />
+<img src="figures/zonal/07_production_p05.png" alt="07_production_p05.png" loading="lazy" />
+<img src="figures/zonal/07_production_p06.png" alt="07_production_p06.png" loading="lazy" />
+<img src="figures/zonal/07_production_p07.png" alt="07_production_p07.png" loading="lazy" />
+<img src="figures/zonal/07_production_p08.png" alt="07_production_p08.png" loading="lazy" />
+<img src="figures/zonal/07_production_p09.png" alt="07_production_p09.png" loading="lazy" />
+<img src="figures/zonal/07_production_p10.png" alt="07_production_p10.png" loading="lazy" />
+<img src="figures/zonal/07_production_p11.png" alt="07_production_p11.png" loading="lazy" />
+<img src="figures/zonal/07_production_p12.png" alt="07_production_p12.png" loading="lazy" />
+<img src="figures/zonal/07_production_p13.png" alt="07_production_p13.png" loading="lazy" />
+<img src="figures/zonal/07_production_p14.png" alt="07_production_p14.png" loading="lazy" />
+<img src="figures/zonal/08_limitation_p01.png" alt="08_limitation_p01.png" loading="lazy" />
+<img src="figures/zonal/08_limitation_p02.png" alt="08_limitation_p02.png" loading="lazy" />
+<img src="figures/zonal/09_tendency_p01.png" alt="09_tendency_p01.png" loading="lazy" />
+<img src="figures/zonal/09_tendency_p02.png" alt="09_tendency_p02.png" loading="lazy" />
+<img src="figures/zonal/09_tendency_p03.png" alt="09_tendency_p03.png" loading="lazy" />
+<img src="figures/zonal/09_tendency_p04.png" alt="09_tendency_p04.png" loading="lazy" />
+<img src="figures/zonal/10_moments_p01.png" alt="10_moments_p01.png" loading="lazy" />
+<img src="figures/zonal/11_alt_co2_p01.png" alt="11_alt_co2_p01.png" loading="lazy" />
+<img src="figures/zonal/11_alt_co2_p02.png" alt="11_alt_co2_p02.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p01.png" alt="14_ice_p01.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p02.png" alt="14_ice_p02.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p03.png" alt="14_ice_p03.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p04.png" alt="14_ice_p04.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p05.png" alt="14_ice_p05.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p06.png" alt="14_ice_p06.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p07.png" alt="14_ice_p07.png" loading="lazy" />
+<img src="figures/zonal/14_ice_p08.png" alt="14_ice_p08.png" loading="lazy" /></p>
+<h2>文件</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot_all_variables.py</code></td>
+<td>分组、全年平均、图册</td>
+</tr>
+<tr>
+<td><code>plot_monthly_zonal.py</code></td>
+<td>逐月全球平均和 5° 纬向平均</td>
+</tr>
+<tr>
+<td><code>figures/monthly/</code></td>
+<td>每个变量的逐月全球平均</td>
+</tr>
+<tr>
+<td><code>figures/zonal/</code></td>
+<td>每个变量的分纬度带曲线</td>
+</tr>
+<tr>
+<td><a href="tables/monthly_global_means_all.csv">monthly_global_means_all.csv</a></td>
+<td>逐月全球平均，<code>month=0</code> 是全年</td>
+</tr>
+<tr>
+<td><a href="tables/zonal_means_all.csv">zonal_means_all.csv</a></td>
+<td>5° 纬度带平均，<code>month=0</code> 是全年</td>
+</tr>
+<tr>
+<td><a href="tables/cycle_pages.json">cycle_pages.json</a></td>
+<td>逐月图和纬向图各对应哪些 png</td>
+</tr>
+<tr>
+<td><code>figures/atlas/</code></td>
+<td>首页、分组图、剖面、翻转流</td>
+</tr>
+<tr>
+<td><a href="tables/all_variables.csv">all_variables.csv</a></td>
+<td>每个变量的单位、全称、层次、全球平均、最小、中位、最大</td>
+</tr>
+<tr>
+<td><a href="tables/atlas_pages.json">atlas_pages.json</a></td>
+<td>每一组对应哪些 png</td>
+</tr>
+</tbody>
+</table>
+</article></main></body></html>

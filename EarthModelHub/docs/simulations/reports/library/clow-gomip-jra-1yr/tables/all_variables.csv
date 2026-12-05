@@ -1,0 +1,528 @@
+component,group,name,units,long_name,dims,level,global_mean,min,p50,max,n_finite
+pop,01_state,TEMP,degC,Potential Temperature,"time,z_t,nlat,nlon","top cell, 5 m",18.179877416336254,-1.9156609721379738,21.300843552367326,30.274641402780194,86096
+pop,01_state,SALT,gram/kilogram,Salinity,"time,z_t,nlat,nlon","top cell, 5 m",34.6687617440044,5.128262242878953,34.63450443320078,40.23120456852325,86096
+pop,01_state,RHO,gram/centimeter^3,In-Situ Density,"time,z_t,nlat,nlon","top cell, 5 m",1.0245246753391788,1.003915788376168,1.0247185653203155,1.0281761946743482,86096
+pop,01_state,PD,gram/centimeter^3,Potential Density Ref to Surface,"time,z_t,nlat,nlon","top cell, 5 m",1.0245246753253496,1.0039158174436387,1.02471855486909,1.0281762038191704,86096
+pop,01_state,SSH,centimeter,Sea Surface Height,"time,nlat,nlon",2D,1.371250745697284e-07,-198.18593315229023,10.374806489029975,111.9421249598673,86096
+pop,01_state,HMXL_DR,centimeter,Mixed-Layer Depth (density),"time,nlat,nlon",2D,5886.800894139657,0.0,4991.786864732716,46320.913113361516,86096
+pop,01_state,HMXL,centimeter,Mixed-Layer Depth,"time,nlat,nlon",2D,6940.479962400016,754.7631401166524,6552.645731217894,33030.50670818172,86096
+pop,01_state,HBLT,centimeter,Boundary-Layer Depth,"time,nlat,nlon",2D,4220.97866234342,574.4850741451734,3578.3602010648547,19009.693143996148,86096
+pop,01_state,IFRAC,fraction,Ice Fraction from Coupler,"time,nlat,nlon",2D,0.052756818913219136,0.0,0.0,0.9951020250581715,86096
+pop,01_state,ECOSYS_IFRAC,fraction,Ice Fraction for ecosys fluxes,"time,nlat,nlon",2D,0.052756818913219136,0.0,0.0,0.9951020250581715,86096
+pop,01_state,BSF,Sv,Diagnostic barotropic streamfunction,"time,nlat,nlon",2D,14.388682877658956,-91.71690711452537,1.077610818000689,220.09121934028522,86096
+pop,01_state,IAGE,years,Ideal Age,"time,z_t,nlat,nlon","top cell, 5 m",0.0,0.0,0.0,0.0,86096
+pop,01_state,O2_ZMIN,mmol/m^3,Vertical Minimum of O2,"time,nlat,nlon",2D,131.4251531649072,-0.0529419214145778,150.477297471974,388.88838116371466,86096
+pop,01_state,O2_ZMIN_DEPTH,cm,Depth of Vertical Minimum of O2,"time,nlat,nlon",2D,87613.27111325234,570.463000153842,63516.93624250856,356803.4751712329,86096
+pop,01_state,PV,1/s/cm,Potential Vorticity,"time,z_t,nlat,nlon","top cell, 5 m",-3.22384814732898e-13,-1.1542103924068592e-10,4.8746353767083334e-14,3.49196366172126e-11,86096
+pop,01_state,Q,gram/centimeter^4,Static Stability (d(rho(p_r))/dz),"time,z_t,nlat,nlon","top cell, 5 m",-7.443464664965418e-09,-8.965294049574692e-07,-4.59417477983528e-09,-1.7872221206301582e-10,86096
+pop,01_state,RHO_VINT,gram/centimeter^2,Vertical Integral of In-Situ Density,"time,nlat,nlon",2D,381285.18551731744,2902.458968321918,414742.8232020548,572127.8535958905,86096
+pop,01_state,TBLT,centimeter,Minimum Boundary-Layer Depth,"time,nlat,nlon",2D,800.5084898933449,505.84287803336366,778.0495944088452,3787.092248702376,86096
+pop,01_state,TMXL,centimeter,Minimum Mixed-Layer Depth,"time,nlat,nlon",2D,4343.426417031664,750.0,4318.353421480362,14837.915485873287,86096
+pop,01_state,TMXL_DR,centimeter,Minimum Mixed-Layer Depth (density),"time,nlat,nlon",2D,2616.5768050465736,0.0,1490.208499103703,23770.627504782482,86096
+pop,01_state,XBLT,centimeter,Maximum Boundary-Layer Depth,"time,nlat,nlon",2D,8047.329996580273,903.015038644451,7334.782905139662,43915.91243311216,86096
+pop,01_state,XMXL,centimeter,Maximum Mixed-Layer Depth,"time,nlat,nlon",2D,8676.873968454636,883.3853891869114,7749.8607455318925,62458.7622364619,86096
+pop,01_state,XMXL_DR,centimeter,Maximum Mixed-Layer Depth (density),"time,nlat,nlon",2D,8473.502817633,0.0,7216.3336940817635,91561.03422550567,86096
+pop,01_state,insitu_temp,degC,in situ temperature,"time,z_t,nlat,nlon","top cell, 5 m",18.18070509028629,-1.9155750078697726,21.301797529769267,30.275751997020148,86096
+pop,01_state,zsatarag,cm,Aragonite Saturation Depth,"time,nlat,nlon",2D,97332.18549218975,0.0,82408.42588827055,350344.5625,86096
+pop,01_state,zsatcalc,cm,Calcite Saturation Depth,"time,nlat,nlon",2D,250660.27655587238,0.0,288907.2041952055,493756.196489726,86096
+pop,02_forcing,SHF,watt/m^2,"Total Surface Heat Flux, Including SW","time,nlat,nlon",2D,2.6239715127559706,-325.59589067485234,4.5862127242023,134.20355479619275,86096
+pop,02_forcing,SHF_QSW,watt/m^2,Solar Short-Wave Heat Flux,"time,nlat,nlon",2D,165.0599529197206,0.0,185.58091245677372,268.31365385708744,86096
+pop,02_forcing,SENH_F,watt/m^2,Sensible Heat Flux from Coupler,"time,nlat,nlon",2D,-13.906604577130704,-206.39023321230118,-11.396459866876471,6.891879005628089,86096
+pop,02_forcing,LWDN_F,watt/m^2,Longwave Heat Flux (dn) from Coupler,"time,nlat,nlon",2D,341.64570141668247,0.9446963780530895,364.08766680155713,424.7127217331978,86096
+pop,02_forcing,LWUP_F,watt/m^2,Longwave Heat Flux (up) from Coupler,"time,nlat,nlon",2D,-395.17503201218705,-480.82393815550085,-426.5115098927119,-1.5073921181114824,86096
+pop,02_forcing,EVAP_F,kg/m^2/s,Evaporation Flux from Coupler,"time,nlat,nlon",2D,-3.762646260679253e-05,-0.00011185138207845939,-3.929152756564404e-05,4.2346677355687325e-07,86096
+pop,02_forcing,PREC_F,kg/m^2/s,Precipitation Flux from Cpl (rain+snow),"time,nlat,nlon",2D,3.6038697687001884e-05,8.01321439126313e-09,2.9285810771946435e-05,0.0002439719130251595,86096
+pop,02_forcing,ROFF_F,kg/m^2/s,Runoff Flux from Coupler,"time,nlat,nlon",2D,3.758238927135042e-06,0.0,0.0,0.07827913090586662,86096
+pop,02_forcing,MELT_F,kg/m^2/s,Melt Flux from Coupler,"time,nlat,nlon",2D,1.6792420749434415e-06,-0.0002926344578018833,0.0,0.0006504968327808206,86096
+pop,02_forcing,TAUX,dyne/centimeter^2,Windstress in grid-x direction,"time,nlat,nlon",2D,0.06194320062773594,-3.0810554993479218,-0.06808723099019429,2.217511376289472,86096
+pop,02_forcing,TAUY,dyne/centimeter^2,Windstress in grid-y direction,"time,nlat,nlon",2D,0.01874360354229733,-1.96457535591844,0.02010168251007387,2.8028644534006513,86096
+pop,02_forcing,FW,centimeter/s,Freshwater Flux,"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,02_forcing,ATM_BLACK_CARBON_FLUX_CPL,g/cm^2/s,ATM_BLACK_CARBON_FLUX from cpl,"time,nlat,nlon",2D,8.84115249786299e-15,1.1785564419585612e-19,2.605532170742016e-15,4.971244659725598e-13,86096
+pop,02_forcing,ATM_CO2,ppmv,Atmospheric CO2,"time,nlat,nlon",2D,284.3187061884632,284.3187061884632,284.3187061884632,284.3187061884632,86096
+pop,02_forcing,ATM_COARSE_DUST_FLUX_CPL,g/cm^2/s,ATM_COARSE_DUST_FLUX from cpl,"time,nlat,nlon",2D,4.120162012347396e-12,1.1241526788480258e-17,4.0167902615214365e-13,2.8930499852678343e-10,86096
+pop,02_forcing,ATM_FINE_DUST_FLUX_CPL,g/cm^2/s,ATM_FINE_DUST_FLUX from cpl,"time,nlat,nlon",2D,6.06315588539135e-14,3.8867789945599843e-19,8.758184009324384e-15,3.9251183050818075e-12,86096
+pop,02_forcing,FRACR_BIN_01,1,fraction of ocean cell occupied by mcog bin 01 for radiative terms,"time,nlat,nlon",2D,0.9472415742685424,0.004898146182858909,1.0,1.0,86096
+pop,02_forcing,FRACR_BIN_02,1,fraction of ocean cell occupied by mcog bin 02 for radiative terms,"time,nlat,nlon",2D,0.017183132208355423,0.0,0.0,0.6833380861641609,86096
+pop,02_forcing,FRACR_BIN_03,1,fraction of ocean cell occupied by mcog bin 03 for radiative terms,"time,nlat,nlon",2D,0.015874370356248776,0.0,0.0,0.6256440600303754,86096
+pop,02_forcing,FRACR_BIN_04,1,fraction of ocean cell occupied by mcog bin 04 for radiative terms,"time,nlat,nlon",2D,0.00844385769221457,0.0,0.0,0.45463701693718434,86096
+pop,02_forcing,FRACR_BIN_05,1,fraction of ocean cell occupied by mcog bin 05 for radiative terms,"time,nlat,nlon",2D,0.0064341103917516145,0.0,0.0,0.5064830912302618,86096
+pop,02_forcing,FRACR_BIN_06,1,fraction of ocean cell occupied by mcog bin 06 for radiative terms,"time,nlat,nlon",2D,0.004819990201498984,0.0,0.0,0.8780937080513941,86096
+pop,02_forcing,IOFF_F,kg/m^2/s,Ice Runoff Flux from Coupler due to Land-Model Snow Capping,"time,nlat,nlon",2D,1.4921878242336505e-07,0.0,0.0,5.6667025677448345e-05,86096
+pop,02_forcing,IRON_FLUX,mmol/m^2/s,Atmospheric Iron Flux,"time,nlat,nlon",2D,6.041637183929796e-10,4.608839172500003e-14,1.2211993237864991e-10,3.935488604589629e-08,86096
+pop,02_forcing,MELTH_F,watt/m^2,Melt Heat Flux from Coupler,"time,nlat,nlon",2D,-1.2350085870999303,-208.74282645656638,0.0,0.0,86096
+pop,02_forcing,NHx_SURFACE_EMIS,nmol/cm^2/s,Emission of NHx to Atmosphere,"time,nlat,nlon",2D,3.3282880010301395e-06,7.966329471354779e-11,1.8937859736280337e-06,8.889256680722361e-05,86096
+pop,02_forcing,NHy_FLUX,nmol/cm^2/s,Flux of NHy from Atmosphere,"time,nlat,nlon",2D,5.140026693811169e-06,7.461974138133255e-09,4.142045046380302e-06,7.344876246188755e-05,86096
+pop,02_forcing,NOx_FLUX,nmol/cm^2/s,Flux of NOx from Atmosphere,"time,nlat,nlon",2D,3.2997660170294874e-06,1.436931944220442e-07,1.946153002629142e-06,0.0001895840192247144,86096
+pop,02_forcing,QFLUX,Watts/meter^2,Internal Ocean Heat Flux Due to Ice Formation; heat of fusion > 0 or ice-melting potential < 0,"time,nlat,nlon",2D,0.053271084190550565,0.0,0.0,34.987440741552064,86096
+pop,02_forcing,QSW_3D,watt/m^2,Solar Short-Wave Heat Flux,"time,z_w_top,nlat,nlon","top interface, 0 m",165.0599529197206,0.0,185.58091245677372,268.31365385708744,86096
+pop,02_forcing,QSW_BIN_01,W m-2,net shortwave into mcog bin 01,"time,nlat,nlon",2D,169.94004779758433,52.141691571412835,185.767269437607,268.31365385708744,86096
+pop,02_forcing,QSW_BIN_02,W m-2,net shortwave into mcog bin 02,"time,nlat,nlon",2D,1.0723500204323322,0.0,0.0,26.169248604447873,86096
+pop,02_forcing,QSW_BIN_03,W m-2,net shortwave into mcog bin 03,"time,nlat,nlon",2D,0.29529835501564344,0.0,0.0,7.207330386161211,86096
+pop,02_forcing,QSW_BIN_04,W m-2,net shortwave into mcog bin 04,"time,nlat,nlon",2D,0.07894804156727682,0.0,0.0,2.6171189724450152,86096
+pop,02_forcing,QSW_BIN_05,W m-2,net shortwave into mcog bin 05,"time,nlat,nlon",2D,0.013900440664690742,0.0,0.0,0.6028236497321153,86096
+pop,02_forcing,QSW_BIN_06,W m-2,net shortwave into mcog bin 06,"time,nlat,nlon",2D,0.00031775008350264886,0.0,0.0,0.04927667346275285,86096
+pop,02_forcing,QSW_HBL,watt/m^2,Solar Short-Wave Heat Flux in bndry layer,"time,nlat,nlon",2D,135.04367944284886,0.0,145.56005032683072,221.59555756033282,86096
+pop,02_forcing,QSW_HTP,watt/m^2,Solar Short-Wave Heat Flux in top layer,"time,nlat,nlon",2D,118.99746219212639,0.0,131.50580529513425,210.30208815483198,86096
+pop,02_forcing,RESID_S,kg/m^2/s,Free-Surface Residual Flux (S),"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,02_forcing,RESID_T,watt/m^2,Free-Surface Residual Flux (T),"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,02_forcing,SALT_F,kg/m^2/s,Salt Flux from Coupler (kg of salt/m^2/s),"time,nlat,nlon",2D,4.024882437555031e-09,-1.173641567570734e-06,0.0,2.479394530937124e-06,86096
+pop,02_forcing,SEAICE_BLACK_CARBON_FLUX_CPL,g/cm^2/s,SEAICE_BLACK_CARBON_FLUX from cpl,"time,nlat,nlon",2D,1.0647555265889688e-16,0.0,0.0,1.6288480391217938e-14,86096
+pop,02_forcing,SEAICE_DUST_FLUX_CPL,g/cm^2/s,SEAICE_DUST_FLUX from cpl,"time,nlat,nlon",2D,2.43819606498117e-14,0.0,0.0,7.95248527481629e-12,86096
+pop,02_forcing,SFWF,kg/m^2/s,Virtual Salt Flux in FW Flux formulation,"time,nlat,nlon",2D,3.89295387865883e-06,-0.0020948156204125654,4.430593204211643e-06,0.028703199954677936,86096
+pop,02_forcing,SFWF_WRST,kg/m^2/s,Virtual Salt Flux due to weak restoring,"time,nlat,nlon",2D,-6.270847426432575e-15,-0.0006089071959874287,-1.2942102069317034e-06,0.0005398268376441979,86096
+pop,02_forcing,SNOW_F,kg/m^2/s,Snow Flux from Coupler,"time,nlat,nlon",2D,8.301089162145296e-07,0.0,0.0,3.402683617435922e-05,86096
+pop,02_forcing,S_FLUX_EXCH_INTRF,g/kg*cm/s,Vertical Salt Flux Across Upper/Lower Layer Interface (FromEBM),"time,nlat,nlon",2D,3.7227981502088275e-06,0.0,0.0,0.04044130906870921,86096
+pop,02_forcing,S_FLUX_ROFF_VSF_SRF,g/kg*cm/s,Surface Salt Virtual Salt Flux Associated with Rivers,"time,nlat,nlon",2D,9.40632613172951e-06,0.0,0.0,0.10158801450304789,86096
+pop,02_forcing,TFW_S,kg/m^2/s,S flux due to freshwater flux (kg of salt/m^2/s),"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,02_forcing,TFW_T,watt/m^2,T flux due to freshwater flux,"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,02_forcing,T_FLUX_EXCH_INTRF,degC*cm/s,Vertical Temperature Flux Across Upper/Lower Layer Interface (From EBM),"time,nlat,nlon",2D,-2.6403393157191647e-07,-0.0005939044496225917,0.0,1.976614781887318e-05,86096
+pop,03_currents,UVEL,centimeter/s,Velocity in grid-x direction,"time,z_t,nlat,nlon","top cell, 5 m",-0.5056017487740804,-69.46433613398304,0.0,62.729030692740665,86096
+pop,03_currents,VVEL,centimeter/s,Velocity in grid-y direction,"time,z_t,nlat,nlon","top cell, 5 m",0.5255967327232225,-116.6877701223713,0.24442062840273937,91.5590780806868,86096
+pop,03_currents,WVEL,centimeter/s,Vertical Velocity,"time,z_w_top,nlat,nlon","top interface, 0 m",1.2822155334666176e-14,-6.238998390341443e-06,2.93820926532148e-07,3.889638048959781e-06,86096
+pop,03_currents,WVEL_100m,centimeter/s,Vertical velocity at z_w_top index 10 (100 m),"time,z_w_top,nlat,nlon",interface near 100 m,8.481456159402419e-13,-0.030499315899732996,-1.1858696035071187e-05,0.020949053654625807,82305
+pop,03_currents,SU,centimeter^2/s,Vertically Integrated Velocity in grid-x direction,"time,nlat,nlon",2D,103196.03571098488,-5546227.802739726,0.0,8720272.192465754,86096
+pop,03_currents,SV,centimeter^2/s,Vertically Integrated Velocity in grid-y direction,"time,nlat,nlon",2D,525.2504093131552,-9444555.932876712,0.0,5965476.367123288,86096
+pop,03_currents,ADVS,centimeter gram/kilogram/s,Vertically-Integrated S Advection Tendency,"time,nlat,nlon",2D,-3.6201916646752143e-12,-0.01673803535889681,-1.0540187659363218e-05,0.06101327805894695,86096
+pop,03_currents,ADVS_ISOP,cm gram/kilogram/s,Vertically-Integrated S Eddy-Induced Advection Tendency (diagnostic),"time,nlat,nlon",2D,-7.731586438199433e-13,-0.013088534642266085,1.0775385013023144e-06,0.015836745091037798,86096
+pop,03_currents,ADVS_SUBM,cm gram/kilogram/s,Vertically-Integrated S submeso Advection Tendency (diagnostic),"time,nlat,nlon",2D,-8.489033073768175e-14,-0.004458385111512106,-5.387044012455552e-08,0.004568150702366376,86096
+pop,03_currents,ADVT,centimeter degC/s,Vertically-Integrated T Advection Tendency,"time,nlat,nlon",2D,-2.590280758333739e-11,-0.07094593649245289,-6.0244020647114174e-05,0.12039150177207712,86096
+pop,03_currents,ADVT_ISOP,cm degC/s,Vertically-Integrated T Eddy-Induced Advection Tendency (diagnostic),"time,nlat,nlon",2D,-9.656637680166338e-13,-0.09185721787483725,1.4184665893132148e-07,0.07139008560103097,86096
+pop,03_currents,ADVT_SUBM,cm degC/s,Vertically-Integrated T submeso Advection Tendency (diagnostic),"time,nlat,nlon",2D,-1.3707319986555664e-13,-0.008259800947428331,-1.1979353181630681e-07,0.005600092672720577,86096
+pop,03_currents,HDIFS,centimeter gram/kilogram/s,Vertically Integrated Horz Diff S tendency,"time,nlat,nlon",2D,6.981720700492748e-13,-0.014236808833602357,-3.832215921696008e-06,0.03741461399891605,86096
+pop,03_currents,HDIFT,centimeter degC/s,Vertically Integrated Horz Mix T tendency,"time,nlat,nlon",2D,-6.808597196272176e-12,-0.10994438562695294,-9.007090724082122e-06,0.07180785854181199,86096
+pop,03_currents,UES,gram/kilogram/s,Salt Flux in grid-x direction,"time,z_t,nlat,nlon","top cell, 5 m",1.0021361404313805e-06,-0.0003962267277928146,1.4332198927688332e-07,0.0002543882034680717,86096
+pop,03_currents,UET,degC/s,Flux of Heat in grid-x direction,"time,z_t,nlat,nlon","top cell, 5 m",-3.004582788163698e-06,-0.00015129347876821045,3.3138695484517294e-08,0.00013525313657388724,86096
+pop,03_currents,UISOP,cm/s,Bolus Velocity in grid-x direction (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",0.009988668544853148,-3.956055913559378,0.014456005913384055,9.566308276294029,86096
+pop,03_currents,USUBM,cm/s,Submeso velocity in grid-x direction (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",0.09346849618759019,-14.843123842265507,0.022632855590917683,20.194563471127864,86096
+pop,03_currents,VISOP,cm/s,Bolus Velocity in grid-y direction (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",-0.1233185365507588,-4.743862645920009,-0.06189973786830494,5.649358188289486,86096
+pop,03_currents,VNS,gram/kilogram/s,Salt Flux in grid-y direction,"time,z_t,nlat,nlon","top cell, 5 m",3.4520921598810887e-06,-0.0008326673210432676,2.006673216253883e-06,0.0006106805891174925,86096
+pop,03_currents,VNS_ISOP,gram/kilogram/s,Salt Flux Tendency in grid-y Dir due to Eddy-Induced Vel (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",-7.514162359421526e-07,-3.275858584296258e-05,-5.71032178504353e-07,4.1041960662680565e-05,86096
+pop,03_currents,VNS_SUBM,gram/kilogram/s,Salt Flux Tendency in grid-y Dir due to submeso Vel (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",-3.92243550233645e-06,-6.529671501919264e-05,-2.759028142759935e-06,7.291081007791297e-05,86096
+pop,03_currents,VNT,degC/s,Flux of Heat in grid-y direction,"time,z_t,nlat,nlon","top cell, 5 m",1.4801299431235805e-06,-0.00068333321139344,9.096899423698294e-09,0.00048356299226376393,86096
+pop,03_currents,VNT_ISOP,degC/s,Heat Flux Tendency in grid-y Dir due to Eddy-Induced Vel (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",-2.2921508722241902e-07,-1.9496217374917126e-05,-5.318364499632882e-08,2.2568718638579673e-05,86096
+pop,03_currents,VNT_SUBM,degC/s,Heat Flux Tendency in grid-y Dir due to submeso Vel (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",-2.1094944423206827e-06,-4.619402775149441e-05,-2.0575945408014275e-07,4.957825448188599e-05,86096
+pop,03_currents,VSUBM,cm/s,Submeso velocity in grid-y direction (diagnostic),"time,z_t,nlat,nlon","top cell, 5 m",-0.4660379146983504,-8.923196350058465,-0.3832353656421954,11.781403822441623,86096
+pop,03_currents,WISOP,cm/s,Vertical Bolus Velocity (diagnostic),"time,z_w_top,nlat,nlon","top interface, 0 m",0.0,0.0,0.0,0.0,86096
+pop,03_currents,WSUBM,cm/s,Vertical submeso velocity (diagnostic),"time,z_w_top,nlat,nlon","top interface, 0 m",0.0,0.0,0.0,0.0,86096
+pop,03_currents,WTS,gram/kilogram/s,Salt Flux Across Top Face,"time,z_w_top,nlat,nlon","top interface, 0 m",0.0,0.0,0.0,0.0,86096
+pop,03_currents,WTT,degC/s,Heat Flux Across Top Face,"time,z_w_top,nlat,nlon","top interface, 0 m",0.0,0.0,0.0,0.0,86096
+pop,04_mixing,DIA_DEPTH,cm,Depth of the Diabatic Region at the Surface,"time,nlat,nlon",2D,6939.591996541093,758.4086397353917,6552.070500120398,31677.9444723887,86096
+pop,04_mixing,DIA_IMPVF_SALT,gram/kilogram cm/s,SALT Flux Across Bottom Face from Diabatic Implicit Vertical Mixing,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",-6.997737698368443e-05,-0.01710107133353818,-5.285309688033895e-05,0.0004515697577274183,86096
+pop,04_mixing,DIA_IMPVF_TEMP,degC cm/s,TEMP Flux Across Bottom Face from Diabatic Implicit Vertical Mixing,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",0.0008472639237511373,-0.0056732579592092295,0.0009196237515026627,0.005191190030476818,86096
+pop,04_mixing,HLS_SUBM,cm,Horizontal length scale used in submeso,"time,nlat,nlon",2D,745274.7739642311,500002.4825342466,504994.57577054796,11474714.91780822,86096
+pop,04_mixing,HOR_DIFF,cm^2/s,Horizontal diffusion coefficient,"time,z_t,nlat,nlon","top cell, 5 m",29999947.48493151,29999947.484931506,29999947.484931506,29999947.484931506,86096
+pop,04_mixing,INT_DEPTH,cm,Depth at which the Interior Region Starts,"time,nlat,nlon",2D,7387.078295376839,1178.614048119114,6924.043841970783,33060.90231431935,86096
+pop,04_mixing,KAPPA_ISOP,cm^2/s,Isopycnal diffusion coefficient,"time,z_t,nlat,nlon","top cell, 5 m",2.2815189357102372e-09,0.0,0.0,2.551555705156728e-07,86096
+pop,04_mixing,KAPPA_THIC,cm^2/s,Thickness diffusion coefficient,"time,z_t,nlat,nlon","top cell, 5 m",14983335.053500708,11767307.632876713,14999973.742465753,14999973.742465753,86096
+pop,04_mixing,KVMIX,centimeter^2/s,Vertical diabatic diffusivity due to Tidal Mixing + background,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",1.0832918022477303,0.01002864905007898,0.17070927860802168,99.98314808884712,86096
+pop,04_mixing,KVMIX_M,centimeter^2/s,Vertical viscosity due to Tidal Mixing + background,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",10.83292234561674,0.1002862592061905,1.7070917428356327,999.8249702349101,86096
+pop,04_mixing,REGION_BOX3D,,Regions where minimum tidal diffusion is applied,"time,z_t,nlat,nlon","top cell, 5 m; written once, not a monthly mean",0.0,0.0,0.0,0.0,86096
+pop,04_mixing,TIDAL_DIFF,,Jayne Tidal Diffusion,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",0.9201794797320947,0.0,0.0005919131034846793,99.98260443700504,86096
+pop,04_mixing,TIDAL_QE_2D,g/s^3,TIDAL_QE_2DJayne Tidal Mixing Method withJayne Tidal Energy,"time,nlat,nlon","2D; written once, not a monthly mean",1.761207483568438,0.0,0.07951068505644798,489.8583068847656,86096
+pop,04_mixing,TLT,cm,Transition Layer Thickness,"time,nlat,nlon",2D,447.4905170684479,103.76167239881542,357.798823024802,9910.188759832512,86096
+pop,04_mixing,TPOWER,erg/s/cm^3,Energy Used by Vertical Mixing,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",4.6058414941088784e-06,2.5169300565192142e-08,1.3314690120760577e-06,0.001665765814138704,86096
+pop,04_mixing,VDC_BCK,centimeter^2/s,Vertical diabatic diffusivity due to background,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m; written once, not a monthly mean",0.16388402000547192,0.010028506629168987,0.17000000178813934,1.0,86096
+pop,04_mixing,VDC_S,cm^2/s,total diabatic vertical SALT diffusivity,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",380.3340578924151,1.692916694120185,378.59132627461054,856.8639909300085,86096
+pop,04_mixing,VDC_T,cm^2/s,total diabatic vertical TEMP diffusivity,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",380.33522653188834,1.7035954952648242,378.59101720313504,856.8639484562286,86096
+pop,04_mixing,VERTICAL_FUNC,unknown,VERTICAL_FUNC vertical function,"time,z_t,nlat,nlon","top cell, 5 m; written once, not a monthly mean",1.407221196826573e-05,4.421784882691071e-10,8.864409650755078e-09,0.0004950001602992415,86096
+pop,04_mixing,VVC,cm^2/s,total vertical momentum viscosity,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m",272.2078704268302,0.0,258.0813577834874,691.3986017096532,86096
+pop,04_mixing,VVC_BCK,centimeter^2/s,Vertical viscosity due to background,"time,z_w_bot,nlat,nlon","bottom of the top cell, 10 m; written once, not a monthly mean",1.6388402167089333,0.10028506070375443,1.7000000476837158,10.0,86096
+pop,05_nutrients,PO4,mmol/m^3,Dissolved Inorganic Phosphate,"time,z_t,nlat,nlon","top cell, 5 m",0.5423246583444613,0.008425251187833206,0.3545426350137959,2.249916531615061,86096
+pop,05_nutrients,NO3,mmol/m^3,Dissolved Inorganic Nitrate,"time,z_t,nlat,nlon","top cell, 5 m",5.425105394506075,-0.13291222545342873,1.8195860455329338,28.773199091872122,86096
+pop,05_nutrients,SiO3,mmol/m^3,Dissolved Inorganic Silicate,"time,z_t,nlat,nlon","top cell, 5 m",7.9209207720296,0.26755542065182775,3.3657364378236743,87.37201347873635,86096
+pop,05_nutrients,NH4,mmol/m^3,Dissolved Ammonia,"time,z_t,nlat,nlon","top cell, 5 m",0.15860477254451538,-0.17965697475696263,0.11815628702816082,1.248571168396571,86096
+pop,05_nutrients,O2,mmol/m^3,Dissolved Oxygen,"time,z_t,nlat,nlon","top cell, 5 m",248.69866809733932,194.49006473070955,227.19806416132678,402.2995818673748,86096
+pop,05_nutrients,Fe,mmol/m^3,Dissolved Inorganic Iron,"time,z_t,nlat,nlon","top cell, 5 m",0.0005062483034631483,1.8070806548428364e-05,0.00023686691631454566,0.03561026391713586,86096
+pop,05_nutrients,Lig,mmol/m^3,Iron Binding Ligand,"time,z_t,nlat,nlon","top cell, 5 m",0.001331755483138503,0.00029749944766230675,0.0012963182273741862,0.0026687761264763874,86096
+pop,05_nutrients,DIC,mmol/m^3,Dissolved Inorganic Carbon,"time,z_t,nlat,nlon","top cell, 5 m",2029.029594446216,818.3007979719606,2036.5708638230415,3097.0684436536817,86096
+pop,05_nutrients,ALK,meq/m^3,Alkalinity,"time,z_t,nlat,nlon","top cell, 5 m",2358.257132014384,1035.3207046299765,2351.180465071169,3355.009384364298,86096
+pop,05_nutrients,DOC,mmol/m^3,Dissolved Organic Carbon,"time,z_t,nlat,nlon","top cell, 5 m",31.44881738703212,2.397858597807688,30.46469159060962,363.29171410129493,86096
+pop,05_nutrients,DON,mmol/m^3,Dissolved Organic Nitrogen,"time,z_t,nlat,nlon","top cell, 5 m",2.7553706320380624,0.17508760568213788,2.6882992943672286,15.617620120636404,86096
+pop,05_nutrients,DOP,mmol/m^3,Dissolved Organic Phosphorus,"time,z_t,nlat,nlon","top cell, 5 m",0.14275066601961148,0.00913405916207049,0.14477806888418654,0.4387323395846641,86096
+pop,05_nutrients,DOCr,mmol/m^3,Refractory DOC,"time,z_t,nlat,nlon","top cell, 5 m",23.541159496782402,20.1619313958573,22.871948516532164,160.36493710034514,86096
+pop,05_nutrients,DONr,mmol/m^3,Refractory DON,"time,z_t,nlat,nlon","top cell, 5 m",1.2487769229573618,1.151700581916391,1.2384429268641015,3.73901420292789,86096
+pop,05_nutrients,DOPr,mmol/m^3,Refractory DOP,"time,z_t,nlat,nlon","top cell, 5 m",0.024112995510110275,0.02086583867873231,0.024421693507122665,0.04076624675972821,86096
+pop,05_nutrients,Fefree,mmol/m^3,Fe not bound to Ligand,"time,z_t,nlat,nlon","top cell, 5 m",0.00016788241597332965,1.3214603213055207e-10,2.274643712806781e-09,0.03489209672767822,86096
+pop,05c_chemistry,pH_3D,1,pH,"time,z_t,nlat,nlon","top cell, 5 m",8.175697613179498,7.948307329987826,8.175386222421306,8.465324887837449,86096
+pop,05c_chemistry,PH,1,Surface pH,"time,nlat,nlon",2D,8.175885270770573,7.948521888419373,8.17557538960078,8.465510263834915,86096
+pop,05c_chemistry,pCO2SURF,ppmv,surface pCO2,"time,nlat,nlon",2D,284.0827002394556,72.16466590149761,281.60877323934477,489.20859609107447,86096
+pop,05c_chemistry,DpCO2,ppmv,D pCO2,"time,nlat,nlon",2D,0.3717749393251031,-211.66834532855307,-0.745035935591345,205.99397674978596,86096
+pop,05c_chemistry,CO3,mmol/m^3,Carbonate Ion Concentration,"time,z_t,nlat,nlon","top cell, 5 m",230.16400589971133,25.917815540261465,249.29320277383883,315.9411222274989,86096
+pop,05c_chemistry,HCO3,mmol/m^3,Bicarbonate Ion Concentration,"time,z_t,nlat,nlon","top cell, 5 m",1788.5263401300763,679.6218040152772,1783.1781711526114,2851.5843094499146,86096
+pop,05c_chemistry,PAR_avg,W/m^2,PAR Average over Model Cell,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",59.74861831524631,0.38826791832216256,67.78675049037149,100.24107068205532,86096
+pop,05c_chemistry,AOU,mmol/m^3,Apparent O2 Utilization,"time,z_t,nlat,nlon","top cell, 5 m",0.49070720205750884,-92.8961559974984,-1.5016184126779641,62.78917709768635,86096
+pop,05c_chemistry,O2SAT,mmol/m^3,O2 Saturation,"time,nlat,nlon",2D,248.39908502825332,194.21753071824165,226.03551698449542,406.9353976315015,86096
+pop,05c_chemistry,CO2STAR,mmol/m^3,CO2 Star,"time,nlat,nlon",2D,10.339284303151869,2.065834587894074,9.27773583163954,33.11515780148441,86096
+pop,05c_chemistry,DCO2STAR,mmol/m^3,D CO2 Star,"time,nlat,nlon",2D,0.15674015909626932,-12.966754245257949,0.036679139442435685,10.130701237508696,86096
+pop,05c_chemistry,ECOSYS_ATM_PRESS,atmospheres,Atmospheric Pressure for ecosys fluxes,"time,nlat,nlon",2D,0.9978683623397,0.9699737589653225,0.9987205240007949,1.008825686533157,86096
+pop,05c_chemistry,ECOSYS_XKW,cm/s,XKW for ecosys fluxes,"time,nlat,nlon",2D,0.004771910750090481,0.00020262262840158854,0.0044376396232807674,0.016798563255635026,86096
+pop,05c_chemistry,H2CO3,mmol/m^3,Carbonic Acid Concentration,"time,z_t,nlat,nlon","top cell, 5 m",10.338644644910948,2.06579019631425,9.277255944029925,33.113287068719735,86096
+pop,05c_chemistry,SCHMIDT_CO2,1,CO2 Schmidt Number,"time,nlat,nlon",2D,893.5891881565956,405.6821326686911,630.6638972452242,2395.8538835081335,86096
+pop,05c_chemistry,SCHMIDT_O2,1,O2 Schmidt Number,"time,nlat,nlon",2D,781.1294714579572,345.1092761732128,536.3920990408283,2200.0837409032533,86096
+pop,05c_chemistry,co3_sat_arag,mmol/m^3,CO3 concentration at aragonite saturation,"time,z_t,nlat,nlon","top cell, 5 m",65.82668499781013,58.61606908301785,66.02934960143207,68.53450630919573,86096
+pop,05c_chemistry,co3_sat_calc,mmol/m^3,CO3 concentration at calcite saturation,"time,z_t,nlat,nlon","top cell, 5 m",42.7251476609186,35.425520502377864,42.68545961771926,44.654210840512626,86096
+pop,06_plankton,spChl,mg/m^3,Small Phyto Chlorophyll,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.08847689088164938,-0.0008069821700377211,0.07582642991759189,0.7081500213792585,86096
+pop,06_plankton,diatChl,mg/m^3,Diatom Chlorophyll,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.1358496286929474,-0.14365966032858785,0.021535221540228758,21.309817436949846,86096
+pop,06_plankton,diazChl,mg/m^3,Diazotroph Chlorophyll,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.003354103542262621,-2.247969654575173e-07,0.003897808599349571,0.0077992077904102735,86096
+pop,06_plankton,zooC,mmol/m^3,Zooplankton Carbon,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.5812089721043989,0.08066530972719192,0.5690625277743355,2.560429663200901,86096
+pop,06_plankton,spC,mmol/m^3,Small Phyto Carbon,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.6352070858144723,-0.012564918809659677,0.5397489625501306,5.127530947835376,86096
+pop,06_plankton,diatC,mmol/m^3,Diatom Carbon,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.6020687809773057,-0.3694371794184593,0.0862651130286594,68.84795363961834,86096
+pop,06_plankton,diazC,mmol/m^3,Diazotroph Carbon,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.027937736229726257,-6.497731525680499e-08,0.033254039152334,0.06368335980462701,86096
+pop,06_plankton,diatFe,mmol/m^3,Diatom Iron,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",7.708116465067125e-06,-1.0981276730253491e-05,1.1724304606567385e-06,0.0019645677796526722,86096
+pop,06_plankton,diatP,mmol/m^3,Diatom Phosphorus,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.004927723725197417,-0.002271156998555342,0.0007164645143098848,0.4830615963837872,86096
+pop,06_plankton,diatSi,mmol/m^3,Diatom Silicon,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.09674429562065631,-0.05510503199104577,0.01649685930014167,10.486451048393771,86096
+pop,06_plankton,diazFe,mmol/m^3,Diazotroph Iron,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",9.716926080228377e-07,-3.412221449524017e-11,4.426183666037774e-07,3.7424998749448194e-06,86096
+pop,06_plankton,diazP,mmol/m^3,Diazotroph Phosphorus,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.00019543478377011698,-4.2891370189173074e-10,0.00025152310203127056,0.0004716553594933006,86096
+pop,06_plankton,spCaCO3,mmol/m^3,Small Phyto CaCO3,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.03317041735947846,-0.00422212003526112,0.020649923037176263,0.9238874272842037,86096
+pop,06_plankton,spFe,mmol/m^3,Small Phyto Iron,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.036457263538868e-05,-3.7695041479202564e-07,9.317660826675582e-06,0.0001096979059242389,86096
+pop,06_plankton,spP,mmol/m^3,Small Phyto Phosphorus,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.004876706846292753,-7.518857724690324e-05,0.0038480607918718805,0.0438250795057584,86096
+pop,06_plankton,sp_Qp,1,Small Phyto P:C ratio,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.007550523297738079,0.004049819161834782,0.007931951935441321,0.01607244269641703,86096
+pop,07_production,photoC_TOT_zint,mmol/m^3 cm/s,Total C Fixation Vertical Integral,"time,nlat,nlon",2D,0.03469797672130375,4.713450281813443e-05,0.033289617643219555,0.7889062179278021,86096
+pop,07_production,FG_CO2,mmol/m^3 cm/s,DIC Surface Gas Flux,"time,nlat,nlon",2D,0.00039691116413799444,-0.018305149124552535,0.00014053183335849322,0.02063026066410215,86096
+pop,07_production,STF_O2,mmol/m^3 cm/s,"Dissolved Oxygen Surface Flux, excludes FvICE term","time,nlat,nlon",2D,-0.001772988869244679,-0.35380035157073036,-0.003863647037380286,0.09573305218085035,86096
+pop,07_production,ALK_RIV_FLUX,meq/m^3 cm/s,Alkalinity Riverine Flux,"time,nlat,nlon",2D,0.0001874564896303782,-0.005401494931939938,0.0,1.2270818857297505,86096
+pop,07_production,CaCO3_FLUX_100m,mmol/m^3 cm/s,CaCO3 Flux at 100m,"time,nlat,nlon",2D,0.0006215131972818067,5.024420960568412e-08,0.000566854010994326,0.007310367629368756,82305
+pop,07_production,CaCO3_PROD_zint,mmol/m^3 cm/s,Vertical Integral of CaCO3 Production,"time,nlat,nlon",2D,0.0007243164735192446,6.196430618047478e-08,0.000653498258927282,0.008717614745840626,86096
+pop,07_production,CaCO3_PROD_zint_100m,mmol/m^3 cm/s,"Vertical Integral of CaCO3 Production, 0-100m","time,nlat,nlon",2D,0.0007118602806038077,5.626429584771213e-08,0.0006405585194126344,0.008529665941945222,86096
+pop,07_production,CaCO3_REMIN_zint,mmol/m^3 cm/s,Vertical Integral of CaCO3 Remineralization,"time,nlat,nlon",2D,0.0005932801856104079,2.082204976025555e-09,0.000543301333497878,0.004464654305516041,86096
+pop,07_production,CaCO3_REMIN_zint_100m,mmol/m^3 cm/s,"Vertical Integral of CaCO3 Remineralization, 0-100m","time,nlat,nlon",2D,8.972825388814177e-05,2.082204976025555e-09,7.608277836107559e-05,0.0012353150811763415,86096
+pop,07_production,CaCO3_form_zint,mmol/m^3 cm/s,Total CaCO3 Formation Vertical Integral,"time,nlat,nlon",2D,0.0010130991034889032,5.0902691412951035e-08,0.0009113873483466418,0.012473734847279122,86096
+pop,07_production,CaCO3_form_zint_100m,mmol/m^3 cm/s,"Total CaCO3 Formation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0010080271647126256,5.0902691412951035e-08,0.0009054280996118507,0.012468342446584147,86096
+pop,07_production,DENITRIF,mmol/m^3/s,Denitrification,"time,z_t,nlat,nlon","top cell, 5 m",0.0,0.0,0.0,0.0,86096
+pop,07_production,DIC_RIV_FLUX,mmol/m^3 cm/s,Dissolved Inorganic Carbon Riverine Flux,"time,nlat,nlon",2D,0.00019311335803646792,0.0,0.0,1.3517156418055705,86096
+pop,07_production,DOC_RIV_FLUX,mmol/m^3 cm/s,Dissolved Organic Carbon Riverine Flux,"time,nlat,nlon",2D,0.00010136770690259297,0.0,0.0,1.6826512611075624,86096
+pop,07_production,DOC_prod,mmol/m^3/s,DOC Production,"time,z_t,nlat,nlon","top cell, 5 m",4.65773938535585e-07,5.101948137746902e-10,4.051867691632745e-07,1.0198354897984743e-05,86096
+pop,07_production,DOC_prod_zint,mmol/m^3 cm/s,Vertical Integral of DOC Production,"time,nlat,nlon",2D,0.0023912318232210215,3.1693565429029386e-06,0.002302744280932031,0.019565086643377395,86096
+pop,07_production,DOC_prod_zint_100m,mmol/m^3 cm/s,"Vertical Integral of DOC Production, 0-100m","time,nlat,nlon",2D,0.0023426286327898303,2.958001701261291e-06,0.002243932825034765,0.019565086643377395,86096
+pop,07_production,DOC_remin_zint,mmol/m^3 cm/s,Vertical Integral of DOC Remineralization,"time,nlat,nlon",2D,0.0025300663072995054,6.932545710858978e-05,0.002257611208327421,0.009725121268364665,86096
+pop,07_production,DOC_remin_zint_100m,mmol/m^3 cm/s,"Vertical Integral of DOC Remineralization, 0-100m","time,nlat,nlon",2D,0.001081306505263164,6.932545710858978e-05,0.0010530310314569673,0.004544396869429986,86096
+pop,07_production,DOCr_RIV_FLUX,mmol/m^3 cm/s,Refractory DOC Riverine Flux,"time,nlat,nlon",2D,2.5341926725648243e-05,0.0,0.0,0.4206628152768906,86096
+pop,07_production,DOCr_remin_zint,mmol/m^3 cm/s,Vertical Integral of DOCr Remineralization,"time,nlat,nlon",2D,5.5719560595701085e-05,1.572832395470881e-06,5.690748799330721e-05,0.00024290679224801874,86096
+pop,07_production,DOCr_remin_zint_100m,mmol/m^3 cm/s,"Vertical Integral of DOCr Remineralization, 0-100m","time,nlat,nlon",2D,3.9839404390703604e-05,9.181407667461851e-07,4.1240506874451616e-05,0.00024290679224801874,86096
+pop,07_production,DON_RIV_FLUX,mmol/m^3 cm/s,Dissolved Organic Nitrogen Riverine Flux,"time,nlat,nlon",2D,2.621306997783715e-06,0.0,0.0,0.057751270710197214,86096
+pop,07_production,DON_prod,mmol/m^3/s,DON Production,"time,z_t,nlat,nlon","top cell, 5 m",4.4586906908268014e-08,4.8839162906158225e-11,3.878710921638687e-08,9.762528031686786e-07,86096
+pop,07_production,DONr_RIV_FLUX,mmol/m^3 cm/s,Refractory DON Riverine Flux,"time,nlat,nlon",2D,2.9125599180463047e-07,0.0,0.0,0.006416770277468309,86096
+pop,07_production,DOP_RIV_FLUX,mmol/m^3 cm/s,Dissolved Organic Phosphorus Riverine Flux,"time,nlat,nlon",2D,4.254559672303264e-08,0.0,0.0,0.0005726086068260547,86096
+pop,07_production,DOP_diat_uptake,mmol/m^3/s,Diatom DOP Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.0145953212137831e-09,4.4033918489648814e-14,2.673117480031251e-10,5.652434277349067e-07,86096
+pop,07_production,DOP_diaz_uptake,mmol/m^3/s,Diazotroph DOP Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",2.637076573542141e-10,0.0,1.4439841739559365e-10,1.3329180984222562e-09,86096
+pop,07_production,DOP_prod,mmol/m^3/s,DOP Production,"time,z_t,nlat,nlon","top cell, 5 m",4.055092836171165e-09,6.3971121767661635e-12,3.479592421387737e-09,1.1030086965678344e-07,86096
+pop,07_production,DOP_sp_uptake,mmol/m^3/s,Small Phyto DOP Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",9.993464381721814e-10,7.97200789476076e-15,7.494082627062644e-10,8.402042316499118e-09,86096
+pop,07_production,DOPr_RIV_FLUX,mmol/m^3 cm/s,Refractory DOP Riverine Flux,"time,nlat,nlon",2D,1.0909129131149856e-09,0.0,0.0,1.4682242876354905e-05,86096
+pop,07_production,Fe_RIV_FLUX,mmol/m^3 cm/s,Dissolved Inorganic Iron Riverine Flux,"time,nlat,nlon",2D,3.3287448148171735e-09,0.0,0.0,5.5497138446423367e-05,86096
+pop,07_production,Fe_scavenge,mmol/m^3/s,Iron Scavenging,"time,z_t,nlat,nlon","top cell, 5 m",2.1337869708146788e-12,7.940193861574852e-19,5.446611925038515e-15,9.479316394999455e-10,86096
+pop,07_production,Fe_scavenge_rate,1/y,Iron Scavenging Rate,"time,z_t,nlat,nlon","top cell, 5 m",0.09066358461189046,2.1929549611569785e-06,0.009722216487128593,6.283334721604438,86096
+pop,07_production,FvICE_ALK,meq/m^3 cm/s,"Alkalinity Virtual Surface Flux, ICE","time,nlat,nlon",2D,3.142492428880082e-05,0.0,0.0,0.02063929276821548,86096
+pop,07_production,FvICE_DIC,mmol/m^3 cm/s,"Dissolved Inorganic Carbon Virtual Surface Flux, ICE","time,nlat,nlon",2D,2.7456203681479055e-05,0.0,0.0,0.018032714066235987,86096
+pop,07_production,FvPER_ALK,meq/m^3 cm/s,"Alkalinity Virtual Surface Flux, PER","time,nlat,nlon",2D,-0.0008661820891393067,-7.041967358001291,-0.0009340146758230021,0.46609645845138864,86096
+pop,07_production,FvPER_DIC,mmol/m^3 cm/s,"Dissolved Inorganic Carbon Virtual Surface Flux, PER","time,nlat,nlon",2D,-0.000756790138402231,-5.5607146158610306,-0.0008302519229688836,0.4072321103860254,86096
+pop,07_production,J_DIC,mmol/m^3/s,Dissolved Inorganic Carbon Source Sink Term,"time,z_t,nlat,nlon","top cell, 5 m",-5.988249582177973e-06,-0.0006583096019362342,-4.528344517904757e-06,9.921312757766668e-07,86096
+pop,07_production,Lig_deg,mmol/m^3/s,Loss of Fe-binding Ligand from Bacterial Degradation,"time,z_t,nlat,nlon","top cell, 5 m",1.1250914005457558e-11,1.5365532277524972e-14,8.437654377987517e-12,1.0546826044170067e-09,86096
+pop,07_production,Lig_loss,mmol/m^3/s,Loss of Fe-binding Ligand,"time,z_t,nlat,nlon","top cell, 5 m",2.076894909169408e-10,2.7757228514688775e-12,2.0477721474370072e-10,5.800889028185413e-09,86096
+pop,07_production,Lig_photochem,mmol/m^3/s,Loss of Fe-binding Ligand from UV radiation,"time,z_t,nlat,nlon","top cell, 5 m",1.6291362989709294e-10,1.744902253955208e-12,1.546497657578679e-10,3.571839780568302e-10,86096
+pop,07_production,Lig_prod,mmol/m^3/s,Production of Fe-binding Ligand,"time,z_t,nlat,nlon","top cell, 5 m",5.854645133876759e-11,6.736577673834581e-14,4.9880212507800445e-11,2.141838274470791e-09,86096
+pop,07_production,Lig_scavenge,mmol/m^3/s,Loss of Fe-binding Ligand from Scavenging,"time,z_t,nlat,nlon","top cell, 5 m",1.4087578126227302e-15,9.923411307542468e-21,5.650270537463908e-17,1.1383492314581435e-13,86096
+pop,07_production,NITRIF,mmol/m^3/s,Nitrification,"time,z_t,nlat,nlon","top cell, 5 m",5.211038099456375e-08,2.4131868156719564e-09,4.0724421534260665e-08,5.171812847960335e-07,86096
+pop,07_production,NO3_RIV_FLUX,mmol/m^3 cm/s,Dissolved Inorganic Nitrate Riverine Flux,"time,nlat,nlon",2D,5.656795095719531e-06,0.0,0.0,0.12462672591209412,86096
+pop,07_production,O2_CONSUMPTION,mmol/m^3/s,O2 Consumption,"time,z_t,nlat,nlon","top cell, 5 m",5.1931756321297995e-06,3.45061274117208e-08,4.697455752022961e-06,0.00014146174218869218,86096
+pop,07_production,O2_PRODUCTION,mmol/m^3/s,O2 Production,"time,z_t,nlat,nlon","top cell, 5 m",1.3025701573278711e-05,1.0565516323783247e-08,1.0658793684193021e-05,0.0010596781280146886,86096
+pop,07_production,PO4_RIV_FLUX,mmol/m^3 cm/s,Dissolved Inorganic Phosphate Riverine Flux,"time,nlat,nlon",2D,2.2806306777933233e-07,0.0,0.0,0.003069396959362577,86096
+pop,07_production,PO4_diat_uptake,mmol/m^3/s,Diatom PO4 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",3.1359308090654974e-08,2.9000556337342343e-11,4.301930033510184e-09,4.7839109456243965e-06,86096
+pop,07_production,PO4_diaz_uptake,mmol/m^3/s,Diazotroph PO4 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.2198859619247976e-09,0.0,1.2723403104309318e-09,4.1983226721593175e-09,86096
+pop,07_production,PO4_sp_uptake,mmol/m^3/s,Small Phyto PO4 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",4.286457460339024e-08,2.1942239141456222e-11,3.9830004708421837e-08,2.865030474020864e-07,86096
+pop,07_production,POC_FLUX_100m,mmol/m^3 cm/s,POC Flux at 100m,"time,nlat,nlon",2D,0.00515941477994911,1.1877894282320054e-05,0.0045805987654802425,0.03320171268631334,82305
+pop,07_production,POC_FLUX_IN,mmol/m^3 cm/s,POC Flux into Cell,"time,z_t,nlat,nlon","top cell, 5 m",0.0,0.0,0.0,0.0,86096
+pop,07_production,POC_PROD,mmol/m^3/s,POC Production,"time,z_t,nlat,nlon","top cell, 5 m",2.496127501441476e-06,3.5133894601094096e-09,1.873608232550047e-06,0.0002334778915137078,86096
+pop,07_production,POC_PROD_zint,mmol/m^3 cm/s,Vertical Integral of POC Production,"time,nlat,nlon",2D,0.010479529113965115,2.264408805259548e-05,0.009075011543240653,0.33998243531135663,86096
+pop,07_production,POC_PROD_zint_100m,mmol/m^3 cm/s,"Vertical Integral of POC Production, 0-100m","time,nlat,nlon",2D,0.010282779516555837,2.1065877602997142e-05,0.008861762965863494,0.33998243531135663,86096
+pop,07_production,POC_REMIN_DIC_zint,mmol/m^3 cm/s,Vertical Integral of POC Remineralization routed to DIC,"time,nlat,nlon",2D,0.010222589564123806,2.2305417309332233e-05,0.00892078689449553,0.12055845877079115,86096
+pop,07_production,POC_REMIN_DIC_zint_100m,mmol/m^3 cm/s,"Vertical Integral of POC Remineralization routed to DIC, 0-100m","time,nlat,nlon",2D,0.005135109487288706,9.182467814004094e-06,0.004354019496890506,0.12055845877079115,86096
+pop,07_production,POC_REMIN_DOCr_zint,mmol/m^3 cm/s,Vertical Integral of POC Remineralization routed to DOCr,"time,nlat,nlon",2D,6.137236082622852e-06,1.3391282220248278e-08,5.355684405895313e-06,7.237850398156945e-05,86096
+pop,07_production,POC_REMIN_DOCr_zint_100m,mmol/m^3 cm/s,"Vertical Integral of POC Remineralization routed to DOCr, 0-100m","time,nlat,nlon",2D,3.0829154381898053e-06,5.512788578562173e-09,2.6139794131688476e-06,7.237850398156945e-05,86096
+pop,07_production,POP_FLUX_100m,mmol/m^3 cm/s,POP Flux at 100m,"time,nlat,nlon",2D,4.060773850447184e-05,1.0152039318089833e-07,3.620536242111758e-05,0.00028029364800441064,82305
+pop,07_production,POP_FLUX_IN,mmol/m^3 cm/s,POP Flux into Cell,"time,z_t,nlat,nlon","top cell, 5 m",0.0,0.0,0.0,0.0,86096
+pop,07_production,POP_PROD,mmol/m^3/s,POP Production,"time,z_t,nlat,nlon","top cell, 5 m",1.9773309187437933e-08,3.0028960691264084e-11,1.4618156203933077e-08,1.6481769544292522e-06,86096
+pop,07_production,P_iron_FLUX_100m,mmol/m^3 cm/s,P_iron Flux at 100m,"time,nlat,nlon",2D,1.488322708529221e-07,1.6180113904711638e-09,7.407575013415488e-08,1.4957061778173513e-05,82305
+pop,07_production,P_iron_FLUX_IN,mmol/m^3 cm/s,P_iron Flux into Cell,"time,z_t,nlat,nlon","top cell, 5 m",0.0,0.0,0.0,0.0,86096
+pop,07_production,P_iron_PROD,mmol/m^3/s,P_iron Production,"time,z_t,nlat,nlon","top cell, 5 m",3.6842498155894426e-11,1.7785156508012124e-13,2.2387991956823076e-11,6.5672430732486844e-09,86096
+pop,07_production,P_iron_REMIN,mmol/m^3/s,P_iron Remineralization,"time,z_t,nlat,nlon","top cell, 5 m",1.8377414659590333e-12,1.3353184638307613e-14,4.693330256545391e-13,1.6116232503777836e-09,86096
+pop,07_production,STF_ALK,meq/m^3 cm/s,"Alkalinity Surface Flux, excludes FvICE term","time,nlat,nlon",2D,-0.000680213456062197,-7.040958903587028,-0.0009070927022860329,1.3013177244630578,86096
+pop,07_production,SedDenitrif,nmol/cm^2/s,nitrogen loss in Sediments,"time,nlat,nlon",2D,4.316426785234954e-05,1.9792332519646732e-08,2.197227911618018e-06,0.008297566469911843,86096
+pop,07_production,SiO2_FLUX_100m,mmol/m^3 cm/s,SiO2 Flux at 100m,"time,nlat,nlon",2D,0.0007015371130623784,2.253395005039642e-06,0.0003626775639394796,0.011925913813579521,82305
+pop,07_production,SiO2_FLUX_IN,mmol/m^3 cm/s,SiO2 Flux into Cell,"time,z_t,nlat,nlon","top cell, 5 m",0.0,0.0,0.0,0.0,86096
+pop,07_production,SiO2_PROD,mmol/m^3/s,SiO2 Production,"time,z_t,nlat,nlon","top cell, 5 m",1.9723465678122897e-07,4.046781232167355e-10,4.581779786029204e-08,3.608799685922624e-05,86096
+pop,07_production,SiO3_RIV_FLUX,mmol/m^3 cm/s,Dissolved Inorganic Silicate Riverine Flux,"time,nlat,nlon",2D,4.387034289449487e-05,0.0,0.0,0.6008914160401854,86096
+pop,07_production,bSi_form,mmol/m^3/s,Total Si Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",5.558667364971605e-07,6.485834428174336e-10,1.1794575563766641e-07,0.00011568251713769102,86096
+pop,07_production,bsiToSed,nmol/cm^2/s,biogenic Si Flux to Sediments,"time,nlat,nlon",2D,5.0440029228401815e-05,1.405138021347e-07,7.245581837943899e-06,0.015644603166474053,86096
+pop,07_production,calcToSed,nmol/cm^2/s,CaCO3 Flux to Sediments,"time,nlat,nlon",2D,0.0001310362875935466,0.0,9.025160426307346e-07,0.006475871834442082,86096
+pop,07_production,diat_Qp,1,Diatom P:C ratio,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.007540583522059964,0.0007967523022073207,0.007923189459419618,0.015675051811419122,86096
+pop,07_production,diat_agg,mmol/m^3/s,Diatom Aggregation,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",4.5398014205851466e-07,3.679797051544972e-10,1.5414184341707547e-08,0.00019655757534241125,86096
+pop,07_production,diat_agg_zint,mmol/m^3 cm/s,Diatom Aggregation Vertical Integral,"time,nlat,nlon",2D,0.001173600415153874,7.426177368982542e-06,0.00023399571099405077,0.2663370763602322,86096
+pop,07_production,diat_agg_zint_100m,mmol/m^3 cm/s,"Diatom Aggregation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0011367600513107915,7.426177368982542e-06,0.00018951261185041042,0.2663370763602322,86096
+pop,07_production,diat_loss_doc_zint,mmol/m^3 cm/s,Diatom Loss to DOC Vertical Integral,"time,nlat,nlon",2D,7.586832590258596e-05,5.53614600684137e-07,3.420079851011532e-05,0.0067618390136997995,86096
+pop,07_production,diat_loss_doc_zint_100m,mmol/m^3 cm/s,"Diatom Loss to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,7.149818932583307e-05,5.101261800659283e-07,3.056625436366718e-05,0.0067618390136997995,86096
+pop,07_production,diat_loss_poc_zint,mmol/m^3 cm/s,Diatom Loss to POC Vertical Integral,"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,07_production,diat_loss_poc_zint_100m,mmol/m^3 cm/s,"Diatom Loss to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,07_production,diat_loss_zint,mmol/m^3 cm/s,Diatom Loss Vertical Integral,"time,nlat,nlon",2D,0.0012644720967274663,9.226910013267863e-06,0.0005700133341421973,0.1126973271369934,86096
+pop,07_production,diat_loss_zint_100m,mmol/m^3 cm/s,"Diatom Loss Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0011916364895662459,8.50210140643701e-06,0.000509437597005896,0.1126973271369934,86096
+pop,07_production,diaz_Nfix,mmol/m^3/s,Diazotroph N Fixation,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",2.8622052346264617e-08,0.0,1.7371964496443562e-08,1.0842856241116314e-07,86096
+pop,07_production,diaz_Qp,1,Diazotroph P:C ratio,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",0.006286675726928918,0.0006984986254007696,0.006799124979911602,0.009258002106559603,86096
+pop,07_production,diaz_agg,mmol/m^3/s,Diazotroph Aggregation,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.6913079513318404e-09,0.0,1.575172051748959e-09,5.055979210338009e-09,86096
+pop,07_production,diaz_agg_zint,mmol/m^3 cm/s,Diazotroph Aggregation Vertical Integral,"time,nlat,nlon",2D,1.6509055165186777e-05,0.0,1.900955394111319e-05,4.250350390714019e-05,86096
+pop,07_production,diaz_agg_zint_100m,mmol/m^3 cm/s,"Diazotroph Aggregation Vertical Integral, 0-100m","time,nlat,nlon",2D,1.4781623068539294e-05,0.0,1.697863457070214e-05,3.9268175707348584e-05,86096
+pop,07_production,diaz_loss_doc_zint,mmol/m^3 cm/s,Diazotroph Loss to DOC Vertical Integral,"time,nlat,nlon",2D,7.183350164919487e-06,0.0,7.267115050699556e-06,2.3130241148365176e-05,86096
+pop,07_production,diaz_loss_doc_zint_100m,mmol/m^3 cm/s,"Diazotroph Loss to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,6.562280928060208e-06,0.0,6.50251361249714e-06,2.2130455017011703e-05,86096
+pop,07_production,diaz_loss_poc_zint,mmol/m^3 cm/s,Diazotroph Loss to POC Vertical Integral,"time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,07_production,diaz_loss_poc_zint_100m,mmol/m^3 cm/s,"Diazotroph Loss to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,07_production,diaz_loss_zint,mmol/m^3 cm/s,Diazotroph Loss Vertical Integral,"time,nlat,nlon",2D,0.00011972250283165053,0.0,0.00012111859511718001,0.0003855040533729663,86096
+pop,07_production,diaz_loss_zint_100m,mmol/m^3 cm/s,"Diazotroph Loss Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00010937134890519973,0.0,0.00010837521566989456,0.0003688409328875323,86096
+pop,07_production,dustToSed,g/cm^2/s,dust Flux to Sediments,"time,nlat,nlon",2D,4.0492493194307e-12,9.856148380758654e-17,4.3326985203493574e-13,2.851863332815497e-10,86096
+pop,07_production,dust_FLUX_IN,g/cm^2/s,Dust Flux into Cell,"time,z_t,nlat,nlon","top cell, 5 m",4.1210720111097355e-12,9.9679830012791e-17,4.4191891054618836e-13,2.8560609695362083e-10,86096
+pop,07_production,dust_REMIN,g/cm^3/s,Dust Remineralization,"time,z_t,nlat,nlon","top cell, 5 m",2.068647897941579e-18,5.003610443966791e-23,2.2182935092601384e-19,1.433652440633706e-16,86096
+pop,07_production,graze_diat_doc_zint,mmol/m^3 cm/s,Diatom Grazing to DOC Vertical Integral,"time,nlat,nlon",2D,0.0005350169314699673,1.1237763563812954e-06,0.0002541596310138256,0.011802239154707895,86096
+pop,07_production,graze_diat_doc_zint_100m,mmol/m^3 cm/s,"Diatom Grazing to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0005237058409759236,1.073234918505794e-06,0.000246572332003858,0.011802239154707895,86096
+pop,07_production,graze_diat_poc_zint,mmol/m^3 cm/s,Diatom Grazing to POC Vertical Integral,"time,nlat,nlon",2D,0.003477610053030516,7.304547545618801e-06,0.0016520376647312246,0.07671454169162333,86096
+pop,07_production,graze_diat_poc_zint_100m,mmol/m^3 cm/s,"Diatom Grazing to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.003404087965494628,6.976030129951592e-06,0.0016027201913455824,0.07671454169162333,86096
+pop,07_production,graze_diat_zint,mmol/m^3 cm/s,Diatom Grazing Vertical Integral,"time,nlat,nlon",2D,0.008916948862054576,1.872961295809035e-05,0.004235993727582366,0.1967039698607301,86096
+pop,07_production,graze_diat_zint_100m,mmol/m^3 cm/s,"Diatom Grazing Vertical Integral, 0-100m","time,nlat,nlon",2D,0.008728430696127415,1.7887251972459784e-05,0.004109538577948922,0.1967039698607301,86096
+pop,07_production,graze_diat_zoo_zint,mmol/m^3 cm/s,Diatom Grazing to ZOO Vertical Integral,"time,nlat,nlon",2D,0.002229237215513644,4.682403239522588e-06,0.0010589984318955916,0.049175992465182526,86096
+pop,07_production,graze_diat_zoo_zint_100m,mmol/m^3 cm/s,"Diatom Grazing to ZOO Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0021821076740318537,4.471812993114946e-06,0.0010273846444872304,0.049175992465182526,86096
+pop,07_production,graze_diaz_doc_zint,mmol/m^3 cm/s,Diazotroph Grazing to DOC Vertical Integral,"time,nlat,nlon",2D,6.851107051232419e-05,0.0,6.752383280948142e-05,0.0002094098500754327,86096
+pop,07_production,graze_diaz_doc_zint_100m,mmol/m^3 cm/s,"Diazotroph Grazing to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,6.677763349892593e-05,0.0,6.496871069367906e-05,0.00020442938895366626,86096
+pop,07_production,graze_diaz_poc_zint,mmol/m^3 cm/s,Diazotroph Grazing to POC Vertical Integral,"time,nlat,nlon",2D,0.00011418511753616592,0.0,0.00011253973187269541,0.00034901637576794736,86096
+pop,07_production,graze_diaz_poc_zint_100m,mmol/m^3 cm/s,"Diazotroph Grazing to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00011129605571461256,0.0,0.00010828119777390186,0.00034071564951860536,86096
+pop,07_production,graze_diaz_zint,mmol/m^3 cm/s,Diazotroph Grazing Vertical Integral,"time,nlat,nlon",2D,0.001141851176880996,0.0,0.0011253972206909007,0.003490164579364331,86096
+pop,07_production,graze_diaz_zint_100m,mmol/m^3 cm/s,"Diazotroph Grazing Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0011129605574898799,0.0,0.0010828119111789569,0.0034071569152380504,86096
+pop,07_production,graze_diaz_zoo_zint,mmol/m^3 cm/s,Diazotroph Grazing to ZOO Vertical Integral,"time,nlat,nlon",2D,0.0003425553528190752,0.0,0.00033761922978518583,0.0010470491199282138,86096
+pop,07_production,graze_diaz_zoo_zint_100m,mmol/m^3 cm/s,"Diazotroph Grazing to ZOO Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00033388816733682697,0.0,0.0003248435774043024,0.0010221471332256006,86096
+pop,07_production,graze_sp_doc_zint,mmol/m^3 cm/s,Small Phyto Grazing to DOC Vertical Integral,"time,nlat,nlon",2D,0.0011595705700732774,6.816962737179223e-07,0.001191598634045788,0.0034636447805758207,86096
+pop,07_production,graze_sp_doc_zint_100m,mmol/m^3 cm/s,"Small Phyto Grazing to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0011446375215093097,6.507197438021376e-07,0.0011672566569097698,0.0033876183251403784,86096
+pop,07_production,graze_sp_poc_zint,mmol/m^3 cm/s,Small Phyto Grazing to POC Vertical Integral,"time,nlat,nlon",2D,0.0036649547247953455,6.649287759106621e-07,0.0036230401664733894,0.014682515287031865,86096
+pop,07_production,graze_sp_poc_zint_100m,mmol/m^3 cm/s,"Small Phyto Grazing to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0036436507701724232,6.352061791603981e-07,0.0036044452572241426,0.014677471542501286,86096
+pop,07_production,graze_sp_zint,mmol/m^3 cm/s,Small Phyto Grazing Vertical Integral,"time,nlat,nlon",2D,0.019326176178883464,1.1361603633584508e-05,0.019859975220456925,0.05772739482456691,86096
+pop,07_production,graze_sp_zint_100m,mmol/m^3 cm/s,"Small Phyto Grazing Vertical Integral, 0-100m","time,nlat,nlon",2D,0.01907729202521033,1.084533396607972e-05,0.019454276113936755,0.05646030638520032,86096
+pop,07_production,graze_sp_zoo_zint,mmol/m^3 cm/s,Small Phyto Grazing to ZOO Vertical Integral,"time,nlat,nlon",2D,0.005797852853842937,3.40848212394034e-06,0.005957992345872909,0.017318218140161202,86096
+pop,07_production,graze_sp_zoo_zint_100m,mmol/m^3 cm/s,"Small Phyto Grazing to ZOO Vertical Integral, 0-100m","time,nlat,nlon",2D,0.005723187608689416,3.2535986069635583e-06,0.005836282422357838,0.016938093518965865,86096
+pop,07_production,pfeToSed,nmol/cm^2/s,pFe Flux to Sediments,"time,nlat,nlon",2D,3.2970186202069786e-07,1.8608477270550574e-09,1.8222672084166104e-07,2.4042502229025408e-05,86096
+pop,07_production,photoC_NO3_TOT,mmol/m^3/s,Total C Fixation from NO3,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",4.1679457406776575e-06,7.138735716373808e-09,3.0612864158486654e-06,0.0005208580411032914,86096
+pop,07_production,photoC_NO3_TOT_zint,mmol/m^3 cm/s,Total C Fixation from NO3 Vertical Integral,"time,nlat,nlon",2D,0.011832178110272205,4.654474964528873e-05,0.011401790788218085,0.5234281898361363,86096
+pop,07_production,photoC_NO3_TOT_zint_100m,mmol/m^3 cm/s,"Total C Fixation from NO3 Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0,0.0,0.0,0.0,86096
+pop,07_production,photoC_TOT,mmol/m^3/s,Total C Fixation,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.0063554421987332e-05,7.3023633364269015e-09,8.257678792479554e-06,0.0007776408260114083,86096
+pop,07_production,photoC_TOT_zint_100m,mmol/m^3 cm/s,"Total C Fixation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.034415669831103154,4.5792961468235524e-05,0.03297671383782609,0.7889062179278021,86096
+pop,07_production,photoC_diat_zint,mmol/m^3 cm/s,Diatom C Fixation Vertical Integral,"time,nlat,nlon",2D,0.011351783865510235,2.355430885922623e-05,0.005058303741528068,0.7885932826016048,86096
+pop,07_production,photoC_diat_zint_100m,mmol/m^3 cm/s,"Diatom C Fixation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.011217740762805442,2.2025965974396765e-05,0.0049086217108271915,0.7885932826016048,86096
+pop,07_production,photoC_diaz_zint,mmol/m^3 cm/s,Diazotroph C Fixation Vertical Integral,"time,nlat,nlon",2D,0.001278295320466308,0.0,0.00126899210473025,0.003902024609253627,86096
+pop,07_production,photoC_diaz_zint_100m,mmol/m^3 cm/s,"Diazotroph C Fixation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0012497903429865781,0.0,0.001235625920745493,0.0038461205192318517,86096
+pop,07_production,photoC_sp_zint,mmol/m^3 cm/s,Small Phyto C Fixation Vertical Integral,"time,nlat,nlon",2D,0.022067897502035187,1.5871658304679365e-05,0.023005251984043393,0.06475221257503719,86096
+pop,07_production,photoC_sp_zint_100m,mmol/m^3 cm/s,"Small Phyto C Fixation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.021948138667587377,1.570361009477008e-05,0.022847870745128403,0.06459480126018394,86096
+pop,07_production,photoFe_diat,mmol/m^3/s,Diatom Fe Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",5.2596572334038004e-11,2.4184359456567737e-14,6.6101355880312194e-12,2.332006943106535e-08,86096
+pop,07_production,photoFe_diaz,mmol/m^3/s,Diazotroph Fe Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",8.197926978687828e-12,0.0,2.7268080266353593e-12,4.042194270038556e-11,86096
+pop,07_production,photoFe_sp,mmol/m^3/s,Small Phyto Fe Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.0682319288014755e-10,7.704523607067426e-14,6.975437504292316e-11,9.569162360522274e-10,86096
+pop,07_production,photoNH4_diat,mmol/m^3/s,Diatom NH4 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",2.4506634572186e-07,9.601458294654668e-12,4.0624944694101245e-08,5.18331467851754e-05,86096
+pop,07_production,photoNH4_diaz,mmol/m^3/s,Diazotroph NH4 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",4.732347984597743e-09,0.0,3.4975875349681126e-09,2.1111297876367245e-08,86096
+pop,07_production,photoNH4_sp,mmol/m^3/s,Small Phyto NH4 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",5.351152534849165e-07,1.2774647863283615e-11,4.971773042510982e-07,2.28774736115156e-06,86096
+pop,07_production,photoNO3_diat,mmol/m^3/s,Diatom NO3 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",3.006430975990158e-07,4.3793137394234855e-10,4.6300488025279885e-08,7.120844579544174e-05,86096
+pop,07_production,photoNO3_diaz,mmol/m^3/s,Diazotroph NO3 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",3.1401693260684482e-09,0.0,1.0516777178276202e-09,2.0813939805172083e-08,86096
+pop,07_production,photoNO3_sp,mmol/m^3/s,Small Phyto NO3 Uptake,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",2.661922187574243e-07,3.384287065177106e-10,2.0681051713651948e-07,2.8841788824091433e-06,86096
+pop,07_production,pocToSed,nmol/cm^2/s,POC Flux to Sediments,"time,nlat,nlon",2D,0.0002508023083132879,9.28327144562317e-09,7.724139765495649e-07,0.2193516058464573,86096
+pop,07_production,ponToSed,nmol/cm^2/s,nitrogen burial Flux to Sediments,"time,nlat,nlon",2D,1.7148875729260872e-05,6.347538543584311e-10,5.2814626427810646e-08,0.014998401211549158,86096
+pop,07_production,popToSed,nmol/cm^2/s,phosphorus Flux to Sediments,"time,nlat,nlon",2D,3.222575576275698e-07,1.126247570443935e-11,8.696458680652638e-10,0.00035677931346445767,86096
+pop,07_production,sp_agg,mmol/m^3/s,Small Phyto Aggregation,"time,z_t_150m,nlat,nlon","top cell of the upper-150 m field, 5 m",1.8811314609420093e-07,1.486408409883852e-10,6.87353553021691e-08,6.161154144768106e-06,86096
+pop,07_production,sp_agg_zint,mmol/m^3 cm/s,Small Phyto Aggregation Vertical Integral,"time,nlat,nlon",2D,0.0006482654163670048,5.839473693243559e-07,0.0003766694727707782,0.01142555316803251,86096
+pop,07_production,sp_agg_zint_100m,mmol/m^3 cm/s,"Small Phyto Aggregation Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0006279100156512332,5.839473693243559e-07,0.0003618673521910526,0.011393495924023285,86096
+pop,07_production,sp_loss_doc_zint,mmol/m^3 cm/s,Small Phyto Loss to DOC Vertical Integral,"time,nlat,nlon",2D,0.0001202189099658201,2.9149085661857366e-07,0.00013115536475234962,0.00032670002212199345,86096
+pop,07_production,sp_loss_doc_zint_100m,mmol/m^3 cm/s,"Small Phyto Loss to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00011557816363730383,2.9149085661857366e-07,0.00012392326341248243,0.0003115390815328781,86096
+pop,07_production,sp_loss_poc_zint,mmol/m^3 cm/s,Small Phyto Loss to POC Vertical Integral,"time,nlat,nlon",2D,9.559080938289327e-05,1.791254966228246e-08,9.027180511684616e-05,0.001413521809449589,86096
+pop,07_production,sp_loss_poc_zint_100m,mmol/m^3 cm/s,"Small Phyto Loss to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,9.189887572628385e-05,1.791254966228246e-08,8.676869551260558e-05,0.0013865373217637695,86096
+pop,07_production,sp_loss_zint,mmol/m^3 cm/s,Small Phyto Loss Vertical Integral,"time,nlat,nlon",2D,0.002099239309529545,5.130679656067264e-06,0.0022929695473939233,0.005812528119613863,86096
+pop,07_production,sp_loss_zint_100m,mmol/m^3 cm/s,"Small Phyto Loss Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0020182016033171335,4.891517331710973e-06,0.0021636034272414194,0.0055426647631477005,86096
+pop,07_production,zoo_loss_doc_zint,mmol/m^3 cm/s,Zooplankton Loss to DOC Vertical Integral,"time,nlat,nlon",2D,0.0004248626654646433,4.871307817639618e-07,0.0004080231991207406,0.0019877130159317224,86096
+pop,07_production,zoo_loss_doc_zint_100m,mmol/m^3 cm/s,"Zooplankton Loss to DOC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00041386900300798235,4.315501451082881e-07,0.0003938650400102719,0.0019877130159317224,86096
+pop,07_production,zoo_loss_poc_zint,mmol/m^3 cm/s,Zooplankton Loss to POC Vertical Integral,"time,nlat,nlon",2D,0.0012888135170249094,1.8882913055577239e-06,0.0011888716567215215,0.010443901638053869,86096
+pop,07_production,zoo_loss_poc_zint_100m,mmol/m^3 cm/s,"Zooplankton Loss to POC Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0012523941606928971,1.7104377685141053e-06,0.0011527247977289946,0.010443901638053869,86096
+pop,07_production,zoo_loss_zint,mmol/m^3 cm/s,Zooplankton Loss Vertical Integral,"time,nlat,nlon",2D,0.008369857949303646,1.0007139196067615e-05,0.00802214398297596,0.0435724589004092,86096
+pop,07_production,zoo_loss_zint_100m,mmol/m^3 cm/s,"Zooplankton Loss Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00815021087690071,8.902939374157129e-06,0.0077403125881810655,0.0435724589004092,86096
+pop,08_limitation,diat_Fe_lim_Cweight_avg_100m,1,"Diatom Fe Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.7515252411865235,0.21340080699692035,0.7856160965684342,0.9981511921098788,86096
+pop,08_limitation,diat_Fe_lim_surf,1,"Diatom Fe Limitation, Surface","time,nlat,nlon",2D,0.7227953876026717,0.20495963329321717,0.7501699772599626,0.9980325050549964,86096
+pop,08_limitation,diat_N_lim_Cweight_avg_100m,1,"Diatom N Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.8214404601740729,0.1996690023199285,0.8726649998802029,0.9845374517244836,86096
+pop,08_limitation,diat_N_lim_surf,1,"Diatom N Limitation, Surface","time,nlat,nlon",2D,0.6790096822379368,0.1950523417698194,0.7702507121513968,0.98432537317276,86096
+pop,08_limitation,diat_P_lim_Cweight_avg_100m,1,"Diatom P Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.8629079317041964,0.21635499163849714,0.8960237641040593,0.9787160754203796,86096
+pop,08_limitation,diat_P_lim_surf,1,"Diatom P Limitation, Surface","time,nlat,nlon",2D,0.8392632171873511,0.16188813984802325,0.8750804474909012,0.9781981298368271,86096
+pop,08_limitation,diat_SiO3_lim_Cweight_avg_100m,1,"Diatom SiO3 Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.8057220522414082,0.25972319837302377,0.8271727112058092,0.9917387931314233,86096
+pop,08_limitation,diat_SiO3_lim_surf,1,"Diatom SiO3 Limitation, Surface","time,nlat,nlon",2D,0.7969346865182706,0.27316614381254534,0.8144952318439744,0.9916951450583052,86096
+pop,08_limitation,diat_light_lim_Cweight_avg_100m,1,"Diatom Light Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.24594687194562165,0.0037478922761247555,0.24103016155223322,0.45294712536955534,86096
+pop,08_limitation,diat_light_lim_surf,1,"Diatom Light Limitation, Surface","time,nlat,nlon",2D,0.4133114125387379,0.005967166014821263,0.42604640412004025,0.4718990383899375,86096
+pop,08_limitation,diaz_Fe_lim_Cweight_avg_100m,1,"Diazotroph Fe Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.8115028905633193,0.2957641196577516,0.8517873711781959,0.998756879976351,86096
+pop,08_limitation,diaz_Fe_lim_surf,1,"Diazotroph Fe Limitation, Surface","time,nlat,nlon",2D,0.790225688548193,0.2861222263884871,0.8212362277181182,0.998735573030498,86096
+pop,08_limitation,diaz_P_lim_Cweight_avg_100m,1,"Diazotroph P Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.9518166184661455,0.512257486418502,0.9669106945599595,0.9936348237403452,86096
+pop,08_limitation,diaz_P_lim_surf,1,"Diazotroph P Limitation, Surface","time,nlat,nlon",2D,0.9452364750984877,0.420008297897365,0.9606460463510801,0.9933685302734375,86096
+pop,08_limitation,diaz_light_lim_Cweight_avg_100m,1,"Diazotroph Light Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.29065033632774007,0.0,0.28535849796990825,0.5019343948527558,86096
+pop,08_limitation,diaz_light_lim_surf,1,"Diazotroph Light Limitation, Surface","time,nlat,nlon",2D,0.38468677375405647,0.0,0.43425956997152876,0.5075324680911352,86096
+pop,08_limitation,sp_Fe_lim_Cweight_avg_100m,1,"Small Phyto Fe Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.8513328059542672,0.38285083199200565,0.8841326238357857,0.9991639622270244,86096
+pop,08_limitation,sp_Fe_lim_surf,1,"Small Phyto Fe Limitation, Surface","time,nlat,nlon",2D,0.8419777736264074,0.37532787494463465,0.8718443268782472,0.9991573237393,86096
+pop,08_limitation,sp_N_lim_Cweight_avg_100m,1,"Small Phyto N Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.8784661331590264,0.30326636453057093,0.9357555696409042,0.9930676902810188,86096
+pop,08_limitation,sp_N_lim_surf,1,"Small Phyto N Limitation, Surface","time,nlat,nlon",2D,0.834865788257855,0.30789602444545455,0.9010494977644045,0.9930708506335951,86096
+pop,08_limitation,sp_P_lim_Cweight_avg_100m,1,"Small Phyto P Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.9584202706204841,0.5331751295965012,0.9735876899876006,0.9956972943593378,86096
+pop,08_limitation,sp_P_lim_surf,1,"Small Phyto P Limitation, Surface","time,nlat,nlon",2D,0.9552097675104015,0.4222371157718031,0.9711105155618223,0.9955576919529536,86096
+pop,08_limitation,sp_light_lim_Cweight_avg_100m,1,"Small Phyto Light Limitation, carbon biomass weighted average over 0-100m","time,nlat,nlon",2D,0.2621150209834808,0.00436018280849959,0.27577103913238604,0.43189758372633424,86096
+pop,08_limitation,sp_light_lim_surf,1,"Small Phyto Light Limitation, Surface","time,nlat,nlon",2D,0.3912250307307522,0.005364022231077959,0.4042820297283669,0.4573045002271051,86096
+pop,09_tendency,ADV_3D_SALT,gram/kilogram/s,SALT Advection Tendency,"time,z_t,nlat,nlon","top cell, 5 m",-9.602894001173853e-09,-7.978777713473491e-06,-1.669878992160826e-09,2.5429298286687537e-06,86096
+pop,09_tendency,ADV_3D_TEMP,degC/s,TEMP Advection Tendency,"time,z_t,nlat,nlon","top cell, 5 m",-1.2593460774094088e-08,-4.417654978568277e-06,2.170010684223725e-09,6.538063903400604e-06,86096
+pop,09_tendency,ALK_RESTORE_TEND,meq/m^3/s,Alkalinity Restoring Tendency,"time,z_t,nlat,nlon","top cell, 5 m",3.5370571408918846e-09,-2.97352210521875e-06,0.0,2.870343383021887e-06,86096
+pop,09_tendency,ISOP_ADV_TEND_SALT,gram/kilogram/s,Eddy-induced advective tendency for SALT,"time,z_t,nlat,nlon","top cell, 5 m",-2.411065903914953e-09,-2.6203256448466103e-06,-2.4431605431213733e-10,2.748926095118306e-07,86096
+pop,09_tendency,ISOP_ADV_TEND_TEMP,degC/s,Eddy-induced advective tendency for TEMP,"time,z_t,nlat,nlon","top cell, 5 m",2.1124556872392726e-08,-1.533921015737938e-06,6.088167650423208e-09,1.1357650404602593e-06,86096
+pop,09_tendency,Jint_100m_ALK,meq/m^3 cm/s,"Alkalinity Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.00040431863226371743,-0.012303852414304059,-0.0005031485201919305,0.07551592896654181,86096
+pop,09_tendency,Jint_100m_DIC,mmol/m^3 cm/s,"Dissolved Inorganic Carbon Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.007489560730428511,-0.4812563310747277,-0.006962282417883478,0.011015773907763092,86096
+pop,09_tendency,Jint_100m_DOC,mmol/m^3 cm/s,"Dissolved Organic Carbon Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,0.0012378958429779556,-0.0032652862566166035,0.0011725759517777416,0.016379622686399174,86096
+pop,09_tendency,Jint_100m_DOCr,mmol/m^3 cm/s,"Refractory DOC Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-1.3330199467139697e-05,-0.00022900268273613072,-1.261514496055086e-05,0.00010538017600519608,86096
+pop,09_tendency,Jint_100m_Fe,mmol/m^3 cm/s,"Dissolved Inorganic Iron Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-1.046811260479719e-07,-3.212022910864182e-05,-7.285037818412735e-08,2.0180741936599912e-05,86096
+pop,09_tendency,Jint_100m_NH4,mmol/m^3 cm/s,"Dissolved Ammonia Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,3.825060724462007e-05,-0.012715246773337664,8.201439030092108e-06,0.010514434117007337,86096
+pop,09_tendency,Jint_100m_NO3,mmol/m^3 cm/s,"Dissolved Inorganic Nitrate Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.0007871645033013636,-0.06500464416530034,-0.0007090240293732615,0.000740765996127029,86096
+pop,09_tendency,Jint_100m_O2,mmol/m^3 cm/s,"Dissolved Oxygen Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,0.009783456077808733,-0.010430253790181181,0.008901236318960812,0.7248670416335538,86096
+pop,09_tendency,Jint_100m_PO4,mmol/m^3 cm/s,"Dissolved Inorganic Phosphate Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-5.010991981638682e-05,-0.0016250315875019114,-4.744844463172354e-05,0.0003650595644514446,86096
+pop,09_tendency,Jint_100m_SiO3,mmol/m^3 cm/s,"Dissolved Inorganic Silicate Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.0007214613908071216,-0.0474714597049233,-0.00035721129700517574,0.005160983353980804,86096
+pop,09_tendency,NO3_RESTORE_TEND,mmol/m^3/s,Dissolved Inorganic Nitrate Restoring Tendency,"time,z_t,nlat,nlon","top cell, 5 m",2.3698321219475008e-11,-5.501287880641541e-09,0.0,4.4992381565313e-08,86096
+pop,09_tendency,PO4_RESTORE_TEND,mmol/m^3/s,Dissolved Inorganic Phosphate Restoring Tendency,"time,z_t,nlat,nlon","top cell, 5 m",-3.765048007197675e-13,-2.238730390110562e-09,0.0,3.2887523383439037e-09,86096
+pop,09_tendency,RF_TEND_SALT,gram/kilogram/s,Robert Filter Tendency for SALT,"time,z_t,nlat,nlon","top cell, 5 m",-2.1227263845657524e-11,-1.5309328772361623e-08,-1.0524397992709239e-12,9.73277227467821e-10,86096
+pop,09_tendency,RF_TEND_TEMP,degC/s,Robert Filter Tendency for TEMP,"time,z_t,nlat,nlon","top cell, 5 m",-5.793327233437803e-11,-4.0545036437938184e-08,-4.91534874541642e-12,9.172890994154621e-10,86096
+pop,09_tendency,Redi_TEND_SALT,gram/kilogram/s,Redi tendency for SALT,"time,z_t,nlat,nlon","top cell, 5 m",-9.453678766390968e-10,-3.830269317454435e-06,-7.019483737990345e-10,1.7660347660002776e-05,86096
+pop,09_tendency,Redi_TEND_TEMP,degC/s,Redi tendency for TEMP,"time,z_t,nlat,nlon","top cell, 5 m",-3.823480150465139e-09,-4.605345446628372e-06,-1.730458974743691e-09,4.71284178063e-06,86096
+pop,09_tendency,SUBM_ADV_TEND_SALT,gram/kilogram/s,Submeso advective tendency for SALT,"time,z_t,nlat,nlon","top cell, 5 m",-1.7660022989304864e-08,-9.216102562401817e-06,-5.404196002392348e-09,2.890571047397029e-07,86096
+pop,09_tendency,SUBM_ADV_TEND_TEMP,degC/s,Submeso advective tendency for TEMP,"time,z_t,nlat,nlon","top cell, 5 m",9.101241082803752e-08,-1.1880760178791182e-06,5.016397467306405e-08,2.5253867436712836e-06,86096
+pop,09_tendency,SiO3_RESTORE_TEND,mmol/m^3/s,Dissolved Inorganic Silicate Restoring Tendency,"time,z_t,nlat,nlon","top cell, 5 m",-5.312373594033019e-11,-1.6109776617967115e-07,0.0,3.3445266126753344e-08,86096
+pop,09_tendency,TEND_SALT,gram/kilogram/s,Tendency of Thickness Weighted SALT,"time,z_t,nlat,nlon","top cell, 5 m",2.4166584017872405e-09,-4.257518195236241e-07,1.3302921366758806e-08,2.804454347653194e-07,86096
+pop,09_tendency,TEND_TEMP,degC/s,Tendency of Thickness Weighted TEMP,"time,z_t,nlat,nlon","top cell, 5 m",2.0270220492316572e-08,-2.471428913258115e-07,1.6751610480493943e-08,2.8167087083452877e-07,86096
+pop,09_tendency,dTEMP_NEG_2D,degC,min neg column temperature timestep diff,"time,nlat,nlon",2D,-0.08732473882796324,-0.7236206363733501,-0.06986335073533939,-0.001164696643715852,86096
+pop,09_tendency,dTEMP_POS_2D,degC,max pos column temperature timestep diff,"time,nlat,nlon",2D,0.10451608694787622,0.0008552733628551336,0.08263579646814359,0.8579921552579697,86096
+pop,09_tendency,tend_zint_100m_ALK,meq/m^3 cm/s,"Alkalinity Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.0008632407638908769,-0.07157693950025594,-0.0006583697825976431,0.04186992841989619,86096
+pop,09_tendency,tend_zint_100m_DIC,mmol/m^3 cm/s,"Dissolved Inorganic Carbon Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.000580236945906552,-0.05890445824304264,4.598348025130491e-05,0.029213068974906043,86096
+pop,09_tendency,tend_zint_100m_DOC,mmol/m^3 cm/s,"Dissolved Organic Carbon Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,0.00012169318920476628,-0.018591118633287818,0.00010391953895633963,0.005128391528476591,86096
+pop,09_tendency,tend_zint_100m_DOCr,mmol/m^3 cm/s,"Refractory DOC Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-1.094826309262623e-06,-0.004574112670515243,1.046470077896741e-05,0.0011287615556757871,86096
+pop,09_tendency,tend_zint_100m_Fe,mmol/m^3 cm/s,"Dissolved Inorganic Iron Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-9.025242729582609e-09,-8.772485701973431e-07,-4.905662209786499e-09,1.631492119635717e-06,86096
+pop,09_tendency,tend_zint_100m_NH4,mmol/m^3 cm/s,"Dissolved Ammonia Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,6.511533536260437e-06,-0.0002354942119743337,6.772169214936221e-08,0.00047514104532687994,86096
+pop,09_tendency,tend_zint_100m_NO3,mmol/m^3 cm/s,"Dissolved Inorganic Nitrate Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-5.395777951160568e-05,-0.004172471440787912,-3.0316344261698086e-06,0.003116732016078209,86096
+pop,09_tendency,tend_zint_100m_O2,mmol/m^3 cm/s,"Dissolved Oxygen Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.0003574624138190126,-0.02295302052612174,-0.0005323333778555748,0.03534065494313836,86096
+pop,09_tendency,tend_zint_100m_PO4,mmol/m^3 cm/s,"Dissolved Inorganic Phosphate Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-4.927109248117004e-06,-0.0003171215546986687,-3.0912785320748447e-06,0.00021597179568257847,86096
+pop,09_tendency,tend_zint_100m_SiO3,mmol/m^3 cm/s,"Dissolved Inorganic Silicate Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,5.253358001652267e-05,-0.01457572955740233,4.3311891414143176e-05,0.013580355666935036,86096
+pop,10_moments,HMXL_DR2,centimeter^2,Mixed-Layer Depth squared (density),"time,nlat,nlon",2D,68282632.90314412,0.0,32289023.69589041,8425827558.219863,86096
+pop,10_moments,SSH2,cm^2,SSH**2,"time,nlat,nlon",2D,4264.602309352485,0.012983699976020072,2049.305210395709,39371.7482020548,86096
+pop,10_moments,SSS2,(gram/kilogram)**2,Sea Surface Salinity**2,"time,nlat,nlon",2D,1204.9526254365742,26.319612905423934,1199.5780547677655,1618.5898902370504,86096
+pop,10_moments,TAUX2,dyne^2/centimeter^4,Windstress**2 in grid-x direction,"time,nlat,nlon",2D,1.4349108510758077,2.005457121245323e-06,0.6407491603304875,30.646699031901687,86096
+pop,10_moments,TAUY2,dyne^2/centimeter^4,Windstress**2 in grid-y direction,"time,nlat,nlon",2D,1.012114248718597,1.653553606603572e-06,0.41437941360963537,33.6590045915891,86096
+pop,10_moments,TEMP2,degC^2,Temperature**2,"time,z_t,nlat,nlon","top cell, 5 m",429.754591806032,0.6740358712534382,458.34709710944185,917.210294206175,86096
+pop,10_moments,UVEL2,centimeter^2/s^2,Velocity**2 in grid-x direction,"time,z_t,nlat,nlon","top cell, 5 m",181.99094060203194,0.0,72.15212217618341,5157.985522795377,86096
+pop,10_moments,VVEL2,centimeter^2/s^2,Velocity**2 in grid-y direction,"time,z_t,nlat,nlon","top cell, 5 m",74.21740821560755,0.0,44.46595906296821,13823.731266053082,86096
+pop,10_moments,WVEL2,centimeter^2/s^2,Vertical Velocity**2,"time,z_w_top,nlat,nlon","top interface, 0 m",1.4701128507922609e-08,1.730986167038635e-13,8.925535069826917e-09,1.0485734569338342e-06,86096
+pop,11_alt_co2,ALK_ALT_CO2,meq/m^3,"Alkalinity, Alternative CO2","time,z_t,nlat,nlon","top cell, 5 m",2358.257132014384,1035.3207046299765,2351.180465071169,3355.009384364298,86096
+pop,11_alt_co2,ALK_ALT_CO2_RESTORE_TEND,meq/m^3/s,"Alkalinity, Alternative CO2 Restoring Tendency","time,z_t,nlat,nlon","top cell, 5 m",3.5370571408918846e-09,-2.97352210521875e-06,0.0,2.870343383021887e-06,86096
+pop,11_alt_co2,ALK_ALT_CO2_RIV_FLUX,meq/m^3 cm/s,"Alkalinity, Alternative CO2 Riverine Flux","time,nlat,nlon",2D,0.0001874564896303782,-0.005401494931939938,0.0,1.2270818857297505,86096
+pop,11_alt_co2,ATM_ALT_CO2,ppmv,Atmospheric Alternative CO2,"time,nlat,nlon",2D,284.3187061884632,284.3187061884632,284.3187061884632,284.3187061884632,86096
+pop,11_alt_co2,CO2STAR_ALT_CO2,mmol/m^3,"CO2 Star, Alternative CO2","time,nlat,nlon",2D,10.339284422953469,2.0658346182679477,9.277735989714323,33.1151579634784,86096
+pop,11_alt_co2,DCO2STAR_ALT_CO2,mmol/m^3,"D CO2 Star, Alternative CO2","time,nlat,nlon",2D,0.1567405523190504,-12.966753469152401,0.03667958662015935,10.130701632042454,86096
+pop,11_alt_co2,DIC_ALT_CO2,mmol/m^3,"Dissolved Inorganic Carbon, Alternative CO2","time,z_t,nlat,nlon","top cell, 5 m",2029.0295967959119,818.3007979719606,2036.5708638230415,3097.0684436536817,86096
+pop,11_alt_co2,DIC_ALT_CO2_RIV_FLUX,mmol/m^3 cm/s,"Dissolved Inorganic Carbon, Alternative CO2 Riverine Flux","time,nlat,nlon",2D,0.00019311335803646792,0.0,0.0,1.3517156418055705,86096
+pop,11_alt_co2,DpCO2_ALT_CO2,ppmv,"D pCO2, Alternative CO2","time,nlat,nlon",2D,0.37176422846938795,-211.66835807904806,-0.7450463683637853,205.993963999291,86096
+pop,11_alt_co2,FG_ALT_CO2,mmol/m^3 cm/s,"DIC Surface Gas Flux, Alternative CO2","time,nlat,nlon",2D,0.00039691264849985193,-0.018305147675261514,0.00014053314717342528,0.020630262062361796,86096
+pop,11_alt_co2,FvICE_ALK_ALT_CO2,meq/m^3 cm/s,"Alkalinity, Alternative CO2 Virtual Surface Flux, ICE","time,nlat,nlon",2D,3.142492428880082e-05,0.0,0.0,0.02063929276821548,86096
+pop,11_alt_co2,FvICE_DIC_ALT_CO2,mmol/m^3 cm/s,"Dissolved Inorganic Carbon, Alternative CO2 Virtual Surface Flux, ICE","time,nlat,nlon",2D,2.7456203681479055e-05,0.0,0.0,0.018032714066235987,86096
+pop,11_alt_co2,FvPER_ALK_ALT_CO2,meq/m^3 cm/s,"Alkalinity, Alternative CO2 Virtual Surface Flux, PER","time,nlat,nlon",2D,-0.0008661820891393067,-7.041967358001291,-0.0009340146758230021,0.46609645845138864,86096
+pop,11_alt_co2,FvPER_DIC_ALT_CO2,mmol/m^3 cm/s,"Dissolved Inorganic Carbon, Alternative CO2 Virtual Surface Flux, PER","time,nlat,nlon",2D,-0.0007567901382285338,-5.5607146158610306,-0.0008302519229688836,0.4072321103860254,86096
+pop,11_alt_co2,J_DIC_ALT_CO2,mmol/m^3/s,"Dissolved Inorganic Carbon, Alternative CO2 Source Sink Term","time,z_t,nlat,nlon","top cell, 5 m",-5.988249582177973e-06,-0.0006583096019362342,-4.528344517904757e-06,9.921312757766668e-07,86096
+pop,11_alt_co2,Jint_100m_ALK_ALT_CO2,meq/m^3 cm/s,"Alkalinity, Alternative CO2 Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.00040431863226371743,-0.012303852414304059,-0.0005031485201919305,0.07551592896654181,86096
+pop,11_alt_co2,Jint_100m_DIC_ALT_CO2,mmol/m^3 cm/s,"Dissolved Inorganic Carbon, Alternative CO2 Source Sink Term Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.007489560730428511,-0.4812563310747277,-0.006962282417883478,0.011015773907763092,86096
+pop,11_alt_co2,PH_ALT_CO2,1,"Surface pH, Alternative CO2","time,nlat,nlon",2D,8.175885266796307,7.948521888419373,8.17557538960078,8.465510263834915,86096
+pop,11_alt_co2,STF_ALK_ALT_CO2,meq/m^3 cm/s,"Alkalinity, Alternative CO2 Surface Flux, excludes FvICE term","time,nlat,nlon",2D,-0.000680213456062197,-7.040958903587028,-0.0009070927022860329,1.3013177244630578,86096
+pop,11_alt_co2,calcToSed_ALT_CO2,nmol/cm^2/s,"CaCO3 Flux to Sediments, Alternative CO2","time,nlat,nlon",2D,0.0001310362875935466,0.0,9.025160426307346e-07,0.006475871834442082,86096
+pop,11_alt_co2,tend_zint_100m_ALK_ALT_CO2,meq/m^3 cm/s,"Alkalinity, Alternative CO2 Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.0008632407638908769,-0.07157693950025594,-0.0006583697825976431,0.04186992841989619,86096
+pop,11_alt_co2,tend_zint_100m_DIC_ALT_CO2,mmol/m^3 cm/s,"Dissolved Inorganic Carbon, Alternative CO2 Tendency Vertical Integral, 0-100m","time,nlat,nlon",2D,-0.0005802359037859179,-0.058904458559437156,4.5984091830427105e-05,0.029213071820543033,86096
+cice,14_ice,Tsfc,Celsius,snow/ice surface temperature,"time,nj,ni",2D,-2.6029714851015946,-22.419158985190197,-1.8359999656677246,-1.4954306358752185,86096
+cice,14_ice,aice,1,ice area  (aggregate),"time,nj,ni",2D,0.052756534494681685,0.0,0.0,0.9950995324409171,86096
+cice,14_ice,aicen_cat1,1,"ice area, categories, thickness category 1 of 5 (1 is thinnest)","time,nc,nj,ni",category 1,0.1515402836336947,6.657449927709863e-14,0.13232698970161735,0.6833164125272673,17254
+cice,14_ice,aicen_cat2,1,"ice area, categories, thickness category 2 of 5 (1 is thinnest)","time,nc,nj,ni",category 2,0.13430260599485683,2.4668456296769725e-13,0.1373988363967318,0.625571873253339,17227
+cice,14_ice,aicen_cat3,1,"ice area, categories, thickness category 3 of 5 (1 is thinnest)","time,nc,nj,ni",category 3,0.06957654983690698,2.1051667624828047e-13,0.039513712830236344,0.4546992113868773,17162
+cice,14_ice,aicen_cat4,1,"ice area, categories, thickness category 4 of 5 (1 is thinnest)","time,nc,nj,ni",category 4,0.05341606232947763,2.7133077550164572e-14,0.021558927222511653,0.5065037261949826,17064
+cice,14_ice,aicen_cat5,1,"ice area, categories, thickness category 5 of 5 (1 is thinnest)","time,nc,nj,ni",category 5,0.04084659315279019,4.3896825193887046e-14,0.01870672787833794,0.8781350026391956,16910
+cice,14_ice,albsni,%,snow/ice broad band albedo,"time,nj,ni",2D,4.672986996454003,0.0,0.0,92.00781778832004,86096
+cice,14_ice,alidf_ai,%,near IR diffuse albedo,"time,nj,ni",2D,4.150173691290689,0.0,0.0,81.48238175274575,86096
+cice,14_ice,alidr_ai,%,near IR direct albedo,"time,nj,ni",2D,4.347928693910467,0.0,0.0,84.99364968913875,86096
+cice,14_ice,alvdf_ai,%,visible diffuse albedo,"time,nj,ni",2D,4.971296959662093,0.0,0.0,98.01957805058727,86096
+cice,14_ice,alvdr_ai,%,visible direct albedo,"time,nj,ni",2D,5.040162537897833,0.0,0.0,98.45605755113576,86096
+cice,14_ice,apeff_ai,1,radiation-effective pond area fraction over grid cell,"time,nj,ni",2D,0.0018820812810969245,0.0,0.0,0.20040866152880943,86096
+cice,14_ice,apond_ai,1,melt pond fraction of grid cell,"time,nj,ni",2D,0.0036663987944476374,0.0,0.0,0.24826503683896556,86096
+cice,14_ice,ardg,1,ridged ice area fraction,"time,nj,ni",2D,0.004314352091463326,0.0,0.0,0.5322004065236511,86096
+cice,14_ice,congel,cm/day,congelation ice growth,"time,nj,ni",2D,0.02383384480211466,0.0,0.0,2.1962992096192218,86096
+cice,14_ice,dagedtd,day/day,age tendency dynamics,"time,nj,ni",2D,-0.005298063220714498,-6.307174257127796,0.0,4.805236993094807,86096
+cice,14_ice,dagedtt,day/day,age tendency thermo,"time,nj,ni",2D,88.75003840235054,-5.325209836951737,0.0,10049.982582476476,86096
+cice,14_ice,daidtd,%/day,area tendency dynamics,"time,nj,ni",2D,-0.026344675552014543,-15.360175576438643,0.0,2.1000270805423695,86096
+cice,14_ice,daidtt,%/day,area tendency thermo,"time,nj,ni",2D,0.02190697764940626,-2.3170862989576713,0.0,15.360241844303498,86096
+cice,14_ice,divu,%/day,strain rate (divergence),"time,nj,ni",2D,2.990468235307786e-11,-24.32749600279821,0.0,38.99907612661793,86096
+cice,14_ice,dvidtd,cm/day,volume tendency dynamics,"time,nj,ni",2D,-8.822513543726534e-11,-5.310851042401301,0.0,6.066178280653508,86096
+cice,14_ice,dvidtt,cm/day,volume tendency thermo,"time,nj,ni",2D,-0.007967143176360103,-5.8398669909124505,0.0,3.093511238163465,86096
+cice,14_ice,evap,cm/day,evaporative water flux (cpl),"time,nj,ni",2D,-0.001323810037115911,-1.7061865137405183,0.0,1.0085531276544677,86096
+cice,14_ice,fhocn,W/m2,heat flux ice to ocn (cpl),"time,nj,ni",2D,-16.34190035626461,-10085.01859798954,0.0,0.0,86096
+cice,14_ice,flat,W/m2,latent heat flux (cpl),"time,nj,ni",2D,-0.4404836743241012,-560.2331899495974,0.0,330.8836781387868,86096
+cice,14_ice,flat_ai,W/m2,latent heat flux,"time,nj,ni",2D,-0.22265505786334544,-19.00082648742485,0.0,11.202383482946109,86096
+cice,14_ice,flwdn,W/m2,down longwave flux,"time,nj,ni",2D,353.10006676533357,160.97796175185948,364.08807159841876,424.71069185439853,86096
+cice,14_ice,flwup,W/m2,upward longwave flux (cpl),"time,nj,ni",2D,-24.48738892303751,-5291.690334748569,0.0,0.0,86096
+cice,14_ice,frazil,cm/day,frazil ice growth,"time,nj,ni",2D,0.005512088213157837,0.0,0.0,3.916772362957262,86096
+cice,14_ice,fresh,cm/day,freshwtr flx ice to ocn (cpl),"time,nj,ni",2D,0.5069908277176389,-2.1828947392228533,0.0,549.3207866472741,86096
+cice,14_ice,fsalt,kg/m2/day,salt flux ice to ocn (cpl),"time,nj,ni",2D,0.019021473691183493,-0.08872608235743765,0.0,21.94986732438819,86096
+cice,14_ice,fsens,W/m2,sensible heat flux (cpl),"time,nj,ni",2D,0.8234068234676954,-139.28711396733377,0.0,739.1496862867107,86096
+cice,14_ice,fsens_ai,W/m2,sensible heat flux,"time,nj,ni",2D,0.14485276528434418,-55.16527874273797,0.0,22.185238205896663,86096
+cice,14_ice,fswabs,W/m2,snow/ice/ocn absorbed solar flux (cpl),"time,nj,ni",2D,3.094206270837815,0.0,0.0,8877.912543603492,86096
+cice,14_ice,fswdn,W/m2,down solar flux,"time,nj,ni",2D,181.9474672522661,55.82023812793705,198.89153079725293,287.26681171574006,86096
+cice,14_ice,fswintn_cat1,W m-2,"internal absorbed shortwave, categories, thickness category 1 of 5 (1 is thinnest)","time,nc,nj,ni",category 1,14.25738875418371,0.0,13.91160176020431,48.219482421875,17254
+cice,14_ice,fswintn_cat2,W m-2,"internal absorbed shortwave, categories, thickness category 2 of 5 (1 is thinnest)","time,nc,nj,ni",category 2,10.543059152427956,0.0,10.16440872789922,44.41507339477539,17227
+cice,14_ice,fswintn_cat3,W m-2,"internal absorbed shortwave, categories, thickness category 3 of 5 (1 is thinnest)","time,nc,nj,ni",category 3,9.413137864263204,0.0,9.2122097870605,41.12037658691406,17162
+cice,14_ice,fswintn_cat4,W m-2,"internal absorbed shortwave, categories, thickness category 4 of 5 (1 is thinnest)","time,nc,nj,ni",category 4,8.990937191427253,0.0,8.505130665160152,41.9914665222168,17064
+cice,14_ice,fswintn_cat5,W m-2,"internal absorbed shortwave, categories, thickness category 5 of 5 (1 is thinnest)","time,nc,nj,ni",category 5,7.798316883488366,0.0,7.852955830963479,41.36697006225586,16910
+cice,14_ice,fswsfcn_cat1,W m-2,"surface absorbed shortwave, categories, thickness category 1 of 5 (1 is thinnest)","time,nc,nj,ni",category 1,12.945318752220471,0.0,12.537962902370483,38.17881393432617,17254
+cice,14_ice,fswsfcn_cat2,W m-2,"surface absorbed shortwave, categories, thickness category 2 of 5 (1 is thinnest)","time,nc,nj,ni",category 2,16.87039104674594,0.0,15.95283345629091,49.248050689697266,17227
+cice,14_ice,fswsfcn_cat3,W m-2,"surface absorbed shortwave, categories, thickness category 3 of 5 (1 is thinnest)","time,nc,nj,ni",category 3,17.43248434398782,0.0,16.59220386967318,53.21971130371094,17162
+cice,14_ice,fswsfcn_cat4,W m-2,"surface absorbed shortwave, categories, thickness category 4 of 5 (1 is thinnest)","time,nc,nj,ni",category 4,17.215469287115226,0.0,17.184562653628472,42.27922821044922,17064
+cice,14_ice,fswsfcn_cat5,W m-2,"surface absorbed shortwave, categories, thickness category 5 of 5 (1 is thinnest)","time,nc,nj,ni",category 5,16.597491134447207,0.0,16.838096104714648,35.739952087402344,16910
+cice,14_ice,fswthru,W/m2,SW thru ice to ocean (cpl),"time,nj,ni",2D,0.525980982704796,0.0,0.0,7090.760037953234,86096
+cice,14_ice,fswthrun_cat1,W m-2,"penetrating shortwave, categories, thickness category 1 of 5 (1 is thinnest)","time,nc,nj,ni",category 1,12.351969958834404,0.0,11.629170705071868,51.38534164428711,17254
+cice,14_ice,fswthrun_cat2,W m-2,"penetrating shortwave, categories, thickness category 2 of 5 (1 is thinnest)","time,nc,nj,ni",category 2,3.4802234822555156,0.0,3.0057871584154983,16.75874900817871,17227
+cice,14_ice,fswthrun_cat3,W m-2,"penetrating shortwave, categories, thickness category 3 of 5 (1 is thinnest)","time,nc,nj,ni",category 3,0.951262071257067,0.0,0.7563016248842054,5.4754767417907715,17162
+cice,14_ice,fswthrun_cat4,W m-2,"penetrating shortwave, categories, thickness category 4 of 5 (1 is thinnest)","time,nc,nj,ni",category 4,0.17168988234389887,0.0,0.14797820979355436,1.444470763206482,17064
+cice,14_ice,fswthrun_cat5,W m-2,"penetrating shortwave, categories, thickness category 5 of 5 (1 is thinnest)","time,nc,nj,ni",category 5,0.0051571294478587265,0.0,2.228515094547598e-06,0.10875126719474792,16910
+cice,14_ice,fswup,W/m2,upward solar flux,"time,nj,ni",2D,6.3277492935797515,0.0,0.0,103.71255287732164,86096
+cice,14_ice,hi,m,grid cell mean ice thickness,"time,nj,ni",2D,0.09825901046396743,0.0,0.0,29.163903724983946,86096
+cice,14_ice,hs,m,grid cell mean snow thickness,"time,nj,ni",2D,0.010202448546721156,0.0,0.0,4.339250079899618,86096
+cice,14_ice,ice_present,1,fraction of time-avg interval that ice is present,"time,nj,ni",2D,0.08898096021728066,0.0,0.0,1.0,86096
+cice,14_ice,meltb,cm/day,basal ice melt,"time,nj,ni",2D,0.03352899568778658,0.0,0.0,5.671979164750609,86096
+cice,14_ice,meltl,cm/day,lateral ice melt,"time,nj,ni",2D,0.0017733689307707732,0.0,0.0,0.5370776481907305,86096
+cice,14_ice,melts,cm/day,top snow melt,"time,nj,ni",2D,0.009559831692095247,0.0,0.0,0.7189416499476752,86096
+cice,14_ice,meltt,cm/day,top ice melt,"time,nj,ni",2D,0.007363958681482205,0.0,0.0,0.8973668624004861,86096
+cice,14_ice,rain,cm/day,rainfall rate (cpl),"time,nj,ni",2D,0.3047204372242735,0.0,0.2471350202872737,2.1078402980549695,86096
+cice,14_ice,shear,%/day,strain rate (shear),"time,nj,ni",2D,0.7085850654128841,0.0,0.0,68.82696233269286,86096
+cice,14_ice,sig1,1,norm. principal stress 1,"time,nj,ni",2D,-0.296317653386714,-0.933800458908081,-0.2793724923261574,0.0601201094686985,15659
+cice,14_ice,sig2,1,norm. principal stress 2,"time,nj,ni",2D,-0.6586188560213534,-1.1164419347957029,-0.6619583511075308,-0.00944744423031807,15659
+cice,14_ice,snoice,cm/day,snow-ice formation,"time,nj,ni",2D,0.005350528981952752,0.0,0.0,0.7112814609471657,86096
+cice,14_ice,snow,cm/day,snowfall rate (cpl),"time,nj,ni",2D,0.012640826703691653,0.0,0.0,0.3042399572489196,86096
+cice,14_ice,snowfrac,1,grid cell mean snow fraction,"time,nj,ni",2D,0.048867192242005475,0.0,0.0,0.9939008730731599,86096
+cice,14_ice,strairx,N/m2,atm/ice stress (x),"time,nj,ni",2D,-0.0006302043103819313,-0.22577769640220763,0.0,0.10130160898990827,86096
+cice,14_ice,strairy,N/m2,atm/ice stress (y),"time,nj,ni",2D,0.0003320715549959473,-0.13715929899823992,0.0,0.18204430179695968,86096
+cice,14_ice,strcorx,N/m2,coriolis stress (x),"time,nj,ni",2D,2.5177297009604593e-05,-0.05619820823816404,0.0,0.03280020675124371,86096
+cice,14_ice,strcory,N/m2,coriolis stress (y),"time,nj,ni",2D,0.00012133875351204015,-0.03620144731224808,0.0,0.07668477442778954,86096
+cice,14_ice,strength,N/m,compressive ice strength,"time,nj,ni",2D,1158.8231421263238,0.0,0.0,1025726.930479452,86096
+cice,14_ice,strintx,N/m2,internal ice stress (x),"time,nj,ni",2D,6.108309524763072e-05,-0.08073469998820507,0.0,0.11942692875147683,86096
+cice,14_ice,strinty,N/m2,internal ice stress (y),"time,nj,ni",2D,4.027221410492168e-06,-0.08152149047779098,0.0,0.0705055120362811,86096
+cice,14_ice,strocnx,N/m2,ocean/ice stress (x),"time,nj,ni",2D,0.000565582376854139,-0.051627306743965116,0.0,0.21906559432422973,86096
+cice,14_ice,strocny,N/m2,ocean/ice stress (y),"time,nj,ni",2D,-0.00048087544408586587,-0.17219509944983133,0.0,0.10446767760313129,86096
+cice,14_ice,strtltx,N/m2,sea sfc tilt stress (x),"time,nj,ni",2D,-6.261679391689768e-05,-0.027874301834835684,0.0,0.05209014367261162,86096
+cice,14_ice,strtlty,N/m2,sea sfc tilt stress (y),"time,nj,ni",2D,-1.235472809349799e-05,-0.03248309055726006,0.0,0.05304451738930728,86096
+cice,14_ice,uatm,m/s,atm velocity (x),"time,nj,ni",2D,-0.47126106040492566,-9.601351741895284,-0.752751332743425,9.168406834014474,86096
+cice,14_ice,uvel,m/s,ice velocity (x),"time,nj,ni",2D,-8.843645539986818e-05,-0.3217289674363724,0.0,0.14830661261939024,86096
+cice,14_ice,vatm,m/s,atm velocity (y),"time,nj,ni",2D,0.2732426313604406,-7.137970842074042,0.11915719792859195,9.577432149077115,86096
+cice,14_ice,vicen_cat1,m,"ice volume, categories, thickness category 1 of 5 (1 is thinnest)","time,nc,nj,ni",category 1,0.051471170816679256,1.1397160765738408e-15,0.04469484618122929,0.20901647942357582,17254
+cice,14_ice,vicen_cat2,m,"ice volume, categories, thickness category 2 of 5 (1 is thinnest)","time,nc,nj,ni",category 2,0.12546293355517082,1.5961362819557484e-13,0.12810666203215376,0.6432341200031646,17227
+cice,14_ice,vicen_cat3,m,"ice volume, categories, thickness category 3 of 5 (1 is thinnest)","time,nc,nj,ni",category 3,0.1284297581012571,3.243648839107438e-13,0.0695549665466977,0.8444851232718115,17162
+cice,14_ice,vicen_cat4,m,"ice volume, categories, thickness category 4 of 5 (1 is thinnest)","time,nc,nj,ni",category 4,0.17366611739006954,6.960292666660303e-14,0.07181380819227487,1.675663199295168,17064
+cice,14_ice,vicen_cat5,m,"ice volume, categories, thickness category 5 of 5 (1 is thinnest)","time,nc,nj,ni",category 5,0.34641787028172066,2.0139995899302876e-13,0.13328306898254008,28.973549594617868,16910
+cice,14_ice,vsnon_cat1,m,"snow depth on ice, categories, thickness category 1 of 5 (1 is thinnest)","time,nc,nj,ni",category 1,0.009249342622535685,0.0,0.004548108720631536,0.046192750774015634,17254
+cice,14_ice,vsnon_cat2,m,"snow depth on ice, categories, thickness category 2 of 5 (1 is thinnest)","time,nc,nj,ni",category 2,0.022033974423710363,0.0,0.0161540660409142,0.1452143607839738,17227
+cice,14_ice,vsnon_cat3,m,"snow depth on ice, categories, thickness category 3 of 5 (1 is thinnest)","time,nc,nj,ni",category 3,0.017134577999407406,0.0,0.011721984649396552,0.1515920505182194,17162
+cice,14_ice,vsnon_cat4,m,"snow depth on ice, categories, thickness category 4 of 5 (1 is thinnest)","time,nc,nj,ni",category 4,0.01765761916145206,0.0,0.00999722578215242,0.22570432382444405,17064
+cice,14_ice,vsnon_cat5,m,"snow depth on ice, categories, thickness category 5 of 5 (1 is thinnest)","time,nc,nj,ni",category 5,0.01971350146508771,0.0,0.013741610749003449,4.243348796400305,16910
+cice,14_ice,vvel,m/s,ice velocity (y),"time,nj,ni",2D,0.0011463698973539502,-0.18746172161134955,0.0,0.19700085871840176,86096

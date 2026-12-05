@@ -299,6 +299,24 @@
     ctx.fillRect(left, frame.top, Math.min(frame.right, cursor + 2.5) - left, frame.bottom - frame.top);
   }
 
+  function drawRangeBand(ctx, frame, groups, color) {
+    const {x, y} = frame;
+    ctx.fillStyle = color;
+    for (const group of groups) {
+      if (group.length === 1) {
+        const row = group[0];
+        ctx.fillRect(x(row.time) - 2, y(row.high), 4, y(row.low) - y(row.high));
+        continue;
+      }
+      ctx.beginPath();
+      ctx.moveTo(x(group[0].time), y(group[0].high));
+      for (const row of group.slice(1)) ctx.lineTo(x(row.time), y(row.high));
+      for (let i = group.length - 1; i >= 0; i--) ctx.lineTo(x(group[i].time), y(group[i].low));
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
   function timeSeries(variable, rows, raw = false) {
     const unit = variable.unit;
     const period = (raw && variable.raw_period_label) || variable.period_label || "Period";
@@ -346,20 +364,7 @@
         if (selectedMonth) {
           drawMonthCursor(ctx, frame, x(Date.parse(`${selectedMonth}-01T00:00:00Z`)), "#3182a64d");
         }
-        ctx.fillStyle = band;
-        for (const group of segments(rows, hasRange, axis.maxGap)) {
-          if (group.length === 1) {
-            const row = group[0];
-            ctx.fillRect(x(row.time) - 2, y(row.high), 4, y(row.low) - y(row.high));
-            continue;
-          }
-          ctx.beginPath();
-          ctx.moveTo(x(group[0].time), y(group[0].high));
-          for (const row of group.slice(1)) ctx.lineTo(x(row.time), y(row.high));
-          for (let i = group.length - 1; i >= 0; i--) ctx.lineTo(x(group[i].time), y(group[i].low));
-          ctx.closePath();
-          ctx.fill();
-        }
+        drawRangeBand(ctx, frame, segments(rows, hasRange, axis.maxGap), band);
         const traceGroups = raw
           ? (variable.raw_connect ? [false, true].flatMap(ref =>
             segments(rows.filter(row => Boolean(row.reference) === ref), row => Number.isFinite(row.value), axis.maxGap)) : [])
@@ -650,6 +655,83 @@
     });
   }
 
+  function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note}}) {
+    const share = (count, total) => total ? count / total * 100 : undefined;
+    const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
+      ...row, value: coverage ? percent ? share(row.count, trace.total) : row.count : row.value,
+    })))}));
+    const hasRange = row => Number.isFinite(row.low) && Number.isFinite(row.high);
+    const series = data[0].rows;
+    const values = data.flatMap(trace => trace.rows.flatMap(row => !coverage && hasRange(row)
+      ? [row.value, row.low, row.high] : [row.value])).filter(Number.isFinite);
+    if (zero && !coverage && values.length) values.push(0);
+    const limits = percent ? [0, 100] : coverage ? [0, Math.max(1, ...values)] : values.length ? extent(values) : [0, 1];
+    const yt = ticks(limits, 4, {extend: true, minimumStep: coverage && !percent ? 1 : 0});
+    const legend = element("div", null, "chart-legend area-chart-legend");
+    for (const trace of data) {
+      const entry = element("span");
+      const swatch = element("i");
+      swatch.style.borderTop = `2px ${trace.dashed ? "dashed" : "solid"} ${trace.color}`;
+      swatch.setAttribute("aria-hidden", "true");
+      entry.append(swatch, document.createTextNode(trace.label));
+      legend.append(entry);
+    }
+    return chart({title, legend, note, monthlyCursor: true, wide: true,
+      headers: ["Area", "Month", ...(!coverage ? [`Median (${unit})`, "P25", "P75"] : []),
+        countLabel, "Mapped", "Coverage (%)"],
+      rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
+        ...(!coverage ? [format(row.value), format(row.low), format(row.high)] : []),
+        row.count, trace.total, format(share(row.count, trace.total))])),
+      draw(ctx, width, height, selected) {
+        const axis = timeAxis(series, "Month", width);
+        const frame = drawAxes(ctx, width, height, {xValues: axis.ticks, yValues: yt,
+          xDomain: axis.extent, yDomain: [yt[0], yt[yt.length - 1]], xText: axis.text, yLabel: unit});
+        const {x, y} = frame;
+        if (selected) drawMonthCursor(ctx, frame, x(Date.parse(selected + "-01T00:00:00Z")), "#3182a64d");
+        if (zero && !coverage && values.length) {
+          ctx.strokeStyle = "#738d83";
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(frame.left, y(0));
+          ctx.lineTo(frame.right, y(0));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        for (const trace of data) {
+          if (!coverage) drawRangeBand(ctx, frame, segments(trace.rows, hasRange, axis.maxGap), trace.color + "26");
+        }
+        for (const trace of data) {
+          ctx.strokeStyle = ctx.fillStyle = trace.color;
+          ctx.lineWidth = 2;
+          ctx.setLineDash(trace.dashed ? [4, 3] : []);
+          for (const group of segments(trace.rows, row => Number.isFinite(row.value), axis.maxGap)) {
+            ctx.beginPath();
+            ctx.moveTo(x(group[0].time), y(group[0].value));
+            for (const row of group.slice(1)) ctx.lineTo(x(row.time), y(row.value));
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
+          for (const row of trace.rows) {
+            if (!Number.isFinite(row.value)) continue;
+            ctx.beginPath();
+            ctx.arc(x(row.time), y(row.value), 2.25, 0, 2 * Math.PI);
+            ctx.fill();
+          }
+        }
+        const marks = series.map(({time, date}, index) => ({
+          x: x(time), span: (frame.right - frame.left) / series.length,
+          text: [date, ...data.map(trace => {
+            const row = trace.rows[index];
+            const displayed = coverage ? `${row.count} / ${trace.total} · ${format(share(row.count, trace.total), "%")}`
+              : `${format(row.value, unit)} · ${row.count} ${countLabel.toLowerCase()}`;
+            return `${trace.label} · ${displayed}`;
+          })],
+        }));
+        return {frame, marks};
+      },
+    });
+  }
+
   function pairedChart({unit, paired: {points, base, current, select}}) {
     const ends = ticks(extent(points.flatMap(point => [point.x, point.y])), 4, {extend: true});
     const domain = [ends[0], ends[ends.length - 1]];
@@ -700,6 +782,7 @@
         Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
       if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
       if (variable.histogram_traces?.length) charts.push(stationHistogram(variable));
+      if (variable.area_comparison) charts.push(areaComparison(variable));
       if (variable.paired) charts.push(pairedChart(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
       const hasTrend = series.length > 1 && series.some(row => Number.isFinite(row.value)) &&

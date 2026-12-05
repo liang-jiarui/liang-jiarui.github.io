@@ -48,6 +48,9 @@
         } else slot.shape?.remove();
       }
       badge.hidden = !active;
+      const add = byId("add-area");
+      add.hidden = !active || both;
+      if (!add.hidden) add.textContent = `Draw Area ${slots.find(slot => !slot.bounds).id}`;
       byId("compare-areas").hidden = byId("fit-areas").hidden = byId("swap-areas").hidden = !both;
       map.fire("studyareachange");
     }
@@ -148,6 +151,10 @@
         map.getContainer().focus({preventScroll: true});
       });
     }
+    byId("add-area").addEventListener("click", () => {
+      const slot = slots.find(slot => !slot.bounds);
+      if (slot) start(slot);
+    });
     byId("fit-areas").addEventListener("click", () => {
       tools.open = false;
       fitBoth();

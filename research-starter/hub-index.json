@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:05:59Z",
+  "updated_at": "2026-12-05T02:42:32Z",
   "entries": [
     {
       "id": "emh:simulation:@benchmark/gcadj/gcadj_hemco_tang_2023/benchmark_20150101_merra2_pbl",
@@ -3693,6 +3693,138 @@
       "description": "自然强迫单强迫，1850–2014 的 ne4 耦合方法试验。"
     },
     {
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 DECK · 1pctCO2 · E3SM 全耦合 ne4 · 10 年先导",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
+      "keywords": [
+        "0002-01-01",
+        "0012-01-01",
+        "@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
+        "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+        "DECK 十年先导",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "c6_coupled_ne4_1pctco2_10y",
+        "cmip6_deck_coupled_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "smoke"
+      ],
+      "description": "从 284.317 ppm 起将规定 CO₂ 每年增加 1%，其余条件与同网格控制一致。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 DECK · abrupt-4xCO2 · E3SM 全耦合 ne4 · 10 年先导",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fabrupt-4xCO2",
+      "keywords": [
+        "0002-01-01",
+        "0012-01-01",
+        "@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+        "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+        "DECK 十年先导",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "c6_coupled_ne4_abrupt_4xco2_10y",
+        "cmip6_deck_coupled_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "smoke"
+      ],
+      "description": "分支起点将 CO₂ 提至 1137.268 ppm 并保持，其余条件与同网格控制一致。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/piControl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 DECK · piControl · E3SM 全耦合 ne4 · 10 年先导",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
+      "keywords": [
+        "0002-01-01",
+        "0012-01-01",
+        "@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/piControl",
+        "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+        "DECK 十年先导",
+        "E3SM_v3_0_2",
+        "WCYCL1850NS",
+        "c6_coupled_ne4_picontrol_10y",
+        "cmip6_deck_coupled_ne4",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "smoke"
+      ],
+      "description": "固定 1850 年强迫与 284.317 ppm CO₂，量化配对试验的控制漂移。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 DECK · 1pctCO2 · 完整协议 150 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
+      "keywords": [
+        "0101-01-01",
+        "0251-01-01",
+        "@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2",
+        "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+        "DECK 完整协议",
+        "E3SM_v3_0_2",
+        "WCYCL1850-1pctCO2",
+        "c6_deck_coupled_ne4_1pctco2",
+        "cmip6_deck_coupled_ne4_protocol",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "simulation"
+      ],
+      "description": "从正式 piControl 的同网格 0101-01-01 重启分支。规定 CO₂ 从 284.317 ppm 起按每年 1% 复利增加，整个 150 年持续递增，沿用控制支的其余外强迫。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 DECK · abrupt-4xCO2 · 完整协议 150 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2Fabrupt-4xCO2",
+      "keywords": [
+        "0101-01-01",
+        "0251-01-01",
+        "@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
+        "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+        "DECK 完整协议",
+        "E3SM_v3_0_2",
+        "WCYCL1850-4xCO2",
+        "c6_deck_coupled_ne4_abrupt_4xco2",
+        "cmip6_deck_coupled_ne4_protocol",
+        "e3sm",
+        "ne4pg2_oQU480",
+        "simulation"
+      ],
+      "description": "从正式 piControl 的同网格 0101-01-01 重启分支。起点将规定 CO₂ 提至 1137.268 ppm，保持 150 年，沿用控制支的其余外强迫。"
+    },
+    {
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CMIP6 DECK · piControl · 完整协议 500 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
+      "keywords": [
+        "0001-01-01",
+        "0501-01-01",
+        "@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl",
+        "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+        "DECK 完整协议",
+        "E3SM_v3_0_2",
+        "WCYCL1850",
+        "c6_deck_coupled_ne4_picontrol",
+        "cmip6_deck_coupled_ne4_protocol",
+        "control",
+        "e3sm",
+        "ne4pg2_oQU480"
+      ],
+      "description": "同网格自旋后积分 500 年。固定 1850 背景和 284.317 ppm CO₂，保留 0101-01-01 重启，并输出两条扰动对应时段的控制诊断。"
+    },
+    {
       "id": "emh:simulation:@cmip6_deck_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
       "hub": "EMH",
       "type": "Simulation",
@@ -6584,6 +6716,28 @@
       "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。"
     },
     {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · 480 km · 1940 年 JRA55-do → ERA5",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_era5_oqu480_switch",
+      "keywords": [
+        "1939-12-31",
+        "1940-01-02",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch",
+        "CMPASO-JRA1p4",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "JRA55-do → ERA5",
+        "T62_oQU480",
+        "cmpaso_jra_era5_oqu480_switch",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "smoke"
+      ],
+      "description": "参考 IPSL 历史试验的强迫切换，单海洋积分从 1939-12-31 开始，使用本地 1958 年 JRA55-do 样本，1940-01-01 06 UTC 从首个完整 ERA5 预报通量时段切换。两段使用同一网格、径流方案和规定海冰，保存每日重启及六小时大气耦合诊断。"
+    },
+    {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
       "hub": "EMH",
       "type": "Simulation",
@@ -7503,7 +7657,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2000_8c0a5a7ec0",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e1_atm_all_2000",
+      "title": "CAM-chem · ALL · 2000 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2000_8c0a5a7ec0",
       "keywords": [
         "12 nmonths",
@@ -7525,7 +7679,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2005_c2df46cc4a",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e1_atm_all_2005",
+      "title": "CAM-chem · ALL · 2005 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2005_c2df46cc4a",
       "keywords": [
         "12 nmonths",
@@ -7547,7 +7701,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2010_4ed80ce686",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e1_atm_all_2010",
+      "title": "CAM-chem · ALL · 2010 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2010_4ed80ce686",
       "keywords": [
         "12 nmonths",
@@ -7569,7 +7723,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2015_ef0c5c24e7",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e1_atm_all_2015",
+      "title": "CAM-chem · ALL · 2015 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2015_ef0c5c24e7",
       "keywords": [
         "12 nmonths",
@@ -7591,7 +7745,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2020_757430f457",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e1_atm_all_2020",
+      "title": "CAM-chem · ALL · 2020 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2020_757430f457",
       "keywords": [
         "12 nmonths",
@@ -7657,7 +7811,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2000_26ff57d5e2",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e2_atm_nofire_2000",
+      "title": "CAM-chem · NoFire · 2000 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2000_26ff57d5e2",
       "keywords": [
         "12 nmonths",
@@ -7679,7 +7833,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2005_d867a02dab",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e2_atm_nofire_2005",
+      "title": "CAM-chem · NoFire · 2005 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2005_d867a02dab",
       "keywords": [
         "12 nmonths",
@@ -7701,7 +7855,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2010_8814b1a9a5",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e2_atm_nofire_2010",
+      "title": "CAM-chem · NoFire · 2010 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2010_8814b1a9a5",
       "keywords": [
         "12 nmonths",
@@ -7723,7 +7877,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2015_6caf0c2431",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e2_atm_nofire_2015",
+      "title": "CAM-chem · NoFire · 2015 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2015_6caf0c2431",
       "keywords": [
         "12 nmonths",
@@ -7745,7 +7899,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2020_efb5ac8d56",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e2_atm_nofire_2020",
+      "title": "CAM-chem · NoFire · 2020 · GFED4 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2020_efb5ac8d56",
       "keywords": [
         "12 nmonths",
@@ -8383,7 +8537,7 @@
       "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e_X_lnd_spinup1850_crujra_AD400years_aa5871001d",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "e_X_lnd_spinup1850_crujra_AD400years",
+      "title": "CLM5 · Post-AD spinup · Through 1400 · Legacy archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe_X_lnd_spinup1850_crujra_AD400years_aa5871001d",
       "keywords": [
         "1001-01-01",
@@ -8537,7 +8691,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1930",
+      "title": "CAM-chem · ALL · 1930 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1930_20260704",
       "keywords": [
         "2000-01-01",
@@ -8560,7 +8714,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1940",
+      "title": "CAM-chem · ALL · 1940 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1940_20260704",
       "keywords": [
         "2000-01-01",
@@ -8583,7 +8737,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1960",
+      "title": "CAM-chem · ALL · 1960 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1960_20260704",
       "keywords": [
         "2000-01-01",
@@ -8606,7 +8760,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1970",
+      "title": "CAM-chem · ALL · 1970 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1970_20260704",
       "keywords": [
         "2000-01-01",
@@ -8629,7 +8783,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1980",
+      "title": "CAM-chem · ALL · 1980 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1980_20260704",
       "keywords": [
         "2000-01-01",
@@ -8652,7 +8806,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1930",
+      "title": "CAM-chem · NoFire · 1930 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1930_20260704",
       "keywords": [
         "2000-01-01",
@@ -8675,7 +8829,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1940",
+      "title": "CAM-chem · NoFire · 1940 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1940_20260704",
       "keywords": [
         "2000-01-01",
@@ -8698,7 +8852,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1960",
+      "title": "CAM-chem · NoFire · 1960 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1960_20260704",
       "keywords": [
         "2000-01-01",
@@ -8721,7 +8875,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1970",
+      "title": "CAM-chem · NoFire · 1970 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1970_20260704",
       "keywords": [
         "2000-01-01",
@@ -8744,7 +8898,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1980",
+      "title": "CAM-chem · NoFire · 1980 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1980_20260704",
       "keywords": [
         "2000-01-01",
@@ -8789,7 +8943,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/e02_e10_lnd_SSP370_ALL_20260919_ISSP370Clm50BgcCrop_f19_f19_mg17_2024-2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E02 · ISSP370Clm50BgcCrop",
+      "title": "CLM5 · ALL · 2024–2100 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fe02_e10_lnd_SSP370_ALL_20260919_ISSP370Clm50BgcCrop_f19_f19_mg17_2024-2100",
       "keywords": [
         "2024-01-01",
@@ -9163,7 +9317,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · Regular spinup · 201–1400",
+      "title": "CLM5 · Post-AD spinup · 201–1400",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup1850_crujra",
       "keywords": [
         "0201-01-01",
@@ -9196,6 +9350,7 @@
         "cesm",
         "cesm2_3_alpha17e",
         "chapter4/v20260919/a_GFED4/lnd/1850_spinup",
+        "completed",
         "e_X_lnd_spinup_AD_crujra",
         "f19_f19_mg17",
         "fireearth_chapter4",
@@ -9207,7 +9362,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850 Ndep · 1850–1900",
+      "title": "CLM5 · Fixed 1850 Ndep · 1850–1900 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1850_1900%2Fv20261030_e4_clm_1850ndep_1850_1900",
       "keywords": [
         "1850-01-01",
@@ -9230,7 +9385,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850 Ndep · 1901–2023",
+      "title": "CLM5 · Fixed 1850 Ndep · 1901–2023 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1901_2023%2Fv20261030_e4_clm_1850ndep_1901_2023",
       "keywords": [
         "1901-01-01",
@@ -9252,7 +9407,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e10_atm_FCSD_HCO_NoFIRE_1890",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1890",
+      "title": "CAM-chem · NoFire · 1890 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e10_atm_FCSD_HCO_NoFIRE_1890",
       "keywords": [
         "1999-12-01",
@@ -9274,7 +9429,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e11_atm_FCSD_HCO_ALL_1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1900",
+      "title": "CAM-chem · ALL · 1900 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e11_atm_FCSD_HCO_ALL_1900",
       "keywords": [
         "1999-12-01",
@@ -9296,7 +9451,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e12_atm_FCSD_HCO_NoFIRE_1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1900",
+      "title": "CAM-chem · NoFire · 1900 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e12_atm_FCSD_HCO_NoFIRE_1900",
       "keywords": [
         "1999-12-01",
@@ -9318,7 +9473,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e13_atm_FCSD_HCO_ALL_1910",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1910",
+      "title": "CAM-chem · ALL · 1910 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e13_atm_FCSD_HCO_ALL_1910",
       "keywords": [
         "1999-12-01",
@@ -9340,7 +9495,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e14_atm_FCSD_HCO_NoFIRE_1910",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1910",
+      "title": "CAM-chem · NoFire · 1910 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e14_atm_FCSD_HCO_NoFIRE_1910",
       "keywords": [
         "1999-12-01",
@@ -9362,7 +9517,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e15_atm_FCSD_HCO_ALL_1920",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1920",
+      "title": "CAM-chem · ALL · 1920 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e15_atm_FCSD_HCO_ALL_1920",
       "keywords": [
         "1999-12-01",
@@ -9384,7 +9539,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e16_atm_FCSD_HCO_NoFIRE_1920",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1920",
+      "title": "CAM-chem · NoFire · 1920 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e16_atm_FCSD_HCO_NoFIRE_1920",
       "keywords": [
         "1999-12-01",
@@ -9406,7 +9561,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e17_atm_FCSD_HCO_ALL_1930",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1930",
+      "title": "CAM-chem · ALL · 1930 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e17_atm_FCSD_HCO_ALL_1930",
       "keywords": [
         "1999-12-01",
@@ -9428,7 +9583,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e18_atm_FCSD_HCO_NoFIRE_1930",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1930",
+      "title": "CAM-chem · NoFire · 1930 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e18_atm_FCSD_HCO_NoFIRE_1930",
       "keywords": [
         "1999-12-01",
@@ -9450,7 +9605,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e19_atm_FCSD_HCO_ALL_1940",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1940",
+      "title": "CAM-chem · ALL · 1940 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e19_atm_FCSD_HCO_ALL_1940",
       "keywords": [
         "1999-12-01",
@@ -9472,7 +9627,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e1_atm_FCSD_HCO_ALL_1850",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1850",
+      "title": "CAM-chem · ALL · 1850 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e1_atm_FCSD_HCO_ALL_1850",
       "keywords": [
         "1999-12-01",
@@ -9494,7 +9649,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e20_atm_FCSD_HCO_NoFIRE_1940",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1940",
+      "title": "CAM-chem · NoFire · 1940 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e20_atm_FCSD_HCO_NoFIRE_1940",
       "keywords": [
         "1999-12-01",
@@ -9516,7 +9671,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e21_atm_FCSD_HCO_ALL_1950",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1950",
+      "title": "CAM-chem · ALL · 1950 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e21_atm_FCSD_HCO_ALL_1950",
       "keywords": [
         "1999-12-01",
@@ -9538,7 +9693,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e22_atm_FCSD_HCO_NoFIRE_1950",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1950",
+      "title": "CAM-chem · NoFire · 1950 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e22_atm_FCSD_HCO_NoFIRE_1950",
       "keywords": [
         "1999-12-01",
@@ -9560,7 +9715,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e23_atm_FCSD_HCO_ALL_1960",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1960",
+      "title": "CAM-chem · ALL · 1960 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e23_atm_FCSD_HCO_ALL_1960",
       "keywords": [
         "1999-12-01",
@@ -9582,7 +9737,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e24_atm_FCSD_HCO_NoFIRE_1960",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1960",
+      "title": "CAM-chem · NoFire · 1960 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e24_atm_FCSD_HCO_NoFIRE_1960",
       "keywords": [
         "1999-12-01",
@@ -9604,7 +9759,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e25_atm_FCSD_HCO_ALL_1970",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1970",
+      "title": "CAM-chem · ALL · 1970 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e25_atm_FCSD_HCO_ALL_1970",
       "keywords": [
         "1999-12-01",
@@ -9626,7 +9781,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e26_atm_FCSD_HCO_NoFIRE_1970",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1970",
+      "title": "CAM-chem · NoFire · 1970 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e26_atm_FCSD_HCO_NoFIRE_1970",
       "keywords": [
         "1999-12-01",
@@ -9648,7 +9803,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e27_atm_FCSD_HCO_ALL_1980",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1980",
+      "title": "CAM-chem · ALL · 1980 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e27_atm_FCSD_HCO_ALL_1980",
       "keywords": [
         "1999-12-01",
@@ -9670,7 +9825,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e28_atm_FCSD_HCO_NoFIRE_1980",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1980",
+      "title": "CAM-chem · NoFire · 1980 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e28_atm_FCSD_HCO_NoFIRE_1980",
       "keywords": [
         "1999-12-01",
@@ -9692,7 +9847,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e29_atm_FCSD_HCO_ALL_1990",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1990",
+      "title": "CAM-chem · ALL · 1990 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e29_atm_FCSD_HCO_ALL_1990",
       "keywords": [
         "1999-12-01",
@@ -9714,7 +9869,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e2_atm_FCSD_HCO_NoFIRE_1850",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1850",
+      "title": "CAM-chem · NoFire · 1850 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e2_atm_FCSD_HCO_NoFIRE_1850",
       "keywords": [
         "1999-12-01",
@@ -9736,7 +9891,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e30_atm_FCSD_HCO_NoFIRE_1990",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1990",
+      "title": "CAM-chem · NoFire · 1990 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e30_atm_FCSD_HCO_NoFIRE_1990",
       "keywords": [
         "1999-12-01",
@@ -9758,7 +9913,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e3_atm_FCSD_HCO_ALL_1860",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1860",
+      "title": "CAM-chem · ALL · 1860 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e3_atm_FCSD_HCO_ALL_1860",
       "keywords": [
         "1999-12-01",
@@ -9780,7 +9935,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e4_atm_FCSD_HCO_NoFIRE_1860",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1860",
+      "title": "CAM-chem · NoFire · 1860 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e4_atm_FCSD_HCO_NoFIRE_1860",
       "keywords": [
         "1999-12-01",
@@ -9802,7 +9957,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e5_atm_FCSD_HCO_ALL_1870",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1870",
+      "title": "CAM-chem · ALL · 1870 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e5_atm_FCSD_HCO_ALL_1870",
       "keywords": [
         "1999-12-01",
@@ -9824,7 +9979,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e6_atm_FCSD_HCO_NoFIRE_1870",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1870",
+      "title": "CAM-chem · NoFire · 1870 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e6_atm_FCSD_HCO_NoFIRE_1870",
       "keywords": [
         "1999-12-01",
@@ -9846,7 +10001,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e7_atm_FCSD_HCO_ALL_1880",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1880",
+      "title": "CAM-chem · ALL · 1880 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e7_atm_FCSD_HCO_ALL_1880",
       "keywords": [
         "1999-12-01",
@@ -9868,7 +10023,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e8_atm_FCSD_HCO_NoFIRE_1880",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 1880",
+      "title": "CAM-chem · NoFire · 1880 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e8_atm_FCSD_HCO_NoFIRE_1880",
       "keywords": [
         "1999-12-01",
@@ -9890,7 +10045,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/1850_1990/v20260919_e9_atm_FCSD_HCO_ALL_1890",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 1890",
+      "title": "CAM-chem · ALL · 1890 · BB4MIPS rerun",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F1850_1990%2Fv20260919_e9_atm_FCSD_HCO_ALL_1890",
       "keywords": [
         "1999-12-01",
@@ -9912,7 +10067,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e31_atm_FCSD_HCO_ALL_2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 2000",
+      "title": "CAM-chem · ALL · 2000 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e31_atm_FCSD_HCO_ALL_2000",
       "keywords": [
         "1999-12-01",
@@ -9934,7 +10089,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e32_atm_FCSD_HCO_NoFIRE_2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 2000",
+      "title": "CAM-chem · NoFire · 2000 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e32_atm_FCSD_HCO_NoFIRE_2000",
       "keywords": [
         "1999-12-01",
@@ -9956,7 +10111,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e33_atm_FCSD_HCO_ALL_2005",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 2005",
+      "title": "CAM-chem · ALL · 2005 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e33_atm_FCSD_HCO_ALL_2005",
       "keywords": [
         "2004-12-01",
@@ -9978,7 +10133,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e34_atm_FCSD_HCO_NoFIRE_2005",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 2005",
+      "title": "CAM-chem · NoFire · 2005 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e34_atm_FCSD_HCO_NoFIRE_2005",
       "keywords": [
         "2004-12-01",
@@ -10000,7 +10155,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e35_atm_FCSD_HCO_ALL_2010",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 2010",
+      "title": "CAM-chem · ALL · 2010 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e35_atm_FCSD_HCO_ALL_2010",
       "keywords": [
         "2009-12-01",
@@ -10022,7 +10177,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e36_atm_FCSD_HCO_NoFIRE_2010",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 2010",
+      "title": "CAM-chem · NoFire · 2010 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e36_atm_FCSD_HCO_NoFIRE_2010",
       "keywords": [
         "2009-12-01",
@@ -10044,7 +10199,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e37_atm_FCSD_HCO_ALL_2015",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 2015",
+      "title": "CAM-chem · ALL · 2015 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e37_atm_FCSD_HCO_ALL_2015",
       "keywords": [
         "2014-12-01",
@@ -10066,7 +10221,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e38_atm_FCSD_HCO_NoFIRE_2015",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 2015",
+      "title": "CAM-chem · NoFire · 2015 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e38_atm_FCSD_HCO_NoFIRE_2015",
       "keywords": [
         "2014-12-01",
@@ -10088,7 +10243,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e39_atm_FCSD_HCO_ALL_2020",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · 2020",
+      "title": "CAM-chem · ALL · 2020 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e39_atm_FCSD_HCO_ALL_2020",
       "keywords": [
         "2019-12-01",
@@ -10110,7 +10265,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2000_2023/v20260919_e40_atm_FCSD_HCO_NoFIRE_2020",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · 2020",
+      "title": "CAM-chem · NoFire · 2020 · GFED4",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2000_2023%2Fv20260919_e40_atm_FCSD_HCO_NoFIRE_2020",
       "keywords": [
         "2019-12-01",
@@ -10132,7 +10287,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e41_atm_FCSD_HCO_ALL_SSP126_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2030",
+      "title": "CAM-chem · ALL · 2030 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e41_atm_FCSD_HCO_ALL_SSP126_2030",
       "keywords": [
         "1999-12-01",
@@ -10154,7 +10309,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e42_atm_FCSD_HCO_NoFIRE_SSP126_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2030",
+      "title": "CAM-chem · NoFire · 2030 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e42_atm_FCSD_HCO_NoFIRE_SSP126_2030",
       "keywords": [
         "1999-12-01",
@@ -10176,7 +10331,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e43_atm_FCSD_HCO_ALL_SSP126_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2040",
+      "title": "CAM-chem · ALL · 2040 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e43_atm_FCSD_HCO_ALL_SSP126_2040",
       "keywords": [
         "1999-12-01",
@@ -10198,7 +10353,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e44_atm_FCSD_HCO_NoFIRE_SSP126_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2040",
+      "title": "CAM-chem · NoFire · 2040 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e44_atm_FCSD_HCO_NoFIRE_SSP126_2040",
       "keywords": [
         "1999-12-01",
@@ -10220,7 +10375,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e45_atm_FCSD_HCO_ALL_SSP126_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2050",
+      "title": "CAM-chem · ALL · 2050 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e45_atm_FCSD_HCO_ALL_SSP126_2050",
       "keywords": [
         "1999-12-01",
@@ -10242,7 +10397,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e46_atm_FCSD_HCO_NoFIRE_SSP126_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2050",
+      "title": "CAM-chem · NoFire · 2050 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e46_atm_FCSD_HCO_NoFIRE_SSP126_2050",
       "keywords": [
         "1999-12-01",
@@ -10264,7 +10419,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e47_atm_FCSD_HCO_ALL_SSP126_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2060",
+      "title": "CAM-chem · ALL · 2060 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e47_atm_FCSD_HCO_ALL_SSP126_2060",
       "keywords": [
         "1999-12-01",
@@ -10286,7 +10441,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e48_atm_FCSD_HCO_NoFIRE_SSP126_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2060",
+      "title": "CAM-chem · NoFire · 2060 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e48_atm_FCSD_HCO_NoFIRE_SSP126_2060",
       "keywords": [
         "1999-12-01",
@@ -10308,7 +10463,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e49_atm_FCSD_HCO_ALL_SSP126_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2070",
+      "title": "CAM-chem · ALL · 2070 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e49_atm_FCSD_HCO_ALL_SSP126_2070",
       "keywords": [
         "1999-12-01",
@@ -10330,7 +10485,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e50_atm_FCSD_HCO_NoFIRE_SSP126_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2070",
+      "title": "CAM-chem · NoFire · 2070 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e50_atm_FCSD_HCO_NoFIRE_SSP126_2070",
       "keywords": [
         "1999-12-01",
@@ -10352,7 +10507,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e51_atm_FCSD_HCO_ALL_SSP126_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2080",
+      "title": "CAM-chem · ALL · 2080 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e51_atm_FCSD_HCO_ALL_SSP126_2080",
       "keywords": [
         "1999-12-01",
@@ -10374,7 +10529,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e52_atm_FCSD_HCO_NoFIRE_SSP126_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2080",
+      "title": "CAM-chem · NoFire · 2080 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e52_atm_FCSD_HCO_NoFIRE_SSP126_2080",
       "keywords": [
         "1999-12-01",
@@ -10396,7 +10551,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e53_atm_FCSD_HCO_ALL_SSP126_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2090",
+      "title": "CAM-chem · ALL · 2090 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e53_atm_FCSD_HCO_ALL_SSP126_2090",
       "keywords": [
         "1999-12-01",
@@ -10418,7 +10573,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e54_atm_FCSD_HCO_NoFIRE_SSP126_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2090",
+      "title": "CAM-chem · NoFire · 2090 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e54_atm_FCSD_HCO_NoFIRE_SSP126_2090",
       "keywords": [
         "1999-12-01",
@@ -10440,7 +10595,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e55_atm_FCSD_HCO_ALL_SSP126_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP126 · 2100",
+      "title": "CAM-chem · ALL · 2100 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e55_atm_FCSD_HCO_ALL_SSP126_2100",
       "keywords": [
         "1999-12-01",
@@ -10462,7 +10617,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP126/v20260919_e56_atm_FCSD_HCO_NoFIRE_SSP126_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP126 · 2100",
+      "title": "CAM-chem · NoFire · 2100 · SSP126",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP126%2Fv20260919_e56_atm_FCSD_HCO_NoFIRE_SSP126_2100",
       "keywords": [
         "1999-12-01",
@@ -10484,7 +10639,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e57_atm_FCSD_HCO_ALL_SSP245_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2030",
+      "title": "CAM-chem · ALL · 2030 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e57_atm_FCSD_HCO_ALL_SSP245_2030",
       "keywords": [
         "1999-12-01",
@@ -10507,7 +10662,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e58_atm_FCSD_HCO_NoFIRE_SSP245_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2030",
+      "title": "CAM-chem · NoFire · 2030 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e58_atm_FCSD_HCO_NoFIRE_SSP245_2030",
       "keywords": [
         "1999-12-01",
@@ -10530,7 +10685,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e59_atm_FCSD_HCO_ALL_SSP245_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2040",
+      "title": "CAM-chem · ALL · 2040 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e59_atm_FCSD_HCO_ALL_SSP245_2040",
       "keywords": [
         "1999-12-01",
@@ -10552,7 +10707,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e60_atm_FCSD_HCO_NoFIRE_SSP245_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2040",
+      "title": "CAM-chem · NoFire · 2040 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e60_atm_FCSD_HCO_NoFIRE_SSP245_2040",
       "keywords": [
         "1999-12-01",
@@ -10574,7 +10729,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e61_atm_FCSD_HCO_ALL_SSP245_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2050",
+      "title": "CAM-chem · ALL · 2050 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e61_atm_FCSD_HCO_ALL_SSP245_2050",
       "keywords": [
         "1999-12-01",
@@ -10597,7 +10752,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e62_atm_FCSD_HCO_NoFIRE_SSP245_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2050",
+      "title": "CAM-chem · NoFire · 2050 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e62_atm_FCSD_HCO_NoFIRE_SSP245_2050",
       "keywords": [
         "1999-12-01",
@@ -10620,7 +10775,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e63_atm_FCSD_HCO_ALL_SSP245_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2060",
+      "title": "CAM-chem · ALL · 2060 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e63_atm_FCSD_HCO_ALL_SSP245_2060",
       "keywords": [
         "1999-12-01",
@@ -10642,7 +10797,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e64_atm_FCSD_HCO_NoFIRE_SSP245_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2060",
+      "title": "CAM-chem · NoFire · 2060 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e64_atm_FCSD_HCO_NoFIRE_SSP245_2060",
       "keywords": [
         "1999-12-01",
@@ -10664,7 +10819,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e65_atm_FCSD_HCO_ALL_SSP245_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2070",
+      "title": "CAM-chem · ALL · 2070 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e65_atm_FCSD_HCO_ALL_SSP245_2070",
       "keywords": [
         "1999-12-01",
@@ -10686,7 +10841,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e66_atm_FCSD_HCO_NoFIRE_SSP245_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2070",
+      "title": "CAM-chem · NoFire · 2070 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e66_atm_FCSD_HCO_NoFIRE_SSP245_2070",
       "keywords": [
         "1999-12-01",
@@ -10708,7 +10863,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e67_atm_FCSD_HCO_ALL_SSP245_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2080",
+      "title": "CAM-chem · ALL · 2080 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e67_atm_FCSD_HCO_ALL_SSP245_2080",
       "keywords": [
         "1999-12-01",
@@ -10730,7 +10885,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e68_atm_FCSD_HCO_NoFIRE_SSP245_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2080",
+      "title": "CAM-chem · NoFire · 2080 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e68_atm_FCSD_HCO_NoFIRE_SSP245_2080",
       "keywords": [
         "1999-12-01",
@@ -10752,7 +10907,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e69_atm_FCSD_HCO_ALL_SSP245_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2090",
+      "title": "CAM-chem · ALL · 2090 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e69_atm_FCSD_HCO_ALL_SSP245_2090",
       "keywords": [
         "1999-12-01",
@@ -10774,7 +10929,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e70_atm_FCSD_HCO_NoFIRE_SSP245_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2090",
+      "title": "CAM-chem · NoFire · 2090 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e70_atm_FCSD_HCO_NoFIRE_SSP245_2090",
       "keywords": [
         "1999-12-01",
@@ -10796,7 +10951,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e71_atm_FCSD_HCO_ALL_SSP245_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP245 · 2100",
+      "title": "CAM-chem · ALL · 2100 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e71_atm_FCSD_HCO_ALL_SSP245_2100",
       "keywords": [
         "1999-12-01",
@@ -10819,7 +10974,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP245/v20260919_e72_atm_FCSD_HCO_NoFIRE_SSP245_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP245 · 2100",
+      "title": "CAM-chem · NoFire · 2100 · SSP245",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP245%2Fv20260919_e72_atm_FCSD_HCO_NoFIRE_SSP245_2100",
       "keywords": [
         "1999-12-01",
@@ -10842,7 +10997,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e73_atm_FCSD_HCO_ALL_SSP370_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2030",
+      "title": "CAM-chem · ALL · 2030 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e73_atm_FCSD_HCO_ALL_SSP370_2030",
       "keywords": [
         "1999-12-01",
@@ -10865,7 +11020,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e74_atm_FCSD_HCO_NoFIRE_SSP370_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2030",
+      "title": "CAM-chem · NoFire · 2030 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e74_atm_FCSD_HCO_NoFIRE_SSP370_2030",
       "keywords": [
         "1999-12-01",
@@ -10888,7 +11043,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e75_atm_FCSD_HCO_ALL_SSP370_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2040",
+      "title": "CAM-chem · ALL · 2040 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e75_atm_FCSD_HCO_ALL_SSP370_2040",
       "keywords": [
         "1999-12-01",
@@ -10910,7 +11065,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e76_atm_FCSD_HCO_NoFIRE_SSP370_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2040",
+      "title": "CAM-chem · NoFire · 2040 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e76_atm_FCSD_HCO_NoFIRE_SSP370_2040",
       "keywords": [
         "1999-12-01",
@@ -10932,7 +11087,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e77_atm_FCSD_HCO_ALL_SSP370_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2050",
+      "title": "CAM-chem · ALL · 2050 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e77_atm_FCSD_HCO_ALL_SSP370_2050",
       "keywords": [
         "1999-12-01",
@@ -10955,7 +11110,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e78_atm_FCSD_HCO_NoFIRE_SSP370_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2050",
+      "title": "CAM-chem · NoFire · 2050 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e78_atm_FCSD_HCO_NoFIRE_SSP370_2050",
       "keywords": [
         "1999-12-01",
@@ -10978,7 +11133,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e79_atm_FCSD_HCO_ALL_SSP370_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2060",
+      "title": "CAM-chem · ALL · 2060 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e79_atm_FCSD_HCO_ALL_SSP370_2060",
       "keywords": [
         "1999-12-01",
@@ -11000,7 +11155,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e80_atm_FCSD_HCO_NoFIRE_SSP370_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2060",
+      "title": "CAM-chem · NoFire · 2060 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e80_atm_FCSD_HCO_NoFIRE_SSP370_2060",
       "keywords": [
         "1999-12-01",
@@ -11022,7 +11177,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e81_atm_FCSD_HCO_ALL_SSP370_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2070",
+      "title": "CAM-chem · ALL · 2070 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e81_atm_FCSD_HCO_ALL_SSP370_2070",
       "keywords": [
         "1999-12-01",
@@ -11044,7 +11199,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e82_atm_FCSD_HCO_NoFIRE_SSP370_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2070",
+      "title": "CAM-chem · NoFire · 2070 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e82_atm_FCSD_HCO_NoFIRE_SSP370_2070",
       "keywords": [
         "1999-12-01",
@@ -11066,7 +11221,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e83_atm_FCSD_HCO_ALL_SSP370_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2080",
+      "title": "CAM-chem · ALL · 2080 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e83_atm_FCSD_HCO_ALL_SSP370_2080",
       "keywords": [
         "1999-12-01",
@@ -11088,7 +11243,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e84_atm_FCSD_HCO_NoFIRE_SSP370_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2080",
+      "title": "CAM-chem · NoFire · 2080 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e84_atm_FCSD_HCO_NoFIRE_SSP370_2080",
       "keywords": [
         "1999-12-01",
@@ -11110,7 +11265,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e85_atm_FCSD_HCO_ALL_SSP370_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2090",
+      "title": "CAM-chem · ALL · 2090 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e85_atm_FCSD_HCO_ALL_SSP370_2090",
       "keywords": [
         "1999-12-01",
@@ -11132,7 +11287,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e86_atm_FCSD_HCO_NoFIRE_SSP370_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2090",
+      "title": "CAM-chem · NoFire · 2090 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e86_atm_FCSD_HCO_NoFIRE_SSP370_2090",
       "keywords": [
         "1999-12-01",
@@ -11154,7 +11309,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e87_atm_FCSD_HCO_ALL_SSP370_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP370 · 2100",
+      "title": "CAM-chem · ALL · 2100 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e87_atm_FCSD_HCO_ALL_SSP370_2100",
       "keywords": [
         "1999-12-01",
@@ -11177,7 +11332,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP370/v20260919_e88_atm_FCSD_HCO_NoFIRE_SSP370_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP370 · 2100",
+      "title": "CAM-chem · NoFire · 2100 · SSP370",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP370%2Fv20260919_e88_atm_FCSD_HCO_NoFIRE_SSP370_2100",
       "keywords": [
         "1999-12-01",
@@ -11200,7 +11355,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e100_atm_FCSD_HCO_NoFIRE_SSP585_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2080",
+      "title": "CAM-chem · NoFire · 2080 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e100_atm_FCSD_HCO_NoFIRE_SSP585_2080",
       "keywords": [
         "1999-12-01",
@@ -11222,7 +11377,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e101_atm_FCSD_HCO_ALL_SSP585_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2090",
+      "title": "CAM-chem · ALL · 2090 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e101_atm_FCSD_HCO_ALL_SSP585_2090",
       "keywords": [
         "1999-12-01",
@@ -11244,7 +11399,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e102_atm_FCSD_HCO_NoFIRE_SSP585_2090",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2090",
+      "title": "CAM-chem · NoFire · 2090 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e102_atm_FCSD_HCO_NoFIRE_SSP585_2090",
       "keywords": [
         "1999-12-01",
@@ -11266,7 +11421,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e103_atm_FCSD_HCO_ALL_SSP585_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2100",
+      "title": "CAM-chem · ALL · 2100 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e103_atm_FCSD_HCO_ALL_SSP585_2100",
       "keywords": [
         "1999-12-01",
@@ -11288,7 +11443,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e104_atm_FCSD_HCO_NoFIRE_SSP585_2100",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2100",
+      "title": "CAM-chem · NoFire · 2100 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e104_atm_FCSD_HCO_NoFIRE_SSP585_2100",
       "keywords": [
         "1999-12-01",
@@ -11310,7 +11465,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e89_atm_FCSD_HCO_ALL_SSP585_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2030",
+      "title": "CAM-chem · ALL · 2030 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e89_atm_FCSD_HCO_ALL_SSP585_2030",
       "keywords": [
         "1999-12-01",
@@ -11332,7 +11487,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e90_atm_FCSD_HCO_NoFIRE_SSP585_2030",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2030",
+      "title": "CAM-chem · NoFire · 2030 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e90_atm_FCSD_HCO_NoFIRE_SSP585_2030",
       "keywords": [
         "1999-12-01",
@@ -11354,7 +11509,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e91_atm_FCSD_HCO_ALL_SSP585_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2040",
+      "title": "CAM-chem · ALL · 2040 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e91_atm_FCSD_HCO_ALL_SSP585_2040",
       "keywords": [
         "1999-12-01",
@@ -11376,7 +11531,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e92_atm_FCSD_HCO_NoFIRE_SSP585_2040",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2040",
+      "title": "CAM-chem · NoFire · 2040 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e92_atm_FCSD_HCO_NoFIRE_SSP585_2040",
       "keywords": [
         "1999-12-01",
@@ -11398,7 +11553,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e93_atm_FCSD_HCO_ALL_SSP585_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2050",
+      "title": "CAM-chem · ALL · 2050 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e93_atm_FCSD_HCO_ALL_SSP585_2050",
       "keywords": [
         "1999-12-01",
@@ -11420,7 +11575,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e94_atm_FCSD_HCO_NoFIRE_SSP585_2050",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2050",
+      "title": "CAM-chem · NoFire · 2050 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e94_atm_FCSD_HCO_NoFIRE_SSP585_2050",
       "keywords": [
         "1999-12-01",
@@ -11442,7 +11597,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e95_atm_FCSD_HCO_ALL_SSP585_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2060",
+      "title": "CAM-chem · ALL · 2060 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e95_atm_FCSD_HCO_ALL_SSP585_2060",
       "keywords": [
         "1999-12-01",
@@ -11464,7 +11619,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e96_atm_FCSD_HCO_NoFIRE_SSP585_2060",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2060",
+      "title": "CAM-chem · NoFire · 2060 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e96_atm_FCSD_HCO_NoFIRE_SSP585_2060",
       "keywords": [
         "1999-12-01",
@@ -11486,7 +11641,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e97_atm_FCSD_HCO_ALL_SSP585_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2070",
+      "title": "CAM-chem · ALL · 2070 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e97_atm_FCSD_HCO_ALL_SSP585_2070",
       "keywords": [
         "1999-12-01",
@@ -11508,7 +11663,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e98_atm_FCSD_HCO_NoFIRE_SSP585_2070",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · NoFIRE · SSP585 · 2070",
+      "title": "CAM-chem · NoFire · 2070 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e98_atm_FCSD_HCO_NoFIRE_SSP585_2070",
       "keywords": [
         "1999-12-01",
@@ -11530,7 +11685,7 @@
       "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20261119/GFED4_month/atm/2030_2100_SSP585/v20260919_e99_atm_FCSD_HCO_ALL_SSP585_2080",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "GFED4 · ALL · SSP585 · 2080",
+      "title": "CAM-chem · ALL · 2080 · SSP585",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20261119%2FGFED4_month%2Fatm%2F2030_2100_SSP585%2Fv20260919_e99_atm_FCSD_HCO_ALL_SSP585_2080",
       "keywords": [
         "1999-12-01",
@@ -14104,7 +14259,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e13_v20260919_e1_elm_all_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E13 · I20TRCRUELMBGC",
+      "title": "ELM · ALL · 1850–1900 · v20260919",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe13_v20260919_e1_elm_all_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "keywords": [
         "1850-01-01",
@@ -14126,7 +14281,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e14_v20260919_e2_elm_1850fire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E14 · I20TRCRUELMBGC",
+      "title": "ELM · 1850Fire · 1850–1900 · v20260919",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe14_v20260919_e2_elm_1850fire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "keywords": [
         "1850-01-01",
@@ -14148,7 +14303,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e15_v20260919_e3_elm_nofire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E15 · I20TRCRUELMBGC",
+      "title": "ELM · NoFire · 1850–1900 · v20260919",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe15_v20260919_e3_elm_nofire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "keywords": [
         "1850-01-01",
@@ -14170,7 +14325,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e16_v20260919_e1_elm_all_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E16 · I20TRCRUELMBGC",
+      "title": "ELM · ALL · 1901–2023 · v20260919",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe16_v20260919_e1_elm_all_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "keywords": [
         "1901-01-01",
@@ -14192,7 +14347,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e17_v20260919_e2_elm_1850fire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E17 · I20TRCRUELMBGC",
+      "title": "ELM · 1850Fire · 1901–2023 · v20260919",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe17_v20260919_e2_elm_1850fire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "keywords": [
         "1901-01-01",
@@ -14214,7 +14369,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e18_v20260919_e3_elm_nofire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E18 · I20TRCRUELMBGC",
+      "title": "ELM · NoFire · 1901–2023 · v20260919",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe18_v20260919_e3_elm_nofire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "keywords": [
         "1901-01-01",
@@ -14236,7 +14391,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e19_v20261030_e1_elm_all_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E19 · I20TRCRUELMBGC",
+      "title": "ELM · ALL · 1850–1900 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe19_v20261030_e1_elm_all_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "keywords": [
         "1850-01-01",
@@ -14258,7 +14413,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e20_v20261030_e2_elm_1850fire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E20 · I20TRCRUELMBGC",
+      "title": "ELM · 1850Fire · 1850–1900 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe20_v20261030_e2_elm_1850fire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "keywords": [
         "1850-01-01",
@@ -14280,7 +14435,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e21_v20261030_e3_elm_nofire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E21 · I20TRCRUELMBGC",
+      "title": "ELM · NoFire · 1850–1900 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe21_v20261030_e3_elm_nofire_1850_1900_I20TRCRUELMBGC_f19_f19_1850-1900",
       "keywords": [
         "1850-01-01",
@@ -14302,7 +14457,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e22_v20261030_e1_elm_all_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E22 · I20TRCRUELMBGC",
+      "title": "ELM · ALL · 1901–2023 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe22_v20261030_e1_elm_all_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "keywords": [
         "1901-01-01",
@@ -14324,7 +14479,7 @@
       "id": "emh:simulation:@fireearth_chapter4/e3sm/E3SM_v3_0_2/e23_v20261030_e2_elm_1850fire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E23 · I20TRCRUELMBGC",
+      "title": "ELM · 1850Fire · 1901–2023 · v20261030",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fe3sm%2FE3SM_v3_0_2%2Fe23_v20261030_e2_elm_1850fire_1901_2023_I20TRCRUELMBGC_f19_f19_1901-2023",
       "keywords": [
         "1901-01-01",
@@ -15555,7 +15710,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e08_test_ALL_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E08 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1850 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe08_test_ALL_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15621,7 +15776,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e11_test_ALL_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E11 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1860 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe11_test_ALL_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15643,7 +15798,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e12_test_ALL_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E12 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1870 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe12_test_ALL_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15665,7 +15820,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e13_test_ALL_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E13 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1880 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe13_test_ALL_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15687,7 +15842,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e14_test_ALL_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E14 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1890 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe14_test_ALL_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15731,7 +15886,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e16_test_ALL_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E16 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1900 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe16_test_ALL_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15753,7 +15908,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e17_test_ALL_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E17 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1910 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe17_test_ALL_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15775,7 +15930,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e18_test_ALL_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E18 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1920 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe18_test_ALL_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15819,7 +15974,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e20_test_ALL_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E20 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1950 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe20_test_ALL_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15841,7 +15996,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e21_test_ALL_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E21 · FCSD_HCO",
+      "title": "CAM-chem · ALL · 1990 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe21_test_ALL_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15885,7 +16040,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e23_test_NoFIRE_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E23 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1850 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe23_test_NoFIRE_1850_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15929,7 +16084,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e25_test_NoFIRE_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E25 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1860 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe25_test_NoFIRE_1860_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15951,7 +16106,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e26_test_NoFIRE_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E26 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1870 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe26_test_NoFIRE_1870_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15973,7 +16128,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e27_test_NoFIRE_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E27 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1880 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe27_test_NoFIRE_1880_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -15995,7 +16150,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e28_test_NoFIRE_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E28 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1890 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe28_test_NoFIRE_1890_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -16039,7 +16194,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e30_test_NoFIRE_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E30 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1900 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe30_test_NoFIRE_1900_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -16061,7 +16216,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e31_test_NoFIRE_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E31 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1910 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe31_test_NoFIRE_1910_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -16083,7 +16238,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e32_test_NoFIRE_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E32 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1920 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe32_test_NoFIRE_1920_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -16127,7 +16282,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e34_test_NoFIRE_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E34 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1950 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe34_test_NoFIRE_1950_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -16149,7 +16304,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e35_test_NoFIRE_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E35 · FCSD_HCO",
+      "title": "CAM-chem · NoFire · 1990 · BB4MIPS archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe35_test_NoFIRE_1990_20260704_FCSD_HCO_f19_f19_mg17_2000-2000",
       "keywords": [
         "2000-01-01",
@@ -16171,7 +16326,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · ALL · 1850–2023",
+      "title": "CLM5 · ALL · 1850–2023 · 20260724 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "keywords": [
         "1850-01-01",
@@ -16194,7 +16349,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850Fire · 1850–2023",
+      "title": "CLM5 · 1850Fire · 1850–2023 · 20260724 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "keywords": [
         "1850-01-01",
@@ -16217,7 +16372,7 @@
       "id": "emh:simulation:@fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · NoFire · 1850–2023",
+      "title": "CLM5 · NoFire · 1850–2023 · 20260724 archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_test%2Fcesm%2Fcesm2_3_alpha17e%2Fe38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
       "keywords": [
         "1850-01-01",
@@ -21952,7 +22107,7 @@
       "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Fire_Ndep · CLM5 · Fixed 1850 Ndep · 2000–2023",
+      "title": "CLM5 · Fixed 1850 Ndep · 2000–2023 · Fire_Ndep archive",
       "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_lnd_all_1850ndep",
       "keywords": [
         "2000-01-01",
@@ -24635,6 +24790,146 @@
         "模式年 39300"
       ],
       "description": "按 CMIP6 预工业条件续跑 10000 模拟年，固定强迫参考年为 1849，诊断沉积物风化。 归档末态供随后浓度驱动实验和预工业漂移积分使用。"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/cesm/cesm2_1_5/one_day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CESM2 · F2000climo 一天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fcesm%2Fcesm2_1_5%2Fone_day",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-02",
+        "@migration_smoke/cesm/cesm2_1_5/one_day",
+        "CIME",
+        "F2000climo",
+        "cesm",
+        "cesm2_1_5",
+        "f19_f19_mg17",
+        "migration_cesm_one_day",
+        "migration_smoke",
+        "超算迁移基础短测"
+      ],
+      "description": "CIME"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/daoshu/v0.1.0/box_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "DAOSHU · 固定 CO₂ 一年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fdaoshu%2Fv0.1.0%2Fbox_1y",
+      "keywords": [
+        "0",
+        "1",
+        "@migration_smoke/daoshu/v0.1.0/box_1y",
+        "C++",
+        "daoshu",
+        "migration_daoshu_box",
+        "migration_smoke",
+        "v0.1.0",
+        "超算迁移基础短测"
+      ],
+      "description": "C++"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/e3sm/E3SM_v3_0_2/one_day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · F2010 一天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fone_day",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-02",
+        "@migration_smoke/e3sm/E3SM_v3_0_2/one_day",
+        "CIME",
+        "E3SM_v3_0_2",
+        "F2010",
+        "e3sm",
+        "migration_e3sm_one_day",
+        "migration_smoke",
+        "ne4pg2_oQU480",
+        "超算迁移基础短测"
+      ],
+      "description": "CIME"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/fair/fair_v2.2.5/box_20y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "FaIR · 1% CO₂ 短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Ffair%2Ffair_v2.2.5%2Fbox_20y",
+      "keywords": [
+        "0",
+        "20",
+        "@migration_smoke/fair/fair_v2.2.5/box_20y",
+        "Python",
+        "fair",
+        "fair_v2.2.5",
+        "migration_fair_box",
+        "migration_smoke",
+        "超算迁移基础短测"
+      ],
+      "description": "Python"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/noresm/noresm2.1.3/one_day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "NorESM · NF2000climo 一天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fnoresm%2Fnoresm2.1.3%2Fone_day",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-02",
+        "@migration_smoke/noresm/noresm2.1.3/one_day",
+        "CIME",
+        "NF2000climo",
+        "f19_tn14",
+        "migration_noresm_one_day",
+        "migration_smoke",
+        "noresm",
+        "noresm2.1.3",
+        "超算迁移基础短测"
+      ],
+      "description": "CIME"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/oscar/oscar_v3.1/box_5y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "OSCAR · 排放阶跃短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Foscar%2Foscar_v3.1%2Fbox_5y",
+      "keywords": [
+        "1750",
+        "1755",
+        "@migration_smoke/oscar/oscar_v3.1/box_5y",
+        "Python",
+        "migration_oscar_box",
+        "migration_smoke",
+        "oscar",
+        "oscar_v3.1",
+        "超算迁移基础短测"
+      ],
+      "description": "Python"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/wrfcamx/CAMx_v6.20/chemistry_6h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF–CAMx · 六小时化学积分方案",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fwrfcamx%2FCAMx_v6.20%2Fchemistry_6h",
+      "keywords": [
+        "2024-01-01T00:00:00",
+        "2024-01-01T06:00:00",
+        "@migration_smoke/wrfcamx/CAMx_v6.20/chemistry_6h",
+        "CAMx_v6.20",
+        "Regional",
+        "migration_camx_chemistry",
+        "migration_smoke",
+        "planned",
+        "wrfcamx",
+        "超算迁移基础短测"
+      ],
+      "description": "使用 WRF 六小时气象输出经 WRF2CAMx 转换，核对 CAMx 到达终点以及浓度、重启产物。"
     },
     {
       "id": "emh:simulation:@nawaz_2026_air_pollution_inequality/gcadj/gcadj_hemco_tang_2023/japan_pm25_7d_20100101",
@@ -32752,6 +33047,28 @@
       "description": "CMIP6 三种耦合历史单强迫的 ne4 方法试验，以已有 historical 作全强迫比较。"
     },
     {
+      "id": "emh:task:cmip6_deck_coupled_ne4",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_deck_coupled_ne4",
+      "keywords": [
+        "cmip6_deck_coupled_ne4"
+      ],
+      "description": "三组十年先导共享短测的 0002-01-01 重启，检查控制漂移、CO₂ 强迫和归档。"
+    },
+    {
+      "id": "emh:task:cmip6_deck_coupled_ne4_protocol",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_deck_coupled_ne4_protocol",
+      "keywords": [
+        "cmip6_deck_coupled_ne4_protocol"
+      ],
+      "description": "同网格自旋后的 500 年 piControl 与两个 150 年 CO₂ 分支。完整协议配置待自旋和重启验收。"
+    },
+    {
       "id": "emh:task:cmip6_deck_ne4",
       "hub": "EMH",
       "type": "Task",
@@ -33365,6 +33682,17 @@
       "description": "Mengis 等（2020）评估全球气候与碳循环的六组 GEOMAR 归档实验。"
     },
     {
+      "id": "emh:task:migration_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "超算迁移基础短测",
+      "url": "../EarthModelHub/docs/simulations/?task=migration_smoke",
+      "keywords": [
+        "migration_smoke"
+      ],
+      "description": "在目标超算重新部署源码与环境后，运行短积分并核对终点产物。"
+    },
+    {
       "id": "emh:task:nawaz_2026_air_pollution_inequality",
       "hub": "EMH",
       "type": "Task",
@@ -33816,6 +34144,29 @@
         "v10"
       ],
       "description": "ERA5-Land monthly land-surface fields; ~0.1 deg native, regridded to ml grid"
+    },
+    {
+      "id": "mlhub:dataset:era5_ocean_t62",
+      "hub": "MLHub",
+      "type": "Dataset",
+      "title": "ERA5 ocean forcing on T62",
+      "url": "../MachineLearningHub/docs/gallery/?dataset=era5_ocean_t62",
+      "keywords": [
+        "1940–2025 requested; see Inference Data for staged coverage",
+        "3-hourly",
+        "Climate",
+        "T62 Gaussian",
+        "feature",
+        "lwdn",
+        "prec",
+        "q_10",
+        "slp",
+        "swdn",
+        "t_10",
+        "u_10",
+        "v_10"
+      ],
+      "description": "Three-hourly surface atmospheric forcing for ocean inference, on the E3SM T62 Gaussian forcing grid."
     },
     {
       "id": "mlhub:dataset:firefuel",
@@ -38454,6 +38805,21 @@
       "content_hash": "374ddfb0f203407adec24835181a27f6eac1988802503434c596007908da9efa"
     },
     {
+      "id": "obshub:analysis:nasa_gistemp_v4",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NASA GISTEMP v4 global surface temperature",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=nasa_gistemp_v4",
+      "keywords": [
+        "1880-01 – 2026-10",
+        "Annual global surface temperature anomaly",
+        "Monthly global surface temperature anomaly",
+        "nasa_gistemp_v4"
+      ],
+      "description": "GISTEMP Team, NASA Goddard Institute for Space Studies. GISS Surface Temperature Analysis v4, global Land–Ocean Temperature Index. The global index combines land surface air and sea surface water temperature. Recent values can be revised.",
+      "content_hash": "2d782a02acbf2b75e68b936db82109566dc97551a5b1cb9bbbc9299f38b38a0d"
+    },
+    {
       "id": "obshub:analysis:ndep",
       "hub": "ObsHub",
       "type": "Analysis",
@@ -38519,6 +38885,20 @@
       "content_hash": "8f8857cce4ba89fac244e0095d74b2c07817b45e803c6ba2844316345f1e1af3"
     },
     {
+      "id": "obshub:analysis:noaa_gml_global_sf6",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NOAA GML global atmospheric SF₆",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=noaa_gml_global_sf6",
+      "keywords": [
+        "2001-01 – 2026-08",
+        "Global marine surface SF₆",
+        "noaa_gml_global_sf6"
+      ],
+      "description": "Lan, X., Thoning, K. W. and Dlugokencky, E. J. NOAA GML global trace-gas trends. DOI 10.15138/P8XG-AA10. NOAA derives the global marine surface mean from a cooperative air-sampling network. Recent months are preliminary and may be revised.",
+      "content_hash": "b2b08a055984733bc5c7856a7a56316afc9aa3b0cc2e270ea0771c211cbb896c"
+    },
+    {
       "id": "obshub:analysis:noaa_gml_surface_flask",
       "hub": "ObsHub",
       "type": "Analysis",
@@ -38533,6 +38913,23 @@
       ],
       "description": "NOAA GML Global Greenhouse Gas Reference Network, Carbon Cycle Cooperative Global Air Sampling Network.",
       "content_hash": "f70d45700431042fbf589ef3f27a8d03a67995037247e2bb650eadcdb987413e"
+    },
+    {
+      "id": "obshub:analysis:nsidc_sea_ice_index_v4",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NSIDC Sea Ice Index v4",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=nsidc_sea_ice_index_v4",
+      "keywords": [
+        "1978-11 – 2026-11",
+        "Antarctic monthly sea ice extent",
+        "Antarctic sea ice extent in February",
+        "Arctic monthly sea ice extent",
+        "Arctic sea ice extent in September",
+        "nsidc_sea_ice_index_v4"
+      ],
+      "description": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). NSIDC. DOI 10.7265/a98x-0f50. Subset: Northern and Southern Hemisphere monthly extent. Extent uses the 15% sea-ice concentration threshold. From January 2025 the source product uses AMSR2.",
+      "content_hash": "d6457b9bc1f91a831c4fecee7de60baf32b00fc3c90887359c7203f653eddbff"
     },
     {
       "id": "obshub:analysis:omi_total_column_o3",
@@ -39229,6 +39626,20 @@
       "description": "Level 2 carbon monoxide HDF-EOS5 files for 2000–2024."
     },
     {
+      "id": "obshub:dataset:nasa_gistemp_v4",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NASA GISTEMP v4 global surface temperature anomalies",
+      "url": "../ObservationHub/docs/observations/?dataset=nasa_gistemp_v4",
+      "keywords": [
+        "1880-01 – 2026-10",
+        "Climate and greenhouse gases",
+        "NASA Goddard Institute for Space Studies",
+        "Observation-derived products"
+      ],
+      "description": "Published monthly and complete-calendar-year means of the global Land–Ocean Temperature Index, relative to the 1951–1980 climatology."
+    },
+    {
       "id": "obshub:dataset:ndep",
       "hub": "ObsHub",
       "type": "Dataset",
@@ -39267,6 +39678,20 @@
         "Observation-derived products"
       ],
       "description": "The companion table to NOAA's Annual Greenhouse Gas Index used in the FaIR study reproduction. Includes 46 annual values from 1979–2024 and fields for 22 gases."
+    },
+    {
+      "id": "obshub:dataset:noaa_gml_global_sf6",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA GML global monthly atmospheric SF₆",
+      "url": "../ObservationHub/docs/observations/?dataset=noaa_gml_global_sf6",
+      "keywords": [
+        "2001-01 – 2026-08",
+        "Climate and greenhouse gases",
+        "NOAA Global Monitoring Laboratory",
+        "Observation-derived products"
+      ],
+      "description": "Monthly sulfur hexafluoride dry-air mole fractions from the global marine surface network, with the published uncertainty where available. The chart begins in 2001."
     },
     {
       "id": "obshub:dataset:noaa_gml_surface_flask",
@@ -39309,6 +39734,20 @@
         "Station observations"
       ],
       "description": "Browse atmospheric composition measurements from the NOAA GML trace-gas archive and the SUNVEx/RECAP-CA fixed ground sites. Filter by station or variable, view a sample of recorded values, and download the full record from NOAA."
+    },
+    {
+      "id": "obshub:dataset:nsidc_sea_ice_index_v4",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NSIDC Sea Ice Index v4 monthly extent",
+      "url": "../ObservationHub/docs/observations/?dataset=nsidc_sea_ice_index_v4",
+      "keywords": [
+        "1978-11 – 2026-11",
+        "Cryosphere",
+        "National Snow and Ice Data Center",
+        "Observation-derived products"
+      ],
+      "description": "Monthly Arctic and Antarctic sea ice extent from passive microwave observations. Includes same-month comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50."
     },
     {
       "id": "obshub:dataset:oco2_xco2_l2_lite",
@@ -40020,234 +40459,324 @@
   ],
   "recent": [
     {
-      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1m",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 个月",
-      "description": "从冷启动通过 SSH 直接积分 1 个月，检查月平均输出及终点重启归档。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1m",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "obshub:analysis:nasa_gistemp_v4",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NASA GISTEMP v4 global surface temperature",
+      "description": "GISTEMP Team, NASA Goddard Institute for Space Studies. GISS Surface Temperature Analysis v4, global Land–Ocean Temperature Index. The global index combines land surface air and sea surface water temperature. Recent values can be revised.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=nasa_gistemp_v4",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@e3sm_coupled_smoke/e3sm/E3SM_v3_0_2/wcycl1850ns_ne4_1y",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · WCYCL1850NS · ne4 全耦合 1 年",
-      "description": "从冷启动通过 SSH 直接积分 1 年，检查十二个月的平均输出及终点重启归档。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_coupled_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fwcycl1850ns_ne4_1y",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "obshub:analysis:noaa_gml_global_sf6",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NOAA GML global atmospheric SF₆",
+      "description": "Lan, X., Thoning, K. W. and Dlugokencky, E. J. NOAA GML global trace-gas trends. DOI 10.15138/P8XG-AA10. NOAA derives the global marine surface mean from a cooperative air-sampling network. Recent months are preliminary and may be revised.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=noaa_gml_global_sf6",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1930_20260704",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1930",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1930_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "obshub:analysis:nsidc_sea_ice_index_v4",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NSIDC Sea Ice Index v4",
+      "description": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). NSIDC. DOI 10.7265/a98x-0f50. Subset: Northern and Southern Hemisphere monthly extent. Extent uses the 15% sea-ice concentration threshold. From January 2025 the source product uses AMSR2.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=nsidc_sea_ice_index_v4",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1940_20260704",
+      "id": "emh:task:cmip6_deck_coupled_ne4",
       "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1940",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1940_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "type": "Task",
+      "title": "CMIP6 DECK · E3SM 全耦合 ne4 · 10 年先导",
+      "description": "三组十年先导共享短测的 0002-01-01 重启，检查控制漂移、CO₂ 强迫和归档。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_deck_coupled_ne4",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1960_20260704",
+      "id": "emh:task:cmip6_deck_coupled_ne4_protocol",
       "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1960",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1960_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "type": "Task",
+      "title": "CMIP6 DECK · E3SM 全耦合 ne4 · 完整协议",
+      "description": "同网格自旋后的 500 年 piControl 与两个 150 年 CO₂ 分支。完整协议配置待自旋和重启验收。",
+      "url": "../EarthModelHub/docs/simulations/?task=cmip6_deck_coupled_ne4_protocol",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1970_20260704",
+      "id": "emh:task:migration_smoke",
       "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1970",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1970_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "type": "Task",
+      "title": "超算迁移基础短测",
+      "description": "在目标超算重新部署源码与环境后，运行短积分并核对终点产物。",
+      "url": "../EarthModelHub/docs/simulations/?task=migration_smoke",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_ALL_1980_20260704",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · ALL · 1980",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_ALL_1980_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "mlhub:dataset:era5_ocean_t62",
+      "hub": "MLHub",
+      "type": "Dataset",
+      "title": "ERA5 ocean forcing on T62",
+      "description": "Three-hourly surface atmospheric forcing for ocean inference, on the E3SM T62 Gaussian forcing grid.",
+      "url": "../MachineLearningHub/docs/gallery/?dataset=era5_ocean_t62",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1930_20260704",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1930",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1930_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "obshub:dataset:nasa_gistemp_v4",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NASA GISTEMP v4 global surface temperature anomalies",
+      "description": "Published monthly and complete-calendar-year means of the global Land–Ocean Temperature Index, relative to the 1951–1980 climatology.",
+      "url": "../ObservationHub/docs/observations/?dataset=nasa_gistemp_v4",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1940_20260704",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1940",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1940_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "obshub:dataset:noaa_gml_global_sf6",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA GML global monthly atmospheric SF₆",
+      "description": "Monthly sulfur hexafluoride dry-air mole fractions from the global marine surface network, with the published uncertainty where available. The chart begins in 2001.",
+      "url": "../ObservationHub/docs/observations/?dataset=noaa_gml_global_sf6",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1960_20260704",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1960",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1960_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "id": "obshub:dataset:nsidc_sea_ice_index_v4",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NSIDC Sea Ice Index v4 monthly extent",
+      "description": "Monthly Arctic and Antarctic sea ice extent from passive microwave observations. Includes same-month comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50.",
+      "url": "../ObservationHub/docs/observations/?dataset=nsidc_sea_ice_index_v4",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1970_20260704",
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/1pctCO2",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1970",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1970_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CMIP6 DECK · 1pctCO2 · E3SM 全耦合 ne4 · 10 年先导",
+      "description": "从 284.317 ppm 起将规定 CO₂ 每年增加 1%，其余条件与同网格控制一致。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/archived/BB4MIPS_anchors/test_FCSD_HCO_NoFIRE_1980_20260704",
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "BB4MIPS anchor · NoFIRE · 1980",
-      "description": "Original 2026-07-04 FireEarth historical anchor. The meteorological integration covers 2000. The title gives the fixed emissions year.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Farchived%2FBB4MIPS_anchors%2Ftest_FCSD_HCO_NoFIRE_1980_20260704",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CMIP6 DECK · abrupt-4xCO2 · E3SM 全耦合 ne4 · 10 年先导",
+      "description": "分支起点将 CO₂ 提至 1137.268 ppm 并保持，其余条件与同网格控制一致。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4%2Fe3sm%2FE3SM_v3_0_2%2Fabrupt-4xCO2",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e1_lnd_all_1850_1900",
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4/e3sm/E3SM_v3_0_2/piControl",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · ALL · 1850–1900",
-      "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe1_lnd_all_1850_1900",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CMIP6 DECK · piControl · E3SM 全耦合 ne4 · 10 年先导",
+      "description": "固定 1850 年强迫与 284.317 ppm CO₂，量化配对试验的控制漂移。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e2_lnd_1850fire_1850_1900",
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/1pctCO2",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850Fire · 1850–1900",
-      "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe2_lnd_1850fire_1850_1900",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CMIP6 DECK · 1pctCO2 · 完整协议 150 年",
+      "description": "从正式 piControl 的同网格 0101-01-01 重启分支。规定 CO₂ 从 284.317 ppm 起按每年 1% 复利增加，整个 150 年持续递增，沿用控制支的其余外强迫。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2F1pctCO2",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_1900/e3_lnd_nofire_1850_1900",
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/abrupt-4xCO2",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · NoFire · 1850–1900",
-      "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1850-01-01 to 1901-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_1900%2Fe3_lnd_nofire_1850_1900",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CMIP6 DECK · abrupt-4xCO2 · 完整协议 150 年",
+      "description": "从正式 piControl 的同网格 0101-01-01 重启分支。起点将规定 CO₂ 提至 1137.268 ppm，保持 150 年，沿用控制支的其余外强迫。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2Fabrupt-4xCO2",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e1_lnd_all",
+      "id": "emh:simulation:@cmip6_deck_coupled_ne4_protocol/e3sm/E3SM_v3_0_2/piControl",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · ALL · 1901–2023",
-      "description": "FireEarth chapter 4 CLM5.0, ALL. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e1_lnd_all",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CMIP6 DECK · piControl · 完整协议 500 年",
+      "description": "同网格自旋后积分 500 年。固定 1850 背景和 284.317 ppm CO₂，保留 0101-01-01 重启，并输出两条扰动对应时段的控制诊断。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40cmip6_deck_coupled_ne4_protocol%2Fe3sm%2FE3SM_v3_0_2%2FpiControl",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e2_lnd_1850fire",
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850Fire · 1901–2023",
-      "description": "FireEarth chapter 4 CLM5.0, 1850Fire. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e2_lnd_1850fire",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "E3SM · MPAS-Ocean · 480 km · 1940 年 JRA55-do → ERA5",
+      "description": "参考 IPSL 历史试验的强迫切换，单海洋积分从 1939-12-31 开始，使用本地 1958 年 JRA55-do 样本，1940-01-01 06 UTC 从首个完整 ERA5 预报通量时段切换。两段使用同一网格、径流方案和规定海冰，保存每日重启及六小时大气耦合诊断。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_era5_oqu480_switch",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_2023/v20260919_e3_lnd_nofire",
+      "id": "emh:simulation:@migration_smoke/cesm/cesm2_1_5/one_day",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · NoFire · 1901–2023",
-      "description": "FireEarth chapter 4 CLM5.0, NoFire. Configured integration 1901-01-01 to 2024-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_2023%2Fv20260919_e3_lnd_nofire",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "CESM2 · F2000climo 一天",
+      "description": "CIME",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fcesm%2Fcesm2_1_5%2Fone_day",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup1850_crujra",
+      "id": "emh:simulation:@migration_smoke/daoshu/v0.1.0/box_1y",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · Regular spinup · 201–1400",
-      "description": "FireEarth chapter 4 CLM5.0, Regular spinup. Configured integration 0201-01-01 to 1401-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup1850_crujra",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "DAOSHU · 固定 CO₂ 一年",
+      "description": "C++",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fdaoshu%2Fv0.1.0%2Fbox_1y",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
+      "id": "emh:simulation:@migration_smoke/e3sm/E3SM_v3_0_2/one_day",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · Accelerated spinup · 1–200",
-      "description": "FireEarth chapter 4 CLM5.0, Accelerated spinup. Configured integration 0001-01-01 to 0201-01-01 (exclusive).",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F1850_spinup%2Fe_X_lnd_spinup_AD_crujra",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "E3SM · F2010 一天",
+      "description": "CIME",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fone_day",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1850_1900/v20261030_e4_clm_1850ndep_1850_1900",
+      "id": "emh:simulation:@migration_smoke/fair/fair_v2.2.5/box_20y",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850 Ndep · 1850–1900",
-      "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1850-01-01 to 1901-01-01 (exclusive). Slurm job 310536 was cancelled on 2026-11-03. No endpoint restart was produced.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1850_1900%2Fv20261030_e4_clm_1850ndep_1850_1900",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "FaIR · 1% CO₂ 短测",
+      "description": "Python",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Ffair%2Ffair_v2.2.5%2Fbox_20y",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/20261030/1901_2023/v20261030_e4_clm_1850ndep_1901_2023",
+      "id": "emh:simulation:@migration_smoke/noresm/noresm2.1.3/one_day",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "CLM5 · 1850 Ndep · 1901–2023",
-      "description": "FireEarth chapter 4 CLM5.0, 1850 Ndep. Configured integration 1901-01-01 to 2024-01-01 (exclusive). The continuation was held after cancellation of the parent run.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_chapter4%2Fcesm%2Fcesm2_3_alpha17e%2Fv20260919%2Fa_GFED4%2Flnd%2F20261030%2F1901_2023%2Fv20261030_e4_clm_1850ndep_1901_2023",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "NorESM · NF2000climo 一天",
+      "description": "CIME",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fnoresm%2Fnoresm2.1.3%2Fone_day",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
     {
-      "id": "emh:simulation:@historical_runs/cesm/cesm2_3_alpha17e/e1_lnd_all_1850ndep",
+      "id": "emh:simulation:@migration_smoke/oscar/oscar_v3.1/box_5y",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "Fire_Ndep · CLM5 · Fixed 1850 Ndep · 2000–2023",
-      "description": "Historical experiment with recorded run evidence.",
-      "url": "../EarthModelHub/docs/simulations/?q=%40historical_runs%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_lnd_all_1850ndep",
-      "date": "2026-12-05T01:05:59Z",
+      "title": "OSCAR · 排放阶跃短测",
+      "description": "Python",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Foscar%2Foscar_v3.1%2Fbox_5y",
+      "date": "2026-12-05T02:42:32Z",
       "change": "added"
+    },
+    {
+      "id": "emh:simulation:@migration_smoke/wrfcamx/CAMx_v6.20/chemistry_6h",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF–CAMx · 六小时化学积分方案",
+      "description": "使用 WRF 六小时气象输出经 WRF2CAMx 转换，核对 CAMx 到达终点以及浓度、重启产物。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40migration_smoke%2Fwrfcamx%2FCAMx_v6.20%2Fchemistry_6h",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2000_8c0a5a7ec0",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · ALL · 2000 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2000_8c0a5a7ec0",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2005_c2df46cc4a",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · ALL · 2005 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2005_c2df46cc4a",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2010_4ed80ce686",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · ALL · 2010 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2010_4ed80ce686",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2015_ef0c5c24e7",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · ALL · 2015 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2015_ef0c5c24e7",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e1_atm_all_2020_757430f457",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · ALL · 2020 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe1_atm_all_2020_757430f457",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2000_26ff57d5e2",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · NoFire · 2000 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2000_26ff57d5e2",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2005_d867a02dab",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · NoFire · 2005 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2005_d867a02dab",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fire_ndep_completed/cesm/cesm2_3_alpha17e/e2_atm_nofire_2010_8814b1a9a5",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CAM-chem · NoFire · 2010 · GFED4 archive",
+      "description": "paper/atm",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fire_ndep_completed%2Fcesm%2Fcesm2_3_alpha17e%2Fe2_atm_nofire_2010_8814b1a9a5",
+      "date": "2026-12-05T02:42:32Z",
+      "change": "updated"
     },
     {
       "id": "paper-replicates:paper reproduction:clow-2025-james",
@@ -40256,26 +40785,6 @@
       "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
       "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
       "url": "paper-replicates/#clow-2025-james",
-      "date": "2026-12-05T01:05:59Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu240_1d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · JRA55-do · 240 km · 1 天",
-      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU240。冷启动积分 1 天并写出终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu240_1d",
-      "date": "2026-12-05T01:05:59Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
-      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU480。冷启动积分 1 天并写出终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
       "date": "2026-12-05T01:05:59Z",
       "change": "updated"
     },
@@ -40560,66 +41069,6 @@
       "change": "added"
     },
     {
-      "id": "obshub:dataset:tropomi_ch4_sron_0446",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "TROPOMI Level 2 CH₄ SRON RemoTeC 0446",
-      "description": "SRON research retrievals of column-average CH₄ in orbital NetCDF files tagged 0446 in their filenames.",
-      "url": "../ObservationHub/docs/observations/?dataset=tropomi_ch4_sron_0446",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:tropomi_co_l2",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Sentinel-5P TROPOMI Level 2 CO",
-      "description": "Orbital NetCDF files of total-column carbon monoxide. Includes offline and reprocessed files.",
-      "url": "../ObservationHub/docs/observations/?dataset=tropomi_co_l2",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:tropomi_hcho_l2",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Sentinel-5P TROPOMI Level 2 HCHO",
-      "description": "Orbital NetCDF files of formaldehyde columns. Includes offline and reprocessed files.",
-      "url": "../ObservationHub/docs/observations/?dataset=tropomi_hcho_l2",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:tropomi_so2_l2",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Sentinel-5P TROPOMI Level 2 SO₂",
-      "description": "Orbital NetCDF files of sulfur dioxide columns. Includes reprocessed, offline and near-real-time files.",
-      "url": "../ObservationHub/docs/observations/?dataset=tropomi_so2_l2",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:blended_tropomi_gosat_ch4",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Blended TROPOMI–GOSAT methane shared archive",
-      "description": "Shared copy of the product associated with the blended_tropomi_gosat_methane repository, covering April 2018 through December 2025.",
-      "url": "../ObservationHub/docs/observations/?dataset=blended_tropomi_gosat_ch4",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "updated"
-    },
-    {
-      "id": "obshub:dataset:gosat_ch4_ocpr_v9",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "GOSAT CH₄ OCPR v9 shared archive",
-      "description": "Level 2 methane NetCDF files for 2009–2025, including the 2021 data used in the course.",
-      "url": "../ObservationHub/docs/observations/?dataset=gosat_ch4_ocpr_v9",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "updated"
-    },
-    {
       "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -40886,16 +41335,6 @@
       "title": "CAM emissions and nitrogen deposition · NHx deposition (wet+dry) fire (ndep fire merge)",
       "description": "Monthly NHx deposition (fire)",
       "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_NHx_month_fire",
-      "date": "2026-11-23T23:38:41Z",
-      "change": "added"
-    },
-    {
-      "id": "mlhub:inference variable:cam_emis_ndep:NDEP_NHx_month_nofire",
-      "hub": "MLHub",
-      "type": "Inference variable",
-      "title": "CAM emissions and nitrogen deposition · NHx deposition (wet+dry) nofire (ndep fire merge)",
-      "description": "Monthly NHx deposition (nofire)",
-      "url": "../MachineLearningHub/docs/gallery/?view=inference&item=cam_emis_ndep&variable=NDEP_NHx_month_nofire",
       "date": "2026-11-23T23:38:41Z",
       "change": "added"
     }

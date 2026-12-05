@@ -1597,6 +1597,93 @@
         "region": "Global",
         "years": "1850–2022"
       }
+    },
+    {
+      "id": "nasa_gistemp_v4",
+      "title": "NASA GISTEMP v4 global surface temperature anomalies",
+      "category": "Climate and greenhouse gases",
+      "kind": "Observation-derived products",
+      "storage": "Local copy",
+      "publisher": "NASA Goddard Institute for Space Studies",
+      "description": "Published monthly and complete-calendar-year means of the global Land–Ocean Temperature Index, relative to the 1951–1980 climatology.",
+      "path": "data/climate/nasa_gistemp_v4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://data.giss.nasa.gov/gistemp/"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts%2BdSST.csv"
+        }
+      ],
+      "coverage": "1880-01 – 2026-10",
+      "listing": {
+        "label": "NASA GISTEMP v4",
+        "variables": [
+          "Temperature"
+        ],
+        "region": "Global",
+        "years": "1880–2026"
+      }
+    },
+    {
+      "id": "nsidc_sea_ice_index_v4",
+      "title": "NSIDC Sea Ice Index v4 monthly extent",
+      "category": "Cryosphere",
+      "kind": "Observation-derived products",
+      "storage": "Local copy",
+      "publisher": "National Snow and Ice Data Center",
+      "description": "Monthly Arctic and Antarctic sea ice extent from passive microwave observations. Includes same-month comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50.",
+      "path": "data/cryosphere/nsidc_sea_ice_index_v4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://nsidc.org/data/g02135/versions/4"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/Sea_Ice_Index_Monthly_Data_by_Year_G02135_v4.0.xlsx"
+        }
+      ],
+      "coverage": "1978-11 – 2026-11",
+      "listing": {
+        "label": "NSIDC Sea Ice Index v4",
+        "variables": [
+          "Sea ice extent"
+        ],
+        "region": "Polar regions",
+        "years": "1978–2026"
+      }
+    },
+    {
+      "id": "noaa_gml_global_sf6",
+      "title": "NOAA GML global monthly atmospheric SF₆",
+      "category": "Climate and greenhouse gases",
+      "kind": "Observation-derived products",
+      "storage": "Local copy",
+      "publisher": "NOAA Global Monitoring Laboratory",
+      "description": "Monthly sulfur hexafluoride dry-air mole fractions from the global marine surface network, with the published uncertainty where available. The chart begins in 2001.",
+      "path": "data/climate/noaa_gml_global_sf6",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://gml.noaa.gov/ccgg/trends_sf6/"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://gml.noaa.gov/webdata/ccgg/trends/sf6/sf6_mm_gl.csv"
+        }
+      ],
+      "coverage": "2001-01 – 2026-08",
+      "listing": {
+        "label": "NOAA global SF₆",
+        "variables": [
+          "SF₆"
+        ],
+        "region": "Global",
+        "years": "2001–2026"
+      }
     }
   ],
   "tasks": [
@@ -2062,6 +2149,33 @@
         "gfed5_burned_area",
         "gfed5_fireearth"
       ]
+    }
+  ],
+  "home_charts": [
+    {
+      "label": "Global temperature",
+      "dataset": "nasa_gistemp_v4",
+      "variable": "annual"
+    },
+    {
+      "label": "Arctic sea ice",
+      "dataset": "nsidc_sea_ice_index_v4",
+      "variable": "arctic-september"
+    },
+    {
+      "label": "Global SF₆",
+      "dataset": "noaa_gml_global_sf6",
+      "variable": "monthly"
+    },
+    {
+      "label": "Beijing O₃",
+      "dataset": "cnemc_china",
+      "variable": "o3"
+    },
+    {
+      "label": "Waliguan CO₂",
+      "dataset": "noaa_gml_surface_flask",
+      "variable": "co2"
     }
   ]
 }

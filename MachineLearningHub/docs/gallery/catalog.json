@@ -75,7 +75,7 @@
         },
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L219"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L244"
         }
       ],
       "related_resources": [
@@ -131,7 +131,7 @@
         },
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L193"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L218"
         }
       ],
       "related_resources": [
@@ -251,6 +251,80 @@
       "related_resources": []
     },
     {
+      "id": "era5_ocean_t62",
+      "title": "ERA5 ocean forcing on T62",
+      "category": "Climate",
+      "description": "Three-hourly surface atmospheric forcing for ocean inference, on the E3SM T62 Gaussian forcing grid.",
+      "role": "feature",
+      "temporal": "3-hourly",
+      "spatial": "T62 Gaussian",
+      "coverage": "1940–2025 requested; see Inference Data for staged coverage",
+      "coverage_periods": [],
+      "variables": [
+        "u_10",
+        "v_10",
+        "t_10",
+        "q_10",
+        "slp",
+        "prec",
+        "lwdn",
+        "swdn"
+      ],
+      "variable_metadata": {
+        "u_10": {
+          "units": "m s-1",
+          "description": "10 m eastward wind",
+          "dims": "time,lat,lon"
+        },
+        "v_10": {
+          "units": "m s-1",
+          "description": "10 m northward wind",
+          "dims": "time,lat,lon"
+        },
+        "t_10": {
+          "units": "K",
+          "description": "2 m air temperature",
+          "dims": "time,lat,lon"
+        },
+        "q_10": {
+          "units": "kg kg-1",
+          "description": "2 m specific humidity derived from dew point and surface pressure",
+          "dims": "time,lat,lon"
+        },
+        "slp": {
+          "units": "Pa",
+          "description": "Mean sea level pressure",
+          "dims": "time,lat,lon"
+        },
+        "prec": {
+          "units": "kg m-2 s-1",
+          "description": "Three-hour mean total precipitation mass flux",
+          "dims": "time,lat,lon"
+        },
+        "lwdn": {
+          "units": "W m-2",
+          "description": "Three-hour mean surface downwelling longwave radiation",
+          "dims": "time,lat,lon"
+        },
+        "swdn": {
+          "units": "W m-2",
+          "description": "Three-hour mean surface downwelling shortwave radiation",
+          "dims": "time,lat,lon"
+        }
+      },
+      "links": [
+        {
+          "label": "Copernicus ERA5 data documentation",
+          "url": "https://confluence.ecmwf.int/pages/viewpage.action?pageId=177481858"
+        },
+        {
+          "label": "Dataset registry",
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L135"
+        }
+      ],
+      "related_resources": []
+    },
+    {
       "id": "era5_land",
       "title": "ERA5-Land reanalysis",
       "category": "Climate",
@@ -343,7 +417,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L135"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L160"
         }
       ],
       "related_resources": []
@@ -459,7 +533,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L397"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L422"
         }
       ],
       "related_resources": []
@@ -516,7 +590,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L170"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L195"
         }
       ],
       "related_resources": []
@@ -718,7 +792,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L244"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L269"
         }
       ],
       "related_resources": []
@@ -760,7 +834,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L803"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L828"
         }
       ],
       "related_resources": []
@@ -1102,7 +1176,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L548"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L573"
         }
       ],
       "related_resources": []
@@ -1145,7 +1219,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L644"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L669"
         }
       ],
       "related_resources": []
@@ -1188,7 +1262,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L614"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L639"
         }
       ],
       "related_resources": []
@@ -1279,7 +1353,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L672"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L697"
         }
       ],
       "related_resources": []
@@ -1329,7 +1403,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L701"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L726"
         }
       ],
       "related_resources": []
@@ -1364,7 +1438,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L725"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L750"
         }
       ],
       "related_resources": []
@@ -1441,7 +1515,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L750"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L775"
         }
       ],
       "related_resources": []
@@ -1477,7 +1551,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L777"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L802"
         }
       ],
       "related_resources": [
@@ -1579,7 +1653,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L1001"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L1026"
         }
       ],
       "related_resources": []
@@ -1646,7 +1720,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L523"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L548"
         }
       ],
       "related_resources": []
@@ -1688,7 +1762,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L854"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L879"
         }
       ],
       "related_resources": []
@@ -1765,7 +1839,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L872"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L897"
         }
       ],
       "related_resources": []
@@ -1814,7 +1888,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L895"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L920"
         }
       ],
       "related_resources": []
@@ -1863,7 +1937,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L914"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L939"
         }
       ],
       "related_resources": []
@@ -1905,7 +1979,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L933"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L958"
         }
       ],
       "related_resources": []
@@ -2052,7 +2126,7 @@
       "links": [
         {
           "label": "Dataset registry",
-          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L951"
+          "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/config/ml/framework/dataset_registry.yaml#L976"
         }
       ],
       "related_resources": []
@@ -7943,6 +8017,223 @@
                 "lat_max": 89.0625,
                 "lon_min": -178.75,
                 "lon_max": 178.75,
+                "numeric": true,
+                "registered": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "era5_ocean_t62",
+        "title": "ERA5 ocean forcing on T62",
+        "raw_available": false,
+        "products": [
+          {
+            "id": "prepared-source-4b9403642316",
+            "label": "era5_ocean_t62_194001.nc",
+            "kind": "prepared_source",
+            "scenario": null,
+            "model": null,
+            "frequency": "3-hourly",
+            "resolution": "T62 Gaussian (94 × 192)",
+            "note": "Staged sample covers 1940-01-01 06:00 through 1940-01-05 21:00 UTC.",
+            "experiment": null,
+            "shards": 1,
+            "sampling": null,
+            "sampled_metadata": false,
+            "metadata_only": false,
+            "year_fill_count": 0,
+            "variables": [
+              {
+                "name": "lwdn",
+                "description": "Three-hour mean surface downwelling longwave radiation",
+                "units": "W m-2",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "prec",
+                "description": "Three-hour mean total precipitation mass flux",
+                "units": "kg m-2 s-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "q_10",
+                "description": "2 m specific humidity derived from dew point and surface pressure",
+                "units": "kg kg-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "slp",
+                "description": "Mean sea level pressure",
+                "units": "Pa",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "swdn",
+                "description": "Three-hour mean surface downwelling shortwave radiation",
+                "units": "W m-2",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "t_10",
+                "description": "2 m air temperature",
+                "units": "K",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "u_10",
+                "description": "10 m eastward wind",
+                "units": "m s-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "v_10",
+                "description": "10 m northward wind",
+                "units": "m s-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  38,
+                  94,
+                  192
+                ],
+                "time_start": "1940-01-01",
+                "time_end": "1940-01-05",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 38,
                 "numeric": true,
                 "registered": true
               }

@@ -260,7 +260,7 @@
       map.getContainer().focus({preventScroll: true});
     });
     map.on("click", event => measurePoint(event.latlng));
-    map.on("studyareastart", () => setMeasure(false));
+    map.on("studyareastart regionpickstart", () => setMeasure(false));
 
     byId("share-map").addEventListener("click", async () => {
       const url = getViewLink();

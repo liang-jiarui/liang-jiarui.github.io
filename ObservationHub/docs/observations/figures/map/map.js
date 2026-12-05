@@ -63,11 +63,15 @@
     minZoom: -2, maxZoom: 10, zoomSnap: 0, zoomDelta: 0.75, zoomControl: false,
     scrollWheelZoom: false,
     doubleClickZoom: true, touchZoom: true, bounceAtZoomLimits: false,
-    inertia: motion, inertiaDeceleration: 2800, inertiaMaxSpeed: 1800, easeLinearity: 0.22, zoomAnimation: motion,
+    inertia: motion, inertiaDeceleration: 2450, inertiaMaxSpeed: 2700, easeLinearity: 0.30, zoomAnimation: motion,
   });
   L.control.zoom({position: "topright"}).addTo(map);
   L.control.scale({position: "bottomright", imperial: false, updateWhenIdle: true}).addTo(map);
-  new ResizeObserver(() => map.invalidateSize({debounceMoveend: true})).observe(map.getContainer());
+  new ResizeObserver(() => {
+    const container = map.getContainer();
+    container.parentElement.style.setProperty("--map-display-height", `${container.clientHeight}px`);
+    map.invalidateSize({debounceMoveend: true});
+  }).observe(map.getContainer());
   // Keep wheel input that arrives during a zoom animation for the next frame.
   let wheelPixels = 0;
   let wheelPoint;
@@ -79,7 +83,7 @@
     wheelFrame = requestAnimationFrame(() => {
       wheelFrame = undefined;
       if (!wheelPixels || zooming) return;
-      const change = Math.max(-2, Math.min(2, wheelPixels / 150));
+      const change = Math.max(-2, Math.min(2, wheelPixels / 90));
       const current = map.getZoom();
       const target = Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), current + change));
       wheelPixels = 0;
@@ -115,13 +119,24 @@
   if (linkedView) map.setView([lat, lon], zoom, {animate: false});
   else fit(world, false);
   const studyArea = window.createStudyArea({
-    map, motion, initial: params.get("area"), initialB: params.get("areaB"), initialFocus: params.get("focusArea"),
+    map, motion, initial: params.get("area"), initialB: params.get("areaB"), initialBox: params.get("box"),
+    initialFocus: params.get("focusArea"),
   });
   byId("world-view").addEventListener("click", () => fit(world, motion));
   byId("china-view").addEventListener("click", () => fit(china, motion));
   byId("layer-source").textContent = layerSource;
   const linkedLayers = params.has("layers") ? new Set(params.get("layers").split(",")) : undefined;
   const layerOptions = new Map();
+  const layerRequests = new Map();
+  function loadLayer(layer) {
+    if (!layerRequests.has(layer.id)) {
+      layerRequests.set(layer.id, fetchJSON(layer.url).catch(error => {
+        layerRequests.delete(layer.id);
+        throw error;
+      }));
+    }
+    return layerRequests.get(layer.id);
+  }
 
   const layerErrors = new Set();
   layers.forEach((layer, index) => {
@@ -203,7 +218,7 @@
           removeDetail();
           return;
         }
-        detailRequest ||= fetchJSON(layer.url);
+        detailRequest ||= loadLayer(layer);
         const data = await detailRequest;
         if (request !== revision || !needsDetail()) return;
         let visible;
@@ -349,7 +364,7 @@
       marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
       marker.on("add", () => markSelected(network, code));
       marker.on("click", event => {
-        if (studyArea.isDrawing() || mapTools.measurePoint(event.latlng)) return;
+        if (studyArea.isDrawing() || regionPicker.active() || mapTools.measurePoint(event.latlng)) return;
         selectNearbyStation(network, code, event.latlng);
       });
       network.markers.set(code, marker);
@@ -425,7 +440,7 @@
     antarctica.addTo(map);
   }
   antarctica.on("click", event => {
-    if (!studyArea.isDrawing() && !mapTools.measurePoint(event.latlng)) {
+    if (!studyArea.isDrawing() && !regionPicker.active() && !mapTools.measurePoint(event.latlng)) {
       showStationPicker(event.latlng, antarcticStations, "Antarctic stations", true);
     }
   });
@@ -553,6 +568,7 @@
     fetchJSON,
     downloadCsv,
     scope: studyArea,
+    selectedGeometry: key => key === "picked" ? regionPicker.selection() : key === "rectangle" ? studyArea.rectangle() : undefined,
     linkedMode: params.get("region"),
     linkedScope: params.get("scope"),
     linkedSpeed: params.get("speed"),
@@ -566,9 +582,13 @@
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
     },
-    stationsInScope(networkId, bounds = studyArea.bounds()) {
+    stationsInScope(networkId, bounds = studyArea.bounds(), contains) {
       const {stations} = registry.get(networkId).data;
-      return Object.entries(stations).filter(([, site]) => isMapped(site) && bounds.contains([site.lat, site.lon]));
+      return Object.entries(stations).filter(([, site]) => {
+        if (!isMapped(site)) return false;
+        const point = L.latLng(site.lat, site.lon);
+        return contains ? contains(point) : bounds.contains(point);
+      });
     },
     preferredMetric: () => selectedStation?.network.visible
       ? monthly.find(metric => metric.network === selectedStation.network.id && metric.variable === selectedVariable)?.id
@@ -618,6 +638,60 @@
     replay.analyzeRegion();
     byId("region-summary").scrollIntoView({block: "nearest"});
     byId("region-summary").focus({preventScroll: true});
+  });
+  const regionLayers = {country: "world-areas", province: "china-provinces", gfed: "gfed-regions"};
+  function analyzeBoundary(key, region) {
+    const current = replay.current();
+    const defaults = ["noaa-ch4", "cnemc-o3", "ndep-nh4", "beijing-o3", "isd-temperature"];
+    if (region.type === "province") defaults.unshift("cnemc-o3");
+    function reportsHere(metric) {
+      const network = registry.get(metric.network);
+      if (!network.visible || !network.data) return false;
+      const eligible = metric.stations || Object.keys(network.data.stations);
+      return eligible.some(code => {
+        const site = network.data.stations[code];
+        if (!site || !isMapped(site)) return false;
+        const point = L.latLng(site.lat, site.lon);
+        return region.contains ? region.contains(point) : region.bounds.contains(point);
+      });
+    }
+    const suggestion = !current || !reportsHere(current)
+      ? defaults.map(id => monthly.find(metric => metric.id === id)).find(metric => metric && reportsHere(metric))
+      : undefined;
+    replay.analyzeGeometry(key, suggestion?.id);
+    saveSelection();
+    byId("region-summary").scrollIntoView({block: "nearest"});
+  }
+
+  const regionPicker = window.createObservationRegionPicker({
+    map,
+    loadRegions(type) {
+      return loadLayer(layers.find(layer => layer.id === regionLayers[type]));
+    },
+    showLayer(type) {
+      if (type === "country") return;
+      const input = layerOptions.get(regionLayers[type]);
+      if (!input.checked) {
+        input.checked = true;
+        input.dispatchEvent(new Event("change"));
+      }
+      if (type === "province") focusRegion({extent: "china"});
+    },
+    onPick(region) {
+      if (!map.getBounds().intersects(region.bounds)) fit(region.bounds, motion);
+      analyzeBoundary("picked", region);
+    },
+    onClear() {
+      replay.updateRegion();
+      saveSelection();
+    },
+  });
+  map.on("analysisboxchange", ({bounds}) => {
+    if (bounds) analyzeBoundary("rectangle", studyArea.rectangle());
+    else {
+      replay.updateRegion();
+      saveSelection();
+    }
   });
 
   const finder = byId("station-finder");
@@ -774,13 +848,16 @@
     if (periodSelect.value) url.searchParams.set("period", periodSelect.value);
     else url.searchParams.delete("period");
     if (url.searchParams.has("record") && matchingRows.length) url.searchParams.set("record", recordSelect.value);
-    for (const [id, key] of [["A", "area"], ["B", "areaB"]]) {
+    for (const [id, key] of [["A", "area"], ["B", "areaB"], ["rectangle", "box"]]) {
       const bounds = studyArea.value(id);
       if (bounds) url.searchParams.set(key, bounds);
       else url.searchParams.delete(key);
     }
     if (studyArea.active() === "B") url.searchParams.set("focusArea", "B");
     else url.searchParams.delete("focusArea");
+    const picked = regionPicker.selection();
+    if (picked) url.searchParams.set("picked", picked.key);
+    else url.searchParams.delete("picked");
     if (activeFrame) {
       url.searchParams.set("metric", activeFrame.metric.id);
       url.searchParams.set("month", activeFrame.month);
@@ -1287,10 +1364,15 @@
     if (!linkedView && studyArea.isFixed()) studyArea.fit();
     else if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
   }
-  openInitialStation().then(() => {
+  Promise.all([openInitialStation(), regionPicker.restore(params.get("picked"))]).then(() => {
     const id = params.get("metric");
+    replay.restoreGeometry();
     if (monthly.some(metric => metric.id === id)) {
       replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"));
+    } else if (regionPicker.selection()) {
+      analyzeBoundary("picked", regionPicker.selection());
+    } else if (studyArea.rectangle()) {
+      analyzeBoundary("rectangle", studyArea.rectangle());
     }
   });
   restoreReference();

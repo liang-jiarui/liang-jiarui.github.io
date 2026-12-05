@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  window.createStudyArea = ({map, motion, initial, initialB, initialFocus}) => {
+  window.createStudyArea = ({map, motion, initial, initialB, initialBox, initialFocus}) => {
     const byId = id => document.getElementById(id);
     const strip = byId("area-strip");
     const badge = byId("area-badge");
@@ -18,6 +18,8 @@
       {id: "B", color: "#9f4d26", chip: byId("area-chip-b"), draw: byId("draw-area-b"), fit: byId("fit-area-b"),
         clear: byId("clear-area-b"), lock: byId("lock-view-b")},
     ];
+    const box = {id: "rectangle", name: "Drawn rectangle", color: "#245e78", chip: byId("analysis-box-badge")};
+    const boxButtons = [byId("draw-analysis-box"), byId("draw-chart-box")];
     let active;
     let drawing;
     let drag;
@@ -36,17 +38,21 @@
       }
     }
 
+    function drawShape(slot) {
+      slot.chip.hidden = !slot.bounds;
+      if (slot.bounds) {
+        slot.shape ||= L.rectangle(slot.bounds, {pane: "study-area", interactive: false, color: slot.color,
+          fillOpacity: 0.13, weight: 2, dashArray: slot === box ? "9 3 2 3" : slot.id === "B" ? "2 4" : "7 4"});
+        slot.shape.setBounds(slot.bounds).addTo(map);
+      } else slot.shape?.remove();
+    }
+
     function refresh() {
       if (!active?.bounds) active = slots.find(slot => slot.bounds);
       const both = slots.every(slot => slot.bounds);
       for (const slot of slots) {
-        slot.chip.hidden = !slot.bounds;
+        drawShape(slot);
         slot.fit.setAttribute("aria-pressed", String(slot === active));
-        if (slot.bounds) {
-          slot.shape ||= L.rectangle(slot.bounds, {pane: "study-area", interactive: false, color: slot.color,
-            fillOpacity: 0.13, weight: 2, dashArray: slot.id === "B" ? "2 4" : "7 4"});
-          slot.shape.setBounds(slot.bounds).addTo(map);
-        } else slot.shape?.remove();
       }
       badge.hidden = !active;
       const add = byId("add-area");
@@ -68,15 +74,30 @@
 
     function update(slot, bounds) {
       slot.bounds = bounds;
-      if (bounds) active = slot;
-      refresh();
+      if (slot === box) {
+        drawShape(box);
+        map.fire("analysisboxchange", {bounds});
+      } else {
+        if (bounds) active = slot;
+        refresh();
+      }
+    }
+
+    function setDrawingControls(slot, pressed) {
+      for (const button of slot === box ? boxButtons : [slot.draw]) {
+        button.setAttribute("aria-expanded", String(pressed));
+      }
+    }
+
+    function drawingLabel() {
+      return drawing === box ? "Rectangle" : `Area ${drawing.id}`;
     }
 
     function stop() {
       if (!drawing) return;
       strip.hidden = true;
       surface.hidden = true;
-      drawing.draw.setAttribute("aria-expanded", "false");
+      setDrawingControls(drawing, false);
       drawing = undefined;
       clearDrag();
       for (const interaction of suspended) interaction.enable();
@@ -90,7 +111,7 @@
       strip.hidden = false;
       surface.hidden = false;
       drawing = slot;
-      slot.draw.setAttribute("aria-expanded", "true");
+      setDrawingControls(slot, true);
       instruction();
       suspended = [map.dragging, map.boxZoom, map.doubleClickZoom, map.touchZoom].filter(handler => handler?.enabled());
       for (const interaction of suspended) interaction.disable();
@@ -99,7 +120,7 @@
     }
 
     function instruction() {
-      status.textContent = `Area ${drawing.id} · Drag on the map to draw a rectangle.`;
+      status.textContent = `${drawingLabel()} · Drag on the map to draw a rectangle.`;
     }
 
     function clearDrag() {
@@ -130,7 +151,7 @@
       event.stopPropagation();
       drag = {id: event.pointerId, point: map.mouseEventToContainerPoint(event)};
       surface.setPointerCapture(event.pointerId);
-      status.textContent = `Area ${drawing.id} · Release to fix the selection.`;
+      status.textContent = `${drawingLabel()} · Release to fix the selection.`;
     });
     surface.addEventListener("pointermove", event => {
       if (drag?.id !== event.pointerId) return;
@@ -195,6 +216,13 @@
         map.getContainer().focus({preventScroll: true});
       });
     }
+    for (const button of boxButtons) button.addEventListener("click", () => start(box));
+    byId("fit-analysis-box").addEventListener("click", () => fit(box.bounds));
+    byId("clear-analysis-box").addEventListener("click", () => {
+      stop();
+      update(box, undefined);
+      container.focus({preventScroll: true});
+    });
     byId("add-area").addEventListener("click", () => {
       const slot = slots.find(slot => !slot.bounds);
       if (slot) start(slot);
@@ -212,7 +240,7 @@
       stop();
       container.focus({preventScroll: true});
     });
-    map.on("measurestart", stop);
+    map.on("measurestart regionpickstart", stop);
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.defaultPrevented || strip.hidden ||
           byId("station-finder").open) return;
@@ -223,6 +251,8 @@
 
     slots[0].bounds = readBounds(initial?.split(","));
     slots[1].bounds = readBounds(initialB?.split(","));
+    box.bounds = readBounds(initialBox?.split(","));
+    drawShape(box);
     active = slots.find(slot => slot.id === initialFocus);
     refresh();
     return {
@@ -230,8 +260,9 @@
       isFixed: () => Boolean(active),
       active: () => active?.id,
       regions: () => slots.filter(slot => slot.bounds).map(({id, bounds, color}) => ({id, bounds, color})),
+      rectangle: () => box.bounds ? {key: box.id, name: box.name, bounds: box.bounds, color: box.color} : undefined,
       value(id) {
-        const bounds = slots.find(slot => slot.id === id)?.bounds;
+        const bounds = id === box.id ? box.bounds : slots.find(slot => slot.id === id)?.bounds;
         return bounds ? coordinates(bounds).map(value => value.toFixed(5)).join(",") : "";
       },
       fit: fitBoth,

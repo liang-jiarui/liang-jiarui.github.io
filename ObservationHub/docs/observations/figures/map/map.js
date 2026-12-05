@@ -51,6 +51,15 @@
 
   const world = [[-90, -180], [90, 180]];
   const china = [[3, 72], [55, 136]];
+  const continentViews = {
+    africa: [[-36, -27], [38, 57]],
+    antarctica: [[-90, -180], [-60, 180]],
+    asia: [[-11, 25], [81, 184]],
+    europe: [[34, -30], [72, 59]],
+    "north-america": [[6, -178], [84, -45]],
+    "south-america": [[-57, -92], [15, -33]],
+    oceania: [[-51, 108], [11, 183]],
+  };
   const regionalViews = {
     china: {bounds: china, zoom: 2},
     beijing: {bounds: [[39.45, 115.62], [40.72, 117.45]], zoom: 4},
@@ -643,6 +652,7 @@
     selectedGeometry: key => key === "picked" ? regionPicker.selection() : key === "rectangle" ? studyArea.rectangle() : undefined,
     linkedMode: params.get("region"),
     linkedScope: params.get("scope"),
+    linkedPollutantView: params.get("pollutantView"),
     linkedSpeed: params.get("speed"),
     linkedCoverage: params.get("coverage"),
     linkedDifference: params.get("difference"),
@@ -726,6 +736,13 @@
     byId("region-summary").focus({preventScroll: true});
   });
   const regionLayers = {country: "world-areas", province: "china-provinces", gfed: "gfed-regions"};
+  function enableRegionLayer(type) {
+    const input = layerOptions.get(regionLayers[type]);
+    if (!input.checked) {
+      input.checked = true;
+      input.dispatchEvent(new Event("change"));
+    }
+  }
   function analyzeBoundary(key, region) {
     const current = replay.current();
     const defaults = ["noaa-ch4", "cnemc-o3", "ndep-nh4", "beijing-o3", "isd-temperature"];
@@ -756,11 +773,7 @@
     },
     showLayer(type) {
       if (type === "country") return;
-      const input = layerOptions.get(regionLayers[type]);
-      if (!input.checked) {
-        input.checked = true;
-        input.dispatchEvent(new Event("change"));
-      }
+      enableRegionLayer(type);
       if (type === "province") focusRegion({extent: "china"});
     },
     onPick(region) {
@@ -772,7 +785,7 @@
       const pair = studyArea.regions();
       if (ready && pair.length === 2) {
         const provinces = pair.every(area => area.key?.startsWith("province:"));
-        replay.compareAreas("overview", provinces && registry.get("cnemc").visible ? "cnemc-o3" : undefined);
+        replay.compareAreas("history", provinces && registry.get("cnemc").visible ? "cnemc-o3" : undefined);
         byId("region-summary").scrollIntoView({block: "nearest"});
       }
       saveSelection();
@@ -781,6 +794,51 @@
       replay.updateRegion();
       saveSelection();
     },
+  });
+  const regionShortcuts = byId("region-shortcuts");
+  const regionShortcutToggle = regionShortcuts.querySelector("summary");
+  const gfedViews = byId("gfed-views");
+  const gfedStatus = byId("gfed-shortcut-status");
+  let loadingGfed = false;
+
+  function zoomToRegion(bounds) {
+    regionShortcuts.open = false;
+    regionShortcutToggle.focus({preventScroll: true});
+    fit(bounds, motion);
+  }
+
+  byId("continent-views").addEventListener("click", event => {
+    const bounds = continentViews[event.target.closest("button")?.dataset.continent];
+    if (bounds) zoomToRegion(bounds);
+  });
+  regionShortcuts.addEventListener("toggle", async () => {
+    if (!regionShortcuts.open || gfedViews.childElementCount || loadingGfed) return;
+    loadingGfed = true;
+    gfedStatus.hidden = false;
+    gfedStatus.textContent = "Loading GFED regions…";
+    try {
+      const {features} = await loadLayer(layers.find(layer => layer.id === regionLayers.gfed));
+      for (const feature of features) {
+        const {code, name, anchor} = feature.properties;
+        const button = node("button", `${code} · ${name}`);
+        button.type = "button";
+        button.dataset.gfed = code;
+        button.addEventListener("click", () => {
+          const bounds = L.latLngBounds([]);
+          const polygons = feature.geometry.type === "MultiPolygon" ? feature.geometry.coordinates : [feature.geometry.coordinates];
+          const lon = anchor[1];
+          for (const [x, y] of polygons.flatMap(rings => rings[0])) bounds.extend([y, L.Util.wrapNum(x, [lon - 180, lon + 180])]);
+          enableRegionLayer("gfed");
+          zoomToRegion(bounds);
+        });
+        gfedViews.append(button);
+      }
+      gfedStatus.hidden = true;
+    } catch (error) {
+      gfedStatus.textContent = "GFED regions unavailable. Reopen Regions to retry.";
+    } finally {
+      loadingGfed = false;
+    }
   });
   map.on("analysisboxchange", ({bounds}) => {
     if (bounds) analyzeBoundary("rectangle", studyArea.rectangle());
@@ -975,9 +1033,11 @@
       else url.searchParams.delete("baseline");
       if (replay.compact()) url.searchParams.set("colors", "compact");
       else url.searchParams.delete("colors");
-      const {region, regionScope, speed, coverage, difference} = replay.settings();
+      const {region, regionScope, pollutantView, speed, coverage, difference} = replay.settings();
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
+      if (region === "pollutants" && pollutantView === "seasonal") url.searchParams.set("pollutantView", pollutantView);
+      else url.searchParams.delete("pollutantView");
       if (regionScope !== "auto") url.searchParams.set("scope", regionScope);
       else url.searchParams.delete("scope");
       if (speed !== "1") url.searchParams.set("speed", speed);
@@ -992,6 +1052,7 @@
       url.searchParams.delete("baseline");
       url.searchParams.delete("colors");
       url.searchParams.delete("region");
+      url.searchParams.delete("pollutantView");
       url.searchParams.delete("scope");
       url.searchParams.delete("speed");
       url.searchParams.delete("coverage");
@@ -1494,7 +1555,7 @@
       replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"),
         params.get("colors") === "compact");
     } else if (studyArea.regions().length === 2 && params.has("regionA") && params.has("regionB")) {
-      replay.compareAreas("overview");
+      replay.compareAreas("history");
     } else if (regionPicker.selection()) {
       analyzeBoundary("picked", regionPicker.selection());
     } else if (studyArea.rectangle()) {

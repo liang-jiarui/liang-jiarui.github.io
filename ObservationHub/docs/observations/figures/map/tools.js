@@ -68,6 +68,24 @@
       byId("map-tools").scrollIntoView({block: "nearest"});
       byId("analyze-region").focus({preventScroll: true});
     });
+    const more = byId("more-map-tools");
+    const menus = [more, byId("map-layer-picker"), byId("region-shortcuts")];
+    document.addEventListener("pointerdown", event => {
+      for (const menu of menus) {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      }
+    });
+    more.addEventListener("click", event => {
+      if (!event.target.closest("button")) return;
+      if (more.contains(document.activeElement)) more.querySelector("summary").focus({preventScroll: true});
+      more.open = false;
+    });
+    for (const menu of menus) menu.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary").focus({preventScroll: true});
+      event.preventDefault();
+    });
     const pane = map.createPane("measurement");
     pane.style.zIndex = "510";
     pane.style.pointerEvents = "none";

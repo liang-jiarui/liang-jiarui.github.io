@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=e1905711ce9b">
+  <link rel="stylesheet" href="map.css?v=d762fde661e7">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
   <script defer src="../../gallery-analysis.js?v=0dd42230b29d"></script>
-  <script defer src="replay.js?v=fb0e997324b8"></script>
-  <script defer src="tools.js?v=dfc210b9a4fe"></script>
+  <script defer src="replay.js?v=ce54496c9f0a"></script>
+  <script defer src="tools.js?v=56cfb32fccdc"></script>
   <script defer src="area.js?v=e9a3523d474a"></script>
   <script defer src="regions.js?v=d7c892c40515"></script>
   <script defer src="dots.js?v=0ec2a13146d0"></script>
-  <script defer src="map.js?v=43745b584968"></script>
+  <script defer src="map.js?v=5ace76eae6ea"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -27,12 +27,59 @@
     <nav aria-label="Gallery views">
       <a href="../../index.html">Gallery</a>
       <a href="../noaa-stations/index.html">NOAA archive</a>
+      <button class="tools-link" type="button" id="jump-tools" aria-controls="map-tools">Tools</button>
     </nav>
   </header>
 
   <main class="map-workspace" id="main">
     <div class="map-stage">
       <div id="map" role="region" aria-label="Interactive observation station map" aria-describedby="map-help"></div>
+      <div class="map-toolbar">
+        <div class="station-view" role="group" aria-label="Station map view">
+          <button type="button" data-point-view="all" aria-pressed="true">All stations</button>
+          <button type="button" data-point-view="clusters" aria-pressed="false">Clusters</button>
+        </div>
+        <details class="station-finder" id="station-finder">
+          <summary>Find station</summary>
+          <form class="finder-menu" id="station-search" role="search" aria-label="Find an observation station">
+            <label class="sr" for="station-query">Station name, code, or city</label>
+            <input type="search" id="station-query" placeholder="Name, code, or city" autocomplete="off">
+            <p id="finder-status" role="status"></p>
+            <ul id="finder-results" aria-label="Matching stations"></ul>
+          </form>
+        </details>
+        <div class="map-extents">
+          <div class="views" role="group" aria-label="Map extent">
+            <button type="button" id="world-view" title="Reset to world view">World</button>
+            <button type="button" id="china-view" title="Focus on China">China</button>
+          </div>
+          <details class="region-shortcuts" id="region-shortcuts">
+            <summary>Regions</summary>
+            <div class="region-shortcut-menu">
+              <h2>Continents</h2>
+              <div class="region-shortcut-grid" id="continent-views">
+                <button type="button" data-continent="africa">Africa</button>
+                <button type="button" data-continent="antarctica">Antarctica</button>
+                <button type="button" data-continent="asia">Asia</button>
+                <button type="button" data-continent="europe">Europe</button>
+                <button type="button" data-continent="north-america">North America</button>
+                <button type="button" data-continent="south-america">South America</button>
+                <button type="button" data-continent="oceania">Oceania</button>
+              </div>
+              <h2>GFED regions</h2>
+              <p id="gfed-shortcut-status" role="status" hidden></p>
+              <div class="region-shortcut-grid" id="gfed-views"></div>
+            </div>
+          </details>
+        </div>
+        <details class="layer-picker" id="map-layer-picker">
+          <summary>Layers</summary>
+          <div class="layer-menu">
+            <div id="layer-options"></div>
+            <p>Boundaries from <span id="layer-source"></span>.</p>
+          </div>
+        </details>
+      </div>
       <div class="map-caption">
         <div class="network-switch" id="network-switch" role="group" aria-label="Station networks" aria-describedby="map-help">
           <button type="button" id="show-all-networks" title="Show all station networks">All</button>
@@ -78,23 +125,6 @@
         <span id="pick-region-status" role="status"></span>
         <button type="button" id="cancel-region-pick">Done</button>
       </div>
-      <div class="map-toolbar">
-        <details class="station-finder" id="station-finder">
-          <summary>Find station</summary>
-          <form class="finder-menu" id="station-search" role="search" aria-label="Find an observation station">
-            <label class="sr" for="station-query">Station name, code, or city</label>
-            <input type="search" id="station-query" placeholder="Name, code, or city" autocomplete="off">
-            <p id="finder-status" role="status"></p>
-            <ul id="finder-results" aria-label="Matching stations"></ul>
-          </form>
-        </details>
-        <div class="views" role="group" aria-label="Map extent">
-          <button type="button" id="world-view" title="Reset to world view">World</button>
-          <button type="button" id="china-view" title="Focus on China">China</button>
-        </div>
-        <button class="tools-link" type="button" id="jump-tools" aria-controls="map-tools">Tools</button>
-      </div>
-
       <section id="visible-stations" class="map-flyout" aria-labelledby="visible-title" hidden>
         <header class="map-flyout-heading">
           <h2 id="visible-title">Stations in view</h2>
@@ -193,9 +223,8 @@
               <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
                 <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
                 <button type="button" data-region="trend" aria-pressed="false">Monthly series</button>
-                <button type="button" data-region="overview" aria-pressed="false" hidden>Series + seasonal</button>
                 <button type="button" data-region="pollutants" aria-pressed="false">O₃ + PM₂.₅</button>
-                <button type="button" data-region="history" aria-pressed="false">Multi-year</button>
+                <button type="button" data-region="history" aria-pressed="false">Time series</button>
                 <button type="button" data-region="seasonal" aria-pressed="false">Seasonal</button>
                 <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
                 <button type="button" data-region="difference" aria-pressed="false" id="region-difference" hidden>Difference</button>
@@ -209,6 +238,10 @@
                 <option value="median">Median values</option>
                 <option value="coverage">Coverage rates</option>
               </select>
+            </div>
+            <div id="pollutant-view" class="region-views" role="group" aria-label="Pollutant chart" hidden>
+              <button type="button" data-pollutant-view="history" aria-pressed="true">Time series</button>
+              <button type="button" data-pollutant-view="seasonal" aria-pressed="false">Seasonal</button>
             </div>
             <ol id="region-bins" aria-label="Distribution of mapped station values"></ol>
             <div id="region-chart" aria-label="Regional observation chart" hidden></div>
@@ -266,45 +299,40 @@
       </section>
       <noscript>Enable JavaScript to explore stations and view time series.</noscript>
     </div>
-    <section id="map-tools" class="map-tools" aria-labelledby="map-tools-title">
-      <h2 id="map-tools-title">Tools</h2>
-      <div class="map-tool-menu">
-        <div class="map-tool-actions">
-          <button type="button" id="analyze-region" aria-controls="replay-region">Analyze region</button>
-          <button type="button" id="compare-pollutants" aria-controls="pollutant-charts">O₃ + PM₂.₅</button>
-          <button type="button" id="pick-region" aria-controls="region-picker" aria-pressed="false">Pick on map</button>
-          <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
-          <button type="button" id="draw-analysis-box" aria-controls="area-strip" aria-expanded="false">Draw rectangle</button>
-          <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
-          <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
-          <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
-          <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
-          <button type="button" id="lock-view">Lock view as A</button>
-          <button type="button" id="lock-view-b">Lock view as B</button>
-          <button type="button" id="fit-areas" hidden>Fit both areas</button>
-          <button type="button" id="swap-areas" hidden>Swap A/B</button>
-          <button type="button" id="fit-selection" disabled>Fit selected</button>
-          <button type="button" id="fit-networks" disabled>Fit networks</button>
-          <button type="button" id="share-map">Copy view link</button>
-          <button type="button" id="capture-map" data-capture-src="html2canvas.js?v=9d65f41ed3b2">Save screenshot</button>
-          <button type="button" id="fullscreen-map" hidden>Full screen</button>
-        </div>
-        <output id="capture-status" role="status" hidden></output>
-        <div id="share-result" hidden>
-          <output id="share-status" role="status"></output>
-          <input id="share-url" type="url" readonly aria-label="Link to this map view" hidden>
-        </div>
-        <section class="layer-picker" aria-labelledby="map-layers-title">
-          <div class="station-view" role="group" aria-label="Station map view">
-            <button type="button" data-point-view="all" aria-pressed="true">All stations</button>
-            <button type="button" data-point-view="clusters" aria-pressed="false">Clusters</button>
+    <section id="map-tools" class="map-tools" aria-label="Map tools">
+      <div class="map-tool-actions">
+        <button type="button" id="analyze-region" aria-controls="replay-region">Analyze region</button>
+        <button type="button" id="pick-region" aria-controls="region-picker" aria-pressed="false">Pick on map</button>
+        <button type="button" id="draw-analysis-box" aria-controls="area-strip" aria-expanded="false">Draw region</button>
+        <button type="button" id="compare-pollutants" aria-controls="pollutant-charts">O₃ + PM₂.₅</button>
+        <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
+        <button type="button" id="capture-map" data-capture-src="html2canvas.js?v=9d65f41ed3b2">Screenshot</button>
+        <details id="more-map-tools" class="more-map-tools">
+          <summary>More tools</summary>
+          <div class="more-tool-menu">
+            <div class="more-tool-group">
+              <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
+              <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
+              <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
+              <button type="button" id="lock-view">Lock view as A</button>
+              <button type="button" id="lock-view-b">Lock view as B</button>
+              <button type="button" id="fit-areas" hidden>Fit both areas</button>
+              <button type="button" id="swap-areas" hidden>Swap A/B</button>
+            </div>
+            <div class="more-tool-group">
+              <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
+              <button type="button" id="fit-selection" disabled>Fit selected</button>
+              <button type="button" id="fit-networks" disabled>Fit networks</button>
+              <button type="button" id="share-map">Copy view link</button>
+              <button type="button" id="fullscreen-map" hidden>Full screen</button>
+            </div>
           </div>
-          <h3 id="map-layers-title">Layers</h3>
-          <div class="layer-menu">
-            <div id="layer-options"></div>
-            <p>Boundaries from <span id="layer-source"></span>.</p>
-          </div>
-        </section>
+        </details>
+      </div>
+      <output id="capture-status" role="status" hidden></output>
+      <div id="share-result" hidden>
+        <output id="share-status" role="status"></output>
+        <input id="share-url" type="url" readonly aria-label="Link to this map view" hidden>
       </div>
     </section>
   </main>

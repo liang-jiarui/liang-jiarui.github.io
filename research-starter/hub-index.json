@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:48:38Z",
+  "updated_at": "2026-12-06T02:06:43Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2463,6 +2463,23 @@
         "simulation"
       ],
       "description": "MERRA2 · fullchem；SoilNOx=off，GFED=on，FINN=off"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_compile",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_compile",
+      "keywords": [
+        "@clmjax/clmjax/v3.2.46/qsat_compile",
+        "CLM-JAX",
+        "CLM-JAX 安装验收",
+        "clmjax",
+        "qsat_compile",
+        "smoke",
+        "v3.2.46"
+      ],
+      "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。"
     },
     {
       "id": "emh:simulation:@clow_2025_james/cesm/cesm2_1_5/e01_jra_smoke_000101_GOMIPECOIAF_JRA-1p4-2018_TL319_g17_00010101-00010101",
@@ -33690,6 +33707,17 @@
       "description": "历史配置与实际运行证据；保留原名，以配置中的时段和排放开关为准。"
     },
     {
+      "id": "emh:task:clmjax",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CLM-JAX 安装验收",
+      "url": "../EarthModelHub/docs/simulations/?task=clmjax",
+      "keywords": [
+        "clmjax"
+      ],
+      "description": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。"
+    },
+    {
       "id": "emh:task:clow_2025_james",
       "hub": "EMH",
       "type": "Task",
@@ -41244,6 +41272,26 @@
   ],
   "recent": [
     {
+      "id": "emh:task:clmjax",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CLM-JAX 安装验收",
+      "description": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。",
+      "url": "../EarthModelHub/docs/simulations/?task=clmjax",
+      "date": "2026-12-06T02:06:43Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_compile",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
+      "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_compile",
+      "date": "2026-12-06T02:06:43Z",
+      "change": "added"
+    },
+    {
       "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -41490,26 +41538,6 @@
       "title": "WRF–CMAQ v6.0 · EPA AQS 地表 O₃ 站点对照",
       "description": "WRF 4.5.1–CMAQ v6.0 CRACMM 双向耦合东北美国 12NE3 一日积分与 EPA AQS 地表 O₃ 对照",
       "url": "../EarthModelHub/docs/simulations/?q=%40advanced_official_benchmarks%2Fwrfcmaq%2FCMAQv6.0%2Fepa_twoway",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_6430_part_f909019f98",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM-CNP · f19 · CRU-JRA 2.5 · AD 30d · Partition 64",
-      "description": "ELM-CNP f19 短测，作物关闭、灌溉关闭，CRU-JRA v2.5。 partition64_20261118",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Felm_cnp_ad_f19_6430_part_f909019f98",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clow_2025_james_completed/e3sm/E3SM_v3_0_2/elm_cnp_ad_f19_74a3a77914",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM-CNP · f19 · CRU-JRA 2.5 · AD 30d · AMD64",
-      "description": "ELM-CNP f19 短测，作物关闭、灌溉关闭，CRU-JRA v2.5。 amd64_20261117",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clow_2025_james_completed%2Fe3sm%2FE3SM_v3_0_2%2Felm_cnp_ad_f19_74a3a77914",
       "date": "2026-12-05T08:33:20Z",
       "change": "updated"
     },

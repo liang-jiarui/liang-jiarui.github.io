@@ -4672,8 +4672,8 @@
     "name": "qsat_compile",
     "model": "clmjax",
     "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
     "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
     "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
     "compset": "",
@@ -4727,10 +4727,10 @@
     "name": "qsat_gpu",
     "model": "clmjax",
     "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
     "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
-    "description": "在 Slurm 分配的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
+    "description": "在 Slurm 或 SSH 指定节点的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
     "compset": "",
     "res": "",
     "group": "CLM-JAX",
@@ -4750,9 +4750,15 @@
     },
     "run_notice": {
       "status": "completed",
-      "finished_at": "2026-12-06T02:40:04Z"
+      "finished_at": "2026-12-06T08:02:16Z"
     },
     "run_notices": [
+      {
+        "run_id": "4f21c4a71757424999f1054b0c737946",
+        "status": "completed",
+        "started_at": "2026-12-06T08:00:51Z",
+        "finished_at": "2026-12-06T08:02:16Z"
+      },
       {
         "run_id": "8cb229db1d5a429192a45bdaf331a2d3",
         "status": "completed",
@@ -4761,7 +4767,7 @@
       }
     ],
     "created_at": "2026-12-06T02:39:24Z",
-    "result_time": "2026-12-06T02:40:04Z",
+    "result_time": "2026-12-06T08:02:16Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -4778,13 +4784,47 @@
     }
   },
   {
+    "id": "@clmjax/clmjax/v3.2.46/gswp3_gpu_preflight",
+    "task": "clmjax",
+    "name": "gswp3_gpu_preflight",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
+    "title": "CLM-JAX v3.2.46 · f09 GPU 输入预检",
+    "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f09_g17",
+    "group": "CLM-JAX",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T08:05:06Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/gswp3_gpu_preflight"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/gswp3_gpu_preflight"
+      ]
+    }
+  },
+  {
     "id": "@clmjax/cesm/cesm2_1_5/f09_performance_seed",
     "task": "clmjax",
     "name": "clmjax_f09_performance_seed",
     "model": "cesm",
     "version": "cesm2_1_5",
-    "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
     "title": "CLM-JAX 性能初值 · 原生 CLM5.0 f09 灌溉 BGC-Crop",
     "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。",
     "compset": "I1850Clm50BgcCrop",
@@ -4849,8 +4889,8 @@
     "name": "performance_cpu_1yr",
     "model": "clmjax",
     "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
     "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
     "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
     "compset": "",
@@ -4966,8 +5006,8 @@
     "name": "performance_gpu_1yr",
     "model": "clmjax",
     "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
     "title": "CLM-JAX v3.2.46 · f09 一年积分 · GPU",
     "description": "双精度，单 GPU，GSWP3 强迫与原生 CLM5.0 初值。与 CPU 案例使用相同的输入与输出间隔。",
     "compset": "",
@@ -5104,6 +5144,61 @@
       ],
       "case_configs": [
         "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/performance_gpu_1yr"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/paper_wfde5_2019_2023",
+    "task": "clmjax",
+    "name": "paper_wfde5_2019_2023",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装、性能试验与论文基准",
+    "task_about": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
+    "title": "CLM-JAX v3.2.46 · 全球五年 CLM5.0 数值基准",
+    "description": "在 gpu01 上用 WFDE5 v3.0 驱动双精度 CLM-JAX，与同一重启和强迫的原生 CLM5.0 对照，按论文使用十成员 CLM 扰动集合核查 32 个变量。",
+    "compset": "I2000Clm50BgcCrop",
+    "res": "f09_g17",
+    "group": "Yuan et al. 2026",
+    "role": "benchmark",
+    "category": "benchmark_candidate",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "2019-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T08:04:51Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "252dfd62d5114c588abdef94a14e8e5e",
+        "status": "failed",
+        "started_at": "2026-12-06T08:04:48Z",
+        "finished_at": "2026-12-06T08:04:51Z"
+      }
+    ],
+    "created_at": "2026-12-06T08:04:48Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/paper_wfde5_2019_2023"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/paper_wfde5_2019_2023"
       ]
     }
   },
@@ -36028,10 +36123,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 55.16266170935743,
-    "estimated_finish_at": "2026-12-07T16:39:45Z",
-    "model_date": "0885-12-19",
-    "model_date_observed_at": "2026-12-06T08:00:59Z",
+    "live_speed_sypd": 54.92990600772977,
+    "estimated_finish_at": "2026-12-07T16:47:59Z",
+    "model_date": "0886-02-23",
+    "model_date_observed_at": "2026-12-06T08:05:39Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37269,10 +37364,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.15822336610141,
-    "estimated_finish_at": "2026-12-09T11:14:17Z",
-    "model_date": "0225-09-25",
-    "model_date_observed_at": "2026-12-06T08:00:59Z",
+    "live_speed_sypd": 43.098514202031915,
+    "estimated_finish_at": "2026-12-09T11:20:29Z",
+    "model_date": "0225-11-15",
+    "model_date_observed_at": "2026-12-06T08:05:36Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37654,10 +37749,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 49.868800779733036,
-    "estimated_finish_at": "2026-12-12T00:09:35Z",
-    "model_date": "0078-02-11",
-    "model_date_observed_at": "2026-12-06T08:01:00Z",
+    "live_speed_sypd": 49.605640881159246,
+    "estimated_finish_at": "2026-12-12T00:52:51Z",
+    "model_date": "0078-04-11",
+    "model_date_observed_at": "2026-12-06T08:05:37Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37941,10 +38036,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.990651352692026,
-    "estimated_finish_at": "2026-12-13T13:40:13Z",
-    "model_date": "0049-12-09",
-    "model_date_observed_at": "2026-12-06T08:00:58Z",
+    "live_speed_sypd": 42.89506346752762,
+    "estimated_finish_at": "2026-12-13T14:03:29Z",
+    "model_date": "0050-01-28",
+    "model_date_observed_at": "2026-12-06T08:05:37Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

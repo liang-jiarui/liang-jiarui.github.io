@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:42:51Z",
+  "updated_at": "2026-12-06T13:29:41Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2504,6 +2504,25 @@
         "初始状态"
       ],
       "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_step",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f19 · CESM2.1.5 雨养 GPU 单步",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_gpu_step",
+      "keywords": [
+        "@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_step",
+        "CLM-JAX",
+        "CLM-JAX 安装与性能试验",
+        "I1850Clm50BgcCrop",
+        "clmjax",
+        "f19_cesm215_gpu_step",
+        "f19_g17",
+        "smoke",
+        "v3.2.46"
+      ],
+      "description": "复用原生 CESM2.1.5 一天试验的 f19 MCT 陆面及耦合器检查点，在 gpu01 验证一个 1800 秒陆面步。"
     },
     {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_crujra25_ad",
@@ -41652,6 +41671,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_step",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f19 · CESM2.1.5 雨养 GPU 单步",
+      "description": "复用原生 CESM2.1.5 一天试验的 f19 MCT 陆面及耦合器检查点，在 gpu01 验证一个 1800 秒陆面步。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_gpu_step",
+      "date": "2026-12-06T13:29:41Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:clmjax",
       "hub": "EMH",
       "type": "Task",
@@ -41905,16 +41934,6 @@
       "title": "Leach et al. 2021 · FaIR v2 climate response",
       "description": "Run the archived FaIR v2 workflow and compare historical and scenario responses with the paper.",
       "url": "paper-replicates/#leach-2021-fair-v2",
-      "date": "2026-12-05T08:48:38Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-CAMx-GFS · 2023-06-01 京津冀 O₃ 与 PM₂.₅ 回报",
-      "description": "GFS 驱动 WRF，使用 C08 的京津冀排放、化学重启和侧边界运行 CAMx CB05/CF；对照同期空气质量站观测。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40wrfcamx_gfs%2Fwrfcamx%2FCAMx_v6.20%2Fchemistry_20230601",
       "date": "2026-12-05T08:48:38Z",
       "change": "updated"
     },

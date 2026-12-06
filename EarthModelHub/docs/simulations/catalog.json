@@ -4868,9 +4868,21 @@
     "failed": true,
     "run_notice": {
       "status": "failed",
-      "finished_at": "2026-12-06T03:17:58Z"
+      "finished_at": "2026-12-06T03:28:08Z"
     },
     "run_notices": [
+      {
+        "run_id": "e8f2ed4b0ff54fe288147654f1e7071b",
+        "status": "failed",
+        "started_at": "2026-12-06T03:22:00Z",
+        "finished_at": "2026-12-06T03:28:08Z"
+      },
+      {
+        "run_id": "b14430803751405e8f6857ef307b55d4",
+        "status": "failed",
+        "started_at": "2026-12-06T03:19:19Z",
+        "finished_at": "2026-12-06T03:20:10Z"
+      },
       {
         "run_id": "55d190338bed4a5080feca578d03e54a",
         "status": "failed",
@@ -4932,9 +4944,21 @@
     "failed": true,
     "run_notice": {
       "status": "failed",
-      "finished_at": "2026-12-06T03:17:58Z"
+      "finished_at": "2026-12-06T03:25:30Z"
     },
     "run_notices": [
+      {
+        "run_id": "3cd85cfa379f4cc982bc23edb7ff9356",
+        "status": "failed",
+        "started_at": "2026-12-06T03:22:00Z",
+        "finished_at": "2026-12-06T03:25:30Z"
+      },
+      {
+        "run_id": "0adec4725cf4467180a6ac5b419558c0",
+        "status": "failed",
+        "started_at": "2026-12-06T03:19:19Z",
+        "finished_at": "2026-12-06T03:20:23Z"
+      },
       {
         "run_id": "1bf985aad9ca4f1ab4a630328d0c58d3",
         "status": "failed",
@@ -16316,6 +16340,7 @@
     "res": "ne4pg2_ne4pg2",
     "group": "EAMxx (SCREAM)",
     "role": "smoke",
+    "gallery_model": "eamxx",
     "category": "smoke",
     "period": {
       "start": "2010-01-01",
@@ -16430,6 +16455,7 @@
     "res": "ne4pg2_ne4pg2",
     "group": "EAMxx (SCREAM)",
     "role": "smoke",
+    "gallery_model": "eamxx",
     "category": "smoke",
     "period": {
       "start": "2010-01-01",
@@ -16438,6 +16464,34 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "live_speed_sypd": 5.967537700011511,
+    "estimated_finish_at": "2026-12-06T03:40:28Z",
+    "model_date": "2010-01-11",
+    "model_date_observed_at": "2026-12-06T03:26:35Z",
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput16",
+          "cores": 4
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-4690fafd5c0531ca969d2738cd3c4288",
+        "status": "running",
+        "started_at": "2026-12-06T03:19:53Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "9d94d9bba98b4480aaf8f46d14822492",
+        "status": "running",
+        "started_at": "2026-12-06T03:19:46Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-06T03:17:31Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -16446,6 +16500,9 @@
       "check": "python -m src.simulations check @eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/eamxx_f2010_ne4_1m/run"
+      ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
@@ -35853,9 +35910,9 @@
     },
     "running": true,
     "live_speed_sypd": 51.7396803145047,
-    "estimated_finish_at": "2026-12-07T18:50:51Z",
-    "model_date": "0875-09-14",
-    "model_date_observed_at": "2026-12-06T03:16:51Z",
+    "estimated_finish_at": "2026-12-07T18:50:29Z",
+    "model_date": "0876-02-03",
+    "model_date_observed_at": "2026-12-06T03:27:19Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37093,10 +37150,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.39230804394533,
-    "estimated_finish_at": "2026-12-09T12:30:28Z",
-    "model_date": "0217-07-12",
-    "model_date_observed_at": "2026-12-06T03:16:53Z",
+    "live_speed_sypd": 42.47671232876712,
+    "estimated_finish_at": "2026-12-09T12:20:49Z",
+    "model_date": "0217-11-01",
+    "model_date_observed_at": "2026-12-06T03:27:20Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37478,10 +37535,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 53.05621162021729,
-    "estimated_finish_at": "2026-12-11T15:43:16Z",
-    "model_date": "0068-03-22",
-    "model_date_observed_at": "2026-12-06T03:16:54Z",
+    "live_speed_sypd": 52.76355966404471,
+    "estimated_finish_at": "2026-12-11T16:27:37Z",
+    "model_date": "0068-08-05",
+    "model_date_observed_at": "2026-12-06T03:27:21Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37765,10 +37822,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.945649279564485,
-    "estimated_finish_at": "2026-12-13T13:51:16Z",
-    "model_date": "0041-06-19",
-    "model_date_observed_at": "2026-12-06T03:16:58Z",
+    "live_speed_sypd": 42.88598606290242,
+    "estimated_finish_at": "2026-12-13T14:06:12Z",
+    "model_date": "0041-10-10",
+    "model_date_observed_at": "2026-12-06T03:27:23Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

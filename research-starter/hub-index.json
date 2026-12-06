@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:17:53Z",
+  "updated_at": "2026-12-06T02:26:23Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7073,6 +7073,50 @@
         "全耦合短测"
       ],
       "description": "从冷启动通过 SSH 直接积分 1 年，检查十二个月的平均输出及终点重启归档。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_f2010_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM-MMF · F2010-MMF1 · ne4 在线 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_f2010_ne4_1d",
+      "keywords": [
+        "2010-01-01",
+        "2010-01-02",
+        "@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_f2010_ne4_1d",
+        "E3SM-MMF (SAM++)",
+        "E3SM-MMF · 在线短测",
+        "E3SM_v3_0_2",
+        "F2010-MMF1",
+        "e3sm",
+        "e3sm_mmf_smoke",
+        "mmf1_f2010_ne4_1d",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "使用规定的气候态海温和海冰，冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM-MMF · FRCE-MMF1 · ne4 理想化海洋 1 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_frce_ne4_1d",
+      "keywords": [
+        "2000-01-01",
+        "2000-01-02",
+        "@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
+        "E3SM-MMF (SAM++)",
+        "E3SM-MMF · 在线短测",
+        "E3SM_v3_0_2",
+        "FRCE-MMF1",
+        "e3sm",
+        "e3sm_mmf_smoke",
+        "mmf1_frce_ne4_1d",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "在规定均匀海温的理想化海洋上冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。"
     },
     {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
@@ -34065,6 +34109,16 @@
       ]
     },
     {
+      "id": "emh:task:e3sm_mmf_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM-MMF · 在线短测",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_mmf_smoke",
+      "keywords": [
+        "e3sm_mmf_smoke"
+      ]
+    },
+    {
       "id": "emh:task:e3sm_ocean_smoke",
       "hub": "EMH",
       "type": "Task",
@@ -41334,6 +41388,35 @@
   ],
   "recent": [
     {
+      "id": "emh:task:e3sm_mmf_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM-MMF · 在线短测",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_mmf_smoke",
+      "date": "2026-12-06T02:26:23Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_f2010_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM-MMF · F2010-MMF1 · ne4 在线 1 天",
+      "description": "使用规定的气候态海温和海冰，冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_f2010_ne4_1d",
+      "date": "2026-12-06T02:26:23Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM-MMF · FRCE-MMF1 · ne4 理想化海洋 1 天",
+      "description": "在规定均匀海温的理想化海洋上冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_frce_ne4_1d",
+      "date": "2026-12-06T02:26:23Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:cesm213_install",
       "hub": "EMH",
       "type": "Task",
@@ -41570,36 +41653,6 @@
       "url": "../EarthModelHub/docs/simulations/?q=%40wrfcamx_gfs%2Fwrfcamx%2FCAMx_v7.10%2Fhindcast_20230707",
       "date": "2026-12-05T08:33:20Z",
       "change": "added"
-    },
-    {
-      "id": "emh:simulation:@wrfcamx_gfs/wrfcamx/CAMx_v7.10/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-CAMx-GFS · 6 小时预报短测",
-      "description": "NOAA GFS 0.25° → WPS → WRF → WRF-CAMx → CAMx 惰性示踪剂。核对逐小时气象与示踪剂输出。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40wrfcamx_gfs%2Fwrfcamx%2FCAMx_v7.10%2Fsmoke",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:fireearth_clm6_crujra",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "CLM6.0 · f19 · BGC-CROP · CRU–JRA 气象对照",
-      "description": "独立 CTSM 5.4.002，全球 f19。两套气象各做 360 年 AD、600 年 Post-AD 和 1850 年起的历史积分。",
-      "url": "../EarthModelHub/docs/simulations/?task=fireearth_clm6_crujra",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@advanced_official_benchmarks/cesm/cesm3_0_beta06/ncar_prealpha_b1850",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "NCAR CESM3 beta06 · B1850C_LTso 续算基准",
-      "description": "已核对 NCAR 192 案例的源修改和运行配置。启动前须备齐 0093-01-01 的完整组件重启集及与续算窗口匹配的官方历史产物。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40advanced_official_benchmarks%2Fcesm%2Fcesm3_0_beta06%2Fncar_prealpha_b1850",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "updated"
     },
     {
       "id": "obshub:analysis:nasa_gistemp_v4",

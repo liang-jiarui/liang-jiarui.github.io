@@ -3363,8 +3363,8 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-06T02:10:27Z",
-    "created_at_kind": "configuration",
+    "created_at": "2026-12-06T02:16:44Z",
+    "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -3372,11 +3372,14 @@
       "preview": "python -m src.simulations reproduce @cesm213_install/cesm/cesm2_1_3/f2000climo_one_day --dry-run"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/cesm2_1_3/scratch/cesm213_F2000climo_f19_1d/run"
+      ],
       "models": [
         "EarthModelHub/model/cesm/cesm2_1_3"
       ],
-      "case_configs": [
-        "EarthModelHub/config/tasks/models/cesm213_install/cesm/cesm2_1_3/f2000climo_one_day"
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_1_3/cesm213_F2000climo_f19_1d"
       ]
     }
   },
@@ -15482,6 +15485,101 @@
     }
   },
   {
+    "id": "@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
+    "task": "e3sm_mmf_smoke",
+    "name": "mmf1_frce_ne4_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM-MMF · 在线短测",
+    "task_about": "",
+    "title": "E3SM-MMF · FRCE-MMF1 · ne4 理想化海洋 1 天",
+    "description": "在规定均匀海温的理想化海洋上冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
+    "compset": "FRCE-MMF1",
+    "res": "ne4pg2_ne4pg2",
+    "group": "E3SM-MMF (SAM++)",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2000-01-01",
+      "end": "2000-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T02:20:32Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/mmf1_frce_ne4_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_f2010_ne4_1d",
+    "task": "e3sm_mmf_smoke",
+    "name": "mmf1_f2010_ne4_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM-MMF · 在线短测",
+    "task_about": "",
+    "title": "E3SM-MMF · F2010-MMF1 · ne4 在线 1 天",
+    "description": "使用规定的气候态海温和海冰，冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
+    "compset": "F2010-MMF1",
+    "res": "ne4pg2_ne4pg2",
+    "group": "E3SM-MMF (SAM++)",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2010-01-01",
+      "end": "2010-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T02:19:29Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "72d12fc08c3b4e6883040f90d312ef01",
+        "status": "failed",
+        "started_at": "2026-12-06T02:19:29Z",
+        "finished_at": "2026-12-06T02:19:29Z"
+      }
+    ],
+    "created_at": "2026-12-06T02:14:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_f2010_ne4_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/mmf1_f2010_ne4_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/mmf1_f2010_ne4_1d"
+      ]
+    }
+  },
+  {
     "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
     "task": "e3sm_ocean_smoke",
     "name": "cmpaso_iaf_oqu240_1d",
@@ -15887,12 +15985,29 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "failed": true,
-    "run_notice": {
-      "status": "failed",
-      "finished_at": "2026-12-06T02:11:38Z"
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput7",
+          "cores": 6
+        }
+      ]
     },
     "run_notices": [
+      {
+        "run_id": "67a56e68b4c54a70830d14bc5b567a5b",
+        "status": "running",
+        "started_at": "2026-12-06T02:20:02Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "5afef387cfed4c77bba8794c51b5c25a",
+        "status": "failed",
+        "started_at": "2026-12-06T02:13:19Z",
+        "finished_at": "2026-12-06T02:18:15Z"
+      },
       {
         "run_id": "a6397d10a73245b8ac8172e4f9a6f4db",
         "status": "failed",
@@ -35317,10 +35432,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.447760171175766,
-    "estimated_finish_at": "2026-12-07T19:03:53Z",
-    "model_date": "0873-05-27",
-    "model_date_observed_at": "2026-12-06T02:12:00Z",
+    "live_speed_sypd": 51.55068493150685,
+    "estimated_finish_at": "2026-12-07T18:59:18Z",
+    "model_date": "0873-10-03",
+    "model_date_observed_at": "2026-12-06T02:22:11Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36558,10 +36673,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.7872674356591,
-    "estimated_finish_at": "2026-12-09T11:44:42Z",
-    "model_date": "0215-08-16",
-    "model_date_observed_at": "2026-12-06T02:12:02Z",
+    "live_speed_sypd": 42.57131525154834,
+    "estimated_finish_at": "2026-12-09T12:09:40Z",
+    "model_date": "0215-12-02",
+    "model_date_observed_at": "2026-12-06T02:22:11Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36944,9 +37059,9 @@
     },
     "running": true,
     "live_speed_sypd": 52.9972602739726,
-    "estimated_finish_at": "2026-12-11T15:52:14Z",
-    "model_date": "0065-10-30",
-    "model_date_observed_at": "2026-12-06T02:12:03Z",
+    "estimated_finish_at": "2026-12-11T15:51:57Z",
+    "model_date": "0066-03-19",
+    "model_date_observed_at": "2026-12-06T02:22:11Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37230,10 +37345,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.96671446441102,
-    "estimated_finish_at": "2026-12-13T13:44:10Z",
-    "model_date": "0039-08-01",
-    "model_date_observed_at": "2026-12-06T02:12:02Z",
+    "live_speed_sypd": 42.85877818903346,
+    "estimated_finish_at": "2026-12-13T14:11:17Z",
+    "model_date": "0039-11-20",
+    "model_date_observed_at": "2026-12-06T02:22:14Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

@@ -3367,9 +3367,8 @@
       "sypd": 3.51,
       "source": "model_timing"
     },
-    "running": true,
     "pe_layout": {
-      "status": "running",
+      "status": "completed",
       "allocations": [
         {
           "nodes": "comput20",
@@ -3377,12 +3376,16 @@
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-06T02:32:08Z"
+    },
     "run_notices": [
       {
         "run_id": "98dd23a97aa14d9c952f21d2d4281375",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-06T02:28:33Z",
-        "finished_at": ""
+        "finished_at": "2026-12-06T02:32:08Z"
       },
       {
         "run_id": "3c342be1a0a84e92a51ae9cb044a6148",
@@ -3392,6 +3395,7 @@
       }
     ],
     "created_at": "2026-12-06T02:16:44Z",
+    "result_time": "2026-12-06T02:32:08Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -3408,6 +3412,9 @@
       ],
       "cases": [
         "EarthModelHub/cases/cesm/cesm2_1_3/cesm213_F2000climo_f19_1d"
+      ],
+      "archives": [
+        "EarthModelHub/archive/cesm/cesm2_1_3/cesm213_F2000climo_f19_1d"
       ]
     }
   },
@@ -4711,6 +4718,62 @@
       ],
       "cases": [
         "EarthModelHub/cases/clmjax/v3.2.46/qsat_compile"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/qsat_gpu",
+    "task": "clmjax",
+    "name": "qsat_gpu",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装验收",
+    "task_about": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。",
+    "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
+    "description": "在 Slurm 分配的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
+    "compset": "",
+    "res": "",
+    "group": "CLM-JAX",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "pe_layout": {
+      "status": "completed",
+      "allocations": [
+        {
+          "nodes": "gpu01",
+          "cores": 2
+        }
+      ]
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-06T02:40:04Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "8cb229db1d5a429192a45bdaf331a2d3",
+        "status": "completed",
+        "started_at": "2026-12-06T02:39:24Z",
+        "finished_at": "2026-12-06T02:40:04Z"
+      }
+    ],
+    "created_at": "2026-12-06T02:39:24Z",
+    "result_time": "2026-12-06T02:40:04Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/qsat_gpu"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/qsat_gpu"
       ]
     }
   },
@@ -15534,6 +15597,10 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "simulation_speed": {
+      "sypd": 0.71,
+      "source": "model_timing"
+    },
     "running": true,
     "pe_layout": {
       "status": "running",
@@ -15545,6 +15612,12 @@
       ]
     },
     "run_notices": [
+      {
+        "run_id": "legacy-49fa8e74734c5ff58ffd7c5d825e9965",
+        "status": "completed",
+        "started_at": "2026-12-06T02:35:12Z",
+        "finished_at": "2026-12-06T02:40:56Z"
+      },
       {
         "run_id": "1b31486cc6094f469d33c9bd8ff96eff",
         "status": "running",
@@ -15565,6 +15638,7 @@
       }
     ],
     "created_at": "2026-12-06T02:20:32Z",
+    "result_time": "2026-12-06T02:40:56Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -16043,22 +16117,29 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
-    "pe_layout": {
-      "status": "running",
-      "allocations": [
-        {
-          "nodes": "comput7",
-          "cores": 6
-        }
-      ]
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T02:40:08Z"
     },
     "run_notices": [
       {
+        "run_id": "a766bc7c57a84d129393ab8f328f46ed",
+        "status": "failed",
+        "started_at": "2026-12-06T02:40:08Z",
+        "finished_at": "2026-12-06T02:40:08Z"
+      },
+      {
+        "run_id": "d1bcc7c6c51d4839b93d3bebaa01ff01",
+        "status": "failed",
+        "started_at": "2026-12-06T02:35:34Z",
+        "finished_at": "2026-12-06T02:39:14Z"
+      },
+      {
         "run_id": "bf2e792b24b949abba1ab9c030c4df81",
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-06T02:30:56Z",
-        "finished_at": ""
+        "finished_at": "2026-12-06T02:34:31Z"
       },
       {
         "run_id": "67a56e68b4c54a70830d14bc5b567a5b",
@@ -35496,10 +35577,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.184600272601976,
-    "estimated_finish_at": "2026-12-07T19:16:34Z",
-    "model_date": "0874-01-25",
-    "model_date_observed_at": "2026-12-06T02:30:49Z",
+    "live_speed_sypd": 50.978114208612524,
+    "estimated_finish_at": "2026-12-07T19:26:27Z",
+    "model_date": "0874-05-29",
+    "model_date_observed_at": "2026-12-06T02:40:23Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36737,10 +36818,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.439515513927454,
-    "estimated_finish_at": "2026-12-09T12:24:48Z",
-    "model_date": "0216-03-06",
-    "model_date_observed_at": "2026-12-06T02:30:49Z",
+    "live_speed_sypd": 42.41589864385848,
+    "estimated_finish_at": "2026-12-09T12:27:32Z",
+    "model_date": "0216-06-17",
+    "model_date_observed_at": "2026-12-06T02:40:24Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37122,10 +37203,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.63197971475781,
-    "estimated_finish_at": "2026-12-11T16:47:46Z",
-    "model_date": "0066-07-10",
-    "model_date_observed_at": "2026-12-06T02:30:53Z",
+    "live_speed_sypd": 52.89513961333161,
+    "estimated_finish_at": "2026-12-11T16:07:46Z",
+    "model_date": "0066-11-14",
+    "model_date_observed_at": "2026-12-06T02:40:26Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37410,9 +37491,9 @@
     },
     "running": true,
     "live_speed_sypd": 42.89506346752762,
-    "estimated_finish_at": "2026-12-13T14:02:07Z",
-    "model_date": "0040-02-22",
-    "model_date_observed_at": "2026-12-06T02:30:51Z",
+    "estimated_finish_at": "2026-12-13T14:02:10Z",
+    "model_date": "0040-06-06",
+    "model_date_observed_at": "2026-12-06T02:40:27Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

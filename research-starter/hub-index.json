@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:34:43Z",
+  "updated_at": "2026-12-06T02:43:34Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2499,6 +2499,23 @@
         "v3.2.46"
       ],
       "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_gpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_gpu",
+      "keywords": [
+        "@clmjax/clmjax/v3.2.46/qsat_gpu",
+        "CLM-JAX",
+        "CLM-JAX 安装验收",
+        "clmjax",
+        "qsat_gpu",
+        "smoke",
+        "v3.2.46"
+      ],
+      "description": "在 Slurm 分配的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。"
     },
     {
       "id": "emh:simulation:@clow_2025_james/cesm/cesm2_1_5/e01_jra_smoke_000101_GOMIPECOIAF_JRA-1p4-2018_TL319_g17_00010101-00010101",
@@ -41388,6 +41405,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_gpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
+      "description": "在 Slurm 分配的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_gpu",
+      "date": "2026-12-06T02:43:34Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
       "hub": "EMH",
       "type": "Simulation",
@@ -41641,16 +41668,6 @@
       "title": "ORCHIDEE 2.2 Urban · AU-Preston 单站一天短测",
       "description": "离线单点冷启动，使用 Urban-PLUMBER 气象强迫、规定植被和壤土。终点核对半小时感热、潜热和日末重启。",
       "url": "../EarthModelHub/docs/simulations/?q=%40land_surface%2Forchidee%2F2.2-urban%2Fsmoke",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@wrfcamx_gfs/wrfcamx/CAMx_v7.10/hindcast_20230707",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-CAMx-GFS · 2023-07-07 回报与站点对照",
-      "description": "NCAR GDEX 的历史 GFS 0.25° 预报驱动 WRF 与 CAMx 惰性示踪剂；使用 NOAA ISD 地面站核对 WRF 气象。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40wrfcamx_gfs%2Fwrfcamx%2FCAMx_v7.10%2Fhindcast_20230707",
       "date": "2026-12-05T08:33:20Z",
       "change": "added"
     },

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:43:34Z",
+  "updated_at": "2026-12-06T02:58:24Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2484,6 +2484,28 @@
       "description": "MERRA2 · fullchem；SoilNOx=off，GFED=on，FINN=off"
     },
     {
+      "id": "emh:simulation:@clmjax/cesm/cesm2_1_5/f09_performance_seed",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX 性能初值 · 原生 CLM5.0 f09 灌溉 BGC-Crop",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fcesm%2Fcesm2_1_5%2Ff09_performance_seed",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-02",
+        "@clmjax/cesm/cesm2_1_5/f09_performance_seed",
+        "CLM-JAX 安装与性能试验",
+        "I1850Clm50BgcCrop",
+        "cesm",
+        "cesm2_1_5",
+        "clmjax",
+        "clmjax_f09_performance_seed",
+        "f09_g17",
+        "smoke",
+        "初始状态"
+      ],
+      "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。"
+    },
+    {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_compile",
       "hub": "EMH",
       "type": "Simulation",
@@ -2492,7 +2514,7 @@
       "keywords": [
         "@clmjax/clmjax/v3.2.46/qsat_compile",
         "CLM-JAX",
-        "CLM-JAX 安装验收",
+        "CLM-JAX 安装与性能试验",
         "clmjax",
         "qsat_compile",
         "smoke",
@@ -2509,7 +2531,7 @@
       "keywords": [
         "@clmjax/clmjax/v3.2.46/qsat_gpu",
         "CLM-JAX",
-        "CLM-JAX 安装验收",
+        "CLM-JAX 安装与性能试验",
         "clmjax",
         "qsat_gpu",
         "smoke",
@@ -33823,12 +33845,12 @@
       "id": "emh:task:clmjax",
       "hub": "EMH",
       "type": "Task",
-      "title": "CLM-JAX 安装验收",
+      "title": "CLM-JAX 安装与性能试验",
       "url": "../EarthModelHub/docs/simulations/?task=clmjax",
       "keywords": [
         "clmjax"
       ],
-      "description": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。"
+      "description": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。"
     },
     {
       "id": "emh:task:clow_2025_james",
@@ -41405,14 +41427,44 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@clmjax/cesm/cesm2_1_5/f09_performance_seed",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX 性能初值 · 原生 CLM5.0 f09 灌溉 BGC-Crop",
+      "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fcesm%2Fcesm2_1_5%2Ff09_performance_seed",
+      "date": "2026-12-06T02:58:24Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:clmjax",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CLM-JAX 安装与性能试验",
+      "description": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+      "url": "../EarthModelHub/docs/simulations/?task=clmjax",
+      "date": "2026-12-06T02:58:24Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_compile",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
+      "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_compile",
+      "date": "2026-12-06T02:58:24Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_gpu",
       "hub": "EMH",
       "type": "Simulation",
       "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
       "description": "在 Slurm 分配的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_gpu",
-      "date": "2026-12-06T02:43:34Z",
-      "change": "added"
+      "date": "2026-12-06T02:58:24Z",
+      "change": "updated"
     },
     {
       "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
@@ -41479,26 +41531,6 @@
       "description": "用 CIME 启动 EAMxx，与 ELM、规定海温和海冰组件在线耦合，验证一天积分和终点重启归档。",
       "url": "../EarthModelHub/docs/simulations/?q=%40eamxx_smoke%2Fe3sm%2FE3SM_v3_0_2%2Feamxx_f2010_ne4_1d",
       "date": "2026-12-06T02:17:53Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:clmjax",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "CLM-JAX 安装验收",
-      "description": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。",
-      "url": "../EarthModelHub/docs/simulations/?task=clmjax",
-      "date": "2026-12-06T02:06:43Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_compile",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
-      "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_compile",
-      "date": "2026-12-06T02:06:43Z",
       "change": "added"
     },
     {
@@ -41658,16 +41690,6 @@
       "title": "ORCHIDEE 2.2 Urban · AU-Preston 观测基准",
       "description": "用站点观测检验规定植被和裸土城市表示下的半小时感热、潜热和净辐射。",
       "url": "../EarthModelHub/docs/simulations/?q=%40land_surface%2Forchidee%2F2.2-urban%2Fbenchmark_au_preston_observed",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@land_surface/orchidee/2.2-urban/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ORCHIDEE 2.2 Urban · AU-Preston 单站一天短测",
-      "description": "离线单点冷启动，使用 Urban-PLUMBER 气象强迫、规定植被和壤土。终点核对半小时感热、潜热和日末重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40land_surface%2Forchidee%2F2.2-urban%2Fsmoke",
       "date": "2026-12-05T08:33:20Z",
       "change": "added"
     },

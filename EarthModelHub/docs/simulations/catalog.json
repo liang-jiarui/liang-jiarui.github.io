@@ -4672,8 +4672,8 @@
     "name": "qsat_compile",
     "model": "clmjax",
     "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装验收",
-    "task_about": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
     "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
     "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
     "compset": "",
@@ -4727,8 +4727,8 @@
     "name": "qsat_gpu",
     "model": "clmjax",
     "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装验收",
-    "task_about": "验证论文源码包安装，并编译与执行双精度饱和比湿内核。",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
     "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
     "description": "在 Slurm 分配的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
     "compset": "",
@@ -4774,6 +4774,44 @@
       ],
       "cases": [
         "EarthModelHub/cases/clmjax/v3.2.46/qsat_gpu"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/cesm/cesm2_1_5/f09_performance_seed",
+    "task": "clmjax",
+    "name": "clmjax_f09_performance_seed",
+    "model": "cesm",
+    "version": "cesm2_1_5",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "title": "CLM-JAX 性能初值 · 原生 CLM5.0 f09 灌溉 BGC-Crop",
+    "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f09_g17",
+    "group": "初始状态",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T02:52:27Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/cesm/cesm2_1_5/f09_performance_seed"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_1_5"
+      ],
+      "cases": [
+        "EarthModelHub/cases/cesm/cesm2_1_5/clmjax_f09_performance_seed"
       ]
     }
   },
@@ -15601,9 +15639,8 @@
       "sypd": 0.71,
       "source": "model_timing"
     },
-    "running": true,
     "pe_layout": {
-      "status": "running",
+      "status": "completed",
       "allocations": [
         {
           "nodes": "comput15",
@@ -15611,18 +15648,22 @@
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-06T02:48:35Z"
+    },
     "run_notices": [
       {
-        "run_id": "legacy-e5133775c9452f09342ede83890ac664",
-        "status": "running",
-        "started_at": "2026-12-06T02:43:02Z",
-        "finished_at": ""
+        "run_id": "95d5bf4ced27432ba3591f158c1570b1",
+        "status": "completed",
+        "started_at": "2026-12-06T02:42:57Z",
+        "finished_at": "2026-12-06T02:48:36Z"
       },
       {
-        "run_id": "95d5bf4ced27432ba3591f158c1570b1",
-        "status": "running",
-        "started_at": "2026-12-06T02:42:57Z",
-        "finished_at": ""
+        "run_id": "legacy-e5133775c9452f09342ede83890ac664",
+        "status": "completed",
+        "started_at": "2026-12-06T02:43:02Z",
+        "finished_at": "2026-12-06T02:48:35Z"
       },
       {
         "run_id": "1b31486cc6094f469d33c9bd8ff96eff",
@@ -15644,6 +15685,7 @@
       }
     ],
     "created_at": "2026-12-06T02:20:32Z",
+    "result_time": "2026-12-06T02:48:36Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -15661,6 +15703,7 @@
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d"
       ],
       "archives": [
+        "EarthModelHub/archive/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d/ssh-recheck",
         "EarthModelHub/archive/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d"
       ]
     }
@@ -35596,10 +35639,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 50.68645526993463,
-    "estimated_finish_at": "2026-12-07T19:40:49Z",
-    "model_date": "0874-08-03",
-    "model_date_observed_at": "2026-12-06T02:45:49Z",
+    "live_speed_sypd": 51.28767123287671,
+    "estimated_finish_at": "2026-12-07T19:11:50Z",
+    "model_date": "0874-11-03",
+    "model_date_observed_at": "2026-12-06T02:52:41Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36837,10 +36880,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.30771577630655,
-    "estimated_finish_at": "2026-12-09T12:40:15Z",
-    "model_date": "0216-08-12",
-    "model_date_observed_at": "2026-12-06T02:45:47Z",
+    "live_speed_sypd": 42.10558377180625,
+    "estimated_finish_at": "2026-12-09T13:03:53Z",
+    "model_date": "0216-10-24",
+    "model_date_observed_at": "2026-12-06T02:52:40Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37222,10 +37265,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.92455848964604,
-    "estimated_finish_at": "2026-12-11T16:03:08Z",
-    "model_date": "0067-01-28",
-    "model_date_observed_at": "2026-12-06T02:45:51Z",
+    "live_speed_sypd": 52.661252228503514,
+    "estimated_finish_at": "2026-12-11T16:43:02Z",
+    "model_date": "0067-05-01",
+    "model_date_observed_at": "2026-12-06T02:52:43Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37509,10 +37552,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.834914726790124,
-    "estimated_finish_at": "2026-12-13T14:17:18Z",
-    "model_date": "0040-08-03",
-    "model_date_observed_at": "2026-12-06T02:45:49Z",
+    "live_speed_sypd": 42.85877818903346,
+    "estimated_finish_at": "2026-12-13T14:11:17Z",
+    "model_date": "0040-10-17",
+    "model_date_observed_at": "2026-12-06T02:52:42Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

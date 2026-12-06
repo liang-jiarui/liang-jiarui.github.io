@@ -4750,9 +4750,15 @@
     },
     "run_notice": {
       "status": "completed",
-      "finished_at": "2026-12-06T08:02:16Z"
+      "finished_at": "2026-12-06T08:14:49Z"
     },
     "run_notices": [
+      {
+        "run_id": "55dd535c040e4275bbf849370f252a93",
+        "status": "completed",
+        "started_at": "2026-12-06T08:13:34Z",
+        "finished_at": "2026-12-06T08:14:49Z"
+      },
       {
         "run_id": "4f21c4a71757424999f1054b0c737946",
         "status": "completed",
@@ -4767,7 +4773,7 @@
       }
     ],
     "created_at": "2026-12-06T02:39:24Z",
-    "result_time": "2026-12-06T08:02:16Z",
+    "result_time": "2026-12-06T08:14:49Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -4801,8 +4807,36 @@
     "period": {},
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-06T08:05:06Z",
-    "created_at_kind": "configuration",
+    "pe_layout": {
+      "status": "completed",
+      "allocations": [
+        {
+          "nodes": "gpu01",
+          "cores": 2
+        }
+      ]
+    },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-06T08:14:51Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "9a15dc1415b3408aa91ba8abe44f80e3",
+        "status": "completed",
+        "started_at": "2026-12-06T08:13:34Z",
+        "finished_at": "2026-12-06T08:14:51Z"
+      },
+      {
+        "run_id": "51bf7c0939da4786ab13db40f6c9bfff",
+        "status": "completed",
+        "started_at": "2026-12-06T08:05:36Z",
+        "finished_at": "2026-12-06T08:07:23Z"
+      }
+    ],
+    "created_at": "2026-12-06T08:05:36Z",
+    "result_time": "2026-12-06T08:14:51Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "commands": {
@@ -5034,10 +5068,16 @@
     },
     "run_notices": [
       {
-        "run_id": "5190bffc0c8a485db0a720ba928d4aa5",
+        "run_id": "e851e37a70ba413d8f2f533ded2387c3",
         "status": "running",
-        "started_at": "2026-12-06T07:39:08Z",
+        "started_at": "2026-12-06T08:10:01Z",
         "finished_at": ""
+      },
+      {
+        "run_id": "5190bffc0c8a485db0a720ba928d4aa5",
+        "status": "failed",
+        "started_at": "2026-12-06T07:39:08Z",
+        "finished_at": "2026-12-06T08:08:06Z"
       },
       {
         "run_id": "59af938520f24e1d9950f94fd4c8a382",
@@ -5196,9 +5236,6 @@
     "result_paths": {
       "models": [
         "EarthModelHub/model/clmjax/v3.2.46"
-      ],
-      "cases": [
-        "EarthModelHub/cases/clmjax/v3.2.46/paper_wfde5_2019_2023"
       ]
     }
   },
@@ -36123,10 +36160,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 54.92990600772977,
-    "estimated_finish_at": "2026-12-07T16:47:59Z",
-    "model_date": "0886-02-23",
-    "model_date_observed_at": "2026-12-06T08:05:39Z",
+    "live_speed_sypd": 54.706849315068496,
+    "estimated_finish_at": "2026-12-07T16:56:04Z",
+    "model_date": "0886-08-09",
+    "model_date_observed_at": "2026-12-06T08:17:47Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37364,10 +37401,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.098514202031915,
-    "estimated_finish_at": "2026-12-09T11:20:29Z",
-    "model_date": "0225-11-15",
-    "model_date_observed_at": "2026-12-06T08:05:36Z",
+    "live_speed_sypd": 43.4455330885154,
+    "estimated_finish_at": "2026-12-09T10:44:14Z",
+    "model_date": "0226-03-31",
+    "model_date_observed_at": "2026-12-06T08:17:45Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37749,10 +37786,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 49.605640881159246,
-    "estimated_finish_at": "2026-12-12T00:52:51Z",
-    "model_date": "0078-04-11",
-    "model_date_observed_at": "2026-12-06T08:05:37Z",
+    "live_speed_sypd": 49.73722083044614,
+    "estimated_finish_at": "2026-12-12T00:31:27Z",
+    "model_date": "0078-09-08",
+    "model_date_observed_at": "2026-12-06T08:17:50Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38036,10 +38073,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.89506346752762,
-    "estimated_finish_at": "2026-12-13T14:03:29Z",
-    "model_date": "0050-01-28",
-    "model_date_observed_at": "2026-12-06T08:05:37Z",
+    "live_speed_sypd": 40.28585795480519,
+    "estimated_finish_at": "2026-12-14T01:20:38Z",
+    "model_date": "0050-05-21",
+    "model_date_observed_at": "2026-12-06T08:17:48Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

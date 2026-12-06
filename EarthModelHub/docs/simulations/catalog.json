@@ -15613,16 +15613,22 @@
     },
     "run_notices": [
       {
-        "run_id": "legacy-49fa8e74734c5ff58ffd7c5d825e9965",
-        "status": "completed",
-        "started_at": "2026-12-06T02:35:12Z",
-        "finished_at": "2026-12-06T02:40:56Z"
+        "run_id": "legacy-e5133775c9452f09342ede83890ac664",
+        "status": "running",
+        "started_at": "2026-12-06T02:43:02Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "95d5bf4ced27432ba3591f158c1570b1",
+        "status": "running",
+        "started_at": "2026-12-06T02:42:57Z",
+        "finished_at": ""
       },
       {
         "run_id": "1b31486cc6094f469d33c9bd8ff96eff",
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-06T02:28:47Z",
-        "finished_at": ""
+        "finished_at": "2026-12-06T02:40:57Z"
       },
       {
         "run_id": "27d5f05734794dd99c897bc689f867d9",
@@ -15638,7 +15644,6 @@
       }
     ],
     "created_at": "2026-12-06T02:20:32Z",
-    "result_time": "2026-12-06T02:40:56Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -15647,13 +15652,16 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/mmf1_frce_ne4_1d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/mmf1_frce_ne4_1d/run-ssh-recheck"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d"
+      ],
+      "archives": [
+        "EarthModelHub/archive/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d"
       ]
     }
   },
@@ -16117,12 +16125,23 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "failed": true,
-    "run_notice": {
-      "status": "failed",
-      "finished_at": "2026-12-06T02:40:08Z"
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput7",
+          "cores": 4
+        }
+      ]
     },
     "run_notices": [
+      {
+        "run_id": "fb665858bae5495382b96d17248771bb",
+        "status": "running",
+        "started_at": "2026-12-06T02:40:51Z",
+        "finished_at": ""
+      },
       {
         "run_id": "a766bc7c57a84d129393ab8f328f46ed",
         "status": "failed",
@@ -35577,10 +35596,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 50.978114208612524,
-    "estimated_finish_at": "2026-12-07T19:26:27Z",
-    "model_date": "0874-05-29",
-    "model_date_observed_at": "2026-12-06T02:40:23Z",
+    "live_speed_sypd": 50.68645526993463,
+    "estimated_finish_at": "2026-12-07T19:40:49Z",
+    "model_date": "0874-08-03",
+    "model_date_observed_at": "2026-12-06T02:45:49Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36818,10 +36837,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.41589864385848,
-    "estimated_finish_at": "2026-12-09T12:27:32Z",
-    "model_date": "0216-06-17",
-    "model_date_observed_at": "2026-12-06T02:40:24Z",
+    "live_speed_sypd": 42.30771577630655,
+    "estimated_finish_at": "2026-12-09T12:40:15Z",
+    "model_date": "0216-08-12",
+    "model_date_observed_at": "2026-12-06T02:45:47Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37203,10 +37222,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.89513961333161,
-    "estimated_finish_at": "2026-12-11T16:07:46Z",
-    "model_date": "0066-11-14",
-    "model_date_observed_at": "2026-12-06T02:40:26Z",
+    "live_speed_sypd": 52.92455848964604,
+    "estimated_finish_at": "2026-12-11T16:03:08Z",
+    "model_date": "0067-01-28",
+    "model_date_observed_at": "2026-12-06T02:45:51Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37490,10 +37509,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.89506346752762,
-    "estimated_finish_at": "2026-12-13T14:02:10Z",
-    "model_date": "0040-06-06",
-    "model_date_observed_at": "2026-12-06T02:40:27Z",
+    "live_speed_sypd": 42.834914726790124,
+    "estimated_finish_at": "2026-12-13T14:17:18Z",
+    "model_date": "0040-08-03",
+    "model_date_observed_at": "2026-12-06T02:45:49Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

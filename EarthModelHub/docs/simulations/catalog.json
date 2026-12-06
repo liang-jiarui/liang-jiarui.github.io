@@ -4852,6 +4852,100 @@
     }
   },
   {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra3q_smoke",
+    "task": "clmjax",
+    "name": "f19_crujra3q_smoke",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q · AD 短测",
+    "description": "复用 FireEarth CLM5.0 f19 AD 案例的生效 namelist 和 CRU-JRA 3Q 强迫。在 gpu01 检查重启、强迫和 AD 配置兼容性。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T12:07:50Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "e5d25bb329fc4070b1d044c19049ca29",
+        "status": "failed",
+        "started_at": "2026-12-06T12:06:08Z",
+        "finished_at": "2026-12-06T12:07:50Z"
+      }
+    ],
+    "created_at": "2026-12-06T12:06:08Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra3q_smoke"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/f19_crujra3q_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra25_smoke",
+    "task": "clmjax",
+    "name": "f19_crujra25_smoke",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 · AD 短测",
+    "description": "共用 FireEarth CLM5.0 f19 AD 案例的生效陆面 namelist，选用 CRU-JRA 2.5 强迫。在 gpu01 检查重启、强迫和 AD 配置兼容性。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T12:07:50Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "0881336296ab42438c761b2e595f30c4",
+        "status": "failed",
+        "started_at": "2026-12-06T12:06:08Z",
+        "finished_at": "2026-12-06T12:07:50Z"
+      }
+    ],
+    "created_at": "2026-12-06T12:06:08Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra25_smoke"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/f19_crujra25_smoke"
+      ]
+    }
+  },
+  {
     "id": "@clmjax/cesm/cesm2_1_5/f09_performance_seed",
     "task": "clmjax",
     "name": "clmjax_f09_performance_seed",
@@ -4942,7 +5036,7 @@
     "running": true,
     "live_speed_sypd": 0.005191846967265754,
     "model_date": "1901-01-02T08:00:00",
-    "model_date_observed_at": "2026-12-06T11:59:32Z",
+    "model_date_observed_at": "2026-12-06T12:14:07Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -5203,6 +5297,240 @@
       ],
       "case_configs": [
         "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/performance_gpu_1yr"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra25_ad",
+    "task": "clmjax",
+    "name": "f19_crujra25_ad",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX · f19 · CRU-JRA 2.5 · AD 360y · Rainfed",
+    "description": "冷启动，保留 spinup_state=2。待 CLM-JAX 支持参考 AD 配置及输入。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA 2.5",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0361-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T12:08:33Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra25_ad",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/f19_crujra25_ad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/f19_crujra25_ad"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra25_postad",
+    "task": "clmjax",
+    "name": "f19_crujra25_postad",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX · f19 · CRU-JRA 2.5 · Post-AD 600y · Rainfed",
+    "description": "从同强迫 AD 的 0361-01-01 终点重启，关闭加速分解。等待上游重启。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA 2.5",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0961-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T12:08:33Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra25_postad",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/f19_crujra25_postad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/f19_crujra25_postad"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra25_historical",
+    "task": "clmjax",
+    "name": "f19_crujra25_historical",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX · f19 · CRU-JRA 2.5 · 1850–2023 · Rainfed",
+    "description": "从同强迫 Post-AD 的 0961-01-01 终点初始化，1850–1900 循环强迫，1901 起逐年匹配。等候重启及瞬变适配。",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA 2.5",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2024-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T12:11:28Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra25_historical",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/f19_crujra25_historical --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/f19_crujra25_historical"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra3q_ad",
+    "task": "clmjax",
+    "name": "f19_crujra3q_ad",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX · f19 · CRU-JRA 3Q · AD 360y · Rainfed",
+    "description": "冷启动，保留 spinup_state=2。待 CLM-JAX 支持参考 AD 配置及输入。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA 3Q",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0361-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T12:08:33Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra3q_ad",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/f19_crujra3q_ad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/f19_crujra3q_ad"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra3q_postad",
+    "task": "clmjax",
+    "name": "f19_crujra3q_postad",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX · f19 · CRU-JRA 3Q · Post-AD 600y · Rainfed",
+    "description": "从同强迫 AD 的 0361-01-01 终点重启，关闭加速分解。等待上游重启。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA 3Q",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0961-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T12:08:33Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra3q_postad",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/f19_crujra3q_postad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/f19_crujra3q_postad"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_crujra3q_historical",
+    "task": "clmjax",
+    "name": "f19_crujra3q_historical",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "title": "CLM-JAX · f19 · CRU-JRA 3Q · 1850–2025 · Rainfed",
+    "description": "从同强迫 Post-AD 的 0961-01-01 终点初始化，1850–1900 循环强迫，1901 起逐年匹配。等候重启及瞬变适配。",
+    "compset": "IHistClm50BgcCrop",
+    "res": "f19_f19_mg17",
+    "group": "f19 CRU-JRA 3Q",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "1850-01-01",
+      "end": "2026-01-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T12:11:28Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_crujra3q_historical",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/f19_crujra3q_historical --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/f19_crujra3q_historical"
       ]
     }
   },
@@ -36127,10 +36455,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 49.00221830905391,
-    "estimated_finish_at": "2026-12-07T20:27:34Z",
-    "model_date": "0894-10-14",
-    "model_date_observed_at": "2026-12-06T12:01:43Z",
+    "live_speed_sypd": 49.764883355935815,
+    "estimated_finish_at": "2026-12-07T19:56:58Z",
+    "model_date": "0895-03-01",
+    "model_date_observed_at": "2026-12-06T12:11:52Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37369,9 +37697,9 @@
     },
     "running": true,
     "live_speed_sypd": 43.66027397260274,
-    "estimated_finish_at": "2026-12-09T10:30:32Z",
-    "model_date": "0232-10-14",
-    "model_date_observed_at": "2026-12-06T12:01:43Z",
+    "estimated_finish_at": "2026-12-09T10:30:26Z",
+    "model_date": "0233-02-04",
+    "model_date_observed_at": "2026-12-06T12:11:50Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37753,10 +38081,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.00298657564722,
-    "estimated_finish_at": "2026-12-11T18:39:24Z",
-    "model_date": "0086-08-17",
-    "model_date_observed_at": "2026-12-06T12:01:45Z",
+    "live_speed_sypd": 52.33972602739726,
+    "estimated_finish_at": "2026-12-11T17:50:22Z",
+    "model_date": "0086-12-31",
+    "model_date_observed_at": "2026-12-06T12:11:51Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38040,10 +38368,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 34.079206865305686,
-    "estimated_finish_at": "2026-12-15T10:14:05Z",
-    "model_date": "0056-11-02",
-    "model_date_observed_at": "2026-12-06T12:01:47Z",
+    "live_speed_sypd": 33.25056123150227,
+    "estimated_finish_at": "2026-12-15T15:34:30Z",
+    "model_date": "0057-01-25",
+    "model_date_observed_at": "2026-12-06T12:11:52Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

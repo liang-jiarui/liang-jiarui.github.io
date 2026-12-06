@@ -4793,12 +4793,30 @@
     "role": "smoke",
     "category": "smoke",
     "period": {
-      "start": "0001-01-01",
-      "end": "0001-01-02",
+      "start": "1901-01-01",
+      "end": "1901-01-02",
       "end_exclusive": true
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput7",
+          "cores": 2
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "6b1adaaa358f4b868dce9f6bff2e78fc",
+        "status": "running",
+        "started_at": "2026-12-06T02:54:17Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-06T02:52:27Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -4807,11 +4825,92 @@
       "check": "python -m src.simulations check @clmjax/cesm/cesm2_1_5/f09_performance_seed"
     },
     "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/cesm/cesm2_1_5/scratch/clmjax_f09_performance_seed/run"
+      ],
       "models": [
         "EarthModelHub/model/cesm/cesm2_1_5"
       ],
       "cases": [
         "EarthModelHub/cases/cesm/cesm2_1_5/clmjax_f09_performance_seed"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
+    "task": "clmjax",
+    "name": "performance_cpu_1yr",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
+    "description": "双精度，两个 CPU 核心，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
+    "compset": "",
+    "res": "f09_g17",
+    "group": "一年性能对照",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "1901-01-02",
+      "end": "1902-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T03:02:01Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/performance_cpu_1yr",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/performance_cpu_1yr --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/performance_cpu_1yr"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
+    "task": "clmjax",
+    "name": "performance_gpu_1yr",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度内核，并准备同输入的 CPU 和 GPU 积分对照。",
+    "title": "CLM-JAX v3.2.46 · f09 一年积分 · GPU",
+    "description": "双精度，单 GPU，GSWP3 强迫与原生 CLM5.0 初值。与 CPU 案例使用相同的输入与输出间隔。",
+    "compset": "",
+    "res": "f09_g17",
+    "group": "一年性能对照",
+    "role": "run",
+    "category": "models",
+    "period": {
+      "start": "1901-01-02",
+      "end": "1902-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T03:01:44Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/performance_gpu_1yr",
+      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/performance_gpu_1yr --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/clmjax/clmjax/v3.2.46/performance_gpu_1yr"
       ]
     }
   },
@@ -35639,10 +35738,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.28767123287671,
-    "estimated_finish_at": "2026-12-07T19:11:50Z",
-    "model_date": "0874-11-03",
-    "model_date_observed_at": "2026-12-06T02:52:41Z",
+    "live_speed_sypd": 51.34472092279092,
+    "estimated_finish_at": "2026-12-07T19:08:54Z",
+    "model_date": "0875-02-25",
+    "model_date_observed_at": "2026-12-06T03:01:12Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36880,10 +36979,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.10558377180625,
-    "estimated_finish_at": "2026-12-09T13:03:53Z",
-    "model_date": "0216-10-24",
-    "model_date_observed_at": "2026-12-06T02:52:40Z",
+    "live_speed_sypd": 42.199412370740646,
+    "estimated_finish_at": "2026-12-09T12:52:48Z",
+    "model_date": "0217-01-25",
+    "model_date_observed_at": "2026-12-06T03:01:14Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37265,10 +37364,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.661252228503514,
-    "estimated_finish_at": "2026-12-11T16:43:02Z",
-    "model_date": "0067-05-01",
-    "model_date_observed_at": "2026-12-06T02:52:43Z",
+    "live_speed_sypd": 52.69055732156333,
+    "estimated_finish_at": "2026-12-11T16:38:49Z",
+    "model_date": "0067-08-19",
+    "model_date_observed_at": "2026-12-06T03:01:13Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37548,14 +37647,12 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 12.86,
+      "sypd": 42.92,
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.85877818903346,
-    "estimated_finish_at": "2026-12-13T14:11:17Z",
-    "model_date": "0040-10-17",
-    "model_date_observed_at": "2026-12-06T02:52:42Z",
+    "model_date": "0041-01-01",
+    "model_date_source": "restart",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37567,9 +37664,9 @@
     },
     "run_notices": [
       {
-        "run_id": "legacy-5ef66e8052fffb82295dbe35c89bb604",
+        "run_id": "observed-running",
         "status": "running",
-        "started_at": "2026-12-05T15:48:33Z",
+        "started_at": "",
         "finished_at": ""
       }
     ],
@@ -37619,7 +37716,7 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 42.04,
+      "sypd": 42.3,
       "source": "comparable_cases"
     },
     "created_at": "2026-12-04T02:03:44Z",

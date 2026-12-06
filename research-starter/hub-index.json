@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:11:13Z",
+  "updated_at": "2026-12-06T08:38:17Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2493,7 +2493,7 @@
         "1901-01-01",
         "1901-01-02",
         "@clmjax/cesm/cesm2_1_5/f09_performance_seed",
-        "CLM-JAX 安装、性能试验与论文基准",
+        "CLM-JAX 安装与性能试验",
         "I1850Clm50BgcCrop",
         "cesm",
         "cesm2_1_5",
@@ -2514,7 +2514,7 @@
       "keywords": [
         "@clmjax/clmjax/v3.2.46/gswp3_gpu_preflight",
         "CLM-JAX",
-        "CLM-JAX 安装、性能试验与论文基准",
+        "CLM-JAX 安装与性能试验",
         "I1850Clm50BgcCrop",
         "clmjax",
         "f09_g17",
@@ -2523,27 +2523,6 @@
         "v3.2.46"
       ],
       "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/paper_wfde5_2019_2023",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · 全球五年 CLM5.0 数值基准",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fpaper_wfde5_2019_2023",
-      "keywords": [
-        "2019-01-01",
-        "2024-01-01",
-        "@clmjax/clmjax/v3.2.46/paper_wfde5_2019_2023",
-        "CLM-JAX 安装、性能试验与论文基准",
-        "I2000Clm50BgcCrop",
-        "Yuan et al. 2026",
-        "benchmark",
-        "clmjax",
-        "f09_g17",
-        "paper_wfde5_2019_2023",
-        "v3.2.46"
-      ],
-      "description": "在 gpu01 上用 WFDE5 v3.0 驱动双精度 CLM-JAX，与同一重启和强迫的原生 CLM5.0 对照，按论文使用十成员 CLM 扰动集合核查 32 个变量。"
     },
     {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
@@ -2555,7 +2534,7 @@
         "1901-01-02",
         "1902-01-02",
         "@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-        "CLM-JAX 安装、性能试验与论文基准",
+        "CLM-JAX 安装与性能试验",
         "clmjax",
         "f09_g17",
         "performance_cpu_1yr",
@@ -2575,7 +2554,7 @@
         "1901-01-02",
         "1902-01-02",
         "@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
-        "CLM-JAX 安装、性能试验与论文基准",
+        "CLM-JAX 安装与性能试验",
         "clmjax",
         "f09_g17",
         "performance_gpu_1yr",
@@ -2594,7 +2573,7 @@
       "keywords": [
         "@clmjax/clmjax/v3.2.46/qsat_compile",
         "CLM-JAX",
-        "CLM-JAX 安装、性能试验与论文基准",
+        "CLM-JAX 安装与性能试验",
         "clmjax",
         "qsat_compile",
         "smoke",
@@ -2611,7 +2590,7 @@
       "keywords": [
         "@clmjax/clmjax/v3.2.46/qsat_gpu",
         "CLM-JAX",
-        "CLM-JAX 安装、性能试验与论文基准",
+        "CLM-JAX 安装与性能试验",
         "clmjax",
         "qsat_gpu",
         "smoke",
@@ -33947,12 +33926,12 @@
       "id": "emh:task:clmjax",
       "hub": "EMH",
       "type": "Task",
-      "title": "CLM-JAX 安装、性能试验与论文基准",
+      "title": "CLM-JAX 安装与性能试验",
       "url": "../EarthModelHub/docs/simulations/?task=clmjax",
       "keywords": [
         "clmjax"
       ],
-      "description": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。"
+      "description": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。"
     },
     {
       "id": "emh:task:clow_2025_james",
@@ -41529,33 +41508,13 @@
   ],
   "recent": [
     {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/gswp3_gpu_preflight",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f09 GPU 输入预检",
-      "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fgswp3_gpu_preflight",
-      "date": "2026-12-06T08:11:13Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/paper_wfde5_2019_2023",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · 全球五年 CLM5.0 数值基准",
-      "description": "在 gpu01 上用 WFDE5 v3.0 驱动双精度 CLM-JAX，与同一重启和强迫的原生 CLM5.0 对照，按论文使用十成员 CLM 扰动集合核查 32 个变量。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fpaper_wfde5_2019_2023",
-      "date": "2026-12-06T08:11:13Z",
-      "change": "added"
-    },
-    {
       "id": "emh:task:clmjax",
       "hub": "EMH",
       "type": "Task",
-      "title": "CLM-JAX 安装、性能试验与论文基准",
-      "description": "验证双精度 GPU 内核，比较同输入的 CPU 与 GPU 积分，并登记论文的五年 CLM5.0 对照。",
+      "title": "CLM-JAX 安装与性能试验",
+      "description": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
       "url": "../EarthModelHub/docs/simulations/?task=clmjax",
-      "date": "2026-12-06T08:11:13Z",
+      "date": "2026-12-06T08:38:17Z",
       "change": "updated"
     },
     {
@@ -41565,7 +41524,17 @@
       "title": "CLM-JAX 性能初值 · 原生 CLM5.0 f09 灌溉 BGC-Crop",
       "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fcesm%2Fcesm2_1_5%2Ff09_performance_seed",
-      "date": "2026-12-06T08:11:13Z",
+      "date": "2026-12-06T08:38:17Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/gswp3_gpu_preflight",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f09 GPU 输入预检",
+      "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fgswp3_gpu_preflight",
+      "date": "2026-12-06T08:38:17Z",
       "change": "updated"
     },
     {
@@ -41575,7 +41544,7 @@
       "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
       "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_cpu_1yr",
-      "date": "2026-12-06T08:11:13Z",
+      "date": "2026-12-06T08:38:17Z",
       "change": "updated"
     },
     {
@@ -41585,7 +41554,7 @@
       "title": "CLM-JAX v3.2.46 · f09 一年积分 · GPU",
       "description": "双精度，单 GPU，GSWP3 强迫与原生 CLM5.0 初值。与 CPU 案例使用相同的输入与输出间隔。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_gpu_1yr",
-      "date": "2026-12-06T08:11:13Z",
+      "date": "2026-12-06T08:38:17Z",
       "change": "updated"
     },
     {
@@ -41595,7 +41564,7 @@
       "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
       "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_compile",
-      "date": "2026-12-06T08:11:13Z",
+      "date": "2026-12-06T08:38:17Z",
       "change": "updated"
     },
     {
@@ -41605,8 +41574,18 @@
       "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
       "description": "在 Slurm 或 SSH 指定节点的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fqsat_gpu",
-      "date": "2026-12-06T08:11:13Z",
+      "date": "2026-12-06T08:38:17Z",
       "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/paper_wfde5_2019_2023",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · 全球五年 CLM5.0 数值基准",
+      "description": "在 gpu01 上用 WFDE5 v3.0 驱动双精度 CLM-JAX，与同一重启和强迫的原生 CLM5.0 对照，按论文使用十成员 CLM 扰动集合核查 32 个变量。",
+      "url": "../EarthModelHub/docs/simulations/",
+      "date": "2026-12-06T08:38:17Z",
+      "change": "removed"
     },
     {
       "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m",

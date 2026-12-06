@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T03:05:37Z",
+  "updated_at": "2026-12-06T03:21:47Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7328,6 +7328,28 @@
         "smoke"
       ],
       "description": "用 CIME 启动 EAMxx，与 ELM、规定海温和海冰组件在线耦合，验证一天积分和终点重启归档。"
+    },
+    {
+      "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "EAMxx · F2010-SCREAMv1 · ne4 在线 1 个月",
+      "url": "../EarthModelHub/docs/simulations/?q=%40eamxx_smoke%2Fe3sm%2FE3SM_v3_0_2%2Feamxx_f2010_ne4_1m",
+      "keywords": [
+        "2010-01-01",
+        "2010-02-01",
+        "@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m",
+        "E3SM_v3_0_2",
+        "EAMxx (SCREAM)",
+        "EAMxx (SCREAM) · Online smoke test",
+        "F2010-SCREAMv1",
+        "e3sm",
+        "eamxx_f2010_ne4_1m",
+        "eamxx_smoke",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "沿用一天短测配置，从同一初态积分 2010 年 1 月，归档终点重启和大气月平均。"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -41467,6 +41489,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "EAMxx · F2010-SCREAMv1 · ne4 在线 1 个月",
+      "description": "沿用一天短测配置，从同一初态积分 2010 年 1 月，归档终点重启和大气月平均。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40eamxx_smoke%2Fe3sm%2FE3SM_v3_0_2%2Feamxx_f2010_ne4_1m",
+      "date": "2026-12-06T03:21:47Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
       "hub": "EMH",
       "type": "Simulation",
@@ -41720,16 +41752,6 @@
       "title": "LPJ-wsl v2.0 · 不列颠哥伦比亚单点森林年龄组扰动",
       "description": "复现 Calle 和 Poulter 图 5 的 S_age_event，核对 1910 年砍伐 25% 和 1911 年弃耕后的年度碳响应。",
       "url": "../EarthModelHub/docs/simulations/?q=%40land_surface%2Flpjwsl%2Fv2.0%2Fbenchmark_age_event",
-      "date": "2026-12-05T08:33:20Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@land_surface/lpjwsl/v2.0/smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "LPJ-wsl v2.0 · 单格点两年短测",
-      "description": "合成月强迫、自然植被冷启动，验证月径流、NPP 和终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40land_surface%2Flpjwsl%2Fv2.0%2Fsmoke",
       "date": "2026-12-05T08:33:20Z",
       "change": "added"
     },

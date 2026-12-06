@@ -4799,22 +4799,29 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
-    "pe_layout": {
-      "status": "running",
-      "allocations": [
-        {
-          "nodes": "comput7",
-          "cores": 2
-        }
-      ]
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T03:16:34Z"
     },
     "run_notices": [
       {
+        "run_id": "46130ff0d8f1467ab5b225b1baab7a70",
+        "status": "failed",
+        "started_at": "2026-12-06T03:15:10Z",
+        "finished_at": "2026-12-06T03:16:34Z"
+      },
+      {
+        "run_id": "46607f5ff6334290a365a13b1f2e8187",
+        "status": "failed",
+        "started_at": "2026-12-06T03:13:31Z",
+        "finished_at": "2026-12-06T03:13:34Z"
+      },
+      {
         "run_id": "6b1adaaa358f4b868dce9f6bff2e78fc",
-        "status": "running",
-        "started_at": "2026-12-06T02:54:17Z",
-        "finished_at": ""
+        "status": "failed",
+        "started_at": "2026-12-06T02:54:38Z",
+        "finished_at": "2026-12-06T03:11:50Z"
       }
     ],
     "created_at": "2026-12-06T02:52:27Z",
@@ -4858,7 +4865,32 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-06T03:02:01Z",
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T03:17:58Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "55d190338bed4a5080feca578d03e54a",
+        "status": "failed",
+        "started_at": "2026-12-06T03:17:58Z",
+        "finished_at": "2026-12-06T03:17:58Z"
+      },
+      {
+        "run_id": "bfa30edc2dfa4ee9aa970196b405827c",
+        "status": "failed",
+        "started_at": "2026-12-06T03:16:18Z",
+        "finished_at": "2026-12-06T03:16:50Z"
+      },
+      {
+        "run_id": "7e34175453d44b43aa4c51102807d652",
+        "status": "failed",
+        "started_at": "2026-12-06T03:11:50Z",
+        "finished_at": "2026-12-06T03:11:50Z"
+      }
+    ],
+    "created_at": "2026-12-06T03:11:50Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -4897,7 +4929,32 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "created_at": "2026-12-06T03:01:44Z",
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T03:17:58Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "1bf985aad9ca4f1ab4a630328d0c58d3",
+        "status": "failed",
+        "started_at": "2026-12-06T03:17:58Z",
+        "finished_at": "2026-12-06T03:17:58Z"
+      },
+      {
+        "run_id": "19c4822199e34af0a6a1ffac63a95081",
+        "status": "failed",
+        "started_at": "2026-12-06T03:16:18Z",
+        "finished_at": "2026-12-06T03:16:50Z"
+      },
+      {
+        "run_id": "ded1beb2db3a45238b499fcb72023f32",
+        "status": "failed",
+        "started_at": "2026-12-06T03:11:50Z",
+        "finished_at": "2026-12-06T03:11:50Z"
+      }
+    ],
+    "created_at": "2026-12-06T03:11:50Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -16356,6 +16413,44 @@
       ],
       "archives": [
         "EarthModelHub/archive/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d"
+      ]
+    }
+  },
+  {
+    "id": "@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m",
+    "task": "eamxx_smoke",
+    "name": "eamxx_f2010_ne4_1m",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "EAMxx (SCREAM) · Online smoke test",
+    "task_about": "",
+    "title": "EAMxx · F2010-SCREAMv1 · ne4 在线 1 个月",
+    "description": "沿用一天短测配置，从同一初态积分 2010 年 1 月，归档终点重启和大气月平均。",
+    "compset": "F2010-SCREAMv1",
+    "res": "ne4pg2_ne4pg2",
+    "group": "EAMxx (SCREAM)",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2010-01-01",
+      "end": "2010-02-01",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T03:17:31Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m"
       ]
     }
   },
@@ -35757,10 +35852,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.156164383561645,
-    "estimated_finish_at": "2026-12-07T19:17:50Z",
-    "model_date": "0875-05-18",
-    "model_date_observed_at": "2026-12-06T03:07:35Z",
+    "live_speed_sypd": 51.7396803145047,
+    "estimated_finish_at": "2026-12-07T18:50:51Z",
+    "model_date": "0875-09-14",
+    "model_date_observed_at": "2026-12-06T03:16:51Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36998,10 +37093,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.12900178280281,
-    "estimated_finish_at": "2026-12-09T13:00:55Z",
-    "model_date": "0217-04-04",
-    "model_date_observed_at": "2026-12-06T03:07:37Z",
+    "live_speed_sypd": 42.39230804394533,
+    "estimated_finish_at": "2026-12-09T12:30:28Z",
+    "model_date": "0217-07-12",
+    "model_date_observed_at": "2026-12-06T03:16:53Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37383,10 +37478,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.9972602739726,
-    "estimated_finish_at": "2026-12-11T15:52:21Z",
-    "model_date": "0067-11-14",
-    "model_date_observed_at": "2026-12-06T03:07:37Z",
+    "live_speed_sypd": 53.05621162021729,
+    "estimated_finish_at": "2026-12-11T15:43:16Z",
+    "model_date": "0068-03-22",
+    "model_date_observed_at": "2026-12-06T03:16:54Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37670,10 +37765,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.92036730392895,
-    "estimated_finish_at": "2026-12-13T13:57:36Z",
-    "model_date": "0041-03-09",
-    "model_date_observed_at": "2026-12-06T03:07:36Z",
+    "live_speed_sypd": 42.945649279564485,
+    "estimated_finish_at": "2026-12-13T13:51:16Z",
+    "model_date": "0041-06-19",
+    "model_date_observed_at": "2026-12-06T03:16:58Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

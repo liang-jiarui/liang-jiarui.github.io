@@ -3342,6 +3342,45 @@
     }
   },
   {
+    "id": "@cesm213_install/cesm/cesm2_1_3/f2000climo_one_day",
+    "task": "cesm213_install",
+    "name": "cesm213_F2000climo_f19_1d",
+    "model": "cesm",
+    "version": "cesm2_1_3",
+    "task_title": "CESM 2.1.3 安装短测",
+    "task_about": "编译 CESM 2.1.3 的 F2000climo 配置，在 f19 网格运行一天并核对终点重启。",
+    "title": "CESM 2.1.3 · F2000climo 一天",
+    "description": "",
+    "compset": "F2000climo",
+    "res": "f19_f19_mg17",
+    "group": "",
+    "role": "",
+    "category": "models",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-06T02:10:27Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm213_install/cesm/cesm2_1_3/f2000climo_one_day",
+      "preview": "python -m src.simulations reproduce @cesm213_install/cesm/cesm2_1_3/f2000climo_one_day --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/cesm/cesm2_1_3"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/cesm213_install/cesm/cesm2_1_3/f2000climo_one_day"
+      ]
+    }
+  },
+  {
     "id": "@cesm_gc_completed/cesm/cesm2_1_5/BHIST_f09_g17_1cd2d20519",
     "task": "cesm_gc_completed",
     "name": "cesm_gc_1cd2d20519_BHIST_f09_g17",
@@ -4607,24 +4646,28 @@
     "period": {},
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
     "pe_layout": {
-      "status": "running",
+      "status": "completed",
       "allocations": [
         {
           "nodes": "comput18"
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-06T02:01:53Z"
+    },
     "run_notices": [
       {
         "run_id": "38c5f4e955624adab8638b6d96afb2d1",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-06T02:01:13Z",
-        "finished_at": ""
+        "finished_at": "2026-12-06T02:01:53Z"
       }
     ],
     "created_at": "2026-12-06T02:01:13Z",
+    "result_time": "2026-12-06T02:01:53Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
@@ -15819,6 +15862,60 @@
       "archives": [
         "EarthModelHub/archive/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch/ssh-runs/9fccf7dde6514191af30b7b25d58eacb",
         "EarthModelHub/archive/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch"
+      ]
+    }
+  },
+  {
+    "id": "@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
+    "task": "eamxx_smoke",
+    "name": "eamxx_f2010_ne4_1d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "EAMxx (SCREAM) · Online smoke test",
+    "task_about": "",
+    "title": "EAMxx · F2010-SCREAMv1 · ne4 online 1 天",
+    "description": "用 CIME 启动 EAMxx，与 ELM、规定海温和海冰组件在线耦合，验证一天积分和终点重启归档。",
+    "compset": "F2010-SCREAMv1",
+    "res": "ne4pg2_ne4pg2",
+    "group": "EAMxx (SCREAM)",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2010-01-01",
+      "end": "2010-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-06T02:11:38Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "a6397d10a73245b8ac8172e4f9a6f4db",
+        "status": "failed",
+        "started_at": "2026-12-06T02:11:38Z",
+        "finished_at": "2026-12-06T02:11:38Z"
+      }
+    ],
+    "created_at": "2026-12-06T02:10:14Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/eamxx_f2010_ne4_1d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d"
       ]
     }
   },
@@ -35220,10 +35317,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.47123287671233,
-    "estimated_finish_at": "2026-12-07T18:15:52Z",
-    "model_date": "0873-01-01",
-    "model_date_observed_at": "2026-12-06T02:00:50Z",
+    "live_speed_sypd": 51.447760171175766,
+    "estimated_finish_at": "2026-12-07T19:03:53Z",
+    "model_date": "0873-05-27",
+    "model_date_observed_at": "2026-12-06T02:12:00Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36461,10 +36558,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.34520547945205,
-    "estimated_finish_at": "2026-12-09T12:35:49Z",
-    "model_date": "0215-04-18",
-    "model_date_observed_at": "2026-12-06T02:00:53Z",
+    "live_speed_sypd": 42.7872674356591,
+    "estimated_finish_at": "2026-12-09T11:44:42Z",
+    "model_date": "0215-08-16",
+    "model_date_observed_at": "2026-12-06T02:12:02Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36846,10 +36943,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.76355966404471,
-    "estimated_finish_at": "2026-12-11T16:27:36Z",
-    "model_date": "0065-06-05",
-    "model_date_observed_at": "2026-12-06T02:00:54Z",
+    "live_speed_sypd": 52.9972602739726,
+    "estimated_finish_at": "2026-12-11T15:52:14Z",
+    "model_date": "0065-10-30",
+    "model_date_observed_at": "2026-12-06T02:12:03Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37133,10 +37230,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.87123287671233,
-    "estimated_finish_at": "2026-12-13T14:08:08Z",
-    "model_date": "0039-04-03",
-    "model_date_observed_at": "2026-12-06T02:00:58Z",
+    "live_speed_sypd": 42.96671446441102,
+    "estimated_finish_at": "2026-12-13T13:44:10Z",
+    "model_date": "0039-08-01",
+    "model_date_observed_at": "2026-12-06T02:12:02Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

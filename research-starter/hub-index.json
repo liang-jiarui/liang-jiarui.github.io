@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T03:21:47Z",
+  "updated_at": "2026-12-06T04:39:44Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2523,7 +2523,7 @@
         "v3.2.46",
         "一年性能对照"
       ],
-      "description": "双精度，两个 CPU 核心，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。"
+      "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。"
     },
     {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
@@ -41489,6 +41489,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
+      "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_cpu_1yr",
+      "date": "2026-12-06T04:39:44Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1m",
       "hub": "EMH",
       "type": "Simulation",
@@ -41496,16 +41506,6 @@
       "description": "沿用一天短测配置，从同一初态积分 2010 年 1 月，归档终点重启和大气月平均。",
       "url": "../EarthModelHub/docs/simulations/?q=%40eamxx_smoke%2Fe3sm%2FE3SM_v3_0_2%2Feamxx_f2010_ne4_1m",
       "date": "2026-12-06T03:21:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
-      "description": "双精度，两个 CPU 核心，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_cpu_1yr",
-      "date": "2026-12-06T03:05:37Z",
       "change": "added"
     },
     {

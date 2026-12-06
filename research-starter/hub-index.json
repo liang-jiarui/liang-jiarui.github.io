@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:26:23Z",
+  "updated_at": "2026-12-06T02:34:43Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7116,7 +7116,7 @@
         "ne4pg2_ne4pg2",
         "smoke"
       ],
-      "description": "在规定均匀海温的理想化海洋上冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。"
+      "description": "在规定均匀海温的理想化海洋上冷启动积分一天，采用无气溶胶配置，检查 SAM++ 诊断和终点重启归档。"
     },
     {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu240_1d",
@@ -41388,6 +41388,16 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM-MMF · FRCE-MMF1 · ne4 理想化海洋 1 天",
+      "description": "在规定均匀海温的理想化海洋上冷启动积分一天，采用无气溶胶配置，检查 SAM++ 诊断和终点重启归档。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_frce_ne4_1d",
+      "date": "2026-12-06T02:34:43Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:e3sm_mmf_smoke",
       "hub": "EMH",
       "type": "Task",
@@ -41403,16 +41413,6 @@
       "title": "E3SM-MMF · F2010-MMF1 · ne4 在线 1 天",
       "description": "使用规定的气候态海温和海冰，冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
       "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_f2010_ne4_1d",
-      "date": "2026-12-06T02:26:23Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@e3sm_mmf_smoke/e3sm/E3SM_v3_0_2/mmf1_frce_ne4_1d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM-MMF · FRCE-MMF1 · ne4 理想化海洋 1 天",
-      "description": "在规定均匀海温的理想化海洋上冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_mmf_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fmmf1_frce_ne4_1d",
       "date": "2026-12-06T02:26:23Z",
       "change": "added"
     },

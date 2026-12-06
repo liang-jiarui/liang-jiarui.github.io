@@ -3363,6 +3363,34 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "simulation_speed": {
+      "sypd": 3.51,
+      "source": "model_timing"
+    },
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput20",
+          "cores": 32
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "98dd23a97aa14d9c952f21d2d4281375",
+        "status": "running",
+        "started_at": "2026-12-06T02:28:33Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "3c342be1a0a84e92a51ae9cb044a6148",
+        "status": "failed",
+        "started_at": "2026-12-06T02:26:55Z",
+        "finished_at": "2026-12-06T02:27:08Z"
+      }
+    ],
     "created_at": "2026-12-06T02:16:44Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -15493,7 +15521,7 @@
     "task_title": "E3SM-MMF · 在线短测",
     "task_about": "",
     "title": "E3SM-MMF · FRCE-MMF1 · ne4 理想化海洋 1 天",
-    "description": "在规定均匀海温的理想化海洋上冷启动积分一天，检查 SAM++ 云解析模式诊断和终点重启归档。",
+    "description": "在规定均匀海温的理想化海洋上冷启动积分一天，采用无气溶胶配置，检查 SAM++ 诊断和终点重启归档。",
     "compset": "FRCE-MMF1",
     "res": "ne4pg2_ne4pg2",
     "group": "E3SM-MMF (SAM++)",
@@ -15506,6 +15534,36 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput15",
+          "cores": 16
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "1b31486cc6094f469d33c9bd8ff96eff",
+        "status": "running",
+        "started_at": "2026-12-06T02:28:47Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "27d5f05734794dd99c897bc689f867d9",
+        "status": "failed",
+        "started_at": "2026-12-06T02:28:00Z",
+        "finished_at": "2026-12-06T02:28:00Z"
+      },
+      {
+        "run_id": "0c4d1c1b36f14cf29dda17509fb91034",
+        "status": "failed",
+        "started_at": "2026-12-06T02:23:21Z",
+        "finished_at": "2026-12-06T02:23:21Z"
+      }
+    ],
     "created_at": "2026-12-06T02:20:32Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -15997,10 +16055,16 @@
     },
     "run_notices": [
       {
-        "run_id": "67a56e68b4c54a70830d14bc5b567a5b",
+        "run_id": "bf2e792b24b949abba1ab9c030c4df81",
         "status": "running",
-        "started_at": "2026-12-06T02:20:02Z",
+        "started_at": "2026-12-06T02:30:56Z",
         "finished_at": ""
+      },
+      {
+        "run_id": "67a56e68b4c54a70830d14bc5b567a5b",
+        "status": "failed",
+        "started_at": "2026-12-06T02:20:03Z",
+        "finished_at": "2026-12-06T02:30:35Z"
       },
       {
         "run_id": "5afef387cfed4c77bba8794c51b5c25a",
@@ -35432,10 +35496,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.55068493150685,
-    "estimated_finish_at": "2026-12-07T18:59:18Z",
-    "model_date": "0873-10-03",
-    "model_date_observed_at": "2026-12-06T02:22:11Z",
+    "live_speed_sypd": 51.184600272601976,
+    "estimated_finish_at": "2026-12-07T19:16:34Z",
+    "model_date": "0874-01-25",
+    "model_date_observed_at": "2026-12-06T02:30:49Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -36673,10 +36737,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.57131525154834,
-    "estimated_finish_at": "2026-12-09T12:09:40Z",
-    "model_date": "0215-12-02",
-    "model_date_observed_at": "2026-12-06T02:22:11Z",
+    "live_speed_sypd": 42.439515513927454,
+    "estimated_finish_at": "2026-12-09T12:24:48Z",
+    "model_date": "0216-03-06",
+    "model_date_observed_at": "2026-12-06T02:30:49Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37058,10 +37122,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.9972602739726,
-    "estimated_finish_at": "2026-12-11T15:51:57Z",
-    "model_date": "0066-03-19",
-    "model_date_observed_at": "2026-12-06T02:22:11Z",
+    "live_speed_sypd": 52.63197971475781,
+    "estimated_finish_at": "2026-12-11T16:47:46Z",
+    "model_date": "0066-07-10",
+    "model_date_observed_at": "2026-12-06T02:30:53Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37345,10 +37409,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.85877818903346,
-    "estimated_finish_at": "2026-12-13T14:11:17Z",
-    "model_date": "0039-11-20",
-    "model_date_observed_at": "2026-12-06T02:22:14Z",
+    "live_speed_sypd": 42.89506346752762,
+    "estimated_finish_at": "2026-12-13T14:02:07Z",
+    "model_date": "0040-02-22",
+    "model_date_observed_at": "2026-12-06T02:30:51Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:17:47Z",
+  "updated_at": "2026-12-06T12:42:51Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2689,26 +2689,6 @@
       "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。"
     },
     {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_cpu_1yr",
-      "keywords": [
-        "1901-01-02",
-        "1902-01-02",
-        "@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-        "CLM-JAX 安装与性能试验",
-        "clmjax",
-        "f09_g17",
-        "performance_cpu_1yr",
-        "run",
-        "v3.2.46",
-        "一年性能对照"
-      ],
-      "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。"
-    },
-    {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
       "hub": "EMH",
       "type": "Simulation",
@@ -2724,9 +2704,9 @@
         "performance_gpu_1yr",
         "run",
         "v3.2.46",
-        "一年性能对照"
+        "一年速度测试"
       ],
-      "description": "双精度，单 GPU，GSWP3 强迫与原生 CLM5.0 初值。与 CPU 案例使用相同的输入与输出间隔。"
+      "description": "单卡 A100 双精度积分，使用 GSWP3 强迫和原生 CLM5.0 初值，每 73 模拟日输出历史及检查点。"
     },
     {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/qsat_compile",
@@ -34095,7 +34075,7 @@
       "keywords": [
         "clmjax"
       ],
-      "description": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。"
+      "description": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。"
     },
     {
       "id": "emh:task:clow_2025_james",
@@ -41672,6 +41652,36 @@
   ],
   "recent": [
     {
+      "id": "emh:task:clmjax",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "CLM-JAX 安装与性能试验",
+      "description": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
+      "url": "../EarthModelHub/docs/simulations/?task=clmjax",
+      "date": "2026-12-06T12:42:51Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f09 一年积分 · GPU",
+      "description": "单卡 A100 双精度积分，使用 GSWP3 强迫和原生 CLM5.0 初值，每 73 模拟日输出历史及检查点。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_gpu_1yr",
+      "date": "2026-12-06T12:42:51Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
+      "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
+      "url": "../EarthModelHub/docs/simulations/",
+      "date": "2026-12-06T12:42:51Z",
+      "change": "removed"
+    },
+    {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_crujra25_ad",
       "hub": "EMH",
       "type": "Simulation",
@@ -41752,16 +41762,6 @@
       "change": "added"
     },
     {
-      "id": "emh:task:clmjax",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "CLM-JAX 安装与性能试验",
-      "description": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
-      "url": "../EarthModelHub/docs/simulations/?task=clmjax",
-      "date": "2026-12-06T08:38:17Z",
-      "change": "updated"
-    },
-    {
       "id": "emh:simulation:@clmjax/cesm/cesm2_1_5/f09_performance_seed",
       "hub": "EMH",
       "type": "Simulation",
@@ -41778,26 +41778,6 @@
       "title": "CLM-JAX v3.2.46 · f09 GPU 输入预检",
       "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fgswp3_gpu_preflight",
-      "date": "2026-12-06T08:38:17Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
-      "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_cpu_1yr",
-      "date": "2026-12-06T08:38:17Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f09 一年积分 · GPU",
-      "description": "双精度，单 GPU，GSWP3 强迫与原生 CLM5.0 初值。与 CPU 案例使用相同的输入与输出间隔。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_gpu_1yr",
       "date": "2026-12-06T08:38:17Z",
       "change": "updated"
     },

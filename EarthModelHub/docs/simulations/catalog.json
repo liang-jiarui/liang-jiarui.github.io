@@ -4673,7 +4673,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX v3.2.46 · CPU 双精度 XLA 编译检查",
     "description": "用合成温度和气压触发饱和比湿内核的 JAX/XLA 编译，核对输出精度、有限性和物理取值范围。",
     "compset": "",
@@ -4728,7 +4728,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX v3.2.46 · GPU 双精度 XLA 短测",
     "description": "在 Slurm 或 SSH 指定节点的 GPU 上编译并执行饱和比湿内核，核对实际执行设备、双精度和物理取值范围。",
     "compset": "",
@@ -4796,7 +4796,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX v3.2.46 · f09 GPU 输入预检",
     "description": "在 gpu01 的双精度 GPU 环境应用性能试验补丁，校验 f09 CIME 案例、陆面和耦合器重启、GSWP3 三类流和积分时钟。",
     "compset": "I1850Clm50BgcCrop",
@@ -4858,7 +4858,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q · AD 短测",
     "description": "复用 FireEarth CLM5.0 f19 AD 案例的生效 namelist 和 CRU-JRA 3Q 强迫。在 gpu01 检查重启、强迫和 AD 配置兼容性。",
     "compset": "I1850Clm50BgcCrop",
@@ -4872,9 +4872,21 @@
     "failed": true,
     "run_notice": {
       "status": "failed",
-      "finished_at": "2026-12-06T12:14:58Z"
+      "finished_at": "2026-12-06T12:34:48Z"
     },
     "run_notices": [
+      {
+        "run_id": "1d55d508596240818aff1a8c52458dae",
+        "status": "failed",
+        "started_at": "2026-12-06T12:34:16Z",
+        "finished_at": "2026-12-06T12:34:48Z"
+      },
+      {
+        "run_id": "125b9ed793ab4ed6b6d5806b9605c600",
+        "status": "failed",
+        "started_at": "2026-12-06T12:30:12Z",
+        "finished_at": "2026-12-06T12:31:03Z"
+      },
       {
         "run_id": "b7e35b066a7149a7a757a62b8f3e2667",
         "status": "failed",
@@ -4911,7 +4923,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 · AD 短测",
     "description": "共用 FireEarth CLM5.0 f19 AD 案例的生效陆面 namelist，选用 CRU-JRA 2.5 强迫。在 gpu01 检查重启、强迫和 AD 配置兼容性。",
     "compset": "I1850Clm50BgcCrop",
@@ -4925,9 +4937,21 @@
     "failed": true,
     "run_notice": {
       "status": "failed",
-      "finished_at": "2026-12-06T12:14:58Z"
+      "finished_at": "2026-12-06T12:34:48Z"
     },
     "run_notices": [
+      {
+        "run_id": "dae24ca9322f4c82aa90164a310183c1",
+        "status": "failed",
+        "started_at": "2026-12-06T12:34:16Z",
+        "finished_at": "2026-12-06T12:34:48Z"
+      },
+      {
+        "run_id": "668ae7bace0f4401a8cfa17117a4efca",
+        "status": "failed",
+        "started_at": "2026-12-06T12:30:12Z",
+        "finished_at": "2026-12-06T12:31:03Z"
+      },
       {
         "run_id": "cbab4fb0625c4466b06e1750e4b2d2b1",
         "status": "failed",
@@ -4964,7 +4988,7 @@
     "model": "cesm",
     "version": "cesm2_1_5",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX 性能初值 · 原生 CLM5.0 f09 灌溉 BGC-Crop",
     "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。",
     "compset": "I1850Clm50BgcCrop",
@@ -5024,135 +5048,18 @@
     }
   },
   {
-    "id": "@clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-    "task": "clmjax",
-    "name": "performance_cpu_1yr",
-    "model": "clmjax",
-    "version": "v3.2.46",
-    "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
-    "title": "CLM-JAX v3.2.46 · f09 一年积分 · CPU",
-    "description": "双精度，24 个 CPU 核心和 1 个 JAX 逻辑设备，GSWP3 强迫与原生 CLM5.0 初值。与 GPU 案例使用相同的输入与输出间隔。",
-    "compset": "",
-    "res": "f09_g17",
-    "group": "一年性能对照",
-    "role": "run",
-    "category": "models",
-    "period": {
-      "start": "1901-01-02",
-      "end": "1902-01-02",
-      "end_exclusive": true
-    },
-    "source_actual_period": {},
-    "source_success": false,
-    "running": true,
-    "live_speed_sypd": 0.005185928806190962,
-    "model_date": "1901-01-02T08:30:00",
-    "model_date_observed_at": "2026-12-06T12:15:30Z",
-    "pe_layout": {
-      "status": "running",
-      "allocations": [
-        {
-          "nodes": "gpu01",
-          "cores": 24
-        }
-      ]
-    },
-    "run_notices": [
-      {
-        "run_id": "9797e5a5752f48c194be70c9436e5475",
-        "status": "running",
-        "started_at": "2026-12-06T07:07:09Z",
-        "finished_at": ""
-      },
-      {
-        "run_id": "2410feb8b9914bcebe68d990ca70565d",
-        "status": "failed",
-        "started_at": "2026-12-06T05:34:27Z",
-        "finished_at": "2026-12-06T06:59:10Z"
-      },
-      {
-        "run_id": "6ba2113a3aa84da39ec7cdffd0576fbc",
-        "status": "failed",
-        "started_at": "2026-12-06T05:18:13Z",
-        "finished_at": "2026-12-06T05:20:04Z"
-      },
-      {
-        "run_id": "201c39ae1e8c4e40b25fef4615141d0b",
-        "status": "failed",
-        "started_at": "2026-12-06T04:38:32Z",
-        "finished_at": "2026-12-06T05:12:10Z"
-      },
-      {
-        "run_id": "9aba8de1484a4af9a37dcfa27c442d5b",
-        "status": "failed",
-        "started_at": "2026-12-06T04:27:26Z",
-        "finished_at": "2026-12-06T04:38:14Z"
-      },
-      {
-        "run_id": "202c228daa1f4754b7fd25a01d9b73ae",
-        "status": "failed",
-        "started_at": "2026-12-06T03:29:41Z",
-        "finished_at": "2026-12-06T04:27:04Z"
-      },
-      {
-        "run_id": "e8f2ed4b0ff54fe288147654f1e7071b",
-        "status": "failed",
-        "started_at": "2026-12-06T03:22:00Z",
-        "finished_at": "2026-12-06T03:28:08Z"
-      },
-      {
-        "run_id": "b14430803751405e8f6857ef307b55d4",
-        "status": "failed",
-        "started_at": "2026-12-06T03:19:19Z",
-        "finished_at": "2026-12-06T03:20:10Z"
-      },
-      {
-        "run_id": "55d190338bed4a5080feca578d03e54a",
-        "status": "failed",
-        "started_at": "2026-12-06T03:17:58Z",
-        "finished_at": "2026-12-06T03:17:58Z"
-      },
-      {
-        "run_id": "bfa30edc2dfa4ee9aa970196b405827c",
-        "status": "failed",
-        "started_at": "2026-12-06T03:16:18Z",
-        "finished_at": "2026-12-06T03:16:50Z"
-      },
-      {
-        "run_id": "7e34175453d44b43aa4c51102807d652",
-        "status": "failed",
-        "started_at": "2026-12-06T03:11:50Z",
-        "finished_at": "2026-12-06T03:11:50Z"
-      }
-    ],
-    "created_at": "2026-12-06T03:11:50Z",
-    "created_at_kind": "first_evidence",
-    "controls_summary": {},
-    "links": [],
-    "commands": {
-      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/performance_cpu_1yr",
-      "preview": "python -m src.simulations reproduce @clmjax/clmjax/v3.2.46/performance_cpu_1yr --dry-run"
-    },
-    "result_paths": {
-      "models": [
-        "EarthModelHub/model/clmjax/v3.2.46"
-      ]
-    }
-  },
-  {
     "id": "@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
     "task": "clmjax",
     "name": "performance_gpu_1yr",
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX v3.2.46 · f09 一年积分 · GPU",
-    "description": "双精度，单 GPU，GSWP3 强迫与原生 CLM5.0 初值。与 CPU 案例使用相同的输入与输出间隔。",
+    "description": "单卡 A100 双精度积分，使用 GSWP3 强迫和原生 CLM5.0 初值，每 73 模拟日输出历史及检查点。",
     "compset": "",
     "res": "f09_g17",
-    "group": "一年性能对照",
+    "group": "一年速度测试",
     "role": "run",
     "category": "models",
     "period": {
@@ -5316,7 +5223,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX · f19 · CRU-JRA 2.5 · AD 360y · Rainfed",
     "description": "冷启动，保留 spinup_state=2。待 CLM-JAX 支持参考 AD 配置及输入。",
     "compset": "I1850Clm50BgcCrop",
@@ -5355,7 +5262,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX · f19 · CRU-JRA 2.5 · Post-AD 600y · Rainfed",
     "description": "从同强迫 AD 的 0361-01-01 终点重启，关闭加速分解。等待上游重启。",
     "compset": "I1850Clm50BgcCrop",
@@ -5394,7 +5301,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX · f19 · CRU-JRA 2.5 · 1850–2023 · Rainfed",
     "description": "从同强迫 Post-AD 的 0961-01-01 终点初始化，1850–1900 循环强迫，1901 起逐年匹配。等候重启及瞬变适配。",
     "compset": "IHistClm50BgcCrop",
@@ -5433,7 +5340,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX · f19 · CRU-JRA 3Q · AD 360y · Rainfed",
     "description": "冷启动，保留 spinup_state=2。待 CLM-JAX 支持参考 AD 配置及输入。",
     "compset": "I1850Clm50BgcCrop",
@@ -5472,7 +5379,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX · f19 · CRU-JRA 3Q · Post-AD 600y · Rainfed",
     "description": "从同强迫 AD 的 0361-01-01 终点重启，关闭加速分解。等待上游重启。",
     "compset": "I1850Clm50BgcCrop",
@@ -5511,7 +5418,7 @@
     "model": "clmjax",
     "version": "v3.2.46",
     "task_title": "CLM-JAX 安装与性能试验",
-    "task_about": "验证双精度 GPU 内核，并比较同输入的 CPU 与 GPU 积分。",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
     "title": "CLM-JAX · f19 · CRU-JRA 3Q · 1850–2025 · Rainfed",
     "description": "从同强迫 Post-AD 的 0961-01-01 终点初始化，1850–1900 循环强迫，1901 起逐年匹配。等候重启及瞬变适配。",
     "compset": "IHistClm50BgcCrop",
@@ -36464,10 +36371,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.50501978182816,
-    "estimated_finish_at": "2026-12-07T18:52:38Z",
-    "model_date": "0895-07-14",
-    "model_date_observed_at": "2026-12-06T12:22:15Z",
+    "live_speed_sypd": 51.76847256843598,
+    "estimated_finish_at": "2026-12-07T18:43:27Z",
+    "model_date": "0896-01-03",
+    "model_date_observed_at": "2026-12-06T12:35:34Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37705,10 +37612,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.65001717098485,
-    "estimated_finish_at": "2026-12-09T10:31:28Z",
-    "model_date": "0233-05-30",
-    "model_date_observed_at": "2026-12-06T12:22:16Z",
+    "live_speed_sypd": 43.33798339698584,
+    "estimated_finish_at": "2026-12-09T11:01:52Z",
+    "model_date": "0233-10-22",
+    "model_date_observed_at": "2026-12-06T12:35:33Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38090,10 +37997,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.07671232876712,
-    "estimated_finish_at": "2026-12-11T18:28:17Z",
-    "model_date": "0087-05-20",
-    "model_date_observed_at": "2026-12-06T12:22:18Z",
+    "live_speed_sypd": 52.26629283678974,
+    "estimated_finish_at": "2026-12-11T18:01:07Z",
+    "model_date": "0087-11-09",
+    "model_date_observed_at": "2026-12-06T12:35:39Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38377,10 +38284,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 33.17658890395722,
-    "estimated_finish_at": "2026-12-15T16:03:51Z",
-    "model_date": "0057-04-23",
-    "model_date_observed_at": "2026-12-06T12:22:20Z",
+    "live_speed_sypd": 33.026567271010535,
+    "estimated_finish_at": "2026-12-15T17:03:45Z",
+    "model_date": "0057-08-12",
+    "model_date_observed_at": "2026-12-06T12:35:37Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

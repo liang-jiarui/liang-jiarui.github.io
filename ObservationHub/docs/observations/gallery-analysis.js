@@ -706,15 +706,17 @@
     const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
       ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
     })))}));
+    for (const trace of data) trace.byDate = new Map(trace.rows.map(row => [row.date, row]));
     const hasRange = row => Number.isFinite(row.low) && Number.isFinite(row.high);
-    const series = data[0].rows;
+    const series = [...new Map(data.flatMap(trace => trace.rows.map(row => [row.date, row]))).values()]
+      .sort((a, b) => a.time - b.time);
     const values = data.flatMap(trace => trace.rows.flatMap(row => !coverage && hasRange(row)
       ? [row.value, row.low, row.high] : [row.value])).filter(Number.isFinite);
     if (zero && !coverage && values.length) values.push(0);
     const limits = percent ? [0, 100] : coverage ? [0, Math.max(1, ...values)] : values.length ? extent(values) : [0, 1];
     const yt = ticks(limits, 4, {extend: true, minimumStep: coverage && !percent ? 1 : 0});
     const legend = areaLegend(traces);
-    return chart({title, legend, note, monthlyCursor: true, wide: true,
+    return chart({title, legend, note, monthlyCursor: period === "Month", wide: true,
       headers: [traceLabel, period, ...(!coverage ? [`${valueLabel} (${unit})`, ...(range ? ["P25", "P75"] : [])] : []),
         ...(uncertaintyLabel ? [uncertaintyLabel] : []), ...(countLabel ? [countLabel] : []), ...(mapped ? ["Mapped", "Coverage (%)"] : [])],
       rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
@@ -757,10 +759,11 @@
             ctx.fill();
           }
         }
-        const marks = series.map(({time, date}, index) => ({
+        const marks = series.map(({time, date}) => ({
           x: x(time), span: (frame.right - frame.left) / series.length,
           text: [date, ...data.map(trace => {
-            const row = trace.rows[index];
+            const row = trace.byDate.get(date);
+            if (!row) return `${trace.label} · No observations`;
             const amount = Number.isFinite(row.unc) ? `${format(row.value)} ± ${format(row.unc, unit)}` : format(row.value, unit);
             const displayed = coverage ? `${row.count} / ${trace.total} · ${format(row.coverage, "%")}`
               : `${amount}${countLabel && Number.isFinite(row.count) ? ` · ${row.count} ${countLabel.toLowerCase()}` : ""}`;

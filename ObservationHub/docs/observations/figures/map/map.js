@@ -2,7 +2,8 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const {stations, variables, layers, networks, monthly, indicators, coloring,
+  const {stations, variables, layers, networks, monthly, indicators,
+    coloring = {default: "plain", styles: {plain: {label: "Plain", fills: {}, legend: []}}},
     layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
   const requestedBasemap = params.get("basemap");
@@ -74,6 +75,7 @@
   };
   const regionalViews = {
     china: {bounds: china, zoom: 2},
+    beijing: {bounds: [[39.35, 115.4], [41.1, 117.6]], zoom: 6},
   };
   const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stationZoom = 3;
@@ -139,13 +141,14 @@
     toggleCharts();
   });
 
-  function showMapCharts() {
+  function showMapCharts(focusRegionalChart = false) {
     if (climateSelect.value) {
       climateSelect.value = "";
       climatePanel.hidden = climateSource.hidden = true;
       window.renderObservationCharts(climateChart, null);
     }
     setChartsVisible(true);
+    if (focusRegionalChart && selectedStation) toggleChart(false);
   }
 
   async function selectClimateIndicator() {
@@ -244,15 +247,17 @@
   }
 
   const layerErrors = new Set();
+  const rasterControls = new Map();
+  const rasterFrames = new Map();
   layers.forEach((layer, index) => {
     const pane = map.createPane(layer.id);
-    pane.style.zIndex = String(210 + index);
+    pane.style.zIndex = String(layer.raster ? 212 : 210 + index);
     pane.classList.add("basemap-pane");
     const label = node("label");
     const control = node("input");
     control.type = "checkbox";
     control.value = layer.id;
-    control.checked = linkedLayers ? linkedLayers.has(layer.id) : layer.visible;
+    control.checked = linkedLayers ? linkedLayers.has(layer.id) : layer.visible || params.get("overlay") === layer.id;
     layerOptions.set(layer.id, control);
     label.append(control, document.createTextNode(layer.label));
     const row = node("div", null, "layer-choice");
@@ -266,6 +271,57 @@
     }
     if (layer.min_zoom !== undefined) row.append(node("small", "Shown when zoomed in on China.", "layer-credit"));
     byId("layer-options").append(row);
+
+    if (layer.raster) {
+      const {frames, default: defaultFrame, colors, breaks, unit, method} = layer.raster;
+      const frame = node("select", null, "layer-frame");
+      frame.setAttribute("aria-label", `${layer.label} period`);
+      for (const [id, item] of Object.entries(frames)) frame.add(new Option(item.label, id));
+      const requested = params.get(`frame-${layer.id}`);
+      frame.value = Object.hasOwn(frames, requested) ? requested : defaultFrame;
+      rasterControls.set(layer.id, control);
+      rasterFrames.set(layer.id, frame);
+      row.append(frame);
+      const image = L.imageOverlay(frames[frame.value].url, layer.bounds, {pane: layer.id, opacity: 0.83, alt: layer.label});
+      const legend = L.control({position: "bottomleft"});
+      const key = node("div", null, "map-raster-legend");
+      const title = node("strong");
+      const scale = node("div", null, "map-raster-scale");
+      scale.setAttribute("aria-label", `Color scale in ${unit}`);
+      colors.forEach((color, i) => {
+        const interval = !i ? `< ${breaks[0]}` : i === breaks.length
+          ? `≥ ${breaks[i - 1]}` : `${breaks[i - 1]}–${breaks[i]}`;
+        const mark = node("span", interval);
+        mark.style.setProperty("--swatch", color);
+        scale.append(mark);
+      });
+      key.append(title, scale, node("small", method));
+      legend.onAdd = () => key;
+      function showFrame() {
+        frame.hidden = !control.checked;
+        if (control.checked) {
+          title.textContent = `${layer.label} · ${frames[frame.value].label} · ${unit}`;
+          image.setUrl(frames[frame.value].url).addTo(map);
+          legend.addTo(map);
+        } else {
+          image.remove();
+          legend.remove();
+        }
+      }
+      control.addEventListener("change", () => {
+        if (control.checked) {
+          for (const [id, other] of rasterControls) {
+            if (id === layer.id || !other.checked) continue;
+            other.checked = false;
+            other.dispatchEvent(new Event("change"));
+          }
+        }
+        showFrame();
+      });
+      frame.addEventListener("change", showFrame);
+      showFrame();
+      return;
+    }
 
     const worldFill = layer.id === "world-areas";
     const gfedFill = layer.id === "gfed-regions";
@@ -773,11 +829,13 @@
     linkedCoverage: params.get("coverage"),
     linkedDifference: params.get("difference"),
     geographicBounds: {
-      global: L.latLngBounds(world), china: L.latLngBounds(china), antarctica: L.latLngBounds([[-90, -180], [-60, 180]]),
+      global: L.latLngBounds(world), north: L.latLngBounds([[0, -180], [90, 180]]),
+      south: L.latLngBounds([[-90, -180], [0, 180]]), china: L.latLngBounds(china),
+      antarctica: L.latLngBounds([[-90, -180], [-60, 180]]),
     },
     viewBounds: () => map.getBounds(),
     onSettings: saveSelection,
-    onMetricChoice: showMapCharts,
+    showMapCharts,
     datasetSummary,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
@@ -837,7 +895,7 @@
     saveSelection();
   });
   byId("compare-areas").addEventListener("click", () => {
-    showMapCharts();
+    showMapCharts(true);
     replay.compareAreas();
     byId("region-summary").focus({preventScroll: true});
   });
@@ -847,14 +905,14 @@
     replay.showGlobalMean();
   });
   byId("analyze-region").addEventListener("click", () => {
-    showMapCharts();
+    showMapCharts(true);
     setSidebarVisible(true);
     replay.analyzeRegion();
     byId("region-summary").scrollIntoView({block: "nearest"});
     byId("region-summary").focus({preventScroll: true});
   });
   byId("compare-pollutants").addEventListener("click", () => {
-    showMapCharts();
+    showMapCharts(true);
     replay.comparePollutants();
     byId("region-summary").scrollIntoView({block: "nearest"});
     byId("region-summary").focus({preventScroll: true});
@@ -868,7 +926,7 @@
     }
   }
   function analyzeBoundary(key, region) {
-    showMapCharts();
+    showMapCharts(true);
     const current = replay.current();
     const defaults = ["noaa-ch4", "cnemc-o3", "ndep-nh4", "isd-temperature"];
     if (region.type === "province") defaults.unshift("cnemc-o3");
@@ -909,6 +967,7 @@
       studyArea.assign(id, region);
       const pair = studyArea.regions();
       if (ready && pair.length === 2) {
+        showMapCharts(true);
         const provinces = pair.every(area => area.key?.startsWith("province:"));
         replay.compareAreas("history", provinces && registry.get("cnemc").visible ? "cnemc-o3" : undefined);
         byId("region-summary").scrollIntoView({block: "nearest"});
@@ -919,6 +978,10 @@
       replay.updateRegion();
       saveSelection();
     },
+  });
+  sidebar.addEventListener("click", event => {
+    if (!narrowMap.matches || !event.target.closest("#draw-area, #draw-area-b, #draw-chart-box, #pick-region-pair")) return;
+    if (studyArea.isDrawing() || regionPicker.active()) setSidebarVisible(false);
   });
   const regionShortcuts = byId("region-shortcuts");
   const regionShortcutToggle = regionShortcuts.querySelector("summary");
@@ -1252,6 +1315,11 @@
     url.searchParams.set("view", [lat.toFixed(5), lng.toFixed(5), map.getZoom().toFixed(4)].join(","));
     url.searchParams.set("networks", [...registry.values()].filter(network => network.visible).map(network => network.id).join(","));
     url.searchParams.set("layers", [...layerOptions].filter(([, input]) => input.checked).map(([id]) => id).join(","));
+    url.searchParams.delete("overlay");
+    for (const [id, frame] of rasterFrames) {
+      if (rasterControls.get(id).checked) url.searchParams.set(`frame-${id}`, frame.value);
+      else url.searchParams.delete(`frame-${id}`);
+    }
     if (matchingRows.length) url.searchParams.set("record", recordSelect.value);
     else url.searchParams.delete("record");
     return url.href;
@@ -1750,8 +1818,8 @@
     replay.restoreGeometry();
     if (monthly.some(metric => metric.id === id)) {
       const compact = params.get("colors") === "compact";
-      const {region} = replay.settings();
-      if (!selectedStation && !compact && (!region || region === "mean")) {
+      const {region, regionScope} = replay.settings();
+      if (!selectedStation && !compact && (!region || region === "mean" && regionScope === "global")) {
         replay.showGlobalMean(id, params.get("month"), params.get("baseline"));
       } else {
         replay.open(id, params.get("month"), Boolean(selectedStation || linkedView), params.get("baseline"), compact);

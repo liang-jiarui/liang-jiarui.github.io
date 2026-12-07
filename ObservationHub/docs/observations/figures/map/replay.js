@@ -68,7 +68,7 @@
 
   window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onPrepare, onFrame,
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
-    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, onMetricChoice, selectPair, downloadCsv}) => {
+    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, downloadCsv}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
     const metricSelect = byId("replay-metric");
@@ -96,6 +96,7 @@
     const regionStats = byId("region-stats");
     const regionViews = byId("region-views");
     const scopeSelect = byId("region-scope");
+    const scopeShortcuts = byId("scope-shortcuts");
     const regionBins = byId("region-bins");
     const regionChart = byId("region-chart");
     const analysis = byId("map-analysis");
@@ -114,7 +115,7 @@
     byId("network-switch").append(button);
 
     const networkLabels = new Map(networks.map(network => [network.id, network.label]));
-    const shortNetworks = {noaa: "NOAA", cnemc: "CNEMC", ndep: "Ndep", isd: "ISD",
+    const shortNetworks = {noaa: "NOAA GML", cnemc: "CNEMC", ndep: "Ndep", isd: "NOAA ISD",
       "xu-pm25": "Global", "xu-o3": "Global"};
     const featured = ["noaa-ch4", "noaa-co2", "noaa-n2o", "noaa-sf6", "cnemc-o3", "cnemc-pm25",
       "xu-o3-o3", "xu-pm25-pm25", "ndep-nh4", "ndep-no3", "isd-temperature", "isd-wind"];
@@ -225,14 +226,18 @@
       metricChoices(panel.hidden ? undefined : metric?.id);
     }
     const linkedChart = linkedMode === "overview" ? "history" : linkedMode;
-    const regionModes = ["distribution", "trend", "coverage", "paired", "difference", "history", "seasonal", "pollutants", "mean"];
+    const regionModes = ["distribution", "trend", "coverage", "paired", "difference", "history", "seasonal", "pollutants", "mean", "growth"];
     let regionMode = regionModes.includes(linkedChart) ? linkedChart : "history";
     let pollutantView = linkedPollutantView === "seasonal" ? "seasonal" : "history";
     if (!commonYears.length && regionMode === "pollutants") regionMode = "history";
     if ([...scopeSelect.options].some(option => option.value === linkedScope)) scopeSelect.value = linkedScope;
-    if (regionMode === "mean") scopeSelect.value = "global";
+    if (regionMode === "mean" && !linkedScope) scopeSelect.value = "global";
     const pollutantMode = () => regionMode === "pollutants";
-    const historyMode = () => ["history", "seasonal", "mean"].includes(regionMode);
+    const historyMode = () => ["history", "seasonal", "mean", "growth"].includes(regionMode);
+    const hemispheres = [
+      {id: "north", name: "Northern Hemisphere", bounds: geographicBounds.north, color: "#285b84", contains: point => point.lat > 0},
+      {id: "south", name: "Southern Hemisphere", bounds: geographicBounds.south, color: "#9f4d26", contains: point => point.lat < 0},
+    ];
     let historyPlot;
     let pollutantPlot;
     let plotKey;
@@ -304,12 +309,12 @@
       return {series, contributors};
     }
 
-    function summarizeYear(frame, {id, key: selectionKey, sites}) {
+    function summarizeYear(frame, {id, key: selectionKey, sites}, useMean = false) {
       const cacheSlot = `${id}:${frame.baselineMonth ? "paired" : "observed"}`;
-      const key = JSON.stringify([id, selectionKey, scopeSelect.value, frame.metric.id, year, frame.baselineMonth,
+      const key = JSON.stringify([id, selectionKey, scopeSelect.value, frame.metric.id, year, frame.baselineMonth, useMean,
         sites.map(([code]) => code)]);
       if (yearSummaries.get(cacheSlot)?.key === key) return yearSummaries.get(cacheSlot);
-      const summary = {key, ...summarizeMonths(frame, sites, frames, year)};
+      const summary = {key, ...summarizeMonths(frame, sites, frames, year, useMean)};
       yearSummaries.set(cacheSlot, summary);
       return summary;
     }
@@ -326,16 +331,37 @@
       const bounds = geographicBounds[setting] || viewBounds();
       const useBoth = (yearly || historyMode() || pollutantMode()) && fixed.length === 2 && ["auto", "compare"].includes(setting);
       const geometry = selectedGeometry(setting);
-      const selected = useBoth ? fixed : [geometry || area && active || {id: "", bounds, color: "#0f6b54"}];
+      const hemisphere = hemispheres.find(item => item.id === setting);
+      const selected = setting === "hemispheres" ? hemispheres
+        : useBoth ? fixed : [hemisphere || geometry || area && active || {id: "", bounds, color: "#0f6b54"}];
       const eligible = frame.metric.programStations || (frame.metric.stations && new Set(frame.metric.stations));
       return selected.map(selection => ({...selection, sites: stationsInScope(frame.metric.network, selection.bounds, selection.contains)
         .filter(([code]) => !eligible || eligible.has(code))}));
     }
 
-    async function historicalSummary(frame, selection, {available = Object.keys(frame.metric.years), useMean = false} = {}) {
+    async function historicalSummary(frame, selection, {available = Object.keys(frame.metric.years), mode = "history"} = {}) {
       const years = [...available].sort();
       const data = await Promise.all(years.map(value => fetchYear(value, frame.metric)));
-      const summaries = data.map((values, index) => summarizeMonths(frame, selection.sites, values, years[index], useMean));
+      if (mode === "growth") {
+        const contributors = new Set();
+        const series = years.slice(1).map((date, offset) => {
+          const values = [];
+          if (Number(date) === Number(years[offset]) + 1) {
+            const previous = data[offset];
+            const current = data[offset + 1];
+            for (const [code] of selection.sites) {
+              const changes = current.map((month, index) => subtract(month[code], previous[index]?.[code]));
+              if (changes.length !== 12 || !changes.every(Number.isFinite)) continue;
+              values.push(mean(changes));
+              contributors.add(code);
+            }
+          }
+          values.sort((a, b) => a - b);
+          return {date, value: mean(values), low: quantile(values, .25), high: quantile(values, .75), count: values.length};
+        });
+        return {series, years, contributors};
+      }
+      const summaries = data.map((values, index) => summarizeMonths(frame, selection.sites, values, years[index], mode === "mean"));
       const series = summaries.flatMap(summary => summary.series);
       const bins = Array.from({length: 12}, (_, index) => {
         const months = series.filter(row => monthIndex(row.date) === index && Number.isFinite(row.value));
@@ -348,7 +374,7 @@
       return {series, bins, years, contributors: new Set(summaries.flatMap(summary => [...summary.contributors]))};
     }
 
-    const areaLabel = selection => selection.id
+    const areaLabel = selection => ["A", "B"].includes(selection.id)
       ? `Area ${selection.id}${selection.name ? ` · ${selection.name}` : ""}`
       : selection.name || scopeSelect.selectedOptions[0].textContent;
 
@@ -363,43 +389,46 @@
     }
 
     function historyOptions(frame, selections, results, mode, aggregation = "monthly") {
-      const [{series, years}] = results;
-      if (!results.some(result => result.bins.length)) return null;
+      const [{years}] = results;
       const compared = selections.length === 2;
       const useMean = mode === "mean";
+      const growth = mode === "growth";
+      const aggregated = useMean && aggregation !== "monthly";
+      const annual = growth || aggregated;
+      const comparison = selections[0].id === "north" ? "North vs South" : "A/B";
       const period = years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0];
-      const baselineNote = frame.baselineMonth ? ` Values show change from ${labelMonth(frame.baselineMonth)}.` : "";
-      if (useMean && aggregation !== "monthly") {
-        const aggregated = meanPeriodRows(series, aggregation);
-        if (!aggregated.length) return null;
-        const label = aggregation === "annual" ? "Annual" : aggregation;
-        const december = aggregation === "DJF" ? " December counts toward the following year." : "";
-        return {unit: frame.metric.unit, series: aggregated, series_only: true, show_single: true, period_label: "Year",
-          series_title: `Global station mean · ${frame.metric.name} · ${label}`,
-          series_note: `Equal-weight mean of the global monthly station means. Complete ${aggregation === "annual" ? "years" : "seasons"} only.${december}${baselineNote}`,
-          observation_label: "Month", zero_line: Boolean(frame.baselineMonth)};
-      }
-      const statistic = useMean ? "Equal-weight mean of reporting stations each month." : "Monthly median and interquartile range.";
-      const note = `${period} · ${statistic}${baselineNote}`;
+      const baselineNote = frame.baselineMonth && !growth ? ` Values show change from ${labelMonth(frame.baselineMonth)}.` : "";
       const traces = selections.map((selection, index) => ({
-        label: areaLabel(selection), color: selection.color, dashed: selection.id === "B", total: selection.sites.length,
-        series: results[index].series, bins: results[index].bins,
+        label: areaLabel(selection), color: selection.color, dashed: index === 1, total: selection.sites.length,
+        series: aggregated ? meanPeriodRows(results[index].series, aggregation) : results[index].series, bins: results[index].bins,
       }));
+      if (!traces.some(trace => trace.series.some(row => Number.isFinite(row.value)))) return null;
       if (mode === "seasonal") return {
         unit: frame.metric.unit,
         seasonal_traces: traces,
-        seasonal_title: compared ? "A/B seasonal cycles" : "Regional seasonal cycle",
+        seasonal_title: compared ? `${comparison} seasonal cycles` : "Regional seasonal cycle",
         seasonal_note: `${period} · Mean and range of regional medians for each calendar month.${baselineNote}`,
       };
+      const statistic = growth ? "Year-over-year change from stations reporting all 12 months in both consecutive years. Months and stations are weighted equally."
+        : aggregated ? `Equal-weight mean of monthly station means in complete ${aggregation === "annual" ? "years" : "seasons"}.${aggregation === "DJF" ? " December counts toward the following year." : ""}`
+        : useMean ? "Equal-weight mean of reporting stations each month." : "Monthly median and interquartile range.";
+      const note = `${period} · ${statistic}${baselineNote}`;
+      const scopeLabel = compared ? comparison : areaLabel(selections[0]);
+      const label = growth ? `Growth rate · ${scopeLabel} · ${frame.metric.name}`
+        : useMean ? `${scopeLabel} station mean · ${frame.metric.name}` : "Multi-year regional median";
+      const title = aggregated ? `${label} · ${aggregation === "annual" ? "Annual" : aggregation}` : label;
+      const countLabel = aggregated ? "Months" : growth ? "Paired stations" : frame.baselineMonth ? "Paired" : "Reporting";
+      const zero = growth || Boolean(frame.baselineMonth);
       const timeSeries = compared ? {area_comparison: {
-        title: "A/B multi-year regional medians", traces, note,
-        countLabel: frame.baselineMonth ? "Paired" : "Reporting", zero: Boolean(frame.baselineMonth),
+        title: growth || useMean ? title : `${comparison} multi-year regional medians`, traces, note,
+        countLabel, zero, period: annual ? "Year" : "Month", range: !aggregated, mapped: !annual,
+        valueLabel: growth ? "Growth rate" : useMean ? "Mean" : "Median",
       }} : {
-        series, series_only: true, show_series: true, monthly_cursor: true, period_label: "Month",
-        series_title: useMean ? `Global station mean · ${frame.metric.name}` : "Multi-year regional median", series_note: note,
-        band_label: "Interquartile range", observation_label: "Reporting station", zero_line: Boolean(frame.baselineMonth),
+        series: traces[0].series, series_only: true, show_series: true, show_single: annual, monthly_cursor: !annual,
+        period_label: annual ? "Year" : "Month", series_title: title, series_note: note,
+        band_label: "Interquartile range", observation_label: aggregated ? "Month" : growth ? "Paired station" : "Reporting station", zero_line: zero,
       };
-      return {unit: frame.metric.unit, ...timeSeries};
+      return {unit: growth ? `${frame.metric.unit}/year` : frame.metric.unit, ...timeSeries};
     }
 
     function renderHistory(frame, selections) {
@@ -417,12 +446,13 @@
       regionCsv.disabled = true;
       showRegionalChart(null, null);
       regionChart.textContent = "Loading regional history…";
-      Promise.all(selections.map(selection => historicalSummary(frame, selection, {useMean: mode === "mean"}))).then(results => {
+      Promise.all(selections.map(selection => historicalSummary(frame, selection, {mode}))).then(results => {
         if (historyPlot !== plot || panel.hidden || !region.open) return;
         const options = historyOptions(frame, selections, results, mode, aggregation);
         plot.hasData = Boolean(options);
         showRegionalChart(key, options);
         if (!options && aggregation !== "monthly") regionChart.textContent = "No complete periods. Choose monthly to see the available observations.";
+        if (!options && mode === "growth") regionChart.textContent = "No stations report all months in two consecutive years for this selection.";
         regionCsv.disabled = !options || downloading;
         window.setObservationChartMonth(regionChart, currentFrame?.month);
       }).catch(() => {
@@ -515,7 +545,7 @@
         const total = selection.sites.length;
         const value = regionMode === "coverage"
           ? (Number.isFinite(row.coverage) ? ` · ${percentText.format(row.coverage / 100)}` : "")
-          : (Number.isFinite(row.value) ? ` · Median ${format(row.value)} ${frame.metric.unit}` : "");
+          : (Number.isFinite(row.value) ? ` · ${regionMode === "mean" ? "Mean" : "Median"} ${format(row.value)} ${frame.metric.unit}` : "");
         const count = total
           ? `${number.format(row.count)} / ${number.format(total)} ${frame.baselineMonth ? "paired" : "reporting"}${value}`
           : "No mapped stations";
@@ -623,26 +653,36 @@
         if (option.disabled && scopeSelect.value === id) scopeSelect.value = "auto";
       }
       const selectedScope = scopeSelect.value;
-      const multiple = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
-      regionViews.querySelector('[data-region="pollutants"]').hidden = !commonYears.length;
+      const areaPair = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
+      const hemispherePair = selectedScope === "hemispheres";
+      regionViews.querySelector('[data-region="pollutants"]').disabled = !commonYears.length;
       changeButton.hidden = pollutantMode();
       replayDataset.hidden = !metric || pollutantMode();
       const active = selectedScope === "auto" || selectedScope === "compare" ? scope.active()
         : ["A", "B"].includes(selectedScope) ? selectedScope : undefined;
-      if (!multiple && regionMode === "difference") regionMode = "trend";
-      byId("region-difference").hidden = !multiple;
-      byId("region-summary").textContent = multiple ? (yearlyMode() || historyMode() || pollutantMode() ? "Area comparison" : `Area ${active}`)
+      if (hemispherePair && ["distribution", "paired", "difference"].includes(regionMode)) regionMode = "history";
+      if (!areaPair && regionMode === "difference") regionMode = "trend";
+      if (currentFrame && !currentFrame.baselineMonth && regionMode === "paired") regionMode = "distribution";
+      byId("region-difference").disabled = !areaPair;
+      byId("region-paired").disabled = hemispherePair || !currentFrame?.baselineMonth;
+      regionViews.querySelector('[data-region="distribution"]').disabled = hemispherePair;
+      byId("region-summary").textContent = areaPair && (yearlyMode() || historyMode() || pollutantMode()) ? "Area comparison"
         : active ? `Area ${active}` : selectedScope === "auto" ? "In view" : scopeSelect.selectedOptions[0].textContent;
       analysis.hidden = !region.open || panel.hidden;
       byId("mean-period-control").hidden = analysis.hidden || regionMode !== "mean";
-      byId("show-global-mean").setAttribute("aria-pressed", String(!analysis.hidden && regionMode === "mean"));
+      byId("show-global-mean").setAttribute("aria-pressed", String(!analysis.hidden && regionMode === "mean" && selectedScope === "global"));
+      for (const button of regionViews.children) {
+        button.setAttribute("aria-pressed", String(!analysis.hidden && button.dataset.region === regionMode));
+      }
+      for (const button of scopeShortcuts.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.scope === selectedScope));
+      }
       if (analysis.hidden || !historyMode()) historyPlot = undefined;
       if (analysis.hidden || !pollutantMode()) clearPollutantCharts();
       pollutantCharts.hidden = !pollutantMode();
       pollutantViews.hidden = !pollutantMode();
       for (const button of pollutantViews.children) button.setAttribute("aria-pressed", String(button.dataset.pollutantView === pollutantView));
       if (analysis.hidden) return;
-      for (const button of regionViews.children) button.setAttribute("aria-pressed", String(button.dataset.region === regionMode));
       const frame = currentFrame;
       if (!frame) {
         regionStats.textContent = "Waiting for monthly observations…";
@@ -679,9 +719,6 @@
       const useMean = regionMode === "mean";
       regionStats.textContent = `${number.format(n)} / ${number.format(sites.length)} ${countLabel}${n
         ? ` · ${useMean ? "Mean" : "Median"} ${format(useMean ? mean(amounts) : quantile(amounts, .5))} ${frame.metric.unit}` : ""}`;
-      byId("region-paired").hidden = !frame.baselineMonth;
-      if (regionMode === "paired" && !frame.baselineMonth) regionMode = "distribution";
-      for (const button of regionViews.children) button.setAttribute("aria-pressed", String(button.dataset.region === regionMode));
       const isHistogram = regionMode === "distribution";
       const isPaired = regionMode === "paired";
       regionBins.hidden = !isHistogram;
@@ -696,7 +733,7 @@
       regionCsv.setAttribute("aria-label", regionCsv.title);
       if (historyMode()) {
         if (selections.length === 2) setComparisonStats(selections.map(selection => ({
-          selection, ...summarizeYear(frame, selection),
+          selection, ...summarizeYear(frame, selection, useMean),
         })), frame);
         renderHistory(frame, selections);
       } else if (isHistogram) {
@@ -729,15 +766,20 @@
     regionViews.addEventListener("click", event => {
       const button = event.target.closest("button");
       const next = button?.dataset.region;
-      if (!next || button.hidden || next === regionMode || !currentFrame) return;
+      if (!next || button.disabled) return;
       if (next === "pollutants") {
+        showMapCharts(true);
         comparePollutants();
         return;
       }
       regionMode = next;
-      stop();
-      updateRegion();
-      onSettings();
+      showRegionChart();
+    });
+    scopeShortcuts.addEventListener("click", event => {
+      const selected = event.target.closest("button")?.dataset.scope;
+      if (!selected) return;
+      scopeSelect.value = selected;
+      showRegionChart();
     });
     pollutantViews.addEventListener("click", event => {
       const next = event.target.closest("button")?.dataset.pollutantView;
@@ -747,12 +789,24 @@
       updateRegion();
       onSettings();
     });
-    for (const control of [coverageUnit, differenceMeasure, scopeSelect, meanPeriod]) control.addEventListener("change", () => {
-      if (control === scopeSelect && regionMode === "mean" && scopeSelect.value !== "global") regionMode = "history";
+    scopeSelect.addEventListener("change", showRegionChart);
+    for (const control of [coverageUnit, differenceMeasure, meanPeriod]) control.addEventListener("change", () => {
       stop();
       updateRegion();
       onSettings();
     });
+
+    function showRegionChart() {
+      showMapCharts(true);
+      setColorKey(false);
+      region.open = true;
+      stop();
+      if (panel.hidden) {
+        open(preferredMetric() || (isNetworkVisible("noaa") ? "noaa-ch4" : undefined), undefined, true);
+      }
+      updateRegion();
+      onSettings();
+    }
 
     function compareAreas(mode = "history", metricId) {
       setColorKey(false);
@@ -905,8 +959,9 @@
       const summaries = yearly && !gaps ? selections.map(selection => summarizeYear(frame, selection)) : [];
       const multiple = selections.length === 2;
       const id = selections[0].id;
-      const prefix = multiple ? "areas-ab" : selections[0].key ? selections[0].key.replace(":", "-").toLowerCase() : id ? `area-${id.toLowerCase()}`
-        : geographicBounds[scopeSelect.value] ? scopeSelect.value : "view";
+      const prefix = multiple ? (id === "north" ? "hemispheres" : "areas-ab") : selections[0].key ? selections[0].key.replace(":", "-").toLowerCase()
+        : ["A", "B"].includes(id) ? `area-${id.toLowerCase()}` : id ||
+        (geographicBounds[scopeSelect.value] ? scopeSelect.value : "view");
       const url = networks.find(network => network.id === frame.metric.network).monthly_credits;
       downloading = true;
       regionCsv.disabled = true;
@@ -916,10 +971,13 @@
         const attribution = await credits.get(url);
         if (history) {
           const useMean = history === "mean";
-          const results = await Promise.all(selections.map(selection => historicalSummary(frame, selection, {useMean})));
+          const growth = history === "growth";
+          const unit = growth ? `${frame.metric.unit}/year` : frame.metric.unit;
+          const results = await Promise.all(selections.map(selection => historicalSummary(frame, selection, {mode: history})));
           const {years} = results[0];
           const seasonal = history === "seasonal";
-          const fields = aggregation !== "monthly" ? ["year", "period", "mean", "months"]
+          const fields = growth ? ["year", "growth_rate", "p25", "p75", "paired_stations"]
+            : aggregation !== "monthly" ? ["year", "period", "mean", "months"]
             : seasonal ? ["calendar_month", "mean_of_monthly_medians", "minimum", "maximum", "months", "first", "last"]
             : ["month", useMean ? "mean" : "median", "p25", "p75", "reporting"];
           const chart = aggregation === "monthly" ? history : aggregation.toLowerCase();
@@ -933,7 +991,7 @@
               : seasonal ? bins.map(bin => [bin.month, bin.value, bin.low, bin.high, bin.count, bin.start, bin.end])
               : series.map(row => [row.date, row.value, row.low, row.high, row.count]);
             return values.map((row, offset) => [...(multiple ? [selection.id, selection.name || ""] : []),
-              ...row, frame.metric.unit, frame.baselineMonth || "", ...coordinates(selection.bounds),
+              ...row, unit, growth ? "" : frame.baselineMonth || "", ...coordinates(selection.bounds),
               ...(offset ? ["", "", ""] : metadata)]);
           }));
         } else if (gaps) {
@@ -1151,7 +1209,7 @@
     });
     function chooseMetric(next) {
       if (!next) return;
-      onMetricChoice();
+      showMapCharts();
       if (!panel.hidden && next === metric) return;
       if (pollutantMode() && !pollutants.includes(next)) regionMode = "history";
       if (panel.hidden || !colorKey.hidden) {

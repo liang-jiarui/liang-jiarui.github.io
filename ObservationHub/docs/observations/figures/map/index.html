@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=cbfb3b12e91a">
+  <link rel="stylesheet" href="map.css?v=79738f3d7c76">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=862aa41af8c1"></script>
-  <script defer src="replay.js?v=6fe183e43cc6"></script>
+  <script defer src="../../gallery-analysis.js?v=89aba2e284fd"></script>
+  <script defer src="replay.js?v=283aafbdb6f2"></script>
   <script defer src="tools.js?v=a51859743681"></script>
-  <script defer src="area.js?v=ca455ef8011b"></script>
+  <script defer src="area.js?v=2f5b4446b458"></script>
   <script defer src="regions.js?v=d7c892c40515"></script>
   <script defer src="dots.js?v=0ec2a13146d0"></script>
-  <script defer src="map.js?v=8e85fb480baa"></script>
+  <script defer src="map.js?v=4aa941d59a48"></script>
   <script defer src="hover.js?v=696fbb5f295c"></script>
 <style data-research-nav>
 .research-nav {
@@ -200,13 +200,6 @@ body:has(> .research-nav[data-page="map"]) {
             <button type="button" id="compare-pollutants" aria-controls="pollutant-charts">O₃ + PM₂.₅</button>
             <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
             <button type="button" id="capture-map" data-capture-src="html2canvas.js?v=9d65f41ed3b2">Screenshot</button>
-            <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
-            <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
-            <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
-            <button type="button" id="lock-view">Lock view as A</button>
-            <button type="button" id="lock-view-b">Lock view as B</button>
-            <button type="button" id="fit-areas" disabled>Fit both areas</button>
-            <button type="button" id="swap-areas" disabled>Swap A/B</button>
             <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
             <button type="button" id="fit-selection" disabled>Fit selected</button>
             <button type="button" id="fit-networks" disabled>Fit networks</button>
@@ -229,7 +222,6 @@ body:has(> .research-nav[data-page="map"]) {
             <button type="button" id="clear-area-b" aria-label="Clear Area B">×</button>
           </div>
           <button type="button" class="area-compare" id="add-area" aria-controls="area-strip" hidden>Draw Area B</button>
-          <button type="button" class="area-compare" id="compare-areas" aria-controls="replay-region" hidden>Compare A/B</button>
         </div>
         <p class="sr" id="map-help">Select a dataset name to choose one of its variables in the sidebar. Use its circle to show or hide that dataset. Select a station marker to open its time series.</p>
         <p id="network-status" role="status"></p>
@@ -375,6 +367,95 @@ body:has(> .research-nav[data-page="map"]) {
         </div>
       </div>
 
+      <section class="sidebar-section chart-controls" aria-labelledby="chart-controls-title">
+        <h2 id="chart-controls-title">Charts</h2>
+        <div id="region-views" class="region-views sidebar-button-grid" role="group" aria-label="Chart type">
+          <button type="button" data-region="mean" aria-pressed="false">Station mean</button>
+          <button type="button" data-region="history" aria-pressed="false">Time series</button>
+          <button type="button" data-region="trend" aria-pressed="false">Monthly series</button>
+          <button type="button" data-region="growth" aria-pressed="false">Growth rate</button>
+          <button type="button" data-region="pollutants" aria-pressed="false">O₃ + PM₂.₅</button>
+          <button type="button" data-region="seasonal" aria-pressed="false">Seasonal</button>
+          <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
+          <button type="button" data-region="distribution" aria-pressed="false">Distribution</button>
+          <button type="button" data-region="difference" aria-pressed="false" id="region-difference" disabled>Difference A − B</button>
+          <button type="button" data-region="paired" aria-pressed="false" id="region-paired" disabled>Paired scatter</button>
+        </div>
+        <div id="scope-shortcuts" class="sidebar-button-grid" role="group" aria-label="Quick region scopes">
+          <button type="button" data-scope="global" aria-pressed="false">Global</button>
+          <button type="button" data-scope="north" aria-pressed="false">Northern Hemisphere</button>
+          <button type="button" data-scope="south" aria-pressed="false">Southern Hemisphere</button>
+          <button type="button" data-scope="hemispheres" aria-pressed="false">North vs South</button>
+        </div>
+        <div class="sidebar-button-grid area-shortcuts" role="group" aria-label="Area comparison shortcuts">
+          <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
+          <button type="button" id="compare-areas" aria-controls="map-analysis" disabled>Compare A/B</button>
+        </div>
+        <label class="sidebar-field" for="region-scope">Chart region
+          <select id="region-scope">
+            <option value="auto">Active area or view</option>
+            <option value="global">Global</option>
+            <option value="north">Northern Hemisphere</option>
+            <option value="south">Southern Hemisphere</option>
+            <option value="hemispheres">North vs South</option>
+            <option value="view">Current view</option>
+            <option value="china">China bounding box</option>
+            <option value="antarctica">Antarctic region (south of 60°S)</option>
+            <option value="picked" disabled>Picked region</option>
+            <option value="rectangle" disabled>Drawn rectangle</option>
+            <option value="A" disabled>Area A</option>
+            <option value="B" disabled>Area B</option>
+            <option value="compare" disabled>Compare A/B</option>
+          </select>
+        </label>
+        <label id="mean-period-control" for="mean-period" hidden>Mean period
+          <select id="mean-period">
+            <option value="monthly">Monthly</option>
+            <option value="annual">Annual</option>
+            <option value="DJF">DJF · Dec–Feb</option>
+            <option value="MAM">MAM · Mar–May</option>
+            <option value="JJA">JJA · Jun–Aug</option>
+            <option value="SON">SON · Sep–Nov</option>
+          </select>
+        </label>
+        <details class="replay-region" id="replay-region">
+          <summary id="region-summary">In view</summary>
+          <div class="replay-region-body">
+            <button type="button" id="draw-chart-box" aria-controls="area-strip" aria-expanded="false">Draw rectangle</button>
+            <div id="region-stats"></div>
+            <div class="region-controls">
+              <select id="coverage-unit" aria-label="Show coverage as" hidden>
+                <option value="count">Station count</option>
+                <option value="percent">% of area stations</option>
+              </select>
+              <select id="difference-measure" aria-label="A/B difference measure" hidden>
+                <option value="median">Median values</option>
+                <option value="coverage">Coverage rates</option>
+              </select>
+            </div>
+            <div id="pollutant-view" class="region-views" role="group" aria-label="Pollutant chart" hidden>
+              <button type="button" data-pollutant-view="history" aria-pressed="true">Time series</button>
+              <button type="button" data-pollutant-view="seasonal" aria-pressed="false">Seasonal</button>
+            </div>
+            <button type="button" id="region-csv" aria-label="Download stations in view as CSV"
+                    title="Download stations in view as CSV" disabled>CSV</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="sidebar-section" id="area-tools" aria-labelledby="area-tools-title">
+        <h2 id="area-tools-title">Compare regions</h2>
+        <p id="area-comparison-status" role="status"></p>
+        <div class="sidebar-button-grid">
+          <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
+          <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
+          <button type="button" id="lock-view">Lock view as A</button>
+          <button type="button" id="lock-view-b">Lock view as B</button>
+          <button type="button" id="fit-areas" disabled>Fit both areas</button>
+          <button type="button" id="swap-areas" disabled>Swap A/B</button>
+        </div>
+      </section>
+
       <div class="map-variable-controls climate-controls">
         <label for="climate-indicator">Climate indicator</label>
         <select id="climate-indicator"><option value="">Show map variable charts</option></select>
@@ -411,63 +492,6 @@ body:has(> .research-nav[data-page="map"]) {
           <p id="replay-status" role="status"></p>
           <span class="replay-missing">Missing</span>
         </div>
-        <label id="mean-period-control" for="mean-period" hidden>Global mean period
-          <select id="mean-period">
-            <option value="monthly">Monthly</option>
-            <option value="annual">Annual</option>
-            <option value="DJF">DJF · Dec–Feb</option>
-            <option value="MAM">MAM · Mar–May</option>
-            <option value="JJA">JJA · Jun–Aug</option>
-            <option value="SON">SON · Sep–Nov</option>
-          </select>
-        </label>
-        <details class="replay-region" id="replay-region">
-          <summary id="region-summary">In view</summary>
-          <div class="replay-region-body">
-            <div class="region-scope"><label for="region-scope">Region</label>
-              <select id="region-scope">
-                <option value="auto">Active area or view</option>
-                <option value="global">Global</option>
-                <option value="view">Current view</option>
-                <option value="china">China bounding box</option>
-                <option value="antarctica">Antarctic region (south of 60°S)</option>
-                <option value="picked" disabled>Picked region</option>
-                <option value="rectangle" disabled>Drawn rectangle</option>
-                <option value="A" disabled>Area A</option>
-                <option value="B" disabled>Area B</option>
-                <option value="compare" disabled>Compare A/B</option>
-              </select>
-              <button type="button" id="draw-chart-box" aria-controls="area-strip" aria-expanded="false">Draw rectangle</button>
-            </div>
-            <div id="region-stats"></div>
-            <div class="region-controls">
-              <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
-                <button type="button" data-region="history" aria-pressed="true">Time series</button>
-                <button type="button" data-region="trend" aria-pressed="false">Monthly series</button>
-                <button type="button" data-region="pollutants" aria-pressed="false">O₃ + PM₂.₅</button>
-                <button type="button" data-region="seasonal" aria-pressed="false">Seasonal</button>
-                <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
-                <button type="button" data-region="distribution" aria-pressed="false">Distribution</button>
-                <button type="button" data-region="difference" aria-pressed="false" id="region-difference" hidden>Difference</button>
-                <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
-              </div>
-              <select id="coverage-unit" aria-label="Show coverage as" hidden>
-                <option value="count">Station count</option>
-                <option value="percent">% of area stations</option>
-              </select>
-              <select id="difference-measure" aria-label="A/B difference measure" hidden>
-                <option value="median">Median values</option>
-                <option value="coverage">Coverage rates</option>
-              </select>
-            </div>
-            <div id="pollutant-view" class="region-views" role="group" aria-label="Pollutant chart" hidden>
-              <button type="button" data-pollutant-view="history" aria-pressed="true">Time series</button>
-              <button type="button" data-pollutant-view="seasonal" aria-pressed="false">Seasonal</button>
-            </div>
-            <button type="button" id="region-csv" aria-label="Download stations in view as CSV"
-                    title="Download stations in view as CSV" disabled>CSV</button>
-          </div>
-        </details>
       </section>
     </aside>
   </main>

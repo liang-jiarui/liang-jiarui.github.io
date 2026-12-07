@@ -28,6 +28,7 @@
     variableLabel: variableLabel(variables[row.variable]),
     kind: variables[row.variable].kind,
   }));
+  const recordKey = row => JSON.stringify([row.station, row.variable, row.file, row.column]);
 
   function options(control, values) {
     control.append(...values.sort(([, a], [, b]) => a.localeCompare(b)).map(([key, label]) => new Option(label, key)));
@@ -86,6 +87,7 @@
       if (value) facts.append(node("dt", key), node("dd", value));
     }
     chart = node("div", null, "analysis-grid");
+    chart.id = "station-record-chart";
     td.append(facts, chart);
     openRow.append(td);
     tr.after(openRow);
@@ -103,6 +105,11 @@
     }
     window.renderObservationCharts(chart, {
       unit: row.unit,
+      view_url() {
+        const url = new URL(location.href);
+        url.searchParams.set("stationSeries", recordKey(row));
+        return url.href;
+      },
       raw_title: `${row.variableLabel} · ${row.station}`,
       raw_series: points,
       raw_resolution: {Hourly: "hour", Daily: "day", Monthly: "month", Annual: "year", Yearly: "year"}[row.frequency],
@@ -138,7 +145,7 @@
     return tr;
   }
 
-  function render() {
+  function render(record) {
     closeDetails();
     const selection = new URLSearchParams();
     if (controls.variable.value) selection.set("species", controls.variable.value);
@@ -150,6 +157,8 @@
       const contents = [row.stationLabel, row.variableLabel, row.method, row.frequency, row.network, row.column, row.description].join(" ").toLowerCase();
       return tokens.every(token => contents.includes(token));
     });
+    const selected = record ? matches.findIndex(row => recordKey(row) === record) : -1;
+    if (selected >= 0) page = Math.floor(selected / pageSize);
     const pages = Math.max(1, Math.ceil(matches.length / pageSize));
     const first = page * pageSize;
     const last = Math.min(first + pageSize, matches.length);
@@ -160,6 +169,10 @@
     byId("page-number").textContent = `Page ${page + 1} of ${pages}`;
     byId("previous").disabled = page === 0;
     byId("next").disabled = page + 1 >= pages;
+    if (selected >= 0) {
+      const tr = byId("records").children[selected - first];
+      showDetails(matches[selected], tr, tr.querySelector(".open-series"));
+    }
   }
 
   function filterChanged() {
@@ -174,5 +187,5 @@
   byId("filters").addEventListener("reset", () => requestAnimationFrame(filterChanged));
   byId("previous").addEventListener("click", () => { page -= 1; render(); });
   byId("next").addEventListener("click", () => { page += 1; render(); });
-  render();
+  render(new URLSearchParams(location.search).get("stationSeries"));
 })();

@@ -604,6 +604,7 @@
           archive.textContent = datasetSummary(network);
           const content = document.createElement("div");
           content.className = "pollutant-plot";
+          content.dataset.chartView = `pollutant-${network}`;
           column.append(title, archive, content);
           pollutantCharts.append(column);
           const options = historyOptions(seriesFrame, selections, results, pollutantView);

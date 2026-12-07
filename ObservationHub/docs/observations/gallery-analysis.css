@@ -32,6 +32,22 @@
   background: #fff;
 }
 .analysis-chart h4 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.chart-save-menu { margin-block: .35rem; font-size: .8rem; }
+.chart-save-menu summary { width: fit-content; color: var(--teal, #0f6b54); cursor: pointer; }
+.chart-save-menu input { max-width: 100%; margin-block: .3rem; }
+.chart-save-menu p { margin: .2rem 0; }
+.chart-save-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.chart-save-buttons button, .chart-library-trigger, .chart-saved-library button {
+  padding: .25rem .45rem; border: 1px solid var(--line, #d5e0d6); border-radius: .35rem;
+  background: #fff; color: #214c40; font: inherit; cursor: pointer;
+}
+.chart-save-buttons button:disabled { opacity: .5; cursor: default; }
+.chart-saved-library { width: min(62rem, calc(100% - 1rem)); max-height: 90dvh; overflow: auto; color: #20372e; }
+.chart-saved-library header { display: flex; justify-content: space-between; gap: .5rem; }
+.chart-saved-library h2, .chart-saved-library h3 { margin: .3rem 0; }
+.chart-saved-library ul { display: grid; gap: .3rem; list-style: none; padding: 0; }
+.chart-saved-library li { display: flex; gap: .25rem; }
+.chart-saved-library img { display: block; width: 100%; height: auto; }
 .chart-time-controls {
   grid-column: 1 / -1;
   min-width: 0;

@@ -186,6 +186,7 @@
       details.append(wrap);
     });
     figure.append(details);
+    const saver = window.observationChartSaver?.attach(figure, config.title);
 
     let drawing;
     let selectedMonth;
@@ -251,7 +252,7 @@
         if (mark) config.select(mark.id);
       });
     }
-    return {figure, setMonth(month, baseline) {
+    return {figure, saver, setMonth(month, baseline) {
       if (!config.monthlyCursor || (selectedMonth === month && baselineMonth === baseline)) return;
       selectedMonth = month;
       baselineMonth = baseline;
@@ -481,7 +482,26 @@
       range.value = "custom";
       apply();
     });
-    return timeFilterDisclosure(fields, filters, status);
+    return {
+      panel: timeFilterDisclosure(fields, filters, status),
+      state: () => ({chartResolution: resolution.value, chartRange: range.value, chartFrom: from.value, chartThrough: through.value}),
+      restore(params) {
+        const snapshot = params.get("chartResolution") || "";
+        if ([...resolution.options].some(option => option.value === snapshot && !option.disabled)) resolution.value = snapshot;
+        const period = params.get("chartRange") || "all";
+        range.value = [...range.options].some(option => option.value === period) ? period : "all";
+        if (range.value === "custom" && params.has("chartFrom") && params.has("chartThrough")) {
+          from.value = params.get("chartFrom");
+          through.value = params.get("chartThrough");
+          if (Number.isFinite(read(from)) && Number.isFinite(read(through)) && read(from) <= read(through)) {
+            apply();
+            return;
+          }
+          range.value = "all";
+        }
+        applyPreset();
+      },
+    };
   }
 
   function timeAxis(series, label, width) {
@@ -1336,7 +1356,19 @@
     const view = {charts: [], cleanups: []};
     const timeControls = variable.time_controls === false ? null :
       timelineControls([trend, records, deltas, ...comparisons], render, filters);
-    const controls = timeControls || (filters.length ? timeFilterDisclosure([], filters) : null);
+    const controls = timeControls?.panel || (filters.length ? timeFilterDisclosure([], filters) : null);
+    const chartView = container.id || container.dataset.chartView;
+
+    function sourceUrl() {
+      const target = new URL(variable.view_url?.() || window.observationChartViewLink?.() || location.href);
+      for (const key of ["chartView", "chartResolution", "chartRange", "chartFrom", "chartThrough"]) target.searchParams.delete(key);
+      if (chartView && timeControls) {
+        target.searchParams.set("chartView", chartView);
+        for (const [key, value] of Object.entries(timeControls.state())) if (value) target.searchParams.set(key, value);
+      }
+      if (container.id) target.hash = container.id;
+      return target.href;
+    }
 
     function render(selection) {
       const resolution = selection.resolution;
@@ -1423,12 +1455,17 @@
       container.append(...charts.map(item => item.figure));
       view.charts = charts;
       view.cleanups = charts.map(item => item.mount());
-      for (const item of charts) item.setMonth(view.month, view.baseline);
+      for (const item of charts) {
+        item.saver?.setSource(sourceUrl);
+        item.setMonth(view.month, view.baseline);
+      }
       variable.onTimeSelection?.(view.timeline);
     }
     container.replaceChildren(...(controls ? [controls] : []));
     active.set(container, view);
-    render({from: -Infinity, through: Infinity, resolution: ""});
+    const linked = new URLSearchParams(location.search);
+    if (timeControls && chartView && linked.get("chartView") === chartView) timeControls.restore(linked);
+    else render({from: -Infinity, through: Infinity, resolution: ""});
   };
 
   window.setObservationChartMonth = (container, month, baseline) => {

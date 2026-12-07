@@ -1439,6 +1439,7 @@
     else url.searchParams.delete("record");
     return url.href;
   }
+  window.observationChartViewLink = getViewLink;
 
   async function stationRecord(network, code, index = network.data) {
     const url = index.stations[code].url;

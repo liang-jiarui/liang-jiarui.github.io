@@ -9,7 +9,7 @@
       "kind": "Station observations",
       "storage": "Local copy",
       "publisher": "China National Environmental Monitoring Centre (CNEMC)",
-      "description": "Original station and city CSV archives and successive station lists. The reader supports hourly O₃ and PM₂.₅ concentrations in µg/m³.",
+      "description": "Hourly station CSVs and successive station lists. The original archive includes six pollutants, AQI, and published running statistics. Gallery and map data use monthly means of hourly concentrations.",
       "path": "data/air_quality/cnemc_china",
       "links": [
         {
@@ -25,21 +25,67 @@
           "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/201808/t20180815_629602.html"
         }
       ],
-      "coverage": "The station archive covers 2,040 dates across part of 2014, all of 2017, 2020 and 2023–2024, and 2025 through December 20. The city archive covers 1,827 days across all of 2017, 2020 and 2023–2025.",
       "listing": {
         "label": "CNEMC hourly",
         "variables": [
           "O₃",
-          "PM₂.₅"
+          "PM₂.₅",
+          "PM₁₀",
+          "NO₂",
+          "SO₂",
+          "CO",
+          "AQI"
         ],
         "region": "China",
         "years": "2014–2025"
       },
-      "reference_state": "From 1 September 2018 (Beijing time), GB 3095–2012 uses 298.15 K and 101.325 kPa for gaseous pollutants and the temperature and pressure during monitoring for particles. Before that date, the standard used 273 K and 101.325 kPa for all pollutants.",
+      "reference_state": "The original CNEMC gas concentrations change reference state on 1 September 2018 (Beijing time). Gallery and map monthly values convert earlier gases from 273 K to 298.15 K at 101.325 kPa. Particle concentrations use the reported values.",
+      "coverage": "2014-05-13 to 2025-12-31 · 4,235 of 4,251 expected daily station files",
+      "station_map": "figures/map/index.html?networks=cnemc&metric=cnemc-o3&colors=compact&month=2025-12",
+      "monthly_csv": "figures/map/cnemc-monthly.csv.gz",
+      "archive_coverage": "figures/map/networks/cnemc-archive.json",
       "figure_report": {
         "label": "中国国控站的臭氧与细颗粒物",
         "page": "figures/cnemc-2023/index.html"
       }
+    },
+    {
+      "id": "beijing_air_quality",
+      "title": "Beijing municipal air quality monitoring, early hourly station archive",
+      "category": "Air quality",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Beijing Municipal Environmental Monitoring Center",
+      "description": "Beijing monitoring stations from December 2013 through May 2014, when the Quotsoft national station archive begins. The initial sample file on 5 December 2013 contains PM₂.₅, PM₁₀ and AQI. The four gases begin on 3 April 2014.",
+      "path": "data/air_quality/beijing_air_quality",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.bjmemc.com.cn/"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://quotsoft.net/air/"
+        }
+      ],
+      "listing": {
+        "label": "Beijing municipal hourly",
+        "variables": [
+          "PM₂.₅",
+          "PM₁₀",
+          "O₃",
+          "NO₂",
+          "SO₂",
+          "CO",
+          "AQI"
+        ],
+        "region": "Beijing, China",
+        "years": "2013–2014"
+      },
+      "coverage": "2013-12-05 to 2014-05-31 · 225 of 237 expected daily station files",
+      "station_map": "figures/map/index.html?networks=beijing&metric=beijing-pm25&colors=compact&month=2014-05",
+      "monthly_csv": "figures/map/beijing-monthly.csv.gz",
+      "archive_coverage": "figures/map/networks/beijing-archive.json"
     },
     {
       "id": "xu2023_pm25",
@@ -2190,7 +2236,7 @@
       "variable": "monthly"
     },
     {
-      "label": "Beijing O₃",
+      "label": "China O₃",
       "dataset": "cnemc_china",
       "variable": "o3"
     },

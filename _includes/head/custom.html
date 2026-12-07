@@ -2,11 +2,15 @@
 
 <!-- start custom head snippets -->
 
+{% if page.url == "/" %}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png?v=3"/>
-<link rel="icon" href="{{ base_path }}/favicon.ico?v=3"/>
+<link rel="icon" href="{{ base_path }}/images/favicon.ico?v=3"/>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ base_path }}/images/favicon-32x32.png?v=3"/>
 <link rel="icon" type="image/png" sizes="192x192" href="{{ base_path }}/images/favicon-192x192.png?v=3"/>
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
+{% else %}
+<link rel="icon" href="{{ base_path }}/favicon.ico?v=4"/>
+{% endif %}
 <meta name="theme-color" content="#ffffff"/>
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 {% if page.url == "/" or page.lang == "zh" %}

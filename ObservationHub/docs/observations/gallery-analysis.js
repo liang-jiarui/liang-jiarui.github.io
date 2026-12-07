@@ -182,7 +182,7 @@
       if (!details.open || details.children.length > 1) return;
       const wrap = element("div", null, "chart-tablewrap");
       wrap.style.overflow = "auto";
-      wrap.append(dataTable(config.headers, config.rows));
+      wrap.append(dataTable(config.headers, typeof config.rows === "function" ? config.rows() : config.rows));
       details.append(wrap);
     });
     figure.append(details);
@@ -1094,6 +1094,208 @@
     return periods;
   };
 
+  const comparisonColors = ["#176d59", "#285d91", "#aa432c", "#754592", "#8d610d", "#a02b68", "#146d93", "#54652a"];
+  const comparisonDashes = [[], [6, 3], [2, 3]];
+
+  function comparisonActions(collection, choices) {
+    const actions = element("div", null, "comparison-actions chart-wide");
+    const picker = element("select");
+    picker.setAttribute("aria-label", "Time series to add");
+    picker.dataset.chartFilter = "Series to add";
+    if (choices.length > 1) {
+      picker.add(new Option(`All displayed series (${choices.length})`, "all"));
+      for (const [index, trace] of choices.entries()) picker.add(new Option(trace.label, index));
+      actions.append(picker);
+    }
+    const add = element("button", "Add to time comparison");
+    const open = element("button", "View time comparison");
+    const status = element("span");
+    status.setAttribute("role", "status");
+    add.type = open.type = "button";
+    open.setAttribute("aria-controls", "time-comparison");
+    open.setAttribute("aria-haspopup", "dialog");
+    open.hidden = !collection.size();
+    add.addEventListener("click", () => {
+      const selected = picker.value && picker.value !== "all" ? [choices[Number(picker.value)]] : choices;
+      const count = collection.add(selected);
+      status.textContent = count ? `Added ${count} series.` : "Already in the comparison.";
+      open.hidden = false;
+    });
+    open.addEventListener("click", () => collection.open());
+    actions.append(add, open, status);
+    return actions;
+  }
+
+  function comparisonPlot(unit, series, dates) {
+    const name = trace => `${trace.label} · ${periodNames[trace.resolution || trace.native]}`;
+    const title = unit ? `Time series (${unit})` : "Time series";
+    const unitValues = series.flatMap(trace => trace.values.map(row => row.value));
+    const yt = ticks(extent(unitValues), 5, {extend: true});
+    const elapsed = dates.at(-1).time - dates[0].time;
+    const axisPeriod = elapsed >= 4 * periodLengths.year ? "Year" : elapsed >= 60 * day ? "Month" : elapsed >= 2 * day ? "Day" : "Hour";
+    return chart({title, wide: true,
+      legend: areaLegend(series.map(trace => ({label: name(trace), color: trace.color, dashed: trace.dashes.length > 0}))),
+      headers: ["Series", "Period (UTC)", "Resolution", `Value${unit ? ` (${unit})` : ""}`],
+      rows: () => series.flatMap(trace => trace.values.map(row => [trace.label, row.date,
+        periodNames[trace.resolution || trace.native], String(row.value)])),
+      draw(ctx, width, height) {
+        const axis = timeAxis(dates, axisPeriod, width);
+        const frame = drawAxes(ctx, width, height, {xValues: axis.ticks, yValues: yt, xDomain: axis.extent,
+          yDomain: [yt[0], yt.at(-1)], xText: axis.text, yLabel: unit});
+        const marks = [];
+        for (const trace of series) {
+          const {values, color} = trace;
+          const step = periodLengths[trace.resolution || trace.native];
+          ctx.strokeStyle = ctx.fillStyle = color;
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash(trace.dashes);
+          if (trace.connect || trace.resolution) {
+            for (const group of segments(values, row => Number.isFinite(row.value), step * 1.5)) {
+              ctx.beginPath();
+              ctx.moveTo(frame.x(group[0].time), frame.y(group[0].value));
+              for (const row of group.slice(1)) ctx.lineTo(frame.x(row.time), frame.y(row.value));
+              ctx.stroke();
+            }
+          }
+          ctx.setLineDash([]);
+          for (const row of values) {
+            const x = frame.x(row.time);
+            const y = frame.y(row.value);
+            ctx.beginPath();
+            ctx.arc(x, y, values.length > 1500 ? 1.2 : 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            marks.push({x, y, text: [row.date, name(trace), format(row.value, unit)]});
+          }
+        }
+        return {frame, marks};
+      },
+    });
+  }
+
+  window.createObservationComparison = opener => {
+    const traces = [];
+    let sequence = 0;
+    let cleanups = [];
+    const dialog = element("dialog", null, "time-comparison");
+    dialog.id = "time-comparison";
+    dialog.setAttribute("aria-labelledby", "time-comparison-title");
+    const header = element("header");
+    const title = element("h2", "Time series comparison");
+    title.id = "time-comparison-title";
+    const close = element("button", "Close");
+    close.type = "button";
+    close.addEventListener("click", () => dialog.close());
+    header.append(title, close);
+    const list = element("ul", null, "time-comparison-list");
+    list.setAttribute("aria-label", "Series in comparison");
+    const plots = element("div", null, "time-comparison-plots");
+    dialog.append(header, list, plots);
+    document.body.append(dialog);
+    opener.setAttribute("aria-controls", dialog.id);
+    opener.setAttribute("aria-haspopup", "dialog");
+    opener.addEventListener("click", open);
+
+    function updateOpener() {
+      opener.hidden = !traces.length;
+      opener.textContent = `Time comparison (${traces.length})`;
+    }
+
+    function draw() {
+      for (const cleanup of cleanups) cleanup();
+      const groups = new Map();
+      const dates = new Map();
+      for (const trace of traces) {
+        if (trace.hidden) continue;
+        const values = selectTimeline(trace.rows, {from: -Infinity, through: Infinity, resolution: trace.resolution}, trace.native)
+          .filter(row => Number.isFinite(row.value));
+        if (!values.length) continue;
+        if (!groups.has(trace.unit)) groups.set(trace.unit, []);
+        groups.get(trace.unit).push({...trace, values});
+        for (const row of values) dates.set(row.time, row);
+      }
+      const timeline = [...dates.values()].sort((a, b) => a.time - b.time);
+      const charts = [...groups].map(([unit, series]) => comparisonPlot(unit, series, timeline));
+      plots.replaceChildren(...charts.map(item => item.figure));
+      if (!charts.length) plots.append(element("p", traces.length ? "Show a series to plot it." : "Add a time series from a chart."));
+      cleanups = charts.map(item => item.mount());
+    }
+
+    function addRow(trace) {
+      const row = element("li");
+      const visible = element("input");
+      visible.type = "checkbox";
+      visible.checked = true;
+      const label = element("label", null, "time-comparison-label");
+      const swatch = element("span", null, "chart-swatch");
+      swatch.style.borderTop = `3px ${trace.dashes.length ? "dashed" : "solid"} ${trace.color}`;
+      const text = element("span", trace.label);
+      if (trace.note) text.title = trace.note;
+      const start = trace.rows.find(item => Number.isFinite(item.value));
+      const end = trace.rows.findLast(item => Number.isFinite(item.value));
+      text.append(element("small", [trace.unit, start.date === end.date ? start.date : `${start.date} – ${end.date}`].filter(Boolean).join(" · ")));
+      label.append(visible, swatch, text);
+      const picker = element("select");
+      picker.setAttribute("aria-label", `Resolution for ${trace.label}`);
+      picker.dataset.chartFilter = "Resolution";
+      picker.add(new Option(`Original (${periodNames[trace.native]})`, ""));
+      for (const resolution of resolutions.slice(resolutions.indexOf(trace.native))) {
+        picker.add(new Option(periodNames[resolution], resolution));
+      }
+      picker.value = trace.resolution;
+      const remove = element("button", "Remove");
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Remove ${trace.label}`);
+      visible.addEventListener("change", () => {
+        trace.hidden = !visible.checked;
+        draw();
+      });
+      picker.addEventListener("change", () => {
+        trace.resolution = picker.value;
+        draw();
+      });
+      remove.addEventListener("click", () => {
+        const next = row.nextElementSibling || row.previousElementSibling;
+        traces.splice(traces.indexOf(trace), 1);
+        row.remove();
+        updateOpener();
+        draw();
+        (next?.querySelector("button") || close).focus();
+      });
+      row.append(label, picker, remove);
+      list.append(row);
+    }
+
+    function open() {
+      if (dialog.open) return;
+      dialog.showModal();
+      draw();
+      close.focus();
+    }
+
+    dialog.addEventListener("close", () => {
+      for (const cleanup of cleanups) cleanup();
+      cleanups = [];
+      plots.replaceChildren();
+    });
+
+    return {open, size: () => traces.length, add(choices) {
+      let added = 0;
+      for (const {descriptor, selection, ...trace} of choices) {
+        if (traces.some(item => item.id === trace.id && item.resolution === trace.resolution)) continue;
+        const rows = selectTimeline(descriptor.rows, {...selection, resolution: ""}, trace.native);
+        const color = comparisonColors[sequence % comparisonColors.length];
+        const dashes = comparisonDashes[Math.floor(sequence / comparisonColors.length) % comparisonDashes.length];
+        const entry = {...trace, rows, color, dashes};
+        traces.push(entry);
+        sequence++;
+        added++;
+        addRow(entry);
+      }
+      updateOpener();
+      return added;
+    }};
+  };
+
   window.renderObservationCharts = (container, variable, coastline = [], filters = []) => {
     for (const cleanup of active.get(container)?.cleanups || []) cleanup();
     if (!variable) {
@@ -1186,6 +1388,31 @@
       for (const child of [...container.children]) if (child !== controls) child.remove();
       if (timeControls && !hasTimeline) {
         container.append(element("p", "No observations in this range at the selected resolution.", "chart-time-empty"));
+      }
+      const source = variable.comparison_source;
+      if (source && hasTimeline) {
+        const {unit} = variable;
+        const entries = [
+          [trend, plottedTrend, variable.series_title, variable.series_note],
+          ...comparisons.map((descriptor, index) => [descriptor, comparisonTraces[index].series,
+            comparison.traces[index].label, comparison.note]),
+          [deltas, plottedDifference, difference?.coverage ? "Coverage difference (A − B)" : "Median difference (A − B)", difference?.note],
+        ];
+        if (hasValues(plottedRaw)) {
+          for (const reference of [false, true]) {
+            const matches = row => Boolean(row.reference) === reference;
+            entries.push([{...records, rows: records.rows.filter(matches)}, plottedRaw.filter(matches),
+              reference ? source.reference || "Reference record" : source.record || variable.raw_title,
+              variable.raw_note, variable.raw_connect]);
+          }
+        }
+        const choices = entries.flatMap(([descriptor, plotted, title, note, connect], index) => hasValues(plotted) ? [{
+          id: JSON.stringify([source.key, index, selection.from, selection.through]),
+          label: [...new Set([source.label, title].filter(Boolean))].join(" · "),
+          unit, note, native: descriptor.native, resolution, connect: connect ?? true,
+          descriptor, selection,
+        }] : []);
+        if (choices.length) container.append(comparisonActions(source.collection, choices));
       }
       container.append(...charts.map(item => item.figure));
       view.charts = charts;

@@ -98,6 +98,7 @@
   const sidebar = byId("map-sidebar");
   const sidebarToggle = byId("toggle-map-sidebar");
   const chartsToggle = byId("toggle-map-charts");
+  const timeComparison = window.createObservationComparison(byId("open-time-comparison"));
   const narrowMap = window.matchMedia("(max-width: 54rem)");
   const climateSelect = byId("climate-indicator");
   const climateSource = byId("climate-source");
@@ -167,7 +168,9 @@
       const variable = await fetchJSON(indicator.url);
       if (climateSelect.value !== indicator.id) return;
       climateStatus.textContent = "";
-      window.renderObservationCharts(climateChart, {...variable, series_only: true});
+      window.renderObservationCharts(climateChart, {...variable, series_only: true, comparison_source: {
+        collection: timeComparison, key: ["indicator", indicator.url], label: indicator.label,
+      }});
     } catch (error) {
       if (climateSelect.value === indicator.id) climateStatus.textContent = "Climate indicator unavailable. Select it again to retry.";
     }
@@ -872,6 +875,7 @@
     onSettings: saveSelection,
     showMapCharts,
     datasetSummary,
+    timeComparison,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
     },
@@ -1640,6 +1644,8 @@
         series_title: `Annual growth rate · ${code} · ${growth.metric.label}`,
         series_note: "Change in the NOAA seasonally adjusted station trend from January 1 to January 1 of the next year.",
         series: rates.map(([date, value, count]) => ({date, value, count})),
+        comparison_source: {collection: timeComparison, key: ["growth", network.id, code, growth.metric.id],
+          label: `Annual growth · ${code} · ${growth.metric.label}`},
       });
       syncChartMonth();
       return;
@@ -1762,6 +1768,9 @@
       raw_note: [network.id === "noaa" ? row.frequency : row.method, sampleCount,
         years ? `Through ${end}` : ""].filter(Boolean).join(" · "),
       onTimeSelection: timeline => { exportCsv.disabled = Boolean(timeline && !timeline.rows.length); },
+      comparison_source: {collection: timeComparison, key: ["station", network.id, code, selectedVariable, recordSelect.value, years,
+        refPoints.length ? reference.code : null], label: `${variableLabel(variable)} · ${code} · ${row.frequency}`,
+        record: row.method, reference: refPoints.length ? `Reference ${reference.code} · ${other.method}` : undefined},
     }, [], filters);
     syncChartMonth();
   }

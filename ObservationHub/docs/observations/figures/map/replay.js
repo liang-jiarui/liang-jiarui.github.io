@@ -70,7 +70,7 @@
   window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onDatasetChoice, onPrepare, onFrame,
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
     showLatitudeLines,
-    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, downloadCsv}) => {
+    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, timeComparison, downloadCsv}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
     const metricSelect = byId("replay-metric");
@@ -584,7 +584,7 @@
           const options = historyOptions(seriesFrame, selections, results, pollutantView);
           if (options) {
             plot.hasData = true;
-            window.renderObservationCharts(content, options);
+            window.renderObservationCharts(content, {...options, comparison_source: regionalComparisonSource(seriesFrame.metric, plot.key)});
           } else {
             content.textContent = "No observations for this selection.";
           }
@@ -720,6 +720,19 @@
       window.setObservationChartMonth(regionChart, frame.month);
     }
 
+    function regionalComparisonSource(target, key) {
+      let regionLabel = byId("region-summary").textContent;
+      if (["In view", "Current view"].includes(regionLabel)) {
+        const bounds = viewBounds();
+        const coordinates = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].map(value => value.toFixed(2));
+        regionLabel = `Map view (${coordinates.slice(0, 2).join(", ")} to ${coordinates.slice(2).join(", ")})`;
+      }
+      const statistic = {mean: "Station mean", growth: "Growth rate", coverage: "Coverage", difference: "Difference"}[regionMode] || "Station median";
+      const baseline = ["growth", "difference"].includes(regionMode) ? null : currentFrame?.baselineMonth;
+      return {collection: timeComparison, key: ["region", target.id, key, regionLabel],
+        label: [target.name, statistic, regionLabel, baseline && `Change from ${labelMonth(baseline)}`].filter(Boolean).join(" · ")};
+    }
+
     function showRegionalChart(key, variable, emptyMessage = "No observations for this selection.") {
       if (plotKey === key) return;
       plotKey = key;
@@ -738,7 +751,8 @@
             showRegionChart();
           })},
       ] : [];
-      window.renderObservationCharts(regionChart, variable, [], filters);
+      const source = variable && metric ? regionalComparisonSource(metric, key) : null;
+      window.renderObservationCharts(regionChart, source ? {...variable, comparison_source: source} : variable, [], filters);
       if (chartFilterChange && filters.length) {
         const {label, focused} = chartFilterChange;
         chartFilterChange = undefined;
@@ -1024,7 +1038,7 @@
         comparePollutants();
         return;
       }
-      if (history || !historyMode() || regionMode === "mean") regionMode = "history";
+      if (history || !historyMode()) regionMode = "history";
       region.open = true;
       stop();
       if (panel.hidden || metricId && metricId !== metric?.id) open(metricId, undefined, true);

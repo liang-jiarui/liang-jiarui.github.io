@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=159f89bf5a8b">
+  <link rel="stylesheet" href="map.css?v=a2edeafdb52e">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=89aba2e284fd"></script>
-  <script defer src="replay.js?v=479c9250963c"></script>
+  <script defer src="../../gallery-analysis.js?v=d585d7a3dd1b"></script>
+  <script defer src="replay.js?v=9e5b8dbe5254"></script>
   <script defer src="tools.js?v=a51859743681"></script>
-  <script defer src="area.js?v=2f5b4446b458"></script>
-  <script defer src="regions.js?v=d7c892c40515"></script>
+  <script defer src="area.js?v=27441c6da878"></script>
+  <script defer src="regions.js?v=3b805cbf5607"></script>
   <script defer src="dots.js?v=0ec2a13146d0"></script>
-  <script defer src="map.js?v=01335811c6cf"></script>
+  <script defer src="map.js?v=9029335f4570"></script>
   <script defer src="hover.js?v=696fbb5f295c"></script>
 <style data-research-map>
 .masthead nav a, #station-archive, .map-data-links { display: none !important; }
@@ -69,6 +69,7 @@
                 <p id="basemap-note" hidden></p>
                 <div id="basemap-sources" class="basemap-sources" hidden></div>
               </section>
+              <label class="region-add-mode"><input id="regions-add-mode" type="checkbox"> Add to comparison</label>
               <h2>Continents</h2>
               <div class="region-shortcut-grid" id="continent-views">
                 <button type="button" data-continent="africa">Africa</button>
@@ -146,6 +147,7 @@
         <label>Pick <select id="pick-region-type">
           <option value="country">Country / territory</option>
           <option value="province">China province</option>
+          <option value="continent">Continent</option>
           <option value="gfed">GFED region</option>
         </select></label>
         <select id="pick-region-name" aria-label="Choose a named region">
@@ -293,10 +295,6 @@
           <button type="button" data-scope="south" aria-pressed="false">Southern Hemisphere</button>
           <button type="button" data-scope="hemispheres" aria-pressed="false">North vs South</button>
         </div>
-        <div class="sidebar-button-grid area-shortcuts" role="group" aria-label="Area comparison shortcuts">
-          <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
-          <button type="button" id="compare-areas" aria-controls="map-analysis" disabled>Compare A/B</button>
-        </div>
         <label class="sidebar-field" for="region-scope">Chart region
           <select id="region-scope">
             <option value="auto">Active area or view</option>
@@ -312,6 +310,7 @@
             <option value="A" disabled>Area A</option>
             <option value="B" disabled>Area B</option>
             <option value="compare" disabled>Compare A/B</option>
+            <option value="regions" disabled>Added regions</option>
           </select>
         </label>
         <label id="mean-period-control" for="mean-period" hidden>Mean period
@@ -351,15 +350,30 @@
 
       <section class="sidebar-section" id="area-tools" aria-labelledby="area-tools-title">
         <h2 id="area-tools-title">Compare regions</h2>
-        <p id="area-comparison-status" role="status"></p>
         <div class="sidebar-button-grid">
-          <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
-          <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
-          <button type="button" id="lock-view">Lock view as A</button>
-          <button type="button" id="lock-view-b">Lock view as B</button>
-          <button type="button" id="fit-areas" disabled>Fit both areas</button>
-          <button type="button" id="swap-areas" disabled>Swap A/B</button>
+          <button type="button" id="add-from-regions" aria-controls="region-shortcuts">Add from Regions</button>
+          <button type="button" id="pick-comparison-region" aria-controls="region-picker" aria-pressed="false">Pick regions on map</button>
+          <button type="button" id="draw-comparison-region" aria-controls="area-strip" aria-expanded="false">Draw a region</button>
+          <button type="button" id="add-view-comparison">Add current view</button>
+          <button type="button" id="show-comparison-regions" aria-controls="map-analysis" disabled>Show comparison</button>
+          <button type="button" id="fit-comparison-regions" disabled>Fit added regions</button>
         </div>
+        <p id="comparison-region-status" role="status">No regions added.</p>
+        <ul id="comparison-regions" aria-label="Regions in the comparison"></ul>
+        <details class="replay-region">
+          <summary>A/B area tools</summary>
+          <p id="area-comparison-status" role="status"></p>
+          <div class="sidebar-button-grid">
+            <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
+            <button type="button" id="compare-areas" aria-controls="map-analysis" disabled>Compare A/B</button>
+            <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
+            <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
+            <button type="button" id="lock-view">Lock view as A</button>
+            <button type="button" id="lock-view-b">Lock view as B</button>
+            <button type="button" id="fit-areas" disabled>Fit both areas</button>
+            <button type="button" id="swap-areas" disabled>Swap A/B</button>
+          </div>
+        </details>
       </section>
 
       <div class="map-variable-controls climate-controls">

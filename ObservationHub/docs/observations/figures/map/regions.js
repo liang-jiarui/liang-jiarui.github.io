@@ -42,11 +42,12 @@
     })).sort((a, b) => a.name.localeCompare(b.name, "en"));
   }
 
-  window.createObservationRegionPicker = ({map, loadRegions, showLayer, onPick, onAssign, onClear}) => {
+  window.createObservationRegionPicker = ({map, loadRegions, showLayer, onPick, onAssign, onCompare, onClear}) => {
     const byId = id => document.getElementById(id);
     const container = map.getContainer();
     const toggle = byId("pick-region");
     const pairToggle = byId("pick-region-pair");
+    const comparisonToggle = byId("pick-comparison-region");
     const targets = byId("pick-area-targets");
     const panel = byId("region-picker");
     const type = byId("pick-region-type");
@@ -68,6 +69,7 @@
     let frame;
     let revision = 0;
     let target;
+    let mode;
     const assignments = new Set();
 
     function load(kind) {
@@ -81,6 +83,7 @@
     }
 
     function prompt() {
+      if (mode === "comparison") return "Click regions or choose names to add them. Select Done when finished.";
       return target ? `Click a region to set Area ${target}.` : "Click a region on the map.";
     }
 
@@ -107,6 +110,7 @@
       panel.hidden = true;
       toggle.setAttribute("aria-pressed", "false");
       pairToggle.setAttribute("aria-pressed", "false");
+      comparisonToggle.setAttribute("aria-pressed", "false");
       container.classList.remove("picking-region");
       choices = [];
       setHover(undefined);
@@ -144,6 +148,13 @@
     }
 
     function pick(region) {
+      if (mode === "comparison") {
+        name.value = "";
+        setHover(undefined);
+        onCompare(region);
+        status.textContent = prompt();
+        return;
+      }
       if (target) {
         const assigned = target;
         assignments.add(assigned);
@@ -163,24 +174,27 @@
       return choices.find(region => region.contains(normalized));
     }
 
-    function start(pair) {
-      if (!panel.hidden && Boolean(target) === pair) {
+    function start(nextMode) {
+      if (!panel.hidden && mode === nextMode) {
         stop();
         return;
       }
       map.fire("regionpickstart");
+      mode = nextMode;
       panel.hidden = false;
-      toggle.setAttribute("aria-pressed", String(!pair));
-      pairToggle.setAttribute("aria-pressed", String(pair));
+      toggle.setAttribute("aria-pressed", String(mode === "single"));
+      pairToggle.setAttribute("aria-pressed", String(mode === "pair"));
+      comparisonToggle.setAttribute("aria-pressed", String(mode === "comparison"));
       assignments.clear();
-      setTarget(pair ? "A" : undefined);
+      setTarget(mode === "pair" ? "A" : undefined);
       container.classList.add("picking-region");
       container.scrollIntoView({block: "nearest"});
       container.focus({preventScroll: true});
       prepare();
     }
-    toggle.addEventListener("click", () => start(false));
-    pairToggle.addEventListener("click", () => start(true));
+    toggle.addEventListener("click", () => start("single"));
+    pairToggle.addEventListener("click", () => start("pair"));
+    comparisonToggle.addEventListener("click", () => start("comparison"));
     targets.addEventListener("click", event => {
       const id = event.target.closest("button")?.dataset.pickArea;
       if (id) {

@@ -905,6 +905,12 @@
     replay.updateRegion();
     saveSelection();
   });
+  map.on("comparisonchange", ({added}) => {
+    if (added && selectionReady) replay.compareRegions();
+    else replay.updateRegion();
+    saveSelection();
+  });
+  byId("show-comparison-regions").addEventListener("click", () => replay.compareRegions());
   byId("compare-areas").addEventListener("click", () => {
     showMapCharts(true);
     replay.compareAreas();
@@ -962,11 +968,20 @@
 
   const regionPicker = window.createObservationRegionPicker({
     map,
-    loadRegions(type) {
+    async loadRegions(type) {
+      if (type === "continent") {
+        const {features} = await loadLayer(layers.find(layer => layer.id === regionLayers.country));
+        const style = coloring.styles.continent;
+        const names = new Map((style?.legend || []).map(({color, label}) => [color, label]));
+        return {features: features.flatMap(feature => {
+          const name = names.get(style?.fills[feature.properties.code]);
+          return name ? [{...feature, properties: {...feature.properties, name, code: name.toLowerCase().replaceAll(" ", "-")}}] : [];
+        })};
+      }
       return loadLayer(layers.find(layer => layer.id === regionLayers[type]));
     },
     showLayer(type) {
-      if (type === "country") return;
+      if (type === "country" || type === "continent") return;
       enableRegionLayer(type);
       if (type === "province" && (map.getZoom() < 2 || !L.latLngBounds(china).contains(map.getCenter()))) fit(china, motion);
     },
@@ -985,17 +1000,28 @@
       }
       saveSelection();
     },
+    onCompare(region) {
+      studyArea.addComparison(region.key, region);
+    },
     onClear() {
       replay.updateRegion();
       saveSelection();
     },
   });
   sidebar.addEventListener("click", event => {
-    if (!narrowMap.matches || !event.target.closest("#draw-area, #draw-area-b, #draw-chart-box, #pick-region-pair")) return;
+    if (!narrowMap.matches || !event.target.closest("#draw-area, #draw-area-b, #draw-chart-box, #pick-region-pair, #draw-comparison-region, #pick-comparison-region")) return;
     if (studyArea.isDrawing() || regionPicker.active()) setSidebarVisible(false);
   });
   const regionShortcuts = byId("region-shortcuts");
   const regionShortcutToggle = regionShortcuts.querySelector("summary");
+  const regionsAddMode = byId("regions-add-mode");
+  byId("add-from-regions").addEventListener("click", () => {
+    if (narrowMap.matches) setSidebarVisible(false);
+    regionsAddMode.checked = true;
+    regionShortcuts.removeAttribute("data-hover-open");
+    regionShortcuts.open = true;
+    regionShortcutToggle.focus({preventScroll: true});
+  });
   const basemapOptions = byId("basemap-options");
   const basemapLegend = byId("basemap-legend");
   const basemapNote = byId("basemap-note");
@@ -1044,6 +1070,16 @@
   const gfedViews = byId("gfed-views");
   const gfedStatus = byId("gfed-shortcut-status");
   let loadingGfed = false;
+  let regionQueue = Promise.resolve();
+
+  function addShortcutRegion(key, button) {
+    const lookup = regionPicker.resolve(key);
+    regionQueue = regionQueue.then(async () => {
+      const region = await lookup;
+      if (region) studyArea.addComparison(key, region);
+      else byId("comparison-region-status").textContent = `${button.textContent} is unavailable. Select it again to retry.`;
+    });
+  }
 
   function zoomToRegion(bounds) {
     regionShortcuts.open = false;
@@ -1052,10 +1088,14 @@
   }
 
   byId("continent-views").addEventListener("click", event => {
-    const bounds = continentViews[event.target.closest("button")?.dataset.continent];
-    if (bounds) zoomToRegion(bounds);
+    const button = event.target.closest("button");
+    const continent = button?.dataset.continent;
+    if (!continent) return;
+    if (regionsAddMode.checked) addShortcutRegion(`continent:${continent}`, button);
+    else zoomToRegion(continentViews[continent]);
   });
   regionShortcuts.addEventListener("toggle", async () => {
+    if (!regionShortcuts.open) regionsAddMode.checked = false;
     if (!regionShortcuts.open || gfedViews.childElementCount || loadingGfed) return;
     loadingGfed = true;
     gfedStatus.hidden = false;
@@ -1069,6 +1109,10 @@
         button.dataset.gfed = code;
         button.style.setProperty("--region-color", color);
         button.addEventListener("click", () => {
+          if (regionsAddMode.checked) {
+            addShortcutRegion(`gfed:${code}`, button);
+            return;
+          }
           const bounds = L.latLngBounds([]);
           const polygons = feature.geometry.type === "MultiPolygon" ? feature.geometry.coordinates : [feature.geometry.coordinates];
           const lon = anchor[1];
@@ -1271,6 +1315,8 @@
       if (geometry) url.searchParams.set(`region${id}`, geometry);
       else url.searchParams.delete(`region${id}`);
     }
+    url.searchParams.delete("compareRegion");
+    for (const region of studyArea.comparisons()) url.searchParams.append("compareRegion", region.key);
     if (studyArea.active() === "B" || studyArea.active() === "A" && studyArea.regions().some(region => region.id === "B" && region.key)) {
       url.searchParams.set("focusArea", studyArea.active());
     }
@@ -1817,7 +1863,11 @@
     });
     if (params.get("focusArea") === "A" && geometries[0]) studyArea.assign("A", geometries[0]);
   });
-  Promise.all([openInitialStation(), regionPicker.restore(params.get("picked")), restoredAreas]).then(() => {
+  const comparisonKeys = params.getAll("compareRegion");
+  const restoredComparisons = Promise.all(comparisonKeys.map(key => regionPicker.resolve(key))).then(geometries => {
+    comparisonKeys.forEach((key, index) => studyArea.addComparison(key, geometries[index]));
+  });
+  Promise.all([openInitialStation(), regionPicker.restore(params.get("picked")), restoredAreas, restoredComparisons]).then(() => {
     selectionReady = true;
     if (networkSelectionChanged) {
       saveSelection();
@@ -1838,6 +1888,8 @@
       } else {
         replay.open(id, params.get("month"), Boolean(selectedStation || linkedView), params.get("baseline"), compact);
       }
+    } else if (studyArea.comparisons().length) {
+      replay.compareRegions();
     } else if (studyArea.regions().length === 2 && params.has("regionA") && params.has("regionB")) {
       replay.compareAreas("history");
     } else if (regionPicker.selection()) {

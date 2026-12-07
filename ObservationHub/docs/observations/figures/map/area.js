@@ -20,6 +20,12 @@
     ];
     const box = {id: "rectangle", name: "Drawn rectangle", color: "#245e78", chip: byId("analysis-box-badge")};
     const boxButtons = [byId("draw-analysis-box"), byId("draw-chart-box")];
+    const comparisonDraw = {draw: byId("draw-comparison-region"), color: "#245e78"};
+    const comparisonList = byId("comparison-regions");
+    const comparisonStatus = byId("comparison-region-status");
+    const comparisons = [];
+    const comparisonColors = ["#245e78", "#a04c22", "#506823", "#7952a0", "#a43b58", "#16746e", "#6b5330", "#4057a3", "#76596f", "#258050"];
+    let nextComparison = 1;
     let active;
     let drawing;
     let drag;
@@ -36,6 +42,12 @@
       if (south >= -90 && north <= 90 && west >= -180 && east <= 180 && south < north && west < east) {
         return L.latLngBounds([south, west], [north, east]);
       }
+    }
+
+    function viewBounds() {
+      const bounds = map.getBounds();
+      return readBounds([Math.max(-90, bounds.getSouth()), Math.max(-180, bounds.getWest()),
+        Math.min(90, bounds.getNorth()), Math.min(180, bounds.getEast())]);
     }
 
     function drawShape(slot) {
@@ -71,6 +83,53 @@
       if (bounds) map.fitBounds(bounds, {padding: [26, 40], maxZoom: 6, animate: motion});
     }
 
+    function updateComparisons(added) {
+      const count = comparisons.length;
+      comparisonStatus.textContent = count ? `${count} ${count === 1 ? "region" : "regions"} in the comparison.` : "No regions added.";
+      byId("show-comparison-regions").disabled = byId("fit-comparison-regions").disabled = !count;
+      map.fire("comparisonchange", {added});
+    }
+
+    function addComparison(bounds, geometry) {
+      if (!bounds) return;
+      const key = geometry?.key || `rect:${coordinates(bounds).map(value => value.toFixed(5)).join(",")}`;
+      const duplicate = comparisons.find(region => region.key === key);
+      if (duplicate) {
+        comparisonStatus.textContent = `${duplicate.name} is already in the comparison.`;
+        return;
+      }
+      const number = nextComparison++;
+      const color = comparisonColors[(number - 1) % comparisonColors.length];
+      const name = geometry?.type === "gfed" ? `${geometry.name} · GFED ${key.slice("gfed:".length)}`
+        : geometry?.name || `Rectangle ${number}`;
+      const style = {pane: "study-area", interactive: false, color, weight: 2, fillOpacity: .08};
+      const shape = (geometry ? L.geoJSON(geometry.features, style) : L.rectangle(bounds, style)).addTo(map);
+      const region = {id: `R${number}`, key, name, bounds, color, contains: geometry?.contains, shape};
+      const item = document.createElement("li");
+      item.className = "comparison-region";
+      const zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "comparison-region-name";
+      zoom.style.setProperty("--region-color", color);
+      zoom.textContent = name;
+      zoom.title = `Zoom to ${name}`;
+      zoom.addEventListener("click", () => fit(bounds));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Remove ${name} from comparison`);
+      remove.addEventListener("click", () => {
+        comparisons.splice(comparisons.indexOf(region), 1);
+        shape.remove();
+        item.remove();
+        updateComparisons(false);
+      });
+      item.append(zoom, remove);
+      comparisons.push(region);
+      comparisonList.append(item);
+      updateComparisons(true);
+    }
+
     function fitBoth() {
       const bounds = L.latLngBounds([]);
       for (const slot of slots) if (slot.bounds) bounds.extend(slot.bounds);
@@ -100,7 +159,7 @@
     }
 
     function drawingLabel() {
-      return drawing === box ? "Rectangle" : `Area ${drawing.id}`;
+      return drawing === comparisonDraw ? "Add to comparison" : drawing === box ? "Rectangle" : `Area ${drawing.id}`;
     }
 
     function stop() {
@@ -121,6 +180,7 @@
       strip.hidden = false;
       surface.hidden = false;
       drawing = slot;
+      byId("cancel-area").textContent = slot === comparisonDraw ? "Done" : "Cancel";
       setDrawingControls(slot, true);
       instruction();
       suspended = [map.dragging, map.boxZoom, map.doubleClickZoom, map.touchZoom].filter(handler => handler?.enabled());
@@ -163,8 +223,13 @@
       surface.setPointerCapture(event.pointerId);
       status.textContent = `${drawingLabel()} · Release to fix the selection.`;
     });
-    surface.addEventListener("pointermove", event => {
+    document.addEventListener("pointermove", event => {
       if (drag?.id !== event.pointerId) return;
+      if (!(event.buttons & 1)) {
+        clearDrag();
+        instruction();
+        return;
+      }
       const bounds = dragBounds(event);
       if (!bounds) {
         preview?.remove();
@@ -173,8 +238,8 @@
       preview ||= L.rectangle(bounds, {pane: "study-area", interactive: false, color: drawing.color,
         fillOpacity: 0.15, weight: 1.8});
       preview.setBounds(bounds).addTo(map);
-    });
-    surface.addEventListener("pointerup", event => {
+    }, true);
+    document.addEventListener("pointerup", event => {
       if (drag?.id !== event.pointerId) return;
       event.preventDefault();
       event.stopPropagation();
@@ -185,24 +250,26 @@
         return;
       }
       const slot = drawing;
+      if (slot === comparisonDraw) {
+        clearDrag();
+        addComparison(bounds);
+        instruction();
+        return;
+      }
       stop();
       update(slot, bounds);
       container.focus({preventScroll: true});
-    });
-    for (const name of ["pointercancel", "lostpointercapture"]) {
-      surface.addEventListener(name, event => {
-        if (drag?.id !== event.pointerId) return;
-        clearDrag();
-        instruction();
-      });
-    }
+    }, true);
+    document.addEventListener("pointercancel", event => {
+      if (drag?.id !== event.pointerId) return;
+      clearDrag();
+      instruction();
+    }, true);
     L.DomEvent.disableClickPropagation(surface);
 
     function lock(slot) {
       stop();
-      const bounds = map.getBounds();
-      const visible = readBounds([Math.max(-90, bounds.getSouth()), Math.max(-180, bounds.getWest()),
-        Math.min(90, bounds.getNorth()), Math.min(180, bounds.getEast())]);
+      const visible = viewBounds();
       if (!visible) {
         start(slot);
         status.textContent = "Move the map over land or ocean to choose an area.";
@@ -227,6 +294,17 @@
       });
     }
     for (const button of boxButtons) button.addEventListener("click", () => start(box));
+    comparisonDraw.draw.addEventListener("click", () => start(comparisonDraw));
+    byId("add-view-comparison").addEventListener("click", () => {
+      const bounds = viewBounds();
+      if (bounds) addComparison(bounds);
+      else comparisonStatus.textContent = "Move the map into the world to add the visible area.";
+    });
+    byId("fit-comparison-regions").addEventListener("click", () => {
+      const bounds = L.latLngBounds([]);
+      for (const region of comparisons) bounds.extend(region.bounds);
+      if (bounds.isValid()) fit(bounds);
+    });
     byId("fit-analysis-box").addEventListener("click", () => fit(box.bounds));
     byId("clear-analysis-box").addEventListener("click", () => {
       stop();
@@ -278,6 +356,11 @@
       regions: () => slots.filter(slot => slot.bounds).map(({id, bounds, color, geometry}) => ({
         id, bounds, color, name: geometry?.name, key: geometry?.key, contains: geometry?.contains,
       })),
+      comparisons: () => comparisons.slice(),
+      addComparison(key, geometry) {
+        if (geometry) addComparison(geometry.bounds, geometry);
+        else if (key?.startsWith("rect:")) addComparison(readBounds(key.slice(5).split(",")));
+      },
       assign(id, geometry) {
         const slot = slots.find(item => item.id === id);
         if (slot && geometry) update(slot, geometry.bounds, geometry);

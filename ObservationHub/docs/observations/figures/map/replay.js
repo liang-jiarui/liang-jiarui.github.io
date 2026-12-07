@@ -334,7 +334,9 @@
       const useBoth = (yearly || historyMode() || pollutantMode()) && fixed.length === 2 && ["auto", "compare"].includes(setting);
       const geometry = selectedGeometry(setting);
       const hemisphere = hemispheres.find(item => item.id === setting);
+      const added = scope.comparisons();
       const selected = setting === "hemispheres" ? hemispheres
+        : setting === "regions" && added.length ? added
         : useBoth ? fixed : [hemisphere || geometry || area && active || {id: "", bounds, color: "#0f6b54"}];
       const eligible = frame.metric.programStations || (frame.metric.stations && new Set(frame.metric.stations));
       return selected.map(selection => ({...selection, sites: stationsInScope(frame.metric.network, selection.bounds, selection.contains)
@@ -411,17 +413,18 @@
 
     function historyOptions(frame, selections, results, mode, aggregation = "monthly") {
       const [{years}] = results;
-      const compared = selections.length === 2;
+      const compared = selections.length > 1;
       const useMean = mode === "mean";
       const growth = mode === "growth";
       const noaaGrowth = growth && frame.metric.network === "noaa";
       const aggregated = useMean && aggregation !== "monthly";
       const annual = growth || aggregated;
-      const comparison = selections[0].id === "north" ? "North vs South" : "A/B";
+      const added = scopeSelect.value === "regions";
+      const comparison = added ? "Added regions" : selections[0].id === "north" ? "North vs South" : "A/B";
       const period = years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0];
       const baselineNote = frame.baselineMonth && !growth ? ` Values show change from ${labelMonth(frame.baselineMonth)}.` : "";
       const traces = selections.map((selection, index) => ({
-        label: areaLabel(selection), color: selection.color, dashed: index === 1, total: selection.sites.length,
+        label: areaLabel(selection), color: selection.color, dashed: index % 2 === 1, total: selection.sites.length,
         series: aggregated ? meanPeriodRows(results[index].series, aggregation) : results[index].series, bins: results[index].bins,
       }));
       if (!traces.some(trace => trace.series.some(row => Number.isFinite(row.value)))) return null;
@@ -438,7 +441,8 @@
       const note = `${period} · ${statistic}${baselineNote}`;
       const scopeLabel = compared ? comparison : areaLabel(selections[0]);
       const label = growth ? `Growth rate · ${scopeLabel} · ${frame.metric.name}`
-        : useMean ? `${scopeLabel} station mean · ${frame.metric.name}` : "Multi-year regional median";
+        : useMean ? `${scopeLabel} station mean · ${frame.metric.name}`
+        : added ? `Multi-year regional median · ${scopeLabel}` : "Multi-year regional median";
       const title = aggregated ? `${label} · ${aggregation === "annual" ? "Annual" : aggregation}` : label;
       const countLabel = aggregated ? "Months" : noaaGrowth ? "Stations with fitted rates"
         : growth ? "Paired stations" : frame.baselineMonth ? "Paired" : "Reporting";
@@ -572,7 +576,7 @@
     function renderPollutants(frame) {
       const setting = scopeSelect.value;
       const key = JSON.stringify([setting, scope.active(), selectedGeometry(setting)?.key,
-        scope.regions().map(area => [area.id, area.key, coordinates(area.bounds)]),
+        (setting === "regions" ? scope.comparisons() : scope.regions()).map(area => [area.id, area.key, coordinates(area.bounds)]),
         ["view", "auto"].includes(setting) && !scope.isFixed() ? coordinates(viewBounds()) : null]);
       if (pollutantPlot?.key === key) {
         if (pollutantPlot.results) showPollutantCharts(pollutantPlot, frame.month);
@@ -610,6 +614,7 @@
         caption.className = "region-area-stat";
         const label = document.createElement("strong");
         label.dataset.area = selection.id;
+        label.style.color = selection.color;
         label.textContent = areaLabel(selection);
         const total = selection.sites.length;
         const value = regionMode === "coverage"
@@ -627,7 +632,7 @@
       const rollups = selections.map(selection => ({selection, ...summarizeYear(frame, selection)}));
       const coverage = regionMode === "coverage";
       const percent = coverage && coverageUnit.value === "percent";
-      const multiple = rollups.length === 2;
+      const multiple = rollups.length > 1;
       const unit = coverage ? percent ? "%" : "Stations" : frame.metric.unit;
       const title = coverage ? (percent ? "Monthly station coverage (%)" : frame.baselineMonth ? "Paired stations by month" : "Reporting stations by month")
         : frame.baselineMonth ? "Monthly median change" : "Monthly regional median";
@@ -638,22 +643,19 @@
       const key = JSON.stringify([regionMode, percent, ...rollups.map(rollup => rollup.key)]);
       if (multiple || percent) {
         if (multiple) setComparisonStats(rollups, frame);
-        const traces = rollups.map(({selection, series}) => ({
+        const traces = rollups.map(({selection, series}, index) => ({
           label: areaLabel(selection),
           color: selection.color || "#0f6b54",
-          dashed: selection.id === "B", total: selection.sites.length, series,
+          dashed: index % 2 === 1, total: selection.sites.length, series,
         }));
-        let overlap = false;
-        if (multiple) {
-          const first = new Set(selections[0].sites.map(([code]) => code));
-          overlap = selections[1].sites.some(([code]) => first.has(code));
-        }
+        const codes = selections.flatMap(selection => selection.sites.map(([code]) => code));
+        const overlap = new Set(codes).size < codes.length;
         showRegionalChart(key, {
           unit,
           area_comparison: {title, traces, coverage, percent, zero: Boolean(frame.baselineMonth),
             countLabel: frame.baselineMonth ? "Paired" : "Reporting",
             note: [note, !coverage ? "Shading shows the 25th–75th percentile." : "",
-              overlap ? "Stations in the overlap count in both areas." : ""].filter(Boolean).join(" ")},
+              overlap ? "Stations in overlapping areas count in each area they fall in." : ""].filter(Boolean).join(" ")},
         });
       } else {
         const points = coverage ? rollups[0].series.map(({date, count}) => ({date, value: count})) : rollups[0].series;
@@ -711,10 +713,13 @@
       const fixed = scope.regions();
       const referenceOnly = Boolean(metric?.reference_only);
       for (const option of scopeSelect.options) {
-        if (!["picked", "rectangle", "A", "B", "compare"].includes(option.value)) {
+        if (!["picked", "rectangle", "A", "B", "compare", "regions"].includes(option.value)) {
           option.disabled = referenceOnly && !referenceScopes.has(option.value);
         }
       }
+      const addedRegions = scopeSelect.querySelector('option[value="regions"]');
+      addedRegions.disabled = referenceOnly || !scope.comparisons().length;
+      if (addedRegions.disabled && scopeSelect.value === "regions") scopeSelect.value = "global";
       for (const [key, label] of [["picked", "Picked region"], ["rectangle", "Drawn rectangle"]]) {
         const geometry = selectedGeometry(key);
         const option = scopeSelect.querySelector(`option[value="${key}"]`);
@@ -733,12 +738,12 @@
       }
       const selectedScope = scopeSelect.value;
       const areaPair = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
-      const hemispherePair = selectedScope === "hemispheres";
+      const comparisonScope = ["hemispheres", "regions"].includes(selectedScope);
       changeButton.hidden = referenceOnly || pollutantMode();
       replayDataset.hidden = !metric || pollutantMode();
       const active = selectedScope === "auto" || selectedScope === "compare" ? scope.active()
         : ["A", "B"].includes(selectedScope) ? selectedScope : undefined;
-      if (hemispherePair && ["distribution", "paired", "difference"].includes(regionMode)) regionMode = "history";
+      if (comparisonScope && ["distribution", "paired", "difference"].includes(regionMode)) regionMode = "history";
       if (!areaPair && regionMode === "difference") regionMode = "trend";
       if (currentFrame && !currentFrame.baselineMonth && regionMode === "paired") regionMode = "distribution";
       byId("region-summary").textContent = areaPair && (yearlyMode() || historyMode() || pollutantMode()) ? "Area comparison"
@@ -750,7 +755,7 @@
         const mode = button.dataset.region;
         button.disabled = (referenceOnly && mode !== "growth" && mode !== "pollutants") ||
           (mode === "pollutants" && !commonYears.length) || (mode === "difference" && !areaPair) ||
-          (mode === "paired" && (hemispherePair || !currentFrame?.baselineMonth)) || (mode === "distribution" && hemispherePair);
+          (mode === "paired" && (comparisonScope || !currentFrame?.baselineMonth)) || (mode === "distribution" && comparisonScope);
         button.setAttribute("aria-pressed", String(!analysis.hidden && mode === regionMode));
       }
       for (const button of scopeShortcuts.children) {
@@ -820,7 +825,7 @@
         : yearly ? "Download yearly area statistics as CSV" : "Download station values as CSV";
       regionCsv.setAttribute("aria-label", regionCsv.title);
       if (historyMode()) {
-        if (selections.length === 2) setComparisonStats(selections.map(selection => ({
+        if (selections.length > 1) setComparisonStats(selections.map(selection => ({
           selection, ...summarizeYear(frame, selection, useMean),
         })), frame);
         renderHistory(frame, selections);
@@ -896,6 +901,12 @@
       onSettings();
     }
 
+    function compareRegions() {
+      if (!scope.comparisons().length) return;
+      scopeSelect.value = "regions";
+      showRegionChart();
+    }
+
     function compareAreas(mode = "history", metricId) {
       setColorKey(false);
       scopeSelect.value = "compare";
@@ -954,6 +965,11 @@
     }
 
     function restoreGeometry() {
+      if (scope.comparisons().length && (!linkedScope || linkedScope === "regions")) {
+        scopeSelect.value = "regions";
+        region.open = true;
+        return;
+      }
       if (!selectedGeometry(linkedScope) && !(linkedScope === "compare" && scope.regions().length === 2)) return;
       scopeSelect.value = linkedScope;
       regionMode = regionModes.includes(linkedChart) ? linkedChart : "history";
@@ -964,7 +980,8 @@
       if (!commonYears.length) return;
       setColorKey(false);
       if (panel.hidden && scopeSelect.value === "auto") {
-        scopeSelect.value = selectedGeometry("rectangle") ? "rectangle" : selectedGeometry("picked") ? "picked"
+        scopeSelect.value = scope.comparisons().length ? "regions"
+          : selectedGeometry("rectangle") ? "rectangle" : selectedGeometry("picked") ? "picked"
           : scope.regions().length === 2 ? "compare" : scope.active() || "global";
       }
       regionMode = "pollutants";
@@ -1053,9 +1070,11 @@
       const aggregation = history === "mean" ? meanPeriod.value : "monthly";
       const gaps = regionMode === "difference" ? summarizeDifferences(frame, selections) : null;
       const summaries = yearly && !gaps ? selections.map(selection => summarizeYear(frame, selection)) : [];
-      const multiple = selections.length === 2;
+      const multiple = selections.length > 1;
+      const addedScope = scopeSelect.value === "regions";
       const id = selections[0].id;
-      const prefix = multiple ? (id === "north" ? "hemispheres" : "areas-ab") : selections[0].key ? selections[0].key.replace(":", "-").toLowerCase()
+      const prefix = addedScope ? "added-regions" : multiple ? (id === "north" ? "hemispheres" : "areas-ab")
+        : selections[0].key ? selections[0].key.replace(":", "-").toLowerCase()
         : ["A", "B"].includes(id) ? `area-${id.toLowerCase()}` : id ||
         (geographicBounds[scopeSelect.value] ? scopeSelect.value : "view");
       const url = networks.find(network => network.id === frame.metric.network).monthly_credits;
@@ -1079,7 +1098,7 @@
             : ["month", useMean ? "mean" : "median", "p25", "p75", "reporting"];
           const chart = aggregation === "monthly" ? history : aggregation.toLowerCase();
           downloadCsv(`obshub-${prefix}-${frame.metric.id}-${years[0]}-${years.at(-1)}-${chart}.csv`, [
-            ...(multiple ? ["area", "region"] : []),
+            ...(multiple || addedScope ? ["area", "region"] : []),
             ...fields, "unit", "baseline_month", ...(noaaGrowth ? ["growth_method"] : []),
             "south", "west", "north", "east", "source_urls", "credits", "citations",
           ], results.flatMap(({series, bins, contributors}, index) => {
@@ -1088,7 +1107,7 @@
             const values = aggregation !== "monthly" ? meanPeriodRows(series, aggregation).map(row => [row.date, aggregation, row.value, row.count])
               : seasonal ? bins.map(bin => [bin.month, bin.value, bin.low, bin.high, bin.count, bin.start, bin.end])
               : series.map(row => [row.date, row.value, row.low, row.high, row.count]);
-            return values.map((row, offset) => [...(multiple ? [selection.id, selection.name || ""] : []),
+            return values.map((row, offset) => [...(multiple || addedScope ? [selection.id, selection.name || ""] : []),
               ...row, unit, growth ? "" : frame.baselineMonth || "",
               ...(noaaGrowth ? ["station_deseasonalized_january_to_january"] : []), ...coordinates(selection.bounds),
               ...(offset ? ["", "", ""] : metadata)]);
@@ -1107,9 +1126,9 @@
           ]));
         } else if (yearly) {
           const rows = selections.flatMap((selection, index) => yearExport(frame, selection, summaries[index], attribution)
-            .map(row => multiple ? [selection.id, ...row] : row));
+            .map(row => addedScope ? [selection.id, selection.name, ...row] : multiple ? [selection.id, ...row] : row));
           downloadCsv(`obshub-${prefix}-${frame.metric.id}-${frame.month.slice(0, 4)}-trend.csv`, [
-            ...(multiple ? ["area"] : []),
+            ...(addedScope ? ["area", "region"] : multiple ? ["area"] : []),
             "network", "variable", "month", "baseline_month", "unit", "median", "p25", "p75", "reporting_or_paired",
             "stations_in_selection", "south", "west", "north", "east", "source_urls", "credits", "citations", "coverage_percent",
           ], rows);
@@ -1402,7 +1421,7 @@
     });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
-    return {open, close, showNetwork, filterVariables, pause: stop, updateRegion, compareAreas, comparePollutants,
+    return {open, close, showNetwork, filterVariables, pause: stop, updateRegion, compareAreas, compareRegions, comparePollutants,
       analyzeRegion, showGlobalMean, hideGlobalMean, analyzeGeometry, restoreGeometry,
       compact: () => !colorKey.hidden,
       labelMonth, color, format: formatValue, signed: formatChange,

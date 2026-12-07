@@ -452,7 +452,7 @@
         if (month) drawMonthCursor(ctx, frame, x(month), "#3182a64d");
         const marks = [];
         for (const [index, {label, bins, color, dashed}] of traces.entries()) {
-          const offset = traces.length > 1 ? (index ? 3 : -3) : 0;
+          const offset = traces.length > 1 ? (index - (traces.length - 1) / 2) * Math.min(6, 18 / (traces.length - 1)) : 0;
           const tone = color || (index ? referenceAccent : accent);
           ctx.strokeStyle = tone;
           ctx.fillStyle = tone;

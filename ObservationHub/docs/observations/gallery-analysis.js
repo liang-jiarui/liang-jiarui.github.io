@@ -702,7 +702,7 @@
   }
 
   function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note,
-    period = "Month", valueLabel = "Median", range = true, mapped = true, traceLabel = "Area"}}) {
+    period = "Month", valueLabel = "Median", range = true, mapped = true, traceLabel = "Area", uncertaintyLabel}}) {
     const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
       ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
     })))}));
@@ -716,10 +716,11 @@
     const legend = areaLegend(traces);
     return chart({title, legend, note, monthlyCursor: true, wide: true,
       headers: [traceLabel, period, ...(!coverage ? [`${valueLabel} (${unit})`, ...(range ? ["P25", "P75"] : [])] : []),
-        countLabel, ...(mapped ? ["Mapped", "Coverage (%)"] : [])],
+        ...(uncertaintyLabel ? [uncertaintyLabel] : []), ...(countLabel ? [countLabel] : []), ...(mapped ? ["Mapped", "Coverage (%)"] : [])],
       rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
         ...(!coverage ? [format(row.value), ...(range ? [format(row.low), format(row.high)] : [])] : []),
-        row.count, ...(mapped ? [trace.total, format(row.coverage)] : [])])),
+        ...(uncertaintyLabel ? [format(row.unc)] : []), ...(countLabel ? [row.count] : []),
+        ...(mapped ? [trace.total, format(row.coverage)] : [])])),
       draw(ctx, width, height, selected) {
         const axis = timeAxis(series, period, width);
         const frame = drawAxes(ctx, width, height, {xValues: axis.ticks, yValues: yt,
@@ -760,8 +761,9 @@
           x: x(time), span: (frame.right - frame.left) / series.length,
           text: [date, ...data.map(trace => {
             const row = trace.rows[index];
+            const amount = Number.isFinite(row.unc) ? `${format(row.value)} ± ${format(row.unc, unit)}` : format(row.value, unit);
             const displayed = coverage ? `${row.count} / ${trace.total} · ${format(row.coverage, "%")}`
-              : `${format(row.value, unit)}${Number.isFinite(row.count) ? ` · ${row.count} ${countLabel.toLowerCase()}` : ""}`;
+              : `${amount}${countLabel && Number.isFinite(row.count) ? ` · ${row.count} ${countLabel.toLowerCase()}` : ""}`;
             return `${trace.label} · ${displayed}`;
           })],
         }));

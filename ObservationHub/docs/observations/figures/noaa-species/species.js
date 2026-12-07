@@ -13,6 +13,7 @@
   const policy = byId("coverage-policy");
   const hemisphereSelect = byId("hemisphere");
   const globalSelect = byId("global-product");
+  const referenceGrowth = byId("global-growth-chart");
   const download = byId("download-data");
   const status = byId("load-status");
   const chartIds = ["global-charts", "global-growth-chart", "station-map-chart", "station-trend-chart", "annual-chart",
@@ -24,6 +25,7 @@
     north: {label: "Northern Hemisphere", color: "#265f91"},
     south: {label: "Southern Hemisphere", color: "#a44921"},
   };
+  const marineRegions = {global: {label: "Global", color: "#253d35"}, north: regions.north, south: regions.south};
   const latitudeBands = {...regions, equator: {label: "Equator"}, unknown: {label: "Coordinates unavailable"}};
   const number = new Intl.NumberFormat("en", {maximumSignificantDigits: 6});
   const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -166,28 +168,39 @@
       }))}};
   }
 
-  function globalGrowth(product) {
-    if (product.growth?.length) return product.growth;
-    const byYear = new Map(product.annual.map(([year, value]) => [year, value]));
-    return product.annual.flatMap(([year, value]) => {
+  function annualChanges(annual) {
+    const byYear = new Map(annual.map(([year, value]) => [year, value]));
+    return annual.flatMap(([year, value]) => {
       const previous = byYear.get(String(Number(year) - 1));
       return previous === undefined ? [] : [[year, value - previous, null]];
     });
   }
 
+  function globalGrowth(product) {
+    return product.growth?.length ? product.growth : annualChanges(product.annual);
+  }
+
+  function currentProduct() {
+    return data.global.find(item => item.id === globalSelect.value);
+  }
+
   function withUncertainty(rows) {
-    return rows.map(([date, value, unc]) => ({date, value, low: unc === null ? null : value - unc,
+    return rows.map(([date, value, unc]) => ({date, value, unc, low: unc === null ? null : value - unc,
       high: unc === null ? null : value + unc}));
   }
 
   function renderGlobal() {
-    const product = data.global.find(item => item.id === globalSelect.value);
+    const product = currentProduct();
     if (!product) return;
     const {title, unit, annual, monthly} = product;
     byId("global-note").textContent = product.id === "marine"
       ? "NOAA’s area-weighted marine surface product. Seasonal means give each of the three NOAA monthly means equal weight."
       : "NOAA’s AGGI companion table combines measured and historical estimates of annual surface dry-air mole fractions.";
-    setLinks("global-sources", [["NOAA methods", product.source], ...product.files]);
+    const mblLinks = product.mbl ? [["NOAA MBL reference", product.mbl.source],
+      ["Download NOAA latitude averages", "https://gml.noaa.gov/ccgg/mbl/data.php"],
+      ["NOAA curve-fitting method", "https://gml.noaa.gov/ccgg/mbl/crvfit/crvfit.html"]] : [];
+    if (active === "ch4" && product.id === "marine") mblLinks.push(["Peng et al. (2022)", "https://doi.org/10.1038/s41586-022-05447-w"]);
+    setLinks("global-sources", [["NOAA methods", product.source], ...mblLinks, ...product.files]);
     const periods = monthPeriods(monthly);
     const seasonYears = [...new Set([...periods].filter(([key, rows]) => key.length > 4 && rows.length === 3)
       .map(([key]) => key.slice(0, 4)))].sort();
@@ -198,6 +211,27 @@
     render("global-charts", {unit, ...seasonal, period_label: "Year", series_title: title,
       series: withUncertainty(annual), band_label: "NOAA uncertainty"});
     const published = Boolean(product.growth?.length);
+    const version = product.growth_release ? ` (file dated ${product.growth_release})` : "";
+    if (product.mbl) {
+      const growth = {...product.mbl.growth, global: published ? product.growth : product.mbl.growth.global};
+      const years = [...new Set(Object.values(growth).flatMap(rows => rows.map(([date]) => date)))].sort();
+      const traces = Object.entries(marineRegions).map(([key, region]) => {
+        const label = key === "global" && published ? "Global (NOAA published)" : region.label;
+        const values = new Map(withUncertainty(growth[key]).map(row => [row.date, row]));
+        return {...region, label, series: years.map(date => values.get(date) || {date, value: null})};
+      });
+      const note = published ? `The global curve uses NOAA’s published annual increase${version}. Shading shows NOAA’s reported uncertainty. ` : "";
+      const methane = active === "ch4" ? product.growth?.find(([date]) => date === "2020") : null;
+      const benchmark = methane ? ` In 2020, this NOAA release reports ${number.format(methane[1])} ± ${number.format(methane[2])} ppb/year. ` +
+        "Peng et al. (2022) report 15.1 ± 0.4 from a 2022 NOAA release." : "";
+      render("global-growth-chart", {unit: rateUnit(unit), area_comparison: {
+        title: "Annual growth rates · Global and hemispheric", traces, zero: true,
+        note: note + "MBL estimates use NOAA’s area-weighted latitude averages, a 667-day trend filter, and the difference between January 1 of the labeled year and January 1 of the next. The most recent estimates are sensitive to the end of the record." + benchmark,
+        period: "Year", valueLabel: "Growth rate", range: false, mapped: false, traceLabel: "Region",
+        uncertaintyLabel: published ? "NOAA uncertainty" : undefined,
+      }});
+      return;
+    }
     const notes = published
       ? "NOAA reports the change in the seasonally adjusted trend from January 1 of the labeled year to January 1 of the next year."
       : "The annual mean for the labeled year minus the mean for the previous calendar year. Gaps are omitted.";
@@ -238,10 +272,13 @@
     "No mapped station meets the coverage requirement for this period.");
     const site = group.sites[code];
     if (!site) {
-      render("station-trend-chart", null);
+      const product = currentProduct();
+      if (product && referenceGrowth.parentElement !== byId("station-panel")) byId("station-panel").prepend(referenceGrowth);
+      render("station-trend-chart", null, product ? null : "Select a station to view its time series.");
       setLinks("station-sources", []);
       return;
     }
+    if (referenceGrowth.parentElement !== byId("global-growth-slot")) byId("global-growth-slot").append(referenceGrowth);
     const observation = group.frequency === "Monthly" ? "Published" : "Source record";
     const stationGrowth = growing ? [...network.scopes.find(scope => Object.hasOwn(scope.sites, code)).growth]
       .flatMap(([date, rows]) => rows.filter(row => row.code === code).map(({value, months}) => ({date, value, count: months}))) : [];
@@ -299,9 +336,9 @@
     const defaultYear = mapYears.find(year => scopes.some(scope => scope.periods.has(year))) || years.at(-1);
     selectOptions(yearSelect, mapYears.map(year => [year, year]), params.get("year"), defaultYear);
     seasonSelect.disabled = !mapYears.length;
-    const activeRows = scopes.flatMap(scope => scope.periods.get(yearSelect.value) || []);
-    selectOptions(stationSelect, sites.map(code => [code, siteLabel(code)]), params.get("station"),
-      activeRows.find(row => row.code === "WLG")?.code || activeRows[0]?.code);
+    const referenceLabel = data.global.length ? "Global growth rates" : "Select a station";
+    selectOptions(stationSelect, [["", referenceLabel], ...sites.map(code => [code, siteLabel(code)])], params.get("station"), "");
+    stationSelect.disabled = !sites.length;
     renderStation();
     render("annual-chart", networkTrend(scopes, years, "periods", {unit, title: "Annual station-network mean",
       note: "Annual means weight the participating stations equally within each selection."}),
@@ -390,6 +427,7 @@
     byId("station-archive").href = `../noaa-stations/index.html?${new URLSearchParams({variable: code})}`;
     byId("global-section").hidden = byId("network-section").hidden = true;
     download.disabled = true;
+    if (referenceGrowth.parentElement !== byId("global-growth-slot")) byId("global-growth-slot").append(referenceGrowth);
     for (const id of chartIds) render(id, null);
     status.hidden = false;
     status.textContent = "Loading chart data…";
@@ -485,7 +523,7 @@
       "month_count", "source_records", "uncertainty", "region", "growth_method"]];
     const add = (product, coverage, unit, statistic, date, code, value, stationCount, months, records, unc, region = "global", method) =>
       rows.push([active, product, coverage, statistic, date, code, value, unit, stationCount, months, records, unc, region, method]);
-    const product = data.global.find(item => item.id === globalSelect.value);
+    const product = currentProduct();
     if (product) {
       for (const [date, value, unc] of product.annual) add(product.id, "NOAA", product.unit, "annual", date, "", value, null, null, null, unc);
       for (const [date, value, unc] of product.monthly) add(product.id, "NOAA", product.unit, "monthly", date, "", value, null, 1, null, unc);
@@ -495,6 +533,15 @@
       const method = product.growth?.length ? "noaa_deseasonalized" : "consecutive_annual_means";
       for (const [date, value, unc] of globalGrowth(product)) {
         add(product.id, "NOAA", rateUnit(product.unit), "annual growth rate", date, "", value, null, null, null, unc, "global", method);
+      }
+      for (const [region, annual] of Object.entries(product.mbl?.annual ?? {})) {
+        for (const [date, value] of annual) {
+          add("noaa_mbl", "complete", product.unit, "annual", date, "", value, null, null, null, null, region);
+        }
+        for (const [date, value] of product.mbl.growth[region]) {
+          add("noaa_mbl", "complete", rateUnit(product.unit), "annual growth rate", date, "", value, null, null, null, null,
+            region, "mbl_deseasonalized_january_to_january");
+        }
       }
     }
     if (network) {

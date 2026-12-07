@@ -1752,6 +1752,292 @@
         "region": "Global",
         "years": "2001–2026"
       }
+    },
+    {
+      "id": "aeronet_v3_l2",
+      "title": "AERONET V3 Level 2.0 ground-based aerosol optical depth",
+      "category": "Remote sensing",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "NASA Goddard Space Flight Center / AERONET",
+      "description": "Ground-based sun photometer AOD. The map averages NASA AERONET Version 3 Level 2.0 daily data from the selected sites distributed by AeroCom.",
+      "path": "data/remote_sensing/aeronet_v3_l2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://aeronet.gsfc.nasa.gov/"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://aeronet.gsfc.nasa.gov/new_web/download_all_v3_aod.html"
+        },
+        {
+          "label": "File format",
+          "url": "https://amt.copernicus.org/articles/12/169/2019/"
+        }
+      ],
+      "listing": {
+        "label": "AERONET V3 L2.0",
+        "variables": [
+          "AOD 440 nm",
+          "AOD 500 nm"
+        ],
+        "region": "Global sites",
+        "years": "1993–2019"
+      },
+      "coverage": "Map snapshot · 18 stations · 1993-06 to 2019-11",
+      "station_map": "figures/map/index.html?networks=aeronet&metric=aeronet-aod440&colors=compact",
+      "monthly_csv": "figures/map/aeronet-monthly.csv.gz"
+    },
+    {
+      "id": "ghost_surface",
+      "title": "GHOST 1.5 harmonised surface atmospheric composition",
+      "category": "Air quality",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Barcelona Supercomputing Center / original networks",
+      "description": "Harmonised surface pollutant observations. The map shows published, quality-filtered monthly values for the imported monitoring networks, retaining network identity and units.",
+      "path": "data/air_quality/ghost_surface",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://earth.bsc.es/gitlab/ac/GHOST"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://doi.org/10.5281/zenodo.10637450"
+        },
+        {
+          "label": "File format",
+          "url": "https://essd.copernicus.org/articles/16/4417/2024/"
+        }
+      ],
+      "listing": {
+        "label": "GHOST 1.5",
+        "variables": [
+          "NO₂",
+          "SO₂",
+          "CO",
+          "PM₁₀",
+          "PM₂.₅"
+        ],
+        "region": "Global archive",
+        "years": "2015–2022"
+      },
+      "coverage": "Map snapshot · 555 stations · 2015-01 to 2022-03",
+      "station_map": "figures/map/index.html?networks=ghost&metric=ghost-no2&colors=compact",
+      "monthly_csv": "figures/map/ghost-monthly.csv.gz"
+    },
+    {
+      "id": "tccon_ggg2020",
+      "title": "TCCON GGG2020 ground-based greenhouse gas columns",
+      "category": "Climate and greenhouse gases",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Total Carbon Column Observing Network / CaltechDATA",
+      "description": "Ground-based FTIR retrievals of column-averaged dry-air mole fractions. The map shows monthly means from selected quality-controlled GGG2020 station releases and retains station DOIs.",
+      "path": "data/climate/tccon_ggg2020",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://tccondata.org/2020"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://doi.org/10.14291/TCCON.GGG2020"
+        },
+        {
+          "label": "File format",
+          "url": "https://tccon-wiki.caltech.edu/Main/DataDescriptionGGG2020"
+        }
+      ],
+      "listing": {
+        "label": "TCCON GGG2020",
+        "variables": [
+          "XCO₂",
+          "XCH₄"
+        ],
+        "region": "Global sites",
+        "years": "2004–2025"
+      },
+      "coverage": "Map snapshot · 4 stations · 2004-07 to 2025-07",
+      "station_map": "figures/map/index.html?networks=tccon&metric=tccon-xco2&colors=compact",
+      "monthly_csv": "figures/map/tccon-monthly.csv.gz"
+    },
+    {
+      "id": "pandonia_pgn_l2",
+      "title": "Pandonia Global Network Pandora L2 total NO₂ columns",
+      "category": "Remote sensing",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Pandonia Global Network / NASA / ESA",
+      "description": "Ground-based direct-sun Pandora retrievals of total vertical NO₂ columns. The map uses quality-assured monthly values calculated from official rnvs3p1-8 data.",
+      "path": "data/remote_sensing/pandonia_pgn_l2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.pandonia-global-network.org/home/about/"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://www.pandonia-global-network.org/home/documents/pgn-data/"
+        },
+        {
+          "label": "File format",
+          "url": "https://productinfo.pandonia-global-network.org/02-readme-pages-for-each-retrieval-setup.html"
+        }
+      ],
+      "listing": {
+        "label": "Pandora PGN L2",
+        "variables": [
+          "NO₂ total column"
+        ],
+        "region": "Global sites",
+        "years": "2025"
+      },
+      "coverage": "Map snapshot · 8 stations · 2025-01 to 2025-10",
+      "station_map": "figures/map/index.html?networks=pandonia&metric=pandonia-no2-column&colors=compact",
+      "monthly_csv": "figures/map/pandonia-monthly.csv.gz"
+    },
+    {
+      "id": "igra_v2_2",
+      "title": "NOAA IGRA v2.2 radiosonde archive",
+      "category": "Meteorology and soundings",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "description": "Quality-controlled global radiosonde archive. The map shows published monthly means at selected pressure levels for 00 UTC soundings.",
+      "path": "data/meteorology/igra_v2_2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://www.ncei.noaa.gov/pub/data/igra/"
+        },
+        {
+          "label": "File format",
+          "url": "https://www.ncei.noaa.gov/pub/data/igra/monthly/igra2-monthly-format.txt"
+        }
+      ],
+      "listing": {
+        "label": "NOAA IGRA v2.2",
+        "variables": [
+          "Temperature",
+          "Vapor pressure",
+          "Wind"
+        ],
+        "region": "Global sites",
+        "years": "2015–2026"
+      },
+      "coverage": "Map snapshot · 945 stations · 2015-01 to 2026-11",
+      "station_map": "figures/map/index.html?networks=igra&metric=igra-temp850&colors=compact",
+      "monthly_csv": "figures/map/igra-monthly.csv.gz"
+    },
+    {
+      "id": "ebas_aerosol_ions",
+      "title": "EBAS particulate sulfate, nitrate and ammonium",
+      "category": "Air quality",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "NILU / EMEP / GHOST",
+      "description": "Near-surface aerosol ion monthly means from EBAS/EMEP via GHOST 1.5. PM₂.₅ and PM₁₀ fractions are shown separately with source measurement methods.",
+      "path": "data/air_quality/ebas_aerosol_ions",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://ebas.nilu.no/"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://ebas.nilu.no/data-access/"
+        },
+        {
+          "label": "File format",
+          "url": "https://doi.org/10.5281/zenodo.10637450"
+        }
+      ],
+      "listing": {
+        "label": "EBAS aerosol ions",
+        "variables": [
+          "SO₄²⁻",
+          "NO₃⁻",
+          "NH₄⁺"
+        ],
+        "region": "EMEP sites",
+        "years": "2015–2021"
+      },
+      "coverage": "Map snapshot · 28 stations · 2015-01 to 2021-12",
+      "station_map": "figures/map/index.html?networks=ebas&metric=ebas-so4-pm25&colors=compact",
+      "monthly_csv": "figures/map/ebas-monthly.csv.gz"
+    },
+    {
+      "id": "gpcp_monthly_v33",
+      "title": "GPCP Monthly v3.3 satellite–gauge precipitation",
+      "category": "Meteorology and soundings",
+      "kind": "Observation-derived products",
+      "storage": "Local copy",
+      "publisher": "NOAA NCEI / GPCP",
+      "description": "Satellite–gauge monthly precipitation with error fields in the source archive. The map shows monthly mean precipitation rates on the native 0.5° grid for 2023.",
+      "path": "data/meteorology/gpcp_monthly_v33",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-gpcp-monthly"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://doi.org/10.25921/bw8h-xr11"
+        },
+        {
+          "label": "File format",
+          "url": "https://archive.data.noaa.gov/climatedatarecords#UMD_ESSIC/GPCP/Monthly/GPCP-M-CDR_01B-34/"
+        }
+      ],
+      "listing": {
+        "label": "GPCP Monthly v3.3",
+        "variables": [
+          "Precipitation"
+        ],
+        "region": "Global",
+        "years": "2023"
+      },
+      "grid_map": "figures/map/index.html?overlay=gpcp&networks="
+    },
+    {
+      "id": "gpm_imerg_v07_final",
+      "title": "NASA GPM IMERG V07B Final precipitation",
+      "category": "Meteorology and soundings",
+      "kind": "Satellite retrievals",
+      "storage": "Local copy",
+      "publisher": "NASA Global Precipitation Measurement Mission",
+      "description": "NASA multi-satellite Final Run precipitation. The map shows precipitation climatology from the V07B Final Run.",
+      "path": "data/meteorology/gpm_imerg_v07_final",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://gpm.nasa.gov/data/imerg"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://gpm.nasa.gov/data/imerg/precipitation-climatology"
+        },
+        {
+          "label": "File format",
+          "url": "https://doi.org/10.5067/GPM/IMERG/3B-MONTH/07"
+        }
+      ],
+      "listing": {
+        "label": "IMERG V07B Final",
+        "variables": [
+          "Precipitation"
+        ],
+        "region": "Global",
+        "years": "2000–2023"
+      },
+      "grid_map": "figures/map/index.html?overlay=imerg&networks="
     }
   ],
   "tasks": [

@@ -282,7 +282,7 @@
       rasterControls.set(layer.id, control);
       rasterFrames.set(layer.id, frame);
       row.append(frame);
-      const image = L.imageOverlay(frames[frame.value].url, layer.bounds, {pane: layer.id, opacity: 0.83, alt: layer.label});
+      const image = L.imageOverlay(frames[frame.value].url, layer.bounds, {pane: layer.id, alt: layer.label});
       const legend = L.control({position: "bottomleft"});
       const key = node("div", null, "map-raster-legend");
       const title = node("strong");

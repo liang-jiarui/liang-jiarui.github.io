@@ -2,8 +2,11 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const {stations, variables, layers, networks, monthly, indicators, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
+  const {stations, variables, layers, networks, monthly, indicators, coloring,
+    layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
+  const requestedBasemap = params.get("basemap");
+  let basemap = Object.hasOwn(coloring.styles, requestedBasemap) ? requestedBasemap : coloring.default;
   for (const metric of [...monthly]) {
     for (const [program, group] of Object.entries(metric.programs || {})) {
       monthly.push({...metric, id: `${metric.id}--${program.toLowerCase()}`, program,
@@ -264,7 +267,17 @@
     if (layer.min_zoom !== undefined) row.append(node("small", "Shown when zoomed in on China.", "layer-credit"));
     byId("layer-options").append(row);
 
-    const overview = layer.overview ? L.imageOverlay(layer.overview, layer.bounds, {pane: layer.id, alt: ""}) : null;
+    const worldFill = layer.id === "world-areas";
+    const gfedFill = layer.id === "gfed-regions";
+    const visibleLayer = () => control.checked || (gfedFill && basemap === "gfed");
+    const overviewUrl = () => (worldFill && coloring.styles[basemap].overview) || layer.overview;
+    const style = ({properties}) => ({
+      ...layer.style,
+      fillColor: (worldFill && coloring.styles[basemap].fills[properties.code]) || properties.color || layer.style.fillColor,
+      ...(gfedFill ? {fillOpacity: basemap === "gfed" ? 0.64 : 0} : {}),
+      dashArray: properties.boundary_type === "争议" ? "4 4" : null,
+    });
+    const overview = layer.overview ? L.imageOverlay(overviewUrl(), layer.bounds, {pane: layer.id, alt: ""}) : null;
     const extent = L.latLngBounds(layer.bounds);
     let detailRequest;
     let renderer;
@@ -275,7 +288,7 @@
     let revision = 0;
     const partRequests = new Map();
     const detailZoom = layer.min_zoom ?? (overview ? 4 : map.getMinZoom());
-    const needsDetail = () => control.checked && map.getZoom() >= detailZoom && map.getBounds().intersects(extent);
+    const needsDetail = () => visibleLayer() && map.getZoom() >= detailZoom && map.getBounds().intersects(extent);
 
     function removeDetail() {
       overlay?.remove();
@@ -308,7 +321,7 @@
     async function update() {
       const request = ++revision;
       try {
-        if (!control.checked) {
+        if (!visibleLayer()) {
           layerErrors.delete(layer.label);
           removeDetail();
           overview?.remove();
@@ -346,8 +359,7 @@
             pane: layer.id,
             interactive: false,
             renderer,
-            style: ({properties}) => ({...layer.style, fillColor: properties.color || layer.style.fillColor,
-              dashArray: properties.boundary_type === "争议" ? "4 4" : null}),
+            style,
           });
           if (data.features) addRegionNames(data.features);
         }
@@ -366,13 +378,18 @@
         layerErrors.delete(layer.label);
       } catch (error) {
         detailRequest = undefined;
-        if (request === revision && control.checked) layerErrors.add(layer.label);
+        if (request === revision && visibleLayer()) layerErrors.add(layer.label);
       } finally {
         byId("layer-status").textContent = layerErrors.size ? `Detail unavailable: ${[...layerErrors].join(", ")}` : "";
       }
     }
 
     control.addEventListener("change", update);
+    if (worldFill || gfedFill) map.on("basemapchange", () => {
+      overview?.setUrl(overviewUrl());
+      overlay?.setStyle(style);
+      update();
+    });
     map.on("moveend", update);
     update();
   });
@@ -905,6 +922,51 @@
   });
   const regionShortcuts = byId("region-shortcuts");
   const regionShortcutToggle = regionShortcuts.querySelector("summary");
+  const basemapOptions = byId("basemap-options");
+  const basemapLegend = byId("basemap-legend");
+  const basemapNote = byId("basemap-note");
+  const basemapSources = byId("basemap-sources");
+
+  function showBasemapLegend() {
+    const selected = coloring.styles[basemap];
+    for (const button of basemapOptions.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.basemap === basemap));
+    }
+    basemapLegend.replaceChildren(...selected.legend.map(({label, color}) => {
+      const item = node("li", label);
+      item.style.setProperty("--region-color", color);
+      return item;
+    }));
+    basemapLegend.hidden = !selected.legend.length;
+    basemapNote.textContent = selected.note || "";
+    basemapNote.hidden = !selected.note;
+    basemapSources.replaceChildren(...(selected.sources || []).map(([label, url]) => {
+      const link = node("a", label);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    }));
+    basemapSources.hidden = !basemapSources.childElementCount;
+  }
+
+  for (const [id, {label}] of Object.entries(coloring.styles)) {
+    const button = node("button", label);
+    button.type = "button";
+    button.dataset.basemap = id;
+    button.addEventListener("click", () => {
+      const land = layerOptions.get("world-areas");
+      if (basemap === id && land.checked) return;
+      basemap = id;
+      land.checked = true;
+      map.fire("basemapchange");
+      showBasemapLegend();
+      saveSelection();
+    });
+    basemapOptions.append(button);
+  }
+  showBasemapLegend();
+
   const gfedViews = byId("gfed-views");
   const gfedStatus = byId("gfed-shortcut-status");
   let loadingGfed = false;
@@ -927,10 +989,11 @@
     try {
       const {features} = await loadLayer(layers.find(layer => layer.id === regionLayers.gfed));
       for (const feature of features) {
-        const {code, name, anchor} = feature.properties;
+        const {code, name, anchor, color} = feature.properties;
         const button = node("button", `${code} · ${name}`);
         button.type = "button";
         button.dataset.gfed = code;
+        button.style.setProperty("--region-color", color);
         button.addEventListener("click", () => {
           const bounds = L.latLngBounds([]);
           const polygons = feature.geometry.type === "MultiPolygon" ? feature.geometry.coordinates : [feature.geometry.coordinates];
@@ -1101,6 +1164,8 @@
 
   function selectionUrl() {
     const url = new URL(location.href);
+    if (basemap === coloring.default) url.searchParams.delete("basemap");
+    else url.searchParams.set("basemap", basemap);
     if (pointView === "all") url.searchParams.set("points", pointView);
     else url.searchParams.delete("points");
     if (networkSelectionChanged || params.has("networks")) {

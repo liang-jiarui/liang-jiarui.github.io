@@ -1097,11 +1097,18 @@
   const gfedStatus = byId("gfed-shortcut-status");
   let loadingGfed = false;
   let regionQueue = Promise.resolve();
+  let regionQueueRevision = 0;
+  map.on("comparisonclear", () => {
+    regionQueueRevision += 1;
+    regionQueue = Promise.resolve();
+  });
 
   function addShortcutRegion(key, button) {
+    const revision = regionQueueRevision;
     const lookup = regionPicker.resolve(key);
     regionQueue = regionQueue.then(async () => {
       const region = await lookup;
+      if (revision !== regionQueueRevision) return;
       if (region) studyArea.addComparison(key, region);
       else byId("comparison-region-status").textContent = `${button.textContent} is unavailable. Select it again to retry.`;
     });

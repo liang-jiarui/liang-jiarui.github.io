@@ -23,6 +23,10 @@
     const comparisonDraw = {draw: byId("draw-comparison-region"), color: "#245e78"};
     const comparisonList = byId("comparison-regions");
     const comparisonStatus = byId("comparison-region-status");
+    const clearComparisonButtons = [
+      [byId("clear-comparison-regions"), byId("add-from-regions")],
+      [byId("clear-regions-menu"), byId("regions-add-mode")],
+    ];
     const comparisons = [];
     const comparisonColors = ["#245e78", "#a04c22", "#506823", "#7952a0", "#a43b58", "#16746e", "#6b5330", "#4057a3", "#76596f", "#258050"];
     let nextComparison = 1;
@@ -76,6 +80,7 @@
       byId("area-comparison-status").textContent = slots.map(slot => `${slot.id} · ${slot.geometry?.name || (slot.bounds ? "Rectangle" : "Select a region")}`).join("   /   ");
       byId("compare-areas").disabled = !both;
       byId("fit-areas").disabled = byId("swap-areas").disabled = !both;
+      byId("clear-areas").disabled = !active;
       map.fire("studyareachange");
     }
 
@@ -87,7 +92,24 @@
       const count = comparisons.length;
       comparisonStatus.textContent = count ? `${count} ${count === 1 ? "region" : "regions"} in the comparison.` : "No regions added.";
       byId("show-comparison-regions").disabled = byId("fit-comparison-regions").disabled = !count;
+      for (const [button] of clearComparisonButtons) button.disabled = !count;
       map.fire("comparisonchange", {added});
+    }
+
+    for (const [button, focusTarget] of clearComparisonButtons) {
+      button.addEventListener("click", () => {
+        if (document.activeElement === button) focusTarget.focus({preventScroll: true});
+        if (drawing === comparisonDraw) {
+          clearDrag();
+          instruction();
+        }
+        for (const region of comparisons) region.shape.remove();
+        comparisons.length = 0;
+        comparisonList.replaceChildren();
+        nextComparison = 1;
+        map.fire("comparisonclear");
+        updateComparisons(false);
+      });
     }
 
     function addComparison(bounds, geometry) {
@@ -318,6 +340,17 @@
     byId("fit-areas").addEventListener("click", () => {
       fitBoth();
       map.getContainer().focus({preventScroll: true});
+    });
+    byId("clear-areas").addEventListener("click", () => {
+      if (slots.includes(drawing)) stop();
+      for (const slot of slots) {
+        slot.shape?.remove();
+        slot.shape = undefined;
+        slot.bounds = undefined;
+        slot.geometry = undefined;
+      }
+      refresh();
+      byId("pick-region-pair").focus({preventScroll: true});
     });
     byId("swap-areas").addEventListener("click", () => {
       const [areaA, areaB] = slots;

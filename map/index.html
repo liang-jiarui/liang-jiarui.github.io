@@ -20,10 +20,10 @@
   <script defer src="../../gallery-analysis.js?v=56b32bd80de9"></script>
   <script defer src="replay.js?v=1e89b44440c9"></script>
   <script defer src="tools.js?v=0a7751ad2ef9"></script>
-  <script defer src="area.js?v=27441c6da878"></script>
+  <script defer src="area.js?v=0e657fa16708"></script>
   <script defer src="regions.js?v=3b805cbf5607"></script>
   <script defer src="dots.js?v=0ec2a13146d0"></script>
-  <script defer src="map.js?v=efd98f6ae3ff"></script>
+  <script defer src="map.js?v=395a91ee59c7"></script>
   <script defer src="hover.js?v=696fbb5f295c"></script>
 <style data-research-map>
 .masthead nav a, #station-archive, .map-data-links { display: none !important; }
@@ -75,7 +75,10 @@
                 <p id="basemap-note" hidden></p>
                 <div id="basemap-sources" class="basemap-sources" hidden></div>
               </section>
-              <label class="region-add-mode"><input id="regions-add-mode" type="checkbox"> Add to comparison</label>
+              <div class="region-shortcut-grid">
+                <label class="region-add-mode"><input id="regions-add-mode" type="checkbox"> Add to comparison</label>
+                <button type="button" id="clear-regions-menu" aria-controls="comparison-regions" disabled>Clear added regions</button>
+              </div>
               <h2>Continents</h2>
               <div class="region-shortcut-grid" id="continent-views">
                 <button type="button" data-continent="africa">Africa</button>
@@ -365,6 +368,7 @@
           <button type="button" id="add-view-comparison">Add current view</button>
           <button type="button" id="show-comparison-regions" aria-controls="map-analysis" disabled>Show comparison</button>
           <button type="button" id="fit-comparison-regions" disabled>Fit added regions</button>
+          <button type="button" id="clear-comparison-regions" aria-controls="comparison-regions" disabled>Clear added regions</button>
         </div>
         <p id="comparison-region-status" role="status">No regions added.</p>
         <ul id="comparison-regions" aria-label="Regions in the comparison"></ul>
@@ -380,6 +384,7 @@
             <button type="button" id="lock-view-b">Lock view as B</button>
             <button type="button" id="fit-areas" disabled>Fit both areas</button>
             <button type="button" id="swap-areas" disabled>Swap A/B</button>
+            <button type="button" id="clear-areas" disabled>Clear A/B</button>
           </div>
         </details>
       </section>

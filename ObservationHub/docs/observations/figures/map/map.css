@@ -407,3 +407,10 @@ noscript { position: absolute; top: 5rem; left: 1rem; padding: .6rem; background
   .range-compact { display: inline; }
   #region-bins li { grid-template-rows: auto 1.65rem auto; }
 }
+
+/* The native select stays in place for keyboard and touch input. */
+.hover-select-options { position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(28rem, calc(100vw - 1rem)); max-height: min(23rem, 55dvh); overflow: auto; overscroll-behavior: contain; padding: .25rem; border: 1px solid var(--control-line); border-radius: .4rem; color: var(--ink); background: #f5faf7; box-shadow: var(--shadow); font-size: .82rem; }
+.hover-select-options button { display: block; width: 100%; min-height: 1.85rem; padding: .2rem .48rem; border: 0; border-radius: .25rem; color: inherit; background: transparent; text-align: start; overflow-wrap: anywhere; }
+.hover-select-options button[aria-pressed="true"] { color: var(--teal); background: #e5f0eb; font-weight: 650; }
+.hover-select-options button:hover:not(:disabled) { background: var(--control-hover); }
+.hover-select-options p { padding: .38rem .48rem .12rem; color: var(--muted); font-size: .73rem; font-weight: 650; }

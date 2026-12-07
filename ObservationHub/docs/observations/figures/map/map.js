@@ -1033,7 +1033,7 @@
       finderRevision += 1;
       return;
     }
-    queryInput.focus({preventScroll: true});
+    if (!finder.hasAttribute("data-hover-open")) queryInput.focus({preventScroll: true});
     searchStations();
   });
   queryInput.addEventListener("input", searchStations);

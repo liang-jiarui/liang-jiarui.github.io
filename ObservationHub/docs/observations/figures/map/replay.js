@@ -238,6 +238,8 @@
       {id: "north", name: "Northern Hemisphere", bounds: geographicBounds.north, color: "#285b84", contains: point => point.lat > 0},
       {id: "south", name: "Southern Hemisphere", bounds: geographicBounds.south, color: "#9f4d26", contains: point => point.lat < 0},
     ];
+    const referenceRegions = [{id: "global", name: "Global", color: "#253d35"}, ...hemispheres];
+    const referenceScopes = new Set(["global", "north", "south", "hemispheres"]);
     let historyPlot;
     let pollutantPlot;
     let plotKey;
@@ -343,11 +345,7 @@
       const years = [...available].sort();
       if (mode === "growth" && frame.metric.network === "noaa") {
         const url = frame.metric.annual_growth;
-        if (url && !files.has(url)) files.set(url, fetchJSON(url).catch(error => {
-          files.delete(url);
-          throw error;
-        }));
-        const rates = url ? await files.get(url) : {};
+        const rates = url ? await fetchReplayData(url) : {};
         const contributors = new Set();
         const byYear = new Map(years.map(date => [date, []]));
         for (const [code] of selection.sites) {
@@ -433,7 +431,7 @@
         seasonal_title: compared ? `${comparison} seasonal cycles` : "Regional seasonal cycle",
         seasonal_note: `${period} · Mean and range of regional medians for each calendar month.${baselineNote}`,
       };
-      const statistic = noaaGrowth ? "Each station’s seasonally adjusted NOAA curve fit is evaluated from January 1 to January 1 of the next year. Stations with a fitted rate are weighted equally. See NOAA species charts for global and hemispheric reference products."
+      const statistic = noaaGrowth ? "Station-network estimates use each station’s seasonally adjusted NOAA curve fit from January 1 to January 1 of the next year. Stations with fitted rates are weighted equally."
         : growth ? "Year-over-year change from stations reporting all 12 months in both consecutive years. Months and stations are weighted equally."
         : aggregated ? `Equal-weight mean of monthly station means in complete ${aggregation === "annual" ? "years" : "seasons"}.${aggregation === "DJF" ? " December counts toward the following year." : ""}`
         : useMean ? "Equal-weight mean of reporting stations each month." : "Monthly median and interquartile range.";
@@ -461,8 +459,9 @@
     function renderHistory(frame, selections) {
       const mode = regionMode;
       const aggregation = mode === "mean" ? meanPeriod.value : "monthly";
-      const key = JSON.stringify([mode, aggregation, frame.metric.id, frame.baselineMonth,
-        selections.map(selection => [selection.id, selection.key, areaLabel(selection), selection.sites.map(([code]) => code)])]);
+      const reference = referenceScope(frame.metric);
+      const key = JSON.stringify([mode, aggregation, frame.metric.id, reference || frame.baselineMonth,
+        reference ? null : selections.map(selection => [selection.id, selection.key, areaLabel(selection), selection.sites.map(([code]) => code)])]);
       if (historyPlot?.key === key) {
         regionCsv.disabled = !historyPlot.hasData || downloading;
         window.setObservationChartMonth(regionChart, frame.month);
@@ -472,10 +471,14 @@
       historyPlot = plot;
       regionCsv.disabled = true;
       showRegionalChart(null, null);
-      regionChart.textContent = "Loading regional history…";
-      Promise.all(selections.map(selection => historicalSummary(frame, selection, {mode}))).then(results => {
+      regionChart.textContent = reference ? "Loading NOAA reference growth rates…" : "Loading regional history…";
+      const result = reference ? fetchReplayData(frame.metric.reference_growth).then(product => {
+        plot.reference = referenceGrowth(product, reference);
+        return plot.reference.options;
+      }) : Promise.all(selections.map(selection => historicalSummary(frame, selection, {mode})))
+        .then(results => historyOptions(frame, selections, results, mode, aggregation));
+      result.then(options => {
         if (historyPlot !== plot || panel.hidden || !region.open) return;
-        const options = historyOptions(frame, selections, results, mode, aggregation);
         plot.hasData = Boolean(options);
         showRegionalChart(key, options);
         if (!options && aggregation !== "monthly") regionChart.textContent = "No complete periods. Choose monthly to see the available observations.";
@@ -489,6 +492,43 @@
         historyPlot = undefined;
         regionChart.textContent = "Regional history unavailable. Select another chart and retry.";
       });
+    }
+
+    function referenceScope(target) {
+      return regionMode === "growth" && target.reference_growth && referenceScopes.has(scopeSelect.value)
+        ? scopeSelect.value : undefined;
+    }
+
+    function referenceGrowth(product, setting) {
+      const {growth, published_global: published, release, unit, source, zonal_source: zonalSource} = product;
+      const selected = ["north", "south"].includes(setting) ? referenceRegions.filter(region => region.id === setting) : referenceRegions;
+      const series = selected.filter(({id}) => growth[id]?.length).map(({id, name, color}) => ({
+        id, name: id === "global" && published ? "Global (NOAA published)" : name, color, rows: growth[id],
+      }));
+      const official = series.some(({id}) => id === "global" && published);
+      const fitted = series.some(({id}) => id !== "global" || !published);
+      const title = series.length > 1 ? "Annual growth rates · Global and hemispheric"
+        : `Annual growth rate · ${series[0]?.name || "NOAA reference"}`;
+      const note = [official && `Shading shows NOAA’s published global uncertainty${release ? ` (file dated ${release})` : ""}.`,
+        fitted && (product.product === "hats" ? "Fitted from NOAA HATS global and hemispheric monthly means."
+          : "Fitted from NOAA’s area-weighted marine boundary layer means."),
+        "Annual growth measures the change in the seasonally adjusted trend from January 1 to January 1 of the next year.",
+      ].filter(Boolean).join(" ");
+      const csv = series.flatMap(({id, rows}) => {
+        const method = id === "global" && published ? "noaa_deseasonalized"
+          : `${product.product === "hats" ? "hats" : "mbl"}_deseasonalized_january_to_january`;
+        return rows.map(([year, value, unc]) => [id, year, value, `${unit}/year`, unc, method,
+          id === "global" && published ? release : "", id === "global" && published ? source : zonalSource]);
+      });
+      const years = [...new Set(series.flatMap(({rows}) => rows.map(([date]) => date)))].sort();
+      const traces = series.map(({name, color, rows}) => {
+        const values = new Map(rows.map(([date, value, unc]) => [date, {
+          date, value, unc, low: Number.isFinite(unc) ? value - unc : null, high: Number.isFinite(unc) ? value + unc : null,
+        }]));
+        return {label: name, color, series: years.map(date => values.get(date) || {date, value: null})};
+      });
+      return {csv, options: traces.length ? {unit: `${unit}/year`, area_comparison: {title, traces, note, zero: true, period: "Year",
+        valueLabel: "Growth rate", traceLabel: "Region", range: false, mapped: false, uncertaintyLabel: official ? "NOAA uncertainty" : undefined}} : null};
     }
 
     function clearPollutantCharts() {
@@ -669,39 +709,49 @@
 
     function updateRegion() {
       const fixed = scope.regions();
+      const referenceOnly = Boolean(metric?.reference_only);
+      for (const option of scopeSelect.options) {
+        if (!["picked", "rectangle", "A", "B", "compare"].includes(option.value)) {
+          option.disabled = referenceOnly && !referenceScopes.has(option.value);
+        }
+      }
       for (const [key, label] of [["picked", "Picked region"], ["rectangle", "Drawn rectangle"]]) {
         const geometry = selectedGeometry(key);
         const option = scopeSelect.querySelector(`option[value="${key}"]`);
-        option.disabled = !geometry;
+        option.disabled = referenceOnly || !geometry;
         option.textContent = geometry?.name || label;
         if (!geometry && scopeSelect.value === key) scopeSelect.value = "auto";
       }
       for (const id of ["A", "B", "compare"]) {
         const option = scopeSelect.querySelector(`option[value="${id}"]`);
-        option.disabled = id === "compare" ? fixed.length !== 2 : !fixed.some(area => area.id === id);
+        option.disabled = referenceOnly || (id === "compare" ? fixed.length !== 2 : !fixed.some(area => area.id === id));
         if (option.disabled && scopeSelect.value === id) scopeSelect.value = "auto";
+      }
+      if ((referenceOnly && !referenceScopes.has(scopeSelect.value)) ||
+          (regionMode === "growth" && metric?.network === "noaa" && scopeSelect.value === "auto" && !fixed.length)) {
+        scopeSelect.value = "global";
       }
       const selectedScope = scopeSelect.value;
       const areaPair = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
       const hemispherePair = selectedScope === "hemispheres";
-      regionViews.querySelector('[data-region="pollutants"]').disabled = !commonYears.length;
-      changeButton.hidden = pollutantMode();
+      changeButton.hidden = referenceOnly || pollutantMode();
       replayDataset.hidden = !metric || pollutantMode();
       const active = selectedScope === "auto" || selectedScope === "compare" ? scope.active()
         : ["A", "B"].includes(selectedScope) ? selectedScope : undefined;
       if (hemispherePair && ["distribution", "paired", "difference"].includes(regionMode)) regionMode = "history";
       if (!areaPair && regionMode === "difference") regionMode = "trend";
       if (currentFrame && !currentFrame.baselineMonth && regionMode === "paired") regionMode = "distribution";
-      byId("region-difference").disabled = !areaPair;
-      byId("region-paired").disabled = hemispherePair || !currentFrame?.baselineMonth;
-      regionViews.querySelector('[data-region="distribution"]').disabled = hemispherePair;
       byId("region-summary").textContent = areaPair && (yearlyMode() || historyMode() || pollutantMode()) ? "Area comparison"
         : active ? `Area ${active}` : selectedScope === "auto" ? "In view" : scopeSelect.selectedOptions[0].textContent;
       analysis.hidden = !region.open || panel.hidden;
       byId("mean-period-control").hidden = analysis.hidden || regionMode !== "mean";
       byId("show-global-mean").setAttribute("aria-pressed", String(!analysis.hidden && regionMode === "mean" && selectedScope === "global"));
       for (const button of regionViews.children) {
-        button.setAttribute("aria-pressed", String(!analysis.hidden && button.dataset.region === regionMode));
+        const mode = button.dataset.region;
+        button.disabled = (referenceOnly && mode !== "growth" && mode !== "pollutants") ||
+          (mode === "pollutants" && !commonYears.length) || (mode === "difference" && !areaPair) ||
+          (mode === "paired" && (hemispherePair || !currentFrame?.baselineMonth)) || (mode === "distribution" && hemispherePair);
+        button.setAttribute("aria-pressed", String(!analysis.hidden && mode === regionMode));
       }
       for (const button of scopeShortcuts.children) {
         button.setAttribute("aria-pressed", String(button.dataset.scope === selectedScope));
@@ -736,6 +786,15 @@
         regionCsv.title = `Download ${pollutantView === "seasonal" ? "seasonal" : "monthly"} statistics for both pollutants`;
         regionCsv.setAttribute("aria-label", regionCsv.title);
         renderPollutants(frame);
+        return;
+      }
+      if (referenceScope(frame.metric)) {
+        regionChart.hidden = false;
+        regionBins.hidden = coverageUnit.hidden = differenceMeasure.hidden = true;
+        regionStats.textContent = "NOAA reference growth rates";
+        regionCsv.title = "Download NOAA reference growth rates as CSV";
+        regionCsv.setAttribute("aria-label", regionCsv.title);
+        renderHistory(frame, []);
         return;
       }
       const selections = getSelections(frame, yearlyMode());
@@ -943,6 +1002,14 @@
     regionCsv.addEventListener("click", async () => {
       const frame = currentFrame;
       if (!frame) return;
+      if (referenceScope(frame.metric)) {
+        if (historyPlot?.reference?.csv.length) {
+          downloadCsv(`obshub-${frame.metric.id}-${scopeSelect.value}-reference-growth.csv`,
+            ["region", "year", "growth_rate", "unit", "uncertainty", "growth_method", "noaa_release", "source_url"],
+            historyPlot.reference.csv);
+        }
+        return;
+      }
       if (pollutantMode()) {
         const plot = pollutantPlot;
         if (!plot?.results || downloading) return;
@@ -1085,7 +1152,8 @@
       date.textContent = label;
       colorTitle.textContent = `${metric.name} · ${label}`;
       slider.setAttribute("aria-valuetext", baselineMonth ? `${label}, compared with ${labelMonth(baselineMonth)}` : label);
-      status.textContent = baselineMonth
+      status.textContent = metric.reference_only ? "NOAA reference available for global and hemispheric growth. No mapped stations in this series."
+        : baselineMonth
         ? `${number.format(Object.keys(values).length)} paired · vs ${labelMonth(baselineMonth)} · ${metric.unit}`
         : `${number.format(Object.keys(values).length)} reporting · ${metric.unit}`;
       changeButton.disabled = !baselineMonth && !Object.keys(observed).length;
@@ -1101,13 +1169,17 @@
       if (renderRequest === undefined) renderRequest = requestAnimationFrame(paint);
     }
 
-    function fetchYear(targetYear, targetMetric = metric) {
-      const url = targetMetric.years[targetYear];
+    function fetchReplayData(url) {
       if (!files.has(url)) files.set(url, fetchJSON(url).catch(error => {
         files.delete(url);
         throw error;
       }));
-      const data = files.get(url);
+      return files.get(url);
+    }
+
+    function fetchYear(targetYear, targetMetric = metric) {
+      if (targetMetric.reference_only) return Promise.resolve(Array.from({length: 12}, () => ({})));
+      const data = fetchReplayData(targetMetric.years[targetYear]);
       if (!targetMetric.programStations) return data;
       const eligible = targetMetric.programStations;
       return data.then(frames => frames.map(frame =>
@@ -1118,6 +1190,17 @@
       const request = ++revision;
       const previous = metric;
       metric = next;
+      const referenceOnly = Boolean(metric.reference_only);
+      if (referenceOnly) {
+        baselineMonth = undefined;
+        panel.removeAttribute("data-change");
+        regionMode = "growth";
+        setColorKey(false);
+        region.open = true;
+      }
+      for (const control of [yearList.closest(".replay-year-row"), slider.closest(".replay-controls"), legend, missingLabel]) {
+        control.hidden = referenceOnly;
+      }
       frames = undefined;
       currentFrame = undefined;
       if (baselineMonth && !Object.hasOwn(metric.years, baselineMonth.slice(0, 4))) baselineMonth = undefined;
@@ -1151,8 +1234,8 @@
         }));
       }
       markChoice(yearList, "year", year);
-      status.textContent = "Loading monthly observations…";
-      renderLegend();
+      status.textContent = referenceOnly ? "Loading NOAA reference…" : "Loading monthly observations…";
+      if (!referenceOnly) renderLegend();
       updateRegion();
       try {
         const pinned = baselineMonth;

@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  background: #f6f5f1;
+  color: #24251f;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 1600px; padding: 0 clamp(18px, 5vw, 90px) 32px; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #587248; outline-offset: 4px; }
+header, .heading { display: flex; align-items: baseline; justify-content: space-between; }
+header { border-bottom: 1px solid #cccdc4; padding: 21px 0; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+.heading { margin: clamp(18px, 3.4vh, 46px) 0 20px; }
+h1, figcaption { font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-weight: 400; }
+h1 { font-size: clamp(48px, 6.2vw, 98px); letter-spacing: -.065em; margin: 0; line-height: 1.08; }
+:lang(zh) h1 { letter-spacing: .02em; }
+.count { font: 12px ui-monospace, monospace; color: #62655c; }
+.count b { color: #24251f; font-weight: 500; }
+figure { margin: 0; }
+.stage { display: grid; place-items: center; overflow: hidden; height: clamp(280px, 55vh, 750px); background: #23251f; }
+.stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.stage img.landscape { object-fit: cover; }
+figcaption { margin: 14px 0; font-size: clamp(21px, 2vw, 32px); letter-spacing: -.035em; }
+.film { display: flex; gap: 9px; overflow-x: auto; padding: 6px; margin-left: -6px; }
+.film a { flex: none; height: 48px; opacity: .6; transition: opacity .25s, transform .3s; }
+.film a:hover, .film a[aria-current] { opacity: 1; }
+.film a[aria-current] { outline: 1px solid currentColor; outline-offset: 3px; }
+.film a:focus-visible { outline: 2px solid #587248; }
+.film img { width: auto; max-width: 110px; height: 100%; object-fit: contain; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .heading, figure, .film { animation: enter .7s backwards; }
+  figure { animation-delay: .08s; }
+  .film { animation-delay: .16s; }
+  .film a:hover { transform: translateY(-2px); }
+  @keyframes enter { from { opacity: 0; transform: translateY(9px); } }
+}
+@media (max-width: 600px) {
+  .stage { height: clamp(250px, 46svh, 500px); }
+  .stage img.landscape { object-fit: contain; }
+}
+
+figure:has(.portrait) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.stage:has(.portrait) {
+  display: block;
+  height: auto;
+  background: transparent;
+}
+.stage img.portrait {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 74vh;
+  max-height: 74svh;
+}
+figure:has(.portrait) + .film {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}

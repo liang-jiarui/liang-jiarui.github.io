@@ -1,0 +1,66 @@
+---
+layout: null
+---
+{% include lang.html %}
+{% assign files = site.static_files | where_exp: "file", "file.path contains '/_photos/'" | sort: 'path' %}
+{% assign extensions = '.jpg,.jpeg,.webp,.png,.avif,.gif' | split: ',' %}
+{% assign photos = '' | split: '' %}
+{% for entry in site.data.photos %}
+  {% assign match = files | where: 'name', entry[0] | first %}
+  {% if match %}{% assign photos = photos | push: match %}{% endif %}
+{% endfor %}
+{% for file in files %}
+  {% assign ext = file.extname | downcase %}
+  {% unless photos contains file %}
+    {% if extensions contains ext %}{% assign photos = photos | push: file %}{% endif %}
+  {% endunless %}
+{% endfor %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {{ site_title_localized }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/photos.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/photos.js' | relative_url }}"></script>
+</head>
+<body>
+  <header>
+    <a href="{{ home_path | relative_url }}">← &nbsp;{{ site_title_localized }}</a>
+    {% if lang == 'zh' %}<a lang="en" href="{{ '/photos/' | relative_url }}">English</a>{% else %}<a lang="zh" href="{{ '/photos/zh/' | relative_url }}">中文</a>{% endif %}
+  </header>
+  <main>
+    <div class="heading">
+      <h1>{{ page.title }}</h1>
+      {% if photos.size > 0 %}
+      <span class="count"><b id="current">01</b> / {% if photos.size < 10 %}0{% endif %}{{ photos.size }}</span>
+      {% endif %}
+    </div>
+    {% for file in photos %}
+      {% assign meta = site.data.photos[file.name] %}
+      {% assign title = meta[lang] | default: file.basename %}
+      {% assign src = file.path %}
+      {% assign thumb = file.path %}
+      {% if meta.preview %}
+        {% assign src = '/assets/photos/' | append: meta.preview | append: '.webp' %}
+        {% assign thumb = '/assets/photos/' | append: meta.preview | append: '-thumb.webp' %}
+      {% endif %}
+      {% if forloop.first %}
+      <figure>
+        <a class="stage" href="{{ file.path | relative_url | escape }}">
+          <img id="print" src="{{ src | relative_url | escape }}" alt="{{ title | escape }}">
+        </a>
+        <figcaption aria-live="polite">{{ title | escape }}</figcaption>
+      </figure>
+      <nav class="film" aria-label="{% if lang == 'zh' %}选择照片{% else %}Select photograph{% endif %}">
+      {% endif %}
+        <a href="{{ file.path | relative_url | escape }}" data-src="{{ src | relative_url | escape }}" data-title="{{ title | escape }}" {% if forloop.first %}aria-current="true"{% endif %}>
+          <img src="{{ thumb | relative_url | escape }}" loading="lazy" alt="{{ title | escape }}">
+        </a>
+      {% if forloop.last %}</nav>{% endif %}
+    {% else %}
+      <p>{% if lang == 'zh' %}作品即将展出。{% else %}Photographs coming soon.{% endif %}</p>
+    {% endfor %}
+  </main>
+</body>
+</html>

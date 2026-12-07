@@ -139,6 +139,10 @@
 
   function render() {
     closeDetails();
+    const selection = new URLSearchParams();
+    if (controls.variable.value) selection.set("species", controls.variable.value);
+    if (controls.station.value) selection.set("station", controls.station.value);
+    byId("species-gallery").href = `../noaa-species/index.html${selection.size ? `?${selection}` : ""}`;
     const tokens = controls.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const matches = rows.filter(row => {
       if (fields.slice(1).some(field => controls[field].value && row[field] !== controls[field].value)) return false;

@@ -397,6 +397,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <a href="?view=analysis" id="analysis-tab">Analysis</a>
       <a href="?view=tasks" id="tasks-tab">Tasks</a>
       <a href="figures/map/index.html">Map</a>
+      <a href="figures/noaa-species/index.html">NOAA species</a>
       <a href="figures/index.html" id="reports-link">Reports <span aria-hidden="true">↗</span></a>
     </nav>
     <details class="hub-menu">
@@ -2047,7 +2048,8 @@ body:has(dialog[open]) { overflow: hidden; }
         "region": "Global"
       },
       "station_browser": "figures/noaa-stations/index.html",
-      "station_map": "figures/map/index.html"
+      "station_map": "figures/map/index.html",
+      "species_browser": "figures/noaa-species/index.html"
     },
     {
       "id": "noaa_gml_surface_flask",
@@ -2089,6 +2091,7 @@ body:has(dialog[open]) { overflow: hidden; }
       },
       "station_browser": "figures/noaa-stations/index.html",
       "station_map": "figures/map/index.html",
+      "species_browser": "figures/noaa-species/index.html",
       "figure_report": {
         "label": "Methane seasonal amplitude (Liu et al., 2025, Fig. 1) and NOAA station figures",
         "page": "figures/noaa-flask/index.html"
@@ -2981,6 +2984,7 @@ function datasetActions(row, {showCharts = true, prominent = false} = {}) {
       prominent ? "action-link primary" : "action-link"));
   }
   if (row.station_browser) actions.append(link("Stations ↗", row.station_browser, "action-link"));
+  if (row.species_browser) actions.append(link("NOAA species charts ↗", row.species_browser, "action-link"));
   if (row.figure_report) {
     const report = link("Report ↗", row.figure_report.page, "action-link");
     report.title = row.figure_report.label;

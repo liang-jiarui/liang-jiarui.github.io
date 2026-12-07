@@ -5,6 +5,7 @@
   const {stations, variables, layers, networks, monthly, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
   const variableOptions = byId("variable-options");
+  const stationPanel = byId("time-series");
   const recordSelect = byId("record");
   const periodSelect = byId("period");
   const seriesBody = byId("series-body");
@@ -23,6 +24,7 @@
   const variableSymbols = {ch4: "CH₄", co2: "CO₂", n2o: "N₂O", sf6: "SF₆", o3: "O₃", h2: "H₂", no2: "NO₂", so2: "SO₂"};
   const requests = new Map();
   let selectedStation;
+  let selectionReady = false;
   let selectedVariable = params.get("variable");
   let stationRequest = 0;
   let stationRows = [];
@@ -598,7 +600,9 @@
     const network = {...config, toggle, name, visible: false, markers: new Map()};
     toggle.addEventListener("click", () => {
       networkSelectionChanged = true;
+      const replaceMean = replay.current()?.network === network.id && replay.settings().region === "mean";
       changeNetwork(network, !network.visible).then(saveSelection);
+      if (replaceMean && [...registry.values()].some(item => item.visible)) replay.showGlobalMean();
     });
     name.addEventListener("click", async () => {
       networkSelectionChanged = true;
@@ -621,6 +625,7 @@
     networkSelectionChanged = true;
     if (replay.current()) replay.close();
     for (const network of registry.values()) changeNetwork(network, true);
+    if (!selectedStation) replay.showGlobalMean();
     saveSelection();
   });
 
@@ -701,8 +706,6 @@
         if (selectedVariable !== metric.variable && stationRows.some(row => row.variable === metric.variable)) {
           selectVariable(metric.variable);
         }
-      } else if (!keepStation && Object.hasOwn(network.data.stations, network.example)) {
-        selectStation(network, network.example);
       }
       return true;
     },
@@ -732,6 +735,10 @@
   byId("compare-areas").addEventListener("click", () => {
     replay.compareAreas();
     byId("region-summary").focus({preventScroll: true});
+  });
+  byId("show-global-mean").addEventListener("click", () => {
+    clearStation();
+    replay.showGlobalMean();
   });
   byId("analyze-region").addEventListener("click", () => {
     replay.analyzeRegion();
@@ -1008,15 +1015,17 @@
       else url.searchParams.set("networks", visible.map(network => network.id).join(","));
     }
     if (selectedStation) url.searchParams.set("station", stationKey(selectedStation));
-    if (selectedVariable) url.searchParams.set("variable", selectedVariable);
+    else url.searchParams.delete("station");
+    if (selectedStation && selectedVariable) url.searchParams.set("variable", selectedVariable);
     else url.searchParams.delete("variable");
     if (reference) url.searchParams.set("compare", stationKey(reference));
     else url.searchParams.delete("compare");
-    if (chartMode) url.searchParams.set("chart", chartMode);
+    if (selectedStation && chartMode) url.searchParams.set("chart", chartMode);
     else url.searchParams.delete("chart");
-    if (periodSelect.value) url.searchParams.set("period", periodSelect.value);
+    if (selectedStation && periodSelect.value) url.searchParams.set("period", periodSelect.value);
     else url.searchParams.delete("period");
     if (url.searchParams.has("record") && matchingRows.length) url.searchParams.set("record", recordSelect.value);
+    else if (!selectedStation) url.searchParams.delete("record");
     for (const [id, key] of [["A", "area"], ["B", "areaB"], ["rectangle", "box"]]) {
       const bounds = studyArea.value(id);
       if (bounds) url.searchParams.set(key, bounds);
@@ -1070,7 +1079,7 @@
   }
 
   function saveSelection() {
-    if (location.protocol !== "file:" && selectedStation) history.replaceState(null, "", selectionUrl());
+    if (location.protocol !== "file:" && selectionReady) history.replaceState(null, "", selectionUrl());
   }
 
   function getViewLink() {
@@ -1376,17 +1385,35 @@
     renderChart();
   }
 
-  async function selectStation(network, code, initial = false) {
-    toggleChart(true);
-    if (selectedStation?.code === code && selectedStation.network === network && stationRows.length) return;
-    const previous = selectedStation;
-    selectedStation = {network, code};
+  function resetStationRecords() {
     stationRows = [];
     stationCitations = [];
     matchingRows = [];
     visibleTraces = [];
     seasonalTraces = [];
     histogramTraces = [];
+  }
+
+  function clearStation() {
+    const previous = selectedStation;
+    selectedStation = undefined;
+    selectedVariable = undefined;
+    stationRequest += 1;
+    referenceRevision += 1;
+    resetStationRecords();
+    setReference(undefined);
+    stationPanel.hidden = true;
+    if (previous) markSelected(previous.network, previous.code);
+  }
+
+  async function selectStation(network, code, initial = false) {
+    replay.hideGlobalMean();
+    stationPanel.hidden = false;
+    toggleChart(true);
+    if (selectedStation?.code === code && selectedStation.network === network && stationRows.length) return;
+    const previous = selectedStation;
+    selectedStation = {network, code};
+    resetStationRecords();
     const site = network.data.stations[code];
     const {variables} = network.data;
     if (previous) markSelected(previous.network, previous.code);
@@ -1494,7 +1521,7 @@
 
   async function restoreReference() {
     const key = params.get("compare");
-    if (!key) return;
+    if (!key || !params.get("station")) return;
     const {network, code} = linkedStation(key);
     const revision = referenceRevision;
     if (!network) return;
@@ -1524,28 +1551,21 @@
   setPointView(pointView);
 
   async function openInitialStation() {
-    const {network, code: linkedCode} = linkedStation(params.get("station") || "");
-    const defaultNetwork = registry.get("noaa");
-    let initial = network || defaultNetwork;
+    const {network: linkedNetwork, code: linkedCode} = linkedStation(params.get("station") || "");
     const linkedNetworks = params.has("networks") ? new Set(params.get("networks").split(",")) : undefined;
     for (const config of networks) {
       const network = registry.get(config.id);
-      setNetworkVisible(network, linkedNetworks ? linkedNetworks.has(network.id) : config.visible || network === initial);
+      setNetworkVisible(network, linkedNetworks ? linkedNetworks.has(network.id) : config.visible || Boolean(linkedCode && network === linkedNetwork));
     }
-    try {
-      initial.data ||= await loadIndex(initial);
-    } catch (error) {
-      initial = defaultNetwork;
-      initial.data ||= await loadIndex(initial);
+    if (linkedCode && linkedNetwork) {
+      const index = await loadIndex(linkedNetwork).catch(() => null);
+      if (!selectedStation && index && Object.hasOwn(index.stations, linkedCode)) {
+        linkedNetwork.data ||= index;
+        selectStation(linkedNetwork, linkedCode, true);
+        if (!linkedView && !studyArea.isFixed() && linkedNetwork.visible) focusStation(linkedNetwork, linkedCode);
+      }
     }
-    if (selectedStation) return;
-    const code = [linkedCode, initial.example || "WLG", Object.keys(initial.data.stations)[0]]
-      .find(value => Object.hasOwn(initial.data.stations, value));
-    const open = initial.visible || Boolean(linkedCode);
-    selectStation(initial, code, true);
-    if (!open) toggleChart(false);
     if (!linkedView && studyArea.isFixed()) studyArea.fit();
-    else if (!linkedView && linkedCode === code && initial.visible) focusStation(initial, code);
   }
   const restoredAreas = Promise.all(["A", "B"].map(id => regionPicker.resolve(params.get(`region${id}`)))).then(geometries => {
     geometries.forEach((geometry, index) => {
@@ -1554,21 +1574,33 @@
     if (params.get("focusArea") === "A" && geometries[0]) studyArea.assign("A", geometries[0]);
   });
   Promise.all([openInitialStation(), regionPicker.restore(params.get("picked")), restoredAreas]).then(() => {
-    if (networkSelectionChanged) return;
+    selectionReady = true;
+    if (networkSelectionChanged) {
+      saveSelection();
+      return;
+    }
     const scoped = registry.get(params.get("networks"));
     if (scoped?.visible && !linkedView && !studyArea.isFixed() && !regionPicker.selection()) focusRegion(scoped);
     const id = params.get("metric");
     replay.restoreGeometry();
     if (monthly.some(metric => metric.id === id)) {
-      replay.open(id, params.get("month"), params.has("station") || Boolean(linkedView), params.get("baseline"),
-        params.get("colors") === "compact");
+      const compact = params.get("colors") === "compact";
+      const {region} = replay.settings();
+      if (!selectedStation && !compact && (!region || region === "mean")) {
+        replay.showGlobalMean(id, params.get("month"), params.get("baseline"));
+      } else {
+        replay.open(id, params.get("month"), Boolean(selectedStation || linkedView), params.get("baseline"), compact);
+      }
     } else if (studyArea.regions().length === 2 && params.has("regionA") && params.has("regionB")) {
       replay.compareAreas("history");
     } else if (regionPicker.selection()) {
       analyzeBoundary("picked", regionPicker.selection());
     } else if (studyArea.rectangle()) {
       analyzeBoundary("rectangle", studyArea.rectangle());
+    } else if (!selectedStation) {
+      replay.showGlobalMean();
     }
+    saveSelection();
   });
   restoreReference();
 })();

@@ -175,7 +175,8 @@
         return row;
       }));
       byId("visible-list-controls").hidden = !total || !frame;
-      byId("visible-metric").textContent = frame ? `${frame.metric.label} · ${frame.baselineMonth ? "change" : "monthly values"}` : "";
+      byId("visible-metric").textContent = frame
+        ? `${frame.metric.label} · ${frame.growth ? "annual growth" : frame.baselineMonth ? "change" : "monthly values"}` : "";
       byId("visible-csv").disabled = !total;
       renderStationList();
     }

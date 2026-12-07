@@ -32,10 +32,11 @@
     return sorted[lower] + (sorted[Math.ceil(position)] - sorted[lower]) * (position - lower);
   }
 
-  function scale(metric, change) {
-    if (!change) return {breaks: metric.breaks, colors: palette};
-    const negative = metric.change_breaks.map(value => -value).reverse();
-    return {breaks: [...negative, ...metric.change_breaks], colors: changePalette};
+  function scale(metric, change, growth) {
+    if (!change && !growth) return {breaks: metric.breaks, colors: palette};
+    const positive = growth ? metric.growth_breaks || [] : metric.change_breaks;
+    const negative = positive.map(value => -value).reverse();
+    return {breaks: [...negative, ...positive], colors: changePalette};
   }
 
   function binIndex({breaks}, value) {
@@ -46,7 +47,7 @@
   function color(frame, value) {
     if (!Number.isFinite(value)) return {fill: missing, ink: "#172f2c"};
     const slot = binIndex(frame.scale, value);
-    const light = frame.baselineMonth ? slot >= 2 && slot <= 4 : slot < 4;
+    const light = frame.baselineMonth || frame.growth ? slot >= 2 && slot <= 4 : slot < 4;
     return {fill: frame.scale.colors[slot], ink: light ? "#352319" : "#fff"};
   }
 
@@ -68,6 +69,7 @@
 
   window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onDatasetChoice, onPrepare, onFrame,
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
+    showLatitudeLines,
     linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, downloadCsv}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
@@ -210,6 +212,8 @@
     let metric;
     let year;
     let frames;
+    let stationRates;
+    let loadedGrowth;
     let baselineMonth;
     let baseline;
     let currentFrame;
@@ -239,7 +243,15 @@
       {id: "south", name: "Southern Hemisphere", bounds: geographicBounds.south, color: "#9f4d26", contains: point => point.lat < 0},
     ];
     const referenceRegions = [{id: "global", name: "Global", color: "#253d35"}, ...hemispheres];
-    const referenceScopes = new Set(["global", "north", "south", "hemispheres"]);
+    const latitudeBands = [
+      {id: "high_north", name: "30°N–90°N", color: "#245d9a", contains: ({lat}) => lat >= 30},
+      {id: "low_north", name: "0°–30°N", color: "#aa4c31", contains: ({lat}) => lat >= 0 && lat < 30},
+      {id: "low_south", name: "30°S–0°", color: "#776800", contains: ({lat}) => lat >= -30 && lat < 0},
+      {id: "high_south", name: "90°S–30°S", color: "#734e91", contains: ({lat}) => lat < -30},
+    ];
+    for (const band of latitudeBands) band.bounds = geographicBounds[band.id];
+    const referenceScopes = new Set(["global", "north", "south", "hemispheres", "latitude"]);
+    const noaaGrowthMode = () => regionMode === "growth" && metric?.network === "noaa";
     let historyPlot;
     let pollutantPlot;
     let plotKey;
@@ -258,16 +270,16 @@
 
     function renderLegend() {
       const diff = Boolean(baselineMonth);
-      const {breaks, colors} = scale(metric, diff);
+      const {breaks, colors} = scale(metric, diff, loadedGrowth);
       panel.toggleAttribute("data-change", diff);
       changeButton.textContent = diff ? "Clear change" : "Compare months";
       changeButton.title = diff ? "Clear the baseline and show monthly values" : "Use the displayed month as a comparison baseline";
       changeButton.setAttribute("aria-pressed", String(diff));
-      missingLabel.textContent = diff ? "Unpaired" : "Missing";
+      missingLabel.textContent = loadedGrowth ? "No fitted rate" : diff ? "Unpaired" : "Missing";
       legend.replaceChildren(...colors.map((fill, i) => {
         const swatch = document.createElement("span");
         swatch.style.setProperty("--bin", fill);
-        appendRange(swatch, breaks, i, diff ? formatChange : formatValue);
+        appendRange(swatch, breaks, i, diff || loadedGrowth ? formatChange : formatValue);
         return swatch;
       }));
     }
@@ -335,7 +347,7 @@
       const geometry = selectedGeometry(setting);
       const hemisphere = hemispheres.find(item => item.id === setting);
       const added = scope.comparisons();
-      const selected = setting === "hemispheres" ? hemispheres
+      const selected = setting === "hemispheres" ? hemispheres : setting === "latitude" ? latitudeBands
         : setting === "regions" && added.length ? added
         : useBoth ? fixed : [hemisphere || geometry || area && active || {id: "", bounds, color: "#0f6b54"}];
       const eligible = frame.metric.programStations || (frame.metric.stations && new Set(frame.metric.stations));
@@ -420,7 +432,8 @@
       const aggregated = useMean && aggregation !== "monthly";
       const annual = growth || aggregated;
       const added = scopeSelect.value === "regions";
-      const comparison = added ? "Added regions" : selections[0].id === "north" ? "North vs South" : "A/B";
+      const comparison = added ? "Added regions" : scopeSelect.value === "latitude" ? "4 latitude bands"
+        : selections[0].id === "north" ? "North vs South" : "A/B";
       const period = years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0];
       const baselineNote = frame.baselineMonth && !growth ? ` Values show change from ${labelMonth(frame.baselineMonth)}.` : "";
       const traces = selections.map((selection, index) => ({
@@ -499,23 +512,29 @@
     }
 
     function referenceScope(target) {
-      return regionMode === "growth" && target.reference_growth && referenceScopes.has(scopeSelect.value)
-        ? scopeSelect.value : undefined;
+      const setting = scopeSelect.value;
+      if (setting === "latitude" && !target.latitude_growth) return undefined;
+      return regionMode === "growth" && target.reference_growth && referenceScopes.has(setting) ? setting : undefined;
     }
 
     function referenceGrowth(product, setting) {
-      const {growth, published_global: published, release, unit, source, zonal_source: zonalSource} = product;
-      const selected = ["north", "south"].includes(setting) ? referenceRegions.filter(region => region.id === setting) : referenceRegions;
+      const {published_global: published, release, unit, source, zonal_source: zonalSource} = product;
+      const latitude = setting === "latitude";
+      const growth = latitude ? product.latitude_growth : product.growth;
+      const selected = latitude ? latitudeBands
+        : ["north", "south"].includes(setting) ? referenceRegions.filter(region => region.id === setting) : referenceRegions;
       const series = selected.filter(({id}) => growth[id]?.length).map(({id, name, color}) => ({
         id, name: id === "global" && published ? "Global (NOAA published)" : name, color, rows: growth[id],
       }));
       const official = series.some(({id}) => id === "global" && published);
       const fitted = series.some(({id}) => id !== "global" || !published);
-      const title = series.length > 1 ? "Annual growth rates · Global and hemispheric"
+      const title = latitude ? "Annual growth rates · 4 latitude bands"
+        : series.length > 1 ? "Annual growth rates · Global and hemispheric"
         : `Annual growth rate · ${series[0]?.name || "NOAA reference"}`;
       const note = [official && `Shading shows NOAA’s published global uncertainty${release ? ` (file dated ${release})` : ""}.`,
         fitted && (product.product === "hats" ? "Fitted from NOAA HATS global and hemispheric monthly means."
           : "Fitted from NOAA’s area-weighted marine boundary layer means."),
+        latitude && "Latitude boundaries follow Peng et al. (2022), Nature, Fig. 1.",
         "Annual growth measures the change in the seasonally adjusted trend from January 1 to January 1 of the next year.",
       ].filter(Boolean).join(" ");
       const csv = series.flatMap(({id, rows}) => {
@@ -606,10 +625,11 @@
     }
 
     function setComparisonStats(rollups, frame) {
-      const format = frame.baselineMonth ? formatChange : formatValue;
+      const format = frame.baselineMonth || frame.growth ? formatChange : formatValue;
       const month = monthIndex(frame.month);
       regionStats.replaceChildren(...rollups.map(({selection, series}) => {
-        const row = series[month];
+        const row = frame.growth ? summarizeGrowth(frame.year, selection.sites.map(([code]) => frame.values[code]).filter(Number.isFinite))
+          : series[month];
         const caption = document.createElement("span");
         caption.className = "region-area-stat";
         const label = document.createElement("strong");
@@ -619,9 +639,9 @@
         const total = selection.sites.length;
         const value = regionMode === "coverage"
           ? (Number.isFinite(row.coverage) ? ` · ${percentText.format(row.coverage / 100)}` : "")
-          : (Number.isFinite(row.value) ? ` · ${regionMode === "mean" ? "Mean" : "Median"} ${format(row.value)} ${frame.metric.unit}` : "");
+          : (Number.isFinite(row.value) ? ` · ${regionMode === "mean" || frame.growth ? "Mean" : "Median"} ${format(row.value)} ${frame.unit}` : "");
         const count = total
-          ? `${number.format(row.count)} / ${number.format(total)} ${frame.baselineMonth ? "paired" : "reporting"}${value}`
+          ? `${number.format(row.count)} / ${number.format(total)} ${frame.growth ? "fitted" : frame.baselineMonth ? "paired" : "reporting"}${value}`
           : "No mapped stations";
         caption.append(label, " ", count);
         return caption;
@@ -714,7 +734,7 @@
       const referenceOnly = Boolean(metric?.reference_only);
       for (const option of scopeSelect.options) {
         if (!["picked", "rectangle", "A", "B", "compare", "regions"].includes(option.value)) {
-          option.disabled = referenceOnly && !referenceScopes.has(option.value);
+          option.disabled = referenceOnly && (!referenceScopes.has(option.value) || (option.value === "latitude" && !metric.latitude_growth));
         }
       }
       const addedRegions = scopeSelect.querySelector('option[value="regions"]');
@@ -732,20 +752,24 @@
         option.disabled = referenceOnly || (id === "compare" ? fixed.length !== 2 : !fixed.some(area => area.id === id));
         if (option.disabled && scopeSelect.value === id) scopeSelect.value = "auto";
       }
-      if ((referenceOnly && !referenceScopes.has(scopeSelect.value)) ||
+      if ((referenceOnly && scopeSelect.selectedOptions[0]?.disabled) ||
           (regionMode === "growth" && metric?.network === "noaa" && scopeSelect.value === "auto" && !fixed.length)) {
         scopeSelect.value = "global";
       }
       const selectedScope = scopeSelect.value;
       const areaPair = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
-      const comparisonScope = ["hemispheres", "regions"].includes(selectedScope);
-      changeButton.hidden = referenceOnly || pollutantMode();
+      const comparisonScope = ["hemispheres", "regions", "latitude"].includes(selectedScope);
+      changeButton.hidden = referenceOnly || noaaGrowthMode() || pollutantMode();
       replayDataset.hidden = !metric || pollutantMode();
       const active = selectedScope === "auto" || selectedScope === "compare" ? scope.active()
         : ["A", "B"].includes(selectedScope) ? selectedScope : undefined;
       if (comparisonScope && ["distribution", "paired", "difference"].includes(regionMode)) regionMode = "history";
       if (!areaPair && regionMode === "difference") regionMode = "trend";
       if (currentFrame && !currentFrame.baselineMonth && regionMode === "paired") regionMode = "distribution";
+      if (!panel.hidden && metric && Boolean(noaaGrowthMode()) !== loadedGrowth) {
+        load(metric, year, Number(slider.value), true);
+        return;
+      }
       byId("region-summary").textContent = areaPair && (yearlyMode() || historyMode() || pollutantMode()) ? "Area comparison"
         : active ? `Area ${active}` : selectedScope === "auto" ? "In view" : scopeSelect.selectedOptions[0].textContent;
       analysis.hidden = !region.open || panel.hidden;
@@ -759,8 +783,10 @@
         button.setAttribute("aria-pressed", String(!analysis.hidden && mode === regionMode));
       }
       for (const button of scopeShortcuts.children) {
+        button.disabled = scopeSelect.querySelector(`option[value="${button.dataset.scope}"]`).disabled;
         button.setAttribute("aria-pressed", String(button.dataset.scope === selectedScope));
       }
+      showLatitudeLines(!analysis.hidden && selectedScope === "latitude");
       if (analysis.hidden || !historyMode()) historyPlot = undefined;
       if (analysis.hidden || !pollutantMode()) clearPollutantCharts();
       pollutantCharts.hidden = !pollutantMode();
@@ -769,7 +795,8 @@
       if (analysis.hidden) return;
       const frame = currentFrame;
       if (!frame) {
-        regionStats.textContent = "Waiting for monthly observations…";
+        const waiting = loadedGrowth ? "Loading annual growth rates…" : "Waiting for monthly observations…";
+        regionStats.textContent = waiting;
         regionBins.hidden = true;
         coverageUnit.hidden = true;
         differenceMeasure.hidden = true;
@@ -777,7 +804,7 @@
           historyPlot = undefined;
           regionChart.hidden = pollutantMode();
           showRegionalChart(null, null);
-          if (!pollutantMode()) regionChart.textContent = "Waiting for monthly observations…";
+          if (!pollutantMode()) regionChart.textContent = waiting;
         }
         if (pollutantMode() && !pollutantPlot) {
           pollutantCharts.textContent = "Loading both observation datasets…";
@@ -807,11 +834,11 @@
       const visible = sites.filter(([code]) => Number.isFinite(frame.values[code]));
       const amounts = visible.map(([code]) => frame.values[code]).sort((a, b) => a - b);
       const n = amounts.length;
-      const format = frame.baselineMonth ? formatChange : formatValue;
-      const countLabel = frame.baselineMonth ? "paired" : "reporting";
-      const useMean = regionMode === "mean";
+      const format = frame.baselineMonth || frame.growth ? formatChange : formatValue;
+      const countLabel = frame.growth ? "fitted" : frame.baselineMonth ? "paired" : "reporting";
+      const useMean = regionMode === "mean" || frame.growth;
       regionStats.textContent = `${number.format(n)} / ${number.format(sites.length)} ${countLabel}${n
-        ? ` · ${useMean ? "Mean" : "Median"} ${format(useMean ? mean(amounts) : quantile(amounts, .5))} ${frame.metric.unit}` : ""}`;
+        ? ` · ${useMean ? "Mean" : "Median"} ${format(useMean ? mean(amounts) : quantile(amounts, .5))} ${frame.unit}` : ""}`;
       const isHistogram = regionMode === "distribution";
       const isPaired = regionMode === "paired";
       regionBins.hidden = !isHistogram;
@@ -825,9 +852,8 @@
         : yearly ? "Download yearly area statistics as CSV" : "Download station values as CSV";
       regionCsv.setAttribute("aria-label", regionCsv.title);
       if (historyMode()) {
-        if (selections.length > 1) setComparisonStats(selections.map(selection => ({
-          selection, ...summarizeYear(frame, selection, useMean),
-        })), frame);
+        if (selections.length > 1) setComparisonStats(selections.map(selection => frame.growth
+          ? {selection} : {selection, ...summarizeYear(frame, selection, useMean)}), frame);
         renderHistory(frame, selections);
       } else if (isHistogram) {
         regionHistogram(frame, amounts);
@@ -941,6 +967,13 @@
       region.open = true;
       baselineMonth = undefined;
       open(id || current || (isNetworkVisible("noaa") ? "noaa-ch4" : undefined), month, true, linkedBaseline);
+    }
+
+    function showGlobalGrowth(id, month) {
+      scopeSelect.value = "global";
+      regionMode = "growth";
+      region.open = true;
+      open(id || "noaa-ch4", month, true);
     }
 
     function hideGlobalMean() {
@@ -1073,7 +1106,8 @@
       const multiple = selections.length > 1;
       const addedScope = scopeSelect.value === "regions";
       const id = selections[0].id;
-      const prefix = addedScope ? "added-regions" : multiple ? (id === "north" ? "hemispheres" : "areas-ab")
+      const prefix = scopeSelect.value === "latitude" ? "latitude" : addedScope ? "added-regions"
+        : multiple ? (id === "north" ? "hemispheres" : "areas-ab")
         : selections[0].key ? selections[0].key.replace(":", "-").toLowerCase()
         : ["A", "B"].includes(id) ? `area-${id.toLowerCase()}` : id ||
         (geographicBounds[scopeSelect.value] ? scopeSelect.value : "view");
@@ -1161,24 +1195,30 @@
     function paint() {
       renderRequest = undefined;
       if (!frames || panel.hidden) return;
-      const index = Number(slider.value);
+      const index = loadedGrowth ? 0 : Number(slider.value);
       const month = stamp(year, index);
-      const observed = frames[index];
+      const observed = loadedGrowth ? Object.fromEntries(Object.entries(stationRates).flatMap(([code, rates]) => {
+        const rate = rates.find(([date]) => date === year);
+        return rate ? [[code, rate[1]]] : [];
+      })) : frames[index];
       const values = baselineMonth ? Object.fromEntries(Object.entries(observed)
         .filter(([code]) => Number.isFinite(baseline?.[code]))
         .map(([code, value]) => [code, difference(value, baseline[code])])) : observed;
-      const label = labelMonth(month);
+      const label = loadedGrowth ? year : labelMonth(month);
+      const unit = loadedGrowth ? `${metric.unit}/year` : metric.unit;
       date.textContent = label;
-      colorTitle.textContent = `${metric.name} · ${label}`;
+      colorTitle.textContent = `${metric.name} · ${loadedGrowth ? "Annual growth · " : ""}${label}`;
       slider.setAttribute("aria-valuetext", baselineMonth ? `${label}, compared with ${labelMonth(baselineMonth)}` : label);
       status.textContent = metric.reference_only ? "NOAA reference available for global and hemispheric growth. No mapped stations in this series."
+        : loadedGrowth ? `${label} · ${number.format(Object.keys(observed).length)} stations with fitted growth · ${unit}`
         : baselineMonth
         ? `${number.format(Object.keys(values).length)} paired · vs ${labelMonth(baselineMonth)} · ${metric.unit}`
         : `${number.format(Object.keys(values).length)} reporting · ${metric.unit}`;
-      changeButton.disabled = !baselineMonth && !Object.keys(observed).length;
-      previousMonth.disabled = index === 0;
-      nextMonth.disabled = index === 11;
-      currentFrame = {metric, month, values, observed, baselineMonth, baseline, scale: scale(metric, Boolean(baselineMonth))};
+      changeButton.disabled = loadedGrowth || (!baselineMonth && !Object.keys(observed).length);
+      previousMonth.disabled = loadedGrowth || index === 0;
+      nextMonth.disabled = loadedGrowth || index === 11;
+      currentFrame = {metric, month, year, unit, values, observed, baselineMonth, baseline, growth: loadedGrowth, stationRates,
+        scale: scale(metric, Boolean(baselineMonth), loadedGrowth)};
       if (regionMode === "paired" && !baselineMonth) regionMode = "distribution";
       onFrame(currentFrame);
       updateRegion();
@@ -1217,10 +1257,20 @@
         setColorKey(false);
         region.open = true;
       }
-      for (const control of [yearList.closest(".replay-year-row"), slider.closest(".replay-controls"), legend, missingLabel]) {
-        control.hidden = referenceOnly;
+      loadedGrowth = Boolean(noaaGrowthMode());
+      if (loadedGrowth) {
+        baselineMonth = undefined;
+        setColorKey(false);
+        region.open = true;
       }
+      button.textContent = loadedGrowth ? "Growth map" : "Monthly map";
+      yearList.closest(".replay-year-row").hidden = referenceOnly;
+      slider.closest(".replay-controls").hidden = referenceOnly || loadedGrowth;
+      byId("replay-year-label").textContent = loadedGrowth ? "Growth year" : "Year";
+      legend.hidden = referenceOnly || (loadedGrowth && !metric.growth_breaks);
+      missingLabel.hidden = referenceOnly;
       frames = undefined;
+      stationRates = undefined;
       currentFrame = undefined;
       if (baselineMonth && !Object.hasOwn(metric.years, baselineMonth.slice(0, 4))) baselineMonth = undefined;
       baseline = undefined;
@@ -1240,7 +1290,8 @@
       replayDataset.textContent = metric.program
         ? `${metric.program} · ${number.format(metric.stations.length)} stations`
         : `${networkLabels.get(metric.network)} · ${datasetSummary(metric.network)}`;
-      const years = pollutantMode() ? commonYears : Object.keys(metric.years).sort((a, b) => Number(b) - Number(a));
+      const years = loadedGrowth && metric.growth_years?.length ? metric.growth_years
+        : pollutantMode() ? commonYears : Object.keys(metric.years).sort((a, b) => Number(b) - Number(a));
       year = years.includes(targetYear) ? targetYear : years[0];
       yearSelect.replaceChildren(...years.map(value => new Option(value, value, false, value === year)));
       if (yearList.children.length !== years.length ||
@@ -1253,27 +1304,30 @@
         }));
       }
       markChoice(yearList, "year", year);
-      status.textContent = referenceOnly ? "Loading NOAA reference…" : "Loading monthly observations…";
-      if (!referenceOnly) renderLegend();
+      status.textContent = loadedGrowth ? "Loading annual growth rates…" : "Loading monthly observations…";
+      if (!legend.hidden) renderLegend();
       updateRegion();
       try {
         const pinned = baselineMonth;
         const [data, ready, comparison] = await Promise.all([
-          fetchYear(year), onPrepare(metric, previous, keepStation), pinned && fetchYear(pinned.slice(0, 4)),
+          loadedGrowth ? metric.annual_growth ? fetchReplayData(metric.annual_growth) : {} : fetchYear(year),
+          onPrepare(metric, previous, keepStation), pinned && fetchYear(pinned.slice(0, 4)),
         ]);
         if (request !== revision) return;
         if (!ready) throw new Error("Station network unavailable");
-        frames = data;
+        frames = loadedGrowth ? [] : data;
+        stationRates = loadedGrowth ? data : undefined;
         baseline = pinned ? comparison[monthIndex(pinned)] : undefined;
         const defaultMonth = latest ? frames.findLastIndex(values => Object.keys(values).length)
           : frames.findIndex(values => Object.keys(values).length);
         slider.value = String(Number.isInteger(targetMonth) && targetMonth >= 0 && targetMonth < 12
           ? targetMonth : Math.max(0, defaultMonth));
-        slider.disabled = play.disabled = false;
+        slider.disabled = play.disabled = loadedGrowth;
         paint();
       } catch (error) {
         if (request !== revision) return;
-        status.textContent = "Monthly observations unavailable. Reopen the monthly map to retry.";
+        status.textContent = loadedGrowth ? "Annual growth rates unavailable. Select the variable again to retry."
+          : "Monthly observations unavailable. Reopen the monthly map to retry.";
       }
     }
 
@@ -1307,6 +1361,10 @@
       const next = [network.default_map_variable, ...(network.preferred || [])]
         .map(variable => variants.find(item => item.variable === variable)).find(Boolean) || variants[0];
       if (!next) return;
+      if (network.id === "noaa") {
+        showGlobalGrowth(next.id);
+        return;
+      }
       if (pollutantMode() && (compact || !pollutants.includes(next))) regionMode = "history";
       baselineMonth = undefined;
       setColorKey(compact);
@@ -1377,7 +1435,7 @@
       if (next && next !== year) load(metric, next, Number(slider.value));
     });
     changeButton.addEventListener("click", () => {
-      if (!currentFrame) return;
+      if (!currentFrame || currentFrame.growth) return;
       stop();
       const pin = !baselineMonth;
       baselineMonth = pin ? currentFrame.month : undefined;
@@ -1422,7 +1480,7 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
     return {open, close, showNetwork, filterVariables, pause: stop, updateRegion, compareAreas, compareRegions, comparePollutants,
-      analyzeRegion, showGlobalMean, hideGlobalMean, analyzeGeometry, restoreGeometry,
+      analyzeRegion, showGlobalMean, showGlobalGrowth, hideGlobalMean, analyzeGeometry, restoreGeometry,
       compact: () => !colorKey.hidden,
       labelMonth, color, format: formatValue, signed: formatChange,
       settings: () => ({region: region.open ? regionMode : "", speed: speed.value,

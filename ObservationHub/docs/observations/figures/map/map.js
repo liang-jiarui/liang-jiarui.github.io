@@ -48,6 +48,7 @@
   let histogramTraces = [];
   let chartMode = ["seasonal", "distribution"].includes(params.get("chart")) ? params.get("chart") : "";
   let activeFrame;
+  let renderedStationGrowth;
 
   function node(tag, label, className) {
     const element = document.createElement(tag);
@@ -545,12 +546,12 @@
       badge.style.setProperty("--network-color", fill);
       badge.style.setProperty("--cluster-ink", ink);
       const change = Boolean(activeFrame.baselineMonth);
-      const summary = change ? "Mean change" : "Mean";
-      const coverage = change ? "paired" : "reporting";
-      const quantity = change ? replay.signed(mean) : replay.format(mean);
+      const summary = activeFrame.growth ? "Mean station growth" : change ? "Mean change" : "Mean";
+      const coverage = activeFrame.growth ? "fitted stations" : change ? "paired" : "reporting";
+      const quantity = activeFrame.growth || change ? replay.signed(mean) : replay.format(mean);
       badge.title += reported
-        ? ` · ${summary} of ${reported} ${coverage}: ${quantity} ${metric.unit}`
-        : change ? " · No paired observations" : " · No observations this month";
+        ? ` · ${summary} of ${reported} ${coverage}: ${quantity} ${activeFrame.unit}`
+        : activeFrame.growth ? " · No fitted station growth" : change ? " · No paired observations" : " · No observations this month";
     } else {
       badge.style.setProperty("--network-color", metric ? faded : network.color);
       if (metric) badge.style.setProperty("--cluster-ink", "#435e56");
@@ -800,7 +801,11 @@
 
   function frameObservation(frame, code) {
     const value = frame.observed[code];
-    const observation = Number.isFinite(value) ? `${replay.format(value)} ${frame.metric.unit}` : "No observation";
+    if (frame.growth) {
+      const fitted = Number.isFinite(value) ? `${replay.signed(value)} ${frame.unit}` : "No fitted rate";
+      return `${frame.year} · Annual growth · ${fitted}`;
+    }
+    const observation = Number.isFinite(value) ? `${replay.format(value)} ${frame.unit}` : "No observation";
     const parts = [replay.labelMonth(frame.month), observation];
     if (frame.baselineMonth) {
       const change = frame.values[code];
@@ -810,8 +815,18 @@
     return parts.join(" · ");
   }
 
+  function stationGrowthFrame() {
+    return activeFrame?.growth && selectedStation?.network.id === activeFrame.metric.network ? activeFrame : undefined;
+  }
+
   function syncChartMonth() {
     const note = byId("current-month-value");
+    const growth = stationGrowthFrame();
+    if (growth) {
+      note.textContent = frameObservation(growth, selectedStation.code);
+      note.hidden = false;
+      return;
+    }
     const row = matchingRows[Number(recordSelect.value)];
     const frame = activeFrame;
     if (!frame || !selectedStation || selectedStation.network.id !== frame.metric.network ||
@@ -825,6 +840,9 @@
     window.setObservationChartMonth(chart, frame.month, frame.baselineMonth);
   }
 
+  const latitudeLines = L.layerGroup([-30, 0, 30].map(lat => L.polyline([[lat, -180], [lat, 180]], {
+    color: "#315958", weight: 1.5, opacity: 0.8, dashArray: "6 5", interactive: false,
+  })));
   const replay = window.createObservationReplay({
     metrics: monthly,
     networks,
@@ -843,6 +861,12 @@
       global: L.latLngBounds(world), north: L.latLngBounds([[0, -180], [90, 180]]),
       south: L.latLngBounds([[-90, -180], [0, 180]]), china: L.latLngBounds(china),
       antarctica: L.latLngBounds([[-90, -180], [-60, 180]]),
+      high_north: L.latLngBounds([[30, -180], [90, 180]]), low_north: L.latLngBounds([[0, -180], [30, 180]]),
+      low_south: L.latLngBounds([[-30, -180], [0, 180]]), high_south: L.latLngBounds([[-90, -180], [-30, 180]]),
+    },
+    showLatitudeLines(show) {
+      if (show && !map.hasLayer(latitudeLines)) latitudeLines.addTo(map);
+      if (!show && map.hasLayer(latitudeLines)) latitudeLines.removeFrom(map);
     },
     viewBounds: () => map.getBounds(),
     onSettings: saveSelection,
@@ -894,6 +918,8 @@
           for (const [code, marker] of network.markers) paintStation(network, code, marker);
         }
       }
+      if ((frame || !replay.current()) && selectedStation && !stationPanel.hidden &&
+          renderedStationGrowth !== stationGrowthFrame()?.metric.id) renderChart();
       syncChartMonth();
       saveSelection();
       mapTools.refresh();
@@ -1327,6 +1353,8 @@
     if (activeFrame) {
       url.searchParams.set("metric", activeFrame.metric.id);
       url.searchParams.set("month", activeFrame.month);
+      if (activeFrame.growth) url.searchParams.set("year", activeFrame.year);
+      else url.searchParams.delete("year");
       if (activeFrame.baselineMonth) url.searchParams.set("baseline", activeFrame.baselineMonth);
       else url.searchParams.delete("baseline");
       if (replay.compact()) url.searchParams.set("colors", "compact");
@@ -1349,6 +1377,7 @@
     } else {
       url.searchParams.delete("metric");
       url.searchParams.delete("month");
+      url.searchParams.delete("year");
       url.searchParams.delete("baseline");
       url.searchParams.delete("colors");
       url.searchParams.delete("region");
@@ -1444,6 +1473,16 @@
   }
 
   function exportTraces() {
+    const growth = stationGrowthFrame();
+    if (growth) {
+      const {code} = selectedStation;
+      const rates = growth.stationRates[code] || [];
+      downloadCsv(`obshub-${stationKey(selectedStation)}-${growth.metric.variable}-growth.csv`,
+        ["station_id", "variable", "year", "growth_rate", "unit", "observed_months", "growth_method"],
+        rates.map(([year, value, months]) => [code, growth.metric.variable, year, value, growth.unit, months,
+          "station_deseasonalized_january_to_january"]));
+      return;
+    }
     const filename = `obshub-${stationKey(selectedStation)}-${selectedVariable}`;
     const stationHeaders = ["station_id", "station_name", "network", "variable"];
     const sourceHeaders = ["source_url", "credit", "citations"];
@@ -1576,7 +1615,30 @@
     exportCsv.hidden = true;
     exportCsv.disabled = false;
     const row = matchingRows[Number(recordSelect.value)];
+    const growth = stationGrowthFrame();
+    renderedStationGrowth = growth?.metric.id;
+    if (growth) {
+      const {code, network} = selectedStation;
+      const rates = growth.stationRates[code] || [];
+      for (const control of [byId("variable-picker"), byId("record-details"), seasonalToggle,
+        distributionToggle, compareToggle, compareInfo, source]) control.hidden = true;
+      byId("record-credit").textContent = "";
+      byId("station-archive").href = `${network.archive}?${new URLSearchParams({station: code, variable: growth.metric.variable})}`;
+      exportCsv.hidden = !rates.length;
+      exportCsv.title = "Download annual station growth rates as CSV";
+      status.textContent = rates.length ? growth.metric.method
+        : `${growth.metric.label} has no fitted annual growth rates at this station.`;
+      if (rates.length) window.renderObservationCharts(chart, {
+        unit: growth.unit, period_label: "Year", zero_line: true, observation_label: "Observed month",
+        series_title: `Annual growth rate · ${code} · ${growth.metric.label}`,
+        series_note: "Change in the NOAA seasonally adjusted station trend from January 1 to January 1 of the next year.",
+        series: rates.map(([date, value, count]) => ({date, value, count})),
+      });
+      syncChartMonth();
+      return;
+    }
     if (!row) return;
+    byId("variable-picker").hidden = byId("record-details").hidden = false;
     seasonalToggle.hidden = !canSeasonal(row);
     if (seasonalToggle.hidden && chartMode === "seasonal") {
       chartMode = "";
@@ -1754,7 +1816,8 @@
       });
       const keys = [...localCommon, ...sorted];
       if (!keys.length) {
-        status.textContent = "No variables are available for this station.";
+        if (stationGrowthFrame()) renderChart();
+        else status.textContent = "No variables are available for this station.";
         return;
       }
       const withValues = new Set(rows.filter(row => row.points.length).map(row => row.variable));
@@ -1776,6 +1839,10 @@
       variableOptions.scrollTop += Math.max(0, chip.bottom - options.bottom);
     } catch (error) {
       if (stationRequest !== request) return;
+      if (stationGrowthFrame()) {
+        renderChart();
+        return;
+      }
       status.textContent = location.protocol === "file:"
         ? "Open this page through the Gallery web server to load map layers and station records."
         : "Station records could not be loaded. Select the station again or open its archive.";
@@ -1891,10 +1958,15 @@
       const id = initialMetric.id;
       const compact = params.get("colors") === "compact";
       const {region, regionScope} = replay.settings();
-      if (!selectedStation && !compact && (!region || region === "mean" && regionScope === "global")) {
-        replay.showGlobalMean(id, params.get("month"), params.get("baseline"));
+      const annualYear = params.get("year");
+      const useAnnualYear = region === "growth" || (!region && initialMetric.network === "noaa");
+      const month = /^\d{4}$/.test(annualYear || "") && useAnnualYear ? `${annualYear}-01` : params.get("month");
+      if (!selectedStation && !compact && !region && initialMetric.network === "noaa") {
+        replay.showGlobalGrowth(id, month);
+      } else if (!selectedStation && !compact && (!region || region === "mean" && regionScope === "global")) {
+        replay.showGlobalMean(id, month, params.get("baseline"));
       } else {
-        replay.open(id, params.get("month"), Boolean(selectedStation || linkedView), params.get("baseline"), compact);
+        replay.open(id, month, Boolean(selectedStation || linkedView), params.get("baseline"), compact);
       }
     } else if (studyArea.comparisons().length) {
       replay.compareRegions();
@@ -1905,7 +1977,8 @@
     } else if (studyArea.rectangle()) {
       analyzeBoundary("rectangle", studyArea.rectangle());
     } else if (!selectedStation) {
-      replay.showGlobalMean();
+      if (scoped?.id === "noaa") replay.showGlobalGrowth();
+      else replay.showGlobalMean();
     }
     if (climateIndicators.has(params.get("indicator"))) {
       climateSelect.value = params.get("indicator");

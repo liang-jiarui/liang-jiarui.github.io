@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>Tang 2023 · GC-Adjoint-HEMCO 论文复现报告</h1>
-<p>截至 2026-12-07，<strong>严格论文复现尚未通过</strong>。本报告验收正文 Fig. 1–9 与补充 Fig. S1–S11，共 <strong>20 幅图、73 个面板</strong>。<strong>Fig. 1 源码流程通过，72 个数值面板暂未通过</strong>。其中 47 个已有本地诊断且缺同口径原始证据，21 个缺对应本地输出，4 个梯度面板的本地印刷统计与原图有差异。四组替代数据的全年积分、两组近似 OSSE 和 MOPITT V9J 对照均已核验。<a href="tables/strict-figure-panels.csv">73 个面板的严格验收 CSV</a> · <a href="tables/strict-figure-audit.json">完整判定和校验值</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
+<p>截至 2026-12-07，<strong>严格论文复现尚未通过</strong>。原文 <strong>20 幅图含 71 个带字母标签的子图</strong>，其中正文 33 个，补充材料 38 个。Fig. 1 和 Fig. 3 没有字母子图编号，按整图各验收一次。Fig. 1 源码流程通过，Fig. 3 的逐月原值及全部 71 个子图的严格数值验收仍待完成。子图中 46 个有本地结果但缺同口径原始参考或配置，21 个缺对应输出，4 个的本地梯度统计与原图不符。四组替代数据的全年积分、两组近似 OSSE 和 MOPITT V9J 对照均已核验。<a href="tables/strict-figure-panels.csv">71 个子图 CSV</a> · <a href="tables/strict-whole-figures.csv">两幅整图 CSV</a> · <a href="tables/strict-figure-audit.json">逐图计数及证据</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
 <h2>原文证据与当前判定</h2>
 <p>论文算例采用全球 4°×5°、47 层 tagged CO。严格验收逐个面板核对原始版本、运行卡、初值和输入身份、网格、时间窗口、变量和单位、观测或模式样本、原始对照值及本地输出。原文图面可读取的刻度、色带和印刷统计用于定位差异。严格数值判定需要同口径原始参考，例如作者的格点场、逐月数列或逐格配对。Fig. 1 是无子图编号的流程图，按作者发布源码验收。Fig. 3 是唯一面板，三组各 12 个月的柱值均列入验收。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文方法和验证</a></p>
 <table>
@@ -295,6 +295,7 @@
 </table>
 <p>&lt;!-- annual-approximation-end --&gt;</p>
 <h2>Fig. 2、Fig. 4 和 S1–S10 替代诊断速查</h2>
+<p>本节仅统计所列图中的 41 个子图。全部 71 个子图的标签、数据覆盖和占位见下文逐图对照。</p>
 <table>
 <thead>
 <tr>
@@ -691,10 +692,11 @@
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-08.png"><img src="figures/paper/figure-08.png" alt="论文 Fig. 8" loading="lazy" /></a></td>
-<td>(a) 未校正和 (b) 校正后的月初场均缺，V7J 及滤波驱动待恢复。</td>
+<td><a href="figures/reproduced/figure-08-strict-audit.png"><img src="figures/reproduced/figure-08-strict-audit.png" alt="Fig. 8(a–b) 均缺同口径月初输出" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
+<p>Fig. 8(a) 的未校正月初场和 Fig. 8(b) 的逐小时滤波月初场均缺对应输出。</p>
 <h3>Fig. 9 · MOPITT 4D-Var 排放与柱 CO 偏差</h3>
 <table>
 <thead>
@@ -1424,16 +1426,149 @@
 </table>
 <p>31 天的本地伴随峰值，Fig. 6f 为 <strong>2.057×10⁸</strong>、S10f 为 <strong>1.770×10⁸</strong>、S11f 为 <strong>7.927×10⁷ kg/格</strong>，分别是原图坐标上限的 <strong>4.1、22.1、19.8 倍</strong>。超出坐标范围分别有 <strong>12、95、118 对</strong>，逐面板 CSV 保存全样本统计、极值和诊断校验值。目前没有作者逐格数组，无法判断差异由哪些排放配置、初值或归一化造成。<a href="tables/fig6-panel-comparison.csv">幅度和超轴计数</a> · <a href="tables/fig6-local-grid-pairs.csv">本地全部 59,616 对数值</a></p>
 <p>平流开启时，本地散点的正向差分是对全域统一排放扰动取得的接收格终点响应，伴随是全域终点目标对各排放源格的梯度。另作同一全球终点目标的方向导数对照。第 1、5、15 层在 ±10% 下的相对差异为 <strong>+0.2087%、+0.6604%、−3.6540%</strong>，在 ±5% 下为 <strong>+0.2113%、+0.6766%、−3.8405%</strong>。这项检验有一个全域扰动方向。论文将平流的偏差归因于正向离散平流与反向连续伴随的算法差异，本站暂无法从原始逐格数据核对其量级。<a href="tables/fig6c_directional_validation.json">方向导数及终点</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/#section3">论文平流讨论</a></p>
-<h2>正文和补充材料的 73 个面板严格验收</h2>
-<p>每个原文标签都独立判定。未标字母的 Fig. 1 和 Fig. 3 各计一项。出图数据、试验控制量和输入校验值均可追溯后，才可按原文精度签核数值面板。下表同时给出现有证据和缺项。<a href="tables/strict-figure-panels.csv">逐面板 CSV</a> · <a href="tables/strict-figure-audit.json">完整数值、原图出处与 SHA-256</a></p>
+<h2>子图数量与逐图对照</h2>
+<p><strong>正文 33 个＋补充材料 38 个＝71 个字母子图。</strong> Fig. 1 和 Fig. 3 是另外两项整图验收。从原图逐一核对字母，右栏在原位置保留相同标签。灰色占位表示缺同口径输出。<a href="tables/strict-figure-panels.csv">子图 CSV</a> · <a href="tables/strict-whole-figures.csv">整图 CSV</a> · <a href="tables/strict-figure-audit.json">标签清单与证据校验值</a></p>
 <table>
 <thead>
 <tr>
 <th>原图</th>
-<th>面板</th>
+<th>字母标签（个数）</th>
+<th>有 EMH 对照</th>
+<th>缺输出占位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-01.png">Fig. 1</a></td>
+<td>整图（0）</td>
+<td>见整图验收</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-02.png">Fig. 2</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)</td>
+<td>(a)、(c)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-03.png">Fig. 3</a></td>
+<td>整图（0）</td>
+<td>见整图验收</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-04.png">Fig. 4</a></td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)（6）</td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-05.png">Fig. 5</a></td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)（6）</td>
+<td>(b)、(e)</td>
+<td>(a)、(c)、(d)、(f)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-06.png">Fig. 6</a></td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)（6）</td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-07.png">Fig. 7</a></td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)（6）</td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-08.png">Fig. 8</a></td>
+<td>(a)、(b)（2）</td>
+<td>—</td>
+<td>(a)、(b)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-09.png">Fig. 9</a></td>
+<td>(a)、(b)、(c)、(d)（4）</td>
+<td>(a)、(b)、(c)、(d)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s01.jpg">Fig. S1</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)、(c)</td>
+<td>(a)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s02.jpg">Fig. S2</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)</td>
+<td>(a)、(c)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s03.jpg">Fig. S3</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)、(c)</td>
+<td>(a)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s04.jpg">Fig. S4</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)、(c)</td>
+<td>(a)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s05.jpg">Fig. S5</a></td>
+<td>(a)、(b)（2）</td>
+<td>(b)</td>
+<td>(a)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s06.jpg">Fig. S6</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)、(c)</td>
+<td>(a)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s07.jpg">Fig. S7</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)</td>
+<td>(a)、(c)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s08.jpg">Fig. S8</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)</td>
+<td>(a)、(c)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s09.jpg">Fig. S9</a></td>
+<td>(a)、(b)、(c)（3）</td>
+<td>(b)</td>
+<td>(a)、(c)</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s10.jpg">Fig. S10</a></td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)（6）</td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="figures/paper/figure-s11.jpg">Fig. S11</a></td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)（6）</td>
+<td>(a)、(b)、(c)、(d)、(e)、(f)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>两幅无字母标签的整图</h3>
+<table>
+<thead>
+<tr>
+<th>原图</th>
+<th>验收目标</th>
 <th>严格判定</th>
 <th>现有证据</th>
-<th>待补原始资料或输出</th>
+<th>待补</th>
 </tr>
 </thead>
 <tbody>
@@ -1444,6 +1579,27 @@
 <td>发布 ZIP 的 MD5 匹配。12 项源码位置全部可定位。NEI2011 同时在重网格前乘以 1°掩膜，并在取排放前检查模式网格掩膜。</td>
 <td>—</td>
 </tr>
+<tr>
+<td><a href="figures/paper/figure-03.png">Fig. 3</a></td>
+<td>三版本的全球燃烧 CO，12 个月、每月 3 个值</td>
+<td>待原始参考或配置</td>
+<td>36 个柱高已从发表图版读取。EMH 的 12 个月 CEDS＋GFED4 仅供对照，含格点均值和面积加权均值。</td>
+<td>三版本原逐月序列、空间平均权重和区域替换后的本地同配置重跑</td>
+</tr>
+</tbody>
+</table>
+<h3>71 个子图的严格验收</h3>
+<table>
+<thead>
+<tr>
+<th>原图</th>
+<th>子图</th>
+<th>严格判定</th>
+<th>现有证据</th>
+<th>待补原始资料或输出</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><a href="figures/paper/figure-02.png">Fig. 2</a></td>
 <td>(a) GC-v12 · 燃烧 CO 年均</td>
@@ -1464,13 +1620,6 @@
 <td>待同口径输出</td>
 <td>已录入论文彩图色带</td>
 <td>GC-Adjoint-STD 原燃烧合成输入、原区域掩膜和逐格年均数据</td>
-</tr>
-<tr>
-<td><a href="figures/paper/figure-03.png">Fig. 3</a></td>
-<td>三版本的全球燃烧 CO，12 个月、每月 3 个值</td>
-<td>待原始参考或配置</td>
-<td>36 个柱高已从发表图版读取。EMH 的 12 个月 CEDS＋GFED4 仅供对照，含格点均值和面积加权均值。</td>
-<td>三版本原逐月序列、空间平均权重和区域替换后的本地同配置重跑</td>
 </tr>
 <tr>
 <td><a href="figures/paper/figure-04.png">Fig. 4</a></td>

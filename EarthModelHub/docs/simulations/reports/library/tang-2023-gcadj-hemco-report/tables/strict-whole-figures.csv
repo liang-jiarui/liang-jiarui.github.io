@@ -1,0 +1,3 @@
+figure,panel,target,strict_test,status,evidence,missing,artifacts,reference_url,paper_image
+1,,排放读取和应用流程图,核对作者源码中初始化、读取缩放、重网格、掩膜、正反向接口和释放的调用链,pass_source,发布 ZIP 的 MD5 匹配。12 项源码位置全部可定位。NEI2011 同时在重网格前乘以 1°掩膜，并在取排放前检查模式网格掩膜。,,tables/strict-fig01-source.csv | figures/reproduced/figure-01-strict-audit.png,https://gmd.copernicus.org/articles/16/6377/2023/,figures/paper/figure-01.png
+3,,三版本的全球燃烧 CO，12 个月、每月 3 个值,逐月核对原作者三版数值、时空汇总及归一化，核对各版峰值月份及积分,blocked_reference,36 个柱高已从发表图版读取。EMH 的 12 个月 CEDS＋GFED4 仅供对照，含格点均值和面积加权均值。,三版本原逐月序列、空间平均权重和区域替换后的本地同配置重跑,tables/strict-fig03-monthly.csv | figures/reproduced/figure-03-strict-audit.png,https://gmd.copernicus.org/articles/16/6377/2023/,figures/paper/figure-03.png

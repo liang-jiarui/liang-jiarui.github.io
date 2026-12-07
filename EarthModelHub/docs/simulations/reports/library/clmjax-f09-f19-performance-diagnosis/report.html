@@ -21,7 +21,7 @@
 <h2>实测结论</h2>
 <ul>
 <li><strong>分辨率。</strong> 原生 CESM2.1.5 在同为 32 个 MPI 进程的 GSWP3/BGC-Crop 首日试验中，从 f09 到 f19，陆面从 <strong>22.19 降到 6.34 秒/模拟日</strong>，快 <strong>3.50 倍</strong>。A100 上现有 GSWP3 记录的稳态陆面步耗时从 <strong>418 降到 324 毫秒/步</strong>，快 <strong>1.29 倍</strong>。两组 GPU 记录的窗口、灌溉和执行配置有差异。</li>
-<li><strong>CPU 与 GPU。</strong> 论文在同一 f09 配置得到 A800 相对 64 核 Fortran CPU 的 <strong>2.57–4.04 倍</strong>提速。EMH 的 A100 f09 逐步吞吐为 <strong>11.79 SYPD</strong>，接近论文 A800 的 <strong>12.82 SYPD</strong>。EMH 的 <strong>51.13 SYPD</strong> 来自 f19、64 个陆面 MPI 进程、CESM2.3 FireEarth AD 生产配置。EMH 仍缺同配置、同窗口的 64 核 CPU 和 A100 对照。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a></li>
+<li><strong>CPU 与 GPU。</strong> 论文在同一 f09 配置得到 A800 相对 64 核 Fortran CPU 的 <strong>2.57–4.04 倍</strong>提速。EMH 的 A100 f09 逐步吞吐为 <strong>11.79 SYPD</strong>，论文 A800 为 <strong>12.82 SYPD</strong>，EMH 每模拟小时约多耗时 <strong>8.8%</strong>。EMH 的 <strong>51.13 SYPD</strong> 来自 f19、64 个陆面 MPI 进程、CESM2.3 FireEarth AD 生产配置。EMH 仍缺同配置、同窗口的 64 核 CPU 和 A100 对照。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a></li>
 <li><strong>配置和计时。</strong> f19 CRU-JRA 2.5 与 3Q 年测的稳态吞吐为 <strong>15.78 / 15.43 SYPD</strong>，全轨迹为 <strong>11.60 / 11.41 SYPD</strong>。稳态 <strong>284 / 305 毫秒/步</strong>花在陆面计算及步内执行，历史和重启合计约 <strong>9 毫秒/步</strong>。初始编译对一月短测的影响显著，50 SYPD 的稳态预算则只有 <strong>98.6 毫秒/步</strong>。 <a href="tables/comparison-matrix.csv">实测数据</a> · <a href="tables/gpu-timing-breakdown.csv">GPU 分项计时</a></li>
 </ul>
 <p><img src="figures/performance-comparison.png" alt="左图为论文 f09 的 CPU 核数扩展和 A800 吞吐，右图为 EMH 六个 A100 实验的稳态耗时分项以及 50 SYPD 时间预算" loading="lazy" /></p>
@@ -211,6 +211,7 @@
 </table>
 <p>f19 两条年测的历史和重启 I/O 分别约占普通稳态墙钟的 <strong>2.8% / 2.8%</strong>。即使将已测出的强迫、历史传输和写出时间全部降到零，仅保留当前陆面步进，按观测值推算也只有约 <strong>17.37 / 16.16 SYPD</strong>。达到 50 SYPD 需要把目前的总步耗时降低约 <strong>68–69%</strong>。 <a href="tables/gpu-timing-breakdown.csv">各分项及计时口径</a></p>
 <p>f19 三个月测的首日步进耗时 <strong>1,894–1,955 秒</strong>，约占总轨迹 <strong>72–77%</strong>；两条年测的首日步进均约 <strong>1,846 秒</strong>，占全轨迹约 <strong>24–25%</strong>。其中首个模型步花了约 <strong>1,560–1,651 秒</strong>，包含首轮编译和第一次执行。原日志未把纯 JIT 单独计时。“其他轨迹墙钟”以总墙钟减去逐步时间及强迫准备计算。 <a href="tables/gpu-timing-breakdown.csv">全轨迹拆分</a></p>
+<p>论文 f09 的 A800 平均利用率为 96.8%。EMH f19 年测在 gpu01 上的一段约 21 秒同期采样中，2.5 和 3Q 平均约为 60% 和 55%。这一窗口支持继续检查 GPU 等待与宿主端调度，全年利用率及各类等待仍需用时间线测量。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a> · <a href="tables/timing-evidence.json">EMH 采样记录</a></p>
 <h3>GPU 陆面物理过程</h3>
 <p>单位为 <strong>毫秒/步</strong>，取两条 f19 年测各自第 201 步。为了测量阶段，采样路径同步了各阶段并拆开常规流程中的部分融合。第 200 步含诊断路径的额外编译，两条轨迹该步分别耗时 73.84 和 73.16 秒。冠层通量在两个样本间相差约 173 毫秒，接近两次整步的差值，但每个配置只有一个样本，无法据此解释全年差异。 <a href="tables/gpu-process-profile.csv">全部同步阶段</a></p>
 <table>

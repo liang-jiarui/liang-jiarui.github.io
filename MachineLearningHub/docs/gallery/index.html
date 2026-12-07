@@ -31,6 +31,10 @@
   --nav-selected-border: #e2d8ef;
 }
 
+body:has(> .research-nav[data-page="map"]) {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
 .research-nav__inner {
   display: flex;
   align-items: center;
@@ -101,7 +105,7 @@
 </style>
 </head>
 <body>
-<nav data-research-nav class="research-nav" data-page="mlhub" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../EarthModelHub/docs/simulations/index.html">EMH</a><a href="../../../ObservationHub/docs/observations/index.html">ObsHub</a><a href="index.html" aria-current="page">MLHub</a><a href="../../../research-starter/paper-replicates/index.html">Paper Replicates</a><a href="../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+<nav data-research-nav class="research-nav" data-page="mlhub" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../EarthModelHub/docs/simulations/index.html">Model</a><a href="../../../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../../../ObservationHub/docs/observations/figures/map/index.html">Map</a><a href="index.html" aria-current="page">MLHub</a><a href="../../../research-starter/papers/index.html">Paper</a><a href="../../../research-starter/paper-replicates/index.html">Paper replicates</a><a href="../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
   <a class="skip-link" href="#view-title">Skip to catalog</a>
   <header class="masthead">
     <div class="masthead-inner">

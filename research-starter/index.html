@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Search simulations, observational data, and machine learning across the ResearchStarter galleries.">
   <title>Research Gallery · ResearchStarter</title>
-  <style data-research-nav>
+  <link rel="stylesheet" href="gallery.css?v=02f5fb75389b">
+  <script src="gallery.js?v=316504b88e2e" defer></script>
+<style data-research-nav>
 .research-nav {
   --nav-accent: #344354;
   --nav-selected: #e9eef4;
@@ -27,6 +29,10 @@
   --nav-accent: #583b84;
   --nav-selected: #f1ebf9;
   --nav-selected-border: #e2d8ef;
+}
+
+body:has(> .research-nav[data-page="map"]) {
+  grid-template-rows: auto auto minmax(0, 1fr);
 }
 
 .research-nav__inner {
@@ -97,12 +103,10 @@
   }
 }
 </style>
-  <link rel="stylesheet" href="gallery.css?v=02f5fb75389b">
-  <script src="gallery.js?v=316504b88e2e" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#gallery-search">Skip to gallery search</a>
-  <nav data-research-nav class="research-nav" data-page="home" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="index.html" aria-current="page">ResearchStarter</a><div class="research-nav__hubs"><a href="../EarthModelHub/docs/simulations/index.html">EMH</a><a href="../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="paper-replicates/index.html">Paper Replicates</a><a href="../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+  <nav data-research-nav class="research-nav" data-page="home" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="index.html" aria-current="page">ResearchStarter</a><div class="research-nav__hubs"><a href="../EarthModelHub/docs/simulations/index.html">Model</a><a href="../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../ObservationHub/docs/observations/figures/map/index.html">Map</a><a href="../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="papers/index.html">Paper</a><a href="paper-replicates/index.html">Paper replicates</a><a href="../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
   <header class="masthead">
     <div class="page-width">
       <div class="hero">

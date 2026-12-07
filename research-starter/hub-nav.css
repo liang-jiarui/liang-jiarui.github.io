@@ -21,6 +21,10 @@
   --nav-selected-border: #e2d8ef;
 }
 
+body:has(> .research-nav[data-page="map"]) {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
 .research-nav__inner {
   display: flex;
   align-items: center;

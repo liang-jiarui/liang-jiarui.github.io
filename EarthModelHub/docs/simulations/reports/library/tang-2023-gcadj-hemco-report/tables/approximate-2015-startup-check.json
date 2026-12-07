@@ -1,0 +1,116 @@
+{
+  "first_day": {
+    "merra2": {
+      "case": "forward_approx_merra2_2015",
+      "run_id": "5690006c1ad044c68a089e7d21c2637c",
+      "slurm_job": 358499,
+      "scale": 1.0,
+      "day": "2015-01-01",
+      "hours": 24,
+      "source_rates_kg_s": [
+        22601.735313752477,
+        9012.810785148587
+      ],
+      "global_surface_ppbv": 89.2934753505904,
+      "global_xco_ppbv": 68.0303223393323,
+      "first_daily_record_sha256": "6f06f99ed63c57554d71f83f57e92f636380a651c3f23cc4b78d314b596bada8",
+      "byteorder": ">"
+    },
+    "geosfp": {
+      "case": "forward_approx_geosfp_2015",
+      "run_id": "40777438a8fe48a399062822a83cb52f",
+      "slurm_job": 358504,
+      "scale": 1.0,
+      "day": "2015-01-01",
+      "hours": 24,
+      "source_rates_kg_s": [
+        22601.735313752477,
+        9012.810785148587
+      ],
+      "global_surface_ppbv": 89.58557598554628,
+      "global_xco_ppbv": 68.02937815198476,
+      "first_daily_record_sha256": "661b4f9bf859336b415ec3787b092b8cf09979d111e0b2cb814f65517ec3fba2",
+      "byteorder": ">"
+    },
+    "half": {
+      "case": "forward_approx_merra2_halfceds_2015",
+      "run_id": "f544e1552a8b4ab2b0f79445a25c2e8a",
+      "slurm_job": 358501,
+      "scale": 0.5,
+      "day": "2015-01-01",
+      "hours": 24,
+      "source_rates_kg_s": [
+        11300.867656876238,
+        9012.810785148587
+      ],
+      "global_surface_ppbv": 87.90592153808456,
+      "global_xco_ppbv": 67.93432174995692,
+      "first_daily_record_sha256": "183c2f5b75d14c7742fd2d7699b482bfee563a28c6944e0aa910a779bab09e9f",
+      "byteorder": ">"
+    },
+    "three_quarters": {
+      "case": "forward_approx_merra2_075ceds_2015",
+      "run_id": "a069391a87f2453da8426cd7151db164",
+      "slurm_job": 358505,
+      "scale": 0.75,
+      "day": "2015-01-01",
+      "hours": 24,
+      "source_rates_kg_s": [
+        16951.301485314358,
+        9012.810785148587
+      ],
+      "global_surface_ppbv": 88.59985797437984,
+      "global_xco_ppbv": 67.98232198230843,
+      "first_daily_record_sha256": "59055f41ba741f978e55865d30e85435326337ba2620732510aebfc6a5d4f8b1",
+      "byteorder": ">"
+    }
+  },
+  "mopitt_jan15": {
+    "date": "2015-01-15",
+    "file": "MOP02J-20150115-L2V19.9.3.he5",
+    "unit": "1e18 molecules cm-2",
+    "cells": 1483,
+    "pixels": 38641,
+    "scores": {
+      "full": {
+        "bias": -0.17495949637366756,
+        "rmse": 0.337721821397788
+      },
+      "half": {
+        "bias": -0.2226038444188303,
+        "rmse": 0.38822463269237073
+      }
+    },
+    "profiles": {
+      "full": {
+        "profiles-20150115.bin": "b9ff9f358277ff5740006cf587a0b01c33706d12247d10779d7c6875deb50355"
+      },
+      "half": {
+        "profiles-20150115.bin": "a6e2939cd36b05fe52ac70bf8905285002899fd967a8223811c54dcc7db83934"
+      }
+    }
+  },
+  "first_week_xco_osse": {
+    "training_days": [
+      "2015-01-01",
+      "2015-01-03",
+      "2015-01-05",
+      "2015-01-07"
+    ],
+    "holdout_days": [
+      "2015-01-02",
+      "2015-01-04",
+      "2015-01-06"
+    ],
+    "scale": 0.9999446474481326,
+    "unbounded_scale": 0.9999446474481326,
+    "prior": {
+      "bias": -0.671906136617388,
+      "rmse": 2.866561558841063
+    },
+    "fit": {
+      "bias": -8.178868990714093e-05,
+      "rmse": 0.010256118692250358
+    }
+  }
+}

@@ -140,6 +140,79 @@
 </tbody>
 </table>
 <p>Slurm 记录核对了退出码，梯度核对了正负扰动倍率、终点时间及 BPCH SHA-256。注册案例名、逐月结果、日志和输入校验值见各运行记录。<a href="tables/benchmark_replays_20261202.json">CEDS 与梯度复跑</a> · <a href="tables/gfed4_2015_validation.json">GFED4</a> · <a href="tables/regional_co_2015_validation.json">区域清单</a> · <a href="tables/fig6c_directional_validation.json">平流方向导数</a></p>
+<h2>2015 年替代输入实验</h2>
+<p>全球 2°×2.5°、47 层的 tagged CO 实验自 2015-01-01 连续运行至 2016-01-01。MERRA-2 和 GEOS-FP 使用相同的标准 CO 初值、排放及化学输入。以下结果按替代输入实验验收。</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>实际输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人为燃烧 CO</td>
+<td>CEDS v2018-08 的 2014 年逐月八部门，含航运。全球使用 CEDS，未做区域清单替换或逐小时缩放。</td>
+</tr>
+<tr>
+<td>火烧 CO</td>
+<td>2015 GFED4 v2020-02 六类干物质通量，按类别换算 CO 后乘 1.05。</td>
+</tr>
+<tr>
+<td>化学源汇</td>
+<td>GCC14 归档 2013 年 CH₄ 和 NMVOC 氧化逐月 CO 生成场，2013 年月 OH 和 2°×2.5° GMI 平流层气候态。</td>
+</tr>
+<tr>
+<td>OSSE</td>
+<td>用两次 MERRA-2 正向运行（CEDS 0.5 倍及 0.75 倍）估计全球单一排放响应，以 1.0 倍独立运行为伪观测真值，留出部分日期检验。</td>
+</tr>
+<tr>
+<td>卫星抽样</td>
+<td>2015 年每月 15 日，用 MOPITT V9J 的逐像元先验、检索层及平均核对共址模式廓线采样，拟合一个全球 CEDS 缩放系数。</td>
+</tr>
+</tbody>
+</table>
+<p>12 个月的 CEDS 和 GFED4 重网格均通过独立的质量守恒检查。全年人为源 <strong>613.49 Tg CO</strong>，火烧源 <strong>436.59 Tg CO</strong>，共 <strong>1,050.07 Tg CO</strong>。9 月合计最高（155.59 Tg CO，其中火烧 108.95 Tg CO），2 月最低（63.32 Tg CO）。图 2a 的矩形边界按经纬网估读，以网格与矩形相交的面积分摊质量。亚洲框内为 405.84 Tg CO，论文 GC-Adjoint-HEMCO 为 320.38 Tg CO。独立积分 CEDS v2025-04 的 2015 年切片得到 475.82 Tg CO，比本次正向采用的 v2018-08 低 22.44%。<a href="tables/approximate-2015-combustion-monthly.csv">逐月质量与通量</a> · <a href="tables/approximate-2015-combustion-regions.csv">六区域逐月总量</a> · <a href="tables/approximate-2015-combustion-grid.csv">逐格年均通量</a> · <a href="tables/approximate-2015-forcing.json">输入版本与 SHA-256</a></p>
+<table>
+<thead>
+<tr>
+<th>年度运行或汇总</th>
+<th style="text-align:right">Slurm</th>
+<th style="text-align:right">首日地表 CO / XCO（ppbv，全球面积平均）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MERRA-2，CEDS 1.0 倍</td>
+<td style="text-align:right">358499</td>
+<td style="text-align:right">89.293 / 68.030</td>
+</tr>
+<tr>
+<td>MERRA-2，CEDS 0.5 倍</td>
+<td style="text-align:right">358501</td>
+<td style="text-align:right">87.906 / 67.934</td>
+</tr>
+<tr>
+<td>MERRA-2，CEDS 0.75 倍</td>
+<td style="text-align:right">358505</td>
+<td style="text-align:right">88.600 / 67.982</td>
+</tr>
+<tr>
+<td>GEOS-FP，CEDS 1.0 倍</td>
+<td style="text-align:right">358504</td>
+<td style="text-align:right">89.586 / 68.029</td>
+</tr>
+<tr>
+<td>双气象年图、区域源汇、留出 OSSE 及 MOPITT V9J</td>
+<td style="text-align:right">358503</td>
+<td style="text-align:right">依赖四组年度积分成功退出</td>
+</tr>
+</tbody>
+</table>
+<p>四组均通过首日 24 次排放调用与逐格 CO 检查。首周全网格伪观测用 1、3、5、7 日拟合，2、4、6 日留出，恢复了 <strong>0.99994</strong> 的 CEDS 倍率。相对 0.5 倍先验，留出 XCO RMSE 从 <strong>2.867</strong> 降到 <strong>0.010</strong> ppbv。使用同一模式构造真值，这项检验衡量短期响应和拟合实现。</p>
+<p>1 月 15 日完成了 MOPITT V9J 平均核共址，保留 38,641 像元、1,483 个网格。柱 CO RMSE 为 0.338（1.0 倍）和 0.388（0.5 倍），单位为 10¹⁸ molecules cm⁻²。两组的平均偏差分别为 −0.175 和 −0.223。年度汇总依赖表中的四组全年运行。<a href="tables/approximate-2015-startup-check.json">启动核验、首周拟合与廓线校验值</a></p>
+<p>&lt;!-- annual-approximation-start --&gt;
+&lt;!-- annual-approximation-end --&gt;</p>
 <h2>正文与补充图对照</h2>
 <p>左列为论文原图，© Tang 等，2023，CC BY 4.0。右列注明 EMH 产物及其可比较范围。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">期刊图版</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf">补充图版</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 <h3>Fig. 1 · 排放模块流程</h3>
@@ -168,7 +241,7 @@
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-02.png"><img src="figures/paper/figure-02.png" alt="论文 Fig. 2" loading="lazy" /></a></td>
-<td>(a) GC-v12、(b) GC-Adjoint-HEMCO、(c) GC-Adjoint-STD 均缺按原区域掩膜及排放层级合成的全球场。</td>
+<td><a href="figures/reproduced/figure-02-approximate.png"><img src="figures/reproduced/figure-02-approximate.png" alt="替代输入的年均燃烧 CO" loading="lazy" /></a> 替代输入 CEDS＋GFED4 的年均总通量与估读区域。原始三版本合成场待复现。</td>
 </tr>
 </tbody>
 </table>
@@ -183,7 +256,7 @@
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-03.png"><img src="figures/paper/figure-03.png" alt="论文 Fig. 3" loading="lazy" /></a></td>
-<td>三版本按原图六地区汇总的燃烧 CO 月序列待复现。单清单全球 CEDS 曲线附在 Table 1 下方。</td>
+<td><a href="figures/reproduced/figure-03-approximate.png"><img src="figures/reproduced/figure-03-approximate.png" alt="替代输入的全球 CO 月序列" loading="lazy" /></a> 同时列出全球面积加权和逐格算术平均。原始三版本月序列待复现。</td>
 </tr>
 </tbody>
 </table>

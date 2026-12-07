@@ -1721,6 +1721,36 @@
       syncChartMonth();
       return;
     }
+    const filters = [{
+      label: "Variables",
+      value: selectedVariable,
+      options: [...variableOptions.querySelectorAll("input")].map(input =>
+        new Option(input.getAttribute("aria-label"), input.value)),
+      change: (value, select) => {
+        const focused = document.activeElement === select;
+        selectVariable(value);
+        const control = chart.querySelector('[data-chart-filter="Variables"]');
+        if (!control) return;
+        control.closest("details").open = true;
+        if (focused) control.focus({preventScroll: true});
+      },
+    }];
+    const metric = monthly.find(item => item.network === network.id && item.variable === selectedVariable && !item.reference_only &&
+      (!item.program || item.program === row.network));
+    if (metric) filters.push({
+      label: "Region",
+      value: "",
+      options: [new Option("This station", ""), ...[...byId("region-scope").options]
+        .filter(option => !["picked", "rectangle", "A", "B", "compare", "regions"].includes(option.value) || !option.disabled)
+        .map(option => new Option(option.text, option.value))],
+      change: value => {
+        if (!value) return;
+        showMapCharts(true);
+        setSidebarVisible(true);
+        replay.analyzeGeometry(value, metric.id, {history: true});
+        byId("region-summary").focus();
+      },
+    });
     window.renderObservationCharts(chart, {
       unit: row.unit,
       raw_title: variableOptions.querySelector(":checked").getAttribute("aria-label"),
@@ -1732,7 +1762,7 @@
       raw_note: [network.id === "noaa" ? row.frequency : row.method, sampleCount,
         years ? `Through ${end}` : ""].filter(Boolean).join(" · "),
       onTimeSelection: timeline => { exportCsv.disabled = Boolean(timeline && !timeline.rows.length); },
-    });
+    }, [], filters);
     syncChartMonth();
   }
 

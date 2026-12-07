@@ -332,7 +332,61 @@
     }));
   }
 
-  function timelineControls(descriptors, update) {
+  function timeFilterDisclosure(fields, filters, status) {
+    const panel = element("details", null, "chart-time-controls chart-wide");
+    const summary = element("summary", fields.length ? "Filter time series (UTC)" : "Chart filters");
+    const body = element("div", null, "chart-time-body");
+    const form = element("div", null, "chart-time-fields");
+    for (const {label, value, options, change} of filters) {
+      const select = element("select");
+      select.dataset.chartFilter = label;
+      select.append(...options);
+      select.value = value;
+      select.addEventListener("change", () => change(select.value, select));
+      fields.push([label, select]);
+    }
+    for (const [label, input] of fields) {
+      const wrapper = element("label", label);
+      wrapper.append(input);
+      form.append(wrapper);
+    }
+    body.append(form);
+    if (status) body.append(status);
+    panel.append(summary, body);
+    let preview = false;
+    let closeTimer;
+    panel.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse" || event.buttons) return;
+      clearTimeout(closeTimer);
+      if (panel.open) return;
+      preview = true;
+      panel.open = true;
+    });
+    function closePreview() {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (preview && !panel.matches(":hover") && !panel.contains(document.activeElement)) panel.open = false;
+      }, 160);
+    }
+    panel.addEventListener("pointerleave", closePreview);
+    panel.addEventListener("focusout", closePreview);
+    summary.addEventListener("click", event => {
+      clearTimeout(closeTimer);
+      if (preview && panel.open) event.preventDefault();
+      preview = false;
+    });
+    panel.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !panel.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      preview = false;
+      panel.open = false;
+      summary.focus({preventScroll: true});
+    });
+    return panel;
+  }
+
+  function timelineControls(descriptors, update, filters) {
     const available = descriptors.filter(({rows}) => rows.length);
     function bounds(resolution) {
       const limit = resolution ? resolutions.indexOf(resolution) : resolutions.length;
@@ -342,9 +396,6 @@
     const [earliest, latest] = bounds();
     if (!(earliest < latest)) return;
     const finest = Math.min(...available.map(({native}) => resolutions.indexOf(native)));
-    const controls = element("fieldset", null, "chart-time-controls chart-wide");
-    controls.append(element("legend", "Filter time series (UTC)"));
-    const form = element("div", null, "chart-time-fields");
     const resolution = element("select");
     resolution.add(new Option("Original", ""));
     for (const id of resolutions) {
@@ -367,12 +418,7 @@
     }
     const status = element("p", null, "chart-time-status");
     status.setAttribute("role", "status");
-    for (const [label, input] of [["Resolution", resolution], ["Range", range], ["From", from], ["Through", through]]) {
-      const wrapper = element("label", label);
-      wrapper.append(input);
-      form.append(wrapper);
-    }
-    controls.append(form, status);
+    const fields = [["Resolution", resolution], ["Range", range], ["From", from], ["Through", through]];
 
     const toValue = time => new Date(time).toISOString().slice(0, {hour: 16, day: 10, month: 7, year: 4, decade: 4}[precision]);
     const read = input => Date.parse(precision === "hour" ? input.value + "Z" : input.value);
@@ -435,7 +481,7 @@
       range.value = "custom";
       apply();
     });
-    return controls;
+    return timeFilterDisclosure(fields, filters, status);
   }
 
   function timeAxis(series, label, width) {
@@ -1048,11 +1094,11 @@
     return periods;
   };
 
-  window.renderObservationCharts = (container, variable, coastline = []) => {
+  window.renderObservationCharts = (container, variable, coastline = [], filters = []) => {
     for (const cleanup of active.get(container)?.cleanups || []) cleanup();
     if (!variable) {
       active.delete(container);
-      container.replaceChildren();
+      container.replaceChildren(...(filters.length ? [timeFilterDisclosure([], filters)] : []));
       return;
     }
     const descriptor = (rows, label, native) => ({
@@ -1080,8 +1126,9 @@
     const bins = (variable.distribution?.bins || []).filter(row => Number.isFinite(row.count) &&
       Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
     const view = {charts: [], cleanups: []};
-    const controls = variable.time_controls === false ? null :
-      timelineControls([trend, records, deltas, ...comparisons], render);
+    const timeControls = variable.time_controls === false ? null :
+      timelineControls([trend, records, deltas, ...comparisons], render, filters);
+    const controls = timeControls || (filters.length ? timeFilterDisclosure([], filters) : null);
 
     function render(selection) {
       const resolution = selection.resolution;
@@ -1137,7 +1184,7 @@
       if (changes) charts.push(changes);
       for (const cleanup of view.cleanups) cleanup();
       for (const child of [...container.children]) if (child !== controls) child.remove();
-      if (controls && !hasTimeline) {
+      if (timeControls && !hasTimeline) {
         container.append(element("p", "No observations in this range at the selected resolution.", "chart-time-empty"));
       }
       container.append(...charts.map(item => item.figure));
@@ -1160,4 +1207,114 @@
   };
 
   window.observationChartTimeline = container => active.get(container)?.timeline;
+})();
+
+(() => {
+  const leaveDelay = 160;
+  const mouse = event => event.pointerType === "mouse";
+  const popup = document.createElement("div");
+  if (typeof popup.showPopover !== "function") return;
+  popup.className = "hover-select-options";
+  popup.setAttribute("popover", "manual");
+  popup.setAttribute("aria-hidden", "true");
+  let active;
+  let closing;
+
+  function closeOptions() {
+    clearTimeout(closing);
+    observer.disconnect();
+    if (!active) return;
+    active = undefined;
+    popup.hidePopover();
+    popup.remove();
+  }
+
+  function showOptions(select) {
+    const anchor = select.getBoundingClientRect();
+    if (select.matches(":disabled") || !anchor.width || !anchor.height) {
+      closeOptions();
+      return;
+    }
+    const list = document.createDocumentFragment();
+    let group;
+    for (const option of select.options) {
+      const parent = option.parentElement;
+      if (option.hidden || parent.hidden) continue;
+      if (parent !== select && parent !== group) {
+        group = parent;
+        const heading = document.createElement("p");
+        heading.textContent = group.label;
+        list.append(heading);
+      }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.tabIndex = -1;
+      button.textContent = option.label;
+      button.disabled = option.disabled || parent.disabled;
+      button.setAttribute("aria-pressed", String(option.selected));
+      button.addEventListener("click", () => {
+        closeOptions();
+        if (!select.contains(option) || option.selected || select.matches(":disabled")) return;
+        select.selectedIndex = option.index;
+        select.dispatchEvent(new Event("input", {bubbles: true}));
+        select.dispatchEvent(new Event("change", {bubbles: true}));
+      });
+      list.append(button);
+    }
+    if (!list.querySelector("button:not(:disabled)")) {
+      closeOptions();
+      return;
+    }
+    popup.replaceChildren(list);
+    popup.style.minWidth = `min(${anchor.width}px, 28rem, calc(100vw - 1rem))`;
+    popup.style.maxHeight = "";
+    if (!popup.matches(":popover-open")) popup.showPopover();
+    const roomBelow = document.documentElement.clientHeight - anchor.bottom - 8;
+    const roomAbove = anchor.top - 8;
+    const below = roomBelow >= popup.offsetHeight || roomBelow >= roomAbove;
+    popup.style.maxHeight = `${Math.max(0, Math.min(popup.offsetHeight, below ? roomBelow : roomAbove))}px`;
+    const limit = document.documentElement.clientWidth - popup.offsetWidth - 8;
+    popup.style.left = `${Math.max(8, Math.min(anchor.left, limit))}px`;
+    popup.style.top = `${below ? anchor.bottom : anchor.top - popup.offsetHeight}px`;
+    const checked = popup.querySelector('[aria-pressed="true"]');
+    popup.scrollTop = checked ? Math.max(0, checked.offsetTop + checked.offsetHeight - popup.clientHeight) : 0;
+  }
+
+  const observer = new MutationObserver(() => { if (active) showOptions(active); });
+  const leaveSelect = event => {
+    if (!mouse(event)) return;
+    clearTimeout(closing);
+    closing = setTimeout(closeOptions, leaveDelay);
+  };
+  const hoverSelect = ".map-workspace select, select[data-chart-filter]";
+  document.addEventListener("pointermove", event => {
+    if (!mouse(event) || event.buttons || !(event.target instanceof Element)) return;
+    const select = event.target.closest(hoverSelect);
+    if (!select || select.multiple || select.size > 1) return;
+    clearTimeout(closing);
+    if (select === active) return;
+    closeOptions();
+    active = select;
+    (select.closest("details, dialog") || document.body).append(popup);
+    showOptions(select);
+    if (active) observer.observe(select, {
+      subtree: true, childList: true, characterData: true, attributes: true,
+      attributeFilter: ["disabled", "hidden", "label", "selected"],
+    });
+  });
+  document.addEventListener("pointerout", event => {
+    if (active && active.contains(event.target) && !active.contains(event.relatedTarget)) leaveSelect(event);
+  });
+  popup.addEventListener("pointerenter", event => { if (mouse(event)) clearTimeout(closing); });
+  popup.addEventListener("pointerleave", leaveSelect);
+  popup.addEventListener("mousedown", event => event.preventDefault());
+  document.addEventListener("pointerdown", event => { if (!popup.contains(event.target)) closeOptions(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeOptions(); });
+  document.addEventListener("toggle", event => {
+    if (active && event.target instanceof HTMLDetailsElement && !event.target.open && event.target.contains(active)) {
+      closeOptions();
+    }
+  }, true);
+  document.addEventListener("scroll", event => { if (event.target !== popup) closeOptions(); }, true);
+  window.addEventListener("resize", closeOptions);
 })();

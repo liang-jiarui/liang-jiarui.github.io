@@ -255,6 +255,7 @@
     let historyPlot;
     let pollutantPlot;
     let plotKey;
+    let chartFilterChange;
     const yearSummaries = new Map();
     region.open = regionModes.includes(linkedChart);
     if (["0.5", "1", "2"].includes(linkedSpeed)) speed.value = linkedSpeed;
@@ -497,11 +498,12 @@
       result.then(options => {
         if (historyPlot !== plot || panel.hidden || !region.open) return;
         plot.hasData = Boolean(options);
-        showRegionalChart(key, options);
-        if (!options && aggregation !== "monthly") regionChart.textContent = "No complete periods. Choose monthly to see the available observations.";
-        if (!options && mode === "growth") regionChart.textContent = frame.metric.network === "noaa"
+        let emptyMessage;
+        if (!options && aggregation !== "monthly") emptyMessage = "No complete periods. Choose monthly to see the available observations.";
+        if (!options && mode === "growth") emptyMessage = frame.metric.network === "noaa"
           ? "The selected stations lack enough monthly observations to fit a seasonally adjusted trend."
           : "No stations report all months in two consecutive years for this selection.";
+        showRegionalChart(key, options, emptyMessage);
         regionCsv.disabled = !options || downloading;
         window.setObservationChartMonth(regionChart, currentFrame?.month);
       }).catch(() => {
@@ -718,13 +720,37 @@
       window.setObservationChartMonth(regionChart, frame.month);
     }
 
-    function showRegionalChart(key, variable) {
+    function showRegionalChart(key, variable, emptyMessage = "No observations for this selection.") {
       if (plotKey === key) return;
       plotKey = key;
-      window.renderObservationCharts(regionChart, variable);
+      function changeFilter(select, update) {
+        chartFilterChange = {label: select.dataset.chartFilter, focused: document.activeElement === select};
+        update();
+      }
+      const filters = metric && key !== null ? [
+        {label: "Variables", value: metric.id, options: rankedMetrics
+          .filter(item => item.network === metric.network && item.program === metric.program)
+          .map(item => new Option(item.label === item.name ? item.label : `${item.label} · ${item.name}`, item.id)),
+          change: (value, select) => changeFilter(select, () => chooseMetric(metricsById.get(value)))},
+        {label: "Region", value: scopeSelect.value, options: [...scopeSelect.options].map(option => option.cloneNode(true)),
+          change: (value, select) => changeFilter(select, () => {
+            scopeSelect.value = value;
+            showRegionChart();
+          })},
+      ] : [];
+      window.renderObservationCharts(regionChart, variable, [], filters);
+      if (chartFilterChange && filters.length) {
+        const {label, focused} = chartFilterChange;
+        chartFilterChange = undefined;
+        const control = regionChart.querySelector(`[data-chart-filter="${label}"]`);
+        if (control) {
+          control.closest("details").open = true;
+          if (focused && document.activeElement === document.body) control.focus({preventScroll: true});
+        }
+      }
       if (!variable && !regionChart.hidden) {
         const note = document.createElement("p");
-        note.textContent = "No observations for this selection.";
+        note.textContent = emptyMessage;
         regionChart.append(note);
       }
     }
@@ -755,6 +781,15 @@
       if ((referenceOnly && scopeSelect.selectedOptions[0]?.disabled) ||
           (regionMode === "growth" && metric?.network === "noaa" && scopeSelect.value === "auto" && !fixed.length)) {
         scopeSelect.value = "global";
+      }
+      const chartScope = regionChart.querySelector('[data-chart-filter="Region"]');
+      if (chartScope) {
+        for (const [index, option] of [...scopeSelect.options].entries()) {
+          const copy = chartScope.options[index];
+          if (copy.disabled !== option.disabled) copy.disabled = option.disabled;
+          if (copy.text !== option.text) copy.text = option.text;
+        }
+        chartScope.value = scopeSelect.value;
       }
       const selectedScope = scopeSelect.value;
       const areaPair = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
@@ -982,14 +1017,14 @@
       updateRegion();
     }
 
-    function analyzeGeometry(key, metricId) {
+    function analyzeGeometry(key, metricId, {history = false} = {}) {
       setColorKey(false);
       scopeSelect.value = key;
-      if (pollutantMode() && !panel.hidden) {
+      if (!history && pollutantMode() && !panel.hidden) {
         comparePollutants();
         return;
       }
-      if (!historyMode() || regionMode === "mean") regionMode = "history";
+      if (history || !historyMode() || regionMode === "mean") regionMode = "history";
       region.open = true;
       stop();
       if (panel.hidden || metricId && metricId !== metric?.id) open(metricId, undefined, true);
@@ -1375,6 +1410,7 @@
 
     function close() {
       revision += 1;
+      chartFilterChange = undefined;
       stop();
       panel.hidden = true;
       setColorKey(false);

@@ -66,7 +66,7 @@
     element.append(full, compact);
   }
 
-  window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onPrepare, onFrame,
+  window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onDatasetChoice, onPrepare, onFrame,
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
     linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, downloadCsv}) => {
     const byId = id => document.getElementById(id);
@@ -1326,6 +1326,7 @@
       if (!next) return;
       showMapCharts();
       if (!panel.hidden && next === metric) return;
+      if (next.network !== metric?.network || next.program !== metric?.program) onDatasetChoice(next);
       if (pollutantMode() && !pollutants.includes(next)) regionMode = "history";
       if (panel.hidden || !colorKey.hidden) {
         setColorKey(true);

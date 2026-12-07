@@ -73,9 +73,11 @@
     "south-america": [[-57, -92], [15, -33]],
     oceania: [[-51, 108], [11, 183]],
   };
-  const regionalViews = {
-    china: {bounds: china, zoom: 2},
-    beijing: {bounds: [[39.35, 115.4], [41.1, 117.6]], zoom: 6},
+  const datasetViews = {
+    ...continentViews,
+    china,
+    beijing: [[39.35, 115.4], [41.1, 117.6]],
+    canada: [[40.2, -142], [84, -52]],
   };
   const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stationZoom = 3;
@@ -219,6 +221,17 @@
     map.fitBounds(bounds, {padding: [16, 16], animate});
   }
 
+  function fitDataset(bounds) {
+    if (location.protocol !== "file:") {
+      const url = new URL(location.href);
+      if (url.searchParams.has("view")) {
+        url.searchParams.delete("view");
+        history.replaceState(null, "", url);
+      }
+    }
+    fit(bounds, motion);
+  }
+
   const camera = params.get("view")?.split(",");
   const [lat, lon, zoom] = camera?.map(Number) || [];
   const linkedView = camera?.length === 3 && camera.every(part => part.trim()) &&
@@ -310,6 +323,7 @@
       }
       control.addEventListener("change", () => {
         if (control.checked) {
+          fitDataset(layer.bounds);
           for (const [id, other] of rasterControls) {
             if (id === layer.id || !other.checked) continue;
             other.checked = false;
@@ -731,11 +745,9 @@
     }
   }
 
-  function focusRegion(network) {
-    const view = regionalViews[network.extent];
-    if (view && (map.getZoom() < view.zoom || !L.latLngBounds(view.bounds).contains(map.getCenter()))) {
-      fit(view.bounds, motion);
-    }
+  function focusDataset(network, program) {
+    const region = network.program_extents?.[program] || network.extent;
+    fitDataset(datasetViews[region] || world);
   }
 
   function changeNetwork(network, visible) {
@@ -754,7 +766,7 @@
     chip.style.setProperty("--network-color", config.color);
     toggle.type = name.type = "button";
     toggle.setAttribute("aria-label", `${config.label} visibility`);
-    name.title = `Show only ${config.label}, colored by the latest monthly data`;
+    name.title = `Open ${config.label} and zoom to its coverage area`;
     const network = {...config, toggle, name, visible: false, markers: new Map()};
     toggle.addEventListener("click", () => {
       networkSelectionChanged = true;
@@ -762,18 +774,16 @@
       changeNetwork(network, !network.visible).then(saveSelection);
       if (replaceMean && [...registry.values()].some(item => item.visible)) replay.showGlobalMean();
     });
-    name.addEventListener("click", async () => {
+    name.addEventListener("click", () => {
       networkSelectionChanged = true;
       const compact = !replay.current() || replay.compact();
+      focusDataset(network);
       for (const other of registry.values()) {
         if (other !== network) changeNetwork(other, false);
       }
-      const ready = changeNetwork(network, true);
+      changeNetwork(network, true);
       replay.showNetwork(network, compact);
       saveSelection();
-      await ready;
-      if (network.visible && [...registry.values()].every(other => other === network || !other.visible)
-          && !studyArea.isFixed()) focusRegion(network);
     });
     chip.append(toggle, name);
     networkSwitch.append(chip);
@@ -781,6 +791,7 @@
   }
   showAll.addEventListener("click", () => {
     networkSelectionChanged = true;
+    fitDataset(world);
     if (replay.current()) replay.close();
     for (const network of registry.values()) changeNetwork(network, true);
     if (!selectedStation) replay.showGlobalMean();
@@ -856,14 +867,14 @@
       ? monthly.find(metric => metric.network === selectedStation.network.id && metric.variable === selectedVariable)?.id
       : undefined,
     isNetworkVisible: id => registry.get(id)?.visible,
-    async onPrepare(metric, previous, keepStation) {
+    onDatasetChoice(metric) {
+      networkSelectionChanged = true;
+      focusDataset(registry.get(metric.network), metric.program);
+    },
+    async onPrepare(metric) {
       const network = registry.get(metric.network);
       if (!networkOnMap(network)) await setNetworkVisible(network, true);
       if (!network.visible || replay.current() !== metric) return false;
-      if (!keepStation && !studyArea.isFixed() && previous?.network !== metric.network) {
-        if (network.extent) focusRegion(network);
-        else if (map.getZoom() > 2) fit(world, motion);
-      }
       if (selectedStation?.network === network) {
         if (selectedVariable !== metric.variable && stationRows.some(row => row.variable === metric.variable)) {
           selectVariable(metric.variable);
@@ -957,7 +968,7 @@
     showLayer(type) {
       if (type === "country") return;
       enableRegionLayer(type);
-      if (type === "province") focusRegion({extent: "china"});
+      if (type === "province" && (map.getZoom() < 2 || !L.latLngBounds(china).contains(map.getCenter()))) fit(china, motion);
     },
     onPick(region) {
       if (!map.getBounds().intersects(region.bounds)) fit(region.bounds, motion);
@@ -1812,11 +1823,14 @@
       saveSelection();
       return;
     }
-    const scoped = registry.get(params.get("networks"));
-    if (scoped?.visible && !linkedView && !studyArea.isFixed() && !regionPicker.selection()) focusRegion(scoped);
-    const id = params.get("metric");
+    const initialMetric = monthly.find(metric => metric.id === params.get("metric"));
+    const scoped = registry.get(params.get("networks")) || registry.get(initialMetric?.network);
+    if (scoped && !selectedStation && !linkedView && !studyArea.isFixed() && !regionPicker.selection() && !studyArea.rectangle()) {
+      focusDataset(scoped, initialMetric?.network === scoped.id ? initialMetric.program : undefined);
+    }
     replay.restoreGeometry();
-    if (monthly.some(metric => metric.id === id)) {
+    if (initialMetric) {
+      const id = initialMetric.id;
       const compact = params.get("colors") === "compact";
       const {region, regionScope} = replay.settings();
       if (!selectedStation && !compact && (!region || region === "mean" && regionScope === "global")) {

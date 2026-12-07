@@ -105,6 +105,7 @@
       unit: row.unit,
       raw_title: `${row.variableLabel} · ${row.station}`,
       raw_series: points,
+      raw_resolution: {Hourly: "hour", Daily: "day", Monthly: "month", Annual: "year", Yearly: "year"}[row.frequency],
       raw_period_label: row.frequency === "Monthly" ? "Month (UTC)" : "Observation time (UTC)",
       raw_note: `${number.format(points.length)} of ${number.format(row.values)} available values. The NOAA link provides the complete source record and its quality documentation.`,
     });

@@ -32,6 +32,36 @@
   background: #fff;
 }
 .analysis-chart h4 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.chart-time-controls {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 0 .625rem;
+  padding: .5rem .625rem .625rem;
+  border: 1px solid var(--line, #d5e0d6);
+  border-radius: 8px;
+}
+.chart-time-controls legend { padding-inline: .25rem; font-size: .875rem; font-weight: 650; }
+.chart-time-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: .5rem;
+}
+.chart-time-fields label { display: grid; align-content: start; gap: .25rem; min-width: 0; font-size: .8125rem; }
+.chart-time-fields :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.125rem;
+  padding: .25rem .375rem;
+  border: 1px solid var(--line, #d5e0d6);
+  border-radius: 5px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.chart-time-status { margin: .375rem 0 0; color: var(--muted, #385149); font-size: .8125rem; }
+.chart-time-status:empty { margin: 0; }
+.chart-time-empty { grid-column: 1 / -1; }
 .chart-stage { position: relative; margin-top: .5rem; }
 .chart-canvas { display: block; max-width: 100%; }
 .chart-tooltip {

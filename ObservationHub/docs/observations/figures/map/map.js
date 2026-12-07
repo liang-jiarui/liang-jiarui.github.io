@@ -1469,11 +1469,16 @@
       ], rows);
       return;
     }
-    const rows = visibleTraces.flatMap(({station, row, points, citations}) => points.map((point, index) =>
-      [...stationColumns(station, row), point.date, point.value, row.unit, row.frequency,
-       row.method, row.source, row.file, index === 0 ? citations.join(" | ") : ""]));
+    const timeline = window.observationChartTimeline(chart);
+    const aggregated = Boolean(timeline?.resolution);
+    const rows = visibleTraces.flatMap(({station, row, points, citations}, trace) =>
+      (timeline ? timeline.rows.filter(point => Boolean(point.reference) === (trace === 1)) : points)
+        .map((point, index) => [
+          ...stationColumns(station, row), point.date, point.value, row.unit, timeline?.resolution || row.frequency,
+          ...(aggregated ? [point.count] : []), row.method, row.source, row.file, index === 0 ? citations.join(" | ") : "",
+        ]));
     downloadCsv(`${filename}.csv`, [
-      ...stationHeaders, "date", "value", "unit", "frequency", "method", ...sourceHeaders,
+      ...stationHeaders, "date", "value", "unit", "frequency", ...(aggregated ? ["source_values"] : []), "method", ...sourceHeaders,
     ], rows);
   }
 
@@ -1569,6 +1574,7 @@
     seasonalTraces = [];
     histogramTraces = [];
     exportCsv.hidden = true;
+    exportCsv.disabled = false;
     const row = matchingRows[Number(recordSelect.value)];
     if (!row) return;
     seasonalToggle.hidden = !canSeasonal(row);
@@ -1634,7 +1640,7 @@
       label: `${trace.station.code} · ${trace.row.method}`,
     })));
     const sampleCount = visibleTraces.map(trace => {
-      const shown = `${number.format(trace.points.length)} of ${number.format(trace.row.values)} values shown`;
+      const shown = `${number.format(trace.points.length)} of ${number.format(trace.row.values)} values available in this record period`;
       return refPoints.length ? `${trace.station.code}: ${shown}` : shown;
     }).join(" · ");
     if (chartPoints.every(point => point.date === chartPoints[0].date)) {
@@ -1650,11 +1656,13 @@
       unit: row.unit,
       raw_title: variableOptions.querySelector(":checked").getAttribute("aria-label"),
       raw_series: chartPoints,
+      raw_resolution: {Hourly: "hour", Daily: "day", Monthly: "month", Annual: "year", Yearly: "year"}[row.frequency],
       raw_connect: row.frequency === "Monthly",
       raw_timeline: row.frequency === "Monthly",
       raw_period_label: row.frequency !== "Monthly" ? "Observation time (UTC)" : network.id === "ndep" ? "Month" : "Month (UTC)",
       raw_note: [network.id === "noaa" ? row.frequency : row.method, sampleCount,
         years ? `Through ${end}` : ""].filter(Boolean).join(" · "),
+      onTimeSelection: timeline => { exportCsv.disabled = Boolean(timeline && !timeline.rows.length); },
     });
     syncChartMonth();
   }

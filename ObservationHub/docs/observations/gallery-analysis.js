@@ -13,6 +13,11 @@
   const monthName = new Intl.DateTimeFormat("en", {month: "short", timeZone: "UTC"});
   const dayName = new Intl.DateTimeFormat("en", {month: "short", day: "numeric", timeZone: "UTC"});
   const active = new WeakMap();
+  const hour = 3600000;
+  const day = 24 * hour;
+  const resolutions = ["hour", "day", "month", "year", "decade"];
+  const periodNames = {hour: "Hour", day: "Day", month: "Month", year: "Year", decade: "Decade"};
+  const periodLengths = {hour, day, month: 31 * day, year: 366 * day, decade: 3660 * day};
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -273,13 +278,171 @@
       .sort((a, b) => a.time - b.time);
   }
 
+  function nativeResolution(rows, label = "") {
+    if (/\bdecad(e|al)\b/i.test(label)) return "decade";
+    if (/\b(year|annual|yearly)\b/i.test(label)) return "year";
+    if (/\bmonth(ly)?\b/i.test(label)) return "month";
+    if (/\bhour(ly)?\b/i.test(label)) return "hour";
+    if (/^date\b|\bday\b|\bdaily\b/i.test(label)) return "day";
+    if (rows.every(row => /^\d{4}$/.test(row.date))) return "year";
+    if (rows.every(row => /^\d{4}-\d{2}$/.test(row.date))) return "month";
+    if (rows.some((row, i) => i && row.time > rows[i - 1].time && row.time - rows[i - 1].time < day)) return "hour";
+    if (rows.some(row => /[T ]\d{2}:/.test(row.date))) return "hour";
+    return "day";
+  }
+
+  function bucket(time, resolution) {
+    const date = new Date(time);
+    if (resolution === "hour") {
+      date.setUTCMinutes(0, 0, 0);
+    } else {
+      date.setUTCHours(0, 0, 0, 0);
+      if (resolution !== "day") date.setUTCDate(1);
+      if (resolution === "year" || resolution === "decade") date.setUTCMonth(0);
+      if (resolution === "decade") date.setUTCFullYear(Math.floor(date.getUTCFullYear() / 10) * 10);
+    }
+    return date;
+  }
+
+  function periodDate(date, resolution) {
+    const iso = date.toISOString();
+    if (resolution === "hour") return iso.slice(0, 13) + ":00Z";
+    return iso.slice(0, {day: 10, month: 7, year: 4, decade: 4}[resolution]);
+  }
+
+  function selectTimeline(rows, selection, native) {
+    const {from, through, resolution} = selection;
+    if (resolution && resolutions.indexOf(resolution) < resolutions.indexOf(native)) return [];
+    const selected = rows.filter(row => row.time >= from && row.time < through);
+    if (!resolution) return selected;
+    const groups = new Map();
+    for (const row of selected) {
+      if (!Number.isFinite(row.value)) continue;
+      const anchor = bucket(row.time, resolution);
+      const key = `${+anchor}/${Boolean(row.reference)}`;
+      if (!groups.has(key)) groups.set(key, {
+        date: periodDate(anchor, resolution), time: +anchor, reference: row.reference, total: 0, count: 0,
+      });
+      const group = groups.get(key);
+      group.total += row.value;
+      group.count++;
+    }
+    return [...groups.values()].map(({total, count, ...group}) => ({
+      ...group, value: total / count, count,
+    }));
+  }
+
+  function timelineControls(descriptors, update) {
+    const available = descriptors.filter(({rows}) => rows.length);
+    function bounds(resolution) {
+      const limit = resolution ? resolutions.indexOf(resolution) : resolutions.length;
+      const selected = available.filter(({native}) => resolutions.indexOf(native) <= limit);
+      return [Math.min(...selected.map(({rows}) => rows[0].time)), Math.max(...selected.map(({rows}) => rows.at(-1).time))];
+    }
+    const [earliest, latest] = bounds();
+    if (!(earliest < latest)) return;
+    const finest = Math.min(...available.map(({native}) => resolutions.indexOf(native)));
+    const controls = element("fieldset", null, "chart-time-controls chart-wide");
+    controls.append(element("legend", "Filter time series (UTC)"));
+    const form = element("div", null, "chart-time-fields");
+    const resolution = element("select");
+    resolution.add(new Option("Original", ""));
+    for (const id of resolutions) {
+      const option = new Option(periodNames[id], id);
+      option.disabled = resolutions.indexOf(id) < finest;
+      resolution.add(option);
+    }
+    const from = element("input");
+    const through = element("input");
+    const precision = resolutions[finest];
+    from.type = through.type = ({hour: "datetime-local", day: "date", month: "month"})[precision] || "number";
+    const range = element("select");
+    for (const [label, value] of [
+      ["All available", "all"], ["Last 24 hours", "1"], ["Last 7 days", "7"], ["Last 30 days", "30"],
+      ["Last year", "year"], ["Last decade", "decade"], ["Custom", "custom"],
+    ]) {
+      if (value === "1" && finest > 0) continue;
+      if (["7", "30"].includes(value) && finest > 1) continue;
+      range.add(new Option(label, value));
+    }
+    const status = element("p", null, "chart-time-status");
+    status.setAttribute("role", "status");
+    for (const [label, input] of [["Resolution", resolution], ["Range", range], ["From", from], ["Through", through]]) {
+      const wrapper = element("label", label);
+      wrapper.append(input);
+      form.append(wrapper);
+    }
+    controls.append(form, status);
+
+    const toValue = time => new Date(time).toISOString().slice(0, {hour: 16, day: 10, month: 7, year: 4, decade: 4}[precision]);
+    const read = input => Date.parse(precision === "hour" ? input.value + "Z" : input.value);
+    function apply() {
+      const start = read(from);
+      const end = read(through);
+      const valid = Number.isFinite(start) && Number.isFinite(end) && start <= end;
+      through.setCustomValidity(valid ? "" : "Enter a valid end time on or after the start time.");
+      if (!valid) {
+        status.textContent = "Enter a valid time range.";
+        return;
+      }
+      const nativeBounds = range.value === "all";
+      const boundary = new Date(end);
+      if (precision === "month") boundary.setUTCMonth(boundary.getUTCMonth() + 1);
+      if (precision === "year" || precision === "decade") boundary.setUTCFullYear(boundary.getUTCFullYear() + 1);
+      const throughTime = +boundary + (precision === "hour" ? 60_000 : precision === "day" ? day : 0);
+      status.textContent = resolution.value ? "Each point is the mean of available source values in that period." : "";
+      update({resolution: resolution.value, from: nativeBounds ? -Infinity : start,
+        through: nativeBounds ? Infinity : throughTime});
+    }
+    function applyPreset() {
+      if (range.value === "custom") return;
+      const [earliest, latest] = bounds(resolution.value);
+      const start = new Date(latest);
+      if (range.value === "all") start.setTime(earliest);
+      else if (range.value === "year" || range.value === "decade") {
+        const years = range.value === "year" ? 1 : 10;
+        if (precision === "month") {
+          start.setUTCDate(1);
+          start.setUTCMonth(start.getUTCMonth() + 1 - 12 * years);
+        } else if (finest >= resolutions.indexOf("year")) {
+          start.setUTCFullYear(start.getUTCFullYear() + 1 - years, 0, 1);
+        } else {
+          const date = start.getUTCDate();
+          start.setUTCFullYear(start.getUTCFullYear() - years, start.getUTCMonth(), 1);
+          const last = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0));
+          start.setUTCDate(Math.min(date, last.getUTCDate()));
+          start.setTime(+start + (precision === "day" ? day : 60_000));
+        }
+      } else {
+        const duration = Number(range.value);
+        start.setTime(latest - duration * day + (precision === "day" ? day : 60_000));
+      }
+      from.value = toValue(Math.max(earliest, +start));
+      through.value = toValue(latest);
+      apply();
+    }
+    from.min = through.min = from.value = toValue(earliest);
+    from.max = through.max = through.value = toValue(latest);
+    resolution.addEventListener("change", () => {
+      if (range.value === "custom") apply();
+      else applyPreset();
+    });
+    range.addEventListener("change", () => {
+      if (range.value === "custom") from.focus();
+      else applyPreset();
+    });
+    for (const input of [from, through]) input.addEventListener("change", () => {
+      range.value = "custom";
+      apply();
+    });
+    return controls;
+  }
+
   function timeAxis(series, label, width) {
-    const days = 86400000;
-    const annual = /year|annual/i.test(label);
-    const monthly = /month/i.test(label);
-    const hourly = series.some(row => /[T ]\d{2}:/.test(row.date)) &&
-      series[series.length - 1].time - series[0].time <= 2 * days;
-    const step = hourly ? days / 24 : days * (annual ? 366 : monthly ? 31 : 1);
+    const native = nativeResolution(series, label);
+    const monthly = native === "month";
+    const hourly = native === "hour" && series[series.length - 1].time - series[0].time <= 2 * day;
+    const step = periodLengths[native];
     const years = new Set(series.map(row => new Date(row.time).getUTCFullYear()));
     const spacing = hourly || years.size > 1 ? 86 : 54;
     const count = Math.min(series.length, Math.max(2, Math.floor((width - 50) / spacing)));
@@ -291,10 +454,11 @@
     return {
       extent: domain,
       ticks: [...new Set(selected)],
-      maxGap: step * (annual || monthly ? 1.5 : 2),
+      maxGap: step * (resolutions.indexOf(native) >= 2 ? 1.5 : 2),
       text(value) {
         const year = new Date(value).getUTCFullYear();
-        if (annual) return String(year);
+        if (native === "decade") return `${year}s`;
+        if (native === "year") return String(year);
         if (hourly) return dayName.format(value) + " " + new Date(value).toISOString().slice(11, 16);
         const month = monthly ? monthName.format(value) : dayName.format(value);
         return years.size > 1 ? month + " ’" + String(year).slice(-2) : month;
@@ -345,6 +509,7 @@
   function timeSeries(variable, rows, raw = false) {
     const unit = variable.unit;
     const period = (raw && variable.raw_period_label) || variable.period_label || "Period";
+    const aggregated = variable.aggregated;
     const hasRange = row => Number.isFinite(row.value) && Number.isFinite(row.low) && Number.isFinite(row.high);
     const showRange = rows.some(hasRange);
     const showCount = !raw && rows.some(row => Number.isFinite(row.count));
@@ -359,15 +524,16 @@
       monthlyCursor: variable.monthly_cursor || (raw && variable.raw_timeline),
       note: raw ? variable.raw_note || (rows.length + " source records shown. Repeated values can overlap.") : variable.series_note,
       headers: [period, `Value (${unit})`, ...(showRange ? [`${bandLabel} lower`, `${bandLabel} upper`] : []),
-        ...(raw ? ["Source label"] : showCount ? [countLabel(variable)] : [])],
+        ...(aggregated ? ["Source values"] : raw ? ["Source label"] : showCount ? [countLabel(variable)] : [])],
       rows: rows.map(row => [row.date, raw ? String(row.value) : format(row.value),
         ...(showRange ? [format(row.low), format(row.high)] : []),
-        ...(raw ? [row.label || "—"] : showCount ? [format(row.count)] : [])]),
+        ...(aggregated ? [row.count] : raw ? [row.label || "—"] : showCount ? [format(row.count)] : [])]),
       draw(ctx, width, height, selectedMonth, baselineMonth) {
         const axis = timeAxis(rows, period, width);
         const observed = rows.flatMap(row => hasRange(row) ? [row.value, row.low, row.high] : [row.value]);
         if (variable.zero_line) observed.push(0);
-        const domain = variable.count_series ? [0, Math.max(1, ...observed)] : extent(observed);
+        const bounds = extent(observed);
+        const domain = variable.count_series ? [0, Math.max(1, bounds[1])] : bounds;
         const yt = ticks(domain, 5, {extend: true, minimumStep: variable.count_series ? 1 : 0});
         const frame = drawAxes(ctx, width, height, {
           xValues: axis.ticks, yValues: yt, xDomain: axis.extent,
@@ -420,7 +586,7 @@
           }
           return {x: px, y: py, text: [row.date, format(row.value, unit), ...(row.label ? [row.label] : []),
             ...(hasRange(row) ? [`${bandLabel} ${format(row.low)}–${format(row.high, unit)}`] : []),
-            ...(Number.isFinite(row.count) ? [`${countLabel(variable)} ${format(row.count)}`] : [])]};
+            ...(Number.isFinite(row.count) ? [`${aggregated ? "Source values" : countLabel(variable)} ${format(row.count)}`] : [])]};
         });
         return {frame, marks};
       },
@@ -702,8 +868,9 @@
   }
 
   function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note,
-    period = "Month", valueLabel = "Median", range = true, mapped = true, traceLabel = "Area", uncertaintyLabel}}) {
-    const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
+    period = "Month", valueLabel = "Median", range = true, mapped = true, traceLabel = "Area", uncertaintyLabel,
+    aggregated}}) {
+    const data = traces.map(trace => ({...trace, rows: aggregated ? trace.series : seriesData(trace.series.map(row => ({
       ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
     })))}));
     for (const trace of data) trace.byDate = new Map(trace.rows.map(row => [row.date, row]));
@@ -713,14 +880,15 @@
     const values = data.flatMap(trace => trace.rows.flatMap(row => !coverage && hasRange(row)
       ? [row.value, row.low, row.high] : [row.value])).filter(Number.isFinite);
     if (zero && !coverage && values.length) values.push(0);
-    const limits = percent ? [0, 100] : coverage ? [0, Math.max(1, ...values)] : values.length ? extent(values) : [0, 1];
+    const bounds = values.length ? extent(values) : [0, 1];
+    const limits = percent ? [0, 100] : coverage ? [0, Math.max(1, bounds[1])] : bounds;
     const yt = ticks(limits, 4, {extend: true, minimumStep: coverage && !percent ? 1 : 0});
     const legend = areaLegend(traces);
     return chart({title, legend, note, monthlyCursor: period === "Month", wide: true,
-      headers: [traceLabel, period, ...(!coverage ? [`${valueLabel} (${unit})`, ...(range ? ["P25", "P75"] : [])] : []),
+      headers: [traceLabel, period, ...(!coverage || aggregated ? [`${valueLabel} (${unit})`, ...(range ? ["P25", "P75"] : [])] : []),
         ...(uncertaintyLabel ? [uncertaintyLabel] : []), ...(countLabel ? [countLabel] : []), ...(mapped ? ["Mapped", "Coverage (%)"] : [])],
       rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
-        ...(!coverage ? [format(row.value), ...(range ? [format(row.low), format(row.high)] : [])] : []),
+        ...(!coverage || aggregated ? [format(row.value), ...(range ? [format(row.low), format(row.high)] : [])] : []),
         ...(uncertaintyLabel ? [format(row.unc)] : []), ...(countLabel ? [row.count] : []),
         ...(mapped ? [trace.total, format(row.coverage)] : [])])),
       draw(ctx, width, height, selected) {
@@ -765,7 +933,7 @@
             const row = trace.byDate.get(date);
             if (!row) return `${trace.label} · No observations`;
             const amount = Number.isFinite(row.unc) ? `${format(row.value)} ± ${format(row.unc, unit)}` : format(row.value, unit);
-            const displayed = coverage ? `${row.count} / ${trace.total} · ${format(row.coverage, "%")}`
+            const displayed = coverage && !aggregated ? `${row.count} / ${trace.total} · ${format(row.coverage, "%")}`
               : `${amount}${countLabel && Number.isFinite(row.count) ? ` · ${row.count} ${countLabel.toLowerCase()}` : ""}`;
             return `${trace.label} · ${displayed}`;
           })],
@@ -882,34 +1050,114 @@
 
   window.renderObservationCharts = (container, variable, coastline = []) => {
     for (const cleanup of active.get(container)?.cleanups || []) cleanup();
-    const charts = [];
-    if (variable) {
-      const series = seriesData(variable.series);
-      const raw = seriesData(variable.raw_series);
-      const spatialPoints = (variable.spatial?.points || []).filter(point => Number.isFinite(point.value) &&
-        Number.isFinite(point.lon) && Number.isFinite(point.lat));
-      const bins = (variable.distribution?.bins || []).filter(row => Number.isFinite(row.count) &&
-        Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
-      if (variable.area_comparison) charts.push(areaComparison(variable));
+    if (!variable) {
+      active.delete(container);
+      container.replaceChildren();
+      return;
+    }
+    const descriptor = (rows, label, native) => ({
+      rows, native: resolutions.includes(native) ? native : nativeResolution(rows, label),
+    });
+    const series = seriesData(variable.series);
+    const raw = seriesData(variable.raw_series);
+    const showRaw = raw.length && raw[0].time !== raw.at(-1).time;
+    const showSeries = series.length >= (variable.show_single ? 1 : 2) && series.some(row => Number.isFinite(row.value)) &&
+      (variable.show_series || !raw.length || series.some(row => row.count > 1));
+    const trend = descriptor(showSeries ? series : [], variable.period_label, variable.resolution);
+    const rawLabel = variable.raw_period_label ||
+      (raw.some(row => /[T ]\d{2}:/.test(row.date)) ? undefined : variable.period_label);
+    const records = descriptor(showRaw ? raw : [], rawLabel, variable.raw_resolution);
+    const comparison = variable.area_comparison;
+    const comparisons = (comparison?.traces || []).map(trace => descriptor(seriesData(trace.series.map(row => ({
+      ...row, value: comparison.coverage ? comparison.percent ? row.coverage : row.count : row.value,
+    }))), comparison.period || "Month"));
+    const difference = variable.area_difference;
+    const deltas = descriptor(seriesData((difference?.rows || []).map(row => ({
+      ...row, value: difference.coverage ? row.coverageGap : row.medianGap,
+    }))), "Month");
+    const spatialPoints = (variable.spatial?.points || []).filter(point => Number.isFinite(point.value) &&
+      Number.isFinite(point.lon) && Number.isFinite(point.lat));
+    const bins = (variable.distribution?.bins || []).filter(row => Number.isFinite(row.count) &&
+      Number.isFinite(row.min) && Number.isFinite(row.max) && row.max > row.min);
+    const view = {charts: [], cleanups: []};
+    const controls = variable.time_controls === false ? null :
+      timelineControls([trend, records, deltas, ...comparisons], render);
+
+    function render(selection) {
+      const resolution = selection.resolution;
+      const label = periodNames[resolution];
+      const select = ({rows, native}) => selectTimeline(rows, selection, native);
+      const plottedTrend = select(trend);
+      const plottedRaw = select(records);
+      const plottedDifference = select(deltas);
+      view.timeline = showRaw ? {rows: plottedRaw, resolution} : undefined;
+      const chartVariable = resolution ? {
+        ...variable, aggregated: true, period_label: label, raw_period_label: label, raw_connect: true,
+      } : {...variable, raw_period_label: variable.raw_period_label || periodNames[records.native]};
+      const charts = [];
+      const hasValues = rows => rows.some(row => Number.isFinite(row.value));
+      const comparisonTraces = comparisons.map((item, index) => ({
+        ...comparison.traces[index], series: select(item),
+      }));
+      let hasTimeline = false;
+      if (comparisonTraces.some(trace => hasValues(trace.series))) {
+        const options = {...comparison, traces: comparisonTraces};
+        if (resolution) Object.assign(options, {aggregated: true, period: label, range: false, mapped: false,
+          uncertaintyLabel: undefined, countLabel: "Source values", valueLabel: "Mean of source values"});
+        charts.push(areaComparison({...variable, area_comparison: options}));
+        hasTimeline = true;
+      }
       if (variable.seasonal_traces?.length) charts.push(seasonalChart(variable));
       if (variable.histogram_traces?.length) charts.push(stationHistogram(variable));
-      if (variable.area_difference) charts.push(areaDifference(variable));
+      if (hasValues(plottedDifference)) {
+        charts.push(resolution && resolution !== "month" ? timeSeries({
+          ...chartVariable, series_title: difference.coverage ? "Coverage difference (A − B)" : "Median difference (A − B)",
+          series_note: "The source values are monthly differences.", zero_line: true,
+        }, plottedDifference) : areaDifference({...variable, area_difference: {
+          ...difference, rows: resolution ? difference.rows.filter(row =>
+            plottedDifference.some(point => point.date === row.date)) : plottedDifference,
+        }}));
+        hasTimeline = true;
+      }
       if (variable.paired) charts.push(pairedChart(variable));
-      if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
-      const hasTrend = series.length >= (variable.show_single ? 1 : 2) && series.some(row => Number.isFinite(row.value)) &&
-        (variable.show_series || !raw.length || series.some(row => row.count > 1));
+      if (hasValues(plottedRaw)) {
+        charts.push(timeSeries(chartVariable, plottedRaw, true));
+        hasTimeline = true;
+      }
       if (spatialPoints.length) charts.push(spatial(variable, spatialPoints, coastline));
       if (bins.length) charts.push(distribution(variable, bins));
-      if (hasTrend && raw.length) charts.push(timeSeries(variable, series));
-      if (hasTrend && !raw.length) charts.unshift(timeSeries(variable, series));
-      const changes = series.length > 1 && !raw.length && !variable.series_only ? periodBars(variable, series) : null;
+      if (hasValues(plottedTrend)) {
+        const trendChart = timeSeries(chartVariable, plottedTrend);
+        if (showRaw) charts.push(trendChart);
+        else charts.unshift(trendChart);
+        hasTimeline = true;
+      }
+      const changes = !resolution && plottedTrend.length > 1 && !raw.length && !variable.series_only
+        ? periodBars(variable, plottedTrend) : null;
       if (changes) charts.push(changes);
+      for (const cleanup of view.cleanups) cleanup();
+      for (const child of [...container.children]) if (child !== controls) child.remove();
+      if (controls && !hasTimeline) {
+        container.append(element("p", "No observations in this range at the selected resolution.", "chart-time-empty"));
+      }
+      container.append(...charts.map(item => item.figure));
+      view.charts = charts;
+      view.cleanups = charts.map(item => item.mount());
+      for (const item of charts) item.setMonth(view.month, view.baseline);
+      variable.onTimeSelection?.(view.timeline);
     }
-    container.replaceChildren(...charts.map(item => item.figure));
-    active.set(container, {charts, cleanups: charts.map(item => item.mount())});
+    container.replaceChildren(...(controls ? [controls] : []));
+    active.set(container, view);
+    render({from: -Infinity, through: Infinity, resolution: ""});
   };
 
   window.setObservationChartMonth = (container, month, baseline) => {
-    for (const chart of active.get(container)?.charts || []) chart.setMonth(month, baseline);
+    const view = active.get(container);
+    if (!view) return;
+    view.month = month;
+    view.baseline = baseline;
+    for (const chart of view.charts) chart.setMonth(month, baseline);
   };
+
+  window.observationChartTimeline = container => active.get(container)?.timeline;
 })();

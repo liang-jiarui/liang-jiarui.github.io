@@ -9288,6 +9288,216 @@
                 "registered": true
               }
             ]
+          },
+          {
+            "id": "prepared-source-b9d27ecbde0b",
+            "label": "era5_ocean_t62_194007.nc",
+            "kind": "prepared_source",
+            "scenario": null,
+            "model": null,
+            "frequency": "3-hourly",
+            "resolution": "T62 Gaussian (94 × 192)",
+            "note": "Complete monthly partition covering 1940-07-01 00:00 to 1940-07-31 21:00 UTC.",
+            "experiment": null,
+            "shards": 1,
+            "sampling": null,
+            "sampled_metadata": false,
+            "metadata_only": false,
+            "year_fill_count": 0,
+            "variables": [
+              {
+                "name": "lwdn",
+                "description": "Three-hour mean surface downwelling longwave radiation",
+                "units": "W m-2",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "prec",
+                "description": "Three-hour mean total precipitation mass flux",
+                "units": "kg m-2 s-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "q_10",
+                "description": "2 m specific humidity derived from dew point and surface pressure",
+                "units": "kg kg-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "slp",
+                "description": "Mean sea level pressure",
+                "units": "Pa",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "swdn",
+                "description": "Three-hour mean surface downwelling shortwave radiation",
+                "units": "W m-2",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "t_10",
+                "description": "2 m air temperature",
+                "units": "K",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "u_10",
+                "description": "10 m eastward wind",
+                "units": "m s-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              },
+              {
+                "name": "v_10",
+                "description": "10 m northward wind",
+                "units": "m s-1",
+                "dimensions": [
+                  "time",
+                  "lat",
+                  "lon"
+                ],
+                "shape": [
+                  248,
+                  94,
+                  192
+                ],
+                "time_start": "1940-07-01",
+                "time_end": "1940-07-31",
+                "lat_min": -88.54195013729753,
+                "lat_max": 88.54195013729753,
+                "lon_min": 0.0,
+                "lon_max": 358.125,
+                "time_steps": 248,
+                "numeric": true,
+                "registered": true
+              }
+            ]
           }
         ]
       },

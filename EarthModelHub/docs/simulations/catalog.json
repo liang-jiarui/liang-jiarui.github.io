@@ -5026,6 +5026,120 @@
     }
   },
   {
+    "id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month",
+    "task": "clmjax",
+    "name": "f19_cesm215_crujra25_gpu_month",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
+    "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 雨养 GPU 一个月",
+    "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 2.5 三流气象强迫推进一个月。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_g17",
+    "group": "f19 CRU-JRA",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 1.381810524014405,
+      "source": "comparable_cases"
+    },
+    "running": true,
+    "model_date": "0001-01-02T00:00:00",
+    "model_date_source": "restart",
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "gpu01"
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "eb70a1eba0b448108aa4d23021f7461d",
+        "status": "running",
+        "started_at": "2026-12-07T01:14:44Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-07T01:14:44Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month"
+      ]
+    }
+  },
+  {
+    "id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month",
+    "task": "clmjax",
+    "name": "f19_cesm215_crujra3q_gpu_month",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
+    "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q 雨养 GPU 一个月",
+    "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 3Q 三流气象强迫推进一个月。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_g17",
+    "group": "f19 CRU-JRA",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 1.381810524014405,
+      "source": "comparable_cases"
+    },
+    "running": true,
+    "model_date": "0001-01-02T00:00:00",
+    "model_date_source": "restart",
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "gpu01"
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "8fe3f4f9d983461ca439de8b65025f1a",
+        "status": "running",
+        "started_at": "2026-12-07T01:14:44Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-07T01:14:44Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month"
+      ]
+    }
+  },
+  {
     "id": "@clmjax/clmjax/v3.2.46/f19_crujra3q_smoke",
     "task": "clmjax",
     "name": "f19_crujra3q_smoke",
@@ -36616,10 +36730,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.05302032331509,
-    "estimated_finish_at": "2026-12-07T19:04:07Z",
-    "model_date": "0922-04-10",
-    "model_date_observed_at": "2026-12-07T00:51:45Z",
+    "live_speed_sypd": 51.47637405336218,
+    "estimated_finish_at": "2026-12-07T18:55:38Z",
+    "model_date": "0923-07-21",
+    "model_date_observed_at": "2026-12-07T01:28:02Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37857,10 +37971,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.10558377180625,
-    "estimated_finish_at": "2026-12-09T12:55:43Z",
-    "model_date": "0255-08-15",
-    "model_date_observed_at": "2026-12-07T00:51:44Z",
+    "live_speed_sypd": 42.47671232876712,
+    "estimated_finish_at": "2026-12-09T12:24:18Z",
+    "model_date": "0256-09-09",
+    "model_date_observed_at": "2026-12-07T01:28:01Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38242,10 +38356,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 50.874698721664586,
-    "estimated_finish_at": "2026-12-11T21:36:50Z",
-    "model_date": "0113-07-08",
-    "model_date_observed_at": "2026-12-07T00:51:49Z",
+    "live_speed_sypd": 51.241566995220346,
+    "estimated_finish_at": "2026-12-11T20:46:50Z",
+    "model_date": "0114-10-20",
+    "model_date_observed_at": "2026-12-07T01:28:05Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38529,10 +38643,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.07453061037803,
-    "estimated_finish_at": "2026-12-13T14:36:04Z",
-    "model_date": "0077-11-24",
-    "model_date_observed_at": "2026-12-07T00:51:47Z",
+    "live_speed_sypd": 43.098514202031915,
+    "estimated_finish_at": "2026-12-13T14:30:48Z",
+    "model_date": "0078-12-26",
+    "model_date_observed_at": "2026-12-07T01:28:07Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -71764,7 +71878,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -71863,7 +71977,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -71960,7 +72074,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72057,7 +72171,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72154,7 +72268,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72251,7 +72365,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72302,7 +72416,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72349,7 +72463,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72396,7 +72510,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72443,7 +72557,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72488,7 +72602,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72533,7 +72647,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72578,7 +72692,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72669,7 +72783,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72718,7 +72832,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72763,7 +72877,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72808,7 +72922,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72855,7 +72969,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72903,7 +73017,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72951,7 +73065,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -72998,7 +73112,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73046,7 +73160,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73127,7 +73241,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73212,7 +73326,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73285,7 +73399,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73358,7 +73472,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73431,7 +73545,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73504,7 +73618,7 @@
     "reproduction": true,
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73570,7 +73684,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73635,7 +73749,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73724,7 +73838,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73806,7 +73920,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73906,7 +74020,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -73988,7 +74102,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -74087,7 +74201,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -74187,7 +74301,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -81395,7 +81509,7 @@
     "links": [],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -81903,7 +82017,7 @@
         "path": "reports/library/gcadj-paper-comparisons/report.html"
       },
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -81994,7 +82108,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82082,7 +82196,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82170,7 +82284,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82258,7 +82372,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82354,7 +82468,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82443,7 +82557,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82531,7 +82645,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82619,7 +82733,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82707,7 +82821,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82795,7 +82909,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82883,7 +82997,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -82971,7 +83085,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83059,7 +83173,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83162,7 +83276,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83244,7 +83358,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83325,7 +83439,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83406,7 +83520,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83487,7 +83601,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],
@@ -83568,7 +83682,7 @@
     ],
     "reports": [
       {
-        "label": "Tang 2023 · GC-Adjoint-HEMCO 实验与验证",
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
         "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
       }
     ],

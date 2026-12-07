@@ -341,6 +341,25 @@
 
     async function historicalSummary(frame, selection, {available = Object.keys(frame.metric.years), mode = "history"} = {}) {
       const years = [...available].sort();
+      if (mode === "growth" && frame.metric.network === "noaa") {
+        const url = frame.metric.annual_growth;
+        if (url && !files.has(url)) files.set(url, fetchJSON(url).catch(error => {
+          files.delete(url);
+          throw error;
+        }));
+        const rates = url ? await files.get(url) : {};
+        const contributors = new Set();
+        const byYear = new Map(years.map(date => [date, []]));
+        for (const [code] of selection.sites) {
+          for (const [date, value] of rates[code] || []) {
+            if (!byYear.has(date)) continue;
+            byYear.get(date).push(value);
+            contributors.add(code);
+          }
+        }
+        const series = years.map(date => summarizeGrowth(date, byYear.get(date)));
+        return {series, years, contributors};
+      }
       const data = await Promise.all(years.map(value => fetchYear(value, frame.metric)));
       if (mode === "growth") {
         const contributors = new Set();
@@ -356,8 +375,7 @@
               contributors.add(code);
             }
           }
-          values.sort((a, b) => a - b);
-          return {date, value: mean(values), low: quantile(values, .25), high: quantile(values, .75), count: values.length};
+          return summarizeGrowth(date, values);
         });
         return {series, years, contributors};
       }
@@ -372,6 +390,11 @@
           start: months[0].date, end: months[months.length - 1].date};
       }).filter(Boolean);
       return {series, bins, years, contributors: new Set(summaries.flatMap(summary => [...summary.contributors]))};
+    }
+
+    function summarizeGrowth(date, values) {
+      values.sort((a, b) => a - b);
+      return {date, value: mean(values), low: quantile(values, .25), high: quantile(values, .75), count: values.length};
     }
 
     const areaLabel = selection => ["A", "B"].includes(selection.id)
@@ -393,6 +416,7 @@
       const compared = selections.length === 2;
       const useMean = mode === "mean";
       const growth = mode === "growth";
+      const noaaGrowth = growth && frame.metric.network === "noaa";
       const aggregated = useMean && aggregation !== "monthly";
       const annual = growth || aggregated;
       const comparison = selections[0].id === "north" ? "North vs South" : "A/B";
@@ -409,7 +433,8 @@
         seasonal_title: compared ? `${comparison} seasonal cycles` : "Regional seasonal cycle",
         seasonal_note: `${period} · Mean and range of regional medians for each calendar month.${baselineNote}`,
       };
-      const statistic = growth ? "Year-over-year change from stations reporting all 12 months in both consecutive years. Months and stations are weighted equally."
+      const statistic = noaaGrowth ? "Each station’s seasonally adjusted NOAA curve fit is evaluated from January 1 to January 1 of the next year. Stations with a fitted rate are weighted equally. See NOAA species charts for global and hemispheric reference products."
+        : growth ? "Year-over-year change from stations reporting all 12 months in both consecutive years. Months and stations are weighted equally."
         : aggregated ? `Equal-weight mean of monthly station means in complete ${aggregation === "annual" ? "years" : "seasons"}.${aggregation === "DJF" ? " December counts toward the following year." : ""}`
         : useMean ? "Equal-weight mean of reporting stations each month." : "Monthly median and interquartile range.";
       const note = `${period} · ${statistic}${baselineNote}`;
@@ -417,7 +442,8 @@
       const label = growth ? `Growth rate · ${scopeLabel} · ${frame.metric.name}`
         : useMean ? `${scopeLabel} station mean · ${frame.metric.name}` : "Multi-year regional median";
       const title = aggregated ? `${label} · ${aggregation === "annual" ? "Annual" : aggregation}` : label;
-      const countLabel = aggregated ? "Months" : growth ? "Paired stations" : frame.baselineMonth ? "Paired" : "Reporting";
+      const countLabel = aggregated ? "Months" : noaaGrowth ? "Stations with fitted rates"
+        : growth ? "Paired stations" : frame.baselineMonth ? "Paired" : "Reporting";
       const zero = growth || Boolean(frame.baselineMonth);
       const timeSeries = compared ? {area_comparison: {
         title: growth || useMean ? title : `${comparison} multi-year regional medians`, traces, note,
@@ -426,7 +452,8 @@
       }} : {
         series: traces[0].series, series_only: true, show_series: true, show_single: annual, monthly_cursor: !annual,
         period_label: annual ? "Year" : "Month", series_title: title, series_note: note,
-        band_label: "Interquartile range", observation_label: aggregated ? "Month" : growth ? "Paired station" : "Reporting station", zero_line: zero,
+        band_label: "Interquartile range", observation_label: aggregated ? "Month" : noaaGrowth ? "Station with fitted rate"
+          : growth ? "Paired station" : "Reporting station", zero_line: zero,
       };
       return {unit: growth ? `${frame.metric.unit}/year` : frame.metric.unit, ...timeSeries};
     }
@@ -452,7 +479,9 @@
         plot.hasData = Boolean(options);
         showRegionalChart(key, options);
         if (!options && aggregation !== "monthly") regionChart.textContent = "No complete periods. Choose monthly to see the available observations.";
-        if (!options && mode === "growth") regionChart.textContent = "No stations report all months in two consecutive years for this selection.";
+        if (!options && mode === "growth") regionChart.textContent = frame.metric.network === "noaa"
+          ? "The selected stations lack enough monthly observations to fit a seasonally adjusted trend."
+          : "No stations report all months in two consecutive years for this selection.";
         regionCsv.disabled = !options || downloading;
         window.setObservationChartMonth(regionChart, currentFrame?.month);
       }).catch(() => {
@@ -972,18 +1001,20 @@
         if (history) {
           const useMean = history === "mean";
           const growth = history === "growth";
+          const noaaGrowth = growth && frame.metric.network === "noaa";
           const unit = growth ? `${frame.metric.unit}/year` : frame.metric.unit;
           const results = await Promise.all(selections.map(selection => historicalSummary(frame, selection, {mode: history})));
           const {years} = results[0];
           const seasonal = history === "seasonal";
-          const fields = growth ? ["year", "growth_rate", "p25", "p75", "paired_stations"]
+          const fields = growth ? ["year", "growth_rate", "p25", "p75", noaaGrowth ? "stations_with_fitted_rate" : "paired_stations"]
             : aggregation !== "monthly" ? ["year", "period", "mean", "months"]
             : seasonal ? ["calendar_month", "mean_of_monthly_medians", "minimum", "maximum", "months", "first", "last"]
             : ["month", useMean ? "mean" : "median", "p25", "p75", "reporting"];
           const chart = aggregation === "monthly" ? history : aggregation.toLowerCase();
           downloadCsv(`obshub-${prefix}-${frame.metric.id}-${years[0]}-${years.at(-1)}-${chart}.csv`, [
             ...(multiple ? ["area", "region"] : []),
-            ...fields, "unit", "baseline_month", "south", "west", "north", "east", "source_urls", "credits", "citations",
+            ...fields, "unit", "baseline_month", ...(noaaGrowth ? ["growth_method"] : []),
+            "south", "west", "north", "east", "source_urls", "credits", "citations",
           ], results.flatMap(({series, bins, contributors}, index) => {
             const selection = selections[index];
             const metadata = exportAttribution(frame, contributors, attribution);
@@ -991,7 +1022,8 @@
               : seasonal ? bins.map(bin => [bin.month, bin.value, bin.low, bin.high, bin.count, bin.start, bin.end])
               : series.map(row => [row.date, row.value, row.low, row.high, row.count]);
             return values.map((row, offset) => [...(multiple ? [selection.id, selection.name || ""] : []),
-              ...row, unit, growth ? "" : frame.baselineMonth || "", ...coordinates(selection.bounds),
+              ...row, unit, growth ? "" : frame.baselineMonth || "",
+              ...(noaaGrowth ? ["station_deseasonalized_january_to_january"] : []), ...coordinates(selection.bounds),
               ...(offset ? ["", "", ""] : metadata)]);
           }));
         } else if (gaps) {

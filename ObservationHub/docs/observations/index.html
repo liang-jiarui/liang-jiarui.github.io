@@ -395,7 +395,7 @@ body:has(> .research-nav[data-page="map"]) {
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav data-research-nav class="research-nav" data-page="obshub" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../EarthModelHub/docs/simulations/index.html">Model</a><a href="index.html" aria-current="page">ObsHub</a><a href="figures/map/index.html">Map</a><a href="../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../../research-starter/papers/index.html">Paper</a><a href="../../../research-starter/paper-replicates/index.html">Paper replicates</a><a href="../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+<nav data-research-nav class="research-nav" data-page="obshub" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../EarthModelHub/docs/simulations/index.html">Model</a><a href="index.html" aria-current="page">ObsHub</a><a href="../../../map/index.html">Map</a><a href="../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../../research-starter/papers/index.html">Paper</a><a href="../../../research-starter/paper-replicates/index.html">Paper replicates</a><a href="../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
 <header class="masthead">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◒</span>ObservationHub</a>
@@ -738,10 +738,18 @@ body:has(> .research-nav[data-page="map"]) {
       "category": "Nitrogen deposition",
       "kind": "Station observations",
       "storage": "Existing archive",
-      "publisher": "NTN, CAPMoN, EMEP, NNDMN, EANET and INDAAF",
+      "publisher": "NTN, CAPMoN, EMEP, NNDMN and GHOST 1.5.1 contributing networks",
       "description": "Merged station-month precipitation chemistry and deposition fluxes with source, monitoring network and units. The Chinese NNDMN reports precipitation concentrations and bulk fluxes.",
       "path": "data/ndep",
       "links": [
+        {
+          "label": "GHOST 1.5.1 wet deposition and precipitation chemistry (CC BY 4.0)",
+          "url": "https://doi.org/10.5281/zenodo.15075961"
+        },
+        {
+          "label": "INDAAF monitoring in Africa",
+          "url": "https://indaaf.obs-mip.fr/"
+        },
         {
           "label": "NNDMN 1.0 data (China)",
           "url": "https://doi.org/10.6084/m9.figshare.7451357.v5"
@@ -759,7 +767,7 @@ body:has(> .research-nav[data-page="map"]) {
           "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/docs/projects.md#fire_ndep_csink"
         }
       ],
-      "coverage": "The public Gallery includes NTN, CAPMoN, EMEP and NNDMN. The local Gallery also includes EANET (including China) and INDAAF.",
+      "coverage": "Public station-month records include INDAAF in Africa and WMO-WDCPC from the GHOST 1.5.1 release. The local Gallery also uses original EANET and INDAAF archive series.",
       "listing": {
         "label": "Wet deposition",
         "variables": [

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:08:04Z",
+  "updated_at": "2026-12-07T02:36:45Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -2504,6 +2504,44 @@
         "初始状态"
       ],
       "description": "复用本地 CESM2.1.5 f09 可执行文件，冷启动离线陆面并积分一天，写出 CPU/GPU 共用的陆面和耦合器重启。"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 雨养 GPU 一个月",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra25_gpu_month",
+      "keywords": [
+        "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month",
+        "CLM-JAX 安装与性能试验",
+        "I1850Clm50BgcCrop",
+        "clmjax",
+        "f19 CRU-JRA",
+        "f19_cesm215_crujra25_gpu_month",
+        "f19_g17",
+        "smoke",
+        "v3.2.46"
+      ],
+      "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 2.5 三流气象强迫推进一个月。"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q 雨养 GPU 一个月",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra3q_gpu_month",
+      "keywords": [
+        "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month",
+        "CLM-JAX 安装与性能试验",
+        "I1850Clm50BgcCrop",
+        "clmjax",
+        "f19 CRU-JRA",
+        "f19_cesm215_crujra3q_gpu_month",
+        "f19_g17",
+        "smoke",
+        "v3.2.46"
+      ],
+      "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 3Q 三流气象强迫推进一个月。"
     },
     {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_month",
@@ -39650,19 +39688,23 @@
       "description": "Reproduce the burned-area workflow using GFED4.1s, one CESM2 member, XGBoost, leave-one-year-out validation and two SSPs. The experiment notes document differences in climate inputs and bias correction from the paper."
     },
     {
-      "id": "obshub:analysis:beijing_air_quality",
+      "id": "obshub:analysis:beijing-history",
       "hub": "ObsHub",
       "type": "Analysis",
-      "title": "Beijing hourly air quality",
-      "url": "../ObservationHub/docs/observations/?view=analysis&profile=beijing_air_quality",
+      "title": "Beijing air quality",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=beijing-history",
       "keywords": [
-        "2023-07-14 to 2023-07-15",
-        "Hourly PM₂.₅",
-        "Hourly ozone",
+        "2013-12-05 to 2014-05-31 · 225 of 237 expected daily station files",
+        "Carbon monoxide (CO)",
+        "Fine particulate matter (PM₂.₅)",
+        "Nitrogen dioxide (NO₂)",
+        "Ozone (O₃)",
+        "Particulate matter (PM10) (PM₁₀)",
+        "Sulfur dioxide (SO₂)",
         "beijing_air_quality"
       ],
-      "description": "Beijing monitoring station archive, beijing_all and beijing_extra.",
-      "content_hash": "c02122c6448b056472de095e11e9680c7d9cf0c59df20c2b2fcb686b8dd19039"
+      "description": "Beijing municipal station records cover the months leading up to the national archive. The archive includes the 5 December 2013 sample file for PM₂.₅ and PM₁₀. The four gases begin on 3 April 2014.",
+      "content_hash": "b4ed44b071f5ab0e72acadc2b16c27eb478459f1fcd1b68cd5c14f64988f7b4a"
     },
     {
       "id": "obshub:analysis:blended_tropomi_gosat_ch4",
@@ -39848,7 +39890,26 @@
         "cnemc_china"
       ],
       "description": "China National Environmental Monitoring Centre hourly station archive. Locations come from the 2022 station list.",
-      "content_hash": "952c41064839528f2fb0fadb468366213f089272bc71e285277d303d6846b65c"
+      "content_hash": "00ea6c495b863f97d596ff0e00a828f3ab7d7b129fa2901092b016a8340371b5"
+    },
+    {
+      "id": "obshub:analysis:cnemc-history",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "China air quality",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=cnemc-history",
+      "keywords": [
+        "2014-05-13 to 2025-12-31 · 4,235 of 4,251 expected daily station files",
+        "Carbon monoxide (CO)",
+        "Fine particulate matter (PM₂.₅)",
+        "Nitrogen dioxide (NO₂)",
+        "Ozone (O₃)",
+        "Particulate matter (PM10) (PM₁₀)",
+        "Sulfur dioxide (SO₂)",
+        "cnemc_china"
+      ],
+      "description": "Quotsoft's national station archive begins on 13 May 2014. Earlier Beijing municipal observations are available as a separate dataset. Gaseous concentrations before 1 September 2018 are converted from 273 K to 298.15 K at 101.325 kPa. The map uses the latest available coordinates per station code.",
+      "content_hash": "384e7c4aaa01ec5ec33aedd37ea9bb532d3281e56488b5f21eceb5f5f8dc4078"
     },
     {
       "id": "obshub:analysis:cobe_sst2_amip",
@@ -40054,21 +40115,54 @@
       "id": "obshub:analysis:ndep",
       "hub": "ObsHub",
       "type": "Analysis",
-      "title": "Observed wet nitrogen deposition",
+      "title": "Wet deposition",
       "url": "../ObservationHub/docs/observations/?view=analysis&profile=ndep",
       "keywords": [
+        "632 sites · 1977-10 to 2024-12 · CAPMoN, EMEP, NNDMN, NTN",
         "CAPMoN ammonium concentration",
+        "CAPMoN ammonium wet flux",
+        "CAPMoN calcium concentration",
+        "CAPMoN calcium wet flux",
+        "CAPMoN chloride concentration",
+        "CAPMoN chloride wet flux",
+        "CAPMoN magnesium concentration",
+        "CAPMoN magnesium wet flux",
         "CAPMoN nitrate concentration",
+        "CAPMoN nitrate wet flux",
+        "CAPMoN potassium concentration",
+        "CAPMoN potassium wet flux",
+        "CAPMoN sodium concentration",
+        "CAPMoN sodium wet flux",
+        "CAPMoN sulfate concentration",
+        "CAPMoN sulfate wet flux",
         "EMEP ammonium concentration",
+        "EMEP ammonium wet flux",
         "EMEP nitrate concentration",
-        "Illustrative precipitation chemistry samples and archived monthly deposition amounts",
+        "EMEP nitrate wet flux",
+        "NNDMN ammonium bulk flux",
+        "NNDMN ammonium concentration",
+        "NNDMN nitrate bulk flux",
+        "NNDMN nitrate concentration",
         "NTN ammonium concentration",
-        "NTN ammonium wet deposition",
+        "NTN ammonium wet flux",
+        "NTN calcium concentration",
+        "NTN calcium wet flux",
+        "NTN chloride concentration",
+        "NTN chloride wet flux",
+        "NTN magnesium concentration",
+        "NTN magnesium wet flux",
         "NTN nitrate concentration",
+        "NTN nitrate wet flux",
+        "NTN potassium concentration",
+        "NTN potassium wet flux",
+        "NTN sodium concentration",
+        "NTN sodium wet flux",
+        "NTN sulfate concentration",
+        "NTN sulfate wet flux",
         "ndep"
       ],
-      "description": "Concentration charts use the selected network's original precipitation chemistry files. The archived NTN monthly amounts use elemental nitrogen mass per area.",
-      "content_hash": "ac3c3974fe1eef51c66758fb4d9c0d13ceda0271d21886e24091bcda5107ffce"
+      "description": "Concentrations are monthly means, precipitation-weighted where available. Flux is the monthly amount per area. NNDMN samples include some dry deposition and its fluxes are listed under Bulk flux. Missing periods remain missing.",
+      "content_hash": "bb5975edf684f90b21ff498dbb2153babca5d5fbbbfddcad0473c57a0922340f"
     },
     {
       "id": "obshub:analysis:ndep_csink_reference",
@@ -40116,6 +40210,21 @@
       "content_hash": "8f8857cce4ba89fac244e0095d74b2c07817b45e803c6ba2844316345f1e1af3"
     },
     {
+      "id": "obshub:analysis:noaa_global_land_temperature",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NOAA global land surface air temperature",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=noaa_global_land_temperature",
+      "keywords": [
+        "1850-01 – 2026-10",
+        "NOAA annual global land air temperature anomaly",
+        "NOAA monthly global land air temperature anomaly",
+        "noaa_global_land_temperature"
+      ],
+      "description": "NOAA NCEI Climate at a Glance global land-only temperature departures. Anomalies relative to the 1901–2000 baseline reported by NOAA.",
+      "content_hash": "e304fa2ebbb82de301aa461d88c8a61a8556a2b76dc9918b6126411604b0809d"
+    },
+    {
       "id": "obshub:analysis:noaa_gml_global_sf6",
       "hub": "ObsHub",
       "type": "Analysis",
@@ -40149,18 +40258,20 @@
       "id": "obshub:analysis:nsidc_sea_ice_index_v4",
       "hub": "ObsHub",
       "type": "Analysis",
-      "title": "NSIDC Sea Ice Index v4",
+      "title": "NOAA/NSIDC Sea Ice Index v4",
       "url": "../ObservationHub/docs/observations/?view=analysis&profile=nsidc_sea_ice_index_v4",
       "keywords": [
         "1978-11 – 2026-11",
+        "Antarctic monthly sea ice area",
         "Antarctic monthly sea ice extent",
         "Antarctic sea ice extent in February",
+        "Arctic monthly sea ice area",
         "Arctic monthly sea ice extent",
         "Arctic sea ice extent in September",
         "nsidc_sea_ice_index_v4"
       ],
-      "description": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). NSIDC. DOI 10.7265/a98x-0f50. Subset: Northern and Southern Hemisphere monthly extent. Extent uses the 15% sea-ice concentration threshold. From January 2025 the source product uses AMSR2.",
-      "content_hash": "d6457b9bc1f91a831c4fecee7de60baf32b00fc3c90887359c7203f653eddbff"
+      "description": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). NSIDC. DOI 10.7265/a98x-0f50. Subset: Northern and Southern Hemisphere monthly area and extent. Extent uses the 15% sea-ice concentration threshold. From January 2025 the source product uses AMSR2.",
+      "content_hash": "8956c78a748d9bea8b6712070966328c165aee19697f7b12eac912fe3ba2ed42"
     },
     {
       "id": "obshub:analysis:omi_total_column_o3",
@@ -40290,6 +40401,20 @@
       "content_hash": "32391051bdc62323f8227efbf31aa90bbe751e0ae6d481dc6d15088e05e5a851"
     },
     {
+      "id": "obshub:dataset:aeronet_v3_l2",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "AERONET V3 Level 2.0 ground-based aerosol optical depth",
+      "url": "../ObservationHub/docs/observations/?dataset=aeronet_v3_l2",
+      "keywords": [
+        "Map snapshot · 18 stations · 1993-06 to 2019-11",
+        "NASA Goddard Space Flight Center / AERONET",
+        "Remote sensing",
+        "Station observations"
+      ],
+      "description": "Ground-based sun photometer AOD. The map averages NASA AERONET Version 3 Level 2.0 daily data from the selected sites distributed by AeroCom."
+    },
+    {
       "id": "obshub:dataset:airs_l3_daily_v7",
       "hub": "ObsHub",
       "type": "Dataset",
@@ -40307,15 +40432,15 @@
       "id": "obshub:dataset:beijing_air_quality",
       "hub": "ObsHub",
       "type": "Dataset",
-      "title": "Beijing hourly air quality station archive",
+      "title": "Beijing municipal air quality monitoring, early hourly station archive",
       "url": "../ObservationHub/docs/observations/?dataset=beijing_air_quality",
       "keywords": [
+        "2013-12-05 to 2014-05-31 · 225 of 237 expected daily station files",
         "Air quality",
         "Beijing Municipal Environmental Monitoring Center",
-        "PM₂.₅ starts in December 2013 and O₃ in April 2014. Both end October 11, 2025. Some years and days are missing.",
         "Station observations"
       ],
-      "description": "Original hourly station CSV files and annual ZIP archives. PM₂.₅ is from beijing_all and O₃ is from beijing_extra."
+      "description": "Beijing monitoring stations from December 2013 through May 2014, when the Quotsoft national station archive begins. The initial sample file on 5 December 2013 contains PM₂.₅, PM₁₀ and AQI. The four gases begin on 3 April 2014."
     },
     {
       "id": "obshub:dataset:blended_tropomi_gosat_ch4",
@@ -40481,12 +40606,12 @@
       "title": "China national air quality monitoring, hourly station and city archive",
       "url": "../ObservationHub/docs/observations/?dataset=cnemc_china",
       "keywords": [
+        "2014-05-13 to 2025-12-31 · 4,235 of 4,251 expected daily station files",
         "Air quality",
         "China National Environmental Monitoring Centre (CNEMC)",
-        "Station observations",
-        "The station archive covers 2,040 dates across part of 2014, all of 2017, 2020 and 2023–2024, and 2025 through December 20. The city archive covers 1,827 days a…"
+        "Station observations"
       ],
-      "description": "Original station and city CSV archives and successive station lists. The reader supports hourly O₃ and PM₂.₅ concentrations in µg/m³."
+      "description": "Hourly station CSVs and successive station lists. The original archive includes six pollutants, AQI, and published running statistics. Gallery and map data use monthly means of hourly concentrations."
     },
     {
       "id": "obshub:dataset:cobe_sst2_amip",
@@ -40543,6 +40668,20 @@
       "description": "Precipitation, air temperature and potential evapotranspiration data used by the project, including original downloads and extracted files."
     },
     {
+      "id": "obshub:dataset:ebas_aerosol_ions",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "EBAS particulate sulfate, nitrate and ammonium",
+      "url": "../ObservationHub/docs/observations/?dataset=ebas_aerosol_ions",
+      "keywords": [
+        "Air quality",
+        "Map snapshot · 28 stations · 2015-01 to 2021-12",
+        "NILU / EMEP / GHOST",
+        "Station observations"
+      ],
+      "description": "Near-surface aerosol ion monthly means from EBAS/EMEP via GHOST 1.5. PM₂.₅ and PM₁₀ fractions are shown separately with source measurement methods."
+    },
+    {
       "id": "obshub:dataset:fertilizer_nh3_measurements",
       "hub": "ObsHub",
       "type": "Dataset",
@@ -40594,6 +40733,20 @@
         "GHG_budget project archive"
       ],
       "description": "Multiple versions of CO₂, CH₄ and N₂O flux inversion products, including priors, posteriors and some original releases."
+    },
+    {
+      "id": "obshub:dataset:ghost_surface",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "GHOST 1.5 harmonised surface atmospheric composition",
+      "url": "../ObservationHub/docs/observations/?dataset=ghost_surface",
+      "keywords": [
+        "Air quality",
+        "Barcelona Supercomputing Center / original networks",
+        "Map snapshot · 555 stations · 2015-01 to 2022-03",
+        "Station observations"
+      ],
+      "description": "Harmonised surface pollutant observations. The map shows published, quality-filtered monthly values for the imported monitoring networks, retaining network identity and units."
     },
     {
       "id": "obshub:dataset:global_carbon_budget",
@@ -40693,6 +40846,32 @@
       "description": "Level 2 methane NetCDF files for 2009–2025, including the 2021 data used in the course."
     },
     {
+      "id": "obshub:dataset:gpcp_monthly_v33",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "GPCP Monthly v3.3 satellite–gauge precipitation",
+      "url": "../ObservationHub/docs/observations/?dataset=gpcp_monthly_v33",
+      "keywords": [
+        "Meteorology and soundings",
+        "NOAA NCEI / GPCP",
+        "Observation-derived products"
+      ],
+      "description": "Satellite–gauge monthly precipitation with error fields in the source archive. The map shows monthly mean precipitation rates on the native 0.5° grid for 2023."
+    },
+    {
+      "id": "obshub:dataset:gpm_imerg_v07_final",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NASA GPM IMERG V07B Final precipitation",
+      "url": "../ObservationHub/docs/observations/?dataset=gpm_imerg_v07_final",
+      "keywords": [
+        "Meteorology and soundings",
+        "NASA Global Precipitation Measurement Mission",
+        "Satellite retrievals"
+      ],
+      "description": "NASA multi-satellite Final Run precipitation. The map shows precipitation climatology from the V07B Final Run."
+    },
+    {
       "id": "obshub:dataset:huaihe_gnss_pwv",
       "hub": "ObsHub",
       "type": "Dataset",
@@ -40758,6 +40937,20 @@
         "Observation-derived products"
       ],
       "description": "Global mean surface temperature used to calibrate FaIR, with 173 annual values from 1850–2022."
+    },
+    {
+      "id": "obshub:dataset:igra_v2_2",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA IGRA v2.2 radiosonde archive",
+      "url": "../ObservationHub/docs/observations/?dataset=igra_v2_2",
+      "keywords": [
+        "Map snapshot · 945 stations · 2015-01 to 2026-11",
+        "Meteorology and soundings",
+        "NOAA National Centers for Environmental Information",
+        "Station observations"
+      ],
+      "description": "Quality-controlled global radiosonde archive. The map shows published monthly means at selected pressure levels for 00 UTC soundings."
     },
     {
       "id": "obshub:dataset:modis_mcd12q1_land_cover",
@@ -40874,15 +41067,15 @@
       "id": "obshub:dataset:ndep",
       "hub": "ObsHub",
       "type": "Dataset",
-      "title": "Atmospheric nitrogen deposition observations and reference data",
+      "title": "Wet deposition and precipitation chemistry",
       "url": "../ObservationHub/docs/observations/?dataset=ndep",
       "keywords": [
-        "Dates vary by network. The merged workbook reports monthly NH₄⁺ and NO₃⁻ wet deposition by station.",
-        "EANET, CAPMoN, NADP/NTN, INDAAF, EMEP and other networks and study authors",
+        "NTN, CAPMoN, EMEP, NNDMN and GHOST 1.5.1 contributing networks",
         "Nitrogen deposition",
+        "Public station-month records include INDAAF in Africa and WMO-WDCPC from the GHOST 1.5.1 release. The local Gallery also uses original EANET and INDAAF archive…",
         "Station observations"
       ],
-      "description": "Raw data, monthly wet deposition measurements, historical intermediate tables, literature and training workbooks."
+      "description": "Merged station-month precipitation chemistry and deposition fluxes with source, monitoring network and units. The Chinese NNDMN reports precipitation concentrations and bulk fluxes."
     },
     {
       "id": "obshub:dataset:ndep_csink_reference",
@@ -40896,6 +41089,20 @@
         "FireEarth and Fire_Ndep"
       ],
       "description": "Project workbook dated April 12, 2026. The chart shows model estimates of net biome production."
+    },
+    {
+      "id": "obshub:dataset:noaa_global_land_temperature",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA global land surface air temperature anomalies",
+      "url": "../ObservationHub/docs/observations/?dataset=noaa_global_land_temperature",
+      "keywords": [
+        "1850-01 – 2026-10",
+        "Climate and greenhouse gases",
+        "NOAA National Centers for Environmental Information",
+        "Observation-derived products"
+      ],
+      "description": "Climate at a Glance global land temperature departures, with published monthly values and equal-weight means for complete calendar years."
     },
     {
       "id": "obshub:dataset:noaa_gml_global_mole_fractions",
@@ -40970,7 +41177,7 @@
       "id": "obshub:dataset:nsidc_sea_ice_index_v4",
       "hub": "ObsHub",
       "type": "Dataset",
-      "title": "NSIDC Sea Ice Index v4 monthly extent",
+      "title": "NOAA/NSIDC Sea Ice Index v4 monthly area and extent",
       "url": "../ObservationHub/docs/observations/?dataset=nsidc_sea_ice_index_v4",
       "keywords": [
         "1978-11 – 2026-11",
@@ -40978,7 +41185,7 @@
         "National Snow and Ice Data Center",
         "Observation-derived products"
       ],
-      "description": "Monthly Arctic and Antarctic sea ice extent from passive microwave observations. Includes same-month comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50."
+      "description": "Monthly Arctic and Antarctic sea ice area and extent from passive microwave observations. Includes same-month extent comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50."
     },
     {
       "id": "obshub:dataset:oco2_xco2_l2_lite",
@@ -41064,6 +41271,20 @@
       "description": "24 NetCDF files compiled for the project, covering greenhouse gas concentrations, surface temperature, precipitation, sea surface temperature, ocean heat content, carbon budgets, radiative forcing and related evaluation quantities."
     },
     {
+      "id": "obshub:dataset:pandonia_pgn_l2",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "Pandonia Global Network Pandora L2 total NO₂ columns",
+      "url": "../ObservationHub/docs/observations/?dataset=pandonia_pgn_l2",
+      "keywords": [
+        "Map snapshot · 8 stations · 2025-01 to 2025-10",
+        "Pandonia Global Network / NASA / ESA",
+        "Remote sensing",
+        "Station observations"
+      ],
+      "description": "Ground-based direct-sun Pandora retrievals of total vertical NO₂ columns. The map uses quality-assured monthly values calculated from official rnvs3p1-8 data."
+    },
+    {
       "id": "obshub:dataset:pomino_tropomi_no2",
       "hub": "ObsHub",
       "type": "Dataset",
@@ -41103,6 +41324,20 @@
         "Tracking Air Pollution in China (TAP)"
       ],
       "description": "Extracted v1 and v2 files and original ZIP archives for daily O₃. The archive preserves the source directory structure by version and year."
+    },
+    {
+      "id": "obshub:dataset:tccon_ggg2020",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "TCCON GGG2020 ground-based greenhouse gas columns",
+      "url": "../ObservationHub/docs/observations/?dataset=tccon_ggg2020",
+      "keywords": [
+        "Climate and greenhouse gases",
+        "Map snapshot · 4 stations · 2004-07 to 2025-07",
+        "Station observations",
+        "Total Carbon Column Observing Network / CaltechDATA"
+      ],
+      "description": "Ground-based FTIR retrievals of column-averaged dry-air mole fractions. The map shows monthly means from selected quality-controlled GGG2020 station releases and retains station DOIs."
     },
     {
       "id": "obshub:dataset:tropomi_ch4_l2",
@@ -41690,6 +41925,226 @@
   ],
   "recent": [
     {
+      "id": "obshub:analysis:beijing-history",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "Beijing air quality",
+      "description": "Beijing municipal station records cover the months leading up to the national archive. The archive includes the 5 December 2013 sample file for PM₂.₅ and PM₁₀. The four gases begin on 3 April 2014.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=beijing-history",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:analysis:cnemc-history",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "China air quality",
+      "description": "Quotsoft's national station archive begins on 13 May 2014. Earlier Beijing municipal observations are available as a separate dataset. Gaseous concentrations before 1 September 2018 are converted from 273 K to 298.15 K at 101.325 kPa. The map uses the latest available coordinates per station code.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=cnemc-history",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:analysis:noaa_global_land_temperature",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NOAA global land surface air temperature",
+      "description": "NOAA NCEI Climate at a Glance global land-only temperature departures. Anomalies relative to the 1901–2000 baseline reported by NOAA.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=noaa_global_land_temperature",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:aeronet_v3_l2",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "AERONET V3 Level 2.0 ground-based aerosol optical depth",
+      "description": "Ground-based sun photometer AOD. The map averages NASA AERONET Version 3 Level 2.0 daily data from the selected sites distributed by AeroCom.",
+      "url": "../ObservationHub/docs/observations/?dataset=aeronet_v3_l2",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:ebas_aerosol_ions",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "EBAS particulate sulfate, nitrate and ammonium",
+      "description": "Near-surface aerosol ion monthly means from EBAS/EMEP via GHOST 1.5. PM₂.₅ and PM₁₀ fractions are shown separately with source measurement methods.",
+      "url": "../ObservationHub/docs/observations/?dataset=ebas_aerosol_ions",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:ghost_surface",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "GHOST 1.5 harmonised surface atmospheric composition",
+      "description": "Harmonised surface pollutant observations. The map shows published, quality-filtered monthly values for the imported monitoring networks, retaining network identity and units.",
+      "url": "../ObservationHub/docs/observations/?dataset=ghost_surface",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:gpcp_monthly_v33",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "GPCP Monthly v3.3 satellite–gauge precipitation",
+      "description": "Satellite–gauge monthly precipitation with error fields in the source archive. The map shows monthly mean precipitation rates on the native 0.5° grid for 2023.",
+      "url": "../ObservationHub/docs/observations/?dataset=gpcp_monthly_v33",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:gpm_imerg_v07_final",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NASA GPM IMERG V07B Final precipitation",
+      "description": "NASA multi-satellite Final Run precipitation. The map shows precipitation climatology from the V07B Final Run.",
+      "url": "../ObservationHub/docs/observations/?dataset=gpm_imerg_v07_final",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:igra_v2_2",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA IGRA v2.2 radiosonde archive",
+      "description": "Quality-controlled global radiosonde archive. The map shows published monthly means at selected pressure levels for 00 UTC soundings.",
+      "url": "../ObservationHub/docs/observations/?dataset=igra_v2_2",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:noaa_global_land_temperature",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA global land surface air temperature anomalies",
+      "description": "Climate at a Glance global land temperature departures, with published monthly values and equal-weight means for complete calendar years.",
+      "url": "../ObservationHub/docs/observations/?dataset=noaa_global_land_temperature",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:pandonia_pgn_l2",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "Pandonia Global Network Pandora L2 total NO₂ columns",
+      "description": "Ground-based direct-sun Pandora retrievals of total vertical NO₂ columns. The map uses quality-assured monthly values calculated from official rnvs3p1-8 data.",
+      "url": "../ObservationHub/docs/observations/?dataset=pandonia_pgn_l2",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:dataset:tccon_ggg2020",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "TCCON GGG2020 ground-based greenhouse gas columns",
+      "description": "Ground-based FTIR retrievals of column-averaged dry-air mole fractions. The map shows monthly means from selected quality-controlled GGG2020 station releases and retains station DOIs.",
+      "url": "../ObservationHub/docs/observations/?dataset=tccon_ggg2020",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 雨养 GPU 一个月",
+      "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 2.5 三流气象强迫推进一个月。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra25_gpu_month",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q 雨养 GPU 一个月",
+      "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 3Q 三流气象强迫推进一个月。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra3q_gpu_month",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "added"
+    },
+    {
+      "id": "obshub:analysis:cnemc-2023",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "2023 China air quality",
+      "description": "China National Environmental Monitoring Centre hourly station archive. Locations come from the 2022 station list.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=cnemc-2023",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:analysis:ndep",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "Wet deposition",
+      "description": "Concentrations are monthly means, precipitation-weighted where available. Flux is the monthly amount per area. NNDMN samples include some dry deposition and its fluxes are listed under Bulk flux. Missing periods remain missing.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=ndep",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:analysis:nsidc_sea_ice_index_v4",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "NOAA/NSIDC Sea Ice Index v4",
+      "description": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). NSIDC. DOI 10.7265/a98x-0f50. Subset: Northern and Southern Hemisphere monthly area and extent. Extent uses the 15% sea-ice concentration threshold. From January 2025 the source product uses AMSR2.",
+      "url": "../ObservationHub/docs/observations/?view=analysis&profile=nsidc_sea_ice_index_v4",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:dataset:beijing_air_quality",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "Beijing municipal air quality monitoring, early hourly station archive",
+      "description": "Beijing monitoring stations from December 2013 through May 2014, when the Quotsoft national station archive begins. The initial sample file on 5 December 2013 contains PM₂.₅, PM₁₀ and AQI. The four gases begin on 3 April 2014.",
+      "url": "../ObservationHub/docs/observations/?dataset=beijing_air_quality",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:dataset:cnemc_china",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "China national air quality monitoring, hourly station and city archive",
+      "description": "Hourly station CSVs and successive station lists. The original archive includes six pollutants, AQI, and published running statistics. Gallery and map data use monthly means of hourly concentrations.",
+      "url": "../ObservationHub/docs/observations/?dataset=cnemc_china",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:dataset:ndep",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "Wet deposition and precipitation chemistry",
+      "description": "Merged station-month precipitation chemistry and deposition fluxes with source, monitoring network and units. The Chinese NNDMN reports precipitation concentrations and bulk fluxes.",
+      "url": "../ObservationHub/docs/observations/?dataset=ndep",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:dataset:nsidc_sea_ice_index_v4",
+      "hub": "ObsHub",
+      "type": "Dataset",
+      "title": "NOAA/NSIDC Sea Ice Index v4 monthly area and extent",
+      "description": "Monthly Arctic and Antarctic sea ice area and extent from passive microwave observations. Includes same-month extent comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50.",
+      "url": "../ObservationHub/docs/observations/?dataset=nsidc_sea_ice_index_v4",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "updated"
+    },
+    {
+      "id": "obshub:analysis:beijing_air_quality",
+      "hub": "ObsHub",
+      "type": "Analysis",
+      "title": "Beijing hourly air quality",
+      "description": "Beijing monitoring station archive, beijing_all and beijing_extra.",
+      "url": "../ObservationHub/docs/observations/",
+      "date": "2026-12-07T02:36:45Z",
+      "change": "removed"
+    },
+    {
       "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_month",
       "hub": "EMH",
       "type": "Simulation",
@@ -41919,24 +42374,6 @@
       "change": "added"
     },
     {
-      "id": "emh:task:eamxx_smoke",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "EAMxx (SCREAM) · Online smoke test",
-      "url": "../EarthModelHub/docs/simulations/?task=eamxx_smoke",
-      "date": "2026-12-06T02:17:53Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@cesm213_install/cesm/cesm2_1_3/f2000climo_one_day",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CESM 2.1.3 · F2000climo 一天",
-      "url": "../EarthModelHub/docs/simulations/?q=%40cesm213_install%2Fcesm%2Fcesm2_1_3%2Ff2000climo_one_day",
-      "date": "2026-12-06T02:17:53Z",
-      "change": "added"
-    },
-    {
       "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
@@ -41977,16 +42414,6 @@
       "change": "added"
     },
     {
-      "id": "obshub:analysis:nsidc_sea_ice_index_v4",
-      "hub": "ObsHub",
-      "type": "Analysis",
-      "title": "NSIDC Sea Ice Index v4",
-      "description": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and Stafford, T. (2025). Sea Ice Index, Version 4 (G02135). NSIDC. DOI 10.7265/a98x-0f50. Subset: Northern and Southern Hemisphere monthly extent. Extent uses the 15% sea-ice concentration threshold. From January 2025 the source product uses AMSR2.",
-      "url": "../ObservationHub/docs/observations/?view=analysis&profile=nsidc_sea_ice_index_v4",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
       "id": "mlhub:dataset:era5_ocean_t62",
       "hub": "MLHub",
       "type": "Dataset",
@@ -42013,16 +42440,6 @@
       "title": "NOAA GML global monthly atmospheric SF₆",
       "description": "Monthly sulfur hexafluoride dry-air mole fractions from the global marine surface network, with the published uncertainty where available. The chart begins in 2001.",
       "url": "../ObservationHub/docs/observations/?dataset=noaa_gml_global_sf6",
-      "date": "2026-12-05T02:42:32Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:nsidc_sea_ice_index_v4",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "NSIDC Sea Ice Index v4 monthly extent",
-      "description": "Monthly Arctic and Antarctic sea ice extent from passive microwave observations. Includes same-month comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50.",
-      "url": "../ObservationHub/docs/observations/?dataset=nsidc_sea_ice_index_v4",
       "date": "2026-12-05T02:42:32Z",
       "change": "added"
     },
@@ -42125,186 +42542,6 @@
       "url": "../MachineLearningHub/docs/gallery/?item=ndep-station-scatter",
       "date": "2026-12-02T06:42:04Z",
       "change": "updated"
-    },
-    {
-      "id": "obshub:dataset:airs_l3_daily_v7",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Aqua AIRS Level 3 daily atmosphere v7",
-      "description": "AIRS3STD infrared-only daily 1° HDF grids contain atmospheric temperature and humidity profiles, cloud and trace-gas fields.",
-      "url": "../ObservationHub/docs/observations/?dataset=airs_l3_daily_v7",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:gosat2_ch4_ocpr_v1",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "GOSAT-2 Level 2 CH₄ OCPR v1",
-      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
-      "url": "../ObservationHub/docs/observations/?dataset=gosat2_ch4_ocpr_v1",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:gosat2_ch4_ocpr_v2",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "GOSAT-2 Level 2 CH₄ OCPR v2",
-      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
-      "url": "../ObservationHub/docs/observations/?dataset=gosat2_ch4_ocpr_v2",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:gosat2_ch4_ocpr_v3",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "GOSAT-2 Level 2 CH₄ OCPR v3",
-      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
-      "url": "../ObservationHub/docs/observations/?dataset=gosat2_ch4_ocpr_v3",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:gosat_ch4_ocpr_v10",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "GOSAT Level 2 CH₄ OCPR v10",
-      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
-      "url": "../ObservationHub/docs/observations/?dataset=gosat_ch4_ocpr_v10",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:gosat_ch4_ocpr_v11",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "GOSAT Level 2 CH₄ OCPR v11",
-      "description": "Level 2 OCPR column-average methane retrievals in NetCDF, organized by year.",
-      "url": "../ObservationHub/docs/observations/?dataset=gosat_ch4_ocpr_v11",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:modis_mcd12q1_land_cover",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "MODIS MCD12Q1 v061 annual land cover",
-      "description": "500 m annual land cover classifications from Terra and Aqua in HDF tiles.",
-      "url": "../ObservationHub/docs/observations/?dataset=modis_mcd12q1_land_cover",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:modis_mcd14ml_active_fire",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "MODIS MCD14ML monthly active fire locations",
-      "description": "Monthly text tables of Terra and Aqua fire detections with coordinates, observation times and fire radiative power. The archive holds Collections 6 and 6.1.",
-      "url": "../ObservationHub/docs/observations/?dataset=modis_mcd14ml_active_fire",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:modis_mcd64a1_burned_area",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "MODIS MCD64A1 v061 monthly burned area",
-      "description": "Level 3 monthly 500 m HDF tiles from Terra and Aqua with burn dates and quality flags.",
-      "url": "../ObservationHub/docs/observations/?dataset=modis_mcd64a1_burned_area",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:modis_mod13a3_vegetation_indices",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "MODIS MOD13A3 v061 monthly vegetation indices",
-      "description": "Terra Level 3 monthly 1 km HDF tiles with NDVI and EVI.",
-      "url": "../ObservationHub/docs/observations/?dataset=modis_mod13a3_vegetation_indices",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:mopitt_co_l2_v10",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Terra MOPITT Level 2 CO v10",
-      "description": "MOP02J HDF-EOS5 files with CO profiles and total columns jointly retrieved from near- and thermal-infrared radiances.",
-      "url": "../ObservationHub/docs/observations/?dataset=mopitt_co_l2_v10",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:oco2_xco2_l2_lite",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "OCO-2 Level 2 Lite XCO₂",
-      "description": "Daily NetCDF files of column-average CO₂ retrievals, organized by v10, v11.1, v11.2, v11.3.",
-      "url": "../ObservationHub/docs/observations/?dataset=oco2_xco2_l2_lite",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:oco3_xco2_l2_lite",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "OCO-3 Level 2 Lite XCO₂",
-      "description": "Daily NetCDF files of column-average CO₂ retrievals, organized by v10, v11.",
-      "url": "../ObservationHub/docs/observations/?dataset=oco3_xco2_l2_lite",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:omi_hcho_l2_v003",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Aura OMI Level 2 HCHO V003",
-      "description": "OMHCHO V003 orbital HDF-EOS5 files with formaldehyde column retrievals.",
-      "url": "../ObservationHub/docs/observations/?dataset=omi_hcho_l2_v003",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:omi_no2_l2_v003",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Aura OMI Level 2 NO₂ V003",
-      "description": "OMNO2 V003 orbital HDF-EOS5 files with nitrogen dioxide column retrievals.",
-      "url": "../ObservationHub/docs/observations/?dataset=omi_no2_l2_v003",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:pomino_tropomi_no2",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "POMINO–TROPOMI East Asian tropospheric NO₂",
-      "description": "East Asian tropospheric NO₂ columns from Peking University's POMINO algorithm. The shared archive holds the v1, v1.2, v1.2.2 and v2 directories with Level 2 orbits, Level 3 daily and monthly grids and documentation.",
-      "url": "../ObservationHub/docs/observations/?dataset=pomino_tropomi_no2",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:tropomi_ch4_l2",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "Sentinel-5P TROPOMI Level 2 operational CH₄",
-      "description": "Operational column-average CH₄ retrievals in offline NetCDF and reprocessed ZIP files. The 2019 holdings contain selected orbits.",
-      "url": "../ObservationHub/docs/observations/?dataset=tropomi_ch4_l2",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
-    },
-    {
-      "id": "obshub:dataset:tropomi_ch4_sron_0017",
-      "hub": "ObsHub",
-      "type": "Dataset",
-      "title": "TROPOMI Level 2 CH₄ SRON RemoTeC 0017",
-      "description": "SRON research retrievals of column-average CH₄ in orbital NetCDF files tagged 0017 in their filenames.",
-      "url": "../ObservationHub/docs/observations/?dataset=tropomi_ch4_sron_0017",
-      "date": "2026-12-02T05:52:47Z",
-      "change": "added"
     },
     {
       "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",

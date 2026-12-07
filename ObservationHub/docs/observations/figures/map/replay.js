@@ -70,7 +70,8 @@
   window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onDatasetChoice, onPrepare, onFrame,
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
     showLatitudeLines,
-    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, timeComparison, linkedDiscover, indicators, downloadCsv}) => {
+    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, downloadCsv,
+    timeComparison, linkedDiscover, indicators}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
     const metricSelect = byId("replay-metric");

@@ -1,0 +1,320 @@
+{
+  "report_id": "clmjax-f09-f19-performance-diagnosis",
+  "analysis_date": "2026-12-07",
+  "definition": {
+    "simulation_year_days": 365,
+    "sypd": "3600 / (365 × wall seconds per model hour)"
+  },
+  "paper": {
+    "reference": "https://arxiv.org/html/2611.34574v1",
+    "grid": "f09_g17",
+    "model": "CESM2.1.3 I2000Clm50BgcCrop",
+    "simulated_model_hours": 43800,
+    "timing_excludes": [
+      "initialization",
+      "file output",
+      "JAX compilation"
+    ],
+    "table_1": {
+      "NVIDIA A800 GPU": {
+        "seconds_per_model_hour": 0.7692,
+        "sypd": 12.822430705447397
+      },
+      "ifort, 64 cores": {
+        "seconds_per_model_hour": 1.9805,
+        "sypd": 4.9800624582833315
+      },
+      "gfortran, 64 cores": {
+        "seconds_per_model_hour": 3.1095,
+        "sypd": 3.171896992645164
+      }
+    },
+    "mean_gpu_utilization_percent": 96.8,
+    "cpu": "AMD EPYC 7542",
+    "gpu_software": {
+      "jax": "0.10.2",
+      "jaxlib": "0.10.2",
+      "cuda": "12.9"
+    }
+  },
+  "emh_f09_gpu": {
+    "case_id": "@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
+    "attempt": "e851e37a70ba413d8f2f533ded2387c3",
+    "forcing": "GSWP3",
+    "hardware": "NVIDIA A100 80GB PCIe",
+    "completed_steps": 17520,
+    "land_gridcells": 21013,
+    "columns": 134342,
+    "patches": 192418,
+    "land_trajectory_complete": true,
+    "science_clean": true,
+    "launcher_exit_code": 143,
+    "steady_steps_without_writes": {
+      "wall_seconds": 7308.535419672728,
+      "model_hours": 8736,
+      "seconds_per_model_hour": 0.8365997504204129,
+      "sypd": 11.7894054996714
+    },
+    "steady_including_forcing_and_output": {
+      "wall_seconds": 9091.329016432166,
+      "model_hours": 8736,
+      "seconds_per_model_hour": 1.0406741090238285,
+      "sypd": 9.477523859877541
+    },
+    "full_process": {
+      "wall_seconds": 11737.18049550429,
+      "model_hours": 8760,
+      "seconds_per_model_hour": 1.339860787158024,
+      "sypd": 7.361222742812375
+    },
+    "endpoint_checkpoint_sha256": "c00ec96b03d867d422528bad41c37765d07ebc214a3eb3e55bb8226ab6a31dcd",
+    "sources": [
+      {
+        "path": "run/clmjax/f09_performance/gpu/runs/e851e37a70ba413d8f2f533ded2387c3/timing.json",
+        "sha256": "7be7e99139733590c2f44eedcb7896ce634eaa16da1ea740b3be90e78980031f"
+      },
+      {
+        "path": "run/clmjax/f09_performance/gpu/runs/e851e37a70ba413d8f2f533ded2387c3/output/land_trajectory_summary.json",
+        "sha256": "918e1c27ea14df5b92625f0c7850a0288969443ca04b15540e5666a0925e1e6d"
+      },
+      {
+        "path": "run/clmjax/f09_performance/gpu/launch-gpu-tcmalloc.log",
+        "sha256": "24afeb160779f8098426722bae774e3f1d599906411746b03cf6a15f29a41ade"
+      }
+    ]
+  },
+  "emh_f09_native_seed": {
+    "case_id": "@clmjax/cesm/cesm2_1_5/f09_performance_seed",
+    "active_mpi_processes": 16,
+    "metric": "first-day CESM land component; initial-state preparation",
+    "timing": {
+      "wall_seconds": 41.208,
+      "model_hours": 24,
+      "seconds_per_model_hour": 1.7169999999999999,
+      "sypd": 5.744329469208001
+    },
+    "source": {
+      "path": "run/clmjax/f09_performance/native_ssh/case/clmjax_f09_performance_seed/timing/cesm_timing.clmjax_f09_performance_seed.261206-111519",
+      "sha256": "8a9538a4ba96cb4bbc9be57f1dd09fc18b6cee598c5f02633294a47923702b92"
+    }
+  },
+  "emh_f19_cpu": {
+    "case_id": "@fireearth_gcb2026_bgc_crop/cesm/cesm2_3_alpha17e/ad",
+    "forcing": "CRU-JRA 3Q",
+    "model": "CESM2.3 alpha17e FireEarth AD",
+    "land_mpi_processes": 64,
+    "first_model_date": "0111-01-02T00:00:00",
+    "last_model_date": "0121-01-01T00:00:00",
+    "wall_clock_start_cst": "2026-12-07T07:40:47",
+    "wall_clock_stop_cst": "2026-12-07T12:22:20",
+    "metric": "elapsed wall interval between first and last coupler progress lines",
+    "timing": {
+      "wall_seconds": 16893.0,
+      "model_hours": 87576,
+      "seconds_per_model_hour": 0.1928953137845985,
+      "sypd": 51.13143240817101
+    },
+    "sources": [
+      {
+        "path": "archive/cesm/cesm2_3_alpha17e/fireearth_clm50_gcb2026_bgc_crop_f19_ad/logs/med.log.261207-074004.gz",
+        "sha256": "b6dac838d9d339eca7a6e745b71346dc2c3a63c8b27b334f200f2824249c471c"
+      },
+      {
+        "path": "cases/cesm/cesm2_3_alpha17e/fireearth_clm50_gcb2026_bgc_crop_f19_ad/env_mach_pes.xml",
+        "sha256": "f4eecfcbda1aa61f246f73db38ab664844e494c535b2763e023ba64aedcbd261"
+      }
+    ]
+  },
+  "emh_f19_gpu": [
+    {
+      "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_year",
+      "attempt": "058fce4a7e9a4a2293a305c86b8e34e4",
+      "forcing": "CRU-JRA 2.5",
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "land_gridcells": 5666,
+      "columns": 40327,
+      "patches": 58386,
+      "start": "0001-01-02T00:00:00",
+      "stop": "0002-01-02T00:00:00",
+      "completed_steps": 17520,
+      "history_files": 730,
+      "daily_carbon_nitrogen_checks_passed": 365,
+      "normal_step_count": 17470,
+      "profiled_steps": [
+        200,
+        201
+      ],
+      "steady_steps_without_writes": {
+        "wall_seconds": 4958.85014840588,
+        "model_hours": 8735.0,
+        "seconds_per_model_hour": 0.567698929411091,
+        "sypd": 17.373669717611847
+      },
+      "steady_including_forcing_and_output": {
+        "wall_seconds": 5460.368183329701,
+        "model_hours": 8735.0,
+        "seconds_per_model_hour": 0.6251137015832514,
+        "sypd": 15.777951552892974
+      },
+      "full_trajectory": {
+        "wall_seconds": 7447.220095600933,
+        "model_hours": 8760,
+        "seconds_per_model_hour": 0.8501392803197412,
+        "sypd": 11.601644491618613
+      },
+      "endpoint_checkpoint_sha256": "e76780b17bc181e36c5894641c368d50a962efd599264ba3b5cedd6f9e379815",
+      "synchronized_step_201_seconds": {
+        "stage010_glacier_fraction_initialization": 0.006036456674337387,
+        "stage140_atmospheric": 0.006001479923725128,
+        "stage200_canopy": 0.007319975644350052,
+        "stage230_radiation": 0.007360097020864487,
+        "stage240_canopy_temperature": 0.006951194256544113,
+        "stage250_bare_ground": 0.008394487202167511,
+        "stage260_canopy_flux": 0.23119692876935005,
+        "stage270_urban_flux": 0.01008044183254242,
+        "stage280_lake_flux": 0.008906576782464981,
+        "stage290_irrigation_demand": 0.006111614406108856,
+        "stage300_dust": 0.0067422352731227875,
+        "stage310_voc": 0.005817092955112457,
+        "stage320_lake_temperature": 0.006690822541713715,
+        "stage330_soil_temperature": 0.016619011759757996,
+        "stage340_glacier_ice_melt": 0.008725084364414215,
+        "stage345_soil_fluxes": 0.00859135389328003,
+        "stage350_patch_to_column": 0.004983212798833847,
+        "stage360_hydrology_no_drainage": 0.03557593375444412,
+        "stage365_glacier_surface_mass_balance": 0.008909355849027634,
+        "stage370_nonlake_aerosol_masses": 0.004288576543331146,
+        "stage380_lake_hydrology": 0.012253504246473312,
+        "stage385_lake_aerosol_masses": 0.007873967289924622,
+        "stage390_lake_snow_age": 0.004353512078523636,
+        "stage395_urban_snow_fraction": 0.004254013299942017,
+        "stage400_nonlake_snow_age": 0.004271887242794037,
+        "stage410_active_layer": 0.0028651393949985504,
+        "stage420_ecosystem_dynamics_pre_drainage": 0.06544610112905502,
+        "stage440_dry_deposition_velocity": 0.005849570035934448,
+        "stage450_hydrology_drainage": 0.009839095175266266,
+        "stage460_ecosystem_dynamics_post_drainage": 0.017634324729442596,
+        "stage480_balance_check": 0.0066735148429870605,
+        "stage490_carbon_nitrogen_balance_check": 0.005827423185110092,
+        "stage500_methane": 0.017881833016872406,
+        "stage510_surface_albedo": 0.023323073983192444,
+        "stage520_urban_albedo": 0.005648486316204071,
+        "stage530_land_to_atmosphere": 0.006603717803955078,
+        "stage540_land_to_glacier": 0.009133849292993546,
+        "stage550_diagnostics_and_accumulators": 0.004362784326076508,
+        "stage570_end_of_step_vegetation": 0.004220578819513321
+      },
+      "sources": [
+        {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_year/runs/058fce4a7e9a4a2293a305c86b8e34e4/verification.json",
+          "sha256": "314fe6bad90487e4981fadbc35aa6145298fa0cdbac04dc4b49536788b1667f6"
+        },
+        {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_year/runs/058fce4a7e9a4a2293a305c86b8e34e4/output/land_trajectory_summary.json",
+          "sha256": "9f6f4133bdc66e3ad083f6d35a82eb7b7634c8642e179e09d8359320ad6a6e70"
+        }
+      ]
+    },
+    {
+      "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_year",
+      "attempt": "0ce5bd3bf831467491c89024e6c3a1ef",
+      "forcing": "CRU-JRA 3Q",
+      "hardware": "NVIDIA A100 80GB PCIe",
+      "land_gridcells": 5666,
+      "columns": 40327,
+      "patches": 58386,
+      "start": "0001-01-02T00:00:00",
+      "stop": "0002-01-02T00:00:00",
+      "completed_steps": 17520,
+      "history_files": 730,
+      "daily_carbon_nitrogen_checks_passed": 365,
+      "normal_step_count": 17470,
+      "profiled_steps": [
+        200,
+        201
+      ],
+      "steady_steps_without_writes": {
+        "wall_seconds": 5332.976449899375,
+        "model_hours": 8735.0,
+        "seconds_per_model_hour": 0.6105296450943761,
+        "sypd": 16.154848135352225
+      },
+      "steady_including_forcing_and_output": {
+        "wall_seconds": 5584.881076600403,
+        "model_hours": 8735.0,
+        "seconds_per_model_hour": 0.639368182781958,
+        "sypd": 15.426187858950271
+      },
+      "full_trajectory": {
+        "wall_seconds": 7570.20062430948,
+        "model_hours": 8760,
+        "seconds_per_model_hour": 0.8641781534599863,
+        "sypd": 11.413171762258417
+      },
+      "endpoint_checkpoint_sha256": "5567d6f11f93190fdf4bed14f1fbe8e02ba02fa88fc3cbf92f7ce30fd0cd5586",
+      "synchronized_step_201_seconds": {
+        "stage010_glacier_fraction_initialization": 0.005921836942434311,
+        "stage140_atmospheric": 0.0063218772411346436,
+        "stage200_canopy": 0.007210712879896164,
+        "stage230_radiation": 0.0074884966015815735,
+        "stage240_canopy_temperature": 0.007134284824132919,
+        "stage250_bare_ground": 0.008519094437360764,
+        "stage260_canopy_flux": 0.05806650593876839,
+        "stage270_urban_flux": 0.009329549968242645,
+        "stage280_lake_flux": 0.00869181752204895,
+        "stage290_irrigation_demand": 0.006240092217922211,
+        "stage300_dust": 0.006776515394449234,
+        "stage310_voc": 0.005896221846342087,
+        "stage320_lake_temperature": 0.006719972938299179,
+        "stage330_soil_temperature": 0.0167810320854187,
+        "stage340_glacier_ice_melt": 0.007397789508104324,
+        "stage345_soil_fluxes": 0.00860978290438652,
+        "stage350_patch_to_column": 0.0050506554543972015,
+        "stage360_hydrology_no_drainage": 0.035299986600875854,
+        "stage365_glacier_surface_mass_balance": 0.008752886205911636,
+        "stage370_nonlake_aerosol_masses": 0.0044383704662323,
+        "stage380_lake_hydrology": 0.012458711862564087,
+        "stage385_lake_aerosol_masses": 0.00807994231581688,
+        "stage390_lake_snow_age": 0.004514753818511963,
+        "stage395_urban_snow_fraction": 0.00440196692943573,
+        "stage400_nonlake_snow_age": 0.004462782293558121,
+        "stage410_active_layer": 0.002922099083662033,
+        "stage420_ecosystem_dynamics_pre_drainage": 0.0651625245809555,
+        "stage440_dry_deposition_velocity": 0.005943771451711655,
+        "stage450_hydrology_drainage": 0.009974800050258636,
+        "stage460_ecosystem_dynamics_post_drainage": 0.017967093735933304,
+        "stage480_balance_check": 0.006705809384584427,
+        "stage490_carbon_nitrogen_balance_check": 0.006014317274093628,
+        "stage500_methane": 0.017801877111196518,
+        "stage510_surface_albedo": 0.022255897521972656,
+        "stage520_urban_albedo": 0.0057897865772247314,
+        "stage530_land_to_atmosphere": 0.006734505295753479,
+        "stage540_land_to_glacier": 0.008841145783662796,
+        "stage550_diagnostics_and_accumulators": 0.004557650536298752,
+        "stage570_end_of_step_vegetation": 0.004388280212879181
+      },
+      "sources": [
+        {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_year/runs/0ce5bd3bf831467491c89024e6c3a1ef/verification.json",
+          "sha256": "9b158fd0707bad630037a87887f98b61e0ace329aef766caba061a8d87e817ac"
+        },
+        {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_year/runs/0ce5bd3bf831467491c89024e6c3a1ef/output/land_trajectory_summary.json",
+          "sha256": "46a3920ab2de943feeb7747428151a389c40f78804c5ab0b1b0c67b5c8b4761b"
+        }
+      ]
+    }
+  ],
+  "target": {
+    "sypd": 50,
+    "max_wall_seconds_per_half_hour_step": 0.09863013698630137
+  },
+  "emh_f19_gpu_utilization_sample": {
+    "source": "nvidia-smi on gpu01 while both f19 GPU cases were in ordinary production steps",
+    "window": "2026-12-07 11:21–11:22 China Standard Time",
+    "samples_per_device": 21,
+    "sample_interval_seconds": 1,
+    "emh_f19_crujra25_gpu0_mean_utilization_percent": 60.3,
+    "emh_f19_crujra3q_gpu2_mean_utilization_percent": 54.8
+  }
+}

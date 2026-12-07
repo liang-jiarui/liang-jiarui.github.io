@@ -296,7 +296,7 @@
   const markerIcon = L.divIcon({className: "station-marker", iconSize: [28, 28]});
   const registry = new Map();
   const faded = "#b5c3bf";
-  let pointView = params.get("points") === "clusters" ? "clusters" : "all";
+  let pointView = params.get("points") === "all" ? "all" : "clusters";
   let networkSelectionChanged = false;
   const pointButtons = [...document.querySelectorAll("[data-point-view]")];
   const networkOnMap = network => network.visible && network.group && (pointView === "all" || map.hasLayer(network.group));
@@ -1007,7 +1007,7 @@
 
   function selectionUrl() {
     const url = new URL(location.href);
-    if (pointView === "clusters") url.searchParams.set("points", pointView);
+    if (pointView === "all") url.searchParams.set("points", pointView);
     else url.searchParams.delete("points");
     if (networkSelectionChanged || params.has("networks")) {
       const visible = [...registry.values()].filter(network => network.visible);

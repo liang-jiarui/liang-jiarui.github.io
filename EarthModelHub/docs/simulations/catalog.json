@@ -36860,10 +36860,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.53369740976904,
-    "estimated_finish_at": "2026-12-07T18:54:17Z",
-    "model_date": "0926-05-16",
-    "model_date_observed_at": "2026-12-07T02:46:38Z",
+    "live_speed_sypd": 52.47123287671233,
+    "estimated_finish_at": "2026-12-07T18:37:16Z",
+    "model_date": "0926-11-30",
+    "model_date_observed_at": "2026-12-07T03:01:47Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38101,10 +38101,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 35.96130537196698,
-    "estimated_finish_at": "2026-12-09T22:59:24Z",
-    "model_date": "0258-10-17",
-    "model_date_observed_at": "2026-12-07T02:46:41Z",
+    "live_speed_sypd": 36.488210945182615,
+    "estimated_finish_at": "2026-12-09T22:02:25Z",
+    "model_date": "0259-02-14",
+    "model_date_observed_at": "2026-12-07T03:01:46Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38486,10 +38486,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.184600272601976,
-    "estimated_finish_at": "2026-12-11T20:54:27Z",
-    "model_date": "0117-08-07",
-    "model_date_observed_at": "2026-12-07T02:46:42Z",
+    "live_speed_sypd": 51.27009793452726,
+    "estimated_finish_at": "2026-12-11T20:42:52Z",
+    "model_date": "0118-02-22",
+    "model_date_observed_at": "2026-12-07T03:01:51Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38773,10 +38773,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.15513574996291,
-    "estimated_finish_at": "2026-12-13T14:20:24Z",
-    "model_date": "0081-04-13",
-    "model_date_observed_at": "2026-12-07T02:46:42Z",
+    "live_speed_sypd": 42.964908988553205,
+    "estimated_finish_at": "2026-12-13T15:01:46Z",
+    "model_date": "0081-09-24",
+    "model_date_observed_at": "2026-12-07T03:01:48Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -74555,17 +74555,23 @@
       "status": "running",
       "allocations": [
         {
-          "nodes": "comput27",
-          "cores": 2
+          "nodes": "comput28",
+          "cores": 1
         }
       ]
     },
     "run_notices": [
       {
-        "run_id": "6eb6fd3eb56a4ceca724dd7ba513a161",
+        "run_id": "40777438a8fe48a399062822a83cb52f",
         "status": "running",
-        "started_at": "2026-12-07T02:45:15Z",
+        "started_at": "2026-12-07T02:50:22Z",
         "finished_at": ""
+      },
+      {
+        "run_id": "6eb6fd3eb56a4ceca724dd7ba513a161",
+        "status": "failed",
+        "started_at": "2026-12-07T02:45:15Z",
+        "finished_at": "2026-12-07T02:49:18Z"
       },
       {
         "run_id": "3d1771404f3d453381dc171a4ee021dc",
@@ -74700,7 +74706,29 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput28",
+          "cores": 1
+        }
+      ]
+    },
     "run_notices": [
+      {
+        "run_id": "b37aa5696345414c920a4b164a25c07a",
+        "status": "failed",
+        "started_at": "2026-12-07T02:49:24Z",
+        "finished_at": "2026-12-07T02:52:04Z"
+      },
+      {
+        "run_id": "a069391a87f2453da8426cd7151db164",
+        "status": "running",
+        "started_at": "2026-12-07T02:51:44Z",
+        "finished_at": ""
+      },
       {
         "run_id": "c12043e238294a5f920f040e67f2729d",
         "status": "failed",
@@ -74734,6 +74762,52 @@
       ],
       "cases": [
         "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_075ceds_2015"
+      ]
+    }
+  },
+  {
+    "id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/evaluate_approx_2015",
+    "task": "tang_2023_gcadj_hemco",
+    "name": "evaluate_approx_2015",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "Tang 2023 · GC-Adjoint-HEMCO",
+    "task_about": "GC-adjoint v35n 的 HEMCO 排放读取、MERRA-2 和 tagged CO 正向与伴随验证。",
+    "title": "Tang 2023 · 2015 双气象与 MOPITT V9J 核验",
+    "description": "核验替代输入的年度积分，比较双气象 CO 并用两档排放响应估计全球 CEDS 缩放。",
+    "compset": "",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "2015 替代输入实验",
+    "role": "validation",
+    "category": "models",
+    "period": {
+      "start": "2015-01-01T00:00:00Z",
+      "end": "2016-01-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-07T02:49:13Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Tang 2023 · GC-Adjoint-HEMCO 论文复现报告",
+        "path": "reports/library/tang-2023-gcadj-hemco-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/evaluate_approx_2015",
+      "preview": "python -m src.simulations reproduce @tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/evaluate_approx_2015 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/evaluate_approx_2015"
       ]
     }
   },

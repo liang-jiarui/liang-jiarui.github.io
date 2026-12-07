@@ -18,104 +18,338 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Performance analysis</p><article><h1>CLM-JAX v3.2.46 · 论文 f09 提速与 EMH f19 实测</h1>
-<h2>结论</h2>
-<p>论文的 <strong>2.57–4.04 倍</strong>来自同一 f09 配置下的 GPU 与 Fortran CPU 对照。论文 GPU 的绝对吞吐为 <strong>12.82 SYPD</strong>。EMH 同为 f09 的 A100 积分按最接近的逐步计时口径为 <strong>11.79 SYPD</strong>，每模拟小时约多耗时 <strong>8.8%</strong>。EMH 在 f19 看到的相对速度反转，与 CPU 比较基线的变化密切相关。论文 f09 的两个 64 核基线是 <strong>3.17 和 4.98 SYPD</strong>，EMH 的 <strong>51.13 SYPD</strong> 来自另一套 f19 CESM2.3 FireEarth AD 生产配置。 <a href="https://arxiv.org/html/2611.34574v1">Yuan et al.（2026），计时方法和表 1</a></p>
-<p>EMH 两套 f19 CRU-JRA 年测各在一张 A100 上完成 17,520 步。含强迫和写出的稳态速度是 <strong>15.78 SYPD（2.5）</strong> 和 <strong>15.43 SYPD（3Q）</strong>，含首轮编译的全轨迹速率分别是 <strong>11.60</strong> 和 <strong>11.41 SYPD</strong>。</p>
-<h2>统一单位后看绝对吞吐</h2>
-<p>SYPD 是 24 小时墙钟时间可推进的模拟年数，按每年 365 个模拟日折算。若原指标是每模拟小时所需的墙钟秒数，换算式为 <code>SYPD = 3600 / (365 × 秒/模拟小时)</code>。表中保留各数字采用的计时范围。 <a href="tables/timing-evidence.json">复算数据与原始记录索引</a></p>
+<h2>实测结论</h2>
+<ul>
+<li><strong>分辨率。</strong> 原生 CESM2.1.5 在同为 32 个 MPI 进程的 GSWP3/BGC-Crop 首日试验中，从 f09 到 f19，陆面从 <strong>22.19 降到 6.34 秒/模拟日</strong>，快 <strong>3.50 倍</strong>。A100 上现有 GSWP3 记录的稳态陆面步耗时从 <strong>418 降到 324 毫秒/步</strong>，快 <strong>1.29 倍</strong>。两组 GPU 记录的窗口、灌溉和执行配置有差异。</li>
+<li><strong>CPU 与 GPU。</strong> 论文在同一 f09 配置得到 A800 相对 64 核 Fortran CPU 的 <strong>2.57–4.04 倍</strong>提速。EMH 的 A100 f09 逐步吞吐为 <strong>11.79 SYPD</strong>，接近论文 A800 的 <strong>12.82 SYPD</strong>。EMH 的 <strong>51.13 SYPD</strong> 来自 f19、64 个陆面 MPI 进程、CESM2.3 FireEarth AD 生产配置。EMH 仍缺同配置、同窗口的 64 核 CPU 和 A100 对照。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a></li>
+<li><strong>配置和计时。</strong> f19 CRU-JRA 2.5 与 3Q 年测的稳态吞吐为 <strong>15.78 / 15.43 SYPD</strong>，全轨迹为 <strong>11.60 / 11.41 SYPD</strong>。稳态 <strong>284 / 305 毫秒/步</strong>花在陆面计算及步内执行，历史和重启合计约 <strong>9 毫秒/步</strong>。初始编译对一月短测的影响显著，50 SYPD 的稳态预算则只有 <strong>98.6 毫秒/步</strong>。 <a href="tables/comparison-matrix.csv">实测数据</a> · <a href="tables/gpu-timing-breakdown.csv">GPU 分项计时</a></li>
+</ul>
+<p><img src="figures/performance-comparison.png" alt="左图为论文 f09 的 CPU 核数扩展和 A800 吞吐，右图为 EMH 六个 A100 实验的稳态耗时分项以及 50 SYPD 时间预算" loading="lazy" /></p>
+<p>左图采用论文内部配对。右图每条横线采用半小时模拟步，展示常规稳态计算、强迫准备和实际写出，每行末尾标明换算的 SYPD。SYPD 指 24 小时墙钟时间推进的模拟年数，本报告按 365 日/年折算。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a> · <a href="tables/comparison-matrix.csv">下载比较矩阵</a></p>
+<h2>1. 分辨率与 CPU/GPU</h2>
 <table>
 <thead>
 <tr>
-<th>来源与配置</th>
-<th>资源</th>
-<th style="text-align:right">秒 / 模拟小时</th>
-<th style="text-align:right">SYPD</th>
-<th>计时范围</th>
+<th>网格及配置</th>
+<th style="text-align:right">原生 CPU 速率（SYPD）</th>
+<th style="text-align:right">CLM-JAX GPU 速率（SYPD）</th>
+<th>比较条件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>论文 f09 · CLM-JAX</td>
-<td>1 张 A800</td>
-<td style="text-align:right">0.7692</td>
-<td style="text-align:right">12.82</td>
-<td>五年稳态逐步积分</td>
+<td>论文 f09 · CESM2.1.3 I2000 固定边界 BGC-Crop</td>
+<td style="text-align:right">64 核 <strong>3.17</strong> gfortran / <strong>4.98</strong> ifort</td>
+<td style="text-align:right">A800 <strong>12.82</strong></td>
+<td>论文同配置、同初值、同强迫、双精度、2019–2023，剔除初始化、输出和 JIT</td>
 </tr>
 <tr>
-<td>论文 f09 · Fortran CLM</td>
-<td>64 核，ifort -O2</td>
-<td style="text-align:right">1.9805</td>
-<td style="text-align:right">4.98</td>
-<td>五年 CESM 陆面分量</td>
+<td>EMH f09 · GSWP3 / BGC-Crop</td>
+<td style="text-align:right">32 MPI <strong>10.67</strong> 陆面 / <strong>9.56</strong> CIME</td>
+<td style="text-align:right">A100 <strong>11.79</strong> 逐步 / <strong>9.48</strong> 稳态含强迫与写出</td>
+<td>CPU 首日冷启动；GPU 来自独立初值作业后的年度分支</td>
 </tr>
 <tr>
-<td>论文 f09 · Fortran CLM</td>
-<td>64 核，gfortran -O2</td>
-<td style="text-align:right">3.1095</td>
-<td style="text-align:right">3.17</td>
-<td>五年 CESM 陆面分量</td>
+<td>EMH f19 · GSWP3 / BGC-Crop</td>
+<td style="text-align:right">32 MPI <strong>37.35</strong> 陆面 / <strong>25.70</strong> CIME</td>
+<td style="text-align:right">A100 <strong>15.22</strong> 逐步 / <strong>10.97</strong> 稳态含强迫与写出</td>
+<td>CPU 首日产出 GPU 分支初值；日期窗口和输出节奏有差异</td>
 </tr>
 <tr>
-<td>EMH f09 · CLM-JAX / GSWP3</td>
-<td>1 张 A100</td>
-<td style="text-align:right">0.8366</td>
-<td style="text-align:right">11.79</td>
-<td>后 364 天逐步计时，扣除写出，强迫单记</td>
+<td>EMH f19 · CRU-JRA 2.5 / 3Q，雨养分支</td>
+<td style="text-align:right">同配置年测待补</td>
+<td style="text-align:right">A100 <strong>15.78 / 15.43</strong> 稳态含强迫与写出</td>
+<td>各 17,520 步，单卡双精度</td>
 </tr>
 <tr>
-<td>EMH f09 · CLM-JAX / GSWP3</td>
-<td>1 张 A100</td>
-<td style="text-align:right">1.0407</td>
-<td style="text-align:right">9.48</td>
-<td>后 364 天，计入强迫与写出</td>
-</tr>
-<tr>
-<td>EMH f09 · CESM2.1.5 / GSWP3 初值试验</td>
-<td>16 个活跃 MPI 进程</td>
-<td style="text-align:right">1.7170</td>
-<td style="text-align:right">5.74</td>
-<td>原生初值作业首日陆面分量</td>
-</tr>
-<tr>
-<td>EMH f19 · CRU-JRA 2.5 / 3Q</td>
-<td>各 1 张 A100</td>
-<td style="text-align:right">0.5677 / 0.6105</td>
-<td style="text-align:right">17.37 / 16.15</td>
-<td>第 2–365 天普通步进，扣除写出，强迫单记</td>
-</tr>
-<tr>
-<td>EMH f19 · CRU-JRA 2.5 / 3Q</td>
-<td>各 1 张 A100</td>
-<td style="text-align:right">0.6251 / 0.6394</td>
-<td style="text-align:right">15.78 / 15.43</td>
-<td>同一稳态窗口，计入强迫与写出</td>
-</tr>
-<tr>
-<td>EMH f19 · CESM2.3 FireEarth AD</td>
-<td>64 核</td>
-<td style="text-align:right">0.1929</td>
-<td style="text-align:right">51.13</td>
-<td>归档耦合器日志，3,649 个模拟日的墙钟区间</td>
+<td>EMH f19 · CRU-JRA 3Q，CESM2.3 FireEarth AD</td>
+<td style="text-align:right">64 个陆面 MPI <strong>51.13</strong> 耦合器日志区间</td>
+<td style="text-align:right">同配置计时待补</td>
+<td>生产日志首末覆盖 3,649 个模拟日，墙钟 16,893 秒</td>
 </tr>
 </tbody>
 </table>
-<p>论文使用 CESM2.1.3 的 <code>I2000Clm50BgcCrop</code>、f09_g17、2000 年固定边界和同一初值，CPU 和 GPU 在同一台服务器上以双精度积分 2019–2023。计时扣除初始化、文件输出和 JAX 编译，CPU 取陆面分量计时，GPU 取逐步计时。论文 CPU 为 AMD EPYC 7542，两个 Fortran 编译器均使用 <code>-O2</code>。64 核时 gfortran 比 ifort 多耗时约 57%。 <a href="https://arxiv.org/html/2611.34574v1">论文第 1.3、1.4.2、2.2 节及表 1</a></p>
-<p>EMH 的 f09 GSWP3 轨迹完成了全年积分，内部科学检查通过，终点检查点存在。SSH 启动器最终记录退出码 143。这里采用完整轨迹的逐步计时。表中的原生 f09 首日计时来自该年度案例的初值作业，活跃进程数为 16，启动边界和计时窗口与 GPU 年度积分有差异，可作同网格的辅助参考。 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40clmjax%2Fclmjax%2Fv3.2.46%2Fperformance_gpu_1yr">EMH f09 案例</a> · <a href="tables/timing-evidence.json">原始记录索引</a></p>
-<h2>会改变比较结果的因素</h2>
-<ol>
-<li>
-<p><strong>CPU 分母变了。</strong> EMH 的 51.13 SYPD 来自 f19、CESM2.3 alpha17e、CRU-JRA 3Q 的 FireEarth 加速分解阶段。核数相同，网格、版本、陆面状态及计时口径均有差异。该记录取耦合器日志首末模式日期与墙钟时间，从 0111-01-02 至 0121-01-01，覆盖 3,649 个模拟日，耗时 16,893 秒。这个速率适用于当前生产任务。论文里的 GPU/CPU 加速比应采用原 f09 试验配对的两个分量。 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_gcb2026_bgc_crop%2Fcesm%2Fcesm2_3_alpha17e%2Fad">FireEarth AD 案例</a></p>
-</li>
-<li>
-<p><strong>网格变粗后，每步开销未按格点数同比缩小。</strong> EMH f09 有 21,013 个陆面格点和 134,342 个柱，f19 有 5,666 个陆面格点和 40,327 个柱。陆面格点数相差 3.71 倍，GPU 每模拟小时耗时从 f09 的 0.837 秒降到 f19 的 0.568–0.611 秒。这与粗网格并行工作量更小、每步分派和同步开销占比可能增加的解释相符。强迫、初值、运行补丁和物理设置也同时变化，单独的分辨率效应仍需受控对照。 <a href="tables/timing-evidence.json">计时与网格规模</a></p>
-</li>
-<li>
-<p><strong>GPU 执行路径与计时范围也有差异。</strong> EMH f09 记录使用官方 JAX GPU wheel，启用了水文内核拆分和气溶胶预编译。f19 年测采用雨养 CESM2.1.5 分支、独立 CRU-JRA 适配和固定归档河道水量边界。论文 GPU 报告的平均利用率为 96.8%。EMH 年测中一段 21 秒的同期采样里，两卡分别约为 60% 和 55%，这个观测只覆盖采样窗口。EMH 两组测试的 JAX 版本号相同，构建与运行选项有差异。f19 全年含 JIT 的速率为 11.60 和 11.41，逐步计时口径下为 17.37 和 16.15。两个同步采样步会拆开原来融合的前缀，第 200 步出现额外编译。稳态数字剔除首日及第 200、201 步。第 201 步显示冠层通量、排水前碳氮和水文过程占时较多，阶段耗时适用于该同步采样路径。 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra25_gpu_year">2.5 年测案例</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra3q_gpu_year">3Q 年测案例</a></p>
-</li>
-</ol>
-<h2>50 SYPD 的步长预算</h2>
-<p>半小时步长下，50 SYPD 对应平均 <strong>0.0986 秒/步</strong>。两组 f19 年测稳态的平均全成本为 <strong>0.3126 和 0.3197 秒/步</strong>。扣除强迫准备与文件写出后，平均仍为 <strong>0.2838 和 0.3053 秒/步</strong>。达到 50 SYPD 需要总体步长耗时降低约 <strong>69%</strong>。首轮编译和输出频率主要影响完整墙钟时间，稳态目标还需要降低陆面计算和每步执行开销。 <a href="tables/timing-evidence.json">步长预算与年度实测</a></p>
-<p>下一组可配对的速度试验可以从现有 <strong>f09 GSWP3</strong> 配置开始，固定初值、时段、物理开关、双精度和输出频率，补齐 64 核原生 CLM 的同段计时，再用同样方法比较 f19。逐步积分、强迫、写出、JIT 和完整墙钟时间分别记录，便于判断分辨率、CPU 基线与 GPU 路径各自的影响。</p>
-<h2>复算说明</h2>
-<p>f09 的后 364 天为 8,736 个模拟小时。GPU 的逐步指标来自年测摘要中扣除写出的步进时间，保留窗口内可能发生的再次编译。完整稳态在同一窗口计入强迫和实际写出。两组 f19 各完成 365 天积分，各核验 730 个历史文件、365 次日终碳氮检查和终点检查点。数据表保存原始计时分子和分母、计时口径、网格规模和案例 ID。 <a href="tables/timing-evidence.json">指标与复算数据</a></p>
+<p>论文 CPU 型号为 AMD EPYC 7542，gfortran 和 ifort 均使用 <code>-O2</code>。从 32 增到 64 核，gfortran 从 <strong>3.08</strong> 到 <strong>3.17 SYPD</strong>，ifort 从 <strong>3.33</strong> 到 <strong>4.98 SYPD</strong>。同为 64 核，编译器选择使报告的 GPU 加速比从 <strong>2.57</strong> 到 <strong>4.04</strong>。EMH 的另一份 f09 年测初值日志使用 16 个活跃 MPI 进程，首日陆面为 <strong>5.74 SYPD</strong>，它同时出现在分项数据中。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a> · <a href="tables/comparison-matrix.csv">实测速率和原始日志索引</a></p>
+<p>EMH 的 f09 约 <strong>0.9° × 1.25°</strong>，有 21,013 个陆面格点、134,342 个柱；f19 约 <strong>1.9° × 2.5°</strong>，有 5,666 个陆面格点、40,327 个柱。两份 32 进程 CPU 首日作业使用相同的 CESM2.1.5 compset、GSWP3 和输出设置，f19 的 CIME 积分也快 <strong>2.69 倍</strong>。GPU 同用 GSWP3 的两条轨迹中，陆面步骤仅缩短约 <strong>23%</strong>，每步强迫准备从 <strong>95.83</strong> 降到 <strong>91.18 毫秒</strong>。GPU f09 启用灌溉和独立的内核拆分、预编译配置，f19 为雨养且只运行一月。因果归因需要用统一入口重跑两种网格。 <a href="tables/timing-evidence.json">网格规模、运行 ID 和输入边界</a></p>
+<h2>2. 强迫、运行长度和输出配置</h2>
+<p>六条 A100 轨迹使用半小时步长及双精度。f19 三组一月试验沿用相同的原生 CESM2.1.5 分支初值、1850 年轨道和雨养 BGC-Crop。三者都写 62 个历史文件和 6 个重启检查点。2.5 走 <strong>0.5° 强迫输入到 f19</strong> 的带掩膜双线性映射，缺少有效供体的点回退到最近邻。3Q 使用已在 <strong>f19</strong> 上的强迫。两行的陆面计算网格相同。 <a href="tables/timing-evidence.json">运行配置和结束状态</a></p>
+<table>
+<thead>
+<tr>
+<th>陆面网格</th>
+<th>强迫</th>
+<th>时长</th>
+<th style="text-align:right">历史文件 / 重启</th>
+<th style="text-align:right">全轨迹 SYPD</th>
+<th style="text-align:right">普通稳态 SYPD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f09</td>
+<td>GSWP3</td>
+<td>365 日</td>
+<td style="text-align:right">10 / 5</td>
+<td style="text-align:right">7.37</td>
+<td style="text-align:right">9.48</td>
+</tr>
+<tr>
+<td>f19</td>
+<td>GSWP3</td>
+<td>31 日</td>
+<td style="text-align:right">62 / 6</td>
+<td style="text-align:right">2.76</td>
+<td style="text-align:right">10.97</td>
+</tr>
+<tr>
+<td>f19</td>
+<td>CRU-JRA 2.5</td>
+<td>31 日</td>
+<td style="text-align:right">62 / 6</td>
+<td style="text-align:right">2.89</td>
+<td style="text-align:right">13.35</td>
+</tr>
+<tr>
+<td>f19</td>
+<td>CRU-JRA 3Q</td>
+<td>31 日</td>
+<td style="text-align:right">62 / 6</td>
+<td style="text-align:right">2.97</td>
+<td style="text-align:right">13.68</td>
+</tr>
+<tr>
+<td>f19</td>
+<td>CRU-JRA 2.5</td>
+<td>365 日</td>
+<td style="text-align:right">730 / 14</td>
+<td style="text-align:right">11.60</td>
+<td style="text-align:right">15.78</td>
+</tr>
+<tr>
+<td>f19</td>
+<td>CRU-JRA 3Q</td>
+<td>365 日</td>
+<td style="text-align:right">730 / 14</td>
+<td style="text-align:right">11.41</td>
+<td style="text-align:right">15.43</td>
+</tr>
+</tbody>
+</table>
+<p>一月测试中，3Q 比 2.5 快约 <strong>2.5%</strong>，全年测试中 2.5 反而快约 <strong>2.3%</strong>。3Q 的强迫准备在两种窗口都省时，全年则由 2.5 的陆面步进优势抵消了强迫成本。年度试验节奏为每 30 个模拟日写一次周期重启，另有首日和终点检查点；一月试验每 7 日写一次周期重启。两类试验的宿主进程绑定、缓存与季节覆盖也有差异。 <a href="tables/comparison-matrix.csv">全轨迹及稳态指标</a></p>
+<p>“全轨迹”涵盖首日步进、预热和 JIT 对轨迹的影响。“普通稳态”从第 2 天开始，并剔除 f19 年测第 200、201 步的同步诊断。其中包括窗口内的强迫和实际写出。EMH f09 的 17,520 步、内部检查及终点检查点齐全，SSH 启动器记录的退出码为 143。两条 f19 年测各完成 17,520 步，并通过 365 次日终碳氮检查和历史输出检查。 <a href="tables/timing-evidence.json">原始记录与校验信息</a></p>
+<h2>3. 强迫、运算、I/O、编译与通信</h2>
+<h3>GPU 普通稳态分项</h3>
+<p>以下均为 <strong>墙钟毫秒/半小时模型步</strong>，每行可按未四舍五入的值加总。陆面步进包括 GPU 工作、宿主端调度、同步与步内诊断，已单独列出可观测的历史字段传输。强迫准备计时同时覆盖读取、映射和设备输入准备。现有仪表可单独量化历史传输与写文件，以及重启写出。 <a href="tables/gpu-timing-breakdown.csv">完整稳态和全轨迹分项</a></p>
+<table>
+<thead>
+<tr>
+<th>GPU 轨迹</th>
+<th style="text-align:right">陆面步进</th>
+<th style="text-align:right">强迫准备</th>
+<th style="text-align:right">历史传输</th>
+<th style="text-align:right">历史写文件</th>
+<th style="text-align:right">重启写出</th>
+<th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f09 GSWP3 年测</td>
+<td style="text-align:right">418.30</td>
+<td style="text-align:right">95.83</td>
+<td style="text-align:right">0.0002</td>
+<td style="text-align:right">0.07</td>
+<td style="text-align:right">6.14</td>
+<td style="text-align:right">520.34</td>
+</tr>
+<tr>
+<td>f19 GSWP3 月测</td>
+<td style="text-align:right">324.02</td>
+<td style="text-align:right">91.18</td>
+<td style="text-align:right">0.02</td>
+<td style="text-align:right">2.62</td>
+<td style="text-align:right">31.87</td>
+<td style="text-align:right">449.70</td>
+</tr>
+<tr>
+<td>f19 CRU-JRA 2.5 月测</td>
+<td style="text-align:right">330.12</td>
+<td style="text-align:right">10.49</td>
+<td style="text-align:right">0.02</td>
+<td style="text-align:right">2.67</td>
+<td style="text-align:right">26.20</td>
+<td style="text-align:right">369.50</td>
+</tr>
+<tr>
+<td>f19 CRU-JRA 3Q 月测</td>
+<td style="text-align:right">324.66</td>
+<td style="text-align:right">4.83</td>
+<td style="text-align:right">0.02</td>
+<td style="text-align:right">2.50</td>
+<td style="text-align:right">28.35</td>
+<td style="text-align:right">360.36</td>
+</tr>
+<tr>
+<td>f19 CRU-JRA 2.5 年测</td>
+<td style="text-align:right">283.83</td>
+<td style="text-align:right">19.98</td>
+<td style="text-align:right">0.02</td>
+<td style="text-align:right">2.82</td>
+<td style="text-align:right">5.91</td>
+<td style="text-align:right">312.56</td>
+</tr>
+<tr>
+<td>f19 CRU-JRA 3Q 年测</td>
+<td style="text-align:right">305.25</td>
+<td style="text-align:right">5.33</td>
+<td style="text-align:right">0.02</td>
+<td style="text-align:right">3.02</td>
+<td style="text-align:right">6.07</td>
+<td style="text-align:right">319.68</td>
+</tr>
+</tbody>
+</table>
+<p>f19 两条年测的历史和重启 I/O 分别约占普通稳态墙钟的 <strong>2.8% / 2.8%</strong>。即使将已测出的强迫、历史传输和写出时间全部降到零，仅保留当前陆面步进，按观测值推算也只有约 <strong>17.37 / 16.16 SYPD</strong>。达到 50 SYPD 需要把目前的总步耗时降低约 <strong>68–69%</strong>。 <a href="tables/gpu-timing-breakdown.csv">各分项及计时口径</a></p>
+<p>f19 三个月测的首日步进耗时 <strong>1,894–1,955 秒</strong>，约占总轨迹 <strong>72–77%</strong>；两条年测的首日步进均约 <strong>1,846 秒</strong>，占全轨迹约 <strong>24–25%</strong>。其中首个模型步花了约 <strong>1,560–1,651 秒</strong>，包含首轮编译和第一次执行。原日志未把纯 JIT 单独计时。“其他轨迹墙钟”以总墙钟减去逐步时间及强迫准备计算。 <a href="tables/gpu-timing-breakdown.csv">全轨迹拆分</a></p>
+<h3>GPU 陆面物理过程</h3>
+<p>单位为 <strong>毫秒/步</strong>，取两条 f19 年测各自第 201 步。为了测量阶段，采样路径同步了各阶段并拆开常规流程中的部分融合。第 200 步含诊断路径的额外编译，两条轨迹该步分别耗时 73.84 和 73.16 秒。冠层通量在两个样本间相差约 173 毫秒，接近两次整步的差值，但每个配置只有一个样本，无法据此解释全年差异。 <a href="tables/gpu-process-profile.csv">全部同步阶段</a></p>
+<table>
+<thead>
+<tr>
+<th>过程</th>
+<th style="text-align:right">CRU-JRA 2.5</th>
+<th style="text-align:right">CRU-JRA 3Q</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冠层通量</td>
+<td style="text-align:right">231.20</td>
+<td style="text-align:right">58.07</td>
+</tr>
+<tr>
+<td>排水前生态系统碳氮</td>
+<td style="text-align:right">65.45</td>
+<td style="text-align:right">65.16</td>
+</tr>
+<tr>
+<td>水文（排水前过程）</td>
+<td style="text-align:right">35.58</td>
+<td style="text-align:right">35.30</td>
+</tr>
+<tr>
+<td>地表反照率</td>
+<td style="text-align:right">23.32</td>
+<td style="text-align:right">22.26</td>
+</tr>
+<tr>
+<td>甲烷</td>
+<td style="text-align:right">17.88</td>
+<td style="text-align:right">17.80</td>
+</tr>
+<tr>
+<td>排水后生态系统碳氮</td>
+<td style="text-align:right">17.63</td>
+<td style="text-align:right">17.97</td>
+</tr>
+<tr>
+<td>土壤温度</td>
+<td style="text-align:right">16.62</td>
+<td style="text-align:right">16.78</td>
+</tr>
+<tr>
+<td>同步采样整步</td>
+<td style="text-align:right">652.91</td>
+<td style="text-align:right">478.66</td>
+</tr>
+</tbody>
+</table>
+<h3>CPU 原生 CIME 分项</h3>
+<p>两栏均为 <strong>秒</strong>，各覆盖一个模拟日。CIME 的分量计时可能有重叠，分项各自使用原日志计时定义。当前 CPU 记录可核对陆面、耦合器、强迫大气分量和径流分量；冠层、土壤、单项文件 I/O 和同口径的 GPU 宿主端及内核时间仍待补测。 <a href="tables/native-cpu-timers.csv">原始计时路径与下载表</a></p>
+<table>
+<thead>
+<tr>
+<th>CIME 计时</th>
+<th style="text-align:right">f09 · 32 MPI · 作业 337606</th>
+<th style="text-align:right">f19 · 32 MPI · 作业 337603</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td style="text-align:right">13.747</td>
+<td style="text-align:right">15.215</td>
+</tr>
+<tr>
+<td>CIME 积分墙钟</td>
+<td style="text-align:right">24.759</td>
+<td style="text-align:right">9.209</td>
+</tr>
+<tr>
+<td>陆面</td>
+<td style="text-align:right">22.189</td>
+<td style="text-align:right">6.338</td>
+</tr>
+<tr>
+<td>强迫大气（DATM）</td>
+<td style="text-align:right">0.462</td>
+<td style="text-align:right">0.591</td>
+</tr>
+<tr>
+<td>径流（MOSART）</td>
+<td style="text-align:right">1.064</td>
+<td style="text-align:right">0.862</td>
+</tr>
+<tr>
+<td>耦合器自身</td>
+<td style="text-align:right">0.302</td>
+<td style="text-align:right">0.290</td>
+</tr>
+<tr>
+<td>耦合器分量间通信</td>
+<td style="text-align:right">3.281</td>
+<td style="text-align:right">1.799</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 配对比较矩阵</h2>
+<p>下表标出补齐哪些对照可以回答尚未分离的因素。现有数据覆盖两种全球陆面网格。若加入第三种网格，同一矩阵可增加一组粗网格，以检验小规模下固定开销和设备利用率的变化。每条配对采用同一段双精度、半小时积分和相同日历，保留冷启动墙钟并单报稳态。每种网格使用与之匹配的场与初值，跨执行平台共用对应的数值输入。</p>
+<table>
+<thead>
+<tr>
+<th>待比较因素</th>
+<th>配对试验与量化指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网格 × CPU/GPU</td>
+<td>f09、f19 × 原生 CESM2.1.5 Fortran 32/64 MPI、CLM-JAX CPU、CLM-JAX A100。原生 CPU 与 CLM-JAX CPU 用于测实现和运行时差异；CLM-JAX CPU 与 GPU 用于测后端差异。记录格点、柱、斑块数、陆面分量和全流程 SYPD。</td>
+</tr>
+<tr>
+<td>强迫 × 执行平台</td>
+<td>每对用同一套 GSWP3 或 CRU-JRA 2.5/3Q。先比较读入相同预映射场，再比较实际原生流处理。分别计时读取、时空插值和输入传输，检查各平台收到的强迫场一致。</td>
+</tr>
+<tr>
+<td>配置与物理</td>
+<td>I1850 BGC-Crop 雨养作为公共起点；用独立配对比较灌溉开关，再比较 FireEarth AD 与当前分支。固定强迫、各自可比检查点、陆面参数与输出频率，检查关键水热及碳氮量。</td>
+</tr>
+<tr>
+<td>I/O 与编译</td>
+<td>同一算例交叉比较轻输出与生产输出、冷编译缓存与暖缓存。分别采集历史字段传输、NetCDF 写入、重启写入、JIT、数据同步和完整墙钟，固定存储位置与日志频率。</td>
+</tr>
+<tr>
+<td>单个物理过程与运行时</td>
+<td>在相同模型日期重复采样冠层通量、排水前后碳氮、水文、土壤温度、甲烷和反照率；记录进程间通信、宿主端调度、数据搬运和 GPU 内核时间。保留普通融合路径的整步计时并报告复测的中位数和分位数。</td>
+</tr>
+</tbody>
+</table>
+<h2>数据下载</h2>
+<ul>
+<li><a href="tables/comparison-matrix.csv">CPU/GPU、分辨率与配置的 SYPD 矩阵</a></li>
+<li><a href="tables/gpu-timing-breakdown.csv">六条 GPU 轨迹的全程和稳态计时分项</a></li>
+<li><a href="tables/gpu-process-profile.csv">两条 f19 年测的 GPU 同步过程计时</a></li>
+<li><a href="tables/native-cpu-timers.csv">原生 CPU 首日 CIME 计时</a></li>
+<li><a href="tables/timing-evidence.json">原始记录路径、SHA-256、配置和复算口径</a></li>
+</ul>
 </article></main></body></html>

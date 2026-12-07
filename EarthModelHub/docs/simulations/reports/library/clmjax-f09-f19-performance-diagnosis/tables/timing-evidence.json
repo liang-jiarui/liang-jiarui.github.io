@@ -316,5 +316,186 @@
     "sample_interval_seconds": 1,
     "emh_f19_crujra25_gpu0_mean_utilization_percent": 60.3,
     "emh_f19_crujra3q_gpu2_mean_utilization_percent": 54.8
+  },
+  "comparison_matrix": {
+    "paper_cpu_seconds_per_model_hour": {
+      "gfortran": {
+        "1": 49.2395,
+        "2": 24.8582,
+        "4": 13.3168,
+        "8": 6.8561,
+        "16": 4.1474,
+        "32": 3.2071,
+        "64": 3.1095
+      },
+      "ifort": {
+        "1": 39.1189,
+        "2": 21.223,
+        "4": 11.1677,
+        "8": 6.4235,
+        "16": 3.9741,
+        "32": 2.9581,
+        "64": 1.9805
+      }
+    },
+    "native_cpu_f09_cold_start": {
+      "case_id": "@lawrence_2019_clm5/cesm/cesm2_1_5/e24_i1850_clm50_bgccrop_gswp3_f09_smoke_I1850Clm50BgcCrop_f09_g17_00010101-00010101",
+      "job": 337606,
+      "source": {
+        "path": "cases/cesm/cesm2_1_5/lawrence2019_I1850Clm50BgcCrop_f09_smoke/timing/cesm_timing.lawrence2019_I1850Clm50BgcCrop_f09_smoke.337606.261115-155041",
+        "sha256": "4ece456ed21e0a9eb0dc048bacf4d8d1a3012bd2e1fa9a9a1e2fcf36441b5306"
+      }
+    },
+    "native_cpu_f19_cold_start": {
+      "case_id": "@lawrence_2019_clm5/cesm/cesm2_1_5/e23_i1850_clm50_bgccrop_gswp3_f19_smoke_I1850Clm50BgcCrop_f19_g17_00010101-00010101",
+      "job": 337603,
+      "source": {
+        "path": "cases/cesm/cesm2_1_5/lawrence2019_I1850Clm50BgcCrop_f19_smoke/timing/cesm_timing.lawrence2019_I1850Clm50BgcCrop_f19_smoke.337603.261115-153840",
+        "sha256": "d9e23fc7216731469799c0feb026188848672c3d8eeb9a0d85621f95a284397a"
+      }
+    },
+    "single_a100_trajectories": [
+      {
+        "grid": "f09",
+        "forcing": "GSWP3",
+        "run_length": "year",
+        "case_id": "@clmjax/clmjax/v3.2.46/performance_gpu_1yr",
+        "attempt": "e851e37a70ba413d8f2f533ded2387c3",
+        "start": "1901-01-02T00:00:00",
+        "stop": "1902-01-02T00:00:00",
+        "land_gridcells": 21013,
+        "columns": 134342,
+        "patches": 192418,
+        "history_files": 10,
+        "written_checkpoints": 5,
+        "run_clean": true,
+        "science_clean": true,
+        "complete_land_trajectory": true,
+        "timing_definition": "nonwriting_seconds = synchronized complete step wall time minus checkpoint and history file creation/append/close; includes host orchestration, diagnostics, device transfers and any compilation; forcing chunk load/map is recorded separately",
+        "source": {
+          "path": "run/clmjax/f09_performance/gpu/runs/e851e37a70ba413d8f2f533ded2387c3/output/land_trajectory_summary.json",
+          "sha256": "918e1c27ea14df5b92625f0c7850a0288969443ca04b15540e5666a0925e1e6d"
+        }
+      },
+      {
+        "grid": "f19",
+        "forcing": "GSWP3",
+        "run_length": "month",
+        "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_month",
+        "attempt": "440e0e686053492bb984efd8ce67abb9",
+        "start": "0001-01-02T00:00:00",
+        "stop": "0001-02-02T00:00:00",
+        "land_gridcells": 5666,
+        "columns": 40327,
+        "patches": 58386,
+        "history_files": 62,
+        "written_checkpoints": 6,
+        "run_clean": true,
+        "science_clean": true,
+        "complete_land_trajectory": true,
+        "timing_definition": "nonwriting_seconds = synchronized complete step wall time minus checkpoint and history file creation/append/close; includes host orchestration, diagnostics, device transfers and any compilation; forcing chunk load/map is recorded separately",
+        "source": {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_gpu_month/runs/440e0e686053492bb984efd8ce67abb9/output/land_trajectory_summary.json",
+          "sha256": "ca2f9634d86e51def33018bd8b63add76d7d3680772896c8bc3d590baa1ed61a"
+        }
+      },
+      {
+        "grid": "f19",
+        "forcing": "CRU-JRA 2.5",
+        "run_length": "month",
+        "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month",
+        "attempt": "eb70a1eba0b448108aa4d23021f7461d",
+        "start": "0001-01-02T00:00:00",
+        "stop": "0001-02-02T00:00:00",
+        "land_gridcells": 5666,
+        "columns": 40327,
+        "patches": 58386,
+        "history_files": 62,
+        "written_checkpoints": 6,
+        "run_clean": true,
+        "science_clean": true,
+        "complete_land_trajectory": true,
+        "timing_definition": "nonwriting_seconds = synchronized complete step wall time minus checkpoint and history file creation/append/close; includes host orchestration, diagnostics, device transfers and any compilation; forcing chunk load/map is recorded separately",
+        "source": {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month/runs/eb70a1eba0b448108aa4d23021f7461d/output/land_trajectory_summary.json",
+          "sha256": "5dbd386193126cb73934e5a7f1188055f0e75ec60d69b6170a9628317958b00c"
+        }
+      },
+      {
+        "grid": "f19",
+        "forcing": "CRU-JRA 3Q",
+        "run_length": "month",
+        "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month",
+        "attempt": "8fe3f4f9d983461ca439de8b65025f1a",
+        "start": "0001-01-02T00:00:00",
+        "stop": "0001-02-02T00:00:00",
+        "land_gridcells": 5666,
+        "columns": 40327,
+        "patches": 58386,
+        "history_files": 62,
+        "written_checkpoints": 6,
+        "run_clean": true,
+        "science_clean": true,
+        "complete_land_trajectory": true,
+        "timing_definition": "nonwriting_seconds = synchronized complete step wall time minus checkpoint and history file creation/append/close; includes host orchestration, diagnostics, device transfers and any compilation; forcing chunk load/map is recorded separately",
+        "source": {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month/runs/8fe3f4f9d983461ca439de8b65025f1a/output/land_trajectory_summary.json",
+          "sha256": "55e756dd177c30c17c20c6097a23842044f278d756fdf4e82f1b53dfcf48bbd0"
+        }
+      },
+      {
+        "grid": "f19",
+        "forcing": "CRU-JRA 2.5",
+        "run_length": "year",
+        "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_year",
+        "attempt": "058fce4a7e9a4a2293a305c86b8e34e4",
+        "start": "0001-01-02T00:00:00",
+        "stop": "0002-01-02T00:00:00",
+        "land_gridcells": 5666,
+        "columns": 40327,
+        "patches": 58386,
+        "history_files": 730,
+        "written_checkpoints": 14,
+        "run_clean": true,
+        "science_clean": true,
+        "complete_land_trajectory": true,
+        "timing_definition": "nonwriting_seconds = synchronized complete step wall time minus checkpoint and history file creation/append/close; includes host orchestration, diagnostics, device transfers and any compilation; forcing chunk load/map is recorded separately",
+        "source": {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_year/runs/058fce4a7e9a4a2293a305c86b8e34e4/output/land_trajectory_summary.json",
+          "sha256": "9f6f4133bdc66e3ad083f6d35a82eb7b7634c8642e179e09d8359320ad6a6e70"
+        },
+        "profile": {
+          "step_200_wall_seconds": 73.83846206590533,
+          "step_201_wall_seconds": 0.6529147699475288
+        }
+      },
+      {
+        "grid": "f19",
+        "forcing": "CRU-JRA 3Q",
+        "run_length": "year",
+        "case_id": "@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_year",
+        "attempt": "0ce5bd3bf831467491c89024e6c3a1ef",
+        "start": "0001-01-02T00:00:00",
+        "stop": "0002-01-02T00:00:00",
+        "land_gridcells": 5666,
+        "columns": 40327,
+        "patches": 58386,
+        "history_files": 730,
+        "written_checkpoints": 14,
+        "run_clean": true,
+        "science_clean": true,
+        "complete_land_trajectory": true,
+        "timing_definition": "nonwriting_seconds = synchronized complete step wall time minus checkpoint and history file creation/append/close; includes host orchestration, diagnostics, device transfers and any compilation; forcing chunk load/map is recorded separately",
+        "source": {
+          "path": "cases/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_year/runs/0ce5bd3bf831467491c89024e6c3a1ef/output/land_trajectory_summary.json",
+          "sha256": "46a3920ab2de943feeb7747428151a389c40f78804c5ab0b1b0c67b5c8b4761b"
+        },
+        "profile": {
+          "step_200_wall_seconds": 73.15823013335466,
+          "step_201_wall_seconds": 0.4786648452281952
+        }
+      }
+    ],
+    "gpu_breakdown_definition": "Whole = sum(step_wall_seconds) + sum(forcing_chunk_seconds) + trajectory residual. Warm = steps after 48, excluding 200/201 in f19 annual runs, plus all forcing chunks after the first. A forcing chunk spans 48 steps and includes whole-chunk preparation, including the chunk containing excluded diagnostic steps. Checkpoint time = step wall minus nonwriting and history write. History transfer is removed from step nonwriting. First-day and diagnostic step categories include their ordinary step work and possible JIT; these are not pure JIT timers."
   }
 }

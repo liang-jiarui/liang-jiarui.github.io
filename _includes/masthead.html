@@ -9,6 +9,11 @@
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}{{ home_path }}">{{ site_title_localized }}</a></li>
           {% for link in site.data.navigation.main %}
+            {% if link.url == "/research-starter/papers/" %}
+              {% if page.url == "/" or page.url == "/index_chinese.html" %}
+                {% continue %}
+              {% endif %}
+            {% endif %}
             {% if lang == "zh" %}
               {% assign nav_title = link.title_zh | default: link.title %}
               {% assign nav_url = link.url_zh | default: link.url %}

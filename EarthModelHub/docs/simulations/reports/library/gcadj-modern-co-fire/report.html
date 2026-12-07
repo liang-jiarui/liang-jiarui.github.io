@@ -212,7 +212,7 @@
 <thead>
 <tr>
 <th>Tang 等（2023），原文 Fig. 6</th>
-<th>EMH 已复算的 2015 年 Fig. 6 过程实验</th>
+<th>EMH 2015 年 CEDS 单清单过程实验</th>
 </tr>
 </thead>
 <tbody>
@@ -222,7 +222,7 @@
 </tr>
 </tbody>
 </table>
-<p>论文 Fig. 6 使用不同输送过程的排放梯度与有限差分对照。右图为已登记的 2015 年过程基准，复现范围详见 Tang 的逐图报告。上方的 2023 年实验将检验扩展到同一整月的现代火源与全球 CO 柱目标，论文没有相同日期与清单的参考图。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">Tang 等，GMD，原文及图版 CC BY 4.0</a> · <a href="../../library/tang-2023-gcadj-hemco-report/report.html">EMH 论文复现报告</a></p>
+<p>论文 Fig. 6 使用不同输送过程的排放梯度与有限差分对照。右图为 2015 年 CEDS 单清单过程实验，原图输入与本地幅度的差异见 Tang 的逐图报告。上方的 2023 年实验将检验扩展到同一整月的现代火源与全球 CO 柱目标，论文没有相同日期与清单的参考图。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">Tang 等，GMD，原文及图版 CC BY 4.0</a> · <a href="../../library/tang-2023-gcadj-hemco-report/report.html">EMH 论文复现报告</a></p>
 <h2>数值设置与运行证据</h2>
 <p>在作者 v35n 独立构建中保留 GEOS 平流、对流、PBL 混合，输送与对流步长均为 15 分钟。每 60 分钟以原生 PBL 权重加入 CEDS 和火源逐格质量；对流层采用 2013 年 7 月固定 OH、GC14 归档甲烷及非甲烷 VOC 生成 CO，并随气温、密度计算 CO+OH 损耗。平流层使用 GMI 7 月气候态。化学采用指数损耗和步末显式生成量，反向算子使用一致的损耗导数。初始化取 v2015-09 MERRA-2 tropchem 重启（原始时标 2005-07-01）中编号 4 的 CO，保留全部格点原值，重新编号为单一示踪物。没有 2023 年 7 月前的专门 spinup。全球每格、每层、每个小时的 CO 质量组成原生伴随目标，除以小时数和全球面积换算成平均柱。</p>
 <p>整月基线正向和反向的实测壁钟为 16.2–16.5 分钟。有火分支的两次扰动在同一节点并行，每个模式进程 4 个 OpenMP 线程。逐次 SSH 运行 ID、节点、实际耗时和终点重启 SHA-256 在结果表中。<a href="tables/runs.csv">逐次正式运行及验收</a></p>

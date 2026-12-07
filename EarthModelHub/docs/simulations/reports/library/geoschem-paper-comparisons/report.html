@@ -319,7 +319,7 @@
 <p>整篇还需对照 Fig. 2 的 XCH₄ 空间偏差、Fig. 3 的观测和逐成员曲线、Fig. 4–8 的完整区域归因、淹水和冷暖季比较。当前文件提供最佳后验的月网格通量，逐成员后验和先验需从四组实验取得。作者的 2018 甲烷平流层初值、损耗率、缩放 OH、四组 JSON 和参考后验均已下载并通过归档 MD5 核对。 <a href="https://doi.org/10.5281/zenodo.15120761">作者归档</a></p>
 <h2>严格 GC-adjoint 候选</h2>
 <ul>
-<li><strong>Tang 等（2023）</strong> 属于 GC-adjoint 正/反向试验。已有 Table 1 全球 CEDS CO 的一项复算和一个 24 小时 PBL 初值梯度 benchmark。整篇还需恢复 Fig. 4–5 的两套气象模拟、Fig. 6 的排放梯度、Fig. 7 OSSE 及 Fig. 8–9 的 MOPITT 同化与月初值。公开源码包无论文运行目录和预处理区域排放包。 <a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · 前次核对</li>
+<li><strong>Tang 等（2023）</strong> 的 Table 1 已有 6 个单清单诊断，1 个与论文 HEMCO 列的印刷值一致。Fig. 6、S10–S11 已计算 18 个本地 CEDS 梯度案例，原配置和逐格数组待恢复。全年正向、OSSE 和 MOPITT 同化仍缺同口径产物。<a href="../../library/tang-2023-gcadj-hemco-report/report.html">逐图与逐表复现报告</a></li>
 <li><strong>Dedoussi 等（2024）</strong> 属于 GC-adjoint 化学试验。原研究使用 v35f。除了 Figs. 3–4 的 1 小时梯度，整篇还需论文的正向 UCX 比较和多时段平流层敏感度。已确认源代码归档，精确的旧 GEOS-5 气象与原化学重启尚未齐。 <a href="https://gmd.copernicus.org/articles/17/5689/2024/">论文</a> · <a href="https://doi.org/10.5281/zenodo.4300535">作者源码</a></li>
 <li><strong>Yu 等（2021）</strong> 使用 GC-adjoint v35 的甲烷 OSSE，先比较均匀误差和空间误差的先验，再对照不同输送设定、优化方法和 1 天至 1 个月的窗口。主实验用 2018 年 8 月北美 0.25°×0.3125° GEOS-FP，2°×2.5° 全球正向提供三小时边界。公开论文提供代码 DOI，但归档服务器从本机返回 HTTP 403，未取得作者代码、25 年自旋初值和原始 OSSE 数据。 <a href="https://gmd.copernicus.org/articles/14/7775/2021/">论文</a> · <a href="https://doi.org/10.13020/g5xc-nj81">作者代码归档</a></li>
 </ul>

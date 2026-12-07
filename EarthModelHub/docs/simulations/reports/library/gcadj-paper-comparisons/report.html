@@ -44,9 +44,9 @@
 </tr>
 <tr>
 <td><strong>Tang 等（2023）HEMCO 与 MERRA-2 接口</strong></td>
-<td>GC-adjoint v35n，4°×5°、47 层。2015 年 tagged CO，GEOS-FP 与 MERRA-2 双气象，含有限差分、OSSE 和 MOPITT V7J</td>
-<td>Table 1 原生 CEDS 陆源积分 <strong>613.566419</strong> 对纸面 <strong>613.85 Tg CO/年</strong>。本地 24 小时 PBL 初值伴随与中心差分最大相对差 <strong>0.001094%</strong></td>
-<td>2015 整年原实验的区域排放及完整初值、配置和观测算子。Fig. 6(b) 需按原文扰动排放缩放因子。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a> · 已完成验证</td>
+<td>GC-adjoint v35n、全球 4°×5°、47 层 tagged CO</td>
+<td>Table 1 有 6 个单清单诊断。Fig. 6、S10–S11 有 18 个本地 CEDS 个例。</td>
+<td>原始梯度配置与数组、全年正向、OSSE 和 MOPITT 反演待恢复。<a href="../../library/tang-2023-gcadj-hemco-report/report.html">逐图与逐表复现报告</a></td>
 </tr>
 <tr>
 <td><strong>Dedoussi 等（2024）UCX 平流层化学</strong></td>
@@ -255,7 +255,7 @@
 </tr>
 <tr>
 <td>Fig. 6(b)</td>
-<td>论文扰动 CO 排放缩放因子。本地 24 小时 4°×5° MERRA-2 用初始近地面 CO 缩放因子 ±10%，最大相对误差 <strong>0.001094%</strong>，相对 L₂ 误差 <strong>0.000113%</strong>，独立运行的诊断文件哈希相同。这个试验验收 PBL 梯度，Fig. 6(b) 的论文扰动算例尚待重跑</td>
+<td>24 小时 4°×5° MERRA-2 既有初值梯度短测，也有 CEDS 陆源排放倍率 ±10% 的本地个例。后者的相对 L₂ 误差为 0.00003550%，逐格同口径复现仍需作者输入和配置。<a href="../../library/tang-2023-gcadj-hemco-report/report.html">更新后的论文报告</a></td>
 </tr>
 <tr>
 <td>Figs. 2–5、Table 2</td>

@@ -2,8 +2,15 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const {stations, variables, layers, networks, monthly, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
+  const {stations, variables, layers, networks, monthly, indicators, layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
+  for (const metric of [...monthly]) {
+    for (const [program, group] of Object.entries(metric.programs || {})) {
+      monthly.push({...metric, id: `${metric.id}--${program.toLowerCase()}`, program,
+        stations: group.stations, programStations: new Set(group.stations),
+        years: Object.fromEntries(group.years.map(year => [year, metric.years[year]]))});
+    }
+  }
   const variableOptions = byId("variable-options");
   const stationPanel = byId("time-series");
   const recordSelect = byId("record");
@@ -64,7 +71,6 @@
   };
   const regionalViews = {
     china: {bounds: china, zoom: 2},
-    beijing: {bounds: [[39.45, 115.62], [40.72, 117.45]], zoom: 4},
   };
   const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stationZoom = 3;
@@ -81,6 +87,84 @@
   const mapContainer = map.getContainer();
   const mapStage = mapContainer.parentElement;
   const mapControls = byId("map-controls");
+  const sidebar = byId("map-sidebar");
+  const sidebarToggle = byId("toggle-map-sidebar");
+  const chartsToggle = byId("toggle-map-charts");
+  const narrowMap = window.matchMedia("(max-width: 54rem)");
+  const climateSelect = byId("climate-indicator");
+  const climateSource = byId("climate-source");
+  const climateStatus = byId("climate-status");
+  const climateChart = byId("climate-chart");
+  const climatePanel = byId("climate-analysis");
+  const climateIndicators = new Map();
+  for (const {title, source, variables} of indicators) {
+    const group = node("optgroup");
+    group.label = title;
+    for (const entry of variables) {
+      climateIndicators.set(entry.id, {...entry, source});
+      group.append(new Option(entry.label, entry.id));
+    }
+    climateSelect.append(group);
+  }
+
+  function setSidebarVisible(visible) {
+    sidebar.hidden = !visible;
+    sidebarToggle.setAttribute("aria-expanded", String(visible));
+    sidebarToggle.textContent = visible ? "Hide sidebar" : "Show sidebar";
+  }
+
+  function setChartsVisible(visible) {
+    mapStage.toggleAttribute("data-charts-hidden", !visible);
+    chartsToggle.setAttribute("aria-expanded", String(visible));
+    chartsToggle.textContent = visible ? "Hide charts" : "Show charts";
+  }
+
+  function toggleCharts() {
+    setChartsVisible(mapStage.hasAttribute("data-charts-hidden"));
+  }
+
+  setSidebarVisible(!narrowMap.matches);
+  narrowMap.addEventListener("change", event => setSidebarVisible(!event.matches));
+  sidebarToggle.addEventListener("click", () => setSidebarVisible(sidebar.hidden));
+  chartsToggle.addEventListener("click", toggleCharts);
+  document.addEventListener("keydown", event => {
+    if (event.repeat || event.defaultPrevented || (event.code !== "KeyH" && event.key.toLowerCase() !== "h")) return;
+    const commandH = event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey;
+    const alternate = event.altKey && event.shiftKey && !event.metaKey && !event.ctrlKey;
+    if (!commandH && !alternate) return;
+    event.preventDefault();
+    toggleCharts();
+  });
+
+  function showMapCharts() {
+    if (climateSelect.value) {
+      climateSelect.value = "";
+      climatePanel.hidden = climateSource.hidden = true;
+      window.renderObservationCharts(climateChart, null);
+    }
+    setChartsVisible(true);
+  }
+
+  async function selectClimateIndicator() {
+    const indicator = climateIndicators.get(climateSelect.value);
+    climatePanel.hidden = climateSource.hidden = !indicator;
+    window.renderObservationCharts(climateChart, null);
+    saveSelection();
+    if (!indicator) return;
+    setChartsVisible(true);
+    climateSource.href = indicator.source;
+    climateStatus.textContent = "Loading climate indicator…";
+    try {
+      const variable = await fetchJSON(indicator.url);
+      if (climateSelect.value !== indicator.id) return;
+      climateStatus.textContent = "";
+      window.renderObservationCharts(climateChart, {...variable, series_only: true});
+    } catch (error) {
+      if (climateSelect.value === indicator.id) climateStatus.textContent = "Climate indicator unavailable. Select it again to retry.";
+    }
+  }
+
+  climateSelect.addEventListener("change", selectClimateIndicator);
   new ResizeObserver(() => {
     mapStage.style.setProperty("--map-display-height", `${mapContainer.clientHeight}px`);
     map.invalidateSize({debounceMoveend: true});
@@ -304,6 +388,7 @@
   function stationFill({network, code}) {
     const metric = activeFrame?.metric;
     if (!metric) return network.color;
+    if (metric.programStations && !metric.programStations.has(code)) return faded;
     return metric.network === network.id ? replay.color(activeFrame, activeFrame.values[code]).fill : faded;
   }
 
@@ -404,7 +489,7 @@
     }) : L.layerGroup();
     for (const [code, station] of Object.entries(network.data.stations)) {
       if (!isMapped(station)) continue;
-      const label = `${code} · ${station.name}`;
+      const label = [code, station.name, station.program].filter(Boolean).join(" · ");
       const marker = L.marker([station.lat, station.lon], {icon: markerIcon, title: label, stationCode: code});
       marker.bindTooltip(node("span", label), {direction: "top", offset: [0, -10]});
       marker.on("add", () => markSelected(network, code));
@@ -666,6 +751,7 @@
     linkedMode: params.get("region"),
     linkedScope: params.get("scope"),
     linkedPollutantView: params.get("pollutantView"),
+    linkedMeanPeriod: params.get("meanPeriod"),
     linkedSpeed: params.get("speed"),
     linkedCoverage: params.get("coverage"),
     linkedDifference: params.get("difference"),
@@ -674,6 +760,7 @@
     },
     viewBounds: () => map.getBounds(),
     onSettings: saveSelection,
+    onMetricChoice: showMapCharts,
     datasetSummary,
     selectPair(networkId, code) {
       selectStation(registry.get(networkId), code);
@@ -733,19 +820,24 @@
     saveSelection();
   });
   byId("compare-areas").addEventListener("click", () => {
+    showMapCharts();
     replay.compareAreas();
     byId("region-summary").focus({preventScroll: true});
   });
   byId("show-global-mean").addEventListener("click", () => {
+    showMapCharts();
     clearStation();
     replay.showGlobalMean();
   });
   byId("analyze-region").addEventListener("click", () => {
+    showMapCharts();
+    setSidebarVisible(true);
     replay.analyzeRegion();
     byId("region-summary").scrollIntoView({block: "nearest"});
     byId("region-summary").focus({preventScroll: true});
   });
   byId("compare-pollutants").addEventListener("click", () => {
+    showMapCharts();
     replay.comparePollutants();
     byId("region-summary").scrollIntoView({block: "nearest"});
     byId("region-summary").focus({preventScroll: true});
@@ -759,8 +851,9 @@
     }
   }
   function analyzeBoundary(key, region) {
+    showMapCharts();
     const current = replay.current();
-    const defaults = ["noaa-ch4", "cnemc-o3", "ndep-nh4", "beijing-o3", "isd-temperature"];
+    const defaults = ["noaa-ch4", "cnemc-o3", "ndep-nh4", "isd-temperature"];
     if (region.type === "province") defaults.unshift("cnemc-o3");
     function reportsHere(metric) {
       const network = registry.get(metric.network);
@@ -904,7 +997,7 @@
       for (const [code, site] of Object.entries(result.value.stations)) {
         const id = searchable(code);
         const name = searchable(site.name);
-        const location = searchable(site.country || "");
+        const location = searchable([site.country, site.program].filter(Boolean).join(" "));
         if (!tokens.every(token => `${id} ${name} ${location}`.includes(token))) continue;
         const rank = id === query ? 0 : id.startsWith(query) ? 1 : name.startsWith(query) ? 2 : 3;
         matches.push({network, code, site, rank});
@@ -920,7 +1013,7 @@
       const button = node("button");
       button.type = "button";
       button.append(node("strong", site.name === code ? code : `${code} · ${site.name}`),
-                    node("small", [network.label, site.country].filter(Boolean).join(" · ")));
+                    node("small", [network.label, site.program, site.country].filter(Boolean).join(" · ")));
       button.addEventListener("click", async () => {
         finder.open = false;
         finderSummary.focus({preventScroll: true});
@@ -987,7 +1080,8 @@
     input.value = key;
     input.setAttribute("aria-label", label.title);
     const code = variableSymbols[key] || variable.code;
-    const caption = variable.kind === "Isotopic quantities" ? variable.name : ptr ? `PTR ${code}` : code;
+    const caption = selectedStation.network.id === "ndep" ? `${code} · ${variable.kind}`
+      : variable.kind === "Isotopic quantities" ? variable.name : ptr ? `PTR ${code}` : code;
     label.append(input, node("span", caption));
     return label;
   }
@@ -1026,6 +1120,8 @@
     else url.searchParams.delete("period");
     if (url.searchParams.has("record") && matchingRows.length) url.searchParams.set("record", recordSelect.value);
     else if (!selectedStation) url.searchParams.delete("record");
+    if (climateSelect.value) url.searchParams.set("indicator", climateSelect.value);
+    else url.searchParams.delete("indicator");
     for (const [id, key] of [["A", "area"], ["B", "areaB"], ["rectangle", "box"]]) {
       const bounds = studyArea.value(id);
       if (bounds) url.searchParams.set(key, bounds);
@@ -1050,11 +1146,13 @@
       else url.searchParams.delete("baseline");
       if (replay.compact()) url.searchParams.set("colors", "compact");
       else url.searchParams.delete("colors");
-      const {region, regionScope, pollutantView, speed, coverage, difference} = replay.settings();
+      const {region, regionScope, pollutantView, speed, coverage, difference, meanPeriod} = replay.settings();
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
       if (region === "pollutants" && pollutantView === "seasonal") url.searchParams.set("pollutantView", pollutantView);
       else url.searchParams.delete("pollutantView");
+      if (region === "mean" && meanPeriod !== "monthly") url.searchParams.set("meanPeriod", meanPeriod);
+      else url.searchParams.delete("meanPeriod");
       if (regionScope !== "auto") url.searchParams.set("scope", regionScope);
       else url.searchParams.delete("scope");
       if (speed !== "1") url.searchParams.set("speed", speed);
@@ -1070,6 +1168,7 @@
       url.searchParams.delete("colors");
       url.searchParams.delete("region");
       url.searchParams.delete("pollutantView");
+      url.searchParams.delete("meanPeriod");
       url.searchParams.delete("scope");
       url.searchParams.delete("speed");
       url.searchParams.delete("coverage");
@@ -1407,6 +1506,7 @@
   }
 
   async function selectStation(network, code, initial = false) {
+    showMapCharts();
     replay.hideGlobalMean();
     stationPanel.hidden = false;
     toggleChart(true);
@@ -1423,7 +1523,7 @@
     const name = site.name === code ? code : `${code} · ${site.name}`;
     byId("series-title").textContent = name;
     const coords = isMapped(site) ? `${site.lat.toFixed(2)}°, ${site.lon.toFixed(2)}°` : "Coordinates unavailable";
-    byId("station-meta").textContent = [network.label, site.country, coords].filter(Boolean).join(" · ");
+    byId("station-meta").textContent = [network.label, site.program, site.country, coords].filter(Boolean).join(" · ");
     const archive = byId("station-archive");
     archive.hidden = false;
     archive.href = network.id === "noaa" ? `${network.archive}?${new URLSearchParams({station: code})}` : network.archive;
@@ -1599,6 +1699,10 @@
       analyzeBoundary("rectangle", studyArea.rectangle());
     } else if (!selectedStation) {
       replay.showGlobalMean();
+    }
+    if (climateIndicators.has(params.get("indicator"))) {
+      climateSelect.value = params.get("indicator");
+      selectClimateIndicator();
     }
     saveSelection();
   });

@@ -42,36 +42,6 @@
       }
     },
     {
-      "id": "beijing_air_quality",
-      "title": "Beijing hourly air quality station archive",
-      "category": "Air quality",
-      "kind": "Station observations",
-      "storage": "Local copy",
-      "publisher": "Beijing Municipal Environmental Monitoring Center",
-      "description": "Original hourly station CSV files and annual ZIP archives. PM₂.₅ is from beijing_all and O₃ is from beijing_extra.",
-      "path": "data/air_quality/beijing_air_quality",
-      "links": [
-        {
-          "label": "Publisher",
-          "url": "https://www.bjmemc.com.cn/"
-        },
-        {
-          "label": "Source archive",
-          "url": "https://quotsoft.net/air/"
-        }
-      ],
-      "coverage": "PM₂.₅ starts in December 2013 and O₃ in April 2014. Both end October 11, 2025. Some years and days are missing.",
-      "listing": {
-        "label": "Beijing hourly",
-        "variables": [
-          "O₃",
-          "PM₂.₅"
-        ],
-        "region": "Beijing",
-        "years": "2013–2025"
-      }
-    },
-    {
       "id": "xu2023_pm25",
       "title": "Xu et al. (2023) global station daily mean PM₂.₅",
       "category": "Air quality",
@@ -170,28 +140,48 @@
     },
     {
       "id": "ndep",
-      "title": "Atmospheric nitrogen deposition observations and reference data",
+      "title": "Wet deposition and precipitation chemistry",
       "category": "Nitrogen deposition",
       "kind": "Station observations",
       "storage": "Existing archive",
-      "publisher": "EANET, CAPMoN, NADP/NTN, INDAAF, EMEP and other networks and study authors",
-      "description": "Raw data, monthly wet deposition measurements, historical intermediate tables, literature and training workbooks.",
+      "publisher": "NTN, CAPMoN, EMEP, NNDMN, EANET and INDAAF",
+      "description": "Merged station-month precipitation chemistry and deposition fluxes with source, monitoring network and units. The Chinese NNDMN reports precipitation concentrations and bulk fluxes.",
       "path": "data/ndep",
       "links": [
+        {
+          "label": "NNDMN 1.0 data (China)",
+          "url": "https://doi.org/10.6084/m9.figshare.7451357.v5"
+        },
+        {
+          "label": "EANET monthly wet deposition data reports",
+          "url": "https://monitoring.eanet.asia/document/public/index"
+        },
+        {
+          "label": "NTN network and data",
+          "url": "https://nadp.slh.wisc.edu/networks/national-trends-network/"
+        },
         {
           "label": "MLHub station nitrogen deposition experiments",
           "url": "https://github.com/liang-jiarui/MachineLearningHub/blob/main/docs/projects.md#fire_ndep_csink"
         }
       ],
-      "coverage": "Dates vary by network. The merged workbook reports monthly NH₄⁺ and NO₃⁻ wet deposition by station.",
+      "coverage": "The public Gallery includes NTN, CAPMoN, EMEP and NNDMN. The local Gallery also includes EANET (including China) and INDAAF.",
       "listing": {
         "label": "Wet deposition",
         "variables": [
           "NH₄⁺",
-          "NO₃⁻"
+          "NO₃⁻",
+          "SO₄²⁻",
+          "Cl⁻",
+          "Ca²⁺",
+          "Mg²⁺",
+          "Na⁺",
+          "K⁺"
         ],
-        "region": "Multi-region"
+        "region": "Multi-region",
+        "years": "1977–2024"
       },
+      "monthly_csv": "figures/map/wet-deposition-monthly.csv.gz",
       "figure_report": {
         "label": "降水中的铵态氮与硝态氮",
         "page": "figures/wet-nitrogen/index.html"
@@ -1630,13 +1620,42 @@
       }
     },
     {
+      "id": "noaa_global_land_temperature",
+      "title": "NOAA global land surface air temperature anomalies",
+      "category": "Climate and greenhouse gases",
+      "kind": "Observation-derived products",
+      "storage": "Local copy",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "description": "Climate at a Glance global land temperature departures, with published monthly values and equal-weight means for complete calendar years.",
+      "path": "data/climate/noaa_global_land_temperature",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp"
+        },
+        {
+          "label": "Source archive",
+          "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/"
+        }
+      ],
+      "coverage": "1850-01 – 2026-10",
+      "listing": {
+        "label": "NOAA land air temperature",
+        "variables": [
+          "Air temperature"
+        ],
+        "region": "Global",
+        "years": "1850–2026"
+      }
+    },
+    {
       "id": "nsidc_sea_ice_index_v4",
-      "title": "NSIDC Sea Ice Index v4 monthly extent",
+      "title": "NOAA/NSIDC Sea Ice Index v4 monthly area and extent",
       "category": "Cryosphere",
       "kind": "Observation-derived products",
       "storage": "Local copy",
       "publisher": "National Snow and Ice Data Center",
-      "description": "Monthly Arctic and Antarctic sea ice extent from passive microwave observations. Includes same-month comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50.",
+      "description": "Monthly Arctic and Antarctic sea ice area and extent from passive microwave observations. Includes same-month extent comparisons across years for Arctic September and Antarctic February. Fetterer et al. (2025), G02135, DOI 10.7265/a98x-0f50.",
       "path": "data/cryosphere/nsidc_sea_ice_index_v4",
       "links": [
         {
@@ -1650,8 +1669,9 @@
       ],
       "coverage": "1978-11 – 2026-11",
       "listing": {
-        "label": "NSIDC Sea Ice Index v4",
+        "label": "NOAA/NSIDC Sea Ice Index v4",
         "variables": [
+          "Sea ice area",
           "Sea ice extent"
         ],
         "region": "Polar regions",

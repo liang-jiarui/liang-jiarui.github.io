@@ -71,7 +71,7 @@
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
     showLatitudeLines,
     linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, downloadCsv,
-    timeComparison, linkedDiscover, indicators}) => {
+    timeComparison, linkedDiscover, indicators, discoverPresets, getViewLink, savePng}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
     const metricSelect = byId("replay-metric");
@@ -261,6 +261,7 @@
 
     const discover = window.createObservationDiscover({
       metrics: rankedMetrics, indicators, fetchYear, fetchData: fetchReplayData, labelMonth, summaryCsv: regionCsv, downloadCsv,
+      presets: discoverPresets, getViewLink, savePng,
       getSelections: target => getSelections({metric: target}, true).map(selection => ({...selection, label: areaLabel(selection)})),
       showChart: (plot, options, message) => {
         showRegionalChart(plot ? `${plot.key}:${Boolean(plot.paired?.points.length)}` : `discover:${message}`, options, message);
@@ -277,11 +278,6 @@
       sourceFor(target) {
         const network = networks.find(item => item.id === target.network);
         return network.archive ? new URL(network.archive, document.baseURI).href : network.label;
-      },
-      runMethane() {
-        scopeSelect.value = "latitude";
-        const next = metricsById.get("noaa-ch4");
-        if (next) open(next.id, "2020-01", true);
       },
       showGrowth() {
         regionMode = "growth";

@@ -293,9 +293,10 @@
 
     const capture = byId("capture-map");
     const captureStatus = byId("capture-status");
+    let captureRequest;
     function loadCapture() {
       if (window.html2canvas) return Promise.resolve(window.html2canvas);
-      return new Promise((resolve, reject) => {
+      captureRequest ||= new Promise((resolve, reject) => {
         const script = document.createElement("script");
         script.src = capture.dataset.captureSrc;
         script.onload = () => resolve(window.html2canvas);
@@ -304,16 +305,32 @@
           reject(new Error("Screenshot library unavailable"));
         };
         document.head.append(script);
+      }).catch(error => {
+        captureRequest = undefined;
+        throw error;
       });
+      return captureRequest;
+    }
+
+    async function savePng(element, filename, options) {
+      const render = await loadCapture();
+      const canvas = await render(element, {logging: false, ...options});
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("Screenshot could not be encoded");
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
     capture.addEventListener("click", async () => {
       capture.disabled = true;
       captureStatus.hidden = false;
       captureStatus.textContent = "Preparing screenshot…";
       try {
-        const render = await loadCapture();
-        const canvas = await render(document.querySelector(".map-stage"), {
-          logging: false, scale: Math.min(window.devicePixelRatio || 1, 2),
+        await savePng(document.querySelector(".map-stage"), `observationhub-map-${new Date().toISOString().slice(0, 10)}.png`, {
+          scale: Math.min(window.devicePixelRatio || 1, 2),
           onclone(document) {
             document.getElementById("map").style.zIndex = "0";
             for (const child of document.querySelectorAll(".map-stage details:not([open]) > :not(summary)")) {
@@ -322,14 +339,6 @@
             for (const summary of document.querySelectorAll(".map-stage summary")) summary.style.listStyle = "none";
           },
         });
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-        if (!blob) throw new Error("Screenshot could not be encoded");
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `observationhub-map-${new Date().toISOString().slice(0, 10)}.png`;
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(url), 30000);
         captureStatus.textContent = "Screenshot downloaded.";
       } catch (error) {
         captureStatus.textContent = "Screenshot unavailable. Try again.";
@@ -373,6 +382,6 @@
       if (!flyout.hidden) refreshVisible();
     }
     map.on("moveend observationnetworkchange studyareachange", refresh);
-    return {refresh, measurePoint};
+    return {refresh, measurePoint, savePng};
   };
 })();

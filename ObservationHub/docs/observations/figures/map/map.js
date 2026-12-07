@@ -2,7 +2,7 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const {stations, variables, layers, networks, monthly, indicators,
+  const {stations, variables, layers, networks, monthly, indicators, discover_presets: discoverPresets = [],
     coloring = {default: "plain", styles: {plain: {label: "Plain", fills: {}, legend: []}}},
     layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
@@ -868,6 +868,8 @@
     linkedMeanPeriod: params.get("meanPeriod"),
     linkedDiscover: Object.fromEntries(Object.entries(discoverParams).map(([key, param]) => [key, params.get(param)])),
     indicators: [...climateIndicators.values()].filter(item => item.monthly),
+    discoverPresets, getViewLink,
+    savePng: (element, filename, options) => mapTools.savePng(element, filename, options),
     linkedSpeed: params.get("speed"),
     linkedCoverage: params.get("coverage"),
     linkedDifference: params.get("difference"),

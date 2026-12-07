@@ -104,7 +104,8 @@
   }
 
   window.createObservationDiscover = ({metrics, indicators, fetchYear, fetchData, getSelections, labelMonth, showChart,
-    onMapChange, onSettings, selectMonth, selectStation, downloadCsv, sourceFor, runMethane, showGrowth, setSummary, summaryCsv}) => {
+    onMapChange, onSettings, selectMonth, selectStation, downloadCsv, sourceFor, showGrowth, setSummary, summaryCsv,
+    presets, getViewLink, savePng}) => {
     const byId = id => document.getElementById(id);
     const controls = byId("discover-controls");
     const baseStart = byId("discover-base-start");
@@ -121,10 +122,148 @@
     const stationCsv = byId("discover-month-csv");
     const pairCsv = byId("discover-pair-csv");
     const growth = byId("discover-growth");
+    const name = byId("discover-view-name");
+    const saveView = byId("discover-save-view");
+    const exportPreset = byId("discover-download-preset");
+    const exportPng = byId("discover-download-png");
+    const saveStatus = byId("discover-save-status");
+    const savedViews = byId("discover-saved-views");
+    const chartNode = byId("region-chart");
+    const viewKey = "observationhub.discover.views";
     let preferred = {};
     let configured;
     let request;
     let current;
+    let chartReady = false;
+    let capturing = false;
+
+    function viewButton({label, query}) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        const url = new URL(location.href);
+        url.search = query;
+        url.searchParams.set("region", "discover");
+        url.hash = "";
+        location.assign(url.href);
+      });
+      return button;
+    }
+
+    for (const preset of presets) {
+      const button = viewButton(preset);
+      if (preset.id) button.id = preset.id;
+      growth.before(button);
+    }
+
+    function readViews() {
+      const views = JSON.parse(localStorage.getItem(viewKey) || "[]");
+      return Array.isArray(views) ? views.filter(view => typeof view?.label === "string" && typeof view?.query === "string") : [];
+    }
+
+    function renderViews() {
+      let views = [];
+      try { views = readViews(); } catch {}
+      savedViews.replaceChildren(...views.map(view => {
+        const item = document.createElement("div");
+        item.className = "sidebar-button-grid discover-saved-view";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", `Remove saved view ${view.label}`);
+        remove.addEventListener("click", () => {
+          try {
+            localStorage.setItem(viewKey, JSON.stringify(readViews().filter(saved => saved.label !== view.label)));
+            renderViews();
+            saveStatus.textContent = "Saved view removed.";
+          } catch {
+            saveStatus.textContent = "Could not remove the saved view.";
+          }
+        });
+        item.append(viewButton(view), remove);
+        return item;
+      }));
+      savedViews.hidden = !views.length;
+    }
+
+    function activeView() {
+      return {label: name.value.trim() || name.placeholder, query: new URL(getViewLink()).search.slice(1)};
+    }
+
+    function updateSaveActions() {
+      saveView.disabled = exportPreset.disabled = !chartReady;
+      exportPng.disabled = !chartReady || capturing || current?.loadingPair;
+    }
+
+    renderViews();
+    window.addEventListener("storage", event => {
+      if (event.key === viewKey || event.key === null) renderViews();
+    });
+
+    byId("discover-save-form").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!chartReady) return;
+      const view = activeView();
+      try {
+        const views = readViews();
+        if (views.some(saved => saved.label === view.label)) {
+          saveStatus.textContent = "A saved view already uses this name.";
+          name.focus();
+          return;
+        }
+        localStorage.setItem(viewKey, JSON.stringify([...views, view]));
+        renderViews();
+        saveStatus.textContent = "View saved in this browser.";
+      } catch {
+        saveStatus.textContent = "Could not save to this browser. Export the preset JSON to keep it.";
+      }
+    });
+
+    exportPreset.addEventListener("click", () => {
+      if (!chartReady) return;
+      const data = JSON.stringify(activeView(), null, 2) + "\n";
+      const url = URL.createObjectURL(new Blob([data], {type: "application/json"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `observationhub-${current.metric.id}-preset.json`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      saveStatus.textContent = "Preset JSON downloaded.";
+    });
+
+    exportPng.addEventListener("click", async () => {
+      if (!chartReady || capturing || current?.loadingPair) return;
+      const {width} = chartNode.getBoundingClientRect();
+      if (!width) {
+        saveStatus.textContent = "Show charts to download the figure.";
+        return;
+      }
+      const heights = [...chartNode.querySelectorAll("figure canvas")].map(canvas => canvas.getBoundingClientRect().height);
+      const {metric, period} = current;
+      capturing = true;
+      updateSaveActions();
+      saveStatus.textContent = "Preparing chart PNG…";
+      try {
+        await savePng(chartNode, `observationhub-${metric.id}-${period.start}-${period.end}.png`, {
+          backgroundColor: "#fff",
+          scale: 2,
+          onclone(document, copy) {
+            copy.replaceChildren(...copy.querySelectorAll("figure.analysis-chart"));
+            for (const control of copy.querySelectorAll(".chart-data, .chart-tooltip")) control.remove();
+            for (const [index, canvas] of [...copy.querySelectorAll("canvas")].entries()) canvas.style.height = `${heights[index]}px`;
+            copy.style.cssText = `display:grid; gap:16px; position:absolute; inset:0 auto auto 0; width:${width}px; box-sizing:content-box; padding:16px; background:#fff`;
+            document.body.append(copy);
+          },
+        });
+        saveStatus.textContent = "Chart PNG downloaded.";
+      } catch {
+        saveStatus.textContent = "Could not download the chart. Try again.";
+      } finally {
+        capturing = false;
+        updateSaveActions();
+      }
+    });
 
     function settings() {
       return {baseStart: baseStart.value, baseEnd: baseEnd.value, start: start.value, end: end.value,
@@ -303,7 +442,11 @@
         ? "The paired indicator uses its published geographic coverage."
         : "Each variable is aggregated within the selected region before pairing by date.") : "");
       status.textContent = [scopeNote, mapNote, paired].filter(Boolean).join(" ");
-      showChart(plot, chartOptions(plot), "No station anomalies for these years and this station sample.");
+      const options = chartOptions(plot);
+      showChart(plot, options, "No station anomalies for these years and this station sample.");
+      chartReady = Boolean(options);
+      name.placeholder = `${plot.metric.name} · ${period.start}–${period.end}`;
+      updateSaveActions();
       summaryCsv.disabled = !traces(plot).some(trace => trace.series.some(row => row.count));
       pairCsv.disabled = !plot.paired?.points.length;
       renderEvents(plot);
@@ -313,6 +456,8 @@
 
     function invalidate() {
       request = current = undefined;
+      chartReady = false;
+      updateSaveActions();
       eventDetails.hidden = stationDetails.hidden = true;
       stationCsv.disabled = pairCsv.disabled = summaryCsv.disabled = true;
     }
@@ -344,7 +489,10 @@
         plot.data = await loadData(metric, period, selections);
         if (request !== plot) return;
         current = plot;
-        if (period.pair) plot.pairStatus = "Loading paired monthly values…";
+        if (period.pair) {
+          plot.loadingPair = true;
+          plot.pairStatus = "Loading paired monthly values…";
+        }
         display(plot);
         onMapChange();
         if (!period.pair) return;
@@ -365,6 +513,7 @@
       } catch (error) {
         plot.pairStatus = "Paired data could not be loaded. Choose the variable again to retry.";
       }
+      plot.loadingPair = false;
       if (request === plot) display(plot);
     }
 
@@ -402,11 +551,6 @@
     }
 
     for (const control of [baseStart, baseEnd, start, end, cohort, pair]) control.addEventListener("change", onSettings);
-    byId("discover-methane").addEventListener("click", () => {
-      configured = undefined;
-      preferred = {baseStart: "1990", baseEnd: "2019", start: "2019", end: "2020", cohort: "both"};
-      runMethane();
-    });
     growth.addEventListener("click", showGrowth);
 
     return {update, exportSummary, settings,

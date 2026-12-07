@@ -915,7 +915,7 @@
 
   function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note,
     period = "Month", valueLabel = "Median", range = true, mapped = true, traceLabel = "Area", uncertaintyLabel,
-    aggregated}}) {
+    aggregated, select}}) {
     const data = traces.map(trace => ({...trace, rows: aggregated ? trace.series : seriesData(trace.series.map(row => ({
       ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
     })))}));
@@ -930,7 +930,7 @@
     const limits = percent ? [0, 100] : coverage ? [0, Math.max(1, bounds[1])] : bounds;
     const yt = ticks(limits, 4, {extend: true, minimumStep: coverage && !percent ? 1 : 0});
     const legend = areaLegend(traces);
-    return chart({title, legend, note, monthlyCursor: period === "Month", wide: true,
+    return chart({title, legend, note, select, monthlyCursor: period === "Month", wide: true,
       headers: [traceLabel, period, ...(!coverage || aggregated ? [`${valueLabel} (${unit})`, ...(range ? ["P25", "P75"] : [])] : []),
         ...(uncertaintyLabel ? [uncertaintyLabel] : []), ...(countLabel ? [countLabel] : []), ...(mapped ? ["Mapped", "Coverage (%)"] : [])],
       rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
@@ -974,7 +974,7 @@
           }
         }
         const marks = series.map(({time, date}) => ({
-          x: x(time), span: (frame.right - frame.left) / series.length,
+          id: date, x: x(time), span: (frame.right - frame.left) / series.length,
           text: [date, ...data.map(trace => {
             const row = trace.byDate.get(date);
             if (!row) return `${trace.label} · No observations`;
@@ -1039,25 +1039,31 @@
     });
   }
 
-  function pairedChart({unit, paired: {points, base, current, select}}) {
-    const ends = ticks(extent(points.flatMap(point => [point.x, point.y])), 4, {extend: true});
-    const domain = [ends[0], ends[ends.length - 1]];
+  function pairedChart({unit, paired: {points, base, current, select, title = "Paired stations",
+    note = "The dashed line shows equal values. Select a point to open its station.",
+    independentAxes = false, baseUnit = unit}}) {
+    const ends = values => ticks(extent(values), 4, {extend: true});
+    const xValues = ends(independentAxes ? points.map(point => point.x) : points.flatMap(point => [point.x, point.y]));
+    const yValues = independentAxes ? ends(points.map(point => point.y)) : xValues;
+    const domain = values => [values[0], values.at(-1)];
     const signed = new Intl.NumberFormat("en", {maximumSignificantDigits: 5, signDisplay: "exceptZero"});
     return chart({
-      title: "Paired stations", select,
-      note: "The dashed line shows equal values. Select a point to open its station.",
-      headers: ["Station", `${base} (${unit})`, `${current} (${unit})`, "Change"],
-      rows: points.map(point => [point.label, format(point.x), format(point.y), signed.format(point.change)]),
+      title, select, note,
+      headers: [independentAxes ? "Region and month" : "Station", `${base} (${baseUnit})`, `${current} (${unit})`,
+        ...(independentAxes ? [] : ["Change"])],
+      rows: points.map(point => [point.label, format(point.x), format(point.y), ...(independentAxes ? [] : [signed.format(point.change)])]),
       draw(ctx, width, height) {
-        const frame = drawAxes(ctx, width, height, {xValues: ends, yValues: ends, xDomain: domain, yDomain: domain,
-          xLabel: base, yLabel: `${current} · ${unit}`});
-        ctx.strokeStyle = "#617b72";
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        ctx.moveTo(frame.left, frame.bottom);
-        ctx.lineTo(frame.right, frame.top);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        const frame = drawAxes(ctx, width, height, {xValues, yValues, xDomain: domain(xValues), yDomain: domain(yValues),
+          xLabel: independentAxes ? `${base} · ${baseUnit}` : base, yLabel: `${current} · ${unit}`});
+        if (!independentAxes) {
+          ctx.strokeStyle = "#617b72";
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(frame.left, frame.bottom);
+          ctx.lineTo(frame.right, frame.top);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
         const marks = [];
         ctx.strokeStyle = "#3d565073";
         const radius = points.length > 250 ? 2.15 : 3.3;
@@ -1069,8 +1075,8 @@
           ctx.fillStyle = point.color;
           ctx.fill();
           ctx.stroke();
-          marks.push({id: point.id, x, y, text: [point.label, `${base} · ${format(point.x, unit)}`,
-            `${current} · ${format(point.y, unit)}`, `Change ${signed.format(point.change)} ${unit}`]});
+          marks.push({id: point.id, x, y, text: [point.label, `${base} · ${format(point.x, baseUnit)}`,
+            `${current} · ${format(point.y, unit)}`, ...(independentAxes ? [] : [`Change ${signed.format(point.change)} ${unit}`])]});
         }
         return {frame, marks};
       },

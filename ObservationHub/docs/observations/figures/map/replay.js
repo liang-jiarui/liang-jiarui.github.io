@@ -47,7 +47,7 @@
   function color(frame, value) {
     if (!Number.isFinite(value)) return {fill: missing, ink: "#172f2c"};
     const slot = binIndex(frame.scale, value);
-    const light = frame.baselineMonth || frame.growth ? slot >= 2 && slot <= 4 : slot < 4;
+    const light = frame.baselineMonth || frame.growth || frame.anomaly ? slot >= 2 && slot <= 4 : slot < 4;
     return {fill: frame.scale.colors[slot], ink: light ? "#352319" : "#fff"};
   }
 
@@ -70,7 +70,7 @@
   window.createObservationReplay = ({metrics, networks, fetchJSON, preferredMetric, isNetworkVisible, onDatasetChoice, onPrepare, onFrame,
     stationsInScope, prepareRegionalNetwork, scope, selectedGeometry, geographicBounds, viewBounds, linkedMode, linkedScope, linkedSpeed, linkedCoverage,
     showLatitudeLines,
-    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, timeComparison, downloadCsv}) => {
+    linkedDifference, linkedPollutantView, linkedMeanPeriod, datasetSummary, onSettings, showMapCharts, selectPair, timeComparison, linkedDiscover, indicators, downloadCsv}) => {
     const byId = id => document.getElementById(id);
     const panel = byId("month-replay");
     const metricSelect = byId("replay-metric");
@@ -224,13 +224,14 @@
       metricChoices(panel.hidden ? undefined : metric?.id);
     }
     const linkedChart = linkedMode === "overview" ? "history" : linkedMode;
-    const regionModes = ["distribution", "trend", "coverage", "paired", "difference", "history", "seasonal", "pollutants", "mean", "growth"];
+    const regionModes = ["distribution", "trend", "coverage", "paired", "difference", "history", "seasonal", "pollutants", "mean", "growth", "discover"];
     let regionMode = regionModes.includes(linkedChart) ? linkedChart : "history";
     let pollutantView = linkedPollutantView === "seasonal" ? "seasonal" : "history";
     if (!commonYears.length && regionMode === "pollutants") regionMode = "history";
     if ([...scopeSelect.options].some(option => option.value === linkedScope)) scopeSelect.value = linkedScope;
     if (regionMode === "mean" && !linkedScope) scopeSelect.value = "global";
     const pollutantMode = () => regionMode === "pollutants";
+    const discoverMode = () => regionMode === "discover";
     const historyMode = () => ["history", "seasonal", "mean", "growth"].includes(regionMode);
     const hemispheres = [
       {id: "north", name: "Northern Hemisphere", bounds: geographicBounds.north, color: "#285b84", contains: point => point.lat > 0},
@@ -257,6 +258,38 @@
     if (linkedDifference === "coverage") differenceMeasure.value = "coverage";
     if ([...meanPeriod.options].some(option => option.value === linkedMeanPeriod)) meanPeriod.value = linkedMeanPeriod;
 
+    const discover = window.createObservationDiscover({
+      metrics: rankedMetrics, indicators, fetchYear, fetchData: fetchReplayData, labelMonth, summaryCsv: regionCsv, downloadCsv,
+      getSelections: target => getSelections({metric: target}, true).map(selection => ({...selection, label: areaLabel(selection)})),
+      showChart: (plot, options, message) => {
+        showRegionalChart(plot ? `${plot.key}:${Boolean(plot.paired?.points.length)}` : `discover:${message}`, options, message);
+        window.setObservationChartMonth(regionChart, currentFrame?.month);
+      },
+      onMapChange: schedulePaint,
+      onSettings: () => { stop(); updateRegion(); onSettings(); },
+      selectMonth(month) {
+        const target = month.slice(0, 4);
+        if (target === year) selectMonth(monthIndex(month));
+        else load(metric, target, monthIndex(month), true);
+      },
+      selectStation: selectPair,
+      sourceFor(target) {
+        const network = networks.find(item => item.id === target.network);
+        return network.archive ? new URL(network.archive, document.baseURI).href : network.label;
+      },
+      runMethane() {
+        scopeSelect.value = "latitude";
+        const next = metricsById.get("noaa-ch4");
+        if (next) open(next.id, "2020-01", true);
+      },
+      showGrowth() {
+        regionMode = "growth";
+        showRegionChart();
+      },
+      setSummary: message => { regionStats.textContent = message; },
+    });
+    discover.restore(linkedDiscover || {});
+
     function stop() {
       clearInterval(timer);
       timer = undefined;
@@ -264,13 +297,14 @@
     }
 
     function renderLegend() {
-      const diff = Boolean(baselineMonth);
+      const diff = Boolean(baselineMonth) || (discoverMode() && region.open);
       const {breaks, colors} = scale(metric, diff, loadedGrowth);
       panel.toggleAttribute("data-change", diff);
       changeButton.textContent = diff ? "Clear change" : "Compare months";
       changeButton.title = diff ? "Clear the baseline and show monthly values" : "Use the displayed month as a comparison baseline";
       changeButton.setAttribute("aria-pressed", String(diff));
-      missingLabel.textContent = loadedGrowth ? "No fitted rate" : diff ? "Unpaired" : "Missing";
+      missingLabel.textContent = discoverMode() && region.open ? "No station anomaly"
+        : loadedGrowth ? "No fitted rate" : diff ? "Unpaired" : "Missing";
       legend.replaceChildren(...colors.map((fill, i) => {
         const swatch = document.createElement("span");
         swatch.style.setProperty("--bin", fill);
@@ -802,7 +836,7 @@
       const selectedScope = scopeSelect.value;
       const areaPair = fixed.length === 2 && ["auto", "compare"].includes(selectedScope);
       const comparisonScope = ["hemispheres", "regions", "latitude"].includes(selectedScope);
-      changeButton.hidden = referenceOnly || noaaGrowthMode() || pollutantMode();
+      changeButton.hidden = referenceOnly || noaaGrowthMode() || pollutantMode() || discoverMode();
       replayDataset.hidden = !metric || pollutantMode();
       const active = selectedScope === "auto" || selectedScope === "compare" ? scope.active()
         : ["A", "B"].includes(selectedScope) ? selectedScope : undefined;
@@ -813,9 +847,14 @@
         load(metric, year, Number(slider.value), true);
         return;
       }
-      byId("region-summary").textContent = areaPair && (yearlyMode() || historyMode() || pollutantMode()) ? "Area comparison"
+      byId("region-summary").textContent = areaPair && (yearlyMode() || historyMode() || pollutantMode() || discoverMode()) ? "Area comparison"
         : active ? `Area ${active}` : selectedScope === "auto" ? "In view" : scopeSelect.selectedOptions[0].textContent;
       analysis.hidden = !region.open || panel.hidden;
+      discover.setActive(!analysis.hidden && discoverMode());
+      if (currentFrame && currentFrame.anomaly !== (discoverMode() && !analysis.hidden)) {
+        renderLegend();
+        schedulePaint();
+      }
       byId("mean-period-control").hidden = analysis.hidden || regionMode !== "mean";
       byId("show-global-mean").setAttribute("aria-pressed", String(!analysis.hidden && regionMode === "mean" && selectedScope === "global"));
       for (const button of regionViews.children) {
@@ -838,6 +877,11 @@
       if (analysis.hidden) return;
       const frame = currentFrame;
       if (!frame) {
+        if (discoverMode()) {
+          regionBins.hidden = coverageUnit.hidden = differenceMeasure.hidden = true;
+          discover.wait(metric);
+          return;
+        }
         const waiting = loadedGrowth ? "Loading annual growth rates…" : "Waiting for monthly observations…";
         regionStats.textContent = waiting;
         regionBins.hidden = true;
@@ -861,6 +905,15 @@
         regionCsv.title = `Download ${pollutantView === "seasonal" ? "seasonal" : "monthly"} statistics for both pollutants`;
         regionCsv.setAttribute("aria-label", regionCsv.title);
         renderPollutants(frame);
+        return;
+      }
+      if (discoverMode()) {
+        regionChart.hidden = false;
+        regionBins.hidden = coverageUnit.hidden = differenceMeasure.hidden = true;
+        regionCsv.title = "Download regional monthly anomalies as CSV";
+        regionCsv.setAttribute("aria-label", regionCsv.title);
+        discover.update(frame.metric, frame.month);
+        window.setObservationChartMonth(regionChart, frame.month);
         return;
       }
       if (referenceScope(frame.metric)) {
@@ -935,6 +988,10 @@
         return;
       }
       regionMode = next;
+      if (discoverMode()) {
+        baselineMonth = baseline = undefined;
+        if (scopeSelect.value === "auto" && !scope.isFixed()) scopeSelect.value = "global";
+      }
       showRegionChart();
     });
     scopeShortcuts.addEventListener("click", event => {
@@ -1032,7 +1089,7 @@
         comparePollutants();
         return;
       }
-      if (history || !historyMode()) regionMode = "history";
+      if (history || (!historyMode() && !discoverMode())) regionMode = "history";
       region.open = true;
       stop();
       if (panel.hidden || metricId && metricId !== metric?.id) open(metricId, undefined, true);
@@ -1095,6 +1152,10 @@
     regionCsv.addEventListener("click", async () => {
       const frame = currentFrame;
       if (!frame) return;
+      if (discoverMode()) {
+        discover.exportSummary();
+        return;
+      }
       if (referenceScope(frame.metric)) {
         if (historyPlot?.reference?.csv.length) {
           downloadCsv(`obshub-${frame.metric.id}-${scopeSelect.value}-reference-growth.csv`,
@@ -1240,19 +1301,21 @@
       if (!frames || panel.hidden) return;
       const index = loadedGrowth ? 0 : Number(slider.value);
       const month = stamp(year, index);
+      const anomaly = discoverMode() && region.open;
       const observed = loadedGrowth ? Object.fromEntries(Object.entries(stationRates).flatMap(([code, rates]) => {
         const rate = rates.find(([date]) => date === year);
         return rate ? [[code, rate[1]]] : [];
       })) : frames[index];
-      const values = baselineMonth ? Object.fromEntries(Object.entries(observed)
+      const values = anomaly ? discover.mapValues(metric, month) : baselineMonth ? Object.fromEntries(Object.entries(observed)
         .filter(([code]) => Number.isFinite(baseline?.[code]))
         .map(([code, value]) => [code, difference(value, baseline[code])])) : observed;
       const label = loadedGrowth ? year : labelMonth(month);
       const unit = loadedGrowth ? `${metric.unit}/year` : metric.unit;
       date.textContent = label;
-      colorTitle.textContent = `${metric.name} · ${loadedGrowth ? "Annual growth · " : ""}${label}`;
+      colorTitle.textContent = `${metric.name} · ${anomaly ? "Anomaly · " : loadedGrowth ? "Annual growth · " : ""}${label}`;
       slider.setAttribute("aria-valuetext", baselineMonth ? `${label}, compared with ${labelMonth(baselineMonth)}` : label);
       status.textContent = metric.reference_only ? "NOAA reference available for global and hemispheric growth. No mapped stations in this series."
+        : anomaly ? `${label} · ${number.format(Object.keys(values).length)} station anomalies · ${unit}`
         : loadedGrowth ? `${label} · ${number.format(Object.keys(observed).length)} stations with fitted growth · ${unit}`
         : baselineMonth
         ? `${number.format(Object.keys(values).length)} paired · vs ${labelMonth(baselineMonth)} · ${metric.unit}`
@@ -1260,8 +1323,8 @@
       changeButton.disabled = loadedGrowth || (!baselineMonth && !Object.keys(observed).length);
       previousMonth.disabled = loadedGrowth || index === 0;
       nextMonth.disabled = loadedGrowth || index === 11;
-      currentFrame = {metric, month, year, unit, values, observed, baselineMonth, baseline, growth: loadedGrowth, stationRates,
-        scale: scale(metric, Boolean(baselineMonth), loadedGrowth)};
+      currentFrame = {metric, month, year, unit, values, observed, baselineMonth, baseline, growth: loadedGrowth, stationRates, anomaly,
+        scale: scale(metric, Boolean(baselineMonth) || anomaly, loadedGrowth)};
       if (regionMode === "paired" && !baselineMonth) regionMode = "distribution";
       onFrame(currentFrame);
       updateRegion();
@@ -1391,7 +1454,7 @@
       if (!requested && metric && !previous) baselineMonth = undefined;
       const nextYear = validMonth(month) ? month.slice(0, 4) : same ? year : undefined;
       const nextMonth = validMonth(month) ? monthIndex(month) : same ? Number(slider.value) : undefined;
-      if (validMonth(linkedBaseline) && !pollutantMode()) baselineMonth = linkedBaseline;
+      if (validMonth(linkedBaseline) && !pollutantMode() && !discoverMode()) baselineMonth = linkedBaseline;
       setColorKey(compact);
       panel.hidden = false;
       button.setAttribute("aria-pressed", "true");
@@ -1528,7 +1591,8 @@
       compact: () => !colorKey.hidden,
       labelMonth, color, format: formatValue, signed: formatChange,
       settings: () => ({region: region.open ? regionMode : "", speed: speed.value,
-        coverage: coverageUnit.value, difference: differenceMeasure.value, regionScope: scopeSelect.value, pollutantView, meanPeriod: meanPeriod.value}),
+        coverage: coverageUnit.value, difference: differenceMeasure.value, regionScope: scopeSelect.value, pollutantView,
+        meanPeriod: meanPeriod.value, discover: discoverMode() && region.open ? discover.settings() : undefined}),
       current: () => panel.hidden ? undefined : metric};
   };
 })();

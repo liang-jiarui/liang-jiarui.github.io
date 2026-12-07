@@ -6,6 +6,8 @@
     coloring = {default: "plain", styles: {plain: {label: "Plain", fills: {}, legend: []}}},
     layer_source: layerSource} = JSON.parse(byId("map-data").textContent);
   const params = new URLSearchParams(location.search);
+  const discoverParams = {baseStart: "discoverBaseStart", baseEnd: "discoverBaseEnd", start: "discoverStart",
+    end: "discoverEnd", cohort: "discoverCohort", pair: "discoverPair"};
   const requestedBasemap = params.get("basemap");
   let basemap = Object.hasOwn(coloring.styles, requestedBasemap) ? requestedBasemap : coloring.default;
   for (const metric of [...monthly]) {
@@ -548,9 +550,10 @@
       const {fill, ink} = replay.color(activeFrame, mean);
       badge.style.setProperty("--network-color", fill);
       badge.style.setProperty("--cluster-ink", ink);
-      const change = Boolean(activeFrame.baselineMonth);
-      const summary = activeFrame.growth ? "Mean station growth" : change ? "Mean change" : "Mean";
-      const coverage = activeFrame.growth ? "fitted stations" : change ? "paired" : "reporting";
+      const change = Boolean(activeFrame.baselineMonth) || activeFrame.anomaly;
+      const summary = activeFrame.anomaly ? "Mean station anomaly" : activeFrame.growth ? "Mean station growth"
+        : change ? "Mean change" : "Mean";
+      const coverage = activeFrame.growth ? "fitted stations" : activeFrame.anomaly ? "stations" : change ? "paired" : "reporting";
       const quantity = activeFrame.growth || change ? replay.signed(mean) : replay.format(mean);
       badge.title += reported
         ? ` · ${summary} of ${reported} ${coverage}: ${quantity} ${activeFrame.unit}`
@@ -812,6 +815,10 @@
     }
     const observation = Number.isFinite(value) ? `${replay.format(value)} ${frame.unit}` : "No observation";
     const parts = [replay.labelMonth(frame.month), observation];
+    if (frame.anomaly) {
+      const anomaly = frame.values[code];
+      parts.push(Number.isFinite(anomaly) ? `Anomaly ${replay.signed(anomaly)} ${frame.unit}` : "No station anomaly");
+    }
     if (frame.baselineMonth) {
       const change = frame.values[code];
       const difference = Number.isFinite(change) ? `${replay.signed(change)} ${frame.metric.unit}` : "Unpaired";
@@ -859,6 +866,8 @@
     linkedScope: params.get("scope"),
     linkedPollutantView: params.get("pollutantView"),
     linkedMeanPeriod: params.get("meanPeriod"),
+    linkedDiscover: Object.fromEntries(Object.entries(discoverParams).map(([key, param]) => [key, params.get(param)])),
+    indicators: [...climateIndicators.values()].filter(item => item.monthly),
     linkedSpeed: params.get("speed"),
     linkedCoverage: params.get("coverage"),
     linkedDifference: params.get("difference"),
@@ -1363,6 +1372,11 @@
     const picked = regionPicker.selection();
     if (picked) url.searchParams.set("picked", picked.key);
     else url.searchParams.delete("picked");
+    const settings = replay.settings();
+    for (const [key, name] of Object.entries(discoverParams)) {
+      if (activeFrame && settings.discover?.[key]) url.searchParams.set(name, settings.discover[key]);
+      else url.searchParams.delete(name);
+    }
     if (activeFrame) {
       url.searchParams.set("metric", activeFrame.metric.id);
       url.searchParams.set("month", activeFrame.month);
@@ -1372,7 +1386,7 @@
       else url.searchParams.delete("baseline");
       if (replay.compact()) url.searchParams.set("colors", "compact");
       else url.searchParams.delete("colors");
-      const {region, regionScope, pollutantView, speed, coverage, difference, meanPeriod} = replay.settings();
+      const {region, regionScope, pollutantView, speed, coverage, difference, meanPeriod} = settings;
       if (region) url.searchParams.set("region", region);
       else url.searchParams.delete("region");
       if (region === "pollutants" && pollutantView === "seasonal") url.searchParams.set("pollutantView", pollutantView);

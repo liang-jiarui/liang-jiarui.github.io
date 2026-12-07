@@ -64,17 +64,11 @@
     const measureClear = byId("measure-clear");
     const locationOf = site => L.latLng(site.lat, site.lon);
     const activeNetworks = () => [...registry.values()].filter(networkOnMap);
-    const more = byId("more-map-tools");
-    const menus = [more, byId("map-layer-picker"), byId("region-shortcuts")];
+    const menus = [byId("map-layer-picker"), byId("region-shortcuts")];
     document.addEventListener("pointerdown", event => {
       for (const menu of menus) {
         if (menu.open && !menu.contains(event.target)) menu.open = false;
       }
-    });
-    more.addEventListener("click", event => {
-      if (!event.target.closest("button")) return;
-      if (more.contains(document.activeElement)) more.querySelector("summary").focus({preventScroll: true});
-      more.open = false;
     });
     for (const menu of menus) menu.addEventListener("keydown", event => {
       if (event.key !== "Escape" || !menu.open) return;
@@ -343,7 +337,7 @@
       }
     });
     const fullscreen = byId("fullscreen-map");
-    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.disabled = !document.fullscreenEnabled;
     fullscreen.addEventListener("click", async () => {
       try {
         if (document.fullscreenElement) await document.exitFullscreen();

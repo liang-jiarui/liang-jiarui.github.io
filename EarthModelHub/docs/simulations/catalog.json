@@ -4931,6 +4931,63 @@
     }
   },
   {
+    "id": "@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_month",
+    "task": "clmjax",
+    "name": "f19_cesm215_gpu_month",
+    "model": "clmjax",
+    "version": "v3.2.46",
+    "task_title": "CLM-JAX 安装与性能试验",
+    "task_about": "验证双精度 GPU 内核，并记录 GSWP3 年度 GPU 积分的运行表现。",
+    "title": "CLM-JAX v3.2.46 · f19 · CESM2.1.5 雨养 GPU 一个月",
+    "description": "复用原生 CESM2.1.5 一天试验的 f19 MCT 陆面及耦合器检查点，在 gpu01 在原生 GSWP3 三流强迫下积分一个月。",
+    "compset": "I1850Clm50BgcCrop",
+    "res": "f19_g17",
+    "group": "CLM-JAX",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "gpu01"
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "440e0e686053492bb984efd8ce67abb9",
+        "status": "running",
+        "started_at": "2026-12-06T23:58:15Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "0b3c23f18d5847468663f9acfb062d47",
+        "status": "failed",
+        "started_at": "2026-12-06T23:56:19Z",
+        "finished_at": "2026-12-06T23:57:04Z"
+      }
+    ],
+    "created_at": "2026-12-06T23:56:19Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @clmjax/clmjax/v3.2.46/f19_cesm215_gpu_month"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/clmjax/v3.2.46"
+      ],
+      "cases": [
+        "EarthModelHub/cases/clmjax/v3.2.46/f19_cesm215_gpu_month"
+      ]
+    }
+  },
+  {
     "id": "@clmjax/clmjax/v3.2.46/f19_crujra3q_smoke",
     "task": "clmjax",
     "name": "f19_crujra3q_smoke",
@@ -36486,10 +36543,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 52.48551913610867,
-    "estimated_finish_at": "2026-12-07T18:32:21Z",
-    "model_date": "0920-03-03",
-    "model_date_observed_at": "2026-12-06T23:52:04Z",
+    "live_speed_sypd": 50.921440374028194,
+    "estimated_finish_at": "2026-12-07T19:07:15Z",
+    "model_date": "0920-07-14",
+    "model_date_observed_at": "2026-12-07T00:02:51Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -37727,10 +37784,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.26575342465754,
-    "estimated_finish_at": "2026-12-09T11:17:36Z",
-    "model_date": "0253-11-15",
-    "model_date_observed_at": "2026-12-06T23:52:05Z",
+    "live_speed_sypd": 43.15822336610141,
+    "estimated_finish_at": "2026-12-09T11:26:27Z",
+    "model_date": "0254-03-13",
+    "model_date_observed_at": "2026-12-07T00:02:50Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38112,10 +38169,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.246999011439065,
-    "estimated_finish_at": "2026-12-11T20:45:30Z",
-    "model_date": "0111-05-29",
-    "model_date_observed_at": "2026-12-06T23:52:06Z",
+    "live_speed_sypd": 50.62221488694504,
+    "estimated_finish_at": "2026-12-11T22:12:12Z",
+    "model_date": "0111-10-13",
+    "model_date_observed_at": "2026-12-07T00:02:55Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38399,10 +38456,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.05057369680162,
-    "estimated_finish_at": "2026-12-13T14:41:19Z",
-    "model_date": "0076-02-11",
-    "model_date_observed_at": "2026-12-06T23:52:06Z",
+    "live_speed_sypd": 43.07453061037803,
+    "estimated_finish_at": "2026-12-13T14:36:01Z",
+    "model_date": "0076-06-09",
+    "model_date_observed_at": "2026-12-07T00:02:55Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

@@ -636,12 +636,15 @@
     const longitude = value => value === 0 ? "0°" : `${tickNumber.format(Math.abs(value))}°${value < 0 ? "W" : "E"}`;
     const latitude = value => value === 0 ? "0°" : `${tickNumber.format(Math.abs(value))}°${value < 0 ? "S" : "N"}`;
     const note = [variable.spatial.notes, coastline.length ? "Coastline from Natural Earth." : ""].filter(Boolean).join(" ");
-    return chart({title, legend, note,
-      headers: ["Location", "Longitude", "Latitude", `Value (${unit})`, "Count"],
+    return chart({title, legend, note, select: variable.spatial.select,
+      headers: ["Location", "Longitude", "Latitude", `Value (${unit})`, variable.spatial.count_label || "Count"],
       rows: points.map(point => [point.label || "—", String(point.lon), String(point.lat), String(point.value), format(point.count)]),
       draw(ctx, width, height) {
-        const xt = ticks(extent(points.map(point => point.lon), 4), Math.max(3, Math.floor(width / 63)), {extend: true});
-        const yt = ticks(extent(points.map(point => point.lat), 4), 5, {extend: true});
+        const world = variable.spatial.world;
+        const xt = world ? [-180, -120, -60, 0, 60, 120, 180]
+          : ticks(extent(points.map(point => point.lon), 4), Math.max(3, Math.floor(width / 63)), {extend: true});
+        const yt = world ? [-90, -60, -30, 0, 30, 60, 90]
+          : ticks(extent(points.map(point => point.lat), 4), 5, {extend: true});
         const frame = drawAxes(ctx, width, height, {xValues: xt.filter(v => Math.abs(v) <= 180), yValues: yt.filter(v => Math.abs(v) <= 90),
           xDomain: [Math.max(-180, xt[0] - .25), Math.min(180, xt[xt.length - 1] + .25)],
           yDomain: [Math.max(-90, yt[0] - .25), Math.min(90, yt[yt.length - 1] + .25)],
@@ -677,8 +680,8 @@
           ctx.fill();
           ctx.stroke();
           const coords = `${point.lat}°, ${point.lon}°`;
-          marks.push({x: px, y: py, text: [point.label || coords, ...(point.label ? [coords] : []), format(point.value, unit),
-            ...(Number.isFinite(point.count) ? [`Count ${format(point.count)}`] : [])]});
+          marks.push({id: point.id, x: px, y: py, text: [point.label || coords, ...(point.label ? [coords] : []), format(point.value, unit),
+            ...(Number.isFinite(point.count) ? [`${variable.spatial.count_label || "Count"} ${format(point.count)}`] : [])]});
         }
         return {frame, marks};
       },
@@ -698,7 +701,8 @@
     return legend;
   }
 
-  function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note}}) {
+  function areaComparison({unit, area_comparison: {title, traces, coverage, percent, countLabel, zero, note,
+    period = "Month", valueLabel = "Median", range = true, mapped = true, traceLabel = "Area"}}) {
     const data = traces.map(trace => ({...trace, rows: seriesData(trace.series.map(row => ({
       ...row, value: coverage ? percent ? row.coverage : row.count : row.value,
     })))}));
@@ -711,13 +715,13 @@
     const yt = ticks(limits, 4, {extend: true, minimumStep: coverage && !percent ? 1 : 0});
     const legend = areaLegend(traces);
     return chart({title, legend, note, monthlyCursor: true, wide: true,
-      headers: ["Area", "Month", ...(!coverage ? [`Median (${unit})`, "P25", "P75"] : []),
-        countLabel, "Mapped", "Coverage (%)"],
+      headers: [traceLabel, period, ...(!coverage ? [`${valueLabel} (${unit})`, ...(range ? ["P25", "P75"] : [])] : []),
+        countLabel, ...(mapped ? ["Mapped", "Coverage (%)"] : [])],
       rows: data.flatMap(trace => trace.rows.map(row => [trace.label, row.date,
-        ...(!coverage ? [format(row.value), format(row.low), format(row.high)] : []),
-        row.count, trace.total, format(row.coverage)])),
+        ...(!coverage ? [format(row.value), ...(range ? [format(row.low), format(row.high)] : [])] : []),
+        row.count, ...(mapped ? [trace.total, format(row.coverage)] : [])])),
       draw(ctx, width, height, selected) {
-        const axis = timeAxis(series, "Month", width);
+        const axis = timeAxis(series, period, width);
         const frame = drawAxes(ctx, width, height, {xValues: axis.ticks, yValues: yt,
           xDomain: axis.extent, yDomain: [yt[0], yt[yt.length - 1]], xText: axis.text, yLabel: unit});
         const {x, y} = frame;
@@ -757,7 +761,7 @@
           text: [date, ...data.map(trace => {
             const row = trace.rows[index];
             const displayed = coverage ? `${row.count} / ${trace.total} · ${format(row.coverage, "%")}`
-              : `${format(row.value, unit)} · ${row.count} ${countLabel.toLowerCase()}`;
+              : `${format(row.value, unit)}${Number.isFinite(row.count) ? ` · ${row.count} ${countLabel.toLowerCase()}` : ""}`;
             return `${trace.label} · ${displayed}`;
           })],
         }));
@@ -870,7 +874,7 @@
       if (variable.area_difference) charts.push(areaDifference(variable));
       if (variable.paired) charts.push(pairedChart(variable));
       if (raw.length && raw[0].time !== raw[raw.length - 1].time) charts.push(timeSeries(variable, raw, true));
-      const hasTrend = series.length > 1 && series.some(row => Number.isFinite(row.value)) &&
+      const hasTrend = series.length >= (variable.show_single ? 1 : 2) && series.some(row => Number.isFinite(row.value)) &&
         (variable.show_series || !raw.length || series.some(row => row.count > 1));
       if (spatialPoints.length) charts.push(spatial(variable, spatialPoints, coastline));
       if (bins.length) charts.push(distribution(variable, bins));

@@ -530,6 +530,7 @@
     if (networkSummary.textContent !== summary) networkSummary.textContent = summary;
     networkSummary.hidden = !summary;
     showAll.setAttribute("aria-pressed", String(active.length === registry.size));
+    replay.filterVariables(active.length === 1 ? active[0].id : undefined);
     for (const network of registry.values()) {
       network.toggle.title = `${network.visible ? "Hide" : "Show"} ${network.label}`;
       network.toggle.setAttribute("aria-pressed", String(network.visible));

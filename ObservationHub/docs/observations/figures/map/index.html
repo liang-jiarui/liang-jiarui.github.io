@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="leaflet.css?v=a78371028241">
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=ab5b22c97986">
-  <link rel="stylesheet" href="map.css?v=64321cfd197c">
+  <link rel="stylesheet" href="map.css?v=b6acc4b54bb4">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
-  <script defer src="../../gallery-analysis.js?v=0dd42230b29d"></script>
-  <script defer src="replay.js?v=ce54496c9f0a"></script>
-  <script defer src="tools.js?v=77f0c31afd45"></script>
-  <script defer src="area.js?v=e9a3523d474a"></script>
+  <script defer src="../../gallery-analysis.js?v=eeb3aa845ba9"></script>
+  <script defer src="replay.js?v=31fa85b7e719"></script>
+  <script defer src="tools.js?v=a51859743681"></script>
+  <script defer src="area.js?v=ca455ef8011b"></script>
   <script defer src="regions.js?v=d7c892c40515"></script>
   <script defer src="dots.js?v=0ec2a13146d0"></script>
-  <script defer src="map.js?v=3ea7b17253f8"></script>
+  <script defer src="map.js?v=32e8799de51a"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to map</a>
@@ -83,6 +83,13 @@
         <div class="network-switch" id="network-switch" role="group" aria-label="Station networks" aria-describedby="map-help">
           <button type="button" id="show-all-networks" title="Show all station networks">All</button>
         </div>
+        <div class="map-variable-controls">
+          <label for="replay-metric" id="metric-label">Map variable</label>
+          <input id="replay-search" type="search" aria-label="Filter map variables" placeholder="Find a species or variable" autocomplete="off">
+          <select id="replay-metric"></select>
+          <span id="metric-count" role="status"></span>
+          <a id="noaa-species-charts" href="../noaa-species/index.html">NOAA species charts ↗</a>
+        </div>
         <section id="map-tools" class="map-tools" aria-label="Map tools" data-html2canvas-ignore>
           <div class="map-tool-actions">
             <button type="button" id="analyze-region" aria-controls="replay-region">Analyze region</button>
@@ -91,27 +98,18 @@
             <button type="button" id="compare-pollutants" aria-controls="pollutant-charts">O₃ + PM₂.₅</button>
             <button type="button" id="show-visible" aria-controls="visible-stations" aria-expanded="false">Stations in view</button>
             <button type="button" id="capture-map" data-capture-src="html2canvas.js?v=9d65f41ed3b2">Screenshot</button>
-            <details id="more-map-tools" class="more-map-tools">
-              <summary>More tools</summary>
-              <div class="more-tool-menu">
-                <div class="more-tool-group">
-                  <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
-                  <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
-                  <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
-                  <button type="button" id="lock-view">Lock view as A</button>
-                  <button type="button" id="lock-view-b">Lock view as B</button>
-                  <button type="button" id="fit-areas" hidden>Fit both areas</button>
-                  <button type="button" id="swap-areas" hidden>Swap A/B</button>
-                </div>
-                <div class="more-tool-group">
-                  <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
-                  <button type="button" id="fit-selection" disabled>Fit selected</button>
-                  <button type="button" id="fit-networks" disabled>Fit networks</button>
-                  <button type="button" id="share-map">Copy view link</button>
-                  <button type="button" id="fullscreen-map" hidden>Full screen</button>
-                </div>
-              </div>
-            </details>
+            <button type="button" id="pick-region-pair" aria-controls="region-picker" aria-pressed="false">Pick A/B on map</button>
+            <button type="button" id="draw-area" aria-controls="area-strip" aria-expanded="false">Draw Area A</button>
+            <button type="button" id="draw-area-b" aria-controls="area-strip" aria-expanded="false">Draw Area B</button>
+            <button type="button" id="lock-view">Lock view as A</button>
+            <button type="button" id="lock-view-b">Lock view as B</button>
+            <button type="button" id="fit-areas" disabled>Fit both areas</button>
+            <button type="button" id="swap-areas" disabled>Swap A/B</button>
+            <button type="button" id="measure-map" aria-controls="measure-strip" aria-expanded="false">Measure distance</button>
+            <button type="button" id="fit-selection" disabled>Fit selected</button>
+            <button type="button" id="fit-networks" disabled>Fit networks</button>
+            <button type="button" id="share-map">Copy view link</button>
+            <button type="button" id="fullscreen-map" disabled>Full screen</button>
           </div>
           <output id="capture-status" role="status" hidden></output>
           <div id="share-result" hidden>
@@ -131,7 +129,7 @@
           <button type="button" class="area-compare" id="add-area" aria-controls="area-strip" hidden>Draw Area B</button>
           <button type="button" class="area-compare" id="compare-areas" aria-controls="replay-region" hidden>Compare A/B</button>
         </div>
-        <p class="sr" id="map-help">Select a dataset name to show its latest monthly values by color. Use its circle to show or hide that dataset. Select a station marker to open its time series.</p>
+        <p class="sr" id="map-help">Select a dataset name to choose one of its variables below. Use its circle to show or hide that dataset. Select a station marker to open its time series.</p>
         <p id="network-status" role="status"></p>
         <p id="network-summary" role="status" hidden></p>
         <p id="layer-status" role="status"></p>
@@ -207,13 +205,9 @@
           <button id="replay-dismiss" type="button" aria-label="Turn off value colors" title="Turn off value colors">×</button>
         </div>
         <div class="replay-options">
-          <input id="replay-search" type="search" aria-label="Filter map variables" placeholder="Find a variable" autocomplete="off">
-          <span id="metric-count" role="status"></span>
-          <select id="replay-metric" hidden></select>
           <select id="replay-year" hidden></select>
           <button type="button" id="replay-change" aria-pressed="false" title="Use the displayed month as a comparison baseline" disabled>Compare months</button>
         </div>
-        <div id="metric-choices" class="replay-choices" role="group" aria-label="Map variables"></div>
         <div class="replay-year-row"><strong>Year</strong><div id="year-choices" class="replay-choices" role="group" aria-label="Years"></div></div>
         <p id="replay-method" hidden></p>
         <p id="replay-dataset" class="dataset-summary" hidden></p>
@@ -256,12 +250,12 @@
             <div id="region-stats"></div>
             <div class="region-controls">
               <div id="region-views" class="region-views" role="group" aria-label="Regional chart">
-                <button type="button" data-region="distribution" aria-pressed="true">Distribution</button>
+                <button type="button" data-region="history" aria-pressed="true">Time series</button>
                 <button type="button" data-region="trend" aria-pressed="false">Monthly series</button>
                 <button type="button" data-region="pollutants" aria-pressed="false">O₃ + PM₂.₅</button>
-                <button type="button" data-region="history" aria-pressed="false">Time series</button>
                 <button type="button" data-region="seasonal" aria-pressed="false">Seasonal</button>
                 <button type="button" data-region="coverage" aria-pressed="false">Coverage</button>
+                <button type="button" data-region="distribution" aria-pressed="false">Distribution</button>
                 <button type="button" data-region="difference" aria-pressed="false" id="region-difference" hidden>Difference</button>
                 <button type="button" data-region="paired" aria-pressed="false" id="region-paired" hidden>Paired scatter</button>
               </div>
@@ -278,13 +272,16 @@
               <button type="button" data-pollutant-view="history" aria-pressed="true">Time series</button>
               <button type="button" data-pollutant-view="seasonal" aria-pressed="false">Seasonal</button>
             </div>
-            <ol id="region-bins" aria-label="Distribution of mapped station values"></ol>
-            <div id="region-chart" aria-label="Regional observation chart" hidden></div>
-            <div id="pollutant-charts" aria-label="Shared-region ozone and PM₂.₅ comparison" hidden></div>
             <button type="button" id="region-csv" aria-label="Download stations in view as CSV"
                     title="Download stations in view as CSV" disabled>CSV</button>
           </div>
         </details>
+      </section>
+
+      <section class="map-analysis" id="map-analysis" aria-label="Regional analysis charts" hidden>
+        <ol id="region-bins" aria-label="Distribution of mapped station values" hidden></ol>
+        <div id="region-chart" aria-label="Regional observation chart" hidden></div>
+        <div id="pollutant-charts" aria-label="Shared-region ozone and PM₂.₅ comparison" hidden></div>
       </section>
 
       <section class="series-panel" id="time-series" aria-labelledby="series-title">

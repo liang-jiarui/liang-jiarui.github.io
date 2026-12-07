@@ -61,7 +61,8 @@
       const add = byId("add-area");
       add.hidden = !active || both;
       if (!add.hidden) add.textContent = `Draw Area ${slots.find(slot => !slot.bounds).id}`;
-      byId("compare-areas").hidden = byId("fit-areas").hidden = byId("swap-areas").hidden = !both;
+      byId("compare-areas").hidden = !both;
+      byId("fit-areas").disabled = byId("swap-areas").disabled = !both;
       map.fire("studyareachange");
     }
 

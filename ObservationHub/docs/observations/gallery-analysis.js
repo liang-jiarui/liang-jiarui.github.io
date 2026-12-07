@@ -858,6 +858,23 @@
     });
   }
 
+  window.observationMonthPeriods = months => {
+    const seasons = ["DJF", "MAM", "JJA", "SON"];
+    const periods = new Map();
+    for (const row of months) {
+      const [date] = row;
+      const year = date.slice(0, 4);
+      const month = Number(date.slice(5));
+      const season = seasons[Math.floor(month % 12 / 3)];
+      const seasonYear = month === 12 ? String(Number(year) + 1) : year;
+      for (const key of [year, `${seasonYear}-${season}`]) {
+        if (!periods.has(key)) periods.set(key, []);
+        periods.get(key).push(row);
+      }
+    }
+    return periods;
+  };
+
   window.renderObservationCharts = (container, variable, coastline = []) => {
     for (const cleanup of active.get(container)?.cleanups || []) cleanup();
     const charts = [];

@@ -29,7 +29,7 @@ button:disabled { opacity: .5; cursor: default; }
 button:hover:enabled { background: #e5f0e9; }
 #download-data { color: var(--teal); font-size: .88rem; font-weight: 640; }
 section { margin-top: 1.4rem; }
-.network-controls, .site-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .55rem .85rem; margin-top: .65rem; }
+.network-controls, .site-controls { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: .55rem .85rem; margin-top: .65rem; }
 .site-controls { grid-template-columns: minmax(6rem, .65fr) minmax(8rem, 1fr) minmax(0, 2fr); }
 :is(.network-controls, .site-controls) label { display: grid; align-content: end; gap: .18rem; min-width: 0; }
 .inline-control { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
@@ -37,7 +37,8 @@ section { margin-top: 1.4rem; }
 .chart-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
 .chart-columns > div:has(> .analysis-chart), .chart-columns > .analysis-grid { display: contents; }
 .chart-columns .analysis-chart { --chart-height: 17rem; }
-.network-charts { margin-top: .8rem; }
+.network-charts, .growth-chart { margin-top: .8rem; }
+.growth-chart .analysis-chart { --chart-height: 17rem; }
 #station-roster { margin-top: .8rem; padding: .65rem .75rem; background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
 summary { cursor: pointer; }
 .table-wrap { max-height: 25rem; overflow: auto; }
@@ -55,5 +56,9 @@ th { background: #edf4ef; }
   #species-select { height: 8.1rem; }
   .site-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-controls label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 63rem) {
+  .network-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .network-controls label:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 30rem) { .network-controls { grid-template-columns: minmax(0, 1fr); } }

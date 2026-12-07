@@ -18,7 +18,7 @@
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Paper reproduction</p><article><h1>Tang 2023 · GC-Adjoint-HEMCO 论文复现报告</h1>
-<p>截至 2026-12-07，<strong>论文级复现仍未通过</strong>。本报告逐项核对正文 9 幅图、4 张表及补充材料 11 幅图、1 张表。Table 1 的 17 个数值中，EMH 有 6 个单清单诊断可比较，其中 1 个在论文印刷精度上吻合。Fig. 6 与 S10–S11 有 18 个本地 CEDS 个例，14 个同时达到图中 R² 和斜率的印刷精度。原始逐格梯度、完整运行卡和初值尚未找到。四组替代数据的全年积分、两组近似 OSSE 和 MOPITT V9J 对照已核验。原版三模式年均场、V7J 月初滤波与 4D-Var 仍缺同口径产物。<a href="tables/manuscript-audit.json">逐项核验结果</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
+<p>截至 2026-12-07，<strong>论文级复现仍未通过</strong>。本报告逐项核对正文 9 幅图、4 张表及补充材料 11 幅图、1 张表。Table 1 的 17 个数值中，EMH 有 6 个单清单诊断可比较，其中 1 个在论文印刷精度上吻合。Fig. 6 与 S10–S11 有 18 个本地 CEDS 个例，14 个同时达到图中 R² 和斜率的印刷精度。Fig. 2、Fig. 4 和 S1–S10 已逐面板验收，共 41 个面板。其中 20 个地图可与本地诊断或替代实验进行色带比较，15 个地图已登记原图目标但缺对应模式输出，S10 的 6 个散点图均已复算。严格论文复现仍未通过。原始逐格梯度、完整运行卡和初值尚未找到。四组替代数据的全年积分、两组近似 OSSE 和 MOPITT V9J 对照已核验。原版三模式年均场、V7J 月初滤波与 4D-Var 仍缺同口径产物。<a href="tables/panel-audit.json">41 个面板验收</a> · <a href="tables/manuscript-audit.json">逐项核验结果</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/">论文</a> · <a href="https://doi.org/10.5194/gmd-16-6377-2023-supplement">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.7512111">作者源码</a></p>
 <h2>逐项验收</h2>
 <p>论文算例采用全球 4°×5°、47 层 tagged CO。数值核对保留论文印出的位数，图形核对使用原图的单位和坐标范围。严格验收还需核对原始输入、各面板控制量和目标函数、样本范围及可追溯的 EMH 输出。所有本地回归数值都保留各自的比较口径。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文方法和验证</a></p>
 <table>
@@ -37,8 +37,8 @@
 </tr>
 <tr>
 <td>Figs. 2–3</td>
-<td>单清单积分，另有 CEDS 全球逐月曲线</td>
-<td>三个版本的区域替换、燃烧合成场和月序列待复现。</td>
+<td>Fig. 2(b) 有区域清单替换版燃烧 CO 年均场和六区域积分，另有全球逐月曲线</td>
+<td>Fig. 2(a,c) 及原始掩膜和版本月序列待复现。</td>
 </tr>
 <tr>
 <td>Figs. 4–5</td>
@@ -67,13 +67,13 @@
 </tr>
 <tr>
 <td>Figs. S1–S6</td>
-<td>S1(b) 有单清单空间场，S2–S6 有部分年度积分</td>
-<td>作者输入和逐格输出未公开，余下面板没有同口径空间场。</td>
+<td>6 个本地单清单场，4 个 STD 旧清单的替代场</td>
+<td>10/17 面板已做空间比较，6 个 GC-v12 场和 STD 的 INTEX-B 场待补。</td>
 </tr>
 <tr>
 <td>Figs. S7–S9</td>
-<td>已找到部分归档 OH</td>
-<td>各版本 NMVOC、CH₄ 源和 OH 损失柱积分待复现。</td>
+<td>3 个 MERRA-2 替代源汇柱年均场和六区域均值</td>
+<td>3/9 面板已做空间比较，GC-v12 和 STD 的 6 个场及原 HEMCO 同口径输出待补。</td>
 </tr>
 <tr>
 <td>Table 1</td>
@@ -82,8 +82,8 @@
 </tr>
 <tr>
 <td>Table 2</td>
-<td>从论文 XML 提取三版本、六地区、六变量 108 个目标值</td>
-<td>108 个目标均缺同口径 EMH 年度输出。</td>
+<td>三版本、六地区、六变量 108 个目标值，以及 24 个替代区域诊断</td>
+<td>已核对两组跨栏表头。替代诊断采用估读区域，原版同口径年场待补。</td>
 </tr>
 <tr>
 <td>Table 3</td>
@@ -294,6 +294,50 @@
 </tbody>
 </table>
 <p>&lt;!-- annual-approximation-end --&gt;</p>
+<h2>Fig. 2、Fig. 4 和 S1–S10 逐面板验收</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align:right">对照覆盖</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig. 2</td>
+<td style="text-align:right">1/3</td>
+<td>(b) 有替代合成与六区域数值，(a,c) 待补独立运行。</td>
+</tr>
+<tr>
+<td>Fig. 4</td>
+<td style="text-align:right">6/6</td>
+<td>替代输入的六幅空间对照与三条原文气象方向已核验，原值误差待原始场。</td>
+</tr>
+<tr>
+<td>Figs. S1–S6</td>
+<td style="text-align:right">10/17</td>
+<td>六个单清单诊断和四个旧清单替代场。只有 S4(b) 的质量积分达到论文印刷精度。</td>
+</tr>
+<tr>
+<td>Figs. S7–S9</td>
+<td style="text-align:right">3/9</td>
+<td>三个替代柱源汇面板。GC-v12 和 STD 的六个面板待补模式输出。</td>
+</tr>
+<tr>
+<td>Fig. S10</td>
+<td style="text-align:right">6/6</td>
+<td>(a,b,d,e) 的两项印刷统计吻合，(c,f) 有差异。</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">26/41</td>
+<td>20 幅地图和 6 幅散点有本地对照。15 幅地图只有论文参考。</td>
+</tr>
+</tbody>
+</table>
+<p>地图使用图版原色标，对每幅图的 3,312 个原文网格中心估读颜色。海岸线、标签等覆盖的中心像素从计算中剔除。色带相差一档只表示图面幅度接近，不能还原作者的连续数值。活动格指任一结果大于最低两个排放或源汇色带的格点。地表 CO 与 XCO 绝对值采用全部可读格点，差值采用任一结果超出零附近一个色带的格点。CSV 保存可读格、活动格、同档比例、相邻色带比例和区域数值。<a href="tables/panel-audit.json">验收 JSON 与运行校验值</a> · <a href="tables/panel-audit-metrics.csv">41 个面板指标</a> · <a href="tables/panel-audit-map-cells.csv">地图 115,920 条格点记录</a> · <a href="tables/panel-audit-regions.csv">24 个区域数值</a></p>
+<p>五个清单按 Gallery 登记，在 comput15 和 comput16 上经 SSH 独立重跑。写出逐格输出的两份 Fortran 补丁分别保存在 <code>patches/gcadj/gcadj_hemco_tang_2023/workflow/supplement-inventory-grid/</code>，应用到尝试目录的驱动副本。每个清单的 12 个月逐格积分均与原标量诊断相符。Table 2 的两个跨栏表头已重新解析，CO 对 OH 的损失、地表 CO 和 XCO 分别使用论文对应列。</p>
 <h2>正文与补充图对照</h2>
 <p>左列为论文原图，© Tang 等，2023，CC BY 4.0。右列注明 EMH 产物及其可比较范围。<a href="https://gmd.copernicus.org/articles/16/6377/2023/">期刊图版</a> · <a href="https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023-supplement.pdf">补充图版</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 <h3>Fig. 1 · 排放模块流程</h3>
@@ -316,13 +360,92 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-02.png"><img src="figures/paper/figure-02.png" alt="论文 Fig. 2" loading="lazy" /></a></td>
-<td><a href="figures/reproduced/figure-02-approximate.png"><img src="figures/reproduced/figure-02-approximate.png" alt="替代输入的年均燃烧 CO" loading="lazy" /></a> 替代输入 CEDS＋GFED4 的年均总通量与估读区域。原始三版本合成场待复现。</td>
+<td><a href="figures/reproduced/figure-02-panel-audit.png"><img src="figures/reproduced/figure-02-panel-audit.png" alt="EMH Fig. 2" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 年度合成场。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。四组区域人为源按 4°×5° 格内掩膜比例替换 CEDS 背景，再叠加 GFED4。全球年排放 1,012.29 Tg CO。</td>
+<td style="text-align:right">100.0%（245 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>GC-Adjoint-STD</td>
+<td>待补本地模式场。缺完整 STD 合成场，尤其是 INTEX-B 和原版 GEIA、旧区域清单的缩放与掩膜。</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>六区域边界由论文 Fig. 2(a) 矩形估读。下表对照 Table 2 的 GC-Adjoint-HEMCO 列。单位为 Tg CO/年。CO 强度处于相近色带的格点仍可能有较大的区域累计差异。<a href="tables/panel-audit-regions.csv">区域积分及估读边界</a> · <a href="figures/reproduced/figure-02-approximate.png">四组替代正演使用的 CEDS＋GFED4 底图</a></p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align:right">论文</th>
+<th style="text-align:right">EMH</th>
+<th style="text-align:right">差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北美</td>
+<td style="text-align:right">66.93</td>
+<td style="text-align:right">82.33</td>
+<td style="text-align:right">+15.40</td>
+</tr>
+<tr>
+<td>南美</td>
+<td style="text-align:right">78.91</td>
+<td style="text-align:right">74.91</td>
+<td style="text-align:right">-4.00</td>
+</tr>
+<tr>
+<td>欧洲</td>
+<td style="text-align:right">30.96</td>
+<td style="text-align:right">39.16</td>
+<td style="text-align:right">+8.20</td>
+</tr>
+<tr>
+<td>非洲</td>
+<td style="text-align:right">193.29</td>
+<td style="text-align:right">206.43</td>
+<td style="text-align:right">+13.14</td>
+</tr>
+<tr>
+<td>亚洲</td>
+<td style="text-align:right">320.38</td>
+<td style="text-align:right">385.87</td>
+<td style="text-align:right">+65.49</td>
+</tr>
+<tr>
+<td>澳大利亚</td>
+<td style="text-align:right">11.99</td>
+<td style="text-align:right">19.42</td>
+<td style="text-align:right">+7.43</td>
 </tr>
 </tbody>
 </table>
@@ -346,6 +469,69 @@
 <thead>
 <tr>
 <th>论文原图</th>
+<th>EMH 验收图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/paper/figure-04.png"><img src="figures/paper/figure-04.png" alt="论文 Fig. 4" loading="lazy" /></a></td>
+<td><a href="figures/reproduced/figure-04-panel-audit.png"><img src="figures/reproduced/figure-04-panel-audit.png" alt="EMH Fig. 4" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>MERRA-2 surface CO</td>
+<td>替代或独立诊断。MERRA-2 地表 CO 年均。</td>
+<td style="text-align:right">71.7%（3,022 格）</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>GEOS-FP surface CO</td>
+<td>替代或独立诊断。GEOS-FP 地表 CO 年均。</td>
+<td style="text-align:right">71.7%（3,022 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>MERRA-2 − GEOS-FP surface CO</td>
+<td>替代或独立诊断。两套气象的地表差值，MERRA-2 减 GEOS-FP。</td>
+<td style="text-align:right">72.1%（190 格）</td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>MERRA-2 XCO</td>
+<td>替代或独立诊断。MERRA-2 柱 CO 年均。</td>
+<td style="text-align:right">75.0%（3,024 格）</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>GEOS-FP XCO</td>
+<td>替代或独立诊断。GEOS-FP 柱 CO 年均。</td>
+<td style="text-align:right">75.2%（3,024 格）</td>
+</tr>
+<tr>
+<td>(f)</td>
+<td>MERRA-2 − GEOS-FP XCO</td>
+<td>替代或独立诊断。两套气象的柱差值，MERRA-2 减 GEOS-FP。</td>
+<td style="text-align:right">96.1%（76 格）</td>
+</tr>
+</tbody>
+</table>
+<p>地图按球面面积把 2°×2.5° 年均场归并到原文 4°×5°，保持原图色标、变量和差值方向。地表绝对场约七成格点落在相邻一档内，原文三条气象方向均通过。严格逐格误差仍需作者原始年均场。</p>
+<table>
+<thead>
+<tr>
+<th>论文原图</th>
 <th>EMH 替代数据实验</th>
 </tr>
 </thead>
@@ -356,7 +542,7 @@
 </tr>
 </tbody>
 </table>
-<p>右栏沿用原图六个面板的变量、差值方向、经纬度范围、色标区间和 ppbv 单位。表中的平均值、RMSE 和空间相关均用球面面积加权，差值是 MERRA-2 减 GEOS-FP。<a href="tables/approximate-2015-annual-fields.csv">双气象逐格年均值</a> · <a href="tables/approximate-2015-annual-regions.csv">六区域浓度和源汇</a></p>
+<p>下面保留原 2°×2.5° 结果和全年统计。表中的平均值、RMSE 和空间相关均用球面面积加权，差值是 MERRA-2 减 GEOS-FP。<a href="tables/approximate-2015-annual-fields.csv">双气象逐格年均值</a> · <a href="tables/approximate-2015-annual-regions.csv">六区域浓度和源汇</a></p>
 <table>
 <thead>
 <tr>
@@ -416,7 +602,6 @@
 </tr>
 </tbody>
 </table>
-<p>论文提供了图版和定性结论，逐格精度验收仍需作者的原始输出。<a href="https://gmd.copernicus.org/articles/16/6377/2023/#section2">论文 §2.5</a></p>
 <h3>Fig. 5 · GC-v12、GC-Adjoint-HEMCO 与 GC-Adjoint-STD 年均 CO</h3>
 <table>
 <thead>
@@ -566,29 +751,130 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s01.jpg"><img src="figures/paper/figure-s01.jpg" alt="论文 Fig. S1" loading="lazy" /></a></td>
-<td><a href="figures/reproduced/figure-s01.png"><img src="figures/reproduced/figure-s01.png" alt="本地诊断 Fig. S1" loading="lazy" /></a></td>
+<td><a href="figures/reproduced/figure-s1-panel-audit.png"><img src="figures/reproduced/figure-s1-panel-audit.png" alt="EMH Fig. S1" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
-<p>仅有 (b) 的本地 CEDS 陆源场，沿用原图全球经纬度范围和色标刻度。(a) GC-v12 CEDS 和 (c) STD GEIA 待复现。</p>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>CEDS · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 CEDS 逐格输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>CEDS · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。2015 年 CEDS 陆地人为 CO。</td>
+<td style="text-align:right">100.0%（95 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>GEIA · GC-Adjoint-STD</td>
+<td>替代或独立诊断。GEIA 化石燃料 CO 的 1985 年底图，缺原 STD 的年际缩放、生物燃料和区域掩膜。</td>
+<td style="text-align:right">65.8%（114 格）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">论文年总量（Tg CO）</th>
+<th style="text-align:right">EMH（Tg CO）</th>
+<th style="text-align:right">差值（Tg CO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b)</td>
+<td style="text-align:right">613.85</td>
+<td style="text-align:right">613.566</td>
+<td style="text-align:right">-0.284</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td style="text-align:right">445.88</td>
+<td style="text-align:right">390.895</td>
+<td style="text-align:right">-54.985</td>
+</tr>
+</tbody>
+</table>
 <h3>Fig. S2 · MIX 与 INTEX-B</h3>
 <table>
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s02.jpg"><img src="figures/paper/figure-s02.jpg" alt="论文 Fig. S2" loading="lazy" /></a></td>
-<td>(a–b) 两版本 MIX 与 (c) STD INTEX-B 均缺逐格对照，仅有本地 MIX 年度积分。</td>
+<td><a href="figures/reproduced/figure-s2-panel-audit.png"><img src="figures/reproduced/figure-s2-panel-audit.png" alt="EMH Fig. S2" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>MIX · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 MIX 逐格输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>MIX · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。复跑作者 MIX 模块，使用本站重建的 2015 年模式输入。</td>
+<td style="text-align:right">100.0%（42 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>INTEX-B · GC-Adjoint-STD</td>
+<td>待补本地模式场。缺 STD 预处理后的 INTEX-B 和逐格输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">论文年总量（Tg CO）</th>
+<th style="text-align:right">EMH（Tg CO）</th>
+<th style="text-align:right">差值（Tg CO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b)</td>
+<td style="text-align:right">321.71</td>
+<td style="text-align:right">321.439</td>
+<td style="text-align:right">-0.271</td>
 </tr>
 </tbody>
 </table>
@@ -597,13 +883,67 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s03.jpg"><img src="figures/paper/figure-s03.jpg" alt="论文 Fig. S3" loading="lazy" /></a></td>
-<td>(a–b) 两版本 NEI2011 与 (c) STD NEI2008 均缺逐格对照，仅有本地 NEI2011 年度积分。</td>
+<td><a href="figures/reproduced/figure-s3-panel-audit.png"><img src="figures/reproduced/figure-s3-panel-audit.png" alt="EMH Fig. S3" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>NEI2011 · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 NEI2011 逐格输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>NEI2011 · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。复跑作者 NEI2011 模块，保留归档驱动的工作日与周末数组顺序。</td>
+<td style="text-align:right">100.0%（33 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>NEI2008 · GC-Adjoint-STD</td>
+<td>替代或独立诊断。2010 年 NEI2008 按 2015 日历加权，缺原 STD 缩放和掩膜。</td>
+<td style="text-align:right">97.9%（47 格）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">论文年总量（Tg CO）</th>
+<th style="text-align:right">EMH（Tg CO）</th>
+<th style="text-align:right">差值（Tg CO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b)</td>
+<td style="text-align:right">37.70</td>
+<td style="text-align:right">37.546</td>
+<td style="text-align:right">-0.154</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td style="text-align:right">52.87</td>
+<td style="text-align:right">53.207</td>
+<td style="text-align:right">+0.337</td>
 </tr>
 </tbody>
 </table>
@@ -612,13 +952,67 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s04.jpg"><img src="figures/paper/figure-s04.jpg" alt="论文 Fig. S4" loading="lazy" /></a></td>
-<td>(a–b) 两版本 APEI 与 (c) STD CAC 均缺逐格对照，仅有本地 APEI 年度积分。</td>
+<td><a href="figures/reproduced/figure-s4-panel-audit.png"><img src="figures/reproduced/figure-s4-panel-audit.png" alt="EMH Fig. S4" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>APEI · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 APEI 逐格输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>APEI · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。复跑作者 APEI 模块。年总量与论文按两位小数一致。</td>
+<td style="text-align:right">100.0%（22 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>CAC · GC-Adjoint-STD</td>
+<td>替代或独立诊断。采用 2008 年 1°×1° CAC，缺原 STD 缩放和掩膜。</td>
+<td style="text-align:right">89.5%（19 格）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">论文年总量（Tg CO）</th>
+<th style="text-align:right">EMH（Tg CO）</th>
+<th style="text-align:right">差值（Tg CO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b)</td>
+<td style="text-align:right">6.17</td>
+<td style="text-align:right">6.172</td>
+<td style="text-align:right">+0.002</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td style="text-align:right">10.20</td>
+<td style="text-align:right">9.012</td>
+<td style="text-align:right">-1.188</td>
 </tr>
 </tbody>
 </table>
@@ -627,13 +1021,55 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s05.jpg"><img src="figures/paper/figure-s05.jpg" alt="论文 Fig. S5" loading="lazy" /></a></td>
-<td>(a) GC-v12 与 (b) GC-Adjoint-HEMCO 的非洲组合场均缺，仅有本地年度积分。</td>
+<td><a href="figures/reproduced/figure-s5-panel-audit.png"><img src="figures/reproduced/figure-s5-panel-audit.png" alt="EMH Fig. S5" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>DICE_AF + AF_EDGAR · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的非洲合成场。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>DICE_AF + AF_EDGAR · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。复跑作者 DICE_AFRICA＋AF_EDGAR 模块。可用的部门和缩放与原始预处理有差异。</td>
+<td style="text-align:right">96.8%（63 格）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">论文年总量（Tg CO）</th>
+<th style="text-align:right">EMH（Tg CO）</th>
+<th style="text-align:right">差值（Tg CO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b)</td>
+<td style="text-align:right">83.02</td>
+<td style="text-align:right">86.505</td>
+<td style="text-align:right">+3.485</td>
 </tr>
 </tbody>
 </table>
@@ -642,13 +1078,67 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s06.jpg"><img src="figures/paper/figure-s06.jpg" alt="论文 Fig. S6" loading="lazy" /></a></td>
-<td>(a–b) 两版本 GFED4 与 (c) STD GFED3 均缺逐格对照，仅有本地 GFED4 年度积分。</td>
+<td><a href="figures/reproduced/figure-s6-panel-audit.png"><img src="figures/reproduced/figure-s6-panel-audit.png" alt="EMH Fig. S6" loading="lazy" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>GFED4 · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 GFED4 逐格输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>GFED4 · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。复跑作者 GFED4 模块。年总量与 GC-Adjoint-HEMCO 列有差异。</td>
+<td style="text-align:right">100.0%（96 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>GFED3 · GC-Adjoint-STD</td>
+<td>替代或独立诊断。采用可用的 2011 年 GFED3 干物质与六类燃烧类型的 CO 排放因子。</td>
+<td style="text-align:right">94.7%（76 格）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align:right">论文年总量（Tg CO）</th>
+<th style="text-align:right">EMH（Tg CO）</th>
+<th style="text-align:right">差值（Tg CO）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(b)</td>
+<td style="text-align:right">435.89</td>
+<td style="text-align:right">437.134</td>
+<td style="text-align:right">+1.244</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td style="text-align:right">382.04</td>
+<td style="text-align:right">271.225</td>
+<td style="text-align:right">-110.815</td>
 </tr>
 </tbody>
 </table>
@@ -657,46 +1147,139 @@
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s07.jpg"><img src="figures/paper/figure-s07.jpg" alt="论文 Fig. S7" loading="lazy" /></a></td>
-<td>(a–c) 三版本均缺。需要 2013 年归档 PCO 及原 STD 的 GEIA VOC 源配置。</td>
+<td><a href="figures/reproduced/figure-s7-panel-audit.png"><img src="figures/reproduced/figure-s7-panel-audit.png" alt="EMH Fig. S7" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>PCO_NMVOC · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 NMVOC 柱源年均场。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>PCO_NMVOC · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。四组正演中 MERRA-2 基准的全年诊断。源项采用归档替代化学场。</td>
+<td style="text-align:right">67.2%（612 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>PCO_NMVOC · GC-Adjoint-STD</td>
+<td>待补本地模式场。缺 STD 的 GEIA VOC 源配置与年均输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>本地全球年度产生量为 601.30 Tg CO。4°×5° 逐柱重网格按全域 kg/s 守恒核对，区域均值按估读矩形内的格点比例计入。<a href="tables/panel-audit-regions.csv">六区域与 Table 2 对照</a></p>
 <h3>Fig. S8 · CH₄ 氧化 CO 柱源</h3>
 <table>
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s08.jpg"><img src="figures/paper/figure-s08.jpg" alt="论文 Fig. S8" loading="lazy" /></a></td>
-<td>(a–c) 三版本均缺。需要 2013 年归档 PCO 及原 STD 的纬带 CH₄ 边界。</td>
+<td><a href="figures/reproduced/figure-s8-panel-audit.png"><img src="figures/reproduced/figure-s8-panel-audit.png" alt="EMH Fig. S8" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>PCO_CH4 · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 CH₄ 柱源年均场。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>PCO_CH4 · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。MERRA-2 基准的全年诊断。采用可用 CH₄ 产 CO 的替代场。</td>
+<td style="text-align:right">95.7%（1,872 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>PCO_CH4 · GC-Adjoint-STD</td>
+<td>待补本地模式场。缺 STD 的纬带 CH₄ 边界与年均诊断。</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>本地全球年度产生量为 910.46 Tg CO。4°×5° 逐柱重网格按全域 kg/s 守恒核对，区域均值按估读矩形内的格点比例计入。<a href="tables/panel-audit-regions.csv">六区域与 Table 2 对照</a></p>
 <h3>Fig. S9 · CO 的 OH 柱损失</h3>
 <table>
 <thead>
 <tr>
 <th>论文原图</th>
-<th>EMH 证据</th>
+<th>EMH 验收图</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="figures/paper/figure-s09.jpg"><img src="figures/paper/figure-s09.jpg" alt="论文 Fig. S9" loading="lazy" /></a></td>
-<td>(a–c) 三版本均缺。需要匹配 CO、月均 OH 及各版本反应速率。</td>
+<td><a href="figures/reproduced/figure-s9-panel-audit.png"><img src="figures/reproduced/figure-s9-panel-audit.png" alt="EMH Fig. S9" loading="lazy" /></a></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>论文目标</th>
+<th>EMH 验收结果</th>
+<th style="text-align:right">活动格色带相差 ≤1 档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>CO_OH · GC-v12</td>
+<td>待补本地模式场。缺 GC-v12 的 CO 对 OH 损失年均场。</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>CO_OH · GC-Adjoint-HEMCO</td>
+<td>替代或独立诊断。由 MERRA-2 基准的本地 CO 与替代 OH 诊断柱损失，取正的损失量。</td>
+<td style="text-align:right">93.3%（1,936 格）</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>CO_OH · GC-Adjoint-STD</td>
+<td>待补本地模式场。缺 STD 的 CO、OH、反应系数和柱损失输出。</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>本地全球年度损失量为 2,525.28 Tg CO。4°×5° 逐柱重网格按全域 kg/s 守恒核对，区域均值按估读矩形内的格点比例计入。<a href="tables/panel-audit-regions.csv">六区域与 Table 2 对照</a></p>
 <h3>Fig. S10 · 第 5 层排放梯度</h3>
 <table>
 <thead>
@@ -712,7 +1295,70 @@
 </tr>
 </tbody>
 </table>
-<p>本地 CEDS 个例，固定 0–8×10⁶ kg/格。见下方逐面板统计。</p>
+<p>使用公开报告的全部逐格配对重新计算。每个面板 3,312 对，图轴 0–8×10⁶ kg/格，统计包括超出坐标轴的样本。<a href="tables/fig6-local-grid-pairs.csv">格点配对</a> · <a href="tables/fig6c_directional_validation.json">独立方向导数</a></p>
+<table>
+<thead>
+<tr>
+<th>面板</th>
+<th>过程与窗口</th>
+<th style="text-align:right">论文 R² / 斜率</th>
+<th style="text-align:right">EMH R² / 斜率</th>
+<th style="text-align:right">超轴对数</th>
+<th>印刷统计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>对流 · 24 小时</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">0</td>
+<td>两项吻合</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>边界层混合 · 24 小时</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">0</td>
+<td>两项吻合</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>平流 · 24 小时</td>
+<td style="text-align:right">0.837 / 0.946</td>
+<td style="text-align:right">0.775 / 0.806</td>
+<td style="text-align:right">715</td>
+<td>两项不符</td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>对流＋边界层混合 · 24 小时</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">0</td>
+<td>两项吻合</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>对流＋边界层混合 · 7 天</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">25</td>
+<td>两项吻合</td>
+</tr>
+<tr>
+<td>(f)</td>
+<td>对流＋边界层混合 · 31 天</td>
+<td style="text-align:right">1.000 / 1.001</td>
+<td style="text-align:right">1.000 / 1.000</td>
+<td style="text-align:right">95</td>
+<td>斜率不符</td>
+</tr>
+</tbody>
+</table>
+<p>四个面板达到论文的两项印刷精度。S10(e) 仍有 25 对超出图轴。S10(f) 有 95 对超轴，最大本地伴随约为图轴上限的 22.1 倍。S10(c) 的第 5 层全球目标独立方向导数相对差异为 +0.6604%（±10%），与逐格散点采用不同扰动口径。</p>
 <h3>Fig. S11 · 第 15 层排放梯度</h3>
 <table>
 <thead>
@@ -869,7 +1515,7 @@
 </tr>
 </tbody>
 </table>
-<p>数值表逐项保存原文 <strong>173 个</strong>数值，含 Table 4 的 <strong>18 个</strong> Jiang 等文献对照。EMH 列留空的项目没有同口径结果。<a href="tables/paper-tables-comparison.csv">正文四张表完整数据和证据状态</a></p>
+<p>数值表逐项保存原文 <strong>173 个</strong>数值，含 Table 4 的 <strong>18 个</strong> Jiang 等文献对照。Fig. 2 和 S7–S9 另给出 Table 2 的 24 个替代区域诊断。<a href="tables/paper-tables-comparison.csv">正文四张表完整数据和证据状态</a> · <a href="tables/panel-audit-regions.csv">替代区域诊断</a></p>
 <h3>Table S1 · 清单版本与缩放</h3>
 <table>
 <thead>
@@ -958,10 +1604,11 @@
 </table>
 <p>短窗口和 FullChem 扩展均已有独立运行记录。2°×2.5° FullChem 的一天正反向在两套气象下完成，Ox 对陆地人为 NO 的伴随方向导数相对差分偏低 <strong>2.50%–2.82%</strong>。该扩展采用独立的化学目标函数和验收线。<a href="../../library/gcadj-modern-co-fire/report.html">独立火排放扩展</a></p>
 <h2>本地重新核验</h2>
-<p>现有诊断可重算这份报告的散点统计与论文表格核对。在 EarthModelHub 根目录用包含 NumPy 和 Matplotlib 的分析环境执行。绘图和核对程序读取已完成案例的原生 BPCH、诊断记录和论文 XML。</p>
+<p>现有诊断可重算这份报告的散点统计与论文表格核对。在 EarthModelHub 根目录用包含 NumPy、Matplotlib、Pillow 和 netCDF4 的分析环境执行。绘图和核对程序读取已完成案例的原生 BPCH、诊断记录和论文 XML。</p>
 <pre><code class="language-bash">report=../EMH-report/docs/papers/models/geoschem/tang_2023_gcadj_hemco
 curl -fL https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023.xml -o tang-2023.xml
 python -m scripts.gcadj.tang_2023.plot_comparisons cases/gcadj/gcadj_hemco_tang_2023 &quot;$report&quot;
 python -m scripts.gcadj.tang_2023.audit_paper tang-2023.xml &quot;$report/tables&quot;
+python -m scripts.gcadj.tang_2023.panel_audit --report &quot;$report&quot;
 </code></pre>
 </article></main></body></html>

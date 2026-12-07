@@ -691,7 +691,8 @@
   });
 
   const networkStatus = byId("network-status");
-  const networkSwitch = byId("network-switch");
+  const networkTiers = new Map([...byId("network-switch").querySelectorAll("[data-network-scope]")]
+    .map(group => [group.dataset.networkScope, group]));
   const showAll = byId("show-all-networks");
   const networkSummary = byId("network-summary");
 
@@ -790,7 +791,8 @@
       saveSelection();
     });
     chip.append(toggle, name);
-    networkSwitch.append(chip);
+    const tier = networkTiers.get(config.coverage_scope) ?? networkTiers.get("global");
+    tier.append(chip);
     registry.set(network.id, network);
   }
   showAll.addEventListener("click", () => {

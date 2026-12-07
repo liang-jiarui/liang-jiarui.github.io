@@ -108,13 +108,7 @@
     const meanPeriod = byId("mean-period");
     const coverageUnit = byId("coverage-unit");
     const differenceMeasure = byId("difference-measure");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "monthly-toggle";
-    button.textContent = "Monthly map";
-    button.setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-controls", panel.id);
-    byId("network-switch").append(button);
+    const button = byId("toggle-monthly-map");
 
     const networkLabels = new Map(networks.map(network => [network.id, network.label]));
     const shortNetworks = {noaa: "NOAA GML", cnemc: "CNEMC", ndep: "Ndep", isd: "NOAA ISD",

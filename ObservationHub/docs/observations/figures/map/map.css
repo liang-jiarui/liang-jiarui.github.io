@@ -140,23 +140,32 @@ button, summary { cursor: pointer; }
 .area-badge .area-compare { border: 1px solid var(--control-line); border-radius: .4rem; color: var(--teal); background: var(--control-bg); box-shadow: var(--shadow); }
 .area-badge .area-compare:hover { background: var(--control-hover); }
 .area-badge :focus-visible { outline-offset: -2px; }
-.network-switch { display: flex; flex-wrap: wrap; align-items: stretch; gap: .28rem; }
-.network-chip, .network-switch > button {
-  display: inline-flex; align-items: stretch; overflow: hidden; border: 1px solid var(--control-line);
+.network-switch { display: grid; width: fit-content; max-width: 100%; gap: .35rem; }
+.network-tier { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: .35rem; align-items: start; }
+.network-tier:has(.network-tier-items:empty) { display: none; }
+.network-tier-label {
+  display: flex; align-items: center; min-height: 1.8rem; width: fit-content; padding: .14rem .4rem;
+  border-radius: .35rem; background: var(--panel-bg); color: var(--ink); font-size: .72rem; font-weight: 700;
+}
+.network-tier-items { display: flex; flex-wrap: wrap; align-items: stretch; gap: .25rem .28rem; min-width: 0; }
+.network-chip {
+  display: inline-flex; align-items: stretch; max-width: 100%; overflow: hidden; border: 1px solid var(--control-line);
   border-radius: .46rem; background: var(--control-bg);
 }
-.network-switch button { min-height: 1.8rem; font-size: .76rem; font-weight: 630; white-space: nowrap; }
+.network-switch button { min-height: 1.8rem; font-size: .76rem; font-weight: 630; }
 .network-chip button { border: 0; background: transparent; }
 .network-chip:has(.network-toggle[aria-pressed="false"]) { color: var(--muted); }
 .network-chip:has(.network-name[aria-pressed="true"]) { border-color: var(--network-color); }
 .network-switch button:focus-visible { outline-offset: -2px; }
-.network-switch button:hover, .network-switch :is(.network-name, .monthly-toggle, #show-all-networks)[aria-pressed="true"] { background: var(--control-hover); }
-.network-toggle { display: grid; place-items: center; width: 1.55rem; }
+.network-switch button:hover, .network-switch .network-name[aria-pressed="true"] { background: var(--control-hover); }
+.network-toggle { display: grid; place-items: center; flex: none; width: 1.55rem; }
 .network-toggle::before { content: ""; width: .58rem; height: .58rem; border: 1px solid var(--network-color); border-radius: 50%; }
 .network-toggle[aria-pressed="true"]::before { background: var(--network-color); }
 .network-chip .network-name { padding: .13rem .42rem .13rem .32rem; border-inline-start: 1px solid rgb(90 125 115 / .25); }
-.network-switch > button { align-items: center; gap: .33rem; padding: .13rem .47rem; }
-.network-switch .monthly-toggle::before { content: ""; width: .62rem; height: .62rem; border: 1px solid #866442; border-radius: .17rem; background: linear-gradient(90deg, #f5d382, #a24756); }
+.map-tool-actions .monthly-toggle::before {
+  content: ""; display: inline-block; width: .62rem; height: .62rem; margin-inline-end: .33rem;
+  border: 1px solid #866442; border-radius: .17rem; background: linear-gradient(90deg, #f5d382, #a24756);
+}
 .map-variable-controls { display: grid; gap: .35rem; min-width: 0; }
 .map-variable-controls label { font-weight: 650; }
 .map-variable-controls input, .map-variable-controls select { min-height: 1.9rem; min-width: 0; max-width: 100%; border: 1px solid var(--control-line); border-radius: .3rem; background: #fff; color: var(--ink); padding: .2rem .35rem; }
@@ -417,6 +426,10 @@ noscript { position: absolute; top: 5rem; left: 1rem; padding: .6rem; background
   .masthead nav :is(a, button) { padding-inline: .32rem; }
   .map-toolbar { position: relative; inset: auto; margin: .55rem .55rem 0; gap: .28rem; }
   .map-caption { position: relative; inset: auto; max-width: none; margin: .37rem .55rem .5rem; }
+  .network-tier { display: flex; flex-wrap: wrap; gap: .25rem .28rem; }
+  .network-tier-items { display: contents; }
+  .network-tier-label { padding-inline: .27rem; font-size: .68rem; }
+  .network-switch button { font-size: .72rem; }
   .map-toolbar :is(.views button, summary, .station-view button) { padding-inline: .36rem; font-size: .73rem; white-space: nowrap; }
   .map-tool-actions { gap: .24rem; }
   .map-tool-actions button { min-height: 2.05rem; padding-inline: .36rem; font-size: .71rem; }

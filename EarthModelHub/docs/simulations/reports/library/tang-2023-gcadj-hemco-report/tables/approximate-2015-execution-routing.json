@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-12-07T12:00:58+08:00",
+  "records": {
+    "merra2": {
+      "direct_run": "ca91ca8c583a400fab15fcb1b366d712",
+      "slurm_job": "358499",
+      "node": "comput15",
+      "physical_cores": 8,
+      "identical_daily_records": 27,
+      "prefix_sha256": "7ce7d95ae71ff456148d4dbd940cfcb6a9a4aff5a643aa79044320afe1fe5103",
+      "january_15_profiles_sha256": "b9ff9f358277ff5740006cf587a0b01c33706d12247d10779d7c6875deb50355",
+      "annual_cross_execution_match": {
+        "completed_days": 365,
+        "hourly_flux_calls": 8760,
+        "co_daily_sha256": "27dc6b18881f505cab7383aa90b8ed92415fe1b948998410d75a4f912a5eccb5",
+        "restart_sha256": "b2fa5f1cd3ba054d328d601af12405cbba7c9c579d335322026c2695a31e8fa9",
+        "all_profile_hashes_match": true,
+        "direct_wall_seconds": 9919.08249508217,
+        "slurm_wall_seconds": 13530.080802220851
+      }
+    },
+    "geosfp": {
+      "direct_run": "693a297eacaf40cca3a80c6b274d28e6",
+      "slurm_job": "358504",
+      "node": "comput15",
+      "physical_cores": 8,
+      "identical_daily_records": 32,
+      "prefix_sha256": "7d0e1917d44edb7ca85beac672826de98f806c4b5cdc054fa19db0bef8ea0bf1",
+      "january_15_profiles_sha256": "4abfc568283fbb0c1a3c52c5ecad6869dec1df7f9ecad17fe02d464bb2e5c4fa"
+    },
+    "half": {
+      "direct_run": "231dc3e75aab4390a16e9c6f8e0ac17b",
+      "slurm_job": "358501",
+      "node": "comput16",
+      "physical_cores": 8,
+      "identical_daily_records": 27,
+      "prefix_sha256": "8b231c04aeae738951a8f8531eb65180671b194d3de7195c989b833cc961af3d",
+      "january_15_profiles_sha256": "a6e2939cd36b05fe52ac70bf8905285002899fd967a8223811c54dcc7db83934",
+      "annual_cross_execution_match": {
+        "completed_days": 365,
+        "hourly_flux_calls": 8760,
+        "co_daily_sha256": "1afd56e1b0f8a906b02d49f1f4a39ecf45daa9e1653ca8e6ebc4299f8521eab3",
+        "restart_sha256": "563dc0e2fab6f3e005d8776a23c1985e2b3c8c12a2d13bf821f413196d97ff17",
+        "all_profile_hashes_match": true,
+        "direct_wall_seconds": 9912.52092948556,
+        "slurm_wall_seconds": 13504.124433979392
+      }
+    },
+    "three_quarters": {
+      "direct_run": "58728b4d559f43cdac6112a28c6f39c8",
+      "slurm_job": "358505",
+      "node": "comput16",
+      "physical_cores": 8,
+      "identical_daily_records": 36,
+      "prefix_sha256": "b0eeb9e485efab871e872901215e003046f690ae2175ebeeb3e0d9876b356519",
+      "january_15_profiles_sha256": "6e7f103240ab3a605cedcc62389ec3dca3efa2bbefb2a7109485133a7be469c0"
+    }
+  },
+  "seconds_per_model_day": {
+    "merra-8": 26.1,
+    "half-8": 26.1,
+    "geosfp-slurm": 43.9,
+    "geosfp-8": 30.1,
+    "075-slurm": 41.9,
+    "075-8": 26.3,
+    "merra-slurm": 37.1,
+    "half-slurm": 37.1
+  },
+  "superseded_slurm_jobs": [
+    "358504",
+    "358505",
+    "358503"
+  ],
+  "short_trial_geosfp_seconds_per_model_day": {
+    "slurm_1_core": 44.4,
+    "ssh_8_cores": 27.5,
+    "ssh_16_cores": 30.6
+  },
+  "annual_cross_execution_checked_at": "2026-12-07T14:35:51+08:00"
+}

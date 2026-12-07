@@ -1,0 +1,797 @@
+{
+  "forward_runs": {
+    "merra2": {
+      "passed": true,
+      "status": "completed",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_2015",
+      "meteorology": "merra2",
+      "scale": 1.0,
+      "host": "comput15",
+      "run_id": "ca91ca8c583a400fab15fcb1b366d712",
+      "slurm_job_id": null,
+      "elapsed_seconds": 9919.08249508217,
+      "days": 365,
+      "hours": 8760,
+      "summary": {
+        "surface_co": 91.33573410034126,
+        "xco": 69.61917013985072,
+        "pco_ch4_tg_year": 910.4593207831863,
+        "pco_nmvoc_tg_year": 601.3048730079654,
+        "oh_loss_tg_year": 2525.278939907184
+      },
+      "diagnostics_sha256": "8bf6dd2aa9337edb0a669253d6b11cb98cbab5ac043a6c9f4d04d673ed3c0ebc",
+      "restart_sha256": "b2fa5f1cd3ba054d328d601af12405cbba7c9c579d335322026c2695a31e8fa9",
+      "profiles_byteorder": ">",
+      "profiles_sha256": {
+        "profiles-20150115.bin": "b9ff9f358277ff5740006cf587a0b01c33706d12247d10779d7c6875deb50355",
+        "profiles-20150215.bin": "e92d04820e8ce3848991818882ab61920c2477881f40fad7b7e0d5d64df7be72",
+        "profiles-20150315.bin": "db390fa2bd9819351047abb9fc2aa4ba8b963977278e4247481b9b90d5e59b02",
+        "profiles-20150415.bin": "794e3cd405b266e1c196b0ce4a09ea48525637eae5452839e71253d13116325f",
+        "profiles-20150515.bin": "ca9cb5f758d4688d7048f4a2a504003d63aad00bb0364e320fbaa2e8f5a32b27",
+        "profiles-20150615.bin": "1943e4fa4dbf5150b567a53651b6056356ff475b83fd84699f87cc46b7dff19f",
+        "profiles-20150715.bin": "67b62e70cdf9ef6f2c26ede0ca105d53eddc6119557e7a543dd62b2b93d82eea",
+        "profiles-20150815.bin": "af08b6a17f4e22946025bafd0c1820217725ccd6046eb030c177206c2f1c85d3",
+        "profiles-20150915.bin": "2e80da5feeb32aa27754b2c59249b3273b66ca8280520434013787f0c868ce9a",
+        "profiles-20151015.bin": "0261a0fc1ed98d40d0e78e4ce9b7fcaf3188b2265bfd01123900fe2bb81d1a2d",
+        "profiles-20151115.bin": "71d1ea35f382339030c7e35795317652f1a16728473b6eff29652f72c219180a",
+        "profiles-20151215.bin": "738f7b2c718f4f310caa8026d02f2d0f3a18bda2f1a01d52e228c3b4c15206f8"
+      },
+      "forcing": {
+        "anthro": 613.4857908471702,
+        "fire": 436.58646861704864
+      },
+      "build": {
+        "parent_binary_sha256": "0fa8a5f2c46f7b9f1eafeb64df5a272fa7ce3542c1b060ccbe9b25a8f2f6c989",
+        "parent_manifest_sha256": "58c8ec7cd9631b3c76fb11d156e49f7bcac0bad626acda929f3c91387b8702f0",
+        "patches": {
+          "patches/gcadj/gcadj_hemco_tang_2023/workflow/approximate-2015/co_forcing.F90.patch": "84dfe54e1b14b34074da3e917680249e6c19f069808c691bc6c797f45c51d974"
+        },
+        "meteorology": "merra2",
+        "binary_sha256": "1b10db4d6ecc0f70643eaa3a05df477218b29fa1582d084a5e65610c1b427e39"
+      },
+      "inputs": {
+        "scale": 1.0,
+        "meteorology": "merra2",
+        "forcing_sha256": "39c620796564e3f8fc85ce16f1697a2a10d330aaf3307e1eed4d7d3c1e89d32d",
+        "binary_sha256": "1b10db4d6ecc0f70643eaa3a05df477218b29fa1582d084a5e65610c1b427e39",
+        "host": "comput15",
+        "cards": {
+          "input.geos": "a0ea94ded2c97a27507c8002414af6891e87bf90e3832387d40464d36aa376ac",
+          "input.gcadj": "1cd1be9dfc2a8586adcc4f286187b942bd443f5bdcb513f5308cfae0eb62572c",
+          "ITER": "82c1315e6c757f33c4a77ca58b2a184f5a88614470c05ec77f3d28918db6b8ae",
+          "initial-co.bpch": "129d2c9e7546e9a3c356288343c618f0e1bbf105214ef786706d6d249c211878"
+        }
+      },
+      "log_sha256": "ff4bf2e3056d332422b45adc011de4bb0b0ecc6c37031b6a9ad0c94912fbb9d8"
+    },
+    "geosfp": {
+      "passed": true,
+      "status": "completed",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_geosfp_2015",
+      "meteorology": "geosfp",
+      "scale": 1.0,
+      "host": "comput15",
+      "run_id": "693a297eacaf40cca3a80c6b274d28e6",
+      "slurm_job_id": null,
+      "elapsed_seconds": 10809.67924310267,
+      "days": 365,
+      "hours": 8760,
+      "summary": {
+        "surface_co": 93.94583648376793,
+        "xco": 69.5660219467794,
+        "pco_ch4_tg_year": 910.3667458246249,
+        "pco_nmvoc_tg_year": 601.0380450322829,
+        "oh_loss_tg_year": 2525.038418213088
+      },
+      "diagnostics_sha256": "e52dd6dffbc2dbace40b558bdd1464409cd5808c86a9bbd5d270259f02157097",
+      "restart_sha256": "de827aed9634b2e8af32615bdf6fd044554643b146f7da4244666f1cb26db9a5",
+      "profiles_byteorder": ">",
+      "profiles_sha256": {
+        "profiles-20150115.bin": "4abfc568283fbb0c1a3c52c5ecad6869dec1df7f9ecad17fe02d464bb2e5c4fa",
+        "profiles-20150215.bin": "740434e6b69010dbbd7347a70a991ea6a85ef3aa02fe019f86307986665be879",
+        "profiles-20150315.bin": "822235d3e0f969823a54b58df20087c671c2d212de647ba60522590db4474cbe",
+        "profiles-20150415.bin": "0c1f52810aca99ad6f476300ef74bf37ebfefc96e8d008b1b7b82f9e6cca5a84",
+        "profiles-20150515.bin": "34cabc0399d475b019c78537ce4b6677811a07510b13d42e4d6580248a1caed3",
+        "profiles-20150615.bin": "dd2f8b6517605d1315924a198d50217dc5d2e895050f1d842d39c0fd0cd82b76",
+        "profiles-20150715.bin": "3b355fac0ec823a7b9408282409c40a4422c586e0014d8f0fb6d353e933d41b4",
+        "profiles-20150815.bin": "c4a297c8f124597f11e9c09bf625eb3b5d58eef499d85beb877c7f9b205359da",
+        "profiles-20150915.bin": "63890c539e565d2bb52e98cd3c7d4b27c8a7a52fba1cf932ee085f84e1ee3e7a",
+        "profiles-20151015.bin": "8ae062286d59eaf6fb7db246abe16802331dafb78b75469a0e6cfdd9b6ddb2d2",
+        "profiles-20151115.bin": "9cf9c6a39644159609708af7ad1160ebf181f2323b98eebb4d93e9a19f6b1e39",
+        "profiles-20151215.bin": "6aeb30996f6af6eb09ba9f9e593e228a269439957b95e7aacd178721d3959888"
+      },
+      "forcing": {
+        "anthro": 613.4857908471702,
+        "fire": 436.58646861704864
+      },
+      "build": {
+        "parent_binary_sha256": "0fa8a5f2c46f7b9f1eafeb64df5a272fa7ce3542c1b060ccbe9b25a8f2f6c989",
+        "parent_manifest_sha256": "58c8ec7cd9631b3c76fb11d156e49f7bcac0bad626acda929f3c91387b8702f0",
+        "patches": {
+          "patches/gcadj/gcadj_hemco_tang_2023/workflow/approximate-2015/co_forcing.F90.patch": "84dfe54e1b14b34074da3e917680249e6c19f069808c691bc6c797f45c51d974",
+          "patches/gcadj/gcadj_hemco_tang_2023/workflow/approximate-2015-geosfp/define.h.patch": "256f22c83b774eafd2c9a5333271d1162b51de7d96f5d03b6a9c381598731c72"
+        },
+        "meteorology": "geosfp",
+        "binary_sha256": "50c4b96c3a946cfb89bacce4150bc603c7a6f61029b27b37389095f107a4948d"
+      },
+      "inputs": {
+        "scale": 1.0,
+        "meteorology": "geosfp",
+        "forcing_sha256": "39c620796564e3f8fc85ce16f1697a2a10d330aaf3307e1eed4d7d3c1e89d32d",
+        "binary_sha256": "50c4b96c3a946cfb89bacce4150bc603c7a6f61029b27b37389095f107a4948d",
+        "host": "comput15",
+        "cards": {
+          "input.geos": "a0ea94ded2c97a27507c8002414af6891e87bf90e3832387d40464d36aa376ac",
+          "input.gcadj": "1cd1be9dfc2a8586adcc4f286187b942bd443f5bdcb513f5308cfae0eb62572c",
+          "ITER": "82c1315e6c757f33c4a77ca58b2a184f5a88614470c05ec77f3d28918db6b8ae",
+          "initial-co.bpch": "129d2c9e7546e9a3c356288343c618f0e1bbf105214ef786706d6d249c211878"
+        }
+      },
+      "log_sha256": "5de4d545086e16b6fd8bda43701b9323551866db21298b53a9b4ec267366b48d"
+    }
+  },
+  "figure4_metrics_ppbv": {
+    "surface_co": {
+      "bias": -2.6101023819883618,
+      "mae": 3.0890524103581494,
+      "rmse": 9.982591997720512,
+      "merra2": 91.33573410001162,
+      "geosfp": 93.94583648199998,
+      "indian_ocean_delta": -0.12769630933986834,
+      "negative_area_fraction": 0.40880456113526475,
+      "pearson_r": 0.9913264628062675
+    },
+    "xco": {
+      "bias": 0.05314819268260849,
+      "mae": 0.5470943481046376,
+      "rmse": 1.041173931302025,
+      "merra2": 69.61917013920774,
+      "geosfp": 69.56602194652513,
+      "indian_ocean_delta": 1.583595787210362,
+      "negative_area_fraction": 0.27844370731064333,
+      "pearson_r": 0.9984195698757219
+    }
+  },
+  "indian_ocean_box": [
+    55,
+    90,
+    -15,
+    5
+  ],
+  "evaluation": {
+    "run_id": "aa5f33cd84ca4d1297e5493a49f60ec0",
+    "slurm_job_id": null
+  },
+  "meteorological_difference_ppbv": {
+    "surface_co": -2.6101023834266783,
+    "xco": 0.05314819307132268
+  },
+  "emission_response_runs": {
+    "half": {
+      "passed": true,
+      "status": "completed",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_halfceds_2015",
+      "meteorology": "merra2",
+      "scale": 0.5,
+      "host": "comput16",
+      "run_id": "231dc3e75aab4390a16e9c6f8e0ac17b",
+      "slurm_job_id": null,
+      "elapsed_seconds": 9912.52092948556,
+      "days": 365,
+      "hours": 8760,
+      "summary": {
+        "surface_co": 80.325718653077,
+        "xco": 62.85113215572953,
+        "pco_ch4_tg_year": 910.4593207831863,
+        "pco_nmvoc_tg_year": 601.3048730079654,
+        "oh_loss_tg_year": 2271.178646516404
+      },
+      "diagnostics_sha256": "47f9be77828a5570236cc401eb1283edc9127185af3698eca0f3cfa7b728079d",
+      "restart_sha256": "563dc0e2fab6f3e005d8776a23c1985e2b3c8c12a2d13bf821f413196d97ff17",
+      "profiles_byteorder": ">",
+      "profiles_sha256": {
+        "profiles-20150115.bin": "a6e2939cd36b05fe52ac70bf8905285002899fd967a8223811c54dcc7db83934",
+        "profiles-20150215.bin": "6c465483d0af9e70daa48397d8d5226809f88ff0c4ea38df0eafb79c6f4300d7",
+        "profiles-20150315.bin": "e06ceabfb0427767a7c2e645d7f900be7266131c764f9c1b85a78da2098bd3ad",
+        "profiles-20150415.bin": "4970360585202b62d0fa38ccb9fb20d2183ac92b8647ffa053c5aee18edc9850",
+        "profiles-20150515.bin": "cefeb4e75f2fedd30a0077854d59c48e7c95d6ca1774a2f41b5ee365658d25ed",
+        "profiles-20150615.bin": "d38e787118b202c1217337e93f76685e544dd5d80b57d2adb7a9db0f93035097",
+        "profiles-20150715.bin": "0bee85fa72baffb8241a404771f5379b37b65ecc0ed8b485a1bae2ca2c4dae36",
+        "profiles-20150815.bin": "d7e0b8bd7fb7eba465abcddf001b3babcfdad657e84913212b1de26f8a637dc7",
+        "profiles-20150915.bin": "da970849438d4c7c888a454bfa59109810309b34212e1372718e474f367d9604",
+        "profiles-20151015.bin": "8655ca17cf326f513e50ed6e87728f3d7051ba6dde0fc483b240f0cdfba65c77",
+        "profiles-20151115.bin": "945f0418cf34f03721ec05875947f97861b870cf41cf90f4041bae8ebedafbc3",
+        "profiles-20151215.bin": "bfd06f4fb523f63607e25722c864bb9755434ae6517bbf5976cd0816720b4629"
+      },
+      "forcing": {
+        "anthro": 613.4857908471702,
+        "fire": 436.58646861704864
+      },
+      "build": {
+        "parent_binary_sha256": "0fa8a5f2c46f7b9f1eafeb64df5a272fa7ce3542c1b060ccbe9b25a8f2f6c989",
+        "parent_manifest_sha256": "58c8ec7cd9631b3c76fb11d156e49f7bcac0bad626acda929f3c91387b8702f0",
+        "patches": {
+          "patches/gcadj/gcadj_hemco_tang_2023/workflow/approximate-2015/co_forcing.F90.patch": "84dfe54e1b14b34074da3e917680249e6c19f069808c691bc6c797f45c51d974"
+        },
+        "meteorology": "merra2",
+        "binary_sha256": "1b10db4d6ecc0f70643eaa3a05df477218b29fa1582d084a5e65610c1b427e39"
+      },
+      "inputs": {
+        "scale": 0.5,
+        "meteorology": "merra2",
+        "forcing_sha256": "39c620796564e3f8fc85ce16f1697a2a10d330aaf3307e1eed4d7d3c1e89d32d",
+        "binary_sha256": "1b10db4d6ecc0f70643eaa3a05df477218b29fa1582d084a5e65610c1b427e39",
+        "host": "comput16",
+        "cards": {
+          "input.geos": "a0ea94ded2c97a27507c8002414af6891e87bf90e3832387d40464d36aa376ac",
+          "input.gcadj": "1cd1be9dfc2a8586adcc4f286187b942bd443f5bdcb513f5308cfae0eb62572c",
+          "ITER": "82c1315e6c757f33c4a77ca58b2a184f5a88614470c05ec77f3d28918db6b8ae",
+          "initial-co.bpch": "129d2c9e7546e9a3c356288343c618f0e1bbf105214ef786706d6d249c211878"
+        }
+      },
+      "log_sha256": "e9c53ea08eb72fc68b1c2f66e39b0ae385e0cfb33da53fbc5a3112ae6b8af44e"
+    },
+    "three_quarters": {
+      "passed": true,
+      "status": "completed",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_075ceds_2015",
+      "meteorology": "merra2",
+      "scale": 0.75,
+      "host": "comput16",
+      "run_id": "58728b4d559f43cdac6112a28c6f39c8",
+      "slurm_job_id": null,
+      "elapsed_seconds": 9937.438730023801,
+      "days": 365,
+      "hours": 8760,
+      "summary": {
+        "surface_co": 85.83070450447411,
+        "xco": 66.23511413327321,
+        "pco_ch4_tg_year": 910.4593207831863,
+        "pco_nmvoc_tg_year": 601.3048730079654,
+        "oh_loss_tg_year": 2398.232087673048
+      },
+      "diagnostics_sha256": "e9f20f5d8d5d37d4b4d6e1ccb30a8d9bc7b1a1094186a7060230c0d85559e497",
+      "restart_sha256": "36c719d67fd3a96903d3ef4aeb7d830d7dbe7b67cc4bded45c56c9ebce68503d",
+      "profiles_byteorder": ">",
+      "profiles_sha256": {
+        "profiles-20150115.bin": "6e7f103240ab3a605cedcc62389ec3dca3efa2bbefb2a7109485133a7be469c0",
+        "profiles-20150215.bin": "fadd0c2360fa6c0dde52e11c10e6c47fb73a46a1b10cdb24a3da590f0229bec1",
+        "profiles-20150315.bin": "27e5aba4ecf1da0ace749b4e163c3fd955e95d316bcfe365318c8af4ee0c388b",
+        "profiles-20150415.bin": "d7eed52ee4f66e10c090e82d22a0203852b49a2e7b97fa8544a43ae0d07a1383",
+        "profiles-20150515.bin": "25a613013251e4b361b3fbe01c99e710650cbe61c797d8dbdf694096a885af56",
+        "profiles-20150615.bin": "82c6d643af377fecedb6212500faabd1084d1dc79b5528a257024a581a19ebd8",
+        "profiles-20150715.bin": "2371ba400a11b345ba666fd1a0971dda0f1e29701b2a51f52d0f2ce2580d0e2c",
+        "profiles-20150815.bin": "9dfe99e8fcadb31bf54e87ba0981db4f8204812c873d3c14a04b9067ef6ff3a5",
+        "profiles-20150915.bin": "9458e122291e58c375d43c537fbac215d958e8b0f4fbe9a50bdb83bb418b6dad",
+        "profiles-20151015.bin": "9fc0ac9f036c6f83946be4049a1abdd53921545546439f7ddcfe4e402cea92c7",
+        "profiles-20151115.bin": "30845f2bb4723f12fa10c866520e7d4bf34a76470813a3720786a8f2bb888ef5",
+        "profiles-20151215.bin": "d47aa311fc18e0ed6a3219a87b76f0f644d61f704640a51e5615421ce4562eac"
+      },
+      "forcing": {
+        "anthro": 613.4857908471702,
+        "fire": 436.58646861704864
+      },
+      "build": {
+        "parent_binary_sha256": "0fa8a5f2c46f7b9f1eafeb64df5a272fa7ce3542c1b060ccbe9b25a8f2f6c989",
+        "parent_manifest_sha256": "58c8ec7cd9631b3c76fb11d156e49f7bcac0bad626acda929f3c91387b8702f0",
+        "patches": {
+          "patches/gcadj/gcadj_hemco_tang_2023/workflow/approximate-2015/co_forcing.F90.patch": "84dfe54e1b14b34074da3e917680249e6c19f069808c691bc6c797f45c51d974"
+        },
+        "meteorology": "merra2",
+        "binary_sha256": "1b10db4d6ecc0f70643eaa3a05df477218b29fa1582d084a5e65610c1b427e39"
+      },
+      "inputs": {
+        "scale": 0.75,
+        "meteorology": "merra2",
+        "forcing_sha256": "39c620796564e3f8fc85ce16f1697a2a10d330aaf3307e1eed4d7d3c1e89d32d",
+        "binary_sha256": "1b10db4d6ecc0f70643eaa3a05df477218b29fa1582d084a5e65610c1b427e39",
+        "host": "comput16",
+        "cards": {
+          "input.geos": "a0ea94ded2c97a27507c8002414af6891e87bf90e3832387d40464d36aa376ac",
+          "input.gcadj": "1cd1be9dfc2a8586adcc4f286187b942bd443f5bdcb513f5308cfae0eb62572c",
+          "ITER": "82c1315e6c757f33c4a77ca58b2a184f5a88614470c05ec77f3d28918db6b8ae",
+          "initial-co.bpch": "129d2c9e7546e9a3c356288343c618f0e1bbf105214ef786706d6d249c211878"
+        }
+      },
+      "log_sha256": "dd4841017090c5eba454c812c12373987ef74a6266c070d342057be2a14ca541"
+    }
+  },
+  "satellite_sample_days": [
+    "2015-01-15",
+    "2015-02-15",
+    "2015-03-15",
+    "2015-04-15",
+    "2015-05-15",
+    "2015-06-15",
+    "2015-07-15",
+    "2015-08-15",
+    "2015-09-15",
+    "2015-10-15",
+    "2015-11-15",
+    "2015-12-15"
+  ],
+  "satellite_version": "MOP02J.009",
+  "satellite_files": [
+    {
+      "file": "MOP02J-20150115-L2V19.9.3.he5",
+      "sha256": "cbf5ae58ad0868e2945b5614f30fe7abeec3bae6fd66173ca07f4d3045035d7d",
+      "selected_pixels": 39147,
+      "aggregated_pixels": 38641,
+      "cells": 1483
+    },
+    {
+      "file": "MOP02J-20150215-L2V19.9.3.he5",
+      "sha256": "1bd2fffc4916553e5db089af6ded8cc248d1c5d54eef9b2db051ec251d7b8784",
+      "selected_pixels": 40002,
+      "aggregated_pixels": 39496,
+      "cells": 1561
+    },
+    {
+      "file": "MOP02J-20150315-L2V19.9.3.he5",
+      "sha256": "33aebbda1647fa87dada4d167a25f27ed31565b2e31421968990eb6194910d0f",
+      "selected_pixels": 41106,
+      "aggregated_pixels": 40585,
+      "cells": 1446
+    },
+    {
+      "file": "MOP02J-20150415-L2V19.9.3.he5",
+      "sha256": "8dada0b88c5452ec90c0cdf46c1b36ac0338563b88bb5416c28da995a8c8e09a",
+      "selected_pixels": 38698,
+      "aggregated_pixels": 38183,
+      "cells": 1571
+    },
+    {
+      "file": "MOP02J-20150515-L2V19.9.3.he5",
+      "sha256": "d931dcaf5708780ad73860e7852759cacbf4da7c6a7e39d0e16a29013ad7c0a7",
+      "selected_pixels": 42955,
+      "aggregated_pixels": 42415,
+      "cells": 1596
+    },
+    {
+      "file": "MOP02J-20150615-L2V19.9.3.he5",
+      "sha256": "31f64d9e21f27efb0d4a48436626b51e07a3585a4c8030d2779ab7001ed9e601",
+      "selected_pixels": 39017,
+      "aggregated_pixels": 38553,
+      "cells": 1428
+    },
+    {
+      "file": "MOP02J-20150715-L2V19.9.3.he5",
+      "sha256": "7a9bf255b5bbfa2418f14925f73208131301ec242c6b39f66e0accff2f75f899",
+      "selected_pixels": 37150,
+      "aggregated_pixels": 36635,
+      "cells": 1441
+    },
+    {
+      "file": "MOP02J-20150815-L2V19.9.3.he5",
+      "sha256": "2efc910c475f77ec941e5065c8ceedff2e670efd97f1e36a7f3eac24c3243abd",
+      "selected_pixels": 42391,
+      "aggregated_pixels": 41880,
+      "cells": 1616
+    },
+    {
+      "file": "MOP02J-20150915-L2V19.9.3.he5",
+      "sha256": "ab97644a27eeffcfc85a45b96c14af0c1a2933e60a0b45ee70a6d3c3b09b3ed4",
+      "selected_pixels": 44636,
+      "aggregated_pixels": 44115,
+      "cells": 1716
+    },
+    {
+      "file": "MOP02J-20151015-L2V19.9.3.he5",
+      "sha256": "8def5127dcff79f3a9518e52e7cb8d6de4ac194292aa039c1b032de679fdabc0",
+      "selected_pixels": 48650,
+      "aggregated_pixels": 48045,
+      "cells": 1776
+    },
+    {
+      "file": "MOP02J-20151115-L2V19.9.3.he5",
+      "sha256": "6bfa47de25d6260e4a646c5a65bd1dfda17e796040d88f3ab1578ef6e7315cac",
+      "selected_pixels": 38969,
+      "aggregated_pixels": 38428,
+      "cells": 1473
+    },
+    {
+      "file": "MOP02J-20151215-L2V19.9.3.he5",
+      "sha256": "1316f9019a3f0d443878d6325bb0db9b527bbed7879f0c31163e812bf1de0d34",
+      "selected_pixels": 34981,
+      "aggregated_pixels": 34469,
+      "cells": 1391
+    }
+  ],
+  "sample_counts": {
+    "2015-01-15": 1483,
+    "2015-02-15": 1561,
+    "2015-03-15": 1446,
+    "2015-04-15": 1571,
+    "2015-05-15": 1596,
+    "2015-06-15": 1428,
+    "2015-07-15": 1441,
+    "2015-08-15": 1616,
+    "2015-09-15": 1716,
+    "2015-10-15": 1776,
+    "2015-11-15": 1473,
+    "2015-12-15": 1391
+  },
+  "mopitt_sampled_osse": {
+    "scale": 0.9778131542698445,
+    "unbounded_scale": 0.9778131542698445,
+    "bounds": [
+      0.5,
+      1.5
+    ],
+    "prior_holdout": {
+      "bias": -0.17729971056045393,
+      "mae": 0.17729971056045393,
+      "rmse": 0.2290696657465542
+    },
+    "fit_holdout": {
+      "bias": -0.001222765892083506,
+      "mae": 0.0028095517433334746,
+      "rmse": 0.006245346404087022
+    },
+    "train_cells": 9155,
+    "holdout_cells": 9343
+  },
+  "mopitt_retrieval_fit": {
+    "scale": 1.5,
+    "unbounded_scale": 1.6661059483121006,
+    "bounds": [
+      0.5,
+      1.5
+    ],
+    "prior_holdout": {
+      "bias": -0.42643899601732804,
+      "mae": 0.4406830174452825,
+      "rmse": 0.5598812763064382
+    },
+    "fit_holdout": {
+      "bias": -0.05793314159513868,
+      "mae": 0.17116315253842676,
+      "rmse": 0.268521496912547
+    },
+    "train_cells": 9155,
+    "holdout_cells": 9343,
+    "default_holdout": {
+      "bias": -0.2491392854568741,
+      "mae": 0.2799864290167188,
+      "rmse": 0.3731870590475334
+    },
+    "geosfp_holdout": {
+      "bias": -0.26020366515222937,
+      "mae": 0.29172233896607774,
+      "rmse": 0.38681239303749465
+    },
+    "default_all": {
+      "bias": -0.25559544404692786,
+      "mae": 0.2904305536669932,
+      "rmse": 0.38531942034783434
+    },
+    "geosfp_all": {
+      "bias": -0.2655286650115151,
+      "mae": 0.30055383491875365,
+      "rmse": 0.39608640239775916
+    }
+  },
+  "daily_xco_osse": {
+    "scale": 0.9999929788842922,
+    "unbounded_scale": 0.9999929788842922,
+    "bounds": [
+      0.5,
+      1.5
+    ],
+    "prior_holdout": {
+      "bias": -6.7728156182109185,
+      "mae": 6.772819715037615,
+      "rmse": 8.968017150598554
+    },
+    "fit_holdout": {
+      "bias": -0.00016903744980640404,
+      "mae": 0.00662114541876388,
+      "rmse": 0.017523032689837223
+    },
+    "train_days": 183,
+    "holdout_days": 182,
+    "holdout_cells": 2384928
+  },
+  "regional_paper_context": [
+    {
+      "table": "3",
+      "region": "Asia",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-FullOBS",
+      "unit": "1",
+      "paper_value": "1.00",
+      "emh_approximation": 0.9999929788842922,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Asia",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-MOPITT",
+      "unit": "1",
+      "paper_value": "1.04",
+      "emh_approximation": 0.9778131542698445,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "North America",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-FullOBS",
+      "unit": "1",
+      "paper_value": "0.97",
+      "emh_approximation": 0.9999929788842922,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "North America",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-MOPITT",
+      "unit": "1",
+      "paper_value": "0.88",
+      "emh_approximation": 0.9778131542698445,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Africa",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-FullOBS",
+      "unit": "1",
+      "paper_value": "0.97",
+      "emh_approximation": 0.9999929788842922,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Africa",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-MOPITT",
+      "unit": "1",
+      "paper_value": "1.01",
+      "emh_approximation": 0.9778131542698445,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "South America",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-FullOBS",
+      "unit": "1",
+      "paper_value": "1.00",
+      "emh_approximation": 0.9999929788842922,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "South America",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-MOPITT",
+      "unit": "1",
+      "paper_value": "1.02",
+      "emh_approximation": 0.9778131542698445,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Europe",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-FullOBS",
+      "unit": "1",
+      "paper_value": "0.98",
+      "emh_approximation": 0.9999929788842922,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Europe",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-MOPITT",
+      "unit": "1",
+      "paper_value": "0.84",
+      "emh_approximation": 0.9778131542698445,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Australia",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-FullOBS",
+      "unit": "1",
+      "paper_value": "0.94",
+      "emh_approximation": 0.9999929788842922,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "3",
+      "region": "Australia",
+      "quantity": "Annual emission scale",
+      "paper_series": "OSSE-MOPITT",
+      "unit": "1",
+      "paper_value": "0.81",
+      "emh_approximation": 0.9778131542698445,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "4",
+      "region": "Asia",
+      "quantity": "A priori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "243.53",
+      "emh_approximation": 330.7871454850726,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "North America",
+      "quantity": "A priori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "34.42",
+      "emh_approximation": 46.895532458695705,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Africa",
+      "quantity": "A priori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "23.24",
+      "emh_approximation": 73.76854374715005,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "South America",
+      "quantity": "A priori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "30.39",
+      "emh_approximation": 28.36959900475325,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Europe",
+      "quantity": "A priori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "25.94",
+      "emh_approximation": 32.03913965802675,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Australia",
+      "quantity": "A priori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "2.02",
+      "emh_approximation": 2.935243402029569,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Asia",
+      "quantity": "A posteriori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "283.20",
+      "emh_approximation": 496.18071822760885,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "North America",
+      "quantity": "A posteriori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "50.47",
+      "emh_approximation": 70.34329868804356,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Africa",
+      "quantity": "A posteriori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "35.34",
+      "emh_approximation": 110.65281562072508,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "South America",
+      "quantity": "A posteriori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "42.92",
+      "emh_approximation": 42.554398507129875,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Europe",
+      "quantity": "A posteriori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "41.62",
+      "emh_approximation": 48.05870948704012,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Australia",
+      "quantity": "A posteriori CO emissions (Tg)",
+      "paper_series": "This work",
+      "unit": "Tg CO yr-1",
+      "paper_value": "2.79",
+      "emh_approximation": 4.402865103044354,
+      "emh_definition": "box integral of CEDS-only forcing"
+    },
+    {
+      "table": "4",
+      "region": "Asia",
+      "quantity": "Scaling factors",
+      "paper_series": "This work",
+      "unit": "1",
+      "paper_value": "1.16",
+      "emh_approximation": 1.5,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "4",
+      "region": "North America",
+      "quantity": "Scaling factors",
+      "paper_series": "This work",
+      "unit": "1",
+      "paper_value": "1.47",
+      "emh_approximation": 1.5,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "4",
+      "region": "Africa",
+      "quantity": "Scaling factors",
+      "paper_series": "This work",
+      "unit": "1",
+      "paper_value": "1.52",
+      "emh_approximation": 1.5,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "4",
+      "region": "South America",
+      "quantity": "Scaling factors",
+      "paper_series": "This work",
+      "unit": "1",
+      "paper_value": "1.41",
+      "emh_approximation": 1.5,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "4",
+      "region": "Europe",
+      "quantity": "Scaling factors",
+      "paper_series": "This work",
+      "unit": "1",
+      "paper_value": "1.60",
+      "emh_approximation": 1.5,
+      "emh_definition": "uniform global scale"
+    },
+    {
+      "table": "4",
+      "region": "Australia",
+      "quantity": "Scaling factors",
+      "paper_series": "This work",
+      "unit": "1",
+      "paper_value": "1.38",
+      "emh_approximation": 1.5,
+      "emh_definition": "uniform global scale"
+    }
+  ]
+}

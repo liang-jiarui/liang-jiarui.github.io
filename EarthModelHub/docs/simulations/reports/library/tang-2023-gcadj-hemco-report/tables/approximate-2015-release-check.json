@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "slurm": {},
+  "direct": {
+    "ca91ca8c583a400fab15fcb1b366d712": {
+      "run_id": "ca91ca8c583a400fab15fcb1b366d712",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_2015",
+      "execution": "ssh",
+      "status": "completed",
+      "cores": 8,
+      "runner_host": "comput15",
+      "started_at": "2026-12-07T03:48:55.444600+00:00",
+      "finished_at": "2026-12-07T06:34:22.183542+00:00"
+    },
+    "693a297eacaf40cca3a80c6b274d28e6": {
+      "run_id": "693a297eacaf40cca3a80c6b274d28e6",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_geosfp_2015",
+      "execution": "ssh",
+      "status": "completed",
+      "cores": 8,
+      "runner_host": "comput15",
+      "started_at": "2026-12-07T03:45:00.576721+00:00",
+      "finished_at": "2026-12-07T06:45:20.529880+00:00"
+    },
+    "231dc3e75aab4390a16e9c6f8e0ac17b": {
+      "run_id": "231dc3e75aab4390a16e9c6f8e0ac17b",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_halfceds_2015",
+      "execution": "ssh",
+      "status": "completed",
+      "cores": 8,
+      "runner_host": "comput16",
+      "started_at": "2026-12-07T03:48:55.444934+00:00",
+      "finished_at": "2026-12-07T06:34:17.077701+00:00"
+    },
+    "58728b4d559f43cdac6112a28c6f39c8": {
+      "run_id": "58728b4d559f43cdac6112a28c6f39c8",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_075ceds_2015",
+      "execution": "ssh",
+      "status": "completed",
+      "cores": 8,
+      "runner_host": "comput16",
+      "started_at": "2026-12-07T03:45:00.631790+00:00",
+      "finished_at": "2026-12-07T06:30:47.938290+00:00"
+    },
+    "aa5f33cd84ca4d1297e5493a49f60ec0": {
+      "run_id": "aa5f33cd84ca4d1297e5493a49f60ec0",
+      "case_id": "@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/evaluate_approx_2015",
+      "execution": "ssh",
+      "status": "completed",
+      "cores": 1,
+      "runner_host": "comput15",
+      "started_at": "2026-12-07T06:46:03.140481+00:00",
+      "finished_at": "2026-12-07T06:48:09.361820+00:00"
+    }
+  },
+  "figure4": {
+    "grid_cells": 13104,
+    "field_count": 5,
+    "paper_patterns": {
+      "lower_merra2_global_surface": true,
+      "smaller_xco_rmse": true,
+      "higher_merra2_xco_indian_ocean": true
+    }
+  },
+  "daily_osse": {
+    "days": 365,
+    "holdout_days": 182,
+    "held_out_truth_scale": 1.0,
+    "fitted_scale": 0.9999929788842914
+  },
+  "mopitt_v9j": {
+    "sample_days": 12,
+    "cell_days": 18498,
+    "holdout_cell_days": 9343,
+    "pixels": 481445
+  },
+  "assets_sha256": {
+    "figures/reproduced/figure-04-approximate.png": "779bc1c48a89fcb19d90c831b24aba2abcad60d12d2779ded0af4a307ae12bcc",
+    "figures/reproduced/figure-07-approximate.png": "33ef8522d1e2759340c834fec3b4a1c7e8b94bb62f5bccd88943bbfd9b3b3130",
+    "figures/reproduced/figure-09-approximate.png": "e8ba377422d2a81e20d9cf2241c5fbe211873a3dba59674b98d061e68425c65e",
+    "tables/approximate-2015-annual-fields.csv": "e25ebbde7a2301e3293671cfac52648cba93f52d736fcaf92630d84382950550",
+    "tables/approximate-2015-annual-regions.csv": "41d2f2206b8e93a884aaafce8d52f7327e2371cdf8232fe5df9570957fd8c4a2",
+    "tables/approximate-2015-combustion-grid.csv": "56789c1ed16746598fde1287fabe78a04d00239cf1df9f22b944dee393264d2c",
+    "tables/approximate-2015-combustion-monthly.csv": "59fedd0f44394d06d4cefe5ea2a70329a8bf479f99c6366bc26d554b67a74f56",
+    "tables/approximate-2015-combustion-regions.csv": "1072873bfca97a235aeae7d376ee15ca131aa502a2e95b5823bb47ee6ff2ccad",
+    "tables/approximate-2015-execution-routing.json": "24d6c00bd8ca83cc75ab6a2c66328afe57e2117c855d13358c6239aaeaaf11d3",
+    "tables/approximate-2015-forcing.json": "9322805c873c1e027228a0d115c6e2b535a87c00ddb9f52fd9bfbef8c03c54dc",
+    "tables/approximate-2015-mopitt-sample-days.csv": "b98f6ead49c93585feb11d8169b5c825b0000ce5ca0d3cc28a7c5fa9e23c482b",
+    "tables/approximate-2015-mopitt-v9j.csv": "ab5cc072714413de6806cedc1504c270462cd4c6862ec013ea02fad66b5c6ba5",
+    "tables/approximate-2015-osse-daily.csv": "9c349ae2402904e27e314745d8cb24d9eec2c144da6f91cceda1c406742c5259",
+    "tables/approximate-2015-regional-paper-context.csv": "18b54b945d80bdbfcf624157809a78b2795d656122d40bba6c20dfbd7bd1a981",
+    "tables/approximate-2015-results.json": "2118736309f8140c93f9fc23b5fa4b205235e62ec1593b15c77c00e8d0b21c66",
+    "tables/approximate-2015-startup-check.json": "d7ca76e6dc6b18f6ae1b5e844d26d2e19eefa8800349f020c900b5b3e3de69f0"
+  }
+}

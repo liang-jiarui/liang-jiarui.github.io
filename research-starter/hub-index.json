@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T00:49:53Z",
+  "updated_at": "2026-12-09T00:59:27Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7637,7 +7637,7 @@
       "keywords": [
         "0001-01-01",
         "0002-01-01",
-        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
         "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y",
         "E3SM_v3_0_2",
         "ELM BGC-CROP",
@@ -7659,7 +7659,7 @@
       "keywords": [
         "0001-01-01",
         "0001-01-06",
-        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
         "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
         "E3SM_v3_0_2",
         "ELM BGC-CROP",
@@ -7681,7 +7681,7 @@
       "keywords": [
         "0001-01-01",
         "0002-01-01",
-        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
         "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
         "E3SM_v3_0_2",
         "ELM BGC-CROP",
@@ -7703,7 +7703,7 @@
       "keywords": [
         "0001-01-01",
         "0001-01-06",
-        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
         "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
         "E3SM_v3_0_2",
         "ELM BGC-CROP",
@@ -7825,6 +7825,182 @@
         "smoke"
       ],
       "description": "1850 边界，1901 气象。用 scripts/e3sm/run_elm_crop_smoke.sh 分别执行 crujra25 和 crujra3q，两次均从冷启动积分。"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · ad",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fad",
+      "keywords": [
+        "0001-01-01",
+        "0361-01-01",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/ad",
+        "CRU-JRA 2.5",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra25_ad",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 2.5"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · hist_1850_1900",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fhist_1850_1900",
+      "keywords": [
+        "1850-01-01",
+        "1901-01-01",
+        "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1850_1900",
+        "CRU-JRA 2.5",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra25_hist_1850_1900",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 2.5"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1901_2023",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · hist_1901_2023",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fhist_1901_2023",
+      "keywords": [
+        "1901-01-01",
+        "2024-01-01",
+        "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1901_2023",
+        "CRU-JRA 2.5",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra25_hist_1901_2023",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 2.5"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · postad",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fpostad",
+      "keywords": [
+        "0361-01-01",
+        "0961-01-01",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/postad",
+        "CRU-JRA 2.5",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra25_postad",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 2.5"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · ad",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fad",
+      "keywords": [
+        "0001-01-01",
+        "0361-01-01",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/ad",
+        "CRU-JRA 3Q",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra3q_ad",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 3Q"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · hist_1850_1900",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fhist_1850_1900",
+      "keywords": [
+        "1850-01-01",
+        "1901-01-01",
+        "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1850_1900",
+        "CRU-JRA 3Q",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra3q_hist_1850_1900",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 3Q"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1901_2025",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · hist_1901_2025",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fhist_1901_2025",
+      "keywords": [
+        "1901-01-01",
+        "2026-01-01",
+        "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1901_2025",
+        "CRU-JRA 3Q",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra3q_hist_1901_2025",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 3Q"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · postad",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fpostad",
+      "keywords": [
+        "0361-01-01",
+        "0961-01-01",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+        "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/postad",
+        "CRU-JRA 3Q",
+        "E3SM_v3_0_2",
+        "ELM · ne4pg2 雨养作物自旋与历史试验",
+        "e3sm",
+        "elm_ne4_crop_chains",
+        "elm_ne4_crop_crujra3q_postad",
+        "ne4pg2_ne4pg2",
+        "simulation"
+      ],
+      "description": "CRU-JRA 3Q"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -34998,6 +35174,16 @@
       ]
     },
     {
+      "id": "emh:task:elm_ne4_crop_chains",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "ELM · ne4pg2 雨养作物自旋与历史试验",
+      "url": "../EarthModelHub/docs/simulations/?task=elm_ne4_crop_chains",
+      "keywords": [
+        "elm_ne4_crop_chains"
+      ]
+    },
+    {
       "id": "emh:task:elm_v1_cnp_validation",
       "hub": "EMH",
       "type": "Task",
@@ -42488,13 +42674,92 @@
   ],
   "recent": [
     {
-      "id": "emh:task:zhao_2026_wrf_gpu",
+      "id": "emh:task:elm_ne4_crop_chains",
       "hub": "EMH",
       "type": "Task",
-      "title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
-      "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
-      "url": "../EarthModelHub/docs/simulations/?task=zhao_2026_wrf_gpu",
-      "date": "2026-12-09T00:49:53Z",
+      "title": "ELM · ne4pg2 雨养作物自旋与历史试验",
+      "url": "../EarthModelHub/docs/simulations/?task=elm_ne4_crop_chains",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · ad",
+      "description": "CRU-JRA 2.5",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fad",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · hist_1850_1900",
+      "description": "CRU-JRA 2.5",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fhist_1850_1900",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1901_2023",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · hist_1901_2023",
+      "description": "CRU-JRA 2.5",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fhist_1901_2023",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · postad",
+      "description": "CRU-JRA 2.5",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fpostad",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · ad",
+      "description": "CRU-JRA 3Q",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fad",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1850_1900",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · hist_1850_1900",
+      "description": "CRU-JRA 3Q",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fhist_1850_1900",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1901_2025",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · hist_1901_2025",
+      "description": "CRU-JRA 3Q",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fhist_1901_2025",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · CRU-JRA 3Q · postad",
+      "description": "CRU-JRA 3Q",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fpostad",
+      "date": "2026-12-09T00:59:27Z",
       "change": "added"
     },
     {
@@ -42504,8 +42769,18 @@
       "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 1 年",
       "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
       "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_1y",
-      "date": "2026-12-09T00:49:53Z",
-      "change": "added"
+      "date": "2026-12-09T00:59:27Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 5 天",
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_5d",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "updated"
     },
     {
       "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
@@ -42514,6 +42789,26 @@
       "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 1 年",
       "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
       "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_1y",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 5 天",
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_5d",
+      "date": "2026-12-09T00:59:27Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:task:zhao_2026_wrf_gpu",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+      "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
+      "url": "../EarthModelHub/docs/simulations/?task=zhao_2026_wrf_gpu",
       "date": "2026-12-09T00:49:53Z",
       "change": "added"
     },
@@ -42596,26 +42891,6 @@
       "change": "added"
     },
     {
-      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 5 天",
-      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_5d",
-      "date": "2026-12-09T00:24:33Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 5 天",
-      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_5d",
-      "date": "2026-12-09T00:24:33Z",
-      "change": "added"
-    },
-    {
       "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_minus01",
       "hub": "EMH",
       "type": "Simulation",
@@ -42646,36 +42921,6 @@
       "change": "added"
     },
     {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_geosfp_gfed5",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 年 7 月整月 · GEOS-FP · GFED5.1NRT",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED5.1NRT 检查全球 FullChem 正向及伴随积分。 全月连续正向积分，逆序回放至月初，回读后清理检查点。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_202307_geosfp_gfed5",
-      "date": "2026-12-09T00:04:06Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 年 7 月整月 · MERRA-2 · GFED4.1s",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED4.1s 检查全球 FullChem 正向及伴随积分。 全月连续正向积分，逆序回放至月初，回读后清理检查点。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_202307_merra2_gfed4",
-      "date": "2026-12-09T00:04:06Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed5",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "FCSD_HCO · 2023 年 7 月整月 · MERRA-2 · GFED5.1NRT",
-      "description": "以 FireEarth E11 的排放配置为基准，使用 2023 年 CEDS 和 GFED5.1NRT 检查全球 FullChem 正向及伴随积分。 全月连续正向积分，逆序回放至月初，回读后清理检查点。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_modern_co_fire%2Fgcadj%2Fgcadj_hemco_tang_2023%2Ffcsd_hco_202307_merra2_gfed5",
-      "date": "2026-12-09T00:04:06Z",
-      "change": "added"
-    },
-    {
       "id": "mlhub:dataset:era5_ocean_t62",
       "hub": "MLHub",
       "type": "Dataset",
@@ -42694,66 +42939,6 @@
       "url": "paper-replicates/#lawrence-2019-clm5",
       "date": "2026-12-07T06:36:59Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_year",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 雨养 GPU 一年",
-      "description": "使用 CESM2.1.5 f19 雨养检查点，用 CRU-JRA 2.5 运行 365 天并核对跨年陆面步进。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra25_gpu_year",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_year",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q 雨养 GPU 一年",
-      "description": "使用 CESM2.1.5 f19 雨养检查点，用 CRU-JRA 3Q 运行 365 天并核对跨年陆面步进。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra3q_gpu_year",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/evaluate_approx_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 · 2015 双气象与 MOPITT V9J 核验",
-      "description": "核验替代输入的年度积分，比较双气象 CO 并用两档排放响应估计全球 CEDS 缩放。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fevaluate_approx_2015",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_geosfp_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 · 2015 近似复现 · GEOS-FP 年度基线",
-      "description": "连续整年 tagged CO。用 CEDS v2018-08 的 2014 年切片、2015 GFED4、2013 GCC14 PCO 与共享月 OH、标准 CO 重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_approx_geosfp_2015",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_075ceds_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 · 2015 近似复现 · MERRA-2 响应试验 CEDS ×0.75",
-      "description": "连续整年 tagged CO。用 CEDS v2018-08 的 2014 年切片、2015 GFED4、2013 GCC14 PCO 与共享月 OH、标准 CO 重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_approx_merra2_075ceds_2015",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 · 2015 近似复现 · MERRA-2 年度基线",
-      "description": "连续整年 tagged CO。用 CEDS v2018-08 的 2014 年切片、2015 GFED4、2013 GCC14 PCO 与共享月 OH、标准 CO 重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_approx_merra2_2015",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
     },
     {
       "id": "obshub:analysis:ndep",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T06:44:53Z",
+  "updated_at": "2026-12-09T06:53:46Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7583,6 +7583,50 @@
         "smoke"
       ],
       "description": "CMPASO-JRA1p4 从冷启动积分一个无闰年。循环使用 1958 年大气与径流强迫，数据大气将 TL319 插值到 T62，径流守恒聚合到 rx1，再由现有耦合映射驱动 oQU480。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MARBL · CORE-II · oQU480 · 1 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fgmpas_oeco_iaf_oqu480_1y",
+      "keywords": [
+        "1958-01-01",
+        "1959-01-01",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y",
+        "CORE-II",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "GMPAS-OECO-IAF",
+        "T62_oQU480",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "gmpas_oeco_iaf_oqu480_1y",
+        "smoke"
+      ],
+      "description": "oQU480 原有 1791 单元、60 层网格。以 CORE-II 1958 年气象和径流驱动主动海洋与海冰，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MARBL · JRA55-do · oQU480 · 1 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fgmpas_oeco_jra_oqu480_1y",
+      "keywords": [
+        "1958-01-01",
+        "1959-01-01",
+        "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y",
+        "E3SM · MPAS-Ocean 粗分辨率短测",
+        "E3SM_v3_0_2",
+        "GMPAS-OECO-JRA1p4",
+        "JRA55-do",
+        "T62_oQU480",
+        "e3sm",
+        "e3sm_ocean_smoke",
+        "gmpas_oeco_jra_oqu480_1y",
+        "smoke"
+      ],
+      "description": "oQU480 原有 1791 单元、60 层网格。读取 JRA55-do 1958 年气象和 v1.4 径流，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。"
     },
     {
       "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
@@ -34416,6 +34460,1062 @@
       "description": "用上游探空生成初场，在单张 A100 上以 1 秒步长积分 10 分钟，核查 OpenACC 内核、输出时间和状态变量。"
     },
     {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · OpenACC · 异步队列",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-async-queue",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-async-queue",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "受控组减少等待，以同一 CUDA stream 做单元核对。 论文参照 第 3.5 节，图 S5。均耗时降低 5.5–11.7%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 5 km · CPU 版本和编译器",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cloud-water-build-check",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-cloud-water-build-check",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "60 小时。WRF 4.7.0 → 4.8.0、ifort → nvfortran、原版 → 移植源码 host 路径。 论文参照 第 6.1 节。云水增量分别为 55.1%、0.79%、0.61%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · RRTMG 云层 FMA 操作数顺序",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cloudy-fma-order",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-cloudy-fma-order",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "短测和七日同一性对照，定位首个云层调用。 论文参照 43 个输出文件只有 4 个一致。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal 1 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-1km",
+      "keywords": [
+        "1 km · 1000×1000×60",
+        "2020-07-15T00:00:00",
+        "2020-07-22T00:00:00",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-coastal-1km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "1000×1000×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.2016 / 0.4109 s/步，2.04×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-2p5km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal 2.5 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-2p5km",
+      "keywords": [
+        "2.5 km · 500×500×60",
+        "2020-07-15T00:00:00",
+        "2020-07-22T00:00:00",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-2p5km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-coastal-2p5km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "500×500×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1293 / 0.4385 s/步，3.39×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-5km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal 5 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-5km",
+      "keywords": [
+        "2020-07-15T00:00:00",
+        "2020-07-22T00:00:00",
+        "5 km · 250×250×60",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-5km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-coastal-5km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "250×250×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.0639 / 0.2147 s/步，3.36×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-controlled-error",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean / Coastal · 多分辨率误差",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-controlled-error",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-controlled-error",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-controlled-error",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "5 / 2.5 / 1 km，对照逐小时域 RMSE、日域均值和七日均图；图 4 中 Coastal 1 km 为前 72 h。 论文参照 图 4–5、S7。5 km Ocean T2 RMSE 0.084 K。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-6km",
+      "keywords": [
+        "2030-08-01T00:00:00",
+        "2030-08-08T00:00:00",
+        "6 km · 1130×800×51",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-6km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "1130×800×51，Lambert，37.0°N 90.0°W。EC-Earth3，2030-08-01 至 08-08。Thompson，关闭积云参数化，RRTMG 9 分钟。8 A100 / 4 CPU 节点。 论文参照 表 3–4，图 9–11。5,298 / 23,780 s，4.49×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-perturbations",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · 1 ULP 集合",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-6km-perturbations",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-perturbations",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-6km-perturbations",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "CPU 和 GPU 各 4 个扰动成员；位温及水平风随机正负移动 1 ULP。首 69 h 取三小时输出与 12 h 窗。 论文参照 图 7。25 个变量/层，8 个同平台扰动对。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-seven-day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · 七日场",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-6km-seven-day",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-seven-day",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-6km-seven-day",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "2030-08-01 00 UTC 起 56 帧，3 小时间隔。诊断口径同 WUS 9 km。 论文参照 图 9–10、S9–S10。T2 均图 RMSE 0.135 K。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-analysis-six-hour",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS · 6 小时分析 nudging",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-analysis-six-hour",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-analysis-six-hour",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-analysis-six-hour",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "6 km，grid_fdda=1，同一二进制分别走 GPU 和 host，并与原版 CPU 对照。 论文参照 第 6.1 节。同二进制逐字节一致，0.547 → 0.246 s/步。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-cycle-profile",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · 完整辐射周期",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-cycle-profile",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-cycle-profile",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-cycle-profile",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。 论文参照 图 14b。216 ms/步，动力 45.4%，辐射 10.2%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · nudging 显存",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-nudging-memory",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-nudging-memory",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "8 A100，谱 nudging 开/关，用 nvidia-smi 取峰值。 论文参照 图 13。每卡 30.8 / 29.8 GiB。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS · 6 小时谱 nudging",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-spectral-six-hour",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-conus-spectral-six-hour",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "6 km，GPU 波数投影、host FFT、原版 CPU 参照。 论文参照 第 6.1 节。首步倾向相对 RMS 约 1.9e−3，6 小时信号相差 ≤0.6%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CUDA context 与 MPI 初始化顺序",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-context",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-cuda-context",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "5 / 2.5 / 1 km，对比 MPI_Init 前建立 CUDA context 和原初始化顺序。 论文参照 第 3.1 节。步耗时下降 21.1% / 20.1% / 11.8%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CUDA graphs",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-graphs",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-cuda-graphs",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "advance_w 启用 CUDA graphs。 论文参照 −0.13%，小于重复波动。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 跨 MPI 分块比较器审计",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-decomposition-comparator",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-decomposition-comparator",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "独立审计不同分块的输出比较流程。 论文参照 比较器在全局属性处提前拒绝。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 显式 prefetch",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-explicit-prefetch",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-explicit-prefetch",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "11 次 cudaMemPrefetchAsync。 论文参照 耗时 +0.3%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 显式设备驻留",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-explicit-residency",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-explicit-residency",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "以托管内存为参照，另评估缩小同步范围。 论文参照 16.9 / 1.566 s/步，缩小同步范围的一组崩溃。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 四卡 MPI 分块",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-four-gpu-layout",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-four-gpu-layout",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "比较 1×4、4×1 和默认 2×2。 论文参照 相对 2×2 分别 +6.8% 和 +3.4%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 融合总天空短波求解器",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-fused-shortwave-oracle",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-fused-shortwave-oracle",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "对照逐调用长短门槛，检查 RTHRATENSW。 论文参照 逐调用发现最大 4,068 ULP。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Gate 1 · 逐调用核对",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-per-call",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-gate-per-call",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "正确性验证门槛"
+      ],
+      "description": "同次运行对旧版和新版调用传入相同输入，逐输出比较 1 ULP；舍入敏感方案走 GPU 版本间比较。 论文参照 第 4 节，图 S6。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Gate 2 · 重复一致性",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-repeat",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-gate-repeat",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "正确性验证门槛"
+      ],
+      "description": "同一二进制重复运行输出须逐字节一致；保留原算术的改动还比较已接受版本。 论文参照 第 4 节，表 2，图 S6。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-seven-day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Gate 3 · 5 km 七日对照",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-seven-day",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-seven-day",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-gate-seven-day",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "正确性验证门槛"
+      ],
+      "description": "对原版 CPU WRF 核对 T2、Q2、PSFC、下行长波、下行短波及出射长波，逐项 RMSE ≤已验收版本的 1.10 倍。 论文参照 第 4 节。Ocean 43 个、Coastal 37 个文件。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-halo-overlap",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 内区与 halo 重叠",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-halo-overlap",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-halo-overlap",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-halo-overlap",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "尝试计算与通信重叠。 论文参照 耗时 +1.5%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-kernel-fusion",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 动力核 · 通量和更新融合",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-kernel-fusion",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-kernel-fusion",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-kernel-fusion",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "平流通量融合；1 km 再融合 advance_w 与 advance_mu_t。 论文参照 第 3.2 节。分别节省 3–4% 和 3%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-lagged-radiation",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 滞后 host 辐射",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-lagged-radiation",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-lagged-radiation",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-lagged-radiation",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "在 host 上滞后一拍计算辐射。 论文参照 GPU 普通步 +28%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-land-penalty",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal − Ocean 陆面耗时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-land-penalty",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-land-penalty",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-land-penalty",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "三种网格跑四卡 2×2，1 km 另跑八卡 4×2。固定分块，对比 Noah-MP 改造前后。 论文参照 图 12。陆面额外耗时由 55.6–80.2% 降至 3.5–5.4%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-longwave-vector-lanes",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 长波柱向量 lane",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-longwave-vector-lanes",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-longwave-vector-lanes",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-longwave-vector-lanes",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "A100 上把 LW 列映射到 vector lane。 论文参照 耗时 +3.81%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-managed-memory-host-access",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 托管内存 · 主机访问",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-managed-memory-host-access",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-managed-memory-host-access",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-managed-memory-host-access",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "用 Nsight Systems 定位并移植触及 GPU 驻留状态的 host 循环，关闭辐射计时。 论文参照 第 3.1 节，图 S2。不含辐射步 0.464 → 0.163 s。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-mpi-transports",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 1 km · MPI 传输",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-mpi-transports",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-mpi-transports",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-mpi-transports",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "8 A100，两节点 4×2。Open MPI/TCP 对 Cray MPICH/Slingshot，逐 rank 追踪非辐射步。 论文参照 图 S11。MPI 等待 64.5 → 17.3 ms。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-chaos-floor",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Noah-MP · 48 小时扰动",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-noahmp-chaos-floor",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-chaos-floor",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-noahmp-chaos-floor",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "正确性验证门槛"
+      ],
+      "description": "用 1 ULP CPU 初值扰动估计误差底线，再比较 CPU/GPU Noah-MP。 论文参照 第 4 节，图 S6。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-forced-replay",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Noah-MP 强制 host 回放",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-noahmp-forced-replay",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-forced-replay",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-noahmp-forced-replay",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "强制 replay，加长 CONUS 6 km 积分。 论文参照 第 28.9 日触发 PRESENT 子句错误。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-layout",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Noah-MP · 数据布局与回退",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-noahmp-layout",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-layout",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-noahmp-layout",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "大 tile 对照 AoS / SoA，另测试城市、冰川、海冰列留在设备。 论文参照 第 3.4 节，图 S4。吞吐 1.34×，WUS 9 km 2.24 → 0.45 s/步。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-map-placement",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Noah-MP 映射位置",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-noahmp-map-placement",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-map-placement",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-noahmp-map-placement",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "只转移输出映射，另测试同转输入与输出。 论文参照 平均步 +0.9% / −8.4%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-register-cap",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Noah-MP 寄存器限制",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-noahmp-register-cap",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-register-cap",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-noahmp-register-cap",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "限制为 64，对照无限制构建。 论文参照 吞吐为 0.60×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 1 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-1km",
+      "keywords": [
+        "1 km · 1000×1000×60",
+        "2020-07-15T00:00:00",
+        "2020-07-22T00:00:00",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-1km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "1000×1000×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1941 / 0.3968 s/步，2.04×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km-scaling",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 1 km · 4/8 A100",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-1km-scaling",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km-scaling",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-1km-scaling",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "较晚同一二进制；每卡峰值 31.9 / 26.5 GiB。 论文参照 图 13。0.387 / 0.218 s/步。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 2.5 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-2p5km",
+      "keywords": [
+        "2.5 km · 500×500×60",
+        "2020-07-15T00:00:00",
+        "2020-07-22T00:00:00",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-2p5km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "500×500×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1250 / 0.4328 s/步，3.46×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km-scaling",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 2.5 km · 1/2/4 A100",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-2p5km-scaling",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km-scaling",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-2p5km-scaling",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "较早同一二进制，60 层；单卡峰值 33.7 GiB。 论文参照 图 13。0.816 / 0.342 / 0.190 s/步。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 5 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-5km",
+      "keywords": [
+        "2020-07-15T00:00:00",
+        "2020-07-22T00:00:00",
+        "5 km · 250×250×60",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-5km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "250×250×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.0613 / 0.2143 s/步，3.49×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km-scaling",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 5 km · 1/2/4 A100",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-5km-scaling",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km-scaling",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-5km-scaling",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "较早同一二进制，60 层，完整辐射周期平均。 论文参照 图 13。0.224 / 0.134 / 0.093 s/步。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-cycle-profile",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean 1 km · 完整辐射周期",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ocean-cycle-profile",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-cycle-profile",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ocean-cycle-profile",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。 论文参照 图 14a。214 ms/步，动力 56.4%，辐射 13.5%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-persistent-scratch",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 1 km · 持久 scratch 和内存池",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-persistent-scratch",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-persistent-scratch",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-persistent-scratch",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "4 卡比较逐步分配与持久 scratch；组合构建核对 NVCOMPILER_ACC_POOL_THRESHOLD=100。 论文参照 第 3.2、7 节。持久 scratch 节省 33%，内存池配置的组合步约 0.64 s。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-queue-race-repeat",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · OpenACC 队列竞争",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-queue-race-repeat",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-queue-race-repeat",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-queue-race-repeat",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "同一二进制重复两次。 论文参照 57 个变量存在差异。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-rrtmg-ysu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 5 km · RRTMG 和 YSU",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-rrtmg-ysu",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-rrtmg-ysu",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-rrtmg-ysu",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缩放、内存与性能剖析"
+      ],
+      "description": "RRTMG 柱分块和 YSU scratch 调整，分别计时含辐射步与平均步。 论文参照 第 3.3 节，图 S3。缩短 67.5% 和 40.5%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-register-cap",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 短波寄存器限制",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-shortwave-register-cap",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-register-cap",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-shortwave-register-cap",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "比较上限 128 和 96。 论文参照 辐射步 +1.6–2.3%。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-vector-lanes",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 短波 g-point 向量化",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-shortwave-vector-lanes",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-vector-lanes",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-shortwave-vector-lanes",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "早期短波求解器沿 g-point 向量化。 论文参照 耗时 3.2×，工作集 3.3 → 374 MB。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-stack-arrays",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 编译器栈数组",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-stack-arrays",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-stack-arrays",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-stack-arrays",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "备选优化试验"
+      ],
+      "description": "托管内存下启用 -Mstack_arrays。 论文参照 产生非法地址错误。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-tiedtke-moist-input",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · New Tiedtke 湿输入",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-tiedtke-moist-input",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-tiedtke-moist-input",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-tiedtke-moist-input",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "用湿输入触发干门槛未覆盖的对流分支。 论文参照 611 对 0 个对流柱。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · WUS 45 km · 常规",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-wus-45km",
+      "keywords": [
+        "2013-08-01T00:00:00",
+        "2013-08-31T00:00:00",
+        "45 km · 300×240×60",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-wus-45km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "300×240×60，Lambert，34.3°N 115.3°W。ERA5，2013-08-01 至 08-31。Thompson、Tiedtke、RRTMG 9 分钟，关闭 nudging。2 A100 / 1 CPU 节点。 论文参照 表 3–4，图 6、11。2,606 / 4,905 s，1.88×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-perturbations",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · WUS 45 km · 1 ULP 集合",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-wus-45km-perturbations",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-perturbations",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-wus-45km-perturbations",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "无 nudging 的 30 日 CPU/GPU 基准，3 个 GPU 位温扰动成员，与未扰动 GPU 组成 6 对，三小时输出分五日窗。 论文参照 图 6。27 个变量/层，6 项误差、显著性和相关统计。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-spectral",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · WUS 45 km · 谱 nudging",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-wus-45km-spectral",
+      "keywords": [
+        "2013-08-01T00:00:00",
+        "2013-08-31T00:00:00",
+        "45 km · 300×240×60",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-spectral",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-wus-45km-spectral",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "沿用 45 km 常规组；grid_fdda=2，x/y 各 3 个波数，约束边界层以上的风、温度、位势。2 A100 / 1 CPU 节点，30 日。 论文参照 表 4，图 S8–S9。3,520 / 6,866 s，1.95×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · WUS 9 km",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-wus-9km",
+      "keywords": [
+        "2013-08-01T00:00:00",
+        "2013-08-08T00:00:00",
+        "9 km · 651×701×60",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km",
+        "CPU/GPU 性能基准",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-wus-9km",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "651×701×60，Lambert，33.4°N 113.7°W。ERA5，2013-08-01 至 08-31，计时取前 7 日。Thompson、Tiedtke、RRTMG 9 分钟。4 A100 / 1 CPU 节点。 论文参照 表 3–4，图 8、10–11。3,076 / 18,895 s，6.14×。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km-seven-day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · WUS 9 km · 七日场",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-wus-9km-seven-day",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km-seven-day",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-wus-9km-seven-day",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "2013-08-01 00 UTC 起 56 帧，3 小时间隔。比较均图、日域均值、垂直剖面和 27 项诊断。 论文参照 图 8、10、S9–S10。T2 均图 RMSE 0.044 K。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-spectral-toggle",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · WUS 45 km · 谱 nudging 开关",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-wus-spectral-toggle",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-spectral-toggle",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-wus-spectral-toggle",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "区域对照与扰动"
+      ],
+      "description": "30 日 CPU 和 GPU 各做开关对照，检查末十日误差、月均图与日均 Welch t 检验。 论文参照 图 S8–S9。T2 均图 RMSE 0.39 → 0.15 K。"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ysu-fma-oracle",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · YSU FMA 舍入",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-ysu-fma-oracle",
+      "keywords": [
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ysu-fma-oracle",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "paper-ysu-fma-oracle",
+        "reference",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu",
+        "缺陷定位对照"
+      ],
+      "description": "逐调用对照 staged YSU，检查第 2 次调用。 论文参照 451 个元素相差 2 ULP。"
+    },
+    {
       "id": "emh:simulation:@zhu_2019_elm/cesm/cesm2_1_5/e04_clm45bgc_accelerated_I1850Clm45BgcCruGs_f19_g17_0001-1000",
       "hub": "EMH",
       "type": "Simulation",
@@ -36044,7 +37144,7 @@
       "keywords": [
         "zhao_2026_wrf_gpu"
       ],
-      "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。"
+      "description": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。"
     },
     {
       "id": "emh:task:zhu_2019_elm",
@@ -42918,10 +44018,260 @@
         "长波柱向量 lane"
       ],
       "description": "Configurations for the five paper case families and ten CPU–GPU timing comparisons, with the verification gates, perturbation ensembles, nudging, scaling, profiling and optimization trials.",
-      "content_hash": "0a1cbf841e7347e0077cc59bf167c801a161f6409d6ecca0fd5b283d35678797"
+      "content_hash": "f8f9dfb5ec0bec322c2192d617a7f7d22687d0c3e1e3ef03a1501693c8352415"
     }
   ],
   "recent": [
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MARBL · CORE-II · oQU480 · 1 年",
+      "description": "oQU480 原有 1791 单元、60 层网格。以 CORE-II 1958 年气象和径流驱动主动海洋与海冰，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fgmpas_oeco_iaf_oqu480_1y",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MARBL · JRA55-do · oQU480 · 1 年",
+      "description": "oQU480 原有 1791 单元、60 层网格。读取 JRA55-do 1958 年气象和 v1.4 径流，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fgmpas_oeco_jra_oqu480_1y",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · OpenACC · 异步队列",
+      "description": "受控组减少等待，以同一 CUDA stream 做单元核对。 论文参照 第 3.5 节，图 S5。均耗时降低 5.5–11.7%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-async-queue",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 5 km · CPU 版本和编译器",
+      "description": "60 小时。WRF 4.7.0 → 4.8.0、ifort → nvfortran、原版 → 移植源码 host 路径。 论文参照 第 6.1 节。云水增量分别为 55.1%、0.79%、0.61%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cloud-water-build-check",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · RRTMG 云层 FMA 操作数顺序",
+      "description": "短测和七日同一性对照，定位首个云层调用。 论文参照 43 个输出文件只有 4 个一致。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cloudy-fma-order",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal 1 km",
+      "description": "1000×1000×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.2016 / 0.4109 s/步，2.04×。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-1km",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-2p5km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal 2.5 km",
+      "description": "500×500×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1293 / 0.4385 s/步，3.39×。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-2p5km",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-5km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Coastal 5 km",
+      "description": "250×250×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.0639 / 0.2147 s/步，3.36×。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-5km",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-controlled-error",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Ocean / Coastal · 多分辨率误差",
+      "description": "5 / 2.5 / 1 km，对照逐小时域 RMSE、日域均值和七日均图；图 4 中 Coastal 1 km 为前 72 h。 论文参照 图 4–5、S7。5 km Ocean T2 RMSE 0.084 K。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-controlled-error",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km",
+      "description": "1130×800×51，Lambert，37.0°N 90.0°W。EC-Earth3，2030-08-01 至 08-08。Thompson，关闭积云参数化，RRTMG 9 分钟。8 A100 / 4 CPU 节点。 论文参照 表 3–4，图 9–11。5,298 / 23,780 s，4.49×。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-6km",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-perturbations",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · 1 ULP 集合",
+      "description": "CPU 和 GPU 各 4 个扰动成员；位温及水平风随机正负移动 1 ULP。首 69 h 取三小时输出与 12 h 窗。 论文参照 图 7。25 个变量/层，8 个同平台扰动对。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-6km-perturbations",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-seven-day",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · 七日场",
+      "description": "2030-08-01 00 UTC 起 56 帧，3 小时间隔。诊断口径同 WUS 9 km。 论文参照 图 9–10、S9–S10。T2 均图 RMSE 0.135 K。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-6km-seven-day",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-analysis-six-hour",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS · 6 小时分析 nudging",
+      "description": "6 km，grid_fdda=1，同一二进制分别走 GPU 和 host，并与原版 CPU 对照。 论文参照 第 6.1 节。同二进制逐字节一致，0.547 → 0.246 s/步。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-analysis-six-hour",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-cycle-profile",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · 完整辐射周期",
+      "description": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。 论文参照 图 14b。216 ms/步，动力 45.4%，辐射 10.2%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-cycle-profile",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS 6 km · nudging 显存",
+      "description": "8 A100，谱 nudging 开/关，用 nvidia-smi 取峰值。 论文参照 图 13。每卡 30.8 / 29.8 GiB。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-nudging-memory",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CONUS · 6 小时谱 nudging",
+      "description": "6 km，GPU 波数投影、host FFT、原版 CPU 参照。 论文参照 第 6.1 节。首步倾向相对 RMS 约 1.9e−3，6 小时信号相差 ≤0.6%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-spectral-six-hour",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CUDA context 与 MPI 初始化顺序",
+      "description": "5 / 2.5 / 1 km，对比 MPI_Init 前建立 CUDA context 和原初始化顺序。 论文参照 第 3.1 节。步耗时下降 21.1% / 20.1% / 11.8%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-context",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · CUDA graphs",
+      "description": "advance_w 启用 CUDA graphs。 论文参照 −0.13%，小于重复波动。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-graphs",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 跨 MPI 分块比较器审计",
+      "description": "独立审计不同分块的输出比较流程。 论文参照 比较器在全局属性处提前拒绝。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-decomposition-comparator",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 显式 prefetch",
+      "description": "11 次 cudaMemPrefetchAsync。 论文参照 耗时 +0.3%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-explicit-prefetch",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 显式设备驻留",
+      "description": "以托管内存为参照，另评估缩小同步范围。 论文参照 16.9 / 1.566 s/步，缩小同步范围的一组崩溃。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-explicit-residency",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 四卡 MPI 分块",
+      "description": "比较 1×4、4×1 和默认 2×2。 论文参照 相对 2×2 分别 +6.8% 和 +3.4%。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-four-gpu-layout",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · 融合总天空短波求解器",
+      "description": "对照逐调用长短门槛，检查 RTHRATENSW。 论文参照 逐调用发现最大 4,068 ULP。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-fused-shortwave-oracle",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Gate 1 · 逐调用核对",
+      "description": "同次运行对旧版和新版调用传入相同输入，逐输出比较 1 ULP；舍入敏感方案走 GPU 版本间比较。 论文参照 第 4 节，图 S6。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-per-call",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU · Gate 2 · 重复一致性",
+      "description": "同一二进制重复运行输出须逐字节一致；保留原算术的改动还比较已接受版本。 论文参照 第 4 节，表 2，图 S6。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-repeat",
+      "date": "2026-12-09T06:53:46Z",
+      "change": "added"
+    },
     {
       "id": "paper-replicates:paper reproduction:zhao-2026-wrf-gpu",
       "hub": "Paper Replicates",
@@ -42929,255 +44279,8 @@
       "title": "Zhao et al. 2026 · Porting WRF v4.8.0 to GPUs with OpenACC",
       "description": "Configurations for the five paper case families and ten CPU–GPU timing comparisons, with the verification gates, perturbation ensembles, nudging, scaling, profiling and optimization trials.",
       "url": "paper-replicates/#zhao-2026-wrf-gpu",
-      "date": "2026-12-09T06:44:53Z",
+      "date": "2026-12-09T06:53:46Z",
       "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 年",
-      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分一个无闰年并写出终点重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu480_1d",
-      "date": "2026-12-09T06:15:02Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 年",
-      "description": "CMPASO-JRA1p4 从冷启动积分一个无闰年。循环使用 1958 年大气与径流强迫，数据大气将 TL319 插值到 T62，径流守恒聚合到 rx1，再由现有耦合映射驱动 oQU480。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
-      "date": "2026-12-09T06:15:02Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:elm_3q_antarctic_validation",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "ELM · 3Q 南极驱动一年回归",
-      "url": "../EarthModelHub/docs/simulations/?task=elm_3q_antarctic_validation",
-      "date": "2026-12-09T02:05:00Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_f19_3q_native_1901",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · f19 · CRU-JRA 3Q · 原始驱动对照 · 1901",
-      "description": "1901 气象年，1850 固定地表，雨养预报作物和 BGC-CN。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_3q_antarctic_validation%2Fe3sm%2FE3SM_v3_0_2%2Felm_f19_3q_native_1901",
-      "date": "2026-12-09T02:05:00Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_f19_3q_polar_1901",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · f19 · CRU-JRA 3Q · 南极补充 · 1901",
-      "description": "1901 气象年，1850 固定地表，雨养预报作物和 BGC-CN。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_3q_antarctic_validation%2Fe3sm%2FE3SM_v3_0_2%2Felm_f19_3q_polar_1901",
-      "date": "2026-12-09T02:05:00Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_ne4_3q_polar_1901",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4 · CRU-JRA 3Q · 南极补充 · 1901",
-      "description": "1901 气象年，1850 固定地表，雨养预报作物和 BGC-CN。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_3q_antarctic_validation%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_3q_polar_1901",
-      "date": "2026-12-09T02:05:00Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:elm_ne4_cn_s3_budget",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "ELM · ne4 CN · TRENDY S3 1850 初始条件近似 · 碳氮收支",
-      "url": "../EarthModelHub/docs/simulations/?task=elm_ne4_cn_s3_budget",
-      "date": "2026-12-09T01:55:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · ad",
-      "description": "1850 初始条件 S3 近似",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_cn_s3_budget%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_cn_s3_ad",
-      "date": "2026-12-09T01:55:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1850_1900",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · hist_1850_1900",
-      "description": "1850 初始条件 S3 近似",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_cn_s3_budget%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_cn_s3_hist_1850_1900",
-      "date": "2026-12-09T01:55:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1901_2025",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · hist_1901_2025",
-      "description": "1850 初始条件 S3 近似",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_cn_s3_budget%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_cn_s3_hist_1901_2025",
-      "date": "2026-12-09T01:55:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · postad",
-      "description": "1850 初始条件 S3 近似",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_cn_s3_budget%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_cn_s3_postad",
-      "date": "2026-12-09T01:55:32Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:elm_ne4_crop_chains",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "ELM · ne4pg2 含灌溉作物自旋与历史试验",
-      "url": "../EarthModelHub/docs/simulations/?task=elm_ne4_crop_chains",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · ad",
-      "description": "CRU-JRA 2.5",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fad",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1850_1900",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · hist_1850_1900",
-      "description": "CRU-JRA 2.5",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fhist_1850_1900",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/hist_1901_2023",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · hist_1901_2023",
-      "description": "CRU-JRA 2.5",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fhist_1901_2023",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 2.5 · postad",
-      "description": "CRU-JRA 2.5",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra25%2Fpostad",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 3Q · ad",
-      "description": "CRU-JRA 3Q",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fad",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1850_1900",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 3Q · hist_1850_1900",
-      "description": "CRU-JRA 3Q",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fhist_1850_1900",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/hist_1901_2025",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 3Q · hist_1901_2025",
-      "description": "CRU-JRA 3Q",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fhist_1901_2025",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra3q/postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · CRU-JRA 3Q · postad",
-      "description": "CRU-JRA 3Q",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_ne4_crop_chains%2Fe3sm%2FE3SM_v3_0_2%2Fcrujra3q%2Fpostad",
-      "date": "2026-12-09T01:08:07Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 1 年",
-      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_1y",
-      "date": "2026-12-09T00:59:27Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 5 天",
-      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_5d",
-      "date": "2026-12-09T00:59:27Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 1 年",
-      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_1y",
-      "date": "2026-12-09T00:59:27Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 5 天",
-      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_5d",
-      "date": "2026-12-09T00:59:27Z",
-      "change": "updated"
-    },
-    {
-      "id": "emh:task:zhao_2026_wrf_gpu",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
-      "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
-      "url": "../EarthModelHub/docs/simulations/?task=zhao_2026_wrf_gpu",
-      "date": "2026-12-09T00:49:53Z",
-      "change": "added"
     },
     {
       "id": "mlhub:dataset:era5_ocean_t62",

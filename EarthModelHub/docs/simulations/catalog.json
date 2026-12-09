@@ -17640,6 +17640,99 @@
     }
   },
   {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y",
+    "task": "e3sm_ocean_smoke",
+    "name": "gmpas_oeco_iaf_oqu480_1y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MARBL · CORE-II · oQU480 · 1 年",
+    "description": "oQU480 原有 1791 单元、60 层网格。以 CORE-II 1958 年气象和径流驱动主动海洋与海冰，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。",
+    "compset": "GMPAS-OECO-IAF",
+    "meteorology": "",
+    "res": "T62_oQU480",
+    "group": "CORE-II",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1958-01-01",
+      "end": "1959-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:47:43Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "E3SM MPAS-Ocean · 240 km 与 480 km 单海洋短测",
+        "path": "reports/library/e3sm-ocean-smoke/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/gmpas_oeco_iaf_oqu480_1y/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/d1112d7228e54aa9833cfb43a0ed72cd75833ccb5dfc7ff404bdde6c98dfcf48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y",
+    "task": "e3sm_ocean_smoke",
+    "name": "gmpas_oeco_jra_oqu480_1y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
+    "task_about": "",
+    "title": "E3SM · MARBL · JRA55-do · oQU480 · 1 年",
+    "description": "oQU480 原有 1791 单元、60 层网格。读取 JRA55-do 1958 年气象和 v1.4 径流，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。",
+    "compset": "GMPAS-OECO-JRA1p4",
+    "meteorology": "JRA55-do",
+    "res": "T62_oQU480",
+    "group": "JRA55-do",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1958-01-01",
+      "end": "1959-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:50:43Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "E3SM MPAS-Ocean · 240 km 与 480 km 单海洋短测",
+        "path": "reports/library/e3sm-ocean-smoke/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y"
+      ]
+    }
+  },
+  {
     "id": "@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
     "task": "eamxx_smoke",
     "name": "eamxx_f2010_ne4_1d",
@@ -18820,10 +18913,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 37.015116518398244,
-    "estimated_finish_at": "2026-12-18T12:10:57Z",
-    "model_date": "0019-05-22",
-    "model_date_observed_at": "2026-12-09T06:41:09Z",
+    "live_speed_sypd": 36.33626403766742,
+    "estimated_finish_at": "2026-12-18T16:19:45Z",
+    "model_date": "0019-07-28",
+    "model_date_observed_at": "2026-12-09T06:48:56Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40394,14 +40487,12 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 43.6,
+      "sypd": 40.33,
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.97214561080043,
-    "estimated_finish_at": "2026-12-09T12:16:09Z",
-    "model_date": "0350-10-12",
-    "model_date_observed_at": "2026-12-09T06:41:25Z",
+    "model_date": "0351-01-01",
+    "model_date_source": "restart",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40413,9 +40504,9 @@
     },
     "run_notices": [
       {
-        "run_id": "legacy-46e76269fce988f68f42fa1f2456c3bd",
+        "run_id": "observed-running",
         "status": "running",
-        "started_at": "2026-12-09T00:40:10Z",
+        "started_at": "",
         "finished_at": ""
       }
     ],
@@ -40469,7 +40560,7 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 42.95,
+      "sypd": 41.315,
       "source": "comparable_cases"
     },
     "created_at": "2026-12-01T06:44:27Z",
@@ -40586,7 +40677,7 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 42.95,
+      "sypd": 41.315,
       "source": "comparable_cases"
     },
     "created_at": "2026-11-23T23:50:17Z",
@@ -40790,10 +40881,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 15.789593914427345,
-    "estimated_finish_at": "2026-12-18T10:44:18Z",
-    "model_date": "0216-03-26",
-    "model_date_observed_at": "2026-12-09T06:41:24Z",
+    "live_speed_sypd": 15.992290218214357,
+    "estimated_finish_at": "2026-12-18T07:56:49Z",
+    "model_date": "0216-04-27",
+    "model_date_observed_at": "2026-12-09T06:49:09Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41087,10 +41178,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.07453061037803,
-    "estimated_finish_at": "2026-12-13T14:44:08Z",
-    "model_date": "0174-04-06",
-    "model_date_observed_at": "2026-12-09T06:41:21Z",
+    "live_speed_sypd": 43.134246575342466,
+    "estimated_finish_at": "2026-12-13T14:35:31Z",
+    "model_date": "0174-06-30",
+    "model_date_observed_at": "2026-12-09T06:49:09Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41155,7 +41246,7 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 43.05,
+      "sypd": 42.3,
       "source": "comparable_cases"
     },
     "created_at": "2026-12-04T02:03:44Z",
@@ -84379,7 +84470,7 @@
     "model": "wrfgpu",
     "version": "v4.8.0.1",
     "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
-    "task_about": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
     "title": "WRF-GPU v4.8.0.1 · A100 · em_les 10 分钟短测",
     "description": "用上游探空生成初场，在单张 A100 上以 1 秒步长积分 10 分钟，核查 OpenACC 内核、输出时间和状态变量。",
     "compset": "em_les",
@@ -84486,6 +84577,3104 @@
     "result_paths": {
       "cases": [
         "EarthModelHub/cases/wrfgpu/v4.8.0.1/em_les_a100_smoke"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-5km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 5 km",
+    "description": "250×250×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.0613 / 0.2143 s/步，3.49×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "5 km · 250×250×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2020-07-15T00:00:00",
+      "end": "2020-07-22T00:00:00",
+      "scope": "受控算例七日基准时段，性能计时取 20 分钟含辐射窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-2p5km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 2.5 km",
+    "description": "500×500×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1250 / 0.4328 s/步，3.46×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "2.5 km · 500×500×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2020-07-15T00:00:00",
+      "end": "2020-07-22T00:00:00",
+      "scope": "受控算例七日基准时段，性能计时取 20 分钟含辐射窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-1km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 1 km",
+    "description": "1000×1000×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1941 / 0.3968 s/步，2.04×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "1 km · 1000×1000×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2020-07-15T00:00:00",
+      "end": "2020-07-22T00:00:00",
+      "scope": "受控算例七日基准时段，性能计时取 20 分钟含辐射窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-5km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-coastal-5km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Coastal 5 km",
+    "description": "250×250×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.0639 / 0.2147 s/步，3.36×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "5 km · 250×250×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2020-07-15T00:00:00",
+      "end": "2020-07-22T00:00:00",
+      "scope": "受控算例七日基准时段，性能计时取 20 分钟含辐射窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-5km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-5km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-2p5km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-coastal-2p5km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Coastal 2.5 km",
+    "description": "500×500×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.1293 / 0.4385 s/步，3.39×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "2.5 km · 500×500×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2020-07-15T00:00:00",
+      "end": "2020-07-22T00:00:00",
+      "scope": "受控算例七日基准时段，性能计时取 20 分钟含辐射窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-2p5km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-2p5km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-coastal-1km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Coastal 1 km",
+    "description": "1000×1000×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.2016 / 0.4109 s/步，2.04×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "1 km · 1000×1000×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2020-07-15T00:00:00",
+      "end": "2020-07-22T00:00:00",
+      "scope": "受控算例七日基准时段，性能计时取 20 分钟含辐射窗口"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-wus-45km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · WUS 45 km · 常规",
+    "description": "300×240×60，Lambert，34.3°N 115.3°W。ERA5，2013-08-01 至 08-31。Thompson、Tiedtke、RRTMG 9 分钟，关闭 nudging。2 A100 / 1 CPU 节点。 论文参照 表 3–4，图 6、11。2,606 / 4,905 s，1.88×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "45 km · 300×240×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2013-08-01T00:00:00",
+      "end": "2013-08-31T00:00:00",
+      "scope": "表 4 · 30 日主循环计时"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-spectral",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-wus-45km-spectral",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · WUS 45 km · 谱 nudging",
+    "description": "沿用 45 km 常规组；grid_fdda=2，x/y 各 3 个波数，约束边界层以上的风、温度、位势。2 A100 / 1 CPU 节点，30 日。 论文参照 表 4，图 S8–S9。3,520 / 6,866 s，1.95×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "45 km · 300×240×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2013-08-01T00:00:00",
+      "end": "2013-08-31T00:00:00",
+      "scope": "表 4 · 30 日主循环计时"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-spectral"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-spectral"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-wus-9km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · WUS 9 km",
+    "description": "651×701×60，Lambert，33.4°N 113.7°W。ERA5，2013-08-01 至 08-31，计时取前 7 日。Thompson、Tiedtke、RRTMG 9 分钟。4 A100 / 1 CPU 节点。 论文参照 表 3–4，图 8、10–11。3,076 / 18,895 s，6.14×。",
+    "compset": "",
+    "meteorology": "ERA5",
+    "res": "9 km · 651×701×60",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2013-08-01T00:00:00",
+      "end": "2013-08-08T00:00:00",
+      "scope": "表 4 · 30 日设计中的前七日"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-6km",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS 6 km",
+    "description": "1130×800×51，Lambert，37.0°N 90.0°W。EC-Earth3，2030-08-01 至 08-08。Thompson，关闭积云参数化，RRTMG 9 分钟。8 A100 / 4 CPU 节点。 论文参照 表 3–4，图 9–11。5,298 / 23,780 s，4.49×。",
+    "compset": "",
+    "meteorology": "EC-Earth3",
+    "res": "6 km · 1130×800×51",
+    "group": "CPU/GPU 性能基准",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "start": "2030-08-01T00:00:00",
+      "end": "2030-08-08T00:00:00",
+      "scope": "表 4 · 七日主循环计时"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-gate-per-call",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Gate 1 · 逐调用核对",
+    "description": "同次运行对旧版和新版调用传入相同输入，逐输出比较 1 ULP；舍入敏感方案走 GPU 版本间比较。 论文参照 第 4 节，图 S6。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "正确性验证门槛",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "正确性验证门槛"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-gate-repeat",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Gate 2 · 重复一致性",
+    "description": "同一二进制重复运行输出须逐字节一致；保留原算术的改动还比较已接受版本。 论文参照 第 4 节，表 2，图 S6。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "正确性验证门槛",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "正确性验证门槛"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-seven-day",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-gate-seven-day",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Gate 3 · 5 km 七日对照",
+    "description": "对原版 CPU WRF 核对 T2、Q2、PSFC、下行长波、下行短波及出射长波，逐项 RMSE ≤已验收版本的 1.10 倍。 论文参照 第 4 节。Ocean 43 个、Coastal 37 个文件。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "正确性验证门槛",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "正确性验证门槛"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-seven-day"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-seven-day"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-chaos-floor",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-noahmp-chaos-floor",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Noah-MP · 48 小时扰动",
+    "description": "用 1 ULP CPU 初值扰动估计误差底线，再比较 CPU/GPU Noah-MP。 论文参照 第 4 节，图 S6。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "正确性验证门槛",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "正确性验证门槛"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-chaos-floor"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-chaos-floor"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-controlled-error",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-controlled-error",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean / Coastal · 多分辨率误差",
+    "description": "5 / 2.5 / 1 km，对照逐小时域 RMSE、日域均值和七日均图；图 4 中 Coastal 1 km 为前 72 h。 论文参照 图 4–5、S7。5 km Ocean T2 RMSE 0.084 K。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-controlled-error"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-controlled-error"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-perturbations",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-wus-45km-perturbations",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · WUS 45 km · 1 ULP 集合",
+    "description": "无 nudging 的 30 日 CPU/GPU 基准，3 个 GPU 位温扰动成员，与未扰动 GPU 组成 6 对，三小时输出分五日窗。 论文参照 图 6。27 个变量/层，6 项误差、显著性和相关统计。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-perturbations"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-45km-perturbations"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-perturbations",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-6km-perturbations",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS 6 km · 1 ULP 集合",
+    "description": "CPU 和 GPU 各 4 个扰动成员；位温及水平风随机正负移动 1 ULP。首 69 h 取三小时输出与 12 h 窗。 论文参照 图 7。25 个变量/层，8 个同平台扰动对。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-perturbations"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-perturbations"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km-seven-day",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-wus-9km-seven-day",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · WUS 9 km · 七日场",
+    "description": "2013-08-01 00 UTC 起 56 帧，3 小时间隔。比较均图、日域均值、垂直剖面和 27 项诊断。 论文参照 图 8、10、S9–S10。T2 均图 RMSE 0.044 K。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km-seven-day"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-9km-seven-day"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-seven-day",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-6km-seven-day",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS 6 km · 七日场",
+    "description": "2030-08-01 00 UTC 起 56 帧，3 小时间隔。诊断口径同 WUS 9 km。 论文参照 图 9–10、S9–S10。T2 均图 RMSE 0.135 K。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-seven-day"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-6km-seven-day"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-spectral-toggle",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-wus-spectral-toggle",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · WUS 45 km · 谱 nudging 开关",
+    "description": "30 日 CPU 和 GPU 各做开关对照，检查末十日误差、月均图与日均 Welch t 检验。 论文参照 图 S8–S9。T2 均图 RMSE 0.39 → 0.15 K。",
+    "compset": "",
+    "meteorology": "Nudged (target unspecified)",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-spectral-toggle"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-wus-spectral-toggle"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-spectral-six-hour",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS · 6 小时谱 nudging",
+    "description": "6 km，GPU 波数投影、host FFT、原版 CPU 参照。 论文参照 第 6.1 节。首步倾向相对 RMS 约 1.9e−3，6 小时信号相差 ≤0.6%。",
+    "compset": "",
+    "meteorology": "Nudged (target unspecified)",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-analysis-six-hour",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-analysis-six-hour",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS · 6 小时分析 nudging",
+    "description": "6 km，grid_fdda=1，同一二进制分别走 GPU 和 host，并与原版 CPU 对照。 论文参照 第 6.1 节。同二进制逐字节一致，0.547 → 0.246 s/步。",
+    "compset": "",
+    "meteorology": "Nudged (target unspecified)",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-analysis-six-hour"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-analysis-six-hour"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-cloud-water-build-check",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 5 km · CPU 版本和编译器",
+    "description": "60 小时。WRF 4.7.0 → 4.8.0、ifort → nvfortran、原版 → 移植源码 host 路径。 论文参照 第 6.1 节。云水增量分别为 55.1%、0.79%、0.61%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "区域对照与扰动",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "区域对照与扰动"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-land-penalty",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-land-penalty",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Coastal − Ocean 陆面耗时",
+    "description": "三种网格跑四卡 2×2，1 km 另跑八卡 4×2。固定分块，对比 Noah-MP 改造前后。 论文参照 图 12。陆面额外耗时由 55.6–80.2% 降至 3.5–5.4%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-land-penalty"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-land-penalty"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km-scaling",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-5km-scaling",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 5 km · 1/2/4 A100",
+    "description": "较早同一二进制，60 层，完整辐射周期平均。 论文参照 图 13。0.224 / 0.134 / 0.093 s/步。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km-scaling"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-5km-scaling"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km-scaling",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-2p5km-scaling",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 2.5 km · 1/2/4 A100",
+    "description": "较早同一二进制，60 层；单卡峰值 33.7 GiB。 论文参照 图 13。0.816 / 0.342 / 0.190 s/步。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km-scaling"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-2p5km-scaling"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km-scaling",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-1km-scaling",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 1 km · 4/8 A100",
+    "description": "较晚同一二进制；每卡峰值 31.9 / 26.5 GiB。 论文参照 图 13。0.387 / 0.218 s/步。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km-scaling"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-1km-scaling"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-nudging-memory",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS 6 km · nudging 显存",
+    "description": "8 A100，谱 nudging 开/关，用 nvidia-smi 取峰值。 论文参照 图 13。每卡 30.8 / 29.8 GiB。",
+    "compset": "",
+    "meteorology": "Nudged (target unspecified)",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-mpi-transports",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-mpi-transports",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 1 km · MPI 传输",
+    "description": "8 A100，两节点 4×2。Open MPI/TCP 对 Cray MPICH/Slingshot，逐 rank 追踪非辐射步。 论文参照 图 S11。MPI 等待 64.5 → 17.3 ms。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-mpi-transports"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-mpi-transports"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-cycle-profile",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ocean-cycle-profile",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Ocean 1 km · 完整辐射周期",
+    "description": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。 论文参照 图 14a。214 ms/步，动力 56.4%，辐射 13.5%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-cycle-profile"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ocean-cycle-profile"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-cycle-profile",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-conus-cycle-profile",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CONUS 6 km · 完整辐射周期",
+    "description": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。 论文参照 图 14b。216 ms/步，动力 45.4%，辐射 10.2%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-cycle-profile"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-cycle-profile"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-managed-memory-host-access",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-managed-memory-host-access",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 托管内存 · 主机访问",
+    "description": "用 Nsight Systems 定位并移植触及 GPU 驻留状态的 host 循环，关闭辐射计时。 论文参照 第 3.1 节，图 S2。不含辐射步 0.464 → 0.163 s。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-managed-memory-host-access"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-managed-memory-host-access"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-cuda-context",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CUDA context 与 MPI 初始化顺序",
+    "description": "5 / 2.5 / 1 km，对比 MPI_Init 前建立 CUDA context 和原初始化顺序。 论文参照 第 3.1 节。步耗时下降 21.1% / 20.1% / 11.8%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-kernel-fusion",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-kernel-fusion",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 动力核 · 通量和更新融合",
+    "description": "平流通量融合；1 km 再融合 advance_w 与 advance_mu_t。 论文参照 第 3.2 节。分别节省 3–4% 和 3%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-kernel-fusion"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-kernel-fusion"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-persistent-scratch",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-persistent-scratch",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 1 km · 持久 scratch 和内存池",
+    "description": "4 卡比较逐步分配与持久 scratch；组合构建核对 NVCOMPILER_ACC_POOL_THRESHOLD=100。 论文参照 第 3.2、7 节。持久 scratch 节省 33%，内存池配置的组合步约 0.64 s。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-persistent-scratch"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-persistent-scratch"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-rrtmg-ysu",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-rrtmg-ysu",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 5 km · RRTMG 和 YSU",
+    "description": "RRTMG 柱分块和 YSU scratch 调整，分别计时含辐射步与平均步。 论文参照 第 3.3 节，图 S3。缩短 67.5% 和 40.5%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-rrtmg-ysu"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-rrtmg-ysu"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-layout",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-noahmp-layout",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Noah-MP · 数据布局与回退",
+    "description": "大 tile 对照 AoS / SoA，另测试城市、冰川、海冰列留在设备。 论文参照 第 3.4 节，图 S4。吞吐 1.34×，WUS 9 km 2.24 → 0.45 s/步。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-layout"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-layout"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-async-queue",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · OpenACC · 异步队列",
+    "description": "受控组减少等待，以同一 CUDA stream 做单元核对。 论文参照 第 3.5 节，图 S5。均耗时降低 5.5–11.7%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缩放、内存与性能剖析",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缩放、内存与性能剖析"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-explicit-residency",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 显式设备驻留",
+    "description": "以托管内存为参照，另评估缩小同步范围。 论文参照 16.9 / 1.566 s/步，缩小同步范围的一组崩溃。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-cuda-graphs",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · CUDA graphs",
+    "description": "advance_w 启用 CUDA graphs。 论文参照 −0.13%，小于重复波动。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-vector-lanes",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-shortwave-vector-lanes",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 短波 g-point 向量化",
+    "description": "早期短波求解器沿 g-point 向量化。 论文参照 耗时 3.2×，工作集 3.3 → 374 MB。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-vector-lanes"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-vector-lanes"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-longwave-vector-lanes",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-longwave-vector-lanes",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 长波柱向量 lane",
+    "description": "A100 上把 LW 列映射到 vector lane。 论文参照 耗时 +3.81%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-longwave-vector-lanes"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-longwave-vector-lanes"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-register-cap",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-shortwave-register-cap",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 短波寄存器限制",
+    "description": "比较上限 128 和 96。 论文参照 辐射步 +1.6–2.3%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-register-cap"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-shortwave-register-cap"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-register-cap",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-noahmp-register-cap",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Noah-MP 寄存器限制",
+    "description": "限制为 64，对照无限制构建。 论文参照 吞吐为 0.60×。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-register-cap"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-register-cap"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-explicit-prefetch",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 显式 prefetch",
+    "description": "11 次 cudaMemPrefetchAsync。 论文参照 耗时 +0.3%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-stack-arrays",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-stack-arrays",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 编译器栈数组",
+    "description": "托管内存下启用 -Mstack_arrays。 论文参照 产生非法地址错误。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-stack-arrays"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-stack-arrays"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-halo-overlap",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-halo-overlap",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 内区与 halo 重叠",
+    "description": "尝试计算与通信重叠。 论文参照 耗时 +1.5%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-halo-overlap"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-halo-overlap"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-lagged-radiation",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-lagged-radiation",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 滞后 host 辐射",
+    "description": "在 host 上滞后一拍计算辐射。 论文参照 GPU 普通步 +28%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-lagged-radiation"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-lagged-radiation"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-map-placement",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-noahmp-map-placement",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Noah-MP 映射位置",
+    "description": "只转移输出映射，另测试同转输入与输出。 论文参照 平均步 +0.9% / −8.4%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-map-placement"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-map-placement"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-four-gpu-layout",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 四卡 MPI 分块",
+    "description": "比较 1×4、4×1 和默认 2×2。 论文参照 相对 2×2 分别 +6.8% 和 +3.4%。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "备选优化试验",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "备选优化试验"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ysu-fma-oracle",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-ysu-fma-oracle",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · YSU FMA 舍入",
+    "description": "逐调用对照 staged YSU，检查第 2 次调用。 论文参照 451 个元素相差 2 ULP。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ysu-fma-oracle"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-ysu-fma-oracle"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-fused-shortwave-oracle",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 融合总天空短波求解器",
+    "description": "对照逐调用长短门槛，检查 RTHRATENSW。 论文参照 逐调用发现最大 4,068 ULP。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-queue-race-repeat",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-queue-race-repeat",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · OpenACC 队列竞争",
+    "description": "同一二进制重复两次。 论文参照 57 个变量存在差异。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-queue-race-repeat"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-queue-race-repeat"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-cloudy-fma-order",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · RRTMG 云层 FMA 操作数顺序",
+    "description": "短测和七日同一性对照，定位首个云层调用。 论文参照 43 个输出文件只有 4 个一致。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-tiedtke-moist-input",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-tiedtke-moist-input",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · New Tiedtke 湿输入",
+    "description": "用湿输入触发干门槛未覆盖的对流分支。 论文参照 611 对 0 个对流柱。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-tiedtke-moist-input"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-tiedtke-moist-input"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-forced-replay",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-noahmp-forced-replay",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · Noah-MP 强制 host 回放",
+    "description": "强制 replay，加长 CONUS 6 km 积分。 论文参照 第 28.9 日触发 PRESENT 子句错误。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-forced-replay"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-noahmp-forced-replay"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "paper-decomposition-comparator",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "登记 Zhao 等 WRF-GPU 论文的 57 项实验配置与作者参照，并关联 EMH 的单 A100 em_les 短测。",
+    "title": "WRF-GPU · 跨 MPI 分块比较器审计",
+    "description": "独立审计不同分块的输出比较流程。 论文参照 比较器在全局属性处提前拒绝。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "缺陷定位对照",
+    "role": "reference",
+    "category": "models",
+    "period": {
+      "scope": "缺陷定位对照"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T06:43:07Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Zhao et al. 2026 · EGUsphere",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/"
+      },
+      {
+        "label": "论文补充材料",
+        "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf"
+      },
+      {
+        "label": "作者源码 · 冻结提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reproduction": true,
+    "reports": [
+      {
+        "label": "Zhao 等 2026 · WRF-GPU 论文实验与复现配置",
+        "path": "reports/library/zhao-2026-wrf-gpu-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/models/zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator"
       ]
     }
   },

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1958 年 JRA55-do v1.6.0 的 E3SM 与 CESM 强迫转换 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Forcing comparison</p><article><h1>1958 年 JRA55-do v1.6.0 的 E3SM 与 CESM 强迫转换</h1>
+<p>这套文件覆盖 1958 全年，可供 E3SM v3.0.2 与 CESM 2.1.5 的旧版 CIME DATM/DROF 数据流使用。产物含 9 个 NetCDF 文件，共 22.16 GB，另有 9 个 <code>user_*.streams.txt.*</code> 覆盖文件。大气在原生 TL319 高斯网格上保留了 2,920 个三小时记录。液态和固态径流保留在原生 0.25° 网格上，各有 365 个逐日记录。</p>
+<h2>版本与原生网格</h2>
+<p>新版输入来自 MRI 的 <code>MRI-JRA55-do-1-6-0</code>，input4MIPs 发布批次为 <code>v20240531</code>。旧版大气基线采用 E3SM 和 CESM 的 <code>JRA-1p4-2018</code> 数据流指定的 <code>JRA.v1.3.*.190528.nc</code>。MRI 手册 C.11.1 说明 v1.3 与 v1.4 的地表大气场相同。径流基线使用原网格的 <code>JRA.v1.4.runoff.1958.190214.nc</code>，包括液态和固态通量。 <a href="https://climate.mri-jma.go.jp/pub/ocean/JRA55-do/docs/v1_6-manual/User_manual_jra55_do_v1_6.pdf">MRI v1.6 手册</a> · <a href="https://climate.mri-jma.go.jp/pub/ocean/JRA55-do/index.html">JRA55-do 发布说明</a> · <a href="https://www.wdc-climate.de/ui/entry?acronym=I4M_5309619">v1.4 归档记录</a></p>
+<table>
+<thead>
+<tr>
+<th>数据流</th>
+<th>网格与记录</th>
+<th>变量映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DATM 瞬时场</td>
+<td>TL319，320 × 640，三小时整点</td>
+<td><code>tas → t_10</code>，<code>huss → q_10</code>，<code>psl → slp</code>，<code>uas → u_10</code>，<code>vas → v_10</code></td>
+</tr>
+<tr>
+<td>DATM 平均场</td>
+<td>TL319，320 × 640，三小时窗的中心</td>
+<td><code>prra + prsn → prec</code>，<code>rlds → lwdn</code>，<code>rsds → swdn</code></td>
+</tr>
+<tr>
+<td>DROF</td>
+<td>JRA025，720 × 1,440，逐日 12 UTC</td>
+<td><code>friver → rofl</code>，<code>licalvf → rofi</code></td>
+</tr>
+</tbody>
+</table>
+<p>输出沿用 CIME 的 <code>latitude</code>、<code>longitude</code> 和 <code>noleap</code> 时间坐标。1958 年的 UTC 有效时刻及平均场边界与原档案相同。DATM 文件使用 NetCDF3 Classic，DROF 文件使用 NetCDF3 64-bit Offset。原网格上的点值保持原精度，总降水按 float32 相加。短波流保留两套 CIME 都定义的 −5400 秒偏移。</p>
+<h2>年均空间对照</h2>
+<p><img src="figures/atmosphere-native-1958.png" alt="1958 年原生 TL319 上的气温、总降水和短波左右并排图" loading="lazy" /></p>
+<p>每行左侧为旧版，右侧为 v1.6.0，两栏共用色标。温度以 °C 显示，降水以 mm/day 显示，短波以 W/m² 显示。8 个大气变量在全年所有配对格点上逐值相等。</p>
+<p><img src="figures/runoff-native-1958.png" alt="1958 年原生 JRA025 上的径流年均图、日序列和版本差" loading="lazy" /></p>
+<p>径流图的左栏为 v1.4，右栏为 v1.6.0，共用对数色标，零通量格点留白。下方以官方 <code>areacello</code> 对每日液态、固态通量积分，按水的密度 1,000 kg/m³ 转为 Sv。最下方差值定义为 v1.6.0 减 v1.4，单位为 nSv。液态径流的全球年均差约为 −0.466 nSv，固态径流在全年的每个格点逐值相同。</p>
+<h2>数值核对</h2>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align:right">旧版年平均</th>
+<th style="text-align:right">v1.6.0 年平均</th>
+<th>年平均单位</th>
+<th style="text-align:right">配对格点 RMSE</th>
+<th style="text-align:right">最大格点绝对差</th>
+<th style="text-align:right">逐值相等比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 m 气温</td>
+<td style="text-align:right">287.797305</td>
+<td style="text-align:right">287.797305</td>
+<td>K</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>10 m 比湿</td>
+<td style="text-align:right">0.00978940176</td>
+<td style="text-align:right">0.00978940176</td>
+<td>1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>海平面气压</td>
+<td style="text-align:right">101162.103</td>
+<td style="text-align:right">101162.103</td>
+<td>Pa</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>10 m 纬向风</td>
+<td style="text-align:right">-0.411994762</td>
+<td style="text-align:right">-0.411994762</td>
+<td>m s-1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>10 m 经向风</td>
+<td style="text-align:right">0.225725774</td>
+<td style="text-align:right">0.225725774</td>
+<td>m s-1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>总降水</td>
+<td style="text-align:right">3.34150398e-05</td>
+<td style="text-align:right">3.34150398e-05</td>
+<td>kg m-2 s-1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>向下长波</td>
+<td style="text-align:right">338.988053</td>
+<td style="text-align:right">338.988053</td>
+<td>W m-2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>向下短波</td>
+<td style="text-align:right">182.54457</td>
+<td style="text-align:right">182.54457</td>
+<td>W m-2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>液态径流</td>
+<td style="text-align:right">1.35596194</td>
+<td style="text-align:right">1.35596194</td>
+<td>Sv</td>
+<td style="text-align:right">4.29323774e-13</td>
+<td style="text-align:right">1.86264515e-09</td>
+<td style="text-align:right">99.908289%</td>
+</tr>
+<tr>
+<td>固态径流</td>
+<td style="text-align:right">0.0538415267</td>
+<td style="text-align:right">0.0538415267</td>
+<td>Sv</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+</tr>
+</tbody>
+</table>
+<p>大气年平均按 <code>areacella</code> 加权。径流年平均为全球积分的日均值。RMSE 采用全文同一网格的面积权重，覆盖整年的每个有效格点。径流两列格点误差保持原始单位 kg m⁻² s⁻¹，年平均列用 Sv。</p>
+<p>转换对全年数据逐块检查了有限值、时间轴和写入精度。独立复读覆盖每个变量的七个完整网格，包括首尾和跨季节样本。两个 CIME 源码的流变量名、原生域文件和时间偏移也单独核对过。这里验收的是输入数据转换；两个模型的积分与响应需要另行验证。</p>
+<h2>接入模型</h2>
+<p>对使用 <code>CORE_IAF_JRA_1p4_2018</code> 和 <code>IAF_JRA_1p4_2018</code> 的案例，分别使用产物目录内的 DATM 和 DROF 流覆盖文件。保留 CIME 原有的 TL319 和 JRA025 域文件及模型耦合映射。流的模型对齐年按案例起年选择，数据时段需限制为 1958 年。现有强迫配置覆盖多年的案例需要同时检查实际生效的 <code>datm_in</code>、<code>drof_in</code> 年份设置。</p>
+<p><a href="tables/comparison.csv">全年配对指标 CSV</a> · <a href="tables/atmosphere-series.csv">三小时大气序列 CSV</a> · <a href="tables/runoff-series.csv">每日径流序列 CSV</a> · <a href="tables/verification.json">独立复读与流核对 JSON</a></p>
+</article></main></body></html>

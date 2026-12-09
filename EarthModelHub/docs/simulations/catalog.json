@@ -17534,6 +17534,12 @@
     },
     "run_notices": [
       {
+        "run_id": "legacy-01aadf7d2de59d3772c4ec9cf32bf9c7",
+        "status": "running",
+        "started_at": "2026-12-09T00:27:18Z",
+        "finished_at": ""
+      },
+      {
         "run_id": "0cf74b2d47ee44a1bc0a4a3dce6efba3",
         "status": "running",
         "started_at": "2026-12-09T00:17:23Z",
@@ -17588,6 +17594,30 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput26",
+          "cores": 4
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-e4d1d79c2b8ee81a88255499da87bc5b",
+        "status": "running",
+        "started_at": "2026-12-09T00:29:16Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "85b6265174094679b216e8908aa2a5ac",
+        "status": "running",
+        "started_at": "2026-12-09T00:29:06Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-09T00:15:51Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -17604,6 +17634,216 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne16_cn_crop_5d",
+    "task": "elm_crop_smoke",
+    "name": "elm_ne16_cn_crop_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · CN/CNP 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne16np4 · CN · 雨养作物 · 5 天",
+    "description": "1850 边界，1901 气象。用 scripts/e3sm/run_elm_crop_smoke.sh 分别执行 crujra25 和 crujra3q，两次均从冷启动积分。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne16_oQU240",
+    "group": "BGC-CN",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T00:30:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne16_cn_crop_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne16_cn_crop_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne16_cn_crop_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne30_cn_crop_5d",
+    "task": "elm_crop_smoke",
+    "name": "elm_ne30_cn_crop_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · CN/CNP 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne30pg2 · CN · 雨养作物 · 5 天",
+    "description": "1850 边界，1901 气象。用 scripts/e3sm/run_elm_crop_smoke.sh 分别执行 crujra25 和 crujra3q，两次均从冷启动积分。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne30pg2_ne30pg2",
+    "group": "BGC-CN",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T00:30:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne30_cn_crop_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne30_cn_crop_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne30_cn_crop_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne4_cnp_crop_5d",
+    "task": "elm_crop_smoke",
+    "name": "elm_ne4_cnp_crop_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · CN/CNP 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne4pg2 · CNP · 雨养作物 · 5 天",
+    "description": "1850 边界，1901 气象。用 scripts/e3sm/run_elm_crop_smoke.sh 分别执行 crujra25 和 crujra3q，两次均从冷启动积分。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne4pg2_ne4pg2",
+    "group": "BGC-CNP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T00:30:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne4_cnp_crop_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_cnp_crop_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_cnp_crop_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne16_cnp_crop_5d",
+    "task": "elm_crop_smoke",
+    "name": "elm_ne16_cnp_crop_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · CN/CNP 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne16np4 · CNP · 雨养作物 · 5 天",
+    "description": "1850 边界，1901 气象。用 scripts/e3sm/run_elm_crop_smoke.sh 分别执行 crujra25 和 crujra3q，两次均从冷启动积分。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne16_oQU240",
+    "group": "BGC-CNP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T00:30:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne16_cnp_crop_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne16_cnp_crop_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne16_cnp_crop_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne30_cnp_crop_5d",
+    "task": "elm_crop_smoke",
+    "name": "elm_ne30_cnp_crop_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · CN/CNP 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne30pg2 · CNP · 雨养作物 · 5 天",
+    "description": "1850 边界，1901 气象。用 scripts/e3sm/run_elm_crop_smoke.sh 分别执行 crujra25 和 crujra3q，两次均从冷启动积分。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne30pg2_ne30pg2",
+    "group": "BGC-CNP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T00:30:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_smoke/e3sm/E3SM_v3_0_2/elm_ne30_cnp_crop_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne30_cnp_crop_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne30_cnp_crop_5d"
       ]
     }
   },
@@ -38267,10 +38507,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.91376349830198,
-    "estimated_finish_at": "2026-12-09T11:34:49Z",
-    "model_date": "0340-06-16",
-    "model_date_observed_at": "2026-12-09T00:21:07Z",
+    "live_speed_sypd": 43.66027397260274,
+    "estimated_finish_at": "2026-12-09T11:38:59Z",
+    "model_date": "0340-10-06",
+    "model_date_observed_at": "2026-12-09T00:31:29Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38652,10 +38892,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 15.947768252128016,
-    "estimated_finish_at": "2026-12-18T15:22:35Z",
-    "model_date": "0207-06-27",
-    "model_date_observed_at": "2026-12-09T00:20:59Z",
+    "live_speed_sypd": 15.83360058642965,
+    "estimated_finish_at": "2026-12-18T17:02:19Z",
+    "model_date": "0207-08-09",
+    "model_date_observed_at": "2026-12-09T00:31:29Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38946,9 +39186,9 @@
     },
     "running": true,
     "live_speed_sypd": 43.0027397260274,
-    "estimated_finish_at": "2026-12-13T14:55:03Z",
-    "model_date": "0162-11-22",
-    "model_date_observed_at": "2026-12-09T00:21:07Z",
+    "estimated_finish_at": "2026-12-13T14:55:01Z",
+    "model_date": "0163-03-16",
+    "model_date_observed_at": "2026-12-09T00:31:32Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

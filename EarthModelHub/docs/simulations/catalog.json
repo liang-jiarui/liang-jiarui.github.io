@@ -3415,6 +3415,256 @@
     }
   },
   {
+    "id": "@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_125km_cpu",
+    "task": "camx_wrf_speed",
+    "name": "c02_2014_125km_cpu",
+    "model": "wrf",
+    "version": "WRF_v3.9.1",
+    "task_title": "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+    "task_about": "WRF 气象阶段计时。包含原 CAMx C02 的 CPU 归档与同输入的 WRF 4.8.0 一周对照。",
+    "title": "WRF 3.9.1 CPU · 125 km · 63×47 · 历史计时",
+    "description": "原 CAMx C02，WRF 3.9.1、16 MPI ranks。3 个成功日段的主积分耗时中位数 12.4 秒/模拟日，19.07 SYPD。",
+    "compset": "em_real",
+    "meteorology": "",
+    "res": "125 km · 63×47",
+    "group": "历史 CPU 计时",
+    "role": "reference",
+    "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "2014-04-29T00:00:00",
+      "end": "2014-05-02T00:00:00"
+    },
+    "source_actual_period": {
+      "start": "2014-04-29T00:00:00",
+      "end": "2014-05-02T00:00:00"
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 19.069542505232235,
+      "source": "model_timing"
+    },
+    "run_notices": [
+      {
+        "run_id": "recorded-result",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "",
+        "scope": "integration"
+      }
+    ],
+    "created_at": "2026-12-09T07:34:37Z",
+    "created_at_kind": "configuration",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "京津冀 WRF–CAMx 气象阶段速度对照",
+        "path": "reports/library/task-camx-wrf-speed-abd718b7aac6/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_125km_cpu"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/work/camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_125km_cpu"
+      ]
+    }
+  },
+  {
+    "id": "@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_25to5km_cpu",
+    "task": "camx_wrf_speed",
+    "name": "c02_2014_25to5km_cpu",
+    "model": "wrf",
+    "version": "WRF_v3.9.1",
+    "task_title": "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+    "task_about": "WRF 气象阶段计时。包含原 CAMx C02 的 CPU 归档与同输入的 WRF 4.8.0 一周对照。",
+    "title": "WRF 3.9.1 CPU · 25→5 km · 76×71 → 51×51 · 历史计时",
+    "description": "原 CAMx C02，WRF 3.9.1、16 MPI ranks。126 个成功日段的主积分耗时中位数 82.5 秒/模拟日，2.87 SYPD。父域计时含子域积分。",
+    "compset": "em_real",
+    "meteorology": "",
+    "res": "25→5 km · 76×71 → 51×51",
+    "group": "历史 CPU 计时",
+    "role": "reference",
+    "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "2014-04-29T00:00:00",
+      "end": "2014-09-02T00:00:00"
+    },
+    "source_actual_period": {
+      "start": "2014-04-29T00:00:00",
+      "end": "2014-09-02T00:00:00"
+    },
+    "source_success": true,
+    "simulation_speed": {
+      "sypd": 2.868631851027034,
+      "source": "model_timing"
+    },
+    "run_notices": [
+      {
+        "run_id": "recorded-result",
+        "status": "completed",
+        "started_at": "",
+        "finished_at": "",
+        "scope": "integration"
+      }
+    ],
+    "created_at": "2026-12-09T07:34:37Z",
+    "created_at_kind": "configuration",
+    "source_run_status": "completed",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "京津冀 WRF–CAMx 气象阶段速度对照",
+        "path": "reports/library/task-camx-wrf-speed-abd718b7aac6/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_25to5km_cpu"
+    },
+    "result_paths": {
+      "case_configs": [
+        "EarthModelHub/config/tasks/work/camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_25to5km_cpu"
+      ]
+    }
+  },
+  {
+    "id": "@camx_wrf_speed/wrf/WRF_v4.8.0/bth_2014_jul_week",
+    "task": "camx_wrf_speed",
+    "name": "bth_2014_jul_week",
+    "model": "wrf",
+    "version": "WRF_v4.8.0",
+    "task_title": "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+    "task_about": "WRF 气象阶段计时。包含原 CAMx C02 的 CPU 归档与同输入的 WRF 4.8.0 一周对照。",
+    "title": "WRF 4.8.0 · 25→5 km · 16 CPU ranks · 7 天",
+    "description": "复用 C02 的 WPS 归档，生成 CPU 和 GPU 共用的起始场和边界场。保持单向在线嵌套和逐小时输出。",
+    "compset": "em_real",
+    "meteorology": "",
+    "res": "25→5 km · 76×71 → 51×51",
+    "group": "一周速度对照",
+    "role": "run",
+    "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "2014-07-01T00:00:00",
+      "end": "2014-07-08T00:00:00"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "live_speed_sypd": 2.007744695953387,
+    "model_date": "2014-07-02T23:30:00",
+    "model_date_observed_at": "2026-12-09T07:42:48Z",
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "gpu01",
+          "cores": 16
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "77b74837f38645ddaa5b2e544b785c1c",
+        "status": "running",
+        "started_at": "2026-12-09T07:38:10Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T07:38:10Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "京津冀 WRF–CAMx 气象阶段速度对照",
+        "path": "reports/library/task-camx-wrf-speed-abd718b7aac6/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @camx_wrf_speed/wrf/WRF_v4.8.0/bth_2014_jul_week",
+      "preview": "python -m src.simulations reproduce @camx_wrf_speed/wrf/WRF_v4.8.0/bth_2014_jul_week --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrf/WRF_v4.8.0/bth_2014_jul_week"
+      ]
+    }
+  },
+  {
+    "id": "@camx_wrf_speed/wrfgpu/v4.8.0.1/bth_2014_jul_week",
+    "task": "camx_wrf_speed",
+    "name": "bth_2014_jul_week",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+    "task_about": "WRF 气象阶段计时。包含原 CAMx C02 的 CPU 归档与同输入的 WRF 4.8.0 一周对照。",
+    "title": "WRF-GPU v4.8.0.1 · 25→5 km · 1 A100 · 7 天",
+    "description": "与 CPU 对照共用 WRF 4.8.0 起始场、边界场、物理和逐小时输出。验证原 CAMx 的在线嵌套。",
+    "compset": "em_real",
+    "meteorology": "",
+    "res": "25→5 km · 76×71 → 51×51",
+    "group": "一周速度对照",
+    "role": "run",
+    "category": "work",
+    "benchmark_review": {
+      "status": "pending",
+      "reason": "待核查官方或论文参照、左右对照图和数值验收"
+    },
+    "period": {
+      "start": "2014-07-01T00:00:00",
+      "end": "2014-07-08T00:00:00"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "run_notices": [
+      {
+        "run_id": "bf9d75c97c2e46faba3fa708d73df338",
+        "status": "failed",
+        "started_at": "2026-12-09T07:38:35Z",
+        "finished_at": "2026-12-09T07:40:10Z"
+      }
+    ],
+    "created_at": "2026-12-09T07:38:35Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "WRF-GPU 上游提交",
+        "url": "https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6"
+      }
+    ],
+    "reports": [
+      {
+        "label": "京津冀 WRF–CAMx 气象阶段速度对照",
+        "path": "reports/library/task-camx-wrf-speed-abd718b7aac6/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @camx_wrf_speed/wrfgpu/v4.8.0.1/bth_2014_jul_week",
+      "preview": "python -m src.simulations reproduce @camx_wrf_speed/wrfgpu/v4.8.0.1/bth_2014_jul_week --dry-run"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrfgpu/v4.8.0.1/bth_2014_jul_week"
+      ]
+    }
+  },
+  {
     "id": "@cesm213_install/cesm/cesm2_1_3/f2000climo_one_day",
     "task": "cesm213_install",
     "name": "cesm213_F2000climo_f19_1d",
@@ -17812,6 +18062,118 @@
     }
   },
   {
+    "id": "@e3sm_omip/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979",
+    "task": "e3sm_omip",
+    "name": "omip1_core2_oqu480_1958_1979",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · oQU480 MARBL · OMIP 共同期",
+    "task_about": "",
+    "title": "E3SM · OMIP-1 · CORE-II · oQU480 MARBL · 1958–1979",
+    "description": "用 CORE-II 逐年气象和径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。以同一 oQU480 MARBL 初值冷启动，固定 315 ppm CO₂，积分共同期 22 年，每年写重启。",
+    "compset": "2000_DATM%IAF_SLND_MPASSI_MPASO%OECODATMFORCED_DROF%IAF_SGLC_SWAV",
+    "meteorology": "",
+    "res": "T62_oQU480",
+    "group": "OMIP-1 · CORE-II",
+    "role": "experiment",
+    "category": "work",
+    "period": {
+      "start": "1958-01-01",
+      "end": "1980-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "live_speed_sypd": 92.1258793039615,
+    "estimated_finish_at": "2026-12-09T13:23:39Z",
+    "model_date": "1958-03-15",
+    "model_date_observed_at": "2026-12-09T07:42:54Z",
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput11",
+          "cores": 32
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-de2b92bce048b8f7c789f3ec22d1235b",
+        "status": "running",
+        "started_at": "2026-12-09T07:38:46Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "4f32f8d275cb471ca5e9bb766d2bd536",
+        "status": "running",
+        "started_at": "2026-12-09T07:33:28Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T07:31:57Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_omip/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979",
+      "preview": "python -m src.simulations reproduce @e3sm_omip/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/omip1_core2_oqu480_1958_1979/ssh-runs/4f32f8d275cb471ca5e9bb766d2bd536",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/d1112d7228e54aa9833cfb43a0ed72cd75833ccb5dfc7ff404bdde6c98dfcf48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979",
+    "task": "e3sm_omip",
+    "name": "omip2_jra55do_oqu480_1958_1979",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · oQU480 MARBL · OMIP 共同期",
+    "task_about": "",
+    "title": "E3SM · OMIP-2 · JRA55-do v1.4 · oQU480 MARBL · 1958–1979",
+    "description": "用 JRA55-do v1.4 逐年气象与 rx1 液态和固态径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。采用共同期 CORE-II 案例的 MARBL 初值和 315 ppm CO₂，积分 22 年，每年写重启。",
+    "compset": "GMPAS-OECO-JRA1p4",
+    "meteorology": "JRA55-do",
+    "res": "T62_oQU480",
+    "group": "OMIP-2 · JRA55-do v1.4",
+    "role": "experiment",
+    "category": "work",
+    "period": {
+      "start": "1958-01-01",
+      "end": "1980-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T07:32:21Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979",
+      "preview": "python -m src.simulations reproduce @e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/omip2_jra55do_oqu480_1958_1979/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/d1112d7228e54aa9833cfb43a0ed72cd75833ccb5dfc7ff404bdde6c98dfcf48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979"
+      ]
+    }
+  },
+  {
     "id": "@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
     "task": "eamxx_smoke",
     "name": "eamxx_f2010_ne4_1d",
@@ -18992,10 +19354,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 37.805474878221695,
-    "estimated_finish_at": "2026-12-18T07:34:27Z",
-    "model_date": "0020-08-29",
-    "model_date_observed_at": "2026-12-09T07:30:55Z",
+    "live_speed_sypd": 36.33626403766742,
+    "estimated_finish_at": "2026-12-18T16:19:21Z",
+    "model_date": "0020-11-27",
+    "model_date_observed_at": "2026-12-09T07:41:25Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40570,10 +40932,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.33798339698584,
-    "estimated_finish_at": "2026-12-09T12:25:06Z",
-    "model_date": "0352-02-25",
-    "model_date_observed_at": "2026-12-09T07:31:04Z",
+    "live_speed_sypd": 43.4213832646752,
+    "estimated_finish_at": "2026-12-09T12:24:38Z",
+    "model_date": "0352-06-20",
+    "model_date_observed_at": "2026-12-09T07:41:37Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40962,10 +41324,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 24.742987970627198,
-    "estimated_finish_at": "2026-12-15T03:13:50Z",
-    "model_date": "0216-12-18",
-    "model_date_observed_at": "2026-12-09T07:31:03Z",
+    "live_speed_sypd": 26.917120996930407,
+    "estimated_finish_at": "2026-12-14T15:56:47Z",
+    "model_date": "0217-02-27",
+    "model_date_observed_at": "2026-12-09T07:41:30Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41259,10 +41621,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.18222682737288,
-    "estimated_finish_at": "2026-12-13T14:28:40Z",
-    "model_date": "0175-10-01",
-    "model_date_observed_at": "2026-12-09T07:31:04Z",
+    "live_speed_sypd": 43.15822336610141,
+    "estimated_finish_at": "2026-12-13T14:32:03Z",
+    "model_date": "0176-01-25",
+    "model_date_observed_at": "2026-12-09T07:41:37Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -50293,9 +50655,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.08247211366492278,
-    "model_date": "2023-07-25T16:00:00",
-    "model_date_observed_at": "2026-12-09T07:31:58Z",
+    "live_speed_sypd": 0.08273720417747372,
+    "model_date": "2023-07-25T11:15:00",
+    "model_date_observed_at": "2026-12-09T07:40:26Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T06:53:46Z",
+  "updated_at": "2026-12-09T07:45:20Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -1996,6 +1996,96 @@
         "validation"
       ],
       "description": "Integrate the 12 published posterior CO and CO2 fields and their three Monte Carlo ensembles using the original Canadian forest mask."
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_125km_cpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF 3.9.1 CPU · 125 km · 63×47 · 历史计时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrf%2FWRF_v3.9.1%2Fc02_2014_125km_cpu",
+      "keywords": [
+        "125 km · 63×47",
+        "2014-04-29T00:00:00",
+        "2014-05-02T00:00:00",
+        "@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_125km_cpu",
+        "WRF_v3.9.1",
+        "c02_2014_125km_cpu",
+        "camx_wrf_speed",
+        "completed",
+        "em_real",
+        "reference",
+        "wrf",
+        "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+        "历史 CPU 计时"
+      ],
+      "description": "原 CAMx C02，WRF 3.9.1、16 MPI ranks。3 个成功日段的主积分耗时中位数 12.4 秒/模拟日，19.07 SYPD。"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_25to5km_cpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF 3.9.1 CPU · 25→5 km · 76×71 → 51×51 · 历史计时",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrf%2FWRF_v3.9.1%2Fc02_2014_25to5km_cpu",
+      "keywords": [
+        "2014-04-29T00:00:00",
+        "2014-09-02T00:00:00",
+        "25→5 km · 76×71 → 51×51",
+        "@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_25to5km_cpu",
+        "WRF_v3.9.1",
+        "c02_2014_25to5km_cpu",
+        "camx_wrf_speed",
+        "completed",
+        "em_real",
+        "reference",
+        "wrf",
+        "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+        "历史 CPU 计时"
+      ],
+      "description": "原 CAMx C02，WRF 3.9.1、16 MPI ranks。126 个成功日段的主积分耗时中位数 82.5 秒/模拟日，2.87 SYPD。父域计时含子域积分。"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrf/WRF_v4.8.0/bth_2014_jul_week",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF 4.8.0 · 25→5 km · 16 CPU ranks · 7 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrf%2FWRF_v4.8.0%2Fbth_2014_jul_week",
+      "keywords": [
+        "2014-07-01T00:00:00",
+        "2014-07-08T00:00:00",
+        "25→5 km · 76×71 → 51×51",
+        "@camx_wrf_speed/wrf/WRF_v4.8.0/bth_2014_jul_week",
+        "WRF_v4.8.0",
+        "bth_2014_jul_week",
+        "camx_wrf_speed",
+        "em_real",
+        "run",
+        "wrf",
+        "一周速度对照",
+        "京津冀 WRF–CAMx · CPU/GPU 速度对照"
+      ],
+      "description": "复用 C02 的 WPS 归档，生成 CPU 和 GPU 共用的起始场和边界场。保持单向在线嵌套和逐小时输出。"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrfgpu/v4.8.0.1/bth_2014_jul_week",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU v4.8.0.1 · 25→5 km · 1 A100 · 7 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrfgpu%2Fv4.8.0.1%2Fbth_2014_jul_week",
+      "keywords": [
+        "2014-07-01T00:00:00",
+        "2014-07-08T00:00:00",
+        "25→5 km · 76×71 → 51×51",
+        "@camx_wrf_speed/wrfgpu/v4.8.0.1/bth_2014_jul_week",
+        "bth_2014_jul_week",
+        "camx_wrf_speed",
+        "em_real",
+        "run",
+        "v4.8.0.1",
+        "wrfgpu",
+        "一周速度对照",
+        "京津冀 WRF–CAMx · CPU/GPU 速度对照"
+      ],
+      "description": "与 CPU 对照共用 WRF 4.8.0 起始场、边界场、物理和逐小时输出。验证原 CAMx 的在线嵌套。"
     },
     {
       "id": "emh:simulation:@cesm213_install/cesm/cesm2_1_3/f2000climo_one_day",
@@ -7627,6 +7717,50 @@
         "smoke"
       ],
       "description": "oQU480 原有 1791 单元、60 层网格。读取 JRA55-do 1958 年气象和 v1.4 径流，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · OMIP-1 · CORE-II · oQU480 MARBL · 1958–1979",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip1_core2_oqu480_1958_1979",
+      "keywords": [
+        "1958-01-01",
+        "1980-01-01",
+        "2000_DATM%IAF_SLND_MPASSI_MPASO%OECODATMFORCED_DROF%IAF_SGLC_SWAV",
+        "@e3sm_omip/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979",
+        "E3SM · oQU480 MARBL · OMIP 共同期",
+        "E3SM_v3_0_2",
+        "OMIP-1 · CORE-II",
+        "T62_oQU480",
+        "e3sm",
+        "e3sm_omip",
+        "experiment",
+        "omip1_core2_oqu480_1958_1979"
+      ],
+      "description": "用 CORE-II 逐年气象和径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。以同一 oQU480 MARBL 初值冷启动，固定 315 ppm CO₂，积分共同期 22 年，每年写重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · OMIP-2 · JRA55-do v1.4 · oQU480 MARBL · 1958–1979",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip2_jra55do_oqu480_1958_1979",
+      "keywords": [
+        "1958-01-01",
+        "1980-01-01",
+        "@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979",
+        "E3SM · oQU480 MARBL · OMIP 共同期",
+        "E3SM_v3_0_2",
+        "GMPAS-OECO-JRA1p4",
+        "OMIP-2 · JRA55-do v1.4",
+        "T62_oQU480",
+        "e3sm",
+        "e3sm_omip",
+        "experiment",
+        "omip2_jra55do_oqu480_1958_1979"
+      ],
+      "description": "用 JRA55-do v1.4 逐年气象与 rx1 液态和固态径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。采用共同期 CORE-II 案例的 MARBL 初值和 315 ppm CO₂，积分 22 年，每年写重启。"
     },
     {
       "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
@@ -36040,6 +36174,17 @@
       ]
     },
     {
+      "id": "emh:task:camx_wrf_speed",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+      "url": "../EarthModelHub/docs/simulations/?task=camx_wrf_speed",
+      "keywords": [
+        "camx_wrf_speed"
+      ],
+      "description": "WRF 气象阶段计时。包含原 CAMx C02 的 CPU 归档与同输入的 WRF 4.8.0 一周对照。"
+    },
+    {
       "id": "emh:task:cesm213_install",
       "hub": "EMH",
       "type": "Task",
@@ -36395,6 +36540,16 @@
       "url": "../EarthModelHub/docs/simulations/?task=e3sm_ocean_smoke",
       "keywords": [
         "e3sm_ocean_smoke"
+      ]
+    },
+    {
+      "id": "emh:task:e3sm_omip",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM · oQU480 MARBL · OMIP 共同期",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_omip",
+      "keywords": [
+        "e3sm_omip"
       ]
     },
     {
@@ -44023,6 +44178,85 @@
   ],
   "recent": [
     {
+      "id": "emh:task:camx_wrf_speed",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "京津冀 WRF–CAMx · CPU/GPU 速度对照",
+      "description": "WRF 气象阶段计时。包含原 CAMx C02 的 CPU 归档与同输入的 WRF 4.8.0 一周对照。",
+      "url": "../EarthModelHub/docs/simulations/?task=camx_wrf_speed",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:task:e3sm_omip",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "E3SM · oQU480 MARBL · OMIP 共同期",
+      "url": "../EarthModelHub/docs/simulations/?task=e3sm_omip",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_125km_cpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF 3.9.1 CPU · 125 km · 63×47 · 历史计时",
+      "description": "原 CAMx C02，WRF 3.9.1、16 MPI ranks。3 个成功日段的主积分耗时中位数 12.4 秒/模拟日，19.07 SYPD。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrf%2FWRF_v3.9.1%2Fc02_2014_125km_cpu",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrf/WRF_v3.9.1/c02_2014_25to5km_cpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF 3.9.1 CPU · 25→5 km · 76×71 → 51×51 · 历史计时",
+      "description": "原 CAMx C02，WRF 3.9.1、16 MPI ranks。126 个成功日段的主积分耗时中位数 82.5 秒/模拟日，2.87 SYPD。父域计时含子域积分。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrf%2FWRF_v3.9.1%2Fc02_2014_25to5km_cpu",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrf/WRF_v4.8.0/bth_2014_jul_week",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF 4.8.0 · 25→5 km · 16 CPU ranks · 7 天",
+      "description": "复用 C02 的 WPS 归档，生成 CPU 和 GPU 共用的起始场和边界场。保持单向在线嵌套和逐小时输出。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrf%2FWRF_v4.8.0%2Fbth_2014_jul_week",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@camx_wrf_speed/wrfgpu/v4.8.0.1/bth_2014_jul_week",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU v4.8.0.1 · 25→5 km · 1 A100 · 7 天",
+      "description": "与 CPU 对照共用 WRF 4.8.0 起始场、边界场、物理和逐小时输出。验证原 CAMx 的在线嵌套。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40camx_wrf_speed%2Fwrfgpu%2Fv4.8.0.1%2Fbth_2014_jul_week",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip1_core2_oqu480_1958_1979",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · OMIP-1 · CORE-II · oQU480 MARBL · 1958–1979",
+      "description": "用 CORE-II 逐年气象和径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。以同一 oQU480 MARBL 初值冷启动，固定 315 ppm CO₂，积分共同期 22 年，每年写重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip1_core2_oqu480_1958_1979",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · OMIP-2 · JRA55-do v1.4 · oQU480 MARBL · 1958–1979",
+      "description": "用 JRA55-do v1.4 逐年气象与 rx1 液态和固态径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。采用共同期 CORE-II 案例的 MARBL 初值和 315 ppm CO₂，积分 22 年，每年写重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip2_jra55do_oqu480_1958_1979",
+      "date": "2026-12-09T07:45:20Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_iaf_oqu480_1y",
       "hub": "EMH",
       "type": "Simulation",
@@ -44189,86 +44423,6 @@
       "title": "WRF-GPU · CUDA context 与 MPI 初始化顺序",
       "description": "5 / 2.5 / 1 km，对比 MPI_Init 前建立 CUDA context 和原初始化顺序。 论文参照 第 3.1 节。步耗时下降 21.1% / 20.1% / 11.8%。",
       "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-context",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-graphs",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · CUDA graphs",
-      "description": "advance_w 启用 CUDA graphs。 论文参照 −0.13%，小于重复波动。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-graphs",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-decomposition-comparator",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · 跨 MPI 分块比较器审计",
-      "description": "独立审计不同分块的输出比较流程。 论文参照 比较器在全局属性处提前拒绝。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-decomposition-comparator",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-prefetch",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · 显式 prefetch",
-      "description": "11 次 cudaMemPrefetchAsync。 论文参照 耗时 +0.3%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-explicit-prefetch",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-explicit-residency",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · 显式设备驻留",
-      "description": "以托管内存为参照，另评估缩小同步范围。 论文参照 16.9 / 1.566 s/步，缩小同步范围的一组崩溃。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-explicit-residency",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-four-gpu-layout",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · 四卡 MPI 分块",
-      "description": "比较 1×4、4×1 和默认 2×2。 论文参照 相对 2×2 分别 +6.8% 和 +3.4%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-four-gpu-layout",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-fused-shortwave-oracle",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · 融合总天空短波求解器",
-      "description": "对照逐调用长短门槛，检查 RTHRATENSW。 论文参照 逐调用发现最大 4,068 ULP。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-fused-shortwave-oracle",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-per-call",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · Gate 1 · 逐调用核对",
-      "description": "同次运行对旧版和新版调用传入相同输入，逐输出比较 1 ULP；舍入敏感方案走 GPU 版本间比较。 论文参照 第 4 节，图 S6。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-per-call",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-gate-repeat",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · Gate 2 · 重复一致性",
-      "description": "同一二进制重复运行输出须逐字节一致；保留原算术的改动还比较已接受版本。 论文参照 第 4 节，表 2，图 S6。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-gate-repeat",
       "date": "2026-12-09T06:53:46Z",
       "change": "added"
     },

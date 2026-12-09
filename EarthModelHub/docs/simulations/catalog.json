@@ -17934,13 +17934,12 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
-    "live_speed_sypd": 32.854721216841526,
-    "estimated_finish_at": "2026-12-09T03:45:25Z",
-    "model_date": "0001-11-27",
-    "model_date_observed_at": "2026-12-09T03:41:13Z",
+    "simulation_speed": {
+      "sypd": 32.82,
+      "source": "model_timing"
+    },
     "pe_layout": {
-      "status": "running",
+      "status": "completed",
       "allocations": [
         {
           "nodes": "comput25",
@@ -17948,15 +17947,20 @@
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-09T03:45:33Z"
+    },
     "run_notices": [
       {
         "run_id": "71c156d0e72441d5835c7b5abe33f18c",
-        "status": "running",
+        "status": "completed",
         "started_at": "2026-12-09T02:09:38Z",
-        "finished_at": ""
+        "finished_at": "2026-12-09T03:45:33Z"
       }
     ],
     "created_at": "2026-12-09T02:01:07Z",
+    "result_time": "2026-12-09T03:45:33Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -18820,10 +18824,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 38.09012417243799,
-    "estimated_finish_at": "2026-12-18T10:47:05Z",
-    "model_date": "0006-12-04",
-    "model_date_observed_at": "2026-12-09T03:41:12Z",
+    "live_speed_sypd": 36.2958904109589,
+    "estimated_finish_at": "2026-12-18T21:49:02Z",
+    "model_date": "0007-03-01",
+    "model_date_observed_at": "2026-12-09T03:50:53Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40403,10 +40407,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 44.34244290968346,
-    "estimated_finish_at": "2026-12-09T12:12:45Z",
-    "model_date": "0345-04-03",
-    "model_date_observed_at": "2026-12-09T03:41:21Z",
+    "live_speed_sypd": 44.36710500251421,
+    "estimated_finish_at": "2026-12-09T12:12:30Z",
+    "model_date": "0345-07-20",
+    "model_date_observed_at": "2026-12-09T03:50:59Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40795,10 +40799,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 26.695311085631527,
-    "estimated_finish_at": "2026-12-14T18:13:31Z",
-    "model_date": "0211-05-10",
-    "model_date_observed_at": "2026-12-09T03:41:17Z",
+    "live_speed_sypd": 27.06862102587874,
+    "estimated_finish_at": "2026-12-14T16:21:56Z",
+    "model_date": "0211-07-17",
+    "model_date_observed_at": "2026-12-09T03:50:56Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41092,10 +41096,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.134246575342466,
-    "estimated_finish_at": "2026-12-13T14:35:03Z",
-    "model_date": "0168-11-19",
-    "model_date_observed_at": "2026-12-09T03:41:22Z",
+    "live_speed_sypd": 43.026643416814515,
+    "estimated_finish_at": "2026-12-13T14:51:06Z",
+    "model_date": "0169-03-03",
+    "model_date_observed_at": "2026-12-09T03:50:55Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -84423,12 +84427,37 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "failed": true,
+    "model_end": "0001-01-01T00:10:00",
+    "simulation_speed": {
+      "sypd": 0.11646968165584559,
+      "source": "model_timing"
+    },
+    "pe_layout": {
+      "status": "completed",
+      "allocations": [
+        {
+          "nodes": "gpu01",
+          "cores": 2
+        }
+      ]
+    },
     "run_notice": {
-      "status": "failed",
-      "finished_at": "2026-12-09T03:41:30Z"
+      "status": "completed",
+      "finished_at": "2026-12-09T03:43:58Z"
     },
     "run_notices": [
+      {
+        "run_id": "7c2e9fecba1e4c7baedcdbdb2489ab48",
+        "status": "completed",
+        "started_at": "2026-12-09T03:43:30Z",
+        "finished_at": "2026-12-09T03:43:58Z"
+      },
+      {
+        "run_id": "938a0b6b6dc84200978b53e5fd70c288",
+        "status": "failed",
+        "started_at": "2026-12-09T03:42:34Z",
+        "finished_at": "2026-12-09T03:42:38Z"
+      },
       {
         "run_id": "2e7dded1608b457ea99ca13241fb8ad6",
         "status": "failed",
@@ -84461,6 +84490,7 @@
       }
     ],
     "created_at": "2026-12-09T00:46:24Z",
+    "result_time": "2026-12-09T03:43:58Z",
     "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [

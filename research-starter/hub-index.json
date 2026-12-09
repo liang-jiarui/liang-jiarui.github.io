@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T07:45:20Z",
+  "updated_at": "2026-12-09T08:22:47Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -33008,6 +33008,50 @@
       "description": "同时施加南部非洲近地面加热和热带南部非洲 600 hPa 加热，诊断低层风及西阿拉伯海 Ekman 抽吸。"
     },
     {
+      "id": "emh:simulation:@wrf_60k_speed/wrf/WRF_v4.8.0/les_60k_2min_cpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF em_les · 60,000 列 · 16 CPU ranks",
+      "url": "../EarthModelHub/docs/simulations/?q=%40wrf_60k_speed%2Fwrf%2FWRF_v4.8.0%2Fles_60k_2min_cpu",
+      "keywords": [
+        "0001-01-01T00:00:00",
+        "0001-01-01T00:02:00",
+        "250×240×60 · 100 m",
+        "60,000 列速度短测",
+        "@wrf_60k_speed/wrf/WRF_v4.8.0/les_60k_2min_cpu",
+        "WRF · 60,000 列 CPU/GPU 速度短测",
+        "WRF_v4.8.0",
+        "em_les",
+        "les_60k_2min_cpu",
+        "smoke",
+        "wrf",
+        "wrf_60k_speed"
+      ],
+      "description": "单域快速计时。CPU 与 GPU 共用探空初场、60 个垂直质量层、1 秒步长和 120 个积分步。"
+    },
+    {
+      "id": "emh:simulation:@wrf_60k_speed/wrfgpu/v4.8.0.1/les_60k_2min_gpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF em_les · 60,000 列 · 1 A100",
+      "url": "../EarthModelHub/docs/simulations/?q=%40wrf_60k_speed%2Fwrfgpu%2Fv4.8.0.1%2Fles_60k_2min_gpu",
+      "keywords": [
+        "0001-01-01T00:00:00",
+        "0001-01-01T00:02:00",
+        "250×240×60 · 100 m",
+        "60,000 列速度短测",
+        "@wrf_60k_speed/wrfgpu/v4.8.0.1/les_60k_2min_gpu",
+        "WRF · 60,000 列 CPU/GPU 速度短测",
+        "em_les",
+        "les_60k_2min_gpu",
+        "smoke",
+        "v4.8.0.1",
+        "wrf_60k_speed",
+        "wrfgpu"
+      ],
+      "description": "单域快速计时。CPU 与 GPU 共用探空初场、60 个垂直质量层、1 秒步长和 120 个积分步。"
+    },
+    {
       "id": "emh:simulation:@wrfcamx_gfs/wrfcamx/CAMx_v6.20/chemistry_20230601",
       "hub": "EMH",
       "type": "Simulation",
@@ -37201,6 +37245,17 @@
         "wen_2026_south_asian_monsoon"
       ],
       "description": "PNAS 正文及补充图 S9、S12、S13、S18 的 14 条登记，包括五组 iCESM 瞬变、两组 CAM4、三组 LBM 加热、两组 CESM1.2 岁差对照和两条 CMIP6 数据参考。"
+    },
+    {
+      "id": "emh:task:wrf_60k_speed",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "WRF · 60,000 列 CPU/GPU 速度短测",
+      "url": "../EarthModelHub/docs/simulations/?task=wrf_60k_speed",
+      "keywords": [
+        "wrf_60k_speed"
+      ],
+      "description": "同一理想化单域，两分钟积分，比较 CPU 与 A100 同输入运行速度。"
     },
     {
       "id": "emh:task:wrfcamx_gfs",
@@ -44178,6 +44233,36 @@
   ],
   "recent": [
     {
+      "id": "emh:task:wrf_60k_speed",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "WRF · 60,000 列 CPU/GPU 速度短测",
+      "description": "同一理想化单域，两分钟积分，比较 CPU 与 A100 同输入运行速度。",
+      "url": "../EarthModelHub/docs/simulations/?task=wrf_60k_speed",
+      "date": "2026-12-09T08:22:47Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@wrf_60k_speed/wrf/WRF_v4.8.0/les_60k_2min_cpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF em_les · 60,000 列 · 16 CPU ranks",
+      "description": "单域快速计时。CPU 与 GPU 共用探空初场、60 个垂直质量层、1 秒步长和 120 个积分步。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40wrf_60k_speed%2Fwrf%2FWRF_v4.8.0%2Fles_60k_2min_cpu",
+      "date": "2026-12-09T08:22:47Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@wrf_60k_speed/wrfgpu/v4.8.0.1/les_60k_2min_gpu",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF em_les · 60,000 列 · 1 A100",
+      "description": "单域快速计时。CPU 与 GPU 共用探空初场、60 个垂直质量层、1 秒步长和 120 个积分步。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40wrf_60k_speed%2Fwrfgpu%2Fv4.8.0.1%2Fles_60k_2min_gpu",
+      "date": "2026-12-09T08:22:47Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:camx_wrf_speed",
       "hub": "EMH",
       "type": "Task",
@@ -44393,36 +44478,6 @@
       "title": "WRF-GPU · CONUS 6 km · 完整辐射周期",
       "description": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。 论文参照 图 14b。216 ms/步，动力 45.4%，辐射 10.2%。",
       "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-cycle-profile",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-nudging-memory",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · CONUS 6 km · nudging 显存",
-      "description": "8 A100，谱 nudging 开/关，用 nvidia-smi 取峰值。 论文参照 图 13。每卡 30.8 / 29.8 GiB。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-nudging-memory",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-conus-spectral-six-hour",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · CONUS · 6 小时谱 nudging",
-      "description": "6 km，GPU 波数投影、host FFT、原版 CPU 参照。 论文参照 第 6.1 节。首步倾向相对 RMS 约 1.9e−3，6 小时信号相差 ≤0.6%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-conus-spectral-six-hour",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cuda-context",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · CUDA context 与 MPI 初始化顺序",
-      "description": "5 / 2.5 / 1 km，对比 MPI_Init 前建立 CUDA context 和原初始化顺序。 论文参照 第 3.1 节。步耗时下降 21.1% / 20.1% / 11.8%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cuda-context",
       "date": "2026-12-09T06:53:46Z",
       "change": "added"
     },

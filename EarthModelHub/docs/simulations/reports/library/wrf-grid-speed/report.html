@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WRF 网格规模 CPU/GPU 速度对照 · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
@@ -17,7 +17,7 @@
   [hidden]{display:none}code{overflow-wrap:anywhere}
 </style></head>
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
-<main><p class="tag">Simulation report</p><article><h1>WRF 网格规模 CPU/GPU 速度对照</h1>
+<main><p class="tag">Performance analysis</p><article><h1>WRF 网格规模 CPU/GPU 速度对照</h1>
 <p><img src="figures/wrf-grid-speed.png" alt="EMH 的五种网格实测与 Zhao 等论文表 4 的 GPU 加速倍数" loading="lazy" /></p>
 <p>五组 WRF <code>em_les</code> 理想化单域均为 60 个垂直质量层、100 m 水平间距、1 秒步长、120 步，写出起点和终点两个时次。每对 CPU/GPU 测试共用同一份 namelist 和初场，在同一节点先后运行。CPU 为 16 个 Xeon Gold 6330 核，GPU 为一张 A100 80 GB PCIe 和一个 MPI rank。</p>
 <table>

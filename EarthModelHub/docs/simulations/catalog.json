@@ -17341,8 +17341,8 @@
     "version": "E3SM_v3_0_2",
     "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
     "task_about": "",
-    "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 天",
-    "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。",
+    "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 年",
+    "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分一个无闰年并写出终点重启。",
     "compset": "CMPASO-IAF",
     "meteorology": "",
     "res": "T62_oQU480",
@@ -17351,7 +17351,7 @@
     "category": "smoke",
     "period": {
       "start": "2000-01-01",
-      "end": "2000-01-02",
+      "end": "2001-01-01",
       "end_exclusive": true
     },
     "source_actual_period": {},
@@ -17361,30 +17361,35 @@
       "sypd": 245.2,
       "source": "model_timing"
     },
+    "running": true,
+    "live_speed_sypd": 449.4537887983353,
+    "estimated_finish_at": "2026-12-09T06:13:56Z",
+    "model_date": "2000-06-01",
+    "model_date_observed_at": "2026-12-09T06:12:04Z",
     "pe_layout": {
-      "status": "completed",
+      "status": "running",
       "allocations": [
         {
-          "nodes": "comput16"
+          "nodes": "comput12",
+          "cores": 32
         }
       ]
     },
     "run_notices": [
       {
-        "run_id": "5f95e467c2ce437fa5a15a069975f6f3",
-        "status": "completed",
-        "started_at": "2026-12-05T00:31:42Z",
-        "finished_at": "2026-12-05T00:33:20Z"
+        "run_id": "legacy-e4f6ce2378f5035133adbcd863329812",
+        "status": "running",
+        "started_at": "2026-12-09T06:09:13Z",
+        "finished_at": ""
       },
       {
-        "run_id": "36d0ebce90c34de2a4bb3c2b0eb0da28",
-        "status": "completed",
-        "started_at": "2026-12-05T00:26:06Z",
-        "finished_at": "2026-12-05T00:27:49Z"
+        "run_id": "33b594f88bf94a6e8cc5fbad2b2bfbae",
+        "status": "running",
+        "started_at": "2026-12-09T06:09:03Z",
+        "finished_at": ""
       }
     ],
     "created_at": "2026-12-05T00:18:52Z",
-    "result_time": "2026-12-05T00:33:20Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -17399,7 +17404,7 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/cmpaso_iaf_oqu480_1d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/cmpaso_iaf_oqu480_1d/ssh-runs/33b594f88bf94a6e8cc5fbad2b2bfbae"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
@@ -17501,8 +17506,8 @@
     "version": "E3SM_v3_0_2",
     "task_title": "E3SM · MPAS-Ocean 粗分辨率短测",
     "task_about": "",
-    "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
-    "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU480。冷启动积分 1 天并写出终点重启。",
+    "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 年",
+    "description": "CMPASO-JRA1p4 从冷启动积分一个无闰年。循环使用 1958 年大气与径流强迫，数据大气将 TL319 插值到 T62，径流守恒聚合到 rx1，再由现有耦合映射驱动 oQU480。",
     "compset": "CMPASO-JRA1p4",
     "meteorology": "JRA55-do",
     "res": "T62_oQU480",
@@ -17511,7 +17516,7 @@
     "category": "smoke",
     "period": {
       "start": "1958-07-01",
-      "end": "1958-07-02",
+      "end": "1959-07-01",
       "end_exclusive": true
     },
     "source_actual_period": {},
@@ -17529,22 +17534,7 @@
         }
       ]
     },
-    "run_notices": [
-      {
-        "run_id": "b3b21e25fefb4bf6bb9b932afcd659f4",
-        "status": "completed",
-        "started_at": "2026-12-05T00:33:42Z",
-        "finished_at": "2026-12-05T00:34:04Z"
-      },
-      {
-        "run_id": "6e2c99b97fde4e01b6318e89dc75e72e",
-        "status": "completed",
-        "started_at": "2026-12-05T00:27:25Z",
-        "finished_at": "2026-12-05T00:28:11Z"
-      }
-    ],
     "created_at": "2026-12-05T00:20:23Z",
-    "result_time": "2026-12-05T00:34:04Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -18828,10 +18818,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 315.50467616127906,
-    "estimated_finish_at": "2026-12-10T08:09:37Z",
-    "model_date": "0017-04-14",
-    "model_date_observed_at": "2026-12-09T06:00:51Z",
+    "live_speed_sypd": 233.73169083931063,
+    "estimated_finish_at": "2026-12-10T17:20:27Z",
+    "model_date": "0018-08-12",
+    "model_date_observed_at": "2026-12-09T06:11:02Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40406,10 +40396,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.816123112535884,
-    "estimated_finish_at": "2026-12-09T12:17:35Z",
-    "model_date": "0349-07-16",
-    "model_date_observed_at": "2026-12-09T06:00:52Z",
+    "live_speed_sypd": 44.260068150113206,
+    "estimated_finish_at": "2026-12-09T12:13:48Z",
+    "model_date": "0349-11-08",
+    "model_date_observed_at": "2026-12-09T06:11:07Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40798,10 +40788,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 50.367123287671234,
-    "estimated_finish_at": "2026-12-12T03:16:31Z",
-    "model_date": "0215-08-25",
-    "model_date_observed_at": "2026-12-09T06:00:52Z",
+    "live_speed_sypd": 45.2073100039662,
+    "estimated_finish_at": "2026-12-12T11:13:01Z",
+    "model_date": "0215-11-24",
+    "model_date_observed_at": "2026-12-09T06:10:59Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41095,10 +41085,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.6793514304663,
-    "estimated_finish_at": "2026-12-13T15:42:22Z",
-    "model_date": "0173-01-19",
-    "model_date_observed_at": "2026-12-09T06:00:55Z",
+    "live_speed_sypd": 43.15822336610141,
+    "estimated_finish_at": "2026-12-13T14:31:58Z",
+    "model_date": "0173-05-11",
+    "model_date_observed_at": "2026-12-09T06:11:08Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -76919,10 +76909,6 @@
         }
       ]
     },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T06:05:30Z"
-    },
     "run_notices": [
       {
         "run_id": "7550db65c4704e97a5f883c607dd0d64",
@@ -76996,10 +76982,6 @@
           "nodes": "comput22"
         }
       ]
-    },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T06:08:11Z"
     },
     "run_notices": [
       {

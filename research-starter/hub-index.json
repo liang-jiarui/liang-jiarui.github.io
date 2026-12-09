@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T02:05:00Z",
+  "updated_at": "2026-12-09T06:15:02Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7500,11 +7500,11 @@
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 天",
+      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 年",
       "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu480_1d",
       "keywords": [
         "2000-01-01",
-        "2000-01-02",
+        "2001-01-01",
         "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
         "CMPASO-IAF",
         "CORE-II",
@@ -7516,7 +7516,7 @@
         "e3sm_ocean_smoke",
         "smoke"
       ],
-      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分 1 天并写出终点重启。"
+      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分一个无闰年并写出终点重启。"
     },
     {
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_era5_oqu480_switch",
@@ -7566,11 +7566,11 @@
       "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 天",
+      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 年",
       "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
       "keywords": [
         "1958-07-01",
-        "1958-07-02",
+        "1959-07-01",
         "@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
         "CMPASO-JRA1p4",
         "E3SM · MPAS-Ocean 粗分辨率短测",
@@ -7582,7 +7582,7 @@
         "e3sm_ocean_smoke",
         "smoke"
       ],
-      "description": "CMPASO-JRA1p4 短测。数据大气将 TL319 强迫插值到 T62，JRA55-do 径流守恒聚合到 rx1，随后使用现有耦合映射驱动 oQU480。冷启动积分 1 天并写出终点重启。"
+      "description": "CMPASO-JRA1p4 从冷启动积分一个无闰年。循环使用 1958 年大气与径流强迫，数据大气将 TL319 插值到 T62，径流守恒聚合到 rx1，再由现有耦合映射驱动 oQU480。"
     },
     {
       "id": "emh:simulation:@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
@@ -42848,6 +42848,26 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_iaf_oqu480_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · CORE-II · 480 km · 1 年",
+      "description": "用 CORE-II 数据大气、径流和规定海冰驱动 MPAS-Ocean，从冷启动积分一个无闰年并写出终点重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_iaf_oqu480_1d",
+      "date": "2026-12-09T06:15:02Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/cmpaso_jra_oqu480_1d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · MPAS-Ocean · JRA55-do · 480 km · 1 年",
+      "description": "CMPASO-JRA1p4 从冷启动积分一个无闰年。循环使用 1958 年大气与径流强迫，数据大气将 TL319 插值到 T62，径流守恒聚合到 rx1，再由现有耦合映射驱动 oQU480。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fcmpaso_jra_oqu480_1d",
+      "date": "2026-12-09T06:15:02Z",
+      "change": "updated"
+    },
+    {
       "id": "emh:task:elm_3q_antarctic_validation",
       "hub": "EMH",
       "type": "Task",
@@ -43072,25 +43092,6 @@
       "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
       "url": "../EarthModelHub/docs/simulations/?task=zhao_2026_wrf_gpu",
       "date": "2026-12-09T00:49:53Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/em_les_a100_smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU v4.8.0.1 · A100 · em_les 10 分钟短测",
-      "description": "用上游探空生成初场，在单张 A100 上以 1 秒步长积分 10 分钟，核查 OpenACC 内核、输出时间和状态变量。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fem_les_a100_smoke",
-      "date": "2026-12-09T00:49:53Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:task:elm_crop_smoke",
-      "hub": "EMH",
-      "type": "Task",
-      "title": "ELM · CN/CNP 雨养作物双强迫短测",
-      "url": "../EarthModelHub/docs/simulations/?task=elm_crop_smoke",
-      "date": "2026-12-09T00:34:32Z",
       "change": "added"
     },
     {

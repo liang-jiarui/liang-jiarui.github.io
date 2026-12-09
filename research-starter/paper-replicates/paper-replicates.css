@@ -141,6 +141,13 @@
 .rep-panel { min-width: 0; padding: clamp(12px, 2vw, 20px); border: 1px solid var(--rep-line); border-radius: 8px; background: #fff; }
 .rep-panel h2 { margin: 0 0 8px; font-size: 15px; line-height: 1.3; }
 .rep-panel > p { max-width: 75ch; margin: 6px 0 0; }
+.rep-experiment-table { margin-top: 12px; max-height: none; }
+.rep-experiment-table table { min-width: 0; font-size: .89rem; }
+.rep-experiment-table caption { padding-block: 4px 6px; text-align: left; font-weight: 700; }
+.rep-experiment-table th, .rep-experiment-table td { position: static; padding: 7px; vertical-align: top; }
+.rep-experiment-table th:first-child { width: 25%; }
+.rep-experiment-table th:nth-child(2) { width: 46%; }
+.rep-experiment-table tbody th { background: none; color: inherit; font-size: inherit; letter-spacing: normal; }
 .rep-panel .rep-figure { margin: 10px 0 0; border: 1px solid var(--rep-line); border-radius: 8px; }
 .rep-panel .rep-pair + .rep-pair { margin-top: 12px; }
 .rep-panel .rep-pair-bars { max-width: 40rem; }

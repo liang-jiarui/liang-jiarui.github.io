@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T00:34:32Z",
+  "updated_at": "2026-12-09T00:49:53Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7629,6 +7629,28 @@
       "description": "沿用一天短测配置，从同一初态积分 2010 年 1 月，归档终点重启和大气月平均。"
     },
     {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 1 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_1y",
+      "keywords": [
+        "0001-01-01",
+        "0002-01-01",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y",
+        "E3SM_v3_0_2",
+        "ELM BGC-CROP",
+        "ELM · ne4pg2 雨养作物双强迫短测",
+        "e3sm",
+        "elm_crop_ne4_smoke",
+        "elm_ne4_crop_crujra25_1y",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。"
+    },
+    {
       "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
       "hub": "EMH",
       "type": "Simulation",
@@ -7645,6 +7667,28 @@
         "e3sm",
         "elm_crop_ne4_smoke",
         "elm_ne4_crop_crujra25_5d",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 1 年",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_1y",
+      "keywords": [
+        "0001-01-01",
+        "0002-01-01",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
+        "E3SM_v3_0_2",
+        "ELM BGC-CROP",
+        "ELM · ne4pg2 雨养作物双强迫短测",
+        "e3sm",
+        "elm_crop_ne4_smoke",
+        "elm_ne4_crop_crujra3q_1y",
         "ne4pg2_ne4pg2",
         "smoke"
       ],
@@ -34020,6 +34064,28 @@
       "description": "以 GFED5.1 的 2002 年为基准，计算 14 个 GFED 区域、300 年地上植被与土壤凋落物碳恢复，绘制前 150 年。对应图 6–7。"
     },
     {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/em_les_a100_smoke",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU v4.8.0.1 · A100 · em_les 10 分钟短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fem_les_a100_smoke",
+      "keywords": [
+        "0001-01-01T00:00:00",
+        "0001-01-01T00:10:00",
+        "40x40x40 · 100 m",
+        "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/em_les_a100_smoke",
+        "WRF-GPU",
+        "Zhao et al. 2026 · WRF-GPU v4.8.0",
+        "em_les",
+        "em_les_a100_smoke",
+        "smoke",
+        "v4.8.0.1",
+        "wrfgpu",
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "用上游探空生成初场，在单张 A100 上以 1 秒步长积分 10 分钟，核查 OpenACC 内核、输出时间和状态变量。"
+    },
+    {
       "id": "emh:simulation:@zhu_2019_elm/cesm/cesm2_1_5/e04_clm45bgc_accelerated_I1850Clm45BgcCruGs_f19_g17_0001-1000",
       "hub": "EMH",
       "type": "Simulation",
@@ -35608,6 +35674,17 @@
         "zhang_2026_oscar_fire"
       ],
       "description": "两套 GFED 历史强迫与 2002 年单次火后的解析恢复试验。复跑采用 Zenodo 公开的 1,000 个参数成员。"
+    },
+    {
+      "id": "emh:task:zhao_2026_wrf_gpu",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+      "url": "../EarthModelHub/docs/simulations/?task=zhao_2026_wrf_gpu",
+      "keywords": [
+        "zhao_2026_wrf_gpu"
+      ],
+      "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。"
     },
     {
       "id": "emh:task:zhu_2019_elm",
@@ -42411,6 +42488,46 @@
   ],
   "recent": [
     {
+      "id": "emh:task:zhao_2026_wrf_gpu",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+      "description": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
+      "url": "../EarthModelHub/docs/simulations/?task=zhao_2026_wrf_gpu",
+      "date": "2026-12-09T00:49:53Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 1 年",
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_1y",
+      "date": "2026-12-09T00:49:53Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 1 年",
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_1y",
+      "date": "2026-12-09T00:49:53Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/em_les_a100_smoke",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "WRF-GPU v4.8.0.1 · A100 · em_les 10 分钟短测",
+      "description": "用上游探空生成初场，在单张 A100 上以 1 秒步长积分 10 分钟，核查 OpenACC 内核、输出时间和状态变量。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fem_les_a100_smoke",
+      "date": "2026-12-09T00:49:53Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:elm_crop_smoke",
       "hub": "EMH",
       "type": "Task",
@@ -42639,16 +42756,6 @@
       "change": "added"
     },
     {
-      "id": "emh:simulation:@tang_2023_gcadj_hemco/gcadj/gcadj_hemco_tang_2023/forward_approx_merra2_halfceds_2015",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "Tang 2023 · 2015 近似复现 · MERRA-2 先验 CEDS ×0.5",
-      "description": "连续整年 tagged CO。用 CEDS v2018-08 的 2014 年切片、2015 GFED4、2013 GCC14 PCO 与共享月 OH、标准 CO 重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40tang_2023_gcadj_hemco%2Fgcadj%2Fgcadj_hemco_tang_2023%2Fforward_approx_merra2_halfceds_2015",
-      "date": "2026-12-07T04:04:19Z",
-      "change": "added"
-    },
-    {
       "id": "obshub:analysis:ndep",
       "hub": "ObsHub",
       "type": "Analysis",
@@ -42789,26 +42896,6 @@
       "change": "added"
     },
     {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra25_gpu_month",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 雨养 GPU 一个月",
-      "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 2.5 三流气象强迫推进一个月。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra25_gpu_month",
-      "date": "2026-12-07T02:36:45Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_crujra3q_gpu_month",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 3Q 雨养 GPU 一个月",
-      "description": "从 CESM2.1.5 f19 雨养检查点分支，用 CRU-JRA 3Q 三流气象强迫推进一个月。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_crujra3q_gpu_month",
-      "date": "2026-12-07T02:36:45Z",
-      "change": "added"
-    },
-    {
       "id": "obshub:analysis:cnemc-2023",
       "hub": "ObsHub",
       "type": "Analysis",
@@ -42867,16 +42954,6 @@
       "url": "../ObservationHub/docs/observations/",
       "date": "2026-12-07T02:36:45Z",
       "change": "removed"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_cesm215_gpu_month",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f19 · CESM2.1.5 雨养 GPU 一个月",
-      "description": "复用原生 CESM2.1.5 一天试验的 f19 MCT 陆面及耦合器检查点，在 gpu01 在原生 GSWP3 三流强迫下积分一个月。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_cesm215_gpu_month",
-      "date": "2026-12-07T00:08:04Z",
-      "change": "added"
     },
     {
       "id": "paper-replicates:paper reproduction:byrne-2024-canada-fire",

@@ -17522,9 +17522,12 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "simulation_speed": {
+      "sypd": 16.53,
+      "source": "model_timing"
+    },
     "pe_layout": {
-      "status": "running",
+      "status": "completed",
       "allocations": [
         {
           "nodes": "comput26",
@@ -17532,18 +17535,22 @@
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-09T00:33:17Z"
+    },
     "run_notices": [
       {
-        "run_id": "legacy-01aadf7d2de59d3772c4ec9cf32bf9c7",
-        "status": "running",
-        "started_at": "2026-12-09T00:27:18Z",
-        "finished_at": ""
+        "run_id": "0cf74b2d47ee44a1bc0a4a3dce6efba3",
+        "status": "completed",
+        "started_at": "2026-12-09T00:17:23Z",
+        "finished_at": "2026-12-09T00:33:20Z"
       },
       {
-        "run_id": "0cf74b2d47ee44a1bc0a4a3dce6efba3",
-        "status": "running",
-        "started_at": "2026-12-09T00:17:23Z",
-        "finished_at": ""
+        "run_id": "legacy-01aadf7d2de59d3772c4ec9cf32bf9c7",
+        "status": "completed",
+        "started_at": "2026-12-09T00:27:18Z",
+        "finished_at": "2026-12-09T00:33:17Z"
       },
       {
         "run_id": "8feb18e7cdb144f4b9f6f8454c9f7cf0",
@@ -17553,6 +17560,7 @@
       }
     ],
     "created_at": "2026-12-09T00:14:43Z",
+    "result_time": "2026-12-09T00:33:20Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -17568,6 +17576,9 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d"
+      ],
+      "archives": [
+        "EarthModelHub/archive/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d"
       ]
     }
   },
@@ -17594,9 +17605,12 @@
     },
     "source_actual_period": {},
     "source_success": false,
-    "running": true,
+    "simulation_speed": {
+      "sypd": 51.12,
+      "source": "model_timing"
+    },
     "pe_layout": {
-      "status": "running",
+      "status": "completed",
       "allocations": [
         {
           "nodes": "comput26",
@@ -17604,21 +17618,26 @@
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-09T00:35:10Z"
+    },
     "run_notices": [
       {
-        "run_id": "legacy-e4d1d79c2b8ee81a88255499da87bc5b",
-        "status": "running",
-        "started_at": "2026-12-09T00:29:16Z",
-        "finished_at": ""
+        "run_id": "85b6265174094679b216e8908aa2a5ac",
+        "status": "completed",
+        "started_at": "2026-12-09T00:29:06Z",
+        "finished_at": "2026-12-09T00:35:17Z"
       },
       {
-        "run_id": "85b6265174094679b216e8908aa2a5ac",
-        "status": "running",
-        "started_at": "2026-12-09T00:29:06Z",
-        "finished_at": ""
+        "run_id": "legacy-e4d1d79c2b8ee81a88255499da87bc5b",
+        "status": "completed",
+        "started_at": "2026-12-09T00:29:16Z",
+        "finished_at": "2026-12-09T00:35:10Z"
       }
     ],
     "created_at": "2026-12-09T00:15:51Z",
+    "result_time": "2026-12-09T00:35:17Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -17634,6 +17653,137 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d"
+      ],
+      "archives": [
+        "EarthModelHub/archive/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y",
+    "task": "elm_crop_ne4_smoke",
+    "name": "elm_ne4_crop_crujra25_1y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4pg2 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 1 年",
+    "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne4pg2_ne4pg2",
+    "group": "ELM BGC-CROP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0002-01-01",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 33.825,
+      "source": "comparable_cases"
+    },
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput25",
+          "cores": 32
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-159ce9d354e9fa273946d2970cfcfe57",
+        "status": "running",
+        "started_at": "2026-12-09T00:43:18Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T00:41:04Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_crop_crujra25_1y/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_1y"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y",
+    "task": "elm_crop_ne4_smoke",
+    "name": "elm_ne4_crop_crujra3q_1y",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4pg2 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 1 年",
+    "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne4pg2_ne4pg2",
+    "group": "ELM BGC-CROP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0002-01-01",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 33.825,
+      "source": "comparable_cases"
+    },
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput25",
+          "cores": 32
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-e7e46367f8d223ac8b686e922755e6f8",
+        "status": "running",
+        "started_at": "2026-12-09T00:43:18Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T00:41:04Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_crop_crujra3q_1y/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_1y"
       ]
     }
   },
@@ -17660,6 +17810,30 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput26",
+          "cores": 12
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-27e4f1a2a794939d1366413e4666e7ed",
+        "status": "running",
+        "started_at": "2026-12-09T00:41:26Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "6051e38d42fb4058b6a47f5d8011cbfd",
+        "status": "running",
+        "started_at": "2026-12-09T00:32:12Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-09T00:30:08Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -17669,7 +17843,7 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne16_cn_crop_5d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne16_cn_crop_5d/crujra25/6051e38d42fb4058b6a47f5d8011cbfd"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
@@ -17702,6 +17876,30 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput26",
+          "cores": 12
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-d132cbcd3c71cd54542306c59c48feca",
+        "status": "running",
+        "started_at": "2026-12-09T00:41:20Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "b073ad7e7322403daf418ce4adab8cea",
+        "status": "running",
+        "started_at": "2026-12-09T00:32:31Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-09T00:30:08Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -17711,7 +17909,7 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne30_cn_crop_5d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne30_cn_crop_5d/crujra25/b073ad7e7322403daf418ce4adab8cea"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
@@ -17744,6 +17942,34 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "simulation_speed": {
+      "sypd": 33.825,
+      "source": "comparable_cases"
+    },
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput26",
+          "cores": 4
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-d3e1c07b2c97c822cd8bf26d21105620",
+        "status": "running",
+        "started_at": "2026-12-09T00:43:08Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "b6f769d67cdc440483a76d993defa7df",
+        "status": "running",
+        "started_at": "2026-12-09T00:32:12Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-09T00:30:08Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -17753,7 +17979,7 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_cnp_crop_5d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_cnp_crop_5d/crujra25/b6f769d67cdc440483a76d993defa7df"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
@@ -17786,6 +18012,30 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput27",
+          "cores": 12
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-779cbf7b70aae1c36249a5321b53a679",
+        "status": "running",
+        "started_at": "2026-12-09T00:41:05Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "6ff82ff2094843fa89a32a8e228c86d7",
+        "status": "running",
+        "started_at": "2026-12-09T00:32:12Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-09T00:30:08Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -17795,7 +18045,7 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne16_cnp_crop_5d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne16_cnp_crop_5d/crujra25/6ff82ff2094843fa89a32a8e228c86d7"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
@@ -17828,6 +18078,30 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput27",
+          "cores": 12
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-cbcf45e9e96f70753c3cef7c622f4ca4",
+        "status": "running",
+        "started_at": "2026-12-09T00:41:04Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "a0109c4254014745921e54d72bebda6b",
+        "status": "running",
+        "started_at": "2026-12-09T00:32:32Z",
+        "finished_at": ""
+      }
+    ],
     "created_at": "2026-12-09T00:30:08Z",
     "created_at_kind": "creation",
     "controls_summary": {},
@@ -17837,7 +18111,7 @@
     },
     "result_paths": {
       "runs": [
-        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne30_cnp_crop_5d/run"
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne30_cnp_crop_5d/crujra25/a0109c4254014745921e54d72bebda6b"
       ],
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
@@ -38503,28 +38777,26 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 43.68,
+      "sypd": 43.6,
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.66027397260274,
-    "estimated_finish_at": "2026-12-09T11:38:59Z",
-    "model_date": "0340-10-06",
-    "model_date_observed_at": "2026-12-09T00:31:29Z",
+    "model_date": "0341-01-01",
+    "model_date_source": "restart",
     "pe_layout": {
       "status": "running",
       "allocations": [
         {
-          "nodes": "comput25",
+          "nodes": "comput26",
           "cores": 64
         }
       ]
     },
     "run_notices": [
       {
-        "run_id": "legacy-7f9e3589793cbea33940cfb897fd7fc3",
+        "run_id": "legacy-46e76269fce988f68f42fa1f2456c3bd",
         "status": "running",
-        "started_at": "2026-12-08T19:05:40Z",
+        "started_at": "2026-12-09T00:40:10Z",
         "finished_at": ""
       }
     ],
@@ -38577,7 +38849,7 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 42.989999999999995,
+      "sypd": 42.95,
       "source": "comparable_cases"
     },
     "created_at": "2026-12-01T06:44:27Z",
@@ -38692,7 +38964,7 @@
     "source_actual_period": {},
     "source_success": false,
     "simulation_speed": {
-      "sypd": 42.989999999999995,
+      "sypd": 42.95,
       "source": "comparable_cases"
     },
     "created_at": "2026-11-23T23:50:17Z",
@@ -38892,10 +39164,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 15.83360058642965,
-    "estimated_finish_at": "2026-12-18T17:02:19Z",
-    "model_date": "0207-08-09",
-    "model_date_observed_at": "2026-12-09T00:31:29Z",
+    "live_speed_sypd": 20.778082191780822,
+    "estimated_finish_at": "2026-12-16T09:38:53Z",
+    "model_date": "0207-11-14",
+    "model_date_observed_at": "2026-12-09T00:46:18Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -39186,9 +39458,9 @@
     },
     "running": true,
     "live_speed_sypd": 43.0027397260274,
-    "estimated_finish_at": "2026-12-13T14:55:01Z",
-    "model_date": "0163-03-16",
-    "model_date_observed_at": "2026-12-09T00:31:32Z",
+    "estimated_finish_at": "2026-12-13T14:55:06Z",
+    "model_date": "0163-08-23",
+    "model_date_observed_at": "2026-12-09T00:46:18Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -81635,6 +81907,53 @@
       ],
       "cases": [
         "EarthModelHub/cases/oscar/oscar_fire_v1.0/recovery_gfed51_2002"
+      ]
+    }
+  },
+  {
+    "id": "@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/em_les_a100_smoke",
+    "task": "zhao_2026_wrf_gpu",
+    "name": "em_les_a100_smoke",
+    "model": "wrfgpu",
+    "version": "v4.8.0.1",
+    "task_title": "Zhao et al. 2026 · WRF-GPU v4.8.0",
+    "task_about": "使用作者的 em_les 理想化算例检查 OpenACC 构建、单 GPU 积分及终点输出。",
+    "title": "WRF-GPU v4.8.0.1 · A100 · em_les 10 分钟短测",
+    "description": "用上游探空生成初场，在单张 A100 上以 1 秒步长积分 10 分钟，核查 OpenACC 内核、输出时间和状态变量。",
+    "compset": "em_les",
+    "res": "40x40x40 · 100 m",
+    "group": "WRF-GPU",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01T00:00:00",
+      "end": "0001-01-01T00:10:00"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "failed": true,
+    "run_notice": {
+      "status": "failed",
+      "finished_at": "2026-12-09T00:46:24Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "4a9bfc12532d4d5285df4f0631d4d828",
+        "status": "failed",
+        "started_at": "2026-12-09T00:46:24Z",
+        "finished_at": "2026-12-09T00:46:24Z"
+      }
+    ],
+    "created_at": "2026-12-09T00:46:24Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/em_les_a100_smoke"
+    },
+    "result_paths": {
+      "cases": [
+        "EarthModelHub/cases/wrfgpu/v4.8.0.1/em_les_a100_smoke"
       ]
     }
   },

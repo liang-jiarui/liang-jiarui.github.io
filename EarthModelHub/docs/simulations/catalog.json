@@ -18599,6 +18599,189 @@
     }
   },
   {
+    "id": "@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad",
+    "task": "elm_ne4_cn_s3_budget",
+    "name": "elm_ne4_cn_s3_ad",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4 CN · TRENDY S3 1850 初始条件近似 · 碳氮收支",
+    "task_about": "",
+    "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · ad",
+    "description": "1850 初始条件 S3 近似",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q",
+    "res": "ne4pg2_ne4pg2",
+    "group": "1850 初始条件 S3 近似",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0361-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput20",
+          "cores": 32
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "460c41f11374416a9f736afc4688c644",
+        "status": "running",
+        "started_at": "2026-12-09T01:46:52Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T01:45:46Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad",
+      "preview": "python -m src.simulations reproduce @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_cn_s3_ad/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/d1112d7228e54aa9833cfb43a0ed72cd75833ccb5dfc7ff404bdde6c98dfcf48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad"
+      ]
+    }
+  },
+  {
+    "id": "@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_postad",
+    "task": "elm_ne4_cn_s3_budget",
+    "name": "elm_ne4_cn_s3_postad",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4 CN · TRENDY S3 1850 初始条件近似 · 碳氮收支",
+    "task_about": "",
+    "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · postad",
+    "description": "1850 初始条件 S3 近似",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q",
+    "res": "ne4pg2_ne4pg2",
+    "group": "1850 初始条件 S3 近似",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "0361-01-01",
+      "end": "0961-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T01:45:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_postad",
+      "preview": "python -m src.simulations reproduce @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_postad --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_postad"
+      ]
+    }
+  },
+  {
+    "id": "@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1850_1900",
+    "task": "elm_ne4_cn_s3_budget",
+    "name": "elm_ne4_cn_s3_hist_1850_1900",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4 CN · TRENDY S3 1850 初始条件近似 · 碳氮收支",
+    "task_about": "",
+    "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · hist_1850_1900",
+    "description": "1850 初始条件 S3 近似",
+    "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q",
+    "res": "ne4pg2_ne4pg2",
+    "group": "1850 初始条件 S3 近似",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1850-01-01",
+      "end": "1901-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T01:45:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1850_1900",
+      "preview": "python -m src.simulations reproduce @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1850_1900 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1850_1900"
+      ]
+    }
+  },
+  {
+    "id": "@elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1901_2025",
+    "task": "elm_ne4_cn_s3_budget",
+    "name": "elm_ne4_cn_s3_hist_1901_2025",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4 CN · TRENDY S3 1850 初始条件近似 · 碳氮收支",
+    "task_about": "",
+    "title": "ELM · ne4 CN · S3 近似 · CRU-JRA 3Q · hist_1901_2025",
+    "description": "1850 初始条件 S3 近似",
+    "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q",
+    "res": "ne4pg2_ne4pg2",
+    "group": "1850 初始条件 S3 近似",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "1901-01-01",
+      "end": "2026-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T01:45:15Z",
+    "created_at_kind": "configuration",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1901_2025",
+      "preview": "python -m src.simulations reproduce @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1901_2025 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "case_configs": [
+        "EarthModelHub/config/tasks/projects/fireearth/elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_hist_1901_2025"
+      ]
+    }
+  },
+  {
     "id": "@elm_ne4_crop_chains/e3sm/E3SM_v3_0_2/crujra25/ad",
     "task": "elm_ne4_crop_chains",
     "name": "elm_ne4_crop_crujra25_ad",
@@ -40001,10 +40184,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 21.495325676346013,
-    "estimated_finish_at": "2026-12-09T23:22:34Z",
-    "model_date": "0341-08-01",
-    "model_date_observed_at": "2026-12-09T01:41:40Z",
+    "live_speed_sypd": 32.42998777045372,
+    "estimated_finish_at": "2026-12-09T16:00:36Z",
+    "model_date": "0341-11-15",
+    "model_date_observed_at": "2026-12-09T01:51:14Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40393,10 +40576,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 34.32526797515452,
-    "estimated_finish_at": "2026-12-13T11:57:01Z",
-    "model_date": "0209-01-12",
-    "model_date_observed_at": "2026-12-09T01:41:39Z",
+    "live_speed_sypd": 41.62554028403504,
+    "estimated_finish_at": "2026-12-12T17:16:50Z",
+    "model_date": "0209-05-15",
+    "model_date_observed_at": "2026-12-09T01:51:14Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40691,9 +40874,9 @@
     },
     "running": true,
     "live_speed_sypd": 43.05057369680162,
-    "estimated_finish_at": "2026-12-13T14:47:41Z",
-    "model_date": "0165-04-20",
-    "model_date_observed_at": "2026-12-09T01:41:40Z",
+    "estimated_finish_at": "2026-12-13T14:47:43Z",
+    "model_date": "0165-08-02",
+    "model_date_observed_at": "2026-12-09T01:51:14Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -49724,9 +49907,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 1.1870022300095573,
-    "model_date": "2023-07-18T06:00:00",
-    "model_date_observed_at": "2026-12-09T01:43:20Z",
+    "live_speed_sypd": 1.1866935360567608,
+    "model_date": "2023-07-21T05:00:00",
+    "model_date_observed_at": "2026-12-09T01:53:11Z",
     "pe_layout": {
       "status": "running",
       "allocations": [

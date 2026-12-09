@@ -38159,10 +38159,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.38627084366773,
-    "estimated_finish_at": "2026-12-09T11:43:21Z",
-    "model_date": "0339-11-03",
-    "model_date_observed_at": "2026-12-09T00:01:00Z",
+    "live_speed_sypd": 43.708839349657914,
+    "estimated_finish_at": "2026-12-09T11:38:01Z",
+    "model_date": "0340-02-27",
+    "model_date_observed_at": "2026-12-09T00:11:19Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38544,10 +38544,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 18.309968669243258,
-    "estimated_finish_at": "2026-12-17T09:31:22Z",
-    "model_date": "0207-04-08",
-    "model_date_observed_at": "2026-12-09T00:00:50Z",
+    "live_speed_sypd": 16.052753813001132,
+    "estimated_finish_at": "2026-12-18T13:51:26Z",
+    "model_date": "0207-05-20",
+    "model_date_observed_at": "2026-12-09T00:11:09Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38837,10 +38837,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.07453061037803,
-    "estimated_finish_at": "2026-12-13T14:43:55Z",
-    "model_date": "0162-04-17",
-    "model_date_observed_at": "2026-12-09T00:00:59Z",
+    "live_speed_sypd": 43.05057369680162,
+    "estimated_finish_at": "2026-12-13T14:47:42Z",
+    "model_date": "0162-08-07",
+    "model_date_observed_at": "2026-12-09T00:11:20Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -47913,6 +47913,132 @@
       ],
       "cases": [
         "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed5"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_minus01",
+    "task": "gcadj_modern_co_fire",
+    "name": "fcsd_hco_202307_merra2_gfed4_na_no_minus01",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "FCSD_HCO · MERRA-2/GFED4 · 北美陆地人为 NO × 0.99",
+    "description": "2023 年 7 月全球 Ox 目标函数的区域中心差分扰动轨迹。格点中心在西经 130 至 60 度、北纬 25 至 60 度。",
+    "compset": "FullChem · MERRA-2 · GFED4.1s",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "2023 年 7 月北美人为 NO 中心差分",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput10",
+          "cores": 8
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "6ef5c638495844cd8065a12612e9ed21",
+        "status": "running",
+        "started_at": "2026-12-09T00:06:22Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T00:06:22Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint · 2023 年 7 月火源 CO 柱与梯度",
+        "path": "reports/library/gcadj-modern-co-fire/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_minus01",
+      "preview": "python -m src.simulations reproduce @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_minus01 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_minus01"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_plus01",
+    "task": "gcadj_modern_co_fire",
+    "name": "fcsd_hco_202307_merra2_gfed4_na_no_plus01",
+    "model": "gcadj",
+    "version": "gcadj_hemco_tang_2023",
+    "task_title": "GC-adjoint · 现代火排放与 CO 柱",
+    "task_about": "",
+    "title": "FCSD_HCO · MERRA-2/GFED4 · 北美陆地人为 NO × 1.01",
+    "description": "2023 年 7 月全球 Ox 目标函数的区域中心差分扰动轨迹。格点中心在西经 130 至 60 度、北纬 25 至 60 度。",
+    "compset": "FullChem · MERRA-2 · GFED4.1s",
+    "res": "全球 2° × 2.5°，47 层",
+    "group": "2023 年 7 月北美人为 NO 中心差分",
+    "role": "simulation",
+    "category": "projects",
+    "period": {
+      "start": "2023-07-01T00:00:00Z",
+      "end": "2023-08-01T00:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput16",
+          "cores": 8
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "00f51a5831ff42afad4762ae25bf56a4",
+        "status": "running",
+        "started_at": "2026-12-09T00:06:22Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-09T00:06:22Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "GC-adjoint · 2023 年 7 月火源 CO 柱与梯度",
+        "path": "reports/library/gcadj-modern-co-fire/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_plus01",
+      "preview": "python -m src.simulations reproduce @gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_plus01 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_hemco_tang_2023"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_plus01"
       ]
     }
   },

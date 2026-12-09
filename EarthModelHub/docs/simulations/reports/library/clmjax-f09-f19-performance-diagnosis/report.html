@@ -25,7 +25,7 @@
 <li><strong>配置和计时。</strong> f19 CRU-JRA 2.5 与 3Q 年测的稳态吞吐为 <strong>15.78 / 15.43 SYPD</strong>，全轨迹为 <strong>11.60 / 11.41 SYPD</strong>。稳态 <strong>284 / 305 毫秒/步</strong>花在陆面计算及步内执行，历史和重启合计约 <strong>9 毫秒/步</strong>。初始编译对一月短测的影响显著，50 SYPD 的稳态预算则只有 <strong>98.6 毫秒/步</strong>。 <a href="tables/comparison-matrix.csv">实测数据</a> · <a href="tables/gpu-timing-breakdown.csv">GPU 分项计时</a></li>
 </ul>
 <p><img src="figures/performance-comparison.png" alt="左图为论文 f09 的 CPU 核数扩展和 A800 吞吐，右图为 EMH 六个 A100 实验的稳态耗时分项以及 50 SYPD 时间预算" loading="lazy" /></p>
-<p>左图采用论文内部配对。右图每条横线采用半小时模拟步，展示常规稳态计算、强迫准备和实际写出，每行末尾标明换算的 SYPD。SYPD 指 24 小时墙钟时间推进的模拟年数，本报告按 365 日/年折算。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a> · <a href="tables/comparison-matrix.csv">下载比较矩阵</a></p>
+<p>左图采用论文内部配对。右图每条横线采用半小时模拟步，展示常规稳态计算、强迫准备和实际写出，每行末尾标明换算的 SYPD。SYPD 指 24 小时墙钟时间推进的模拟年数，本报告按 365 日/年折算。 <a href="#ncar-%E5%8E%9F%E7%94%9F-clm5-%E9%80%9F%E5%BA%A6%E5%9F%BA%E5%87%86">NCAR 原生 CLM5 速度基准</a> <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a> · <a href="tables/comparison-matrix.csv">下载比较矩阵</a></p>
 <h2>1. 分辨率与 CPU/GPU</h2>
 <table>
 <thead>
@@ -71,6 +71,36 @@
 </table>
 <p>论文 CPU 型号为 AMD EPYC 7542，gfortran 和 ifort 均使用 <code>-O2</code>。从 32 增到 64 核，gfortran 从 <strong>3.08</strong> 到 <strong>3.17 SYPD</strong>，ifort 从 <strong>3.33</strong> 到 <strong>4.98 SYPD</strong>。同为 64 核，编译器选择使报告的 GPU 加速比从 <strong>2.57</strong> 到 <strong>4.04</strong>。EMH 的另一份 f09 年测初值日志使用 16 个活跃 MPI 进程，首日陆面为 <strong>5.74 SYPD</strong>，它同时出现在分项数据中。 <a href="https://arxiv.org/html/2611.34574v1#S2.T1">论文表 1</a> · <a href="tables/comparison-matrix.csv">实测速率和原始日志索引</a></p>
 <p>EMH 的 f09 约 <strong>0.9° × 1.25°</strong>，有 21,013 个陆面格点、134,342 个柱；f19 约 <strong>1.9° × 2.5°</strong>，有 5,666 个陆面格点、40,327 个柱。两份 32 进程 CPU 首日作业使用相同的 CESM2.1.5 compset、GSWP3 和输出设置，f19 的 CIME 积分也快 <strong>2.69 倍</strong>。GPU 同用 GSWP3 的两条轨迹中，陆面步骤仅缩短约 <strong>23%</strong>，每步强迫准备从 <strong>95.83</strong> 降到 <strong>91.18 毫秒</strong>。GPU f09 启用灌溉和独立的内核拆分、预编译配置，f19 为雨养且只运行一月。因果归因需要用统一入口重跑两种网格。 <a href="tables/timing-evidence.json">网格规模、运行 ID 和输入边界</a></p>
+<h3 id="ncar-原生-clm5-速度基准">NCAR 原生 CLM5 速度基准</h3>
+<p>NCAR 的 CESM 官方性能库记录了 Cheyenne 上的 CLM5 BGC-Crop 陆面离线试验。四条记录均使用 GSWP3v1、<code>ctsm1.0.dev105</code>、Intel 编译器和 MPT，速率取原表的整例 <code>ThruPut (yrs/day)</code>。 陆面分量的 <code>LND Run Time</code> 及其单独折算的 SYPD 随 CSV 提供。</p>
+<table>
+<thead>
+<tr>
+<th>陆面网格</th>
+<th style="text-align:right">总 CPU 执行单元（PE）</th>
+<th style="text-align:right">CLM MPI 进程</th>
+<th style="text-align:right">历史试验（SYPD）</th>
+<th style="text-align:right">1850 固定边界（SYPD）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f09_g17_gl4</code></td>
+<td style="text-align:right">1,836</td>
+<td style="text-align:right">1,800</td>
+<td style="text-align:right"><strong>108.26</strong></td>
+<td style="text-align:right"><strong>232.67</strong></td>
+</tr>
+<tr>
+<td><code>f19_g17_gl4</code></td>
+<td style="text-align:right">1,476</td>
+<td style="text-align:right">1,440</td>
+<td style="text-align:right"><strong>245.63</strong></td>
+<td style="text-align:right"><strong>415.64</strong></td>
+</tr>
+</tbody>
+</table>
+<p>这四组记录反映千核规模的离线吞吐。与 EMH 32/64 MPI、单张 A100 和论文陆面分量计时相比，资源规模及计时范围各有差异。判断单机 CPU/GPU 提速仍需使用同配置、同窗口的计时。 <a href="https://cseg.cgd.ucar.edu/timing/timings/">NCAR/CESM 官方性能库</a> · <a href="tables/ncar-clm5-throughput.csv">下载四条原始记录索引</a></p>
 <h2>2. 强迫、运行长度和输出配置</h2>
 <p>六条 A100 轨迹使用半小时步长及双精度。f19 三组一月试验沿用相同的原生 CESM2.1.5 分支初值、1850 年轨道和雨养 BGC-Crop。三者都写 62 个历史文件和 6 个重启检查点。2.5 走 <strong>0.5° 强迫输入到 f19</strong> 的带掩膜双线性映射，缺少有效供体的点回退到最近邻。3Q 使用已在 <strong>f19</strong> 上的强迫。两行的陆面计算网格相同。 <a href="tables/timing-evidence.json">运行配置和结束状态</a></p>
 <table>
@@ -348,6 +378,7 @@
 <h2>数据下载</h2>
 <ul>
 <li><a href="tables/comparison-matrix.csv">CPU/GPU、分辨率与配置的 SYPD 矩阵</a></li>
+<li><a href="tables/ncar-clm5-throughput.csv">NCAR 原生 CLM5 f09/f19 速度基准</a></li>
 <li><a href="tables/gpu-timing-breakdown.csv">六条 GPU 轨迹的全程和稳态计时分项</a></li>
 <li><a href="tables/gpu-process-profile.csv">两条 f19 年测的 GPU 同步过程计时</a></li>
 <li><a href="tables/native-cpu-timers.csv">原生 CPU 首日 CIME 计时</a></li>

@@ -242,6 +242,45 @@
       }
     },
     {
+      "id": "zhao-2026-wrf-gpu",
+      "title": "Zhao et al. 2026 · Porting WRF v4.8.0 to GPUs with OpenACC",
+      "year": 2026,
+      "description": "Configurations for the five paper case families and ten CPU–GPU timing comparisons, with the verification gates, perturbation ensembles, nudging, scaling, profiling and optimization trials.",
+      "status": "Smoke tests",
+      "topics": [
+        "WRF-GPU",
+        "OpenACC",
+        "Regional modelling",
+        "GPU performance"
+      ],
+      "paper_url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/",
+      "emh_links": [
+        {
+          "label": "EMH single-A100 em_les smoke test",
+          "url": "../../EarthModelHub/docs/simulations/index.html?task=zhao_2026_wrf_gpu"
+        }
+      ],
+      "report_links": [
+        {
+          "label": "论文实验、配置与原始来源",
+          "url": "../../EarthModelHub/docs/simulations/reports/library/zhao-2026-wrf-gpu-report/report.html",
+          "path": "library/zhao-2026-wrf-gpu-report/report.html"
+        }
+      ],
+      "emh_tasks": [
+        "zhao_2026_wrf_gpu"
+      ],
+      "emh_evidence": {
+        "cases": 1,
+        "source_completed": 0,
+        "models": [
+          "wrfgpu"
+        ]
+      },
+      "report_summary": "The report records the paper and supplement settings, the frozen source, available namelists and input gaps. EMH completed the single-A100 em_les smoke test. Paper benchmark runs are pending.",
+      "report_digest": "000199e4e329347e4cd48d4cd3f9a191b93c06a00f9867a7588de0e8f451582e"
+    },
+    {
       "id": "clow-2025-james",
       "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
       "year": 2025,

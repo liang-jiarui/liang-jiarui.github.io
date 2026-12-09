@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zhao 等 2026 · WRF-GPU 论文实验与复现配置 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Paper reproduction</p><article><h1>Zhao 等 2026 WRF-GPU 论文实验与复现配置</h1>
+<p>Zhao 等将 WRF v4.8.0 移植至 NVIDIA OpenACC/CUDA。本页登记论文的受控缩放、区域应用、正确性门槛和分项性能实验。下文的性能和误差数值均为作者披露的参照值。EMH 的运行记录目前为单张 A100 上的 10 分钟 <code>em_les</code> 短测，论文基准待复跑。 <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/">预印本</a> · <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf">补充材料</a></p>
+<h2>源码、数据与生产环境</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>论文配置与复现入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU 源码</td>
+<td>WRF v4.8.0，作者归档对应提交 <code>529d9e2dbcec8920941b0dfeb16e515c425280a6</code>，Noah-MP 和 MMM 物理源码已并入该提交</td>
+</tr>
+<tr>
+<td>CPU 参照</td>
+<td>原版 WRF v4.8.0，Intel classic 2023.0.0，<code>configure</code> 选项 15，分布式 MPI，Cray MPICH 8.1.25，128 ranks/节点</td>
+</tr>
+<tr>
+<td>GPU 编译</td>
+<td>NVHPC 25.9，CUDA 12.9，<code>-gpu=cc80,mem:managed</code>，Cray MPICH 8.1.32 GPU-aware transport</td>
+</tr>
+<tr>
+<td>Derecho GPU 节点</td>
+<td>64 核 AMD EPYC 7763、512 GB 主机内存、4 张 40 GB A100-SXM4、节点内 NVLink、节点间 HPE Slingshot</td>
+</tr>
+<tr>
+<td>Derecho CPU 节点</td>
+<td>两颗 64 核 AMD EPYC 7763、共 128 核、256 GB 内存</td>
+</tr>
+<tr>
+<td>MPI 与 I/O</td>
+<td>每 GPU 对应一个计算 rank 和一个域分块。满配 GPU 节点使用 4 个计算 rank 加 1 个 quilting rank。初场和边界由 rank 0 以串行 NetCDF 读入并分发，I/O rank 以 PnetCDF 写历史文件。Fig. 2 的双节点示例为 4×2 个分块</td>
+</tr>
+<tr>
+<td>气象输入</td>
+<td>ERA5 来自 Copernicus Climate Change Service。EC-Earth3 边界来自 AWS WRF-CMIP6 归档。重建时依据各试验的强迫、区域和时间配置准备 <code>wrfinput_d01</code>、<code>wrfbdy_d01</code> 及有需要时的 FDDA 输入</td>
+</tr>
+<tr>
+<td>源码与个案归档</td>
+<td><a href="https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6">GitHub 冻结提交</a> 提供构建、运行和 gate 脚本。<a href="https://zenodo.org/records/24726650">Zenodo</a> 下载包的 ZIP 注释给出上述提交，本次下载内容只有目录条目。作者的 Derecho 说明将 ocean/coastal 生产运行目录及链接数据列为 scratch 资产，复跑需要匹配的输入和运行配置</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/README_Build_Run.md">作者构建及运行入口</a> · <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/real_case_multires_derecho_build/README.md">Derecho 共享构建与运行目录说明</a> · <a href="https://github.com/wrf-model/WRF/tree/v4.8.0">原版 CPU 源码</a> · <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels">ERA5</a> · <a href="https://registry.opendata.aws/wrf-cmip6/">EC-Earth3 强迫归档</a></p>
+<h2>已移植的 namelist 选项</h2>
+<p>以下是正文表 1 的组件能力清单。个案实际选择见后面的实验表。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>GPU 端相关设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动力核、平流、halo</td>
+<td>周期、指定或开放侧边界，正定标量平流，<code>km_opt=4</code>，<code>diff_opt=1,2</code>；RSL_LITE halo 支持 GPU-aware MPI</td>
+</tr>
+<tr>
+<td>LES</td>
+<td>1.5 阶 TKE、三维 Smagorinsky、NBA，<code>km_opt=2,3</code>，<code>sfs_opt=1,2</code></td>
+</tr>
+<tr>
+<td>微物理</td>
+<td>Kessler、WSM5、WSM6、WSM7（<code>mp_physics=1,4,6,24</code>），Thompson 及气溶胶感知 Thompson（<code>8,28</code>）；HAILCAST <code>hailcast_opt=1</code></td>
+</tr>
+<tr>
+<td>对流</td>
+<td>KF-Eta、BMJ、Tiedtke、New Tiedtke（<code>cu_physics=1,2,6,16</code>），Deng 浅对流（<code>shcu_physics=5</code>）</td>
+</tr>
+<tr>
+<td>辐射</td>
+<td>RRTMG 长波、短波及 McICA（<code>ra_lw_physics=4</code>、<code>ra_sw_physics=4</code>）</td>
+</tr>
+<tr>
+<td>近地层和边界层</td>
+<td>修订 MM5 与 MYJ 近地层（<code>sf_sfclay_physics=1,2</code>），YSU、MYJ 与 MYNN PBL（<code>bl_pbl_physics=1,2,5</code>）</td>
+</tr>
+<tr>
+<td>陆面和湖泊</td>
+<td>slab、Noah、Noah-MP（<code>sf_surface_physics=1,2,4</code>），CLM 湖泊（<code>sf_lake_physics=1</code>）。<code>NOAHMP_GPU_FORCE_HOST=1</code> 强制 Noah-MP host 路径，VIC 径流等未支持选项也回退至 host</td>
+</tr>
+<tr>
+<td>Nudging</td>
+<td><code>grid_fdda=2</code> 为谱 nudging（保留波数投影）；<code>grid_fdda=1</code> 为分析 nudging，地表 nudging 仍由 host 执行</td>
+</tr>
+<tr>
+<td>WRF-Solar</td>
+<td><code>swint_opt=1,2</code>、<code>solar_diagnostics=1</code>、<code>aer_opt=1,2,3</code>、<code>icloud=3</code>，包括 FARMS 短波</td>
+</tr>
+<tr>
+<td>WRF-Fire</td>
+<td><code>ifire=2</code>，SFIRE 水平集、燃料、热和烟释放、燃料湿度和飞火</td>
+</tr>
+<tr>
+<td>WRF-Hydro</td>
+<td>单独 <code>WRF_HYDRO</code> 构建，<code>rt_option=1</code>、<code>channel_option=1,2,3</code>，<code>rt_option=2</code> 走 host</td>
+</tr>
+<tr>
+<td>历史输出</td>
+<td><code>nio_tasks_per_group&gt;0</code>，独立 I/O rank，64 位缓冲区</td>
+</tr>
+</tbody>
+</table>
+<h2>受控算例与区域应用</h2>
+<p>正文表 3 有五个算例系列。Ocean 与 Coastal 使用相同日期、分辨率和物理方案，以地表类型作为控制变量。Ocean 为纯海洋域，Coastal 覆盖美国路易斯安那州沿岸，5 km 和 2.5 km 的覆盖范围相同，1 km 使用相同中心。所有系列使用 RRTMG、YSU、修订 MM5 近地层、Noah-MP 与自适应时间步。CPU 与 GPU 比对的初边界输入逐字节一致。</p>
+<table>
+<thead>
+<tr>
+<th>系列</th>
+<th>网格与投影</th>
+<th>强迫与完整积分时段（UTC）</th>
+<th>微物理、对流和辐射调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ocean</td>
+<td>28°N、130°W，Mercator；5 / 2.5 / 1 km 对应 250×250×60 / 500×500×60 / 1000×1000×60</td>
+<td>ERA5，2020-07-15 00:00 至 07-22 00:00</td>
+<td>WSM6（<code>mp_physics=6</code>），无积云参数化（<code>cu_physics=0</code>），RRTMG 每 5 分钟</td>
+</tr>
+<tr>
+<td>Coastal</td>
+<td>29.5°N、91.5°W，Mercator；三组尺寸同 Ocean</td>
+<td>ERA5，同 Ocean；正文图 4 的 1 km 比对取首 72 小时</td>
+<td>同 Ocean</td>
+</tr>
+<tr>
+<td>WUS 45 km</td>
+<td>34.3°N、115.3°W，Lambert conformal；300×240×60</td>
+<td>ERA5，2013-08-01 00:00 至 08-31 00:00</td>
+<td>Thompson（<code>mp_physics=8</code>），Tiedtke（<code>cu_physics=6</code>），RRTMG 每 9 分钟</td>
+</tr>
+<tr>
+<td>WUS 45 km 谱 nudging</td>
+<td>同 WUS 45 km</td>
+<td>同 WUS 45 km</td>
+<td>同 WUS 45 km；<code>grid_fdda=2</code>，沿两方向各保留 3 个波数，约束 PBL 以上的风、温度和位势</td>
+</tr>
+<tr>
+<td>WUS 9 km</td>
+<td>33.4°N、113.7°W，Lambert conformal；651×701×60，网格位于 45 km 外域内</td>
+<td>ERA5，同 WUS 45 km；论文性能和七日场使用 2013-08-01 00:00 至 08-08 00:00 的积分窗口</td>
+<td>同 WUS 45 km 常规组</td>
+</tr>
+<tr>
+<td>CONUS 6 km</td>
+<td>37.0°N、90.0°W，Lambert conformal；1130×800×51，域约 11–59°N</td>
+<td>EC-Earth3，2030-08-01 00:00 至 08-08 00:00</td>
+<td>Thompson（<code>mp_physics=8</code>），无积云参数化（<code>cu_physics=0</code>），RRTMG 每 9 分钟</td>
+</tr>
+</tbody>
+</table>
+<p>应用算例的最大地形高度依次为 WUS 45 km 3,715 m、WUS 9 km 3,697 m、CONUS 6 km 4,010 m。WUS 水汽约用三天建立，CONUS 初始水汽最大值约 <code>2.3e-2 kg/kg</code>。WUS 9 km 和 CONUS 6 km 图 8–10 取 00 UTC 8 月 1 日到 21 UTC 8 月 7 日的 56 帧三小时输出。GPU 移植的在线嵌套在论文中列为待验证能力。 <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">正文第 1、5 节、图 3、表 3</a></p>
+<h3>十组性能对照</h3>
+<p>表 4 的受控组为含辐射的 20 分钟窗口，记平均秒/步，排除初始化。应用组为共同积分期的 WRF 主循环计时之和，含历史文件写出及边界读取。表中受控组用时为秒/步，区域应用为秒。每节点加速比按总加速比乘 CPU 节点数再除以 GPU 节点数。WUS 45 km 的两张 GPU 按作者的半节点计量。</p>
+<table>
+<thead>
+<tr>
+<th>算例</th>
+<th>A100 / CPU 节点数</th>
+<th style="text-align:right">GPU 用时</th>
+<th style="text-align:right">CPU 用时</th>
+<th style="text-align:right">总加速</th>
+<th style="text-align:right">节点加速</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ocean 5 km</td>
+<td>4 / 1</td>
+<td style="text-align:right">0.0613</td>
+<td style="text-align:right">0.2143</td>
+<td style="text-align:right">3.49×</td>
+<td style="text-align:right">3.49×</td>
+</tr>
+<tr>
+<td>Ocean 2.5 km</td>
+<td>4 / 2</td>
+<td style="text-align:right">0.1250</td>
+<td style="text-align:right">0.4328</td>
+<td style="text-align:right">3.46×</td>
+<td style="text-align:right">6.9×</td>
+</tr>
+<tr>
+<td>Ocean 1 km</td>
+<td>8 / 8</td>
+<td style="text-align:right">0.1941</td>
+<td style="text-align:right">0.3968</td>
+<td style="text-align:right">2.04×</td>
+<td style="text-align:right">8.2×</td>
+</tr>
+<tr>
+<td>Coastal 5 km</td>
+<td>4 / 1</td>
+<td style="text-align:right">0.0639</td>
+<td style="text-align:right">0.2147</td>
+<td style="text-align:right">3.36×</td>
+<td style="text-align:right">3.4×</td>
+</tr>
+<tr>
+<td>Coastal 2.5 km</td>
+<td>4 / 2</td>
+<td style="text-align:right">0.1293</td>
+<td style="text-align:right">0.4385</td>
+<td style="text-align:right">3.39×</td>
+<td style="text-align:right">6.8×</td>
+</tr>
+<tr>
+<td>Coastal 1 km</td>
+<td>8 / 8</td>
+<td style="text-align:right">0.2016</td>
+<td style="text-align:right">0.4109</td>
+<td style="text-align:right">2.04×</td>
+<td style="text-align:right">8.2×</td>
+</tr>
+<tr>
+<td>WUS 45 km · 30 日</td>
+<td>2 / 1</td>
+<td style="text-align:right">2,606</td>
+<td style="text-align:right">4,905</td>
+<td style="text-align:right">1.88×</td>
+<td style="text-align:right">3.8×</td>
+</tr>
+<tr>
+<td>WUS 45 km 谱 nudging · 30 日</td>
+<td>2 / 1</td>
+<td style="text-align:right">3,520</td>
+<td style="text-align:right">6,866</td>
+<td style="text-align:right">1.95×</td>
+<td style="text-align:right">3.9×</td>
+</tr>
+<tr>
+<td>WUS 9 km · 7 日</td>
+<td>4 / 1</td>
+<td style="text-align:right">3,076</td>
+<td style="text-align:right">18,895</td>
+<td style="text-align:right">6.14×</td>
+<td style="text-align:right">6.14×</td>
+</tr>
+<tr>
+<td>CONUS 6 km · 7 日</td>
+<td>8 / 4</td>
+<td style="text-align:right">5,298</td>
+<td style="text-align:right">23,780</td>
+<td style="text-align:right">4.49×</td>
+<td style="text-align:right">9.0×</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">正文表 4 与图 11</a> · <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase40_paper_retiming_20261013/controlled/RESULTS.md">作者受控重计时</a> · <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase40_paper_retiming_20261013/wus/RESULTS.md">作者 WUS 重计时与输入一致性记录</a></p>
+<h2>正确性门槛和数值试验</h2>
+<table>
+<thead>
+<tr>
+<th>验证</th>
+<th>实验及判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate 1 · 逐调用</td>
+<td>同一次积分中将相同输入传给旧版和新版，逐输出核查最大 1 ULP。Noah-MP、活跃对流柱、MYJ/MYNN、FARMS、Deng、SFIRE 水平集、NBA 应力、WRF-Hydro 河道走 GPU 版本间对照。Noah-MP 另用 48 小时 CPU 积分和 1 ULP 初值扰动建立误差底线</td>
+</tr>
+<tr>
+<td>Gate 2 · 重复与版本一致性</td>
+<td>相同二进制重复运行要求逐字节相同。保留原算术的改动还与已验收版本比对</td>
+</tr>
+<tr>
+<td>Gate 3 · 5 km 七日对照</td>
+<td>GPU 对原版 CPU WRF，逐项核查 T2、Q2、PSFC、地表下行长波、地表下行短波及顶层出射长波。每项 RMSE 须不超过已验收版本的 1.10 倍；保留算术的生产安装逐字节核对 Ocean 的 43 个、Coastal 的 37 个历史文件。接受的改动合并后重跑门槛</td>
+</tr>
+<tr>
+<td>缺陷验证</td>
+<td>表 2 的 YSU FMA 和融合短波求解器由逐调用发现，队列竞争由重复运行发现，RRTMG 云层 FMA 操作数顺序由七日同一性发现。湿输入检出 New Tiedtke 611 对 0 个对流柱，强制 host replay 与长 CONUS 积分检出 Noah-MP 第 28.9 日回放错误，独立审计检出跨 MPI 分块比较器被全局属性阻断</td>
+</tr>
+<tr>
+<td>Ocean / Coastal · 图 4、5、S7</td>
+<td>逐时计算域 RMSE、对 CPU 空间标准差归一化，另比较日域均值和七日平均图。5 km Ocean 七日平均逐时 RMSE 为 T2 0.084 K、Q2 0.28 g/kg、PSFC 1.8 Pa；Coastal T2 在 5 / 2.5 / 1 km 为 0.120 / 0.165 / 0.138 K。受控组 CPU 和 GPU 的降水、近地温湿和地面压力均纳入核对</td>
+</tr>
+<tr>
+<td>WUS 45 km · 图 6</td>
+<td>无 nudging 基准 CPU/GPU 对照，另做 3 个初始位温移动 1 ULP 的 GPU 成员。未扰动 GPU 加 3 个成员形成 6 个 GPU 对，三小时输出以五日窗计算 RMSE。27 个变量/层的六项统计为首日 RMSE、末十天瞬时 RMSE、30 日均图 RMSE、绝对域均偏差、日均 Welch t 检验显著面积比例（p&lt;0.05）、30 日均图相关</td>
+</tr>
+<tr>
+<td>CONUS 6 km · 图 7</td>
+<td>未扰动 CPU/GPU 加 4 个 CPU 扰动及 4 个 GPU 扰动。各成员初始位温及水平风分量随机正负移动 1 ULP，分别与同平台未扰动组配对。25 个变量/层，00 UTC 8 月 1 日至 21 UTC 8 月 3 日的三小时输出，按 12 小时段计算 RMSE（末窗至 69 h）</td>
+</tr>
+<tr>
+<td>WUS 9 km 与 CONUS 6 km · 图 8–10、S10</td>
+<td>对照 T2、Q2、PSFC 和累计降水均图及归一化误差、偏差、相关和显著面积；垂直剖面覆盖 1000–100 hPa，检查温度、水汽、风速、云量。七日均图 T2 RMSE 为 0.044 / 0.135 K，降水图相关 0.98 / 0.72</td>
+</tr>
+<tr>
+<td>WUS 45 km 谱 nudging · 图 S8、S9</td>
+<td>30 日 GPU/CPU 各跑 nudging 开关对照，检查均图、日域均值、末十天瞬时差及显著面积。T2 均图 RMSE 由 0.39 降至 0.15 K，500 hPa 温度域均偏差由 0.125 降至 0.005 K</td>
+</tr>
+<tr>
+<td>CONUS 6 km · 谱 nudging 短测</td>
+<td>6 小时，GPU 投影、host FFT、CPU 参照。首步 GPU/CPU nudging 倾向相对 RMS 约 <code>1.9e-3</code>，6 小时 nudging 信号相差在 0.6% 内</td>
+</tr>
+<tr>
+<td>CONUS 6 km · 分析 nudging 短测</td>
+<td>6 小时，<code>grid_fdda=1</code>，同一二进制的 GPU 与 host nudging 输出逐字节相同，6 小时信号相对原版 CPU WRF 相差在 0.03% 内；平均步耗时由 0.547 降至 0.246 s</td>
+</tr>
+<tr>
+<td>5 km · CPU 版本/编译器归因</td>
+<td>60 小时，从 CPU WRF 4.7.0 至原版 4.8.0 的云水混合比增量 55.1%；ifort 换为 nvfortran 再增 0.79%；移植源码走 CPU 再增 0.61%</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">正文第 4、6.1 节与表 2</a> · <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf">补充图 S6–S10</a> · <a href="https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase39_fdda_analysis_install_20261013">作者分析 nudging 安装记录</a></p>
+<p>七日诊断中，图 10 的 27 项包括 T2、Q2、U10、V10、PSFC、柱最大云量、总/积云/网格尺度累积降水，以及 850、500、200 hPa 上的温度、水汽、U、V、云量、云水加云冰。总降水为 <code>RAINC + RAINNC + RAINSH</code>。七日日均降水的末日缺完整累计，用完整日作图。垂直诊断沿对数压力线性插值，风速先把风分量移到质量点再计算，并用两组都在地面以上的采样。 <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">图 10</a> · <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf">图 S8–S10</a></p>
+<h2>缩放、内存及性能剖析</h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>对照设置和作者参照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陆面负担 · 图 12</td>
+<td>Coastal 在 5 / 2.5 / 1 km 的陆地比例为 49.6% / 49.6% / 46.4%。固定 MPI 分块，比较 Coastal 减 Ocean 的含辐射 20 分钟平均步耗时。用 4 A100（2×2）跑三个分辨率，另用 8 A100（4×2）跑 1 km。按最繁忙 rank 的 <code>LANDMASK</code> 统计陆柱数。四组优化前陆面开销为 55.6%、67.0%、80.2%、77.8%，优化后为 3.5–5.4%，每个陆柱的拟合斜率由 1.221 降至 0.045 μs</td>
+</tr>
+<tr>
+<td>强缩放 · 图 13a</td>
+<td>Ocean 5 km 较早二进制的 1 / 2 / 4 A100 平均步耗时 0.224 / 0.134 / 0.093 s，2.5 km 为 0.816 / 0.342 / 0.190 s。Ocean 1 km 较晚二进制的 4 / 8 A100 为 0.387 / 0.218 s。单条曲线固定二进制，并保留完整辐射周期</td>
+</tr>
+<tr>
+<td>内存 · 图 13b</td>
+<td><code>nvidia-smi memory.used</code> 取各 GPU 的峰值。2.5 km 单卡 33.7 GiB，1 km 四卡 / 八卡每卡 31.9 / 26.5 GiB。CONUS 6 km 八卡、每卡约 113,000 柱，谱 nudging 开/关的峰值分别为 30.8 / 29.8 GiB</td>
+</tr>
+<tr>
+<td>MPI · 图 S11</td>
+<td>Ocean 1 km、8 A100，比较 Open MPI/TCP 与 GPU-aware Cray MPICH/Slingshot，以 Nsight Systems 对照普通步。追踪普通步由 281.9 ms 降至 212.0 ms，MPI 等待由 64.5 ms 降至 17.3 ms，平均步缩短 15.6%，4 到 8 卡的普通步扩展效率由 73% 升到 89%</td>
+</tr>
+<tr>
+<td>整步剖析 · 图 14</td>
+<td>Ocean 1 km 与 CONUS 6 km 各用两节点、8 A100，逐 rank 记录 CUDA/MPI 后跨 rank 平均。覆盖完整辐射周期，追踪窗口平均步为 214 / 216 ms。动力 56.4% / 45.4%，辐射 13.5% / 10.2%，微物理 8.6% / 13.5%，PBL 与近地层 3.6% / 2.8%，Noah-MP 0.3% / 2.1%，其余内核和拷贝 3.5% / 2.8%，halo/MPI 等待 7.4% / 15.8%，host/发射空档 6.8% / 7.4%。追踪开销 6.6% / 5.8%</td>
+</tr>
+<tr>
+<td>编译与内存归因 · 第 3、7 节，图 S2–S5</td>
+<td>早期 LES 比较显式驻留与托管内存。主机访问消除后，不含辐射步由 0.464 降至 0.163 s。MPI 初始化前建立 CUDA context 的 5 / 2.5 / 1 km 平均步缩短 21.1% / 20.1% / 11.8%。平流通量融合节省 3–4%，1 km 进一步融合 <code>advance_w</code>/<code>advance_mu_t</code> 节省 3%。1 km 四卡使用持久 scratch 节省 33%，结合内存池阈值 <code>NVCOMPILER_ACC_POOL_THRESHOLD=100</code> 的组合版本由 2.97 降到约 0.64 s/步</td>
+</tr>
+<tr>
+<td>物理与同步归因 · 第 3、7 节，图 S3–S5</td>
+<td>RRTMG 分块与 YSU scratch 调整使 5 km 辐射步和全步分别缩短 67.5% 与 40.5%。Noah-MP 从 AoS 改为 SoA 后大 tile 的列内核吞吐为原来的 1.34 倍，覆盖城市、冰川、海冰后 WUS 9 km 平均步由 2.24 降到 0.45 s。单队列减少等待后，受控组平均步缩短 5.5–11.7%。统一 CUDA stream 的单元试验用来核对异步队列读旧数据</td>
+</tr>
+<tr>
+<td>端到端版本演进 · 第 6.2 节</td>
+<td>5 km 含辐射平均步由 0.315 降至 0.0613 s，约 5.1×。版本演进、整步剖析与表 4 计时各自采用作者标注的构建和窗口</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">正文第 3、6.2、7 节与图 12–14</a> · <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568-supplement.pdf">补充图 S2–S5、S11</a></p>
+<h3>表 5 的性能备选试验</h3>
+<p>作者在 V100 或 A100 上测过下列配置，随后保留各自的基线方案。</p>
+<table>
+<thead>
+<tr>
+<th>变更</th>
+<th>观测量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显式设备驻留</td>
+<td>16.9 s/步，托管内存 1.566 s/步；减少同步的一组崩溃</td>
+</tr>
+<tr>
+<td><code>advance_w</code> CUDA graphs</td>
+<td>耗时 −0.13%，小于重复波动</td>
+</tr>
+<tr>
+<td>早期短波求解器沿 g-point 向量化</td>
+<td>耗时 3.2 倍，工作集 3.3 MB → 374 MB</td>
+</tr>
+<tr>
+<td>长波柱分配到向量 lane</td>
+<td>A100 耗时 +3.81%</td>
+</tr>
+<tr>
+<td>短波寄存器限制 128、96</td>
+<td>辐射步 +1.6–2.3%</td>
+</tr>
+<tr>
+<td>Noah-MP 寄存器限制 64</td>
+<td>吞吐为无限制配置的 0.60 倍</td>
+</tr>
+<tr>
+<td>11 次 <code>cudaMemPrefetchAsync</code></td>
+<td>耗时 +0.3%</td>
+</tr>
+<tr>
+<td><code>-Mstack_arrays</code></td>
+<td>托管内存下非法地址</td>
+</tr>
+<tr>
+<td>内区计算与 halo 重叠</td>
+<td>耗时 +1.5%</td>
+</tr>
+<tr>
+<td>host 上滞后一拍执行辐射</td>
+<td>GPU 普通步 +28%</td>
+</tr>
+<tr>
+<td>只把 Noah-MP 输出映射移到设备</td>
+<td>平均步 +0.9%；输入和输出映射一起移动为 −8.4%</td>
+</tr>
+<tr>
+<td>四卡改成 1×4 或 4×1</td>
+<td>相比 2×2 分别 +6.8% 与 +3.4%</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">正文第 7 节、表 5</a></p>
+<p>表 6 记录移植中发现的四类原版 WRF v4.8.0 问题及触发条件。YSU 包装器在缺少云水或云冰时可能散布未初始化数据，YSU 柱算法搜索最低 500 m 时可越界，Noah-MP MMF 地下水选项从重启开始时可令 <code>STEPWTD=0</code>，Kessler 步内降水只留末次沉降子步且硬编码的第 1 层在 <code>kts&gt;1</code> 时无效。论文的五个主算例包含云水及云冰，使用的微物理和地下水配置避开了所述 Kessler 和 MMF 路径。 <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7568/egusphere-2026-7568.pdf">正文表 6</a></p>
+<h2>作者 namelist 与复现所需输入</h2>
+<ul>
+<li><strong>Ocean 5 km 七日 gate。</strong> 仓库保留 phase 38 的实际 GPU <code>namelist.input</code>，首域 <code>max_dom=1</code>、2×2 计算分块、6 小时边界间隔、<code>history_interval=60</code>、<code>frames_per_outfile=4</code>、<code>time_step=120</code>、<code>starting_time_step=180</code>、<code>target_cfl=1.2</code>、<code>diff_opt=2</code>、<code>km_opt=4</code>。该归档配置 <code>nio_tasks_per_group=0</code>。 <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase38_conus_followup_20261012/combined/logs/ocean7d_C1.7805595.desched1/namelist.input">Ocean 七日运行 namelist</a></li>
+<li><strong>受控重计时。</strong> 作者 phase 40 记录二进制 <code>46b9c755</code> 和 <code>c42f4a4e</code> 在同一分配上按 A–N–N–A 各重复两次，计时丢弃前三个样本。该日志的四卡对照关闭 quilting，八卡为两节点各一 I/O rank；正文表 4 的说明给的是每 GPU 节点一个 I/O rank。复跑时逐组记录这项口径差异，并分别保存运行和时序证据。 <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase40_paper_retiming_20261013/controlled/RESULTS.md">重计时日志</a></li>
+<li><strong>CONUS 6 km。</strong> 仓库保留用于 MPI 分块诊断的七日 namelist，单域 4×2、6 小时边界间隔、每 180 分钟输出、每文件 8 帧、<code>time_step=36</code>、<code>starting_time_step=120</code>、<code>target_cfl=1.2</code>、<code>io_form_history=11</code>、<code>grid_fdda=0</code>。另有七日运行和对照日志。 <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase38_conus_followup_20261012/decomp/infra/namelist.input">CONUS namelist</a> · <a href="https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase38_conus_followup_20261012/conus7d">CONUS 七日对照</a></li>
+<li><strong>Nudging 与 gate。</strong> 作者提供谱 nudging 的 namelist 生成脚本及 CPU/GPU 比较入口，还有分析 nudging、四类 5 km gate 和 Noah-MP 土地、冰川、海冰等 fixtures。 <a href="https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase33_fdda_port_20261010/infra">谱 nudging 脚本</a> · <a href="https://github.com/fzhao70/WRF-GPU/blob/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/phase39_fdda_analysis_install_20261013/infra/gate.pbs">Gate 运行器</a> · <a href="https://github.com/fzhao70/WRF-GPU/tree/529d9e2dbcec8920941b0dfeb16e515c425280a6/diagnostics/noah_port/fixtures">Noah 陆面 fixtures</a></li>
+</ul>
+<p>公开记录给出了五类域和核心物理设置。严格复跑仍需要为各 arm 核齐 WPS 地理与垂直网格参数、完整生产 namelist、逐文件初边界与 nudging 输入、扰动成员的种子或已扰动的初场，以及对应版本的 CPU/GPU 历史文件。上面两份公开 namelist 对应各自的日志或诊断，使用前应和目标 arm 的输出频率、分块及构建版本对齐。</p>
+<h2>EMH 运行记录</h2>
+<p>EMH 的 <code>em_les_a100_smoke</code> 使用上述冻结提交和 EMH 本地构建补丁，在 A100 上以 1 秒步长积分 10 分钟。Slurm 358926 完成 600 步，写出 0、5 和 10 分钟三个时次，日志记录 1,022,004 次 CUDA 内核启动，检查的六个状态字段均为有限值。论文的受控、区域和性能实验当前为配置登记。 <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?task=zhao_2026_wrf_gpu">Simulation Gallery</a></p>
+</article></main></body></html>

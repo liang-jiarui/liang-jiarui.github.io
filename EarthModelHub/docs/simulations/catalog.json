@@ -17500,6 +17500,114 @@
     }
   },
   {
+    "id": "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
+    "task": "elm_crop_ne4_smoke",
+    "name": "elm_ne4_crop_crujra25_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4pg2 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 5 天",
+    "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne4pg2_ne4pg2",
+    "group": "ELM BGC-CROP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput26",
+          "cores": 4
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "0cf74b2d47ee44a1bc0a4a3dce6efba3",
+        "status": "running",
+        "started_at": "2026-12-09T00:17:23Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "8feb18e7cdb144f4b9f6f8454c9f7cf0",
+        "status": "failed",
+        "started_at": "2026-12-09T00:16:19Z",
+        "finished_at": "2026-12-09T00:16:20Z"
+      }
+    ],
+    "created_at": "2026-12-09T00:14:43Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_crop_crujra25_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d"
+      ]
+    }
+  },
+  {
+    "id": "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
+    "task": "elm_crop_ne4_smoke",
+    "name": "elm_ne4_crop_crujra3q_5d",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · ne4pg2 雨养作物双强迫短测",
+    "task_about": "",
+    "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 5 天",
+    "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+    "res": "ne4pg2_ne4pg2",
+    "group": "ELM BGC-CROP",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-06",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T00:15:51Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_crop_crujra3q_5d/run"
+      ],
+      "models": [
+        "EarthModelHub/model/e3sm/E3SM_v3_0_2"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d"
+      ]
+    }
+  },
+  {
     "id": "@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
     "task": "elm_v1_cnp_validation",
     "name": "elm_v1_cnp_f19_smoke",
@@ -38159,10 +38267,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.708839349657914,
-    "estimated_finish_at": "2026-12-09T11:38:01Z",
-    "model_date": "0340-02-27",
-    "model_date_observed_at": "2026-12-09T00:11:19Z",
+    "live_speed_sypd": 43.91376349830198,
+    "estimated_finish_at": "2026-12-09T11:34:49Z",
+    "model_date": "0340-06-16",
+    "model_date_observed_at": "2026-12-09T00:21:07Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38544,10 +38652,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 16.052753813001132,
-    "estimated_finish_at": "2026-12-18T13:51:26Z",
-    "model_date": "0207-05-20",
-    "model_date_observed_at": "2026-12-09T00:11:09Z",
+    "live_speed_sypd": 15.947768252128016,
+    "estimated_finish_at": "2026-12-18T15:22:35Z",
+    "model_date": "0207-06-27",
+    "model_date_observed_at": "2026-12-09T00:20:59Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -38837,10 +38945,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.05057369680162,
-    "estimated_finish_at": "2026-12-13T14:47:42Z",
-    "model_date": "0162-08-07",
-    "model_date_observed_at": "2026-12-09T00:11:20Z",
+    "live_speed_sypd": 43.0027397260274,
+    "estimated_finish_at": "2026-12-13T14:55:03Z",
+    "model_date": "0162-11-22",
+    "model_date_observed_at": "2026-12-09T00:21:07Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -50556,10 +50664,6 @@
       "sypd": 31.1,
       "source": "model_timing"
     },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T00:21:06Z"
-    },
     "run_notices": [
       {
         "run_id": "legacy-71cf653a51095c2912ba24adceee100c",
@@ -50625,10 +50729,6 @@
     "simulation_speed": {
       "sypd": 31.1,
       "source": "model_timing"
-    },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T00:21:03Z"
     },
     "run_notices": [
       {

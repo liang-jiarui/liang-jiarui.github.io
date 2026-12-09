@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T00:14:43Z",
+  "updated_at": "2026-12-09T00:24:33Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7627,6 +7627,50 @@
         "smoke"
       ],
       "description": "沿用一天短测配置，从同一初态积分 2010 年 1 月，归档终点重启和大气月平均。"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 5 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_5d",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-06",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
+        "E3SM_v3_0_2",
+        "ELM BGC-CROP",
+        "ELM · ne4pg2 雨养作物双强迫短测",
+        "e3sm",
+        "elm_crop_ne4_smoke",
+        "elm_ne4_crop_crujra25_5d",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 5 天",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_5d",
+      "keywords": [
+        "0001-01-01",
+        "0001-01-06",
+        "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
+        "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
+        "E3SM_v3_0_2",
+        "ELM BGC-CROP",
+        "ELM · ne4pg2 雨养作物双强迫短测",
+        "e3sm",
+        "elm_crop_ne4_smoke",
+        "elm_ne4_crop_crujra3q_5d",
+        "ne4pg2_ne4pg2",
+        "smoke"
+      ],
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。"
     },
     {
       "id": "emh:simulation:@elm_v1_cnp_validation/e3sm/E3SM_v1_0_0/f19_smoke",
@@ -34758,6 +34802,16 @@
       ]
     },
     {
+      "id": "emh:task:elm_crop_ne4_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "ELM · ne4pg2 雨养作物双强迫短测",
+      "url": "../EarthModelHub/docs/simulations/?task=elm_crop_ne4_smoke",
+      "keywords": [
+        "elm_crop_ne4_smoke"
+      ]
+    },
+    {
       "id": "emh:task:elm_v1_cnp_validation",
       "hub": "EMH",
       "type": "Task",
@@ -42237,6 +42291,35 @@
   ],
   "recent": [
     {
+      "id": "emh:task:elm_crop_ne4_smoke",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "ELM · ne4pg2 雨养作物双强迫短测",
+      "url": "../EarthModelHub/docs/simulations/?task=elm_crop_ne4_smoke",
+      "date": "2026-12-09T00:24:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 2.5 · 5 天",
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra25_5d",
+      "date": "2026-12-09T00:24:33Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra3q_5d",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM · ne4pg2 · BGC-CROP · CRU-JRA 3Q · 5 天",
+      "description": "常规 BGC-CN 雨养作物，1850 边界。模拟第 1 年对应气象 1901 年。地表输入由 scripts/e3sm/prepare_ne4_crop_surface.py 生成。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40elm_crop_ne4_smoke%2Fe3sm%2FE3SM_v3_0_2%2Felm_ne4_crop_crujra3q_5d",
+      "date": "2026-12-09T00:24:33Z",
+      "change": "added"
+    },
+    {
       "id": "emh:simulation:@gcadj_modern_co_fire/gcadj/gcadj_hemco_tang_2023/fcsd_hco_202307_merra2_gfed4_na_no_minus01",
       "hub": "EMH",
       "type": "Simulation",
@@ -42673,36 +42756,6 @@
       "title": "CLM-JAX · f19 · CRU-JRA 2.5 · 1850–2023 · Rainfed",
       "description": "从同强迫 Post-AD 的 0961-01-01 终点初始化，1850–1900 循环强迫，1901 起逐年匹配。等候重启及瞬变适配。",
       "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_crujra25_historical",
-      "date": "2026-12-06T12:17:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_crujra25_postad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX · f19 · CRU-JRA 2.5 · Post-AD 600y · Rainfed",
-      "description": "从同强迫 AD 的 0361-01-01 终点重启，关闭加速分解。等待上游重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_crujra25_postad",
-      "date": "2026-12-06T12:17:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_crujra25_smoke",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX v3.2.46 · f19 · CRU-JRA 2.5 · AD 短测",
-      "description": "共用 FireEarth CLM5.0 f19 AD 案例的生效陆面 namelist，选用 CRU-JRA 2.5 强迫。在 gpu01 检查重启、强迫和 AD 配置兼容性。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_crujra25_smoke",
-      "date": "2026-12-06T12:17:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@clmjax/clmjax/v3.2.46/f19_crujra3q_ad",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CLM-JAX · f19 · CRU-JRA 3Q · AD 360y · Rainfed",
-      "description": "冷启动，保留 spinup_state=2。待 CLM-JAX 支持参考 AD 配置及输入。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40clmjax%2Fclmjax%2Fv3.2.46%2Ff19_crujra3q_ad",
       "date": "2026-12-06T12:17:47Z",
       "change": "added"
     },

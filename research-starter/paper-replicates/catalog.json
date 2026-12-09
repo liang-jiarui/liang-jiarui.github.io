@@ -278,7 +278,381 @@
         ]
       },
       "report_summary": "The report records the paper and supplement settings, the frozen source, available namelists and input gaps. EMH completed the single-A100 em_les smoke test. Paper benchmark runs are pending.",
-      "report_digest": "000199e4e329347e4cd48d4cd3f9a191b93c06a00f9867a7588de0e8f451582e"
+      "report_digest": "000199e4e329347e4cd48d4cd3f9a191b93c06a00f9867a7588de0e8f451582e",
+      "experiment_groups": [
+        {
+          "title": "CPU/GPU 基准对照 · 10 组。共同配置为 YSU、修订 MM5、Noah-MP、自适应步长",
+          "experiments": [
+            {
+              "id": "ocean-5km",
+              "label": "Ocean 5 km",
+              "configuration": "250×250×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。",
+              "reference": "表 3–4，图 4–5、11。GPU / CPU 为 0.0613 / 0.2143 s/步，3.49×。"
+            },
+            {
+              "id": "ocean-2p5km",
+              "label": "Ocean 2.5 km",
+              "configuration": "500×500×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。",
+              "reference": "表 3–4，图 4–5、11。GPU / CPU 为 0.1250 / 0.4328 s/步，3.46×。"
+            },
+            {
+              "id": "ocean-1km",
+              "label": "Ocean 1 km",
+              "configuration": "1000×1000×60，Mercator，28°N 130°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。",
+              "reference": "表 3–4，图 4–5、11。GPU / CPU 为 0.1941 / 0.3968 s/步，2.04×。"
+            },
+            {
+              "id": "coastal-5km",
+              "label": "Coastal 5 km",
+              "configuration": "250×250×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 1 CPU 节点，20 分钟含辐射窗口。",
+              "reference": "表 3–4，图 4–5、11。GPU / CPU 为 0.0639 / 0.2147 s/步，3.36×。"
+            },
+            {
+              "id": "coastal-2p5km",
+              "label": "Coastal 2.5 km",
+              "configuration": "500×500×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。4 A100 / 2 CPU 节点，20 分钟含辐射窗口。",
+              "reference": "表 3–4，图 4–5、11。GPU / CPU 为 0.1293 / 0.4385 s/步，3.39×。"
+            },
+            {
+              "id": "coastal-1km",
+              "label": "Coastal 1 km",
+              "configuration": "1000×1000×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。",
+              "reference": "表 3–4，图 4–5、11。GPU / CPU 为 0.2016 / 0.4109 s/步，2.04×。"
+            },
+            {
+              "id": "wus-45km",
+              "label": "WUS 45 km · 常规",
+              "configuration": "300×240×60，Lambert，34.3°N 115.3°W。ERA5，2013-08-01 至 08-31。Thompson、Tiedtke、RRTMG 9 分钟，关闭 nudging。2 A100 / 1 CPU 节点。",
+              "reference": "表 3–4，图 6、11。2,606 / 4,905 s，1.88×。"
+            },
+            {
+              "id": "wus-45km-spectral",
+              "label": "WUS 45 km · 谱 nudging",
+              "configuration": "沿用 45 km 常规组；grid_fdda=2，x/y 各 3 个波数，约束边界层以上的风、温度、位势。2 A100 / 1 CPU 节点，30 日。",
+              "reference": "表 4，图 S8–S9。3,520 / 6,866 s，1.95×。"
+            },
+            {
+              "id": "wus-9km",
+              "label": "WUS 9 km",
+              "configuration": "651×701×60，Lambert，33.4°N 113.7°W。ERA5，2013-08-01 至 08-31，计时取前 7 日。Thompson、Tiedtke、RRTMG 9 分钟。4 A100 / 1 CPU 节点。",
+              "reference": "表 3–4，图 8、10–11。3,076 / 18,895 s，6.14×。"
+            },
+            {
+              "id": "conus-6km",
+              "label": "CONUS 6 km",
+              "configuration": "1130×800×51，Lambert，37.0°N 90.0°W。EC-Earth3，2030-08-01 至 08-08。Thompson，关闭积云参数化，RRTMG 9 分钟。8 A100 / 4 CPU 节点。",
+              "reference": "表 3–4，图 9–11。5,298 / 23,780 s，4.49×。"
+            }
+          ]
+        },
+        {
+          "title": "正确性门槛 · 第 4 节、图 S6",
+          "experiments": [
+            {
+              "id": "gate-per-call",
+              "label": "Gate 1 · 逐调用核对",
+              "configuration": "同次运行对旧版和新版调用传入相同输入，逐输出比较 1 ULP；舍入敏感方案走 GPU 版本间比较。",
+              "reference": "第 4 节，图 S6。"
+            },
+            {
+              "id": "gate-repeat",
+              "label": "Gate 2 · 重复一致性",
+              "configuration": "同一二进制重复运行输出须逐字节一致；保留原算术的改动还比较已接受版本。",
+              "reference": "第 4 节，表 2，图 S6。"
+            },
+            {
+              "id": "gate-seven-day",
+              "label": "Gate 3 · 5 km 七日对照",
+              "configuration": "对原版 CPU WRF 核对 T2、Q2、PSFC、下行长波、下行短波及出射长波，逐项 RMSE ≤已验收版本的 1.10 倍。",
+              "reference": "第 4 节。Ocean 43 个、Coastal 37 个文件。"
+            },
+            {
+              "id": "noahmp-chaos-floor",
+              "label": "Noah-MP · 48 小时扰动",
+              "configuration": "用 1 ULP CPU 初值扰动估计误差底线，再比较 CPU/GPU Noah-MP。",
+              "reference": "第 4 节，图 S6。"
+            }
+          ]
+        },
+        {
+          "title": "区域结果、扰动集合和 nudging · 第 6.1 节",
+          "experiments": [
+            {
+              "id": "controlled-error",
+              "label": "Ocean / Coastal · 多分辨率误差",
+              "configuration": "5 / 2.5 / 1 km，对照逐小时域 RMSE、日域均值和七日均图；图 4 中 Coastal 1 km 为前 72 h。",
+              "reference": "图 4–5、S7。5 km Ocean T2 RMSE 0.084 K。"
+            },
+            {
+              "id": "wus-45km-perturbations",
+              "label": "WUS 45 km · 1 ULP 集合",
+              "configuration": "无 nudging 的 30 日 CPU/GPU 基准，3 个 GPU 位温扰动成员，与未扰动 GPU 组成 6 对，三小时输出分五日窗。",
+              "reference": "图 6。27 个变量/层，6 项误差、显著性和相关统计。"
+            },
+            {
+              "id": "conus-6km-perturbations",
+              "label": "CONUS 6 km · 1 ULP 集合",
+              "configuration": "CPU 和 GPU 各 4 个扰动成员；位温及水平风随机正负移动 1 ULP。首 69 h 取三小时输出与 12 h 窗。",
+              "reference": "图 7。25 个变量/层，8 个同平台扰动对。"
+            },
+            {
+              "id": "wus-9km-seven-day",
+              "label": "WUS 9 km · 七日场",
+              "configuration": "2013-08-01 00 UTC 起 56 帧，3 小时间隔。比较均图、日域均值、垂直剖面和 27 项诊断。",
+              "reference": "图 8、10、S9–S10。T2 均图 RMSE 0.044 K。"
+            },
+            {
+              "id": "conus-6km-seven-day",
+              "label": "CONUS 6 km · 七日场",
+              "configuration": "2030-08-01 00 UTC 起 56 帧，3 小时间隔。诊断口径同 WUS 9 km。",
+              "reference": "图 9–10、S9–S10。T2 均图 RMSE 0.135 K。"
+            },
+            {
+              "id": "wus-spectral-toggle",
+              "label": "WUS 45 km · 谱 nudging 开关",
+              "configuration": "30 日 CPU 和 GPU 各做开关对照，检查末十日误差、月均图与日均 Welch t 检验。",
+              "reference": "图 S8–S9。T2 均图 RMSE 0.39 → 0.15 K。"
+            },
+            {
+              "id": "conus-spectral-six-hour",
+              "label": "CONUS · 6 小时谱 nudging",
+              "configuration": "6 km，GPU 波数投影、host FFT、原版 CPU 参照。",
+              "reference": "第 6.1 节。首步倾向相对 RMS 约 1.9e−3，6 小时信号相差 ≤0.6%。"
+            },
+            {
+              "id": "conus-analysis-six-hour",
+              "label": "CONUS · 6 小时分析 nudging",
+              "configuration": "6 km，grid_fdda=1，同一二进制分别走 GPU 和 host，并与原版 CPU 对照。",
+              "reference": "第 6.1 节。同二进制逐字节一致，0.547 → 0.246 s/步。"
+            },
+            {
+              "id": "cloud-water-build-check",
+              "label": "5 km · CPU 版本和编译器",
+              "configuration": "60 小时。WRF 4.7.0 → 4.8.0、ifort → nvfortran、原版 → 移植源码 host 路径。",
+              "reference": "第 6.1 节。云水增量分别为 55.1%、0.79%、0.61%。"
+            }
+          ]
+        },
+        {
+          "title": "缩放、内存和性能剖析 · 第 3、6.2、7 节",
+          "experiments": [
+            {
+              "id": "land-penalty",
+              "label": "Coastal − Ocean 陆面耗时",
+              "configuration": "三种网格跑四卡 2×2，1 km 另跑八卡 4×2。固定分块，对比 Noah-MP 改造前后。",
+              "reference": "图 12。陆面额外耗时由 55.6–80.2% 降至 3.5–5.4%。"
+            },
+            {
+              "id": "ocean-5km-scaling",
+              "label": "Ocean 5 km · 1/2/4 A100",
+              "configuration": "较早同一二进制，60 层，完整辐射周期平均。",
+              "reference": "图 13。0.224 / 0.134 / 0.093 s/步。"
+            },
+            {
+              "id": "ocean-2p5km-scaling",
+              "label": "Ocean 2.5 km · 1/2/4 A100",
+              "configuration": "较早同一二进制，60 层；单卡峰值 33.7 GiB。",
+              "reference": "图 13。0.816 / 0.342 / 0.190 s/步。"
+            },
+            {
+              "id": "ocean-1km-scaling",
+              "label": "Ocean 1 km · 4/8 A100",
+              "configuration": "较晚同一二进制；每卡峰值 31.9 / 26.5 GiB。",
+              "reference": "图 13。0.387 / 0.218 s/步。"
+            },
+            {
+              "id": "conus-nudging-memory",
+              "label": "CONUS 6 km · nudging 显存",
+              "configuration": "8 A100，谱 nudging 开/关，用 nvidia-smi 取峰值。",
+              "reference": "图 13。每卡 30.8 / 29.8 GiB。"
+            },
+            {
+              "id": "mpi-transports",
+              "label": "Ocean 1 km · MPI 传输",
+              "configuration": "8 A100，两节点 4×2。Open MPI/TCP 对 Cray MPICH/Slingshot，逐 rank 追踪非辐射步。",
+              "reference": "图 S11。MPI 等待 64.5 → 17.3 ms。"
+            },
+            {
+              "id": "ocean-cycle-profile",
+              "label": "Ocean 1 km · 完整辐射周期",
+              "configuration": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。",
+              "reference": "图 14a。214 ms/步，动力 56.4%，辐射 13.5%。"
+            },
+            {
+              "id": "conus-cycle-profile",
+              "label": "CONUS 6 km · 完整辐射周期",
+              "configuration": "两节点 8 A100，Nsight Systems 记录 CUDA/MPI 活动，跨 rank 平均。",
+              "reference": "图 14b。216 ms/步，动力 45.4%，辐射 10.2%。"
+            },
+            {
+              "id": "managed-memory-host-access",
+              "label": "托管内存 · 主机访问",
+              "configuration": "用 Nsight Systems 定位并移植触及 GPU 驻留状态的 host 循环，关闭辐射计时。",
+              "reference": "第 3.1 节，图 S2。不含辐射步 0.464 → 0.163 s。"
+            },
+            {
+              "id": "cuda-context",
+              "label": "CUDA context 与 MPI 初始化顺序",
+              "configuration": "5 / 2.5 / 1 km，对比 MPI_Init 前建立 CUDA context 和原初始化顺序。",
+              "reference": "第 3.1 节。步耗时下降 21.1% / 20.1% / 11.8%。"
+            },
+            {
+              "id": "kernel-fusion",
+              "label": "动力核 · 通量和更新融合",
+              "configuration": "平流通量融合；1 km 再融合 advance_w 与 advance_mu_t。",
+              "reference": "第 3.2 节。分别节省 3–4% 和 3%。"
+            },
+            {
+              "id": "persistent-scratch",
+              "label": "1 km · 持久 scratch 和内存池",
+              "configuration": "4 卡比较逐步分配与持久 scratch；组合构建核对 NVCOMPILER_ACC_POOL_THRESHOLD=100。",
+              "reference": "第 3.2、7 节。持久 scratch 节省 33%，内存池配置的组合步约 0.64 s。"
+            },
+            {
+              "id": "rrtmg-ysu",
+              "label": "5 km · RRTMG 和 YSU",
+              "configuration": "RRTMG 柱分块和 YSU scratch 调整，分别计时含辐射步与平均步。",
+              "reference": "第 3.3 节，图 S3。缩短 67.5% 和 40.5%。"
+            },
+            {
+              "id": "noahmp-layout",
+              "label": "Noah-MP · 数据布局与回退",
+              "configuration": "大 tile 对照 AoS / SoA，另测试城市、冰川、海冰列留在设备。",
+              "reference": "第 3.4 节，图 S4。吞吐 1.34×，WUS 9 km 2.24 → 0.45 s/步。"
+            },
+            {
+              "id": "async-queue",
+              "label": "OpenACC · 异步队列",
+              "configuration": "受控组减少等待，以同一 CUDA stream 做单元核对。",
+              "reference": "第 3.5 节，图 S5。均耗时降低 5.5–11.7%。"
+            }
+          ]
+        },
+        {
+          "title": "作者评估的备选优化 · 表 5",
+          "experiments": [
+            {
+              "id": "explicit-residency",
+              "label": "显式设备驻留",
+              "configuration": "以托管内存为参照，另评估缩小同步范围。",
+              "reference": "16.9 / 1.566 s/步，缩小同步范围的一组崩溃。"
+            },
+            {
+              "id": "cuda-graphs",
+              "label": "CUDA graphs",
+              "configuration": "advance_w 启用 CUDA graphs。",
+              "reference": "−0.13%，小于重复波动。"
+            },
+            {
+              "id": "shortwave-vector-lanes",
+              "label": "短波 g-point 向量化",
+              "configuration": "早期短波求解器沿 g-point 向量化。",
+              "reference": "耗时 3.2×，工作集 3.3 → 374 MB。"
+            },
+            {
+              "id": "longwave-vector-lanes",
+              "label": "长波柱向量 lane",
+              "configuration": "A100 上把 LW 列映射到 vector lane。",
+              "reference": "耗时 +3.81%。"
+            },
+            {
+              "id": "shortwave-register-cap",
+              "label": "短波寄存器限制",
+              "configuration": "比较上限 128 和 96。",
+              "reference": "辐射步 +1.6–2.3%。"
+            },
+            {
+              "id": "noahmp-register-cap",
+              "label": "Noah-MP 寄存器限制",
+              "configuration": "限制为 64，对照无限制构建。",
+              "reference": "吞吐为 0.60×。"
+            },
+            {
+              "id": "explicit-prefetch",
+              "label": "显式 prefetch",
+              "configuration": "11 次 cudaMemPrefetchAsync。",
+              "reference": "耗时 +0.3%。"
+            },
+            {
+              "id": "stack-arrays",
+              "label": "编译器栈数组",
+              "configuration": "托管内存下启用 -Mstack_arrays。",
+              "reference": "产生非法地址错误。"
+            },
+            {
+              "id": "halo-overlap",
+              "label": "内区与 halo 重叠",
+              "configuration": "尝试计算与通信重叠。",
+              "reference": "耗时 +1.5%。"
+            },
+            {
+              "id": "lagged-radiation",
+              "label": "滞后 host 辐射",
+              "configuration": "在 host 上滞后一拍计算辐射。",
+              "reference": "GPU 普通步 +28%。"
+            },
+            {
+              "id": "noahmp-map-placement",
+              "label": "Noah-MP 映射位置",
+              "configuration": "只转移输出映射，另测试同转输入与输出。",
+              "reference": "平均步 +0.9% / −8.4%。"
+            },
+            {
+              "id": "four-gpu-layout",
+              "label": "四卡 MPI 分块",
+              "configuration": "比较 1×4、4×1 和默认 2×2。",
+              "reference": "相对 2×2 分别 +6.8% 和 +3.4%。"
+            }
+          ]
+        },
+        {
+          "title": "用于定位缺陷的对照 · 表 2",
+          "experiments": [
+            {
+              "id": "ysu-fma-oracle",
+              "label": "YSU FMA 舍入",
+              "configuration": "逐调用对照 staged YSU，检查第 2 次调用。",
+              "reference": "451 个元素相差 2 ULP。"
+            },
+            {
+              "id": "fused-shortwave-oracle",
+              "label": "融合总天空短波求解器",
+              "configuration": "对照逐调用长短门槛，检查 RTHRATENSW。",
+              "reference": "逐调用发现最大 4,068 ULP。"
+            },
+            {
+              "id": "queue-race-repeat",
+              "label": "OpenACC 队列竞争",
+              "configuration": "同一二进制重复两次。",
+              "reference": "57 个变量存在差异。"
+            },
+            {
+              "id": "cloudy-fma-order",
+              "label": "RRTMG 云层 FMA 操作数顺序",
+              "configuration": "短测和七日同一性对照，定位首个云层调用。",
+              "reference": "43 个输出文件只有 4 个一致。"
+            },
+            {
+              "id": "tiedtke-moist-input",
+              "label": "New Tiedtke 湿输入",
+              "configuration": "用湿输入触发干门槛未覆盖的对流分支。",
+              "reference": "611 对 0 个对流柱。"
+            },
+            {
+              "id": "noahmp-forced-replay",
+              "label": "Noah-MP 强制 host 回放",
+              "configuration": "强制 replay，加长 CONUS 6 km 积分。",
+              "reference": "第 28.9 日触发 PRESENT 子句错误。"
+            },
+            {
+              "id": "decomposition-comparator",
+              "label": "跨 MPI 分块比较器审计",
+              "configuration": "独立审计不同分块的输出比较流程。",
+              "reference": "比较器在全局属性处提前拒绝。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "clow-2025-james",

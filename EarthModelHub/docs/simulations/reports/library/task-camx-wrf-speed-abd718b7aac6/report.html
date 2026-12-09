@@ -48,7 +48,7 @@
 </table>
 <p>两组都来自 CAMx <code>C02_Y2014_Static</code> 归档，使用 WRF 3.9.1、16 个 MPI ranks。每个日段将 <code>rsl.error.0000</code> 的父域 <code>Timing for main</code> 相加。25→5 km 的父域计时包含子域积分，126 天累计 2.90 小时。计时范围为 72.7–94.4 秒/模拟日。SYPD 以 365 天折算，描述 WRF 主积分吞吐量。</p>
 <h2>一周 CPU 和 GPU 对照</h2>
-<p>积分窗口为 2014-07-01 00 UTC 至 2014-07-08 00 UTC。两个域使用原 C02 归档的六小时间隔 WPS <code>met_em</code> 文件，共 58 份。CPU WRF 4.8.0 的 <code>real.exe</code> 生成两组共用的初边界场和 SST 更新文件。两组均使用 24 个垂直网格点、150/30 秒时间步、单向反馈配置和逐小时 NetCDF 输出。</p>
+<p>积分窗口为 2014-07-01 00 UTC 至 2014-07-08 00 UTC。两个域使用原 C02 归档的六小时间隔 WPS <code>met_em</code> 文件，共 58 份。CPU WRF 4.8.0 的 <code>real.exe</code> 生成两组共用的初边界场和 SST 更新文件。两组均使用 24 个垂直网格点、150/30 秒时间步、单向在线嵌套（feedback=0）和逐小时 NetCDF 输出。</p>
 <p>CPU 对照使用同一节点的 16 个 Xeon Gold 6330 核心。GPU 对照使用一张 A100 80 GB PCIe 和一个 MPI rank。比较同时记录父域主积分和 <code>wrf.exe</code> 启动至退出的墙钟耗时。两次积分均覆盖 7 天，另核查两域的逐小时时间轴和气象变量。</p>
 <table>
 <thead>

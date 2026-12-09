@@ -17844,6 +17844,133 @@
     }
   },
   {
+    "id": "@elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_ne4_3q_polar_1901",
+    "task": "elm_3q_antarctic_validation",
+    "name": "elm_ne4_3q_polar_1901",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · 3Q 南极驱动一年回归",
+    "task_about": "",
+    "title": "ELM · ne4 · CRU-JRA 3Q · 南极补充 · 1901",
+    "description": "1901 气象年，1850 固定地表，雨养预报作物和 BGC-CN。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q + Antarctic supplement",
+    "res": "ne4pg2_ne4pg2",
+    "group": "ne4",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0002-01-01",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "simulation_speed": {
+      "sypd": 158.74,
+      "source": "comparable_cases"
+    },
+    "created_at": "2026-12-09T01:58:32Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_ne4_3q_polar_1901"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_ne4_3q_polar_1901/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/06f83ea7a2826828bfc522e11cabadd943c1109d1c3e8c6191db2498e86632b4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_ne4_3q_polar_1901"
+      ]
+    }
+  },
+  {
+    "id": "@elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_f19_3q_polar_1901",
+    "task": "elm_3q_antarctic_validation",
+    "name": "elm_f19_3q_polar_1901",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · 3Q 南极驱动一年回归",
+    "task_about": "",
+    "title": "ELM · f19 · CRU-JRA 3Q · 南极补充 · 1901",
+    "description": "1901 气象年，1850 固定地表，雨养预报作物和 BGC-CN。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q + Antarctic supplement",
+    "res": "f19_f19",
+    "group": "f19",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0002-01-01",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T02:01:07Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_f19_3q_polar_1901"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_f19_3q_polar_1901/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/06f83ea7a2826828bfc522e11cabadd943c1109d1c3e8c6191db2498e86632b4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_f19_3q_polar_1901"
+      ]
+    }
+  },
+  {
+    "id": "@elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_f19_3q_native_1901",
+    "task": "elm_3q_antarctic_validation",
+    "name": "elm_f19_3q_native_1901",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "ELM · 3Q 南极驱动一年回归",
+    "task_about": "",
+    "title": "ELM · f19 · CRU-JRA 3Q · 原始驱动对照 · 1901",
+    "description": "1901 气象年，1850 固定地表，雨养预报作物和 BGC-CN。",
+    "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV_SIAC_SESP",
+    "meteorology": "CRU-JRA 3Q",
+    "res": "f19_f19",
+    "group": "f19",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0002-01-01",
+      "frequency": "daily",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T01:58:26Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @elm_3q_antarctic_validation/e3sm/E3SM_v3_0_2/elm_f19_3q_native_1901"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/elm_f19_3q_native_1901/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/06f83ea7a2826828bfc522e11cabadd943c1109d1c3e8c6191db2498e86632b4"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/elm_f19_3q_native_1901"
+      ]
+    }
+  },
+  {
     "id": "@elm_crop_ne4_smoke/e3sm/E3SM_v3_0_2/elm_ne4_crop_crujra25_5d",
     "task": "elm_crop_ne4_smoke",
     "name": "elm_ne4_crop_crujra25_5d",
@@ -18623,6 +18750,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
+    "live_speed_sypd": 318.33726972130376,
+    "estimated_finish_at": "2026-12-10T05:08:56Z",
+    "model_date": "0001-03-21",
+    "model_date_observed_at": "2026-12-09T02:01:28Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -18634,10 +18765,28 @@
     },
     "run_notices": [
       {
-        "run_id": "460c41f11374416a9f736afc4688c644",
+        "run_id": "legacy-26370e00f5b069029bfde7f6bb12ceb8",
         "status": "running",
-        "started_at": "2026-12-09T01:46:52Z",
+        "started_at": "2026-12-09T01:57:37Z",
         "finished_at": ""
+      },
+      {
+        "run_id": "27e6fb80d9464a5f9ab7e0f96921d09a",
+        "status": "running",
+        "started_at": "2026-12-09T01:57:32Z",
+        "finished_at": ""
+      },
+      {
+        "run_id": "460c41f11374416a9f736afc4688c644",
+        "status": "failed",
+        "started_at": "2026-12-09T01:46:52Z",
+        "finished_at": "2026-12-09T01:56:16Z"
+      },
+      {
+        "run_id": "legacy-6adbf3ee3648c66409f5b813c852703b",
+        "status": "failed",
+        "started_at": "2026-12-09T01:53:21Z",
+        "finished_at": "2026-12-09T01:56:15Z"
       }
     ],
     "created_at": "2026-12-09T01:45:46Z",
@@ -40184,10 +40333,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 32.42998777045372,
-    "estimated_finish_at": "2026-12-09T16:00:36Z",
-    "model_date": "0341-11-15",
-    "model_date_observed_at": "2026-12-09T01:51:14Z",
+    "live_speed_sypd": 43.68851705433484,
+    "estimated_finish_at": "2026-12-09T12:21:33Z",
+    "model_date": "0342-03-11",
+    "model_date_observed_at": "2026-12-09T02:01:32Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40576,10 +40725,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 41.62554028403504,
-    "estimated_finish_at": "2026-12-12T17:16:50Z",
-    "model_date": "0209-05-15",
-    "model_date_observed_at": "2026-12-09T01:51:14Z",
+    "live_speed_sypd": 50.367123287671234,
+    "estimated_finish_at": "2026-12-12T02:06:41Z",
+    "model_date": "0209-09-21",
+    "model_date_observed_at": "2026-12-09T02:01:36Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40873,10 +41022,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.05057369680162,
-    "estimated_finish_at": "2026-12-13T14:47:43Z",
-    "model_date": "0165-08-02",
-    "model_date_observed_at": "2026-12-09T01:51:14Z",
+    "live_speed_sypd": 43.07453061037803,
+    "estimated_finish_at": "2026-12-13T14:44:04Z",
+    "model_date": "0165-11-23",
+    "model_date_observed_at": "2026-12-09T02:01:34Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -49907,9 +50056,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 1.1866935360567608,
-    "model_date": "2023-07-21T05:00:00",
-    "model_date_observed_at": "2026-12-09T01:53:11Z",
+    "live_speed_sypd": 1.1865439805931257,
+    "model_date": "2023-07-24T05:00:00",
+    "model_date_observed_at": "2026-12-09T02:03:10Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -86226,10 +86375,6 @@
       "sypd": 23.671232876712327,
       "source": "run_record"
     },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T01:54:30Z"
-    },
     "run_notices": [
       {
         "run_id": "gcadj-tang-fig6a_ceds_20150101-20261202T095420",
@@ -86769,10 +86914,6 @@
       "sypd": 18.2086406743941,
       "source": "run_record"
     },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T01:57:58Z"
-    },
     "run_notices": [
       {
         "run_id": "gcadj-tang-fig6c_ceds_20150101-20261202T095745",
@@ -87035,10 +87176,6 @@
     "simulation_speed": {
       "sypd": 23.671232876712327,
       "source": "run_record"
-    },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T01:54:40Z"
     },
     "run_notices": [
       {
@@ -88057,10 +88194,6 @@
           "cores": 24
         }
       ]
-    },
-    "run_notice": {
-      "status": "completed",
-      "finished_at": "2026-12-02T01:53:44Z"
     },
     "run_notices": [
       {

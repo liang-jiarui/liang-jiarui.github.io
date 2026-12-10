@@ -19,11 +19,11 @@
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">MIP review</p><article><h1>CMIP7 · FireMIP 结果与文献综述</h1>
 <p>Fire Modeling Intercomparison Project</p>
-<p>火模型对气候、植被和人类驱动的敏感性有多大？</p>
+<p>火模拟及其变化怎样影响气候和生态系统？</p>
 <p><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=cmip7%2Ffiremip">在 Simulation Gallery 查看案例和参与模型</a></p>
 <h2>实验与比较口径</h2>
-<p><strong>推荐试验</strong>　历史基准与气候、土地利用或人口敏感性试验。</p>
-<p>比较年烧毁面积和火碳排放，注明区域统计、土地覆盖掩膜及 GFED 产品版本。</p>
+<p><strong>推荐试验</strong>　historical / esm-historical、ScenarioMIP 和配对 hist-no-fire。</p>
+<p>按共同年份、区域和土地覆盖掩膜汇总烧毁面积（burntFractionAll）与火碳排放（fFire）。早期离线集合提供历史参考。</p>
 <h2>科学结果</h2>
 <h3>FireMIP 历史集合的全球火碳排放</h3>
 <p>按 Li 等表 6 的 9 个历史 FireMIP 成员等权计算，保留全样本。原文分析指出，MC2 的较小烧毁面积与 LPJ-GUESS-GlobFIRM 的高木质燃烧比例解释两端差异。同期卫星产品的估计范围为 1.5–4.2 PgC/年。这是 CMIP7 协议前的历史参考。</p>
@@ -60,14 +60,42 @@
 <p><a href="figures/fire-carbon.webp">查看大图</a> · <a href="https://acp.copernicus.org/articles/19/12545/2019/#Ch1.F3">Li 等 (2019) · 图 3</a> · <a href="https://acp.copernicus.org/articles/19/12545/2019/acp-19-12545-2019-f03-web.png">出版者原图</a> · <a href="https://creativecommons.org/licenses/by/4.0/">图件许可</a></p>
 <h2>模型与案例覆盖</h2>
 <p>目录核对日期为 2026-12-02（北京时间）。</p>
-<p>A CMIP7 model roster has not been verified for this MIP.</p>
+<p>The listed models represent the published offline historical ensemble. The CMIP7 coupled model roster is pending verification.</p>
 <p><img src="figures/coverage.png" alt="各资料来源的模型名单及登记案例数量" loading="lazy" /></p>
 <p>图 3 · 各来源按各自覆盖口径计数，名单可以重叠。Gallery 的两个条形统计的是案例数。N/A 表示目录缺少已核实的模型名单。</p>
-<p>该 MIP 文件夹暂无本地模拟或公开数据案例登记。</p>
+<ul>
+<li><a href="https://acp.copernicus.org/articles/19/12545/2019/#Ch1.T1">Models in the offline FireMIP historical emissions ensemble</a> 共 9 个模型。</li>
+</ul>
+<p>案例状态 · 公开数据条目 2</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>试验</th>
+<th>Gallery 状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40firemip_reference%2Ffiremip%2Fphase1%2Fbenchmark-output&amp;model=firemip">benchmark-output</a></td>
+<td>公开数据条目</td>
+</tr>
+<tr>
+<td>phase1</td>
+<td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40firemip_reference%2Ffiremip%2Fphase1%2Fhistorical-emissions&amp;model=firemip">historical-emissions</a></td>
+<td>公开数据条目</td>
+</tr>
+</tbody>
+</table>
 <h2>来源与后续对照</h2>
 <ul>
 <li><a href="https://doi.org/10.5194/gmd-19-3989-2026">CMIP7 protocol paper</a></li>
-<li><a href="https://airtable.com/appVPW6XAZfbOZjYM/shrtJ4jc08OEk7Vcq">WCRP community registration</a></li>
+<li><a href="https://www.wcrp-cmip.org/mips/firemip/">WCRP FireMIP experiments and requested variables</a></li>
+<li><a href="https://cmip-data-request.github.io/cmip7-dreq-webview/latest/u/527f5c83-8c97-11ef-944e-41a8eb05f654.html">CMIP7 Data Request record for FireMIP</a></li>
+<li><a href="https://doi.org/10.5194/gmd-10-1175-2017">Offline FireMIP Phase 1 protocol</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.3386620">Offline FireMIP historical emissions data (1700–2012)</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.3562887">Offline FireMIP benchmarking output</a></li>
 </ul>
 <p><a href="tables/diagnostics.csv">下载诊断数据表与录入列定义</a>。新增结果时提供试验及对照、共同分析时段、单位、成员、Gallery 案例 ID、产物校验信息与误差定义。按相同指标和计算口径加入对照图。</p>
 </article></main></body></html>

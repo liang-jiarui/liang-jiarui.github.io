@@ -18182,10 +18182,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 74.45197826586056,
-    "estimated_finish_at": "2026-12-10T19:48:08Z",
-    "model_date": "1962-11-12",
-    "model_date_observed_at": "2026-12-10T01:42:23Z",
+    "live_speed_sypd": 75.52689089067746,
+    "estimated_finish_at": "2026-12-10T19:32:17Z",
+    "model_date": "1963-04-04",
+    "model_date_observed_at": "2026-12-10T01:49:27Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -19474,10 +19474,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 37.521142212808755,
-    "estimated_finish_at": "2026-12-17T08:55:38Z",
-    "model_date": "0087-01-11",
-    "model_date_observed_at": "2026-12-10T01:41:01Z",
+    "live_speed_sypd": 36.3969931697638,
+    "estimated_finish_at": "2026-12-17T14:20:55Z",
+    "model_date": "0087-03-14",
+    "model_date_observed_at": "2026-12-10T01:48:16Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41076,10 +41076,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 43.4213832646752,
-    "estimated_finish_at": "2026-12-23T19:54:57Z",
-    "model_date": "0363-07-17",
-    "model_date_observed_at": "2026-12-10T01:41:09Z",
+    "live_speed_sypd": 43.5529632139621,
+    "estimated_finish_at": "2026-12-23T18:55:06Z",
+    "model_date": "0363-10-04",
+    "model_date_observed_at": "2026-12-10T01:48:19Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41433,10 +41433,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 18.899979348798787,
-    "estimated_finish_at": "2026-12-16T05:42:15Z",
-    "model_date": "0244-06-09",
-    "model_date_observed_at": "2026-12-10T01:41:09Z",
+    "live_speed_sypd": 20.011275846831335,
+    "estimated_finish_at": "2026-12-15T21:27:42Z",
+    "model_date": "0244-07-22",
+    "model_date_observed_at": "2026-12-10T01:48:17Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41730,10 +41730,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.206257003681934,
-    "estimated_finish_at": "2026-12-13T14:57:12Z",
-    "model_date": "0207-07-01",
-    "model_date_observed_at": "2026-12-10T01:41:09Z",
+    "live_speed_sypd": 43.18222682737288,
+    "estimated_finish_at": "2026-12-13T15:00:04Z",
+    "model_date": "0207-09-18",
+    "model_date_observed_at": "2026-12-10T01:48:23Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -46170,6 +46170,85 @@
       "models": [
         "EarthModelHub/model/e3sm/E3SM_v3_0_2"
       ]
+    }
+  },
+  {
+    "id": "@firemip_reference/firemip/phase1/historical-emissions",
+    "task": "firemip_reference",
+    "name": "historical-emissions",
+    "model": "firemip",
+    "version": "phase1",
+    "task_title": "FireMIP · 离线集合数据参考",
+    "task_about": "早期离线 FireMIP 归档，为烧毁面积及火碳排放提供历史模式比较资料。",
+    "title": "FireMIP Phase 1 · 全球火排放（1700–2012）",
+    "description": "九个动态全球植被模式的格点历史火排放集合，含火碳和其他 33 种物种或组分。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "FireMIP Phase 1",
+    "role": "reference",
+    "category": "projects",
+    "period": {
+      "start": "1700",
+      "end": "2012"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Li et al. · FireMIP historical emissions data",
+        "url": "https://doi.org/10.5281/zenodo.3386620"
+      },
+      {
+        "label": "Historical emissions analysis",
+        "url": "https://doi.org/10.5194/acp-19-12545-2019"
+      },
+      {
+        "label": "FireMIP Phase 1 protocol",
+        "url": "https://doi.org/10.5194/gmd-10-1175-2017"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @firemip_reference/firemip/phase1/historical-emissions"
+    }
+  },
+  {
+    "id": "@firemip_reference/firemip/phase1/benchmark-output",
+    "task": "firemip_reference",
+    "name": "benchmark-output",
+    "model": "firemip",
+    "version": "phase1",
+    "task_title": "FireMIP · 离线集合数据参考",
+    "task_about": "早期离线 FireMIP 归档，为烧毁面积及火碳排放提供历史模式比较资料。",
+    "title": "FireMIP Phase 1 · 火与植被评估数据",
+    "description": "用于 FireMIP 历史火与植被评估的九个离线模式输出。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "FireMIP Phase 1",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hantson et al. · FireMIP benchmarking output",
+        "url": "https://doi.org/10.5281/zenodo.3562887"
+      },
+      {
+        "label": "Historical fire and vegetation assessment",
+        "url": "https://doi.org/10.5194/gmd-13-3299-2020"
+      },
+      {
+        "label": "FireMIP Phase 1 protocol",
+        "url": "https://doi.org/10.5194/gmd-10-1175-2017"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @firemip_reference/firemip/phase1/benchmark-output"
     }
   },
   {
@@ -50736,9 +50815,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.07110651755685597,
-    "model_date": "2023-07-06T21:15:00",
-    "model_date_observed_at": "2026-12-10T01:42:26Z",
+    "live_speed_sypd": 0.07090775651591864,
+    "model_date": "2023-07-06T19:45:00",
+    "model_date_observed_at": "2026-12-10T01:49:49Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",
@@ -62921,6 +63000,310 @@
       "case_configs": [
         "EarthModelHub/config/tasks/models/migration_smoke/wrfcamx/CAMx_v6.20/chemistry_6h"
       ]
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/CanESM5/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "CanESM5_u03-hos",
+    "model": "cmip6",
+    "version": "CanESM5",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "CanESM5 · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · CanESM5 u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/CCCma/CanESM5/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/CanESM5/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/CESM2/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "CESM2_u03-hos",
+    "model": "cmip6",
+    "version": "CESM2",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "CESM2 · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · CESM2 u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/NCAR/CESM2/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/CESM2/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/EC-Earth3/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "EC-Earth3_u03-hos",
+    "model": "cmip6",
+    "version": "EC-Earth3",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "EC-Earth3 · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · EC-Earth3 u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/EC-Earth-Consortium/EC-Earth3/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/EC-Earth3/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/HadGEM3-GC31-LL/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "HadGEM3-GC31-LL_u03-hos",
+    "model": "cmip6",
+    "version": "HadGEM3-GC31-LL",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "HadGEM3-GC31-LL · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · HadGEM3-GC31-LL u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/Met-Office/HadGEM3-GC31-LL/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/HadGEM3-GC31-LL/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/HadGEM3-GC31-MM/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "HadGEM3-GC31-MM_u03-hos",
+    "model": "cmip6",
+    "version": "HadGEM3-GC31-MM",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "HadGEM3-GC31-MM · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · HadGEM3-GC31-MM u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/Met-Office/HadGEM3-GC31-MM/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/HadGEM3-GC31-MM/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/IPSL-CM6A-LR/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "IPSL-CM6A-LR_u03-hos",
+    "model": "cmip6",
+    "version": "IPSL-CM6A-LR",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "IPSL-CM6A-LR · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · IPSL-CM6A-LR u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/IPSL/IPSL-CM6A-LR/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/IPSL-CM6A-LR/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/MPI-ESM1-2-HR/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "MPI-ESM1-2-HR_u03-hos",
+    "model": "cmip6",
+    "version": "MPI-ESM1-2-HR",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "MPI-ESM1-2-HR · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · MPI-ESM1-2-HR u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/MPI-M/MPI-ESM1-2-HR/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/MPI-ESM1-2-HR/u03-hos"
+    }
+  },
+  {
+    "id": "@nahosmip_reference/cmip6/MPI-ESM1-2-LR/u03-hos",
+    "task": "nahosmip_reference",
+    "name": "MPI-ESM1-2-LR_u03-hos",
+    "model": "cmip6",
+    "version": "MPI-ESM1-2-LR",
+    "task_title": "NAHosMIP · CEDA 数据参考",
+    "task_about": "八个 CMIP6 模式的 u03-hos 输出。CEDA 项目档案另提供可用的控制、恢复和格陵兰淡水扰动数据。",
+    "title": "MPI-ESM1-2-LR · u03-hos",
+    "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
+    "compset": "",
+    "meteorology": "",
+    "res": "",
+    "group": "NAHosMIP",
+    "role": "reference",
+    "category": "projects",
+    "period": {},
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDA output · MPI-ESM1-2-LR u03-hos",
+        "url": "https://data.ceda.ac.uk/badc/nahosmip/data/post-cmip6/NAHosMIP/MPI-M/MPI-ESM1-2-LR/u03-hos"
+      },
+      {
+        "label": "CEDA dataset citation",
+        "url": "https://catalogue.ceda.ac.uk/uuid/07bc349e42f94117b83e6f8289834eb7/"
+      },
+      {
+        "label": "NAHosMIP protocol",
+        "url": "https://doi.org/10.5194/gmd-16-1975-2023"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @nahosmip_reference/cmip6/MPI-ESM1-2-LR/u03-hos"
     }
   },
   {

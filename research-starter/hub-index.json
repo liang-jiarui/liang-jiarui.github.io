@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T08:46:55Z",
+  "updated_at": "2026-12-10T00:03:15Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -7739,6 +7739,50 @@
         "omip1_core2_oqu480_1958_1979"
       ],
       "description": "用 CORE-II 逐年气象和径流驱动 MPAS-Ocean、MARBL 和 MPAS-Seaice。以同一 oQU480 MARBL 初值冷启动，固定 315 ppm CO₂，积分共同期 22 年，每年写重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · oQU480 MARBL · OMIP-2 · JRA55-do v1.6 · 1958–2018",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip2_jra55do16_oqu480_1958_2018",
+      "keywords": [
+        "1958-01-01",
+        "2019-01-01",
+        "@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018",
+        "E3SM · oQU480 MARBL · OMIP 共同期",
+        "E3SM_v3_0_2",
+        "GMPAS-OECO-JRA1p4",
+        "OMIP-2 · JRA55-do v1.6",
+        "T62_oQU480",
+        "e3sm",
+        "e3sm_omip",
+        "experiment",
+        "omip2_jra55do16_oqu480_1958_2018"
+      ],
+      "description": "1958–2018 年单圈共同期实验。JRA55-do v1.6.0 驱动主动海洋、海冰和 MARBL，海表盐度自由演变，固定 315 ppm CO₂。每年写重启。"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · oQU480 MARBL · OMIP-2 扩展 · JRA55-do v1.6 · 1958–2023 · 六圈",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip2_jra55do16_oqu480_1958_2023_6cycles",
+      "keywords": [
+        "1958-01-01",
+        "2354-01-01",
+        "@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles",
+        "E3SM · oQU480 MARBL · OMIP 共同期",
+        "E3SM_v3_0_2",
+        "GMPAS-OECO-JRA1p4",
+        "OMIP-2 · JRA55-do v1.6",
+        "T62_oQU480",
+        "e3sm",
+        "e3sm_omip",
+        "experiment",
+        "omip2_jra55do16_oqu480_1958_2023_6cycles"
+      ],
+      "description": "1958–2023 年 66 年强迫循环六次。模式时钟连续前进，共 396 年，每圈强迫从 1958 年重新开始。海表盐度自由演变，固定 315 ppm CO₂。"
     },
     {
       "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do_oqu480_1958_1979",
@@ -16798,17 +16842,17 @@
         "fireearth_elm_cn_crop_rainfed_f19_ad",
         "simulation"
       ],
-      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动，360＋300 年。"
+      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动 360 年，随后接续 600 年常规自旋。"
     },
     {
       "id": "emh:simulation:@fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/rainfed_postad",
       "hub": "EMH",
       "type": "Simulation",
-      "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 300y · Rainfed",
+      "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 600y · Rainfed",
       "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad",
       "keywords": [
         "0361-01-01",
-        "0660-12-31",
+        "0960-12-31",
         "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
         "@fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/rainfed_postad",
         "E3SM_v3_0_2",
@@ -16820,7 +16864,7 @@
         "fireearth_elm_cn_crop_rainfed_f19_postad",
         "simulation"
       ],
-      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动，360＋300 年。"
+      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。从雨养 AD 360 年重启接续积分 600 年。"
     },
     {
       "id": "emh:simulation:@fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/ssp245_2024_2100",
@@ -36936,7 +36980,7 @@
       "keywords": [
         "fireearth_elm_cn_crop"
       ],
-      "description": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。"
+      "description": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。"
     },
     {
       "id": "emh:task:fireearth_gcb2026_bgc_crop",
@@ -44075,7 +44119,7 @@
         "Ocean biogeochemistry"
       ],
       "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
-      "content_hash": "09f7f74a59f933872a3042b1cf1131358ead536e062beddd9470e0637c0cc0bf"
+      "content_hash": "6f598cee5cce92361b9d82d8e46f2e8d71461394ac8a3c999ba0f984e12fa5e0"
     },
     {
       "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
@@ -44092,7 +44136,7 @@
         "Smoke tests"
       ],
       "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
-      "content_hash": "14e2d8a2efc1e6b0de9290a0980059ad0a56b3b47139e4d301fdf10e3d5dae95"
+      "content_hash": "efd880c1d8d29ae790f58020bba5187833cd8e2dc20ff267ca1a6c01254fab17"
     },
     {
       "id": "paper-replicates:paper reproduction:leach-2021-fair-v2",
@@ -44409,13 +44453,73 @@
   ],
   "recent": [
     {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · oQU480 MARBL · OMIP-2 · JRA55-do v1.6 · 1958–2018",
+      "description": "1958–2018 年单圈共同期实验。JRA55-do v1.6.0 驱动主动海洋、海冰和 MARBL，海表盐度自由演变，固定 315 ppm CO₂。每年写重启。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip2_jra55do16_oqu480_1958_2018",
+      "date": "2026-12-10T00:03:15Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "E3SM · oQU480 MARBL · OMIP-2 扩展 · JRA55-do v1.6 · 1958–2023 · 六圈",
+      "description": "1958–2023 年 66 年强迫循环六次。模式时钟连续前进，共 396 年，每圈强迫从 1958 年重新开始。海表盐度自由演变，固定 315 ppm CO₂。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_omip%2Fe3sm%2FE3SM_v3_0_2%2Fomip2_jra55do16_oqu480_1958_2023_6cycles",
+      "date": "2026-12-10T00:03:15Z",
+      "change": "added"
+    },
+    {
+      "id": "paper-replicates:paper reproduction:clow-2025-james",
+      "hub": "Paper Replicates",
+      "type": "Paper reproduction",
+      "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
+      "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
+      "url": "paper-replicates/#clow-2025-james",
+      "date": "2026-12-10T00:03:15Z",
+      "change": "updated"
+    },
+    {
       "id": "paper-replicates:paper reproduction:lawrence-2019-clm5",
       "hub": "Paper Replicates",
       "type": "Paper reproduction",
       "title": "Lawrence et al. 2019 · CLM5 land surface experiments",
       "description": "Configure the CLM5 land experiment matrix and check cold starts at the target and coarser resolutions.",
       "url": "paper-replicates/#lawrence-2019-clm5",
-      "date": "2026-12-09T08:46:55Z",
+      "date": "2026-12-10T00:03:15Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:task:fireearth_elm_cn_crop",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "FireEarth · ELM-CN 作物试验",
+      "description": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
+      "url": "../EarthModelHub/docs/simulations/?task=fireearth_elm_cn_crop",
+      "date": "2026-12-10T00:03:15Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/rainfed_ad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM-CN · f19 · CRU-JRA 2.5 · AD 360y · Rainfed",
+      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动 360 年，随后接续 600 年常规自旋。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_ad",
+      "date": "2026-12-10T00:03:15Z",
+      "change": "updated"
+    },
+    {
+      "id": "emh:simulation:@fireearth_elm_cn_crop/e3sm/E3SM_v3_0_2/rainfed_postad",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 600y · Rainfed",
+      "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。从雨养 AD 360 年重启接续积分 600 年。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad",
+      "date": "2026-12-10T00:03:15Z",
       "change": "updated"
     },
     {
@@ -44614,56 +44718,6 @@
       "title": "E3SM · MARBL · CORE-II · oQU480 · 1 年",
       "description": "oQU480 原有 1791 单元、60 层网格。以 CORE-II 1958 年气象和径流驱动主动海洋与海冰，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。",
       "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fgmpas_oeco_iaf_oqu480_1y",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@e3sm_ocean_smoke/e3sm/E3SM_v3_0_2/gmpas_oeco_jra_oqu480_1y",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "E3SM · MARBL · JRA55-do · oQU480 · 1 年",
-      "description": "oQU480 原有 1791 单元、60 层网格。读取 JRA55-do 1958 年气象和 v1.4 径流，使用 EC30to60E2r2 的 MARBL 初始场和月通量重映射，固定 315 ppm CO₂，积分一年并验证重启。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40e3sm_ocean_smoke%2Fe3sm%2FE3SM_v3_0_2%2Fgmpas_oeco_jra_oqu480_1y",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-async-queue",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · OpenACC · 异步队列",
-      "description": "受控组减少等待，以同一 CUDA stream 做单元核对。 论文参照 第 3.5 节，图 S5。均耗时降低 5.5–11.7%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-async-queue",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloud-water-build-check",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · 5 km · CPU 版本和编译器",
-      "description": "60 小时。WRF 4.7.0 → 4.8.0、ifort → nvfortran、原版 → 移植源码 host 路径。 论文参照 第 6.1 节。云水增量分别为 55.1%、0.79%、0.61%。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cloud-water-build-check",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-cloudy-fma-order",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · RRTMG 云层 FMA 操作数顺序",
-      "description": "短测和七日同一性对照，定位首个云层调用。 论文参照 43 个输出文件只有 4 个一致。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-cloudy-fma-order",
-      "date": "2026-12-09T06:53:46Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@zhao_2026_wrf_gpu/wrfgpu/v4.8.0.1/paper-coastal-1km",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "WRF-GPU · Coastal 1 km",
-      "description": "1000×1000×60，Mercator，29.5°N 91.5°W。ERA5，2020-07-15 至 07-22。WSM6，关闭积云参数化，RRTMG 5 分钟。8 A100 / 8 CPU 节点，20 分钟含辐射窗口。 论文参照 表 3–4，图 4–5、11。GPU / CPU 为 0.2016 / 0.4109 s/步，2.04×。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40zhao_2026_wrf_gpu%2Fwrfgpu%2Fv4.8.0.1%2Fpaper-coastal-1km",
       "date": "2026-12-09T06:53:46Z",
       "change": "added"
     },
@@ -44946,16 +45000,6 @@
       "url": "../ObservationHub/docs/observations/?dataset=noaa_gml_global_sf6",
       "date": "2026-12-05T02:42:32Z",
       "change": "added"
-    },
-    {
-      "id": "paper-replicates:paper reproduction:clow-2025-james",
-      "hub": "Paper Replicates",
-      "type": "Paper reproduction",
-      "title": "Clow et al. 2025 · Satellite sampling of SST and chlorophyll",
-      "description": "Reproduce the CESM2 satellite sampling comparison for sea surface temperature and chlorophyll, with E3SM ocean biogeochemistry comparisons.",
-      "url": "paper-replicates/#clow-2025-james",
-      "date": "2026-12-05T01:05:59Z",
-      "change": "updated"
     },
     {
       "id": "obshub:dataset:noaa_station_observations",

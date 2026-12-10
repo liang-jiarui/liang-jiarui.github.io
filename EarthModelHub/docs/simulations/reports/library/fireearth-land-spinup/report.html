@@ -89,7 +89,7 @@
 </tr>
 </tbody>
 </table>
-<p>The CRU-JRA v2.5 cases above cycle 1901–1920 with fixed preindustrial land boundary conditions. The ELM crop pair uses the same 1850 crop surface and parameter files, the same CN formulation, and fixed CO₂ at 284.7 ppm. Their crop and irrigation switches are in the generated <code>lnd_in</code>, with <code>use_crop=.true.</code> in both and <code>irrigate</code> toggled. The post-AD lengths differ. To measure an irrigation effect, compare cases with matched spinup lengths and evaluate drift at the end of each run.</p>
+<p>The CRU-JRA v2.5 cases above cycle 1901–1920 with fixed preindustrial land boundary conditions. The ELM crop pair uses the same 1850 crop surface and parameter files, the same CN formulation, and fixed CO₂ at 284.7 ppm. Their crop and irrigation switches are in the generated <code>lnd_in</code>, with <code>use_crop=.true.</code> in both and <code>irrigate</code> toggled. Both cases are configured for 360 years of AD and 600 years of Post-AD. Evaluate drift at the end of each run before interpreting irrigation effects.</p>
 <h3>FireEarth configuration and handoffs</h3>
 <h4>Run configuration</h4>
 <table>
@@ -120,7 +120,7 @@
 <td><code>1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV</code></td>
 <td><code>hybrid</code></td>
 <td><code>0361-01-01</code></td>
-<td>15</td>
+<td>30</td>
 <td>20</td>
 </tr>
 <tr>
@@ -244,14 +244,14 @@
 <td>—</td>
 <td>—</td>
 <td><code>0361-01-01</code></td>
-<td>—</td>
+<td><code>0361-01-01</code></td>
 </tr>
 <tr>
 <td><a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?case=%40fireearth_elm_cn_crop%2Fe3sm%2FE3SM_v3_0_2%2Frainfed_postad&amp;project=fireearth%2Fland-spinup">ELM rainfed</a></td>
 <td>Post-AD</td>
 <td><code>fireearth_elm_cn_crop_rainfed_f19_ad</code></td>
 <td><code>0361-01-01</code></td>
-<td><code>0661-01-01</code></td>
+<td><code>0961-01-01</code></td>
 <td>—</td>
 </tr>
 <tr>
@@ -344,7 +344,7 @@
 </tr>
 </tbody>
 </table>
-<p>Land restart filenames use <code>&lt;parent&gt;.elm.r.&lt;date&gt;-00000.nc</code> for ELM and <code>&lt;parent&gt;.clm2.r.&lt;date&gt;-00000.nc</code> for CLM. The configured date comes from the linked case. The archive column lists checkpoints from the wider chain, checked on 1 December 2026. See <a href="../../library/fireearth-land-transient/report.html">Land Transient</a> for the archive selected by each historical branch.</p>
+<p>Land restart filenames use <code>&lt;parent&gt;.elm.r.&lt;date&gt;-00000.nc</code> for ELM and <code>&lt;parent&gt;.clm2.r.&lt;date&gt;-00000.nc</code> for CLM. The configured date comes from the linked case. The archive column lists checkpoints from the wider chain, checked on 1 December 2026, with the rainfed ELM AD endpoint verified on 10 December 2026. See <a href="../../library/fireearth-land-transient/report.html">Land Transient</a> for the archive selected by each historical branch.</p>
 <h2>TRENDY and GSWP3 configurations</h2>
 <table>
 <thead>

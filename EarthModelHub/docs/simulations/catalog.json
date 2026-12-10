@@ -18158,6 +18158,90 @@
     }
   },
   {
+    "id": "@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018",
+    "task": "e3sm_omip",
+    "name": "omip2_jra55do16_oqu480_1958_2018",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · oQU480 MARBL · OMIP 共同期",
+    "task_about": "",
+    "title": "E3SM · oQU480 MARBL · OMIP-2 · JRA55-do v1.6 · 1958–2018",
+    "description": "1958–2018 年单圈共同期实验。JRA55-do v1.6.0 驱动主动海洋、海冰和 MARBL，海表盐度自由演变，固定 315 ppm CO₂。每年写重启。",
+    "compset": "GMPAS-OECO-JRA1p4",
+    "meteorology": "JRA55-do",
+    "res": "T62_oQU480",
+    "group": "OMIP-2 · JRA55-do v1.6",
+    "role": "experiment",
+    "category": "work",
+    "period": {
+      "start": "1958-01-01",
+      "end": "2019-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T23:50:17Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018",
+      "preview": "python -m src.simulations reproduce @e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018 --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/omip2_jra55do16_oqu480_1958_2018/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/d1112d7228e54aa9833cfb43a0ed72cd75833ccb5dfc7ff404bdde6c98dfcf48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2018"
+      ]
+    }
+  },
+  {
+    "id": "@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles",
+    "task": "e3sm_omip",
+    "name": "omip2_jra55do16_oqu480_1958_2023_6cycles",
+    "model": "e3sm",
+    "version": "E3SM_v3_0_2",
+    "task_title": "E3SM · oQU480 MARBL · OMIP 共同期",
+    "task_about": "",
+    "title": "E3SM · oQU480 MARBL · OMIP-2 扩展 · JRA55-do v1.6 · 1958–2023 · 六圈",
+    "description": "1958–2023 年 66 年强迫循环六次。模式时钟连续前进，共 396 年，每圈强迫从 1958 年重新开始。海表盐度自由演变，固定 315 ppm CO₂。",
+    "compset": "GMPAS-OECO-JRA1p4",
+    "meteorology": "JRA55-do",
+    "res": "T62_oQU480",
+    "group": "OMIP-2 · JRA55-do v1.6",
+    "role": "experiment",
+    "category": "work",
+    "period": {
+      "start": "1958-01-01",
+      "end": "2354-01-01",
+      "frequency": "monthly",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-09T23:50:42Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles",
+      "preview": "python -m src.simulations reproduce @e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles --dry-run"
+    },
+    "result_paths": {
+      "runs": [
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/scratch/omip2_jra55do16_oqu480_1958_2023_6cycles/run",
+        "EarthModelHub/run/model/e3sm/E3SM_v3_0_2/site-config/d1112d7228e54aa9833cfb43a0ed72cd75833ccb5dfc7ff404bdde6c98dfcf48"
+      ],
+      "cases": [
+        "EarthModelHub/cases/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu480_1958_2023_6cycles"
+      ]
+    }
+  },
+  {
     "id": "@eamxx_smoke/e3sm/E3SM_v3_0_2/eamxx_f2010_ne4_1d",
     "task": "eamxx_smoke",
     "name": "eamxx_f2010_ne4_1d",
@@ -19338,10 +19422,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 36.821917808219176,
-    "estimated_finish_at": "2026-12-17T17:54:26Z",
-    "model_date": "0075-06-01",
-    "model_date_observed_at": "2026-12-09T23:45:59Z",
+    "live_speed_sypd": 81.40691106181536,
+    "estimated_finish_at": "2026-12-13T11:47:16Z",
+    "model_date": "0076-08-10",
+    "model_date_observed_at": "2026-12-09T23:56:39Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -40840,9 +40924,9 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
     "title": "ELM-CN · f19 · CRU-JRA 2.5 · AD 360y · Rainfed",
-    "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动，360＋300 年。",
+    "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动 360 年，随后接续 600 年常规自旋。",
     "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
     "meteorology": "CRU-JRA 2.5",
     "res": "f19_f19",
@@ -40856,6 +40940,7 @@
     },
     "source_actual_period": {},
     "source_success": false,
+    "model_end": "0360-12-31",
     "simulation_speed": {
       "sypd": 43.35,
       "source": "model_timing"
@@ -40869,7 +40954,20 @@
         }
       ]
     },
+    "run_notice": {
+      "status": "completed",
+      "finished_at": "2026-12-09T12:24:56Z"
+    },
+    "run_notices": [
+      {
+        "run_id": "legacy-ce0c1a36989bce2d0383891ec5d26dbe",
+        "status": "completed",
+        "started_at": "2026-12-09T06:49:11Z",
+        "finished_at": "2026-12-09T12:24:56Z"
+      }
+    ],
     "created_at": "2026-11-30T23:42:45Z",
+    "result_time": "2026-12-09T12:24:56Z",
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
@@ -40892,6 +40990,9 @@
       ],
       "cases": [
         "EarthModelHub/cases/e3sm/E3SM_v3_0_2/fireearth_elm_cn_crop_rainfed_f19_ad"
+      ],
+      "archives": [
+        "EarthModelHub/archive/e3sm/E3SM_v3_0_2/fireearth_elm_cn_crop_rainfed_f19_ad/rest/0361-01-01-00000"
       ]
     }
   },
@@ -40902,9 +41003,9 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
-    "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 300y · Rainfed",
-    "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。独立冷启动，360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
+    "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 600y · Rainfed",
+    "description": "ELM-CN，作物开启、灌溉关闭，CRU-JRA v2.5（循环 1901–1920），f19_f19。从雨养 AD 360 年重启接续积分 600 年。",
     "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
     "meteorology": "CRU-JRA 2.5",
     "res": "f19_f19",
@@ -40913,7 +41014,7 @@
     "category": "projects",
     "period": {
       "start": "0361-01-01",
-      "end": "0660-12-31",
+      "end": "0960-12-31",
       "frequency": "annual"
     },
     "source_actual_period": {},
@@ -40922,8 +41023,16 @@
       "sypd": 42.825,
       "source": "comparable_cases"
     },
-    "created_at": "2026-12-09T12:26:30Z",
-    "created_at_kind": "creation",
+    "run_notices": [
+      {
+        "run_id": "fireearth-elm-cn-rainfed-postad-handoff-354982",
+        "status": "failed",
+        "started_at": "2026-12-09T12:26:28Z",
+        "finished_at": "2026-12-09T12:26:47Z"
+      }
+    ],
+    "created_at": "2026-12-09T12:26:28Z",
+    "created_at_kind": "first_evidence",
     "controls_summary": {},
     "links": [],
     "reports": [
@@ -40955,7 +41064,7 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
     "title": "ELM-CN · f19 · CRU-JRA 2.5 · AD 360y · Irrigated",
     "description": "ELM-CN，作物和灌溉开启，CRU-JRA v2.5（循环 1901–1920），f19_f19。计划 360＋600 年。",
     "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
@@ -41025,7 +41134,7 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
     "title": "ELM-CN · f19 · CRU-JRA 2.5 · Post-AD 600y · Irrigated",
     "description": "ELM-CN，作物和灌溉开启，CRU-JRA v2.5（循环 1901–1920），f19_f19。计划 360＋600 年。",
     "compset": "1850_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
@@ -41078,7 +41187,7 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
     "title": "ELM-CN · f19 · CRU-JRA 2.5 · Hist 1850–1900 · Irrigated",
     "description": "ELM-CN 作物与灌溉",
     "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
@@ -41127,7 +41236,7 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
     "title": "ELM-CN · f19 · CRU-JRA 2.5 · Hist 1901–2023 · Irrigated",
     "description": "ELM-CN 作物与灌溉",
     "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
@@ -41176,7 +41285,7 @@
     "model": "e3sm",
     "version": "E3SM_v3_0_2",
     "task_title": "FireEarth · ELM-CN 作物试验",
-    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，独立冷启动完成 360＋300 年。",
+    "task_about": "f19 ELM-CN 使用 CRU-JRA v2.5。开灌溉链为 360＋600 年并接历史和 SSP2-4.5。关灌溉链开启作物，从独立冷启动的 360 年 AD 接续 600 年 Post-AD。",
     "title": "ELM-CN · f19 · CRU-JRA 2.5 · SSP2-4.5 2024–2100",
     "description": "ELM-CN 作物与灌溉",
     "compset": "20TR_DATM%CRU_ELM%BGC-CROP_SICE_SOCN_MOSART_SGLC_SWAV",
@@ -41246,10 +41355,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 51.26657387737162,
-    "estimated_finish_at": "2026-12-12T07:37:57Z",
-    "model_date": "0241-09-02",
-    "model_date_observed_at": "2026-12-09T23:46:07Z",
+    "live_speed_sypd": 51.83481651834817,
+    "estimated_finish_at": "2026-12-12T07:01:00Z",
+    "model_date": "0242-01-27",
+    "model_date_observed_at": "2026-12-09T23:57:06Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41543,10 +41652,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 42.96671446441102,
-    "estimated_finish_at": "2026-12-13T15:26:09Z",
-    "model_date": "0204-01-19",
-    "model_date_observed_at": "2026-12-09T23:46:04Z",
+    "live_speed_sypd": 43.07453061037803,
+    "estimated_finish_at": "2026-12-13T15:12:59Z",
+    "model_date": "0204-05-19",
+    "model_date_observed_at": "2026-12-09T23:57:03Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -50549,9 +50658,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.07281078330298439,
-    "model_date": "2023-07-08T10:15:00",
-    "model_date_observed_at": "2026-12-09T23:46:17Z",
+    "live_speed_sypd": 0.07293225955251492,
+    "model_date": "2023-07-08T03:15:00",
+    "model_date_observed_at": "2026-12-09T23:59:56Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",

@@ -18182,10 +18182,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 76.44795053568573,
-    "estimated_finish_at": "2026-12-10T19:19:56Z",
-    "model_date": "1966-01-17",
-    "model_date_observed_at": "2026-12-10T02:42:26Z",
+    "live_speed_sypd": 76.57953048497264,
+    "estimated_finish_at": "2026-12-10T19:18:12Z",
+    "model_date": "1966-07-05",
+    "model_date_observed_at": "2026-12-10T02:51:08Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -19474,10 +19474,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 36.508527320987284,
-    "estimated_finish_at": "2026-12-17T13:47:13Z",
-    "model_date": "0088-07-21",
-    "model_date_observed_at": "2026-12-10T02:41:03Z",
+    "live_speed_sypd": 36.66073949708093,
+    "estimated_finish_at": "2026-12-17T13:03:18Z",
+    "model_date": "0088-10-12",
+    "model_date_observed_at": "2026-12-10T02:50:41Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41076,10 +41076,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 43.54240161268154,
-    "estimated_finish_at": "2026-12-23T18:59:59Z",
-    "model_date": "0365-05-10",
-    "model_date_observed_at": "2026-12-10T02:41:14Z",
+    "live_speed_sypd": 43.65001717098485,
+    "estimated_finish_at": "2026-12-23T18:11:25Z",
+    "model_date": "0365-08-24",
+    "model_date_observed_at": "2026-12-10T02:50:49Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41433,10 +41433,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 28.15810914739543,
-    "estimated_finish_at": "2026-12-14T05:02:10Z",
-    "model_date": "0245-08-12",
-    "model_date_observed_at": "2026-12-10T02:41:12Z",
+    "live_speed_sypd": 36.528866333422364,
+    "estimated_finish_at": "2026-12-13T06:25:33Z",
+    "model_date": "0245-12-20",
+    "model_date_observed_at": "2026-12-10T02:50:52Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41730,10 +41730,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.134246575342466,
-    "estimated_finish_at": "2026-12-13T15:05:40Z",
-    "model_date": "0209-04-20",
-    "model_date_observed_at": "2026-12-10T02:41:15Z",
+    "live_speed_sypd": 43.122524516350595,
+    "estimated_finish_at": "2026-12-13T15:07:05Z",
+    "model_date": "0209-08-02",
+    "model_date_observed_at": "2026-12-10T02:50:49Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -50815,9 +50815,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.07000802695851187,
-    "model_date": "2023-07-06T05:15:00",
-    "model_date_observed_at": "2026-12-10T02:41:52Z",
+    "live_speed_sypd": 0.06988158874850298,
+    "model_date": "2023-07-06T03:15:00",
+    "model_date_observed_at": "2026-12-10T02:49:12Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",
@@ -51163,7 +51163,7 @@
     "task_title": "GC-adjoint v35n · 2020 年全球全排放正反向",
     "task_about": "用 2020 年 CEDS、GFED4s 和 GEOS-FP 驱动全球全化学。保留可用的原生天然源，在构建副本中适配现代排放输入。伴随目标为全球逐时 Ox 对初始 NOₓ 的灵敏度。",
     "title": "GC-adjoint v35n · 2020 全排放一日正反向短测",
-    "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS 和 GFED4s。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
+    "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS、GFED4s、GAIA 航空及 Carns 火山排放。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
     "compset": "对流层全化学 · CEDS 2020、GFED4s 2020 · 初始 NOₓ 伴随",
     "meteorology": "GEOS-FP 2020",
     "res": "全球 2°×2.5°，47 层",
@@ -51180,20 +51180,36 @@
     "failed": true,
     "run_notice": {
       "status": "failed",
-      "finished_at": "2026-12-10T02:40:21Z"
+      "finished_at": "2026-12-10T02:50:00Z"
     },
     "run_notices": [
+      {
+        "run_id": "a1990565f04d4efa9465f109a6982d4d",
+        "status": "failed",
+        "started_at": "2026-12-10T02:46:30Z",
+        "finished_at": "2026-12-10T02:50:00Z",
+        "scope": "integration"
+      },
+      {
+        "run_id": "235b20a5773a48ce9a46e1a15392e4e1",
+        "status": "failed",
+        "started_at": "2026-12-10T02:44:01Z",
+        "finished_at": "2026-12-10T02:46:08Z",
+        "scope": "integration"
+      },
       {
         "run_id": "eeb41cb2e3004859bdb30ab49e8d046b",
         "status": "failed",
         "started_at": "2026-12-10T02:37:02Z",
-        "finished_at": "2026-12-10T02:40:21Z"
+        "finished_at": "2026-12-10T02:40:21Z",
+        "scope": "integration"
       },
       {
         "run_id": "a618185bfe8144bead303dffd5b62640",
         "status": "failed",
         "started_at": "2026-12-10T02:36:08Z",
-        "finished_at": "2026-12-10T02:36:08Z"
+        "finished_at": "2026-12-10T02:36:08Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-10T02:36:08Z",
@@ -51203,6 +51219,14 @@
       {
         "label": "CEDS 2025-04-18 排放清单",
         "url": "https://doi.org/10.5281/zenodo.15127477"
+      },
+      {
+        "label": "GFED4s 火排放资料",
+        "url": "https://doi.org/10.5194/essd-9-697-2017"
+      },
+      {
+        "label": "GAIA 航空排放",
+        "url": "https://doi.org/10.5281/zenodo.7969631"
       }
     ],
     "commands": {
@@ -51223,7 +51247,7 @@
     "task_title": "GC-adjoint v35n · 2020 年全球全排放正反向",
     "task_about": "用 2020 年 CEDS、GFED4s 和 GEOS-FP 驱动全球全化学。保留可用的原生天然源，在构建副本中适配现代排放输入。伴随目标为全球逐时 Ox 对初始 NOₓ 的灵敏度。",
     "title": "GC-adjoint v35n · 2020 年 12 月全排放正反向",
-    "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS 和 GFED4s。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
+    "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS、GFED4s、GAIA 航空及 Carns 火山排放。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
     "compset": "对流层全化学 · CEDS 2020、GFED4s 2020 · 初始 NOₓ 伴随",
     "meteorology": "GEOS-FP 2020",
     "res": "全球 2°×2.5°，47 层",
@@ -51242,11 +51266,86 @@
       {
         "label": "CEDS 2025-04-18 排放清单",
         "url": "https://doi.org/10.5281/zenodo.15127477"
+      },
+      {
+        "label": "GFED4s 火排放资料",
+        "url": "https://doi.org/10.5194/essd-9-697-2017"
+      },
+      {
+        "label": "GAIA 航空排放",
+        "url": "https://doi.org/10.5281/zenodo.7969631"
       }
     ],
     "commands": {
       "check": "python -m src.simulations check @gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/december_2020",
       "preview": "python -m src.simulations reproduce @gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/december_2020 --dry-run"
+    },
+    "result_paths": {
+      "models": [
+        "EarthModelHub/model/gcadj/gcadj_v35n"
+      ]
+    }
+  },
+  {
+    "id": "@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/probe_20201201_2h",
+    "task": "gcadj_v35n_fullchem_2020",
+    "name": "probe_20201201_2h",
+    "model": "gcadj",
+    "version": "gcadj_v35n",
+    "task_title": "GC-adjoint v35n · 2020 年全球全排放正反向",
+    "task_about": "用 2020 年 CEDS、GFED4s 和 GEOS-FP 驱动全球全化学。保留可用的原生天然源，在构建副本中适配现代排放输入。伴随目标为全球逐时 Ox 对初始 NOₓ 的灵敏度。",
+    "title": "GC-adjoint v35n · 2020 全排放两小时正反向短测",
+    "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS、GFED4s、GAIA 航空及 Carns 火山排放。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
+    "compset": "对流层全化学 · CEDS 2020、GFED4s 2020 · 初始 NOₓ 伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "全球 2°×2.5°，47 层",
+    "group": "全球全排放",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "2020-12-01T00:00:00Z",
+      "end": "2020-12-01T02:00:00Z",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "running": true,
+    "pe_layout": {
+      "status": "running",
+      "allocations": [
+        {
+          "nodes": "comput16",
+          "cores": 16
+        }
+      ]
+    },
+    "run_notices": [
+      {
+        "run_id": "3964d9ca62234d7781ac3df9373ed5ea",
+        "status": "running",
+        "started_at": "2026-12-10T02:47:52Z",
+        "finished_at": ""
+      }
+    ],
+    "created_at": "2026-12-10T02:47:52Z",
+    "created_at_kind": "first_evidence",
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "CEDS 2025-04-18 排放清单",
+        "url": "https://doi.org/10.5281/zenodo.15127477"
+      },
+      {
+        "label": "GFED4s 火排放资料",
+        "url": "https://doi.org/10.5194/essd-9-697-2017"
+      },
+      {
+        "label": "GAIA 航空排放",
+        "url": "https://doi.org/10.5281/zenodo.7969631"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/probe_20201201_2h"
     },
     "result_paths": {
       "models": [

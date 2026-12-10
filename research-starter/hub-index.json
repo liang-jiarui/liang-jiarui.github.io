@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T02:09:24Z",
+  "updated_at": "2026-12-10T02:34:57Z",
   "entries": [
     {
       "id": "emh:simulation:@advanced_model_checks/cesm/cesm3_0_beta06/benchmark",
@@ -20743,6 +20743,50 @@
       "description": "使用当期 MERRA-2、共同的 2023 年 7 月 CEDS 和固定化学生成与损耗背景，检验火源 CO 质量、全球整层 CO 柱和火源缩放方向导数。"
     },
     {
+      "id": "emh:simulation:@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/december_2020",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 2020 年 12 月全排放正反向",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_v35n_fullchem_2020%2Fgcadj%2Fgcadj_v35n%2Fdecember_2020",
+      "keywords": [
+        "2020-12-01T00:00:00Z",
+        "2021-01-01T00:00:00Z",
+        "@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/december_2020",
+        "GC-adjoint v35n · 2020 年全球全排放正反向",
+        "december_2020",
+        "gcadj",
+        "gcadj_v35n",
+        "gcadj_v35n_fullchem_2020",
+        "simulation",
+        "全球 2°×2.5°，47 层",
+        "全球全排放",
+        "对流层全化学 · CEDS 2020、GFED4s 2020 · 初始 NOₓ 伴随"
+      ],
+      "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS 和 GFED4s。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。"
+    },
+    {
+      "id": "emh:simulation:@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/smoke_20201201",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 2020 全排放一日正反向短测",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_v35n_fullchem_2020%2Fgcadj%2Fgcadj_v35n%2Fsmoke_20201201",
+      "keywords": [
+        "2020-12-01T00:00:00Z",
+        "2020-12-02T00:00:00Z",
+        "@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/smoke_20201201",
+        "GC-adjoint v35n · 2020 年全球全排放正反向",
+        "gcadj",
+        "gcadj_v35n",
+        "gcadj_v35n_fullchem_2020",
+        "smoke",
+        "smoke_20201201",
+        "全球 2°×2.5°，47 层",
+        "全球全排放",
+        "对流层全化学 · CEDS 2020、GFED4s 2020 · 初始 NOₓ 伴随"
+      ],
+      "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS 和 GFED4s。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。"
+    },
+    {
       "id": "emh:simulation:@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907",
       "hub": "EMH",
       "type": "Simulation",
@@ -37685,6 +37729,17 @@
       ]
     },
     {
+      "id": "emh:task:gcadj_v35n_fullchem_2020",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GC-adjoint v35n · 2020 年全球全排放正反向",
+      "url": "../EarthModelHub/docs/simulations/?task=gcadj_v35n_fullchem_2020",
+      "keywords": [
+        "gcadj_v35n_fullchem_2020"
+      ],
+      "description": "用 2020 年 CEDS、GFED4s 和 GEOS-FP 驱动全球全化学。保留可用的原生天然源，在构建副本中适配现代排放输入。伴随目标为全球逐时 Ox 对初始 NOₓ 的灵敏度。"
+    },
+    {
       "id": "emh:task:gcclassic_official_1month",
       "hub": "EMH",
       "type": "Task",
@@ -45018,6 +45073,36 @@
   ],
   "recent": [
     {
+      "id": "emh:task:gcadj_v35n_fullchem_2020",
+      "hub": "EMH",
+      "type": "Task",
+      "title": "GC-adjoint v35n · 2020 年全球全排放正反向",
+      "description": "用 2020 年 CEDS、GFED4s 和 GEOS-FP 驱动全球全化学。保留可用的原生天然源，在构建副本中适配现代排放输入。伴随目标为全球逐时 Ox 对初始 NOₓ 的灵敏度。",
+      "url": "../EarthModelHub/docs/simulations/?task=gcadj_v35n_fullchem_2020",
+      "date": "2026-12-10T02:34:57Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/december_2020",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 2020 年 12 月全排放正反向",
+      "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS 和 GFED4s。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_v35n_fullchem_2020%2Fgcadj%2Fgcadj_v35n%2Fdecember_2020",
+      "date": "2026-12-10T02:34:57Z",
+      "change": "added"
+    },
+    {
+      "id": "emh:simulation:@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/smoke_20201201",
+      "hub": "EMH",
+      "type": "Simulation",
+      "title": "GC-adjoint v35n · 2020 全排放一日正反向短测",
+      "description": "GEOS-FP 驱动全球全化学，使用 2020 年 CEDS 和 GFED4s。正向保存检查点，反向计算全球逐时 Ox 质量和对初始 NOₓ 的梯度。",
+      "url": "../EarthModelHub/docs/simulations/?q=%40gcadj_v35n_fullchem_2020%2Fgcadj%2Fgcadj_v35n%2Fsmoke_20201201",
+      "date": "2026-12-10T02:34:57Z",
+      "change": "added"
+    },
+    {
       "id": "emh:task:hu_2024_yrdc",
       "hub": "EMH",
       "type": "Task",
@@ -45234,36 +45319,6 @@
       "title": "CESM2 · u03-hos",
       "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
       "url": "../EarthModelHub/docs/simulations/?q=%40nahosmip_reference%2Fcmip6%2FCESM2%2Fu03-hos",
-      "date": "2026-12-10T01:51:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nahosmip_reference/cmip6/CanESM5/u03-hos",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "CanESM5 · u03-hos",
-      "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nahosmip_reference%2Fcmip6%2FCanESM5%2Fu03-hos",
-      "date": "2026-12-10T01:51:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nahosmip_reference/cmip6/EC-Earth3/u03-hos",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "EC-Earth3 · u03-hos",
-      "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nahosmip_reference%2Fcmip6%2FEC-Earth3%2Fu03-hos",
-      "date": "2026-12-10T01:51:47Z",
-      "change": "added"
-    },
-    {
-      "id": "emh:simulation:@nahosmip_reference/cmip6/HadGEM3-GC31-LL/u03-hos",
-      "hub": "EMH",
-      "type": "Simulation",
-      "title": "HadGEM3-GC31-LL · u03-hos",
-      "description": "由 piControl 分支，在北大西洋 50°N 至白令海峡之间均匀施加 0.3 Sv 淡水扰动，区域包括北冰洋。",
-      "url": "../EarthModelHub/docs/simulations/?q=%40nahosmip_reference%2Fcmip6%2FHadGEM3-GC31-LL%2Fu03-hos",
       "date": "2026-12-10T01:51:47Z",
       "change": "added"
     },

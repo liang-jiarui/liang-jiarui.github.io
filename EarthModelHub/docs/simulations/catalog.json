@@ -18182,10 +18182,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 74.51567190333247,
-    "estimated_finish_at": "2026-12-10T19:46:50Z",
-    "model_date": "1963-08-27",
-    "model_date_observed_at": "2026-12-10T01:57:15Z",
+    "live_speed_sypd": 76.01095890410959,
+    "estimated_finish_at": "2026-12-10T19:25:33Z",
+    "model_date": "1964-03-15",
+    "model_date_observed_at": "2026-12-10T02:07:24Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -19474,10 +19474,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 36.508527320987284,
-    "estimated_finish_at": "2026-12-17T13:48:24Z",
-    "model_date": "0087-05-20",
-    "model_date_observed_at": "2026-12-10T01:56:05Z",
+    "live_speed_sypd": 37.9583244348171,
+    "estimated_finish_at": "2026-12-17T06:55:09Z",
+    "model_date": "0087-09-04",
+    "model_date_observed_at": "2026-12-10T02:06:10Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41076,10 +41076,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 43.4455330885154,
-    "estimated_finish_at": "2026-12-23T19:43:52Z",
-    "model_date": "0363-12-30",
-    "model_date_observed_at": "2026-12-10T01:56:10Z",
+    "live_speed_sypd": 43.49391341489459,
+    "estimated_finish_at": "2026-12-23T19:21:54Z",
+    "model_date": "0364-04-20",
+    "model_date_observed_at": "2026-12-10T02:06:16Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41433,10 +41433,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 23.40674982781052,
-    "estimated_finish_at": "2026-12-15T01:09:20Z",
-    "model_date": "0244-09-24",
-    "model_date_observed_at": "2026-12-10T01:56:15Z",
+    "live_speed_sypd": 25.686646694262127,
+    "estimated_finish_at": "2026-12-14T14:34:26Z",
+    "model_date": "0244-11-28",
+    "model_date_observed_at": "2026-12-10T02:06:14Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41731,9 +41731,9 @@
     },
     "running": true,
     "live_speed_sypd": 43.23031393965281,
-    "estimated_finish_at": "2026-12-13T14:54:22Z",
-    "model_date": "0207-12-13",
-    "model_date_observed_at": "2026-12-10T01:56:13Z",
+    "estimated_finish_at": "2026-12-13T14:54:20Z",
+    "model_date": "0208-04-03",
+    "model_date_observed_at": "2026-12-10T02:06:19Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -50815,9 +50815,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.07082194536791957,
-    "model_date": "2023-07-06T17:15:00",
-    "model_date_observed_at": "2026-12-10T01:57:19Z",
+    "live_speed_sypd": 0.07067982282161182,
+    "model_date": "2023-07-06T15:15:00",
+    "model_date_observed_at": "2026-12-10T02:04:48Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",
@@ -58393,6 +58393,628 @@
     "commands": {
       "check": "python -m src.simulations check @hemco_history/hemco/hemco_3_12_0/ALL_025_03125_GEOSFP",
       "preview": "python -m src.simulations reproduce @hemco_history/hemco/hemco_3_12_0/ALL_025_03125_GEOSFP --dry-run"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_forward_winter",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_forward_winter",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · 冬季颗粒物正向",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 正向窗口含约一个月预热，分析12 月 PM₂.₅ 及硫酸盐、硝酸盐、铵盐。",
+    "compset": "对流层全化学 · 正向",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-10-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_forward_winter"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_forward_spring",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_forward_spring",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · 春季臭氧正向",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 正向窗口含约一个月预热，分析5 月 MDA8 O₃。",
+    "compset": "对流层全化学 · 正向",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-03-20",
+      "end": "2020-05-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_forward_spring"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_pm25",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_adjoint_pm25",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · PM₂.₅伴随",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 PM₂.₅ 对不同排放来源的灵敏度。",
+    "compset": "PM₂.₅ · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      },
+      {
+        "label": "正文图 1",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_pm25"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_sulfate",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_adjoint_sulfate",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · 硫酸盐伴随",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 硫酸盐 对不同排放来源的灵敏度。",
+    "compset": "硫酸盐 · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_sulfate"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_nitrate",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_adjoint_nitrate",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · 硝酸盐伴随",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 硝酸盐 对不同排放来源的灵敏度。",
+    "compset": "硝酸盐 · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_nitrate"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_ammonium",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_adjoint_ammonium",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · 铵盐伴随",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 铵盐 对不同排放来源的灵敏度。",
+    "compset": "铵盐 · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_ammonium"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_mda8_o3",
+    "task": "hu_2024_yrdc",
+    "name": "e20m20_adjoint_mda8_o3",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E20M20 · MDA8 O₃伴随",
+    "description": "中国采用 2020 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-05-31 反向回放至 2020-04-20，计算长三角中部 MDA8 O₃ 对不同排放来源的灵敏度。",
+    "compset": "MDA8 O₃ · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E20M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-04-20",
+      "end": "2020-05-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      },
+      {
+        "label": "正文图 2",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e20m20_adjoint_mda8_o3"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_forward_winter",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_forward_winter",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · 冬季颗粒物正向",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 正向窗口含约一个月预热，分析12 月 PM₂.₅ 及硫酸盐、硝酸盐、铵盐。",
+    "compset": "对流层全化学 · 正向",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-10-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_forward_winter"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_forward_spring",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_forward_spring",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · 春季臭氧正向",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 正向窗口含约一个月预热，分析5 月 MDA8 O₃。",
+    "compset": "对流层全化学 · 正向",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-03-20",
+      "end": "2020-05-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_forward_spring"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_pm25",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_adjoint_pm25",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · PM₂.₅伴随",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 PM₂.₅ 对不同排放来源的灵敏度。",
+    "compset": "PM₂.₅ · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_pm25"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_sulfate",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_adjoint_sulfate",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · 硫酸盐伴随",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 硫酸盐 对不同排放来源的灵敏度。",
+    "compset": "硫酸盐 · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_sulfate"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_nitrate",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_adjoint_nitrate",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · 硝酸盐伴随",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 硝酸盐 对不同排放来源的灵敏度。",
+    "compset": "硝酸盐 · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_nitrate"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_ammonium",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_adjoint_ammonium",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · 铵盐伴随",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-12-31 反向回放至 2020-11-20，计算长三角中部 铵盐 对不同排放来源的灵敏度。",
+    "compset": "铵盐 · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-11-20",
+      "end": "2020-12-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_ammonium"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_mda8_o3",
+    "task": "hu_2024_yrdc",
+    "name": "e10m20_adjoint_mda8_o3",
+    "model": "gcadj",
+    "version": "gcadj_v35_hu_2024",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "E10M20 · MDA8 O₃伴随",
+    "description": "中国采用 2010 年逐月 MEIC 人为排放，两情景均使用 2020 年 GEOS-FP。 从 2020-05-31 反向回放至 2020-04-20，计算长三角中部 MDA8 O₃ 对不同排放来源的灵敏度。",
+    "compset": "MDA8 O₃ · 排放灵敏度伴随",
+    "meteorology": "GEOS-FP 2020",
+    "res": "东亚 0.25°×0.3125°，47 层",
+    "group": "E10M20",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-04-20",
+      "end": "2020-05-31"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [
+      {
+        "label": "Hu 等（2024）§2.3 · 试验设计",
+        "url": "https://doi.org/10.1021/acs.est.3c05049"
+      }
+    ],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/gcadj/gcadj_v35_hu_2024/e10m20_adjoint_mda8_o3"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/geoschem/gc_13_3_3/nmvoc_soa_dec2020",
+    "task": "hu_2024_yrdc",
+    "name": "nmvoc_soa_dec2020",
+    "model": "geoschem",
+    "version": "gc_13_3_3",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "v13.3.3 · 冬季颗粒物 人为 NMVOC（含 SOA 化学）贡献",
+    "description": "采用直接扰动的正向方法估计人为 NMVOC（含 SOA 化学）对PM₂.₅的贡献。正文与补充图给出目标月份，未列出完整的运行卡和起止时刻。",
+    "compset": "对流层全化学 · PM₂.₅正向扰动对照",
+    "meteorology": "",
+    "res": "",
+    "group": "GEOS-Chem v13.3.3 补充正向敏感性",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-12",
+      "length": "论文给出的分析月份"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/geoschem/gc_13_3_3/nmvoc_soa_dec2020"
+    }
+  },
+  {
+    "id": "@hu_2024_yrdc/geoschem/gc_13_3_3/ethene_o3_may2020",
+    "task": "hu_2024_yrdc",
+    "name": "ethene_o3_may2020",
+    "model": "geoschem",
+    "version": "gc_13_3_3",
+    "task_title": "Hu 2024 · 长三角 PM₂.₅ 与臭氧排放灵敏度",
+    "task_about": "登记论文的两个排放情景、分季正向积分、五种目标量的伴随积分和补充正向扰动对照。GEOS-Chem Adjoint v35 使用论文所述化学修改。",
+    "title": "v13.3.3 · 春季臭氧 人为乙烯贡献",
+    "description": "采用直接扰动的正向方法估计人为乙烯对MDA8 O₃的贡献。正文与补充图给出目标月份，未列出完整的运行卡和起止时刻。",
+    "compset": "对流层全化学 · MDA8 O₃正向扰动对照",
+    "meteorology": "",
+    "res": "",
+    "group": "GEOS-Chem v13.3.3 补充正向敏感性",
+    "role": "reference",
+    "category": "applications",
+    "period": {
+      "start": "2020-05",
+      "length": "论文给出的分析月份"
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "controls_summary": {},
+    "links": [],
+    "reports": [
+      {
+        "label": "Hu 2024 · 原论文模拟实验",
+        "path": "reports/library/hu-2024-yrdc-report/report.html"
+      }
+    ],
+    "commands": {
+      "check": "python -m src.simulations check @hu_2024_yrdc/geoschem/gc_13_3_3/ethene_o3_may2020"
     }
   },
   {

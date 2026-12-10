@@ -18182,10 +18182,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 76.57953048497264,
-    "estimated_finish_at": "2026-12-10T19:18:12Z",
-    "model_date": "1966-07-05",
-    "model_date_observed_at": "2026-12-10T02:51:08Z",
+    "live_speed_sypd": 76.31637058639883,
+    "estimated_finish_at": "2026-12-10T19:21:50Z",
+    "model_date": "1967-01-08",
+    "model_date_observed_at": "2026-12-10T03:01:01Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -19474,10 +19474,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 36.66073949708093,
-    "estimated_finish_at": "2026-12-17T13:03:18Z",
-    "model_date": "0088-10-12",
-    "model_date_observed_at": "2026-12-10T02:50:41Z",
+    "live_speed_sypd": 37.015116518398244,
+    "estimated_finish_at": "2026-12-17T11:19:42Z",
+    "model_date": "0089-01-25",
+    "model_date_observed_at": "2026-12-10T03:00:39Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41076,10 +41076,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 43.65001717098485,
-    "estimated_finish_at": "2026-12-23T18:11:25Z",
-    "model_date": "0365-08-24",
-    "model_date_observed_at": "2026-12-10T02:50:49Z",
+    "live_speed_sypd": 43.816123112535884,
+    "estimated_finish_at": "2026-12-23T16:56:53Z",
+    "model_date": "0365-12-13",
+    "model_date_observed_at": "2026-12-10T03:00:44Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41433,10 +41433,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 36.528866333422364,
-    "estimated_finish_at": "2026-12-13T06:25:33Z",
-    "model_date": "0245-12-20",
-    "model_date_observed_at": "2026-12-10T02:50:52Z",
+    "live_speed_sypd": 44.054794520547944,
+    "estimated_finish_at": "2026-12-12T17:28:50Z",
+    "model_date": "0246-05-02",
+    "model_date_observed_at": "2026-12-10T03:00:43Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41730,10 +41730,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 43.122524516350595,
-    "estimated_finish_at": "2026-12-13T15:07:05Z",
-    "model_date": "0209-08-02",
-    "model_date_observed_at": "2026-12-10T02:50:49Z",
+    "live_speed_sypd": 43.098514202031915,
+    "estimated_finish_at": "2026-12-13T15:09:54Z",
+    "model_date": "0209-11-19",
+    "model_date_observed_at": "2026-12-10T03:00:47Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -50815,9 +50815,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.06988158874850298,
-    "model_date": "2023-07-06T03:15:00",
-    "model_date_observed_at": "2026-12-10T02:49:12Z",
+    "live_speed_sypd": 0.06968640033675871,
+    "model_date": "2023-07-06T00:15:00",
+    "model_date_observed_at": "2026-12-10T03:00:22Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",
@@ -51180,9 +51180,16 @@
     "failed": true,
     "run_notice": {
       "status": "failed",
-      "finished_at": "2026-12-10T02:50:00Z"
+      "finished_at": "2026-12-10T02:51:23Z"
     },
     "run_notices": [
+      {
+        "run_id": "b08a93b979a74a6c94dca002e4a1e361",
+        "status": "failed",
+        "started_at": "2026-12-10T02:51:08Z",
+        "finished_at": "2026-12-10T02:51:23Z",
+        "scope": "integration"
+      },
       {
         "run_id": "a1990565f04d4efa9465f109a6982d4d",
         "status": "failed",
@@ -51235,6 +51242,9 @@
     "result_paths": {
       "models": [
         "EarthModelHub/model/gcadj/gcadj_v35n"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v35n/smoke_20201201"
       ]
     }
   },
@@ -51283,6 +51293,9 @@
     "result_paths": {
       "models": [
         "EarthModelHub/model/gcadj/gcadj_v35n"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v35n/december_2020"
       ]
     }
   },
@@ -51310,21 +51323,32 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
+    "live_speed_sypd": 0.07890410962578369,
+    "model_date": "2020-12-01T00:00:00",
+    "model_date_observed_at": "2026-12-10T03:01:10Z",
+    "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",
       "allocations": [
         {
-          "nodes": "comput16",
+          "nodes": "comput15",
           "cores": 16
         }
       ]
     },
     "run_notices": [
       {
-        "run_id": "3964d9ca62234d7781ac3df9373ed5ea",
+        "run_id": "0f2d9f3f6e0c49dabc64c1721466c3a0",
         "status": "running",
-        "started_at": "2026-12-10T02:47:52Z",
+        "started_at": "2026-12-10T02:53:26Z",
         "finished_at": ""
+      },
+      {
+        "run_id": "3964d9ca62234d7781ac3df9373ed5ea",
+        "status": "failed",
+        "started_at": "2026-12-10T02:47:52Z",
+        "finished_at": "2026-12-10T02:51:26Z",
+        "scope": "integration"
       }
     ],
     "created_at": "2026-12-10T02:47:52Z",
@@ -51350,6 +51374,9 @@
     "result_paths": {
       "models": [
         "EarthModelHub/model/gcadj/gcadj_v35n"
+      ],
+      "cases": [
+        "EarthModelHub/cases/gcadj/gcadj_v35n/probe_20201201_2h"
       ]
     }
   },

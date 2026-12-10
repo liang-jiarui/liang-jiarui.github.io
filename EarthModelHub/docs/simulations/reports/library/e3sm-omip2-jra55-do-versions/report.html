@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JRA55-do 版本对比与 E3SM OMIP-2 阶段报告 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Forcing comparison</p><article><h1>JRA55-do 版本对比与 E3SM OMIP-2 阶段报告</h1>
+<p><strong>2026 年 12 月 10 日，北京时间。</strong> JRA55-do v1.6.0 的 1958–2023 年 E3SM 强迫已转换和校验。首批配对中，10 米东西向风的最大单格点差为 22.27 m/s，出现在 1959 年 9 月东北太平洋。1958–2018 单圈积分已启动，模式结果将在该次积分的终点产物核验后与 MRI.COM 对比。</p>
+<h2>数据和比较方法</h2>
+<p>66 个完整年份共生成 594 份 E3SM 输入文件，约 1.29 TB。每年包含 8 份 TL319 三小时大气文件和 1 份 rx1 日径流文件。总降水为雨加雪。液态和固态径流分别从原生 0.25° 网格守恒聚合。模式使用无闰历，去掉 2 月 29 日。</p>
+<p>版本比较在相同的源格网和有效时刻逐值配对，径流比较使用聚合前的 0.25° 网格。差值按 v1.6.0 减 v1.4 计算，格点 RMSE 使用官方面积权重，全球径流以 Sv 计。首批结果包含 60 个变量年配对，最晚到 1965 年，各变量覆盖不同。目标比较窗口为 1958–2018 年。图和 CSV 随可用的 v1.4 数据更新，时间序列的空档表示对应年份未配齐。</p>
+<h2>首批强迫对比结果</h2>
+<p>1958 年配齐的 8 项大气变量逐值相同。首批配对中，8 项大气变量的最大格点差均出现在 1959 年 9 月 21–23 日。东西向风峰值位于 18.25°N、122.625°W，发生在 9 月 23 日 12:00 UTC。该位置和时段与 MRI 手册 C.11 记录的东北太平洋热带气旋场修订相符。 <a href="https://climate.mri-jma.go.jp/pub/ocean/JRA55-do/docs/v1_6-manual/User_manual_jra55_do_v1_6.pdf#page=12">MRI JRA55-do 版本手册</a></p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align:right">最大月格点 RMSE</th>
+<th style="text-align:right">最大单格点绝对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 米东西向风</td>
+<td style="text-align:right">0.136 m/s</td>
+<td style="text-align:right">22.27 m/s</td>
+</tr>
+<tr>
+<td>10 米南北向风</td>
+<td style="text-align:right">0.114 m/s</td>
+<td style="text-align:right">20.54 m/s</td>
+</tr>
+<tr>
+<td>10 米气温</td>
+<td style="text-align:right">0.0303 °C</td>
+<td style="text-align:right">6.15 °C</td>
+</tr>
+<tr>
+<td>海平面气压</td>
+<td style="text-align:right">0.0613 hPa</td>
+<td style="text-align:right">19.31 hPa</td>
+</tr>
+<tr>
+<td>总降水</td>
+<td style="text-align:right">0.588 mm/day</td>
+<td style="text-align:right">239.73 mm/day</td>
+</tr>
+<tr>
+<td>向下短波辐射</td>
+<td style="text-align:right">3.153 W/m²</td>
+<td style="text-align:right">476.51 W/m²</td>
+</tr>
+</tbody>
+</table>
+<p>降水峰值为三小时平均通量换算成 mm/day 的速率。首批配对的固态径流逐值相同，液态径流最大绝对差约为 0.000161 mm/day。</p>
+<h2>风场快照、月序列和空间分布</h2>
+<p>风场快照取当前配对结果中风场差最大的有效时刻。每组三栏从左到右分别为 v1.4、v1.6.0 和版本差，左中两栏共用色标。空间分布图展示配对年度的年均场。</p>
+<p><img src="figures/wind-peak-event.png" alt="同一有效时刻的 10 米风场及其版本差" loading="lazy" /></p>
+<p><img src="figures/atmosphere-state-series.png" alt="近海面气象变量的配对月序列" loading="lazy" /></p>
+<p><img src="figures/flux-series.png" alt="降水、辐射和径流的配对月序列" loading="lazy" /></p>
+<p><img src="figures/atmosphere-differences.png" alt="大气强迫的年均空间分布和版本差" loading="lazy" /></p>
+<p><img src="figures/freshwater-differences.png" alt="降水与径流的年均空间分布和版本差" loading="lazy" /></p>
+<p><a href="tables/monthly.csv">下载月统计和配对覆盖 CSV</a> · <a href="tables/largest-differences.csv">下载最大格点差的时间和经纬度 CSV</a></p>
+<h2>E3SM oQU480 实验</h2>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>强迫与积分终点</th>
+<th>阶段报告状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1958–2018 单圈</td>
+<td>61 个强迫年，终点 2019-01-01</td>
+<td>32 核 SSH 已启动</td>
+</tr>
+<tr>
+<td>1958–2023 六圈</td>
+<td>66 个强迫年循环 6 次，共 396 个模式年，终点 2354-01-01</td>
+<td>已配置</td>
+</tr>
+</tbody>
+</table>
+<p>两例使用 E3SM v3.0.2、T62_oQU480（1,791 个海洋单元、60 层）、主动海洋和海冰以及 MARBL。固定大气 CO₂ 为 315 ppm，海表盐度自由演变，逐年写重启。单圈首月验证了 683 个海洋月输出变量，较同网格的 JRA 短测增加 10 个。单圈在模式日期 1958-09-03 时估算为 82.75 SYPD。标准 OMIP-2 协议使用 1958–2018 年 JRA55-do v1.4.0 强迫循环六次。 <a href="https://doi.org/10.5194/gmd-13-3643-2020">OMIP-2 实验协议</a></p>
+<h2>模式输出的参照</h2>
+<p>MRI.COM 第二版参考数据已校验。体积平均海温和南北半球海冰体积取 MRI.COM 第一圈，按强迫年份与 E3SM 单圈对齐。公开的 MRI.COM 海表温度场及全球序列取自第六圈，比较图会标注圈次。预计输出年序列、1980–2009 年同色标 SST 图，以及面积加权偏差和 RMSE。 <a href="https://repository.library.brown.edu/viewers/archive/bdr:1105017/">MRI.COM 参考数据</a></p>
+</article></main></body></html>

@@ -19,7 +19,7 @@
 <body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
 <main><p class="tag">Simulation report</p><article><h1>CLM 与 ELM spinup 稳定性诊断</h1>
 <p>2026 年 12 月 11 日（北京时间）</p>
-<p>对 Simulation Gallery 中 <strong>81 个 CESM/CLM 与 E3SM/ELM 自旋案例</strong>逐案执行历史输出检查。<strong>14 个</strong>具有足够的完整强迫周期，完成 NCL 计算并通过独立数值复算，<strong>0 个</strong>在最后有据可查的同相位窗口达到综合平衡阈值。另有 <strong>10 个</strong>已有历史文件但有效时段不足，<strong>57 个</strong>无匹配的历史文件。</p>
+<p>对 Simulation Gallery 中 <strong>86 个 CESM/CLM 与 E3SM/ELM 自旋案例</strong>逐案执行历史输出检查。其中 <strong>82 个</strong>属于 BGC 稳定性诊断范围，另有 <strong>4 个</strong>为 CLM 卫星物候水热自旋。<strong>14 个 BGC 案例</strong>具有足够的完整强迫周期，完成 NCL 计算并通过独立数值复算，<strong>0 个</strong>在最后有据可查的同相位窗口达到综合平衡阈值。另有 <strong>10 个</strong>已有历史文件但有效时段不足，<strong>58 个</strong>无匹配的历史文件。</p>
 <p><a href="tables/case-inventory.csv">下载逐案清单</a> · <a href="tables/level-series.csv">年度指标序列</a> · <a href="tables/drift-series.csv">相位间漂移序列</a> · <a href="https://liang-jiarui.github.io/EarthModelHub/docs/simulations/index.html?project=fireearth%2Fland-spinup">Land Spinup 目录</a></p>
 <h2>末段结果</h2>
 <p><img src="figures/last-cycle-drift.png" alt="CLM 与 ELM 最后相位间漂移" loading="lazy" /></p>
@@ -206,14 +206,15 @@
 </tr>
 <tr>
 <td>Yang ELM 5 天验证</td>
-<td>340207 失败，未找到匹配 h0。Lawrence 与 Clow 短测有输出或成功记录，历史长度未达到稳定性判定要求。</td>
+<td>340207 失败，未找到匹配 h0。ELMv1 1.9° AD 短测无匹配 h0。Lawrence 与 Clow 的 BGC 短测有输出或成功记录，历史长度未达到稳定性判定要求。</td>
 </tr>
 </tbody>
 </table>
 <p>逐案清单保留 Gallery 状态快照与核对过的 Slurm 状态。单次作业完成表示该段到达终点，整段自旋的覆盖范围以历史时间界和归档重启核对。已取消或失败的后续作业仍保留在清单中。</p>
 <h2>输入范围与方法</h2>
 <ul>
-<li>范围为 EMH Gallery 中使用 CESM/CLM 或 E3SM/ELM 的独立陆面 AD、Post-AD、SASU、Post-SASU、退出加速及 Land Spinup 短测。包括 FireEarth、TRENDY/GCB、Lawrence、Zhu、Yang 和 Golaz 的陆面自旋配置。历史续跑、TRENDY S0、整模式耦合自旋和 CLM-JAX 不计入本次 81 个案例。</li>
+<li>范围为 EMH Gallery 中使用 CESM/CLM 或 E3SM/ELM 的独立陆面 AD、Post-AD、SASU、Post-SASU、退出加速及 Land Spinup 短测。包括 FireEarth、TRENDY/GCB、Lawrence、Zhu、Yang 和 Golaz 的陆面自旋配置。历史续跑、TRENDY S0、整模式耦合自旋和 CLM-JAX 不计入本次 86 个案例。</li>
+<li>Lawrence 的四个卫星物候案例为 SP 水热自旋，清单保留各自的历史检查结果。SP 平衡需核查感热、潜热、土壤温湿度和水储量。 <a href="https://escomp.github.io/CTSM/users_guide/running-special-cases/Spinning-up-the-Satellite-Phenology-Model-ClmSp-spinup.html">CTSM 卫星物候自旋指南</a></li>
 <li>读取现有陆面 h0 历史，优先使用归档。根据 NetCDF 时间界识别完整年度，按月均写出的年份用月长度加权。成功计算的案例均使用核实过的 DATM 1901–1920 循环。在连续历史中至少覆盖三个完整周期，并取每个周期同一相位的年度均值。表中漂移为相邻快照之差除以 20 年。</li>
 <li>全球碳库按面积乘陆地比例求和。TLAI、TWS 和 H2OSNO 使用陆地面积加权，GPP 按 365 天转为年率。综合判定要求三个全球碳库的漂移绝对值小于 0.02 Pg C/yr，年化 GPP 总量的逐年漂移绝对值小于 0.02 (Pg C/yr)/yr，TLAI 小于 0.02 (m²/m²)/yr。碳库漂移超过 1 g C m⁻² yr⁻¹ 的区域须小于陆地面积的 3%。TWS 与 H2OSNO 为补充指标。</li>
 <li>原生 ELM ne4 保留原格点面积和陆地比例。PDF 提供全球时间序列，经纬网另含末两段的空间图。所有数值与同一批输入的独立 NumPy 计算比对，CSV 保留未四舍五入的结果。</li>

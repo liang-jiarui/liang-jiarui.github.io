@@ -18158,10 +18158,10 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 33.139726027397266,
-    "estimated_finish_at": "2026-12-11T13:42:38Z",
-    "model_date": "2000-05-14",
-    "model_date_observed_at": "2026-12-11T00:12:53Z",
+    "live_speed_sypd": 32.66814553936927,
+    "estimated_finish_at": "2026-12-11T13:54:24Z",
+    "model_date": "2000-08-10",
+    "model_date_observed_at": "2026-12-11T00:23:35Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -19450,10 +19450,10 @@
       "source": "model_timing"
     },
     "running": true,
-    "live_speed_sypd": 36.44764595246979,
-    "estimated_finish_at": "2026-12-16T07:32:16Z",
-    "model_date": "0167-08-10",
-    "model_date_observed_at": "2026-12-11T00:11:30Z",
+    "live_speed_sypd": 38.04775473509379,
+    "estimated_finish_at": "2026-12-16T02:10:52Z",
+    "model_date": "0167-11-17",
+    "model_date_observed_at": "2026-12-11T00:21:42Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -19493,6 +19493,12 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad",
       "preview": "python -m src.simulations reproduce @elm_ne4_cn_s3_budget/e3sm/E3SM_v3_0_2/elm_ne4_cn_s3_ad --dry-run"
@@ -24332,6 +24338,10 @@
     "links": [],
     "reports": [
       {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
+      {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
       }
@@ -24444,6 +24454,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
@@ -38894,6 +38908,12 @@
     "source_run_status": "completed",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra",
       "preview": "python -m src.simulations reproduce @fireearth_chapter4/cesm/cesm2_3_alpha17e/v20260919/a_GFED4/lnd/1850_spinup/e_X_lnd_spinup_AD_crujra --dry-run"
@@ -39729,6 +39749,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
@@ -40634,6 +40658,10 @@
     "links": [],
     "reports": [
       {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
+      {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
       }
@@ -40796,6 +40824,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
@@ -41001,6 +41033,10 @@
     "links": [],
     "reports": [
       {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
+      {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
       }
@@ -41052,9 +41088,9 @@
       "sypd": 43.77,
       "source": "model_timing"
     },
-    "failed": true,
+    "running": true,
     "pe_layout": {
-      "status": "completed",
+      "status": "running",
       "allocations": [
         {
           "nodes": "comput25",
@@ -41063,6 +41099,12 @@
       ]
     },
     "run_notices": [
+      {
+        "run_id": "067285771c00475fb3ec114e480539ba",
+        "status": "running",
+        "started_at": "2026-12-11T00:20:32Z",
+        "finished_at": ""
+      },
       {
         "run_id": "32d85c3650954f369f57ab71fe7b5997",
         "status": "failed",
@@ -41167,6 +41209,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
@@ -41416,10 +41462,10 @@
       "source": "comparable_cases"
     },
     "running": true,
-    "live_speed_sypd": 18.614856863449184,
-    "estimated_finish_at": "2026-12-15T09:36:01Z",
-    "model_date": "0279-03-31",
-    "model_date_observed_at": "2026-12-11T00:11:34Z",
+    "live_speed_sypd": 18.330369748540466,
+    "estimated_finish_at": "2026-12-15T11:14:15Z",
+    "model_date": "0279-05-18",
+    "model_date_observed_at": "2026-12-11T00:21:59Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41538,6 +41584,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "CLM-JAX v3.2.46 · 论文 f09 提速与 EMH f19 实测",
         "path": "reports/library/clmjax-f09-f19-performance-diagnosis/report.html"
@@ -41714,9 +41764,9 @@
     },
     "running": true,
     "live_speed_sypd": 43.05057369680162,
-    "estimated_finish_at": "2026-12-13T15:16:27Z",
-    "model_date": "0247-11-08",
-    "model_date_observed_at": "2026-12-11T00:11:46Z",
+    "estimated_finish_at": "2026-12-13T15:16:24Z",
+    "model_date": "0248-02-28",
+    "model_date_observed_at": "2026-12-11T00:21:59Z",
     "pe_layout": {
       "status": "running",
       "allocations": [
@@ -41738,6 +41788,12 @@
     "created_at_kind": "creation",
     "controls_summary": {},
     "links": [],
+    "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      }
+    ],
     "commands": {
       "check": "python -m src.simulations check @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad",
       "preview": "python -m src.simulations reproduce @fireearth_gcb2026_bgc_crop/e3sm/E3SM_v3_0_2/ad --dry-run"
@@ -46005,6 +46061,10 @@
     "links": [],
     "reports": [
       {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
+      {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
       }
@@ -46069,6 +46129,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
@@ -46140,6 +46204,10 @@
     "controls_summary": {},
     "links": [],
     "reports": [
+      {
+        "label": "CLM 与 ELM · 陆面自旋稳定性诊断",
+        "path": "reports/library/land-spinup-stability/report.html"
+      },
       {
         "label": "FireEarth · Land Spinup",
         "path": "reports/library/fireearth-land-spinup/report.html"
@@ -51262,9 +51330,9 @@
     "source_actual_period": {},
     "source_success": false,
     "running": true,
-    "live_speed_sypd": 0.08327369648884557,
-    "model_date": "2020-12-06T08:15:00",
-    "model_date_observed_at": "2026-12-11T00:11:30Z",
+    "live_speed_sypd": 0.08327329567935372,
+    "model_date": "2020-12-06T02:15:00",
+    "model_date_observed_at": "2026-12-11T00:23:21Z",
     "model_date_source": "adjoint",
     "pe_layout": {
       "status": "running",

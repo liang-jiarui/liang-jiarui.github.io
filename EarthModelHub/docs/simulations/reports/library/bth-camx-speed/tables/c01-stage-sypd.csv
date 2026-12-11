@@ -17,11 +17,15 @@ WRFCAMx · 25/5 km,366,124,80.197620,timestamp estimate,stage,True,0.416201
 WRFCAMx · 125 km,157,123,185.449786,timestamp estimate,partial branch,False,
 MEGAN 合并与 CAMx 排放转换,307,124,95.610191,timestamp estimate,stage,True,0.349109
 CAMx / OSAT · 125 km,3439,124,8.535135,timestamp estimate,stage,True,3.910700
-区域边界提取 · 125→25 km,47,,,timestamp estimate,seasonal batch,True,0.053447
+区域边界提取 · 125→25 km,47,124,624.517633,timestamp estimate,seasonal batch,True,0.053447
 CAMx / OSAT · 25 km,7686,124,3.818934,timestamp estimate,stage,True,8.740228
-区域边界提取 · 25→5 km,,,,included in driver remainder,n/a,False,
+区域边界提取 · 25→5 km,99,124,296.488169,timestamp estimate,stage,True,0.112579
 CAMx / OSAT · 5 km,8478,124,3.462176,timestamp estimate,stage,True,9.640860
 WPS metgrid · 125 km（单日样本）,0.653,1,362.499738,application log,single day,False,
+MEGAN · 25 km,8501,124,3.452809,timestamp estimate,included in MEGAN 25/5 km,False,
+MEGAN · 5 km,4899,124,5.991494,timestamp estimate,included in MEGAN 25/5 km,False,
+WRFCAMx · 25 km,252,124,116.477495,timestamp estimate,included in WRFCAMx 25/5 km,False,
+WRFCAMx · 5 km,114,124,257.476568,timestamp estimate,included in WRFCAMx 25/5 km,False,
 WRF 主积分 · 125 km（单日样本）,12.41311,1,19.069543,application log,single day,False,
 WRF 主积分 · 25/5 km,10289.83757,124,2.852555,application log,overlaps WRF window,False,
 25/5 km 气象与排放预处理 · 整作业,25301,124,1.160125,Slurm elapsed,overlaps stages,False,
@@ -29,5 +33,5 @@ C01 区域化学链 · 整作业,20262,124,1.448639,Slurm elapsed,overlaps stage
 TUV / OMI · 并行实际经过,27278,124,1.076044,Slurm elapsed,overlaps stages,False,
 CAMx / OSAT · 三域积分合计,19603,124,1.497339,timestamp estimate,overlaps stages,False,
 25/5 km 气象驱动余量,180.915,,,residual,n/a,True,0.205730
-CAMx 边界、转换和驱动余量,305,,,residual,n/a,True,0.346834
+CAMx 输出转换和驱动余量,206,,,residual,n/a,True,0.234255
 可核验阶段累计,87938.21,124,0.333784,summed elapsed,case-equivalent,False,

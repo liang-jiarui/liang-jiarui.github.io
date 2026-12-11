@@ -20,7 +20,7 @@
 <main><p class="tag">Performance analysis</p><article><h1>CAMx-O3 BTH · C01–C10 模拟速度报告</h1>
 <p><strong>基准案例 C01_Y2014_GC</strong>覆盖 2014-05-01 00:00 至 2014-09-02 00:00 UTC，共 <strong>124 个模拟日</strong>。按可核验阶段及该批次的 FNL 解码作业加总，累计 <strong>24 小时 25 分 38 秒</strong>。TUV／OMI 占 <strong>46.6%</strong>，25/5 km 气象与排放预处理占 <strong>28.8%</strong>，C01 区域化学和边界流水线占 <strong>23.0%</strong>。这些作业有并行，另有若干前处理环节的全段计时缺失，因此端到端墙钟和全流程占比仍无法从归档确定。论文用的 2014 年 6–8 月为其中 92 个模拟日。</p>
 <p>同一份报告覆盖论文编号 C01–C10。逐阶段速度以 2014 C01 为基准，其余案例登记归档覆盖、作业时长和可比范围。历史结果来自 CAMx 节点上工作日志、逐日 namelist、终点产物及 Slurm 记账。审阅日期为 2026-12-11，北京时间。</p>
-<p><img src="figures/stage-shares.png" alt="2014 C01 可核验阶段累计耗时与占比" loading="lazy" /></p>
+<p><img src="figures/stage-throughput.png" alt="逐阶段墙钟耗时和等效 SYPD，含 WRF、MEGAN、WRFCAMx 与三域 CAMx" loading="lazy" /></p>
 <h2>1. 网格和执行顺序</h2>
 <p><img src="figures/grid-counts.png" alt="125、25、5 km 的 WRF 和 CAMx 水平网格数量" loading="lazy" /></p>
 <table>
@@ -81,7 +81,7 @@ GEOS-Chem 浓度和气象 → GEOS2CAMx 初边界 ──────────
 </code></pre>
 <p>归档目录 <code>d01/work/log</code> 下的 <code>camx_d01.log</code> 是 125 km。目录 <code>d02/work/log</code> 下的 <code>camx_d01.log</code> 是 25 km，<code>camx_d02.log</code> 是 5 km。时间步也是负载的一部分。C01 日中位数依次为 <strong>96、155、477 步</strong>，对应 11904、19557、62999 个全季累计主网格步。25 km 的 CAMx 水平格数是 125 km 的 <strong>2.08 倍</strong>，逐日积分区间中位数是 <strong>2.14 倍</strong>。5 km 的格数比 25 km 少约 59%，日中位数仍由 <strong>60 秒</strong>升至 <strong>65 秒</strong>。这些比例同时反映时间步、物理化学负载和输出，适合作为该配置的回归参考。</p>
 <h2>2. 全季各阶段的计时和 SYPD</h2>
-<p><img src="figures/stage-throughput.png" alt="逐阶段墙钟耗时和等效 SYPD，含 WRF、MEGAN、WRFCAMx 与三域 CAMx" loading="lazy" /></p>
+<p><img src="figures/stage-shares.png" alt="2014 C01 可核验阶段累计耗时与占比" loading="lazy" /></p>
 <p><strong>SYPD</strong> 指每个墙钟日可处理的模拟年数。以 <strong>365 天/年</strong>折算，算式为 <strong>覆盖模拟日 × 86,400 ÷ (365 × 实耗秒数)</strong>。例如，C01 区域化学链用 20,262 秒完成 124 日，得到 <strong>1.45 SYPD</strong>。WPS、排放和 TUV 的 SYPD 表示单项前处理的等效吞吐量。FNL 解码按 C01 的 124 日折算。紫色表示 125 km 分支的 <strong>123 日估算</strong>，空心点表示时间戳估算或按同批作业关联的计时。一次性地理场和缺少可核验区间的边界处理保留空值。</p>
 <p>各阶段 SYPD 有不同的计时分母。多阶段串行或并行的综合速度，应先合成总墙钟，再按同一模拟窗换算。24:25:38 的累计阶段耗时对应 <strong>0.33 SYPD</strong>，用于工作量归一化。TUV 的两支并行工期对应 <strong>1.08 SYPD</strong>。逐阶段小时、占比、覆盖日数和折算结果均保存在数据表中。 <a href="tables/c01-stage-sypd.csv">C01 分阶段 SYPD 数据</a></p>
 <table>
@@ -150,7 +150,7 @@ GEOS-Chem 浓度和气象 → GEOS2CAMx 初边界 ──────────
 <h3>GEOS-Chem 边界与静态地理场</h3>
 <ul>
 <li><strong>GEOS2CAMx</strong> 从逐日 <code>StateMet</code> 和 <code>SpeciesConc</code> 出发，合并当日与翌日所需数据，进行时次处理、物种映射及水平和垂直插值，生成 CAMx 125 km 的 IC、BC、顶层和地表浓度文件。C01 的 124 份 GEOS2CAMx 日志均有正常结束记录，5 月 1 日的 IC 和全季逐日 BC 可对应到 C01 namelist。归档无连续起止时钟或可唯一匹配的 Slurm 作业，且复制时间不按模拟日顺序排列。<strong>全球 GEOS-Chem 积分和 GEOS2CAMx 制作耗时均未核定</strong>。</li>
-<li><strong>区域初边界</strong> 的 125→25 km 批处理在 39356 中已计入。125 km 最后一日的转换终点至最后一份 25 km IC/BC 文件的时间差约 <strong>47 秒</strong>，与逐日驱动时间之外的 <strong>49.47 秒</strong>相符。两者剩余差包含脚本切换和秒级取整。25→5 km 每日边界提取在内域驱动日志中可证实，由下文的内域驱动余量覆盖。</li>
+<li><strong>区域初边界</strong> 的 125→25 km 批处理在 39356 中已计入。125 km 最后一日的转换终点至最后一份 25 km IC/BC 文件的时间差约 <strong>47 秒</strong>，与逐日驱动时间之外的 <strong>49.47 秒</strong>相符。两者剩余差包含脚本切换和秒级取整。25→5 km 从 25 km 的 CAMx2IOAPI 末日志到 5 km BC 日志的差分累计约 <strong>99 秒</strong>，共 124 个侧边界日文件。两项边界提取速度均含秒级交接耗时。5 km 首日用预设静态 IC，之后由上一日重启文件续跑。</li>
 <li><strong>WPS geogrid</strong> 保留了各区域的 <code>geo_em</code> 文件及 USGS/MODIS 静态地理输入，历史上可复用。找到的带起止时间的成功 <code>geogrid.log</code> 属另一份配置，因而 2014 C01 已使用地理场的首次生成耗时缺失。原始 FNL 下载时间、MEGAN 静态底图制作、排队时间、观测评估和论文后处理也在此计时范围之外。</li>
 </ul>
 <h3>人为排放到 CAMx 面源</h3>
@@ -235,6 +235,7 @@ GEOS-Chem 浓度和气象 → GEOS2CAMx 初边界 ──────────
 </tr>
 </tbody>
 </table>
+<p>双域 MEGAN 顺序处理 25 km 和 5 km，按两域机制转换末日志分解，各为 **02:21:41（3.45 SYPD）**和 <strong>01:21:39（5.99 SYPD）</strong>。其中 <code>emproc</code> 段估算合计 <strong>03:40:59</strong>，约占双域 MEGAN 区间的 <strong>99%</strong>。WRFCAMx 对应两域约 **04:12（116.48 SYPD）**和 <strong>01:54（257.48 SYPD）</strong>。短至 0–2 秒的日差分只适合汇总。</p>
 <p>125 km 单域共用气象链的历史作业 39137 整体为 <strong>02:55:36</strong>，其中混有 C02 化学处理。为避免把 C02 化学和 C01 的重复环节同时计费，39137 不进入 24:25:38 的分母。仍可从同一批次 5 月 2 日至 9 月 1 日 123 个日段的产物时间戳恢复以下分量。5 月 1 日的产物被次日分阶段更新，保留其独立的 WRF 日志样本。</p>
 <table>
 <thead>
@@ -344,14 +345,22 @@ GEOS-Chem 浓度和气象 → GEOS2CAMx 初边界 ──────────
 <td style="text-align:right">约 47 秒</td>
 <td style="text-align:right">0.23%</td>
 <td style="text-align:right">0.05%</td>
-<td style="text-align:right">—</td>
+<td style="text-align:right">624.52</td>
 <td style="text-align:right">批量阶段</td>
 </tr>
 <tr>
-<td>25→5 km 边界提取、输出转换与驱动余量</td>
-<td style="text-align:right">约 5 分 5 秒</td>
-<td style="text-align:right">1.51%</td>
-<td style="text-align:right">0.35%</td>
+<td>25→5 km 逐日边界提取</td>
+<td style="text-align:right">约 1 分 39 秒</td>
+<td style="text-align:right">0.49%</td>
+<td style="text-align:right">0.11%</td>
+<td style="text-align:right">296.49</td>
+<td style="text-align:right">1 秒</td>
+</tr>
+<tr>
+<td>输出转换与驱动余量</td>
+<td style="text-align:right">约 3 分 26 秒</td>
+<td style="text-align:right">1.02%</td>
+<td style="text-align:right">0.23%</td>
 <td style="text-align:right">—</td>
 <td style="text-align:right">含日志与作业外壳交接</td>
 </tr>
@@ -368,7 +377,7 @@ GEOS-Chem 浓度和气象 → GEOS2CAMx 初边界 ──────────
 <p>csh 对两个逐日驱动直接计时。125 km 含排放和输出的累计值为 <strong>01:00:03.81</strong>，日中位数 <strong>28.92 秒</strong>。25/5 km 合计 <strong>04:36:48.72</strong>，日中位数 <strong>131.78 秒</strong>。相较秒级文件时间戳，这两个值更适合作为同一脚本版本的运行回归指标。内域每次积分的最小至最大区间为 <strong>53–85 秒</strong>（25 km）和 <strong>48–106 秒</strong>（5 km）。CAMx 内部每个化学、输送、扩散和光解子程序的实际墙钟未单独记录。</p>
 <p>仅统计论文使用的 <strong>JJA 92 日</strong>时，125 km 和 25/5 km 两段 CAMx 逐日驱动合计 <strong>04:01:17.12</strong>，25/5 km 气象与排放逐日驱动合计 <strong>05:12:34.15</strong>。这两项是按模拟日切出的驱动累计，便于与同为 JJA 的复测对齐。</p>
 <h2>5. 其余九个案例与基准适用范围</h2>
-<p>计数依据是逐日 <code>END SIMULATION</code>、日末时次、主网格步数及非空 <code>avrg.grd01</code> 产物。括号内的时长为指定 Slurm 作业的 <code>Elapsed</code>。各行作业分配不同，部分从断点继续。SYPD 按该行作业处理的模拟日数计算，用于定位归档和粗查异常。</p>
+<p>计数依据是逐日 <code>END SIMULATION</code>、日末时次、主网格步数及非空 <code>avrg.grd01</code> 产物。表中时长为指定 Slurm 作业的 <code>Elapsed</code>。各行作业分配不同，部分从断点继续。SYPD 按该行作业处理的模拟日数计算，用于定位归档和粗查异常。</p>
 <table>
 <thead>
 <tr>

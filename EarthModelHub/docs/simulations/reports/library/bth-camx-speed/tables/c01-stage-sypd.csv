@@ -1,0 +1,33 @@
+﻿stage,stage_wall_s,sim_days,sypd,evidence,scope,in_accounted_total,share_of_accounted_total_pct
+WPS geogrid,,,,missing,n/a,False,
+WPS ungrib（FNL）,1257,124,23.351097,campaign job,case-equivalent,True,1.429413
+人为排放制作 · 三域,171.21,124,171.440504,application log,stage,True,0.194694
+GEOS2CAMx IC / BC,,,,missing,n/a,False,
+TUV / OMI · 125 km,13674,124,2.146580,Slurm elapsed,stage,True,15.549555
+TUV / OMI · 25/5 km,27273,124,1.076241,Slurm elapsed,stage,True,31.013822
+WPS metgrid · 25/5 km,221.085,124,132.764904,application log,stage,True,0.251409
+WRF real · 25/5 km,252,124,116.477495,timestamp estimate,stage,True,0.286565
+WRF wrf · 25/5 km,10589,124,2.771964,timestamp estimate,stage,True,12.041410
+WRF real + wrf · 125 km,1838,123,15.840923,timestamp estimate,partial branch,False,
+MCIP · 25/5 km,292,124,100.521674,timestamp estimate,stage,True,0.332051
+MCIP · 125 km,259,123,112.415507,timestamp estimate,partial branch,False,
+MEGAN · 25/5 km,13400,124,2.190472,timestamp estimate,stage,True,15.237972
+MEGAN · 125 km,3311,123,8.793602,timestamp estimate,partial branch,False,
+WRFCAMx · 25/5 km,366,124,80.197620,timestamp estimate,stage,True,0.416201
+WRFCAMx · 125 km,157,123,185.449786,timestamp estimate,partial branch,False,
+MEGAN 合并与 CAMx 排放转换,307,124,95.610191,timestamp estimate,stage,True,0.349109
+CAMx / OSAT · 125 km,3439,124,8.535135,timestamp estimate,stage,True,3.910700
+区域边界提取 · 125→25 km,47,,,timestamp estimate,seasonal batch,True,0.053447
+CAMx / OSAT · 25 km,7686,124,3.818934,timestamp estimate,stage,True,8.740228
+区域边界提取 · 25→5 km,,,,included in driver remainder,n/a,False,
+CAMx / OSAT · 5 km,8478,124,3.462176,timestamp estimate,stage,True,9.640860
+WPS metgrid · 125 km（单日样本）,0.653,1,362.499738,application log,single day,False,
+WRF 主积分 · 125 km（单日样本）,12.41311,1,19.069543,application log,single day,False,
+WRF 主积分 · 25/5 km,10289.83757,124,2.852555,application log,overlaps WRF window,False,
+25/5 km 气象与排放预处理 · 整作业,25301,124,1.160125,Slurm elapsed,overlaps stages,False,
+C01 区域化学链 · 整作业,20262,124,1.448639,Slurm elapsed,overlaps stages,False,
+TUV / OMI · 并行实际经过,27278,124,1.076044,Slurm elapsed,overlaps stages,False,
+CAMx / OSAT · 三域积分合计,19603,124,1.497339,timestamp estimate,overlaps stages,False,
+25/5 km 气象驱动余量,180.915,,,residual,n/a,True,0.205730
+CAMx 边界、转换和驱动余量,305,,,residual,n/a,True,0.346834
+可核验阶段累计,87938.21,124,0.333784,summed elapsed,case-equivalent,False,

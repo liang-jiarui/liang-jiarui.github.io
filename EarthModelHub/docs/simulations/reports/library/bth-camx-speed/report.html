@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMx-O3 BTH · C01–C10 模拟速度报告 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Performance analysis</p><article><h1>CAMx-O3 BTH · C01–C10 模拟速度报告</h1>
+<p><strong>基准案例 C01_Y2014_GC</strong>覆盖 2014-05-01 00:00 至 2014-09-02 00:00 UTC，共 <strong>124 个模拟日</strong>。按可核验阶段及该批次的 FNL 解码作业加总，累计 <strong>24 小时 25 分 38 秒</strong>。TUV／OMI 占 <strong>46.6%</strong>，25/5 km 气象与排放预处理占 <strong>28.8%</strong>，C01 区域化学和边界流水线占 <strong>23.0%</strong>。这些作业有并行，另有若干前处理环节的全段计时缺失，因此端到端墙钟和全流程占比仍无法从归档确定。论文用的 2014 年 6–8 月为其中 92 个模拟日。</p>
+<p>同一份报告覆盖论文编号 C01–C10。逐阶段速度以 2014 C01 为基准，其余案例登记归档覆盖、作业时长和可比范围。历史结果来自 CAMx 节点上工作日志、逐日 namelist、终点产物及 Slurm 记账。审阅日期为 2026-12-11，北京时间。</p>
+<p><img src="figures/stage-shares.png" alt="2014 C01 可核验阶段累计耗时与占比" loading="lazy" /></p>
+<h2>1. 网格和执行顺序</h2>
+<p><img src="figures/grid-counts.png" alt="125、25、5 km 的 WRF 和 CAMx 水平网格数量" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>水平分辨率</th>
+<th style="text-align:right">WRF <code>e_we × e_sn</code></th>
+<th style="text-align:right">WRF 水平质量点</th>
+<th style="text-align:right">CAMx <code>列 × 行</code></th>
+<th style="text-align:right">CAMx 水平网格</th>
+<th style="text-align:right">CAMx 14 层网格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>125 km</td>
+<td style="text-align:right">63 × 47</td>
+<td style="text-align:right">2,852</td>
+<td style="text-align:right">52 × 36</td>
+<td style="text-align:right">1,872</td>
+<td style="text-align:right">26,208</td>
+</tr>
+<tr>
+<td>25 km</td>
+<td style="text-align:right">76 × 71</td>
+<td style="text-align:right">5,250</td>
+<td style="text-align:right">65 × 60</td>
+<td style="text-align:right">3,900</td>
+<td style="text-align:right">54,600</td>
+</tr>
+<tr>
+<td>5 km</td>
+<td style="text-align:right">51 × 51</td>
+<td style="text-align:right">2,500</td>
+<td style="text-align:right">40 × 40</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">22,400</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">10,602</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">7,372</td>
+<td style="text-align:right">103,208</td>
+</tr>
+</tbody>
+</table>
+<p>WRF 水平质量点按 <code>(e_we − 1) × (e_sn − 1)</code> 统计。三个域的 <code>e_vert</code> 均为 24。125 km 单域的 WRF 时间步为 180 秒。25/5 km 气象分支是单向在线嵌套，时间步为 150/30 秒，<code>feedback = 0</code>。C01 的 CAMx v6.20 使用 CB05、EBI 和 OSAT。三个分辨率的 namelist 均配置为单域运行，分别以逐日重启串联，区域间用边界提取传递。</p>
+<pre><code class="language-text">FNL → ungrib ─┐
+地理数据 → geogrid ─┴→ metgrid → real → WRF ─┬→ WRFCAMx ────────────┐
+                                             └→ MCIP → MEGAN ───┐    │
+人为清单 → 时空分配和物种映射 ─────────────────→ 合并和 CAMx 格式转换 ─┤
+OMI 臭氧柱 → O3MAP / TUV 光解输入 ──────────────────────────────────┤
+GEOS-Chem 浓度和气象 → GEOS2CAMx 初边界 ────────────────────────────┤
+                                                                    ↓
+                        CAMx 125 km → BNDEXTR → CAMx 25 km → 边界提取 → CAMx 5 km
+</code></pre>
+<p>归档目录 <code>d01/work/log</code> 下的 <code>camx_d01.log</code> 是 125 km。目录 <code>d02/work/log</code> 下的 <code>camx_d01.log</code> 是 25 km，<code>camx_d02.log</code> 是 5 km。时间步也是负载的一部分。C01 日中位数依次为 <strong>96、155、477 步</strong>，对应 11904、19557、62999 个全季累计主网格步。25 km 的 CAMx 水平格数是 125 km 的 <strong>2.08 倍</strong>，逐日积分区间中位数是 <strong>2.14 倍</strong>。5 km 的格数比 25 km 少约 59%，日中位数仍由 <strong>60 秒</strong>升至 <strong>65 秒</strong>。这些比例同时反映时间步、物理化学负载和输出，适合作为该配置的回归参考。</p>
+<h2>2. 全季各阶段的计时和 SYPD</h2>
+<p><img src="figures/stage-throughput.png" alt="逐阶段墙钟耗时和等效 SYPD，含 WRF、MEGAN、WRFCAMx 与三域 CAMx" loading="lazy" /></p>
+<p><strong>SYPD</strong> 指每个墙钟日可处理的模拟年数。以 <strong>365 天/年</strong>折算，算式为 <strong>覆盖模拟日 × 86,400 ÷ (365 × 实耗秒数)</strong>。例如，C01 区域化学链用 20,262 秒完成 124 日，得到 <strong>1.45 SYPD</strong>。WPS、排放和 TUV 的 SYPD 表示单项前处理的等效吞吐量。FNL 解码按 C01 的 124 日折算。紫色表示 125 km 分支的 <strong>123 日估算</strong>，空心点表示时间戳估算或按同批作业关联的计时。一次性地理场和缺少可核验区间的边界处理保留空值。</p>
+<p>各阶段 SYPD 有不同的计时分母。多阶段串行或并行的综合速度，应先合成总墙钟，再按同一模拟窗换算。24:25:38 的累计阶段耗时对应 <strong>0.33 SYPD</strong>，用于工作量归一化。TUV 的两支并行工期对应 <strong>1.08 SYPD</strong>。逐阶段小时、占比、覆盖日数和折算结果均保存在数据表中。 <a href="tables/c01-stage-sypd.csv">C01 分阶段 SYPD 数据</a></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align:right">累计耗时</th>
+<th style="text-align:right">占已计入时间</th>
+<th style="text-align:right">SYPD</th>
+<th>原始凭据和覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OMI 臭氧柱和 TUV，125 km</td>
+<td style="text-align:right">03:47:54</td>
+<td style="text-align:right">15.5%</td>
+<td style="text-align:right">2.15</td>
+<td>Slurm 39133，10 核配额，<code>comput1</code>，124 日</td>
+</tr>
+<tr>
+<td>OMI 臭氧柱和 TUV，25/5 km</td>
+<td style="text-align:right">07:34:33</td>
+<td style="text-align:right">31.0%</td>
+<td style="text-align:right">1.08</td>
+<td>Slurm 39134，32 核配额，<code>comput13</code>，每个域 124 日</td>
+</tr>
+<tr>
+<td>25/5 km 气象与排放预处理</td>
+<td style="text-align:right">07:01:41</td>
+<td style="text-align:right">28.8%</td>
+<td style="text-align:right">1.16</td>
+<td>Slurm 39138，32 核配额，<code>comput14</code>，124 日日段。含 WRF、MCIP、MEGAN、WRFCAMx、排放合并与转换</td>
+</tr>
+<tr>
+<td>C01 区域化学、排放合并与边界提取</td>
+<td style="text-align:right">05:37:42</td>
+<td style="text-align:right">23.0%</td>
+<td style="text-align:right">1.45</td>
+<td>Slurm 39356，32 核配额，<code>comput4</code>，124 日日段。含 125/25/5 km、125→25 km 批处理边界及 25→5 km 逐日边界</td>
+</tr>
+<tr>
+<td>FNL 解码 <code>ungrib</code></td>
+<td style="text-align:right">00:20:57</td>
+<td style="text-align:right">1.4%</td>
+<td style="text-align:right">23.35</td>
+<td>同批上游作业 39132，8 核配额，<code>comput16</code>。按提交时间、工作目录、FNL 流程和下游 WPS 归档关联，原始逐时 ungrib 日志未保留</td>
+</tr>
+<tr>
+<td>人为排放网格制作</td>
+<td style="text-align:right">00:02:51.210</td>
+<td style="text-align:right">0.2%</td>
+<td style="text-align:right">171.44</td>
+<td>2014 清单在三个域的逐日 CMAQ 格式产物，124 日。应用日志起止，首末产物时间与归档一致</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align:right"><strong>24:25:38.210</strong></td>
+<td style="text-align:right"><strong>100%</strong></td>
+<td style="text-align:right"><strong>0.33</strong></td>
+<td>纳入的作业窗口与独立应用区间相加。若仅用直接匹配到输出日志的阶段，去掉 FNL 解码后为 <strong>24:04:41.210</strong></td>
+</tr>
+</tbody>
+</table>
+<p>TUV 两项作业相差 5 秒启动，累计 <strong>11:22:27</strong>，由最早开工到最后完成实历 <strong>07:34:38</strong>。其间 25/5 km 气象预处理也已运行，三个作业重叠。这里的小时数用于衡量处理工作量。若从同一批输入准备开始估算交付时间，需要按依赖和并行资源计算关键路径。用于重复运行的 C01 化学链作业 39356 的记账值为 <strong>05:37:42</strong>，对应平均 <strong>163.4 秒/模拟日</strong>。这项作业复用了 WRF、GEOS-Chem 边界、MEGAN 原始输出及 TUV 数据。之前的同名尝试 39355 取消，记账 <strong>00:01:06</strong>。</p>
+<h3>GEOS-Chem 边界与静态地理场</h3>
+<ul>
+<li><strong>GEOS2CAMx</strong> 从逐日 <code>StateMet</code> 和 <code>SpeciesConc</code> 出发，合并当日与翌日所需数据，进行时次处理、物种映射及水平和垂直插值，生成 CAMx 125 km 的 IC、BC、顶层和地表浓度文件。C01 的 124 份 GEOS2CAMx 日志均有正常结束记录，5 月 1 日的 IC 和全季逐日 BC 可对应到 C01 namelist。归档无连续起止时钟或可唯一匹配的 Slurm 作业，且复制时间不按模拟日顺序排列。<strong>全球 GEOS-Chem 积分和 GEOS2CAMx 制作耗时均未核定</strong>。</li>
+<li><strong>区域初边界</strong> 的 125→25 km 批处理在 39356 中已计入。125 km 最后一日的转换终点至最后一份 25 km IC/BC 文件的时间差约 <strong>47 秒</strong>，与逐日驱动时间之外的 <strong>49.47 秒</strong>相符。两者剩余差包含脚本切换和秒级取整。25→5 km 每日边界提取在内域驱动日志中可证实，由下文的内域驱动余量覆盖。</li>
+<li><strong>WPS geogrid</strong> 保留了各区域的 <code>geo_em</code> 文件及 USGS/MODIS 静态地理输入，历史上可复用。找到的带起止时间的成功 <code>geogrid.log</code> 属另一份配置，因而 2014 C01 已使用地理场的首次生成耗时缺失。原始 FNL 下载时间、MEGAN 静态底图制作、排队时间、观测评估和论文后处理也在此计时范围之外。</li>
+</ul>
+<h3>人为排放到 CAMx 面源</h3>
+<p>MEIC/MIX 清单通过 <code>meic2ctm</code> 做空间映射、物种映射与逐小时时间分配。与归档时间相符的一次全季三域产物制作由 <strong>2025-06-23 22:36:16.221</strong> 至 <strong>22:39:07.431</strong>。该值覆盖 CMAQ 格式面源文件生成。C01 区域化学驱动还执行 <code>Emis_Com</code>，把气象驱动的 MEGAN 生物源并入面源，再运行物种转换和 <code>cmaq2uam</code> 生成 CAMx 二进制。按逐日转换日志时间戳估算，125 km 约 <strong>1 分 46 秒</strong>，25/5 km 合计约 <strong>3 分 21 秒</strong>，均已计入 39356。差分在 1–3 秒/日量级，主要用于累计量级判断。C01 namelist 启用了网格排放，关闭了点源。</p>
+<h2>3. WRF、MEGAN 与 WRFCAMx 分解</h2>
+<p>表中作业占比以 <strong>39138 的 07:01:41</strong> 为分母，累计占比以 <strong>24:25:38.210</strong> 为分母。metgrid 用程序日志内起止，WRF 的主积分用 rank 0 的父域 <code>Timing for main</code>，表中 WRF 执行区间和其余短阶段用同一作业、同一日段的顺序日志时间戳作差。秒级时间戳包含文件与脚本交接，保留两位百分数仅用于复算。</p>
+<table>
+<thead>
+<tr>
+<th>25/5 km 阶段</th>
+<th style="text-align:right">124 日累计</th>
+<th style="text-align:right">占 39138</th>
+<th style="text-align:right">占可核验累计</th>
+<th style="text-align:right">SYPD</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WPS <code>metgrid.exe</code></td>
+<td style="text-align:right">3 分 41.1 秒</td>
+<td style="text-align:right">0.87%</td>
+<td style="text-align:right">0.25%</td>
+<td style="text-align:right">132.76</td>
+<td>双域 WPS 插值，日中位数 1.79 秒</td>
+</tr>
+<tr>
+<td>WRF <code>real.exe</code></td>
+<td style="text-align:right">4 分 12 秒</td>
+<td style="text-align:right">1.00%</td>
+<td style="text-align:right">0.29%</td>
+<td style="text-align:right">116.48</td>
+<td>垂直插值、气象初边界和 SST 文件</td>
+</tr>
+<tr>
+<td>WRF <code>wrf.exe</code></td>
+<td style="text-align:right">2 小时 56 分 29 秒</td>
+<td style="text-align:right">41.85%</td>
+<td style="text-align:right">12.04%</td>
+<td style="text-align:right">2.77</td>
+<td>执行区间估算。主积分独立计时 <strong>2 小时 51 分 29.84 秒</strong>，<strong>2.85 SYPD</strong>，日中位数 <strong>82.61 秒</strong>，范围 <strong>74.69–94.38 秒</strong></td>
+</tr>
+<tr>
+<td>MCIP</td>
+<td style="text-align:right">4 分 52 秒</td>
+<td style="text-align:right">1.15%</td>
+<td style="text-align:right">0.33%</td>
+<td style="text-align:right">100.52</td>
+<td>为 MEGAN 准备 IOAPI 气象场</td>
+</tr>
+<tr>
+<td>MEGAN v2.10</td>
+<td style="text-align:right">3 小时 43 分 20 秒</td>
+<td style="text-align:right">52.96%</td>
+<td style="text-align:right">15.24%</td>
+<td style="text-align:right">2.19</td>
+<td><code>met2mgn → emproc → mgn2mech</code>，双域日中位数 <strong>108 秒</strong></td>
+</tr>
+<tr>
+<td>WRFCAMx</td>
+<td style="text-align:right">6 分 6 秒</td>
+<td style="text-align:right">1.45%</td>
+<td style="text-align:right">0.42%</td>
+<td style="text-align:right">80.20</td>
+<td>双域日中位数 <strong>3 秒</strong>。输出陆面、三维/二维气象、云降水和垂直扩散文件，C01 选用 OB70</td>
+</tr>
+<tr>
+<td>输出交接、排放准备与计时差额</td>
+<td style="text-align:right">3 分 0.9 秒</td>
+<td style="text-align:right">0.72%</td>
+<td style="text-align:right">0.21%</td>
+<td style="text-align:right">—</td>
+<td>Slurm 工时扣除以上分解项，含逐日驱动余量与作业外壳</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align:right"><strong>7 小时 1 分 41 秒</strong></td>
+<td style="text-align:right"><strong>100%</strong></td>
+<td style="text-align:right"><strong>28.77%</strong></td>
+<td style="text-align:right"><strong>1.16</strong></td>
+<td>WRF 主积分包含在线子域，且已经包含在执行区间</td>
+</tr>
+</tbody>
+</table>
+<p>125 km 单域共用气象链的历史作业 39137 整体为 <strong>02:55:36</strong>，其中混有 C02 化学处理。为避免把 C02 化学和 C01 的重复环节同时计费，39137 不进入 24:25:38 的分母。仍可从同一批次 5 月 2 日至 9 月 1 日 123 个日段的产物时间戳恢复以下分量。5 月 1 日的产物被次日分阶段更新，保留其独立的 WRF 日志样本。</p>
+<table>
+<thead>
+<tr>
+<th>125 km 共享气象阶段</th>
+<th style="text-align:right">归档计时</th>
+<th style="text-align:right">覆盖</th>
+<th style="text-align:right">SYPD</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WPS <code>metgrid.exe</code></td>
+<td style="text-align:right">0.653 秒</td>
+<td style="text-align:right">1 日</td>
+<td style="text-align:right">362.50</td>
+<td>5 月 1 日，1 个带完整起止日志的日段</td>
+</tr>
+<tr>
+<td><code>real.exe</code> 加 WRF 执行区间</td>
+<td style="text-align:right">30 分 38 秒</td>
+<td style="text-align:right">123 日</td>
+<td style="text-align:right">15.84</td>
+<td>123 日估算。每日 18 UTC 的 <code>met_em</code> 文件至当日 23 UTC 的 WRF 文件时间差，涵盖日末 00 UTC 前的主要执行区间</td>
+</tr>
+<tr>
+<td>WRF 主积分</td>
+<td style="text-align:right">12.41 秒</td>
+<td style="text-align:right">1 日</td>
+<td style="text-align:right">19.07</td>
+<td>5 月 1 日单日，16 MPI ranks，父域 <code>Timing for main</code></td>
+</tr>
+<tr>
+<td>MCIP</td>
+<td style="text-align:right">4 分 19 秒</td>
+<td style="text-align:right">123 日</td>
+<td style="text-align:right">112.42</td>
+<td>123 日估算，从 WRF 当日 23 UTC 输出到 MCIP 产物</td>
+</tr>
+<tr>
+<td>MEGAN v2.10</td>
+<td style="text-align:right">55 分 11 秒</td>
+<td style="text-align:right">123 日</td>
+<td style="text-align:right">8.79</td>
+<td>123 日估算，从 MCIP 末产物至 <code>mgn2mech</code></td>
+</tr>
+<tr>
+<td>WRFCAMx</td>
+<td style="text-align:right">2 分 37 秒</td>
+<td style="text-align:right">123 日</td>
+<td style="text-align:right">185.45</td>
+<td>123 日估算，从 MEGAN 末产物至 WRFCAMx 三维产物</td>
+</tr>
+</tbody>
+</table>
+<p>125 km 的作业、归档日期和版本与 25/5 km 不完全相同。两个分支可配对统计的量级为 <strong>MEGAN 约 4 小时 38 分 31 秒，WRFCAMx 约 8 分 43 秒</strong>，每项覆盖 247 个应有的 248 个分支日段。WRF 主积分不跨分支外推。后续复测要保持同一模拟窗、rank 数、I/O 频率和实际域设置。历史嵌套 WRF 3.9.1 使用 16 MPI ranks，和另行登记的 WRF v4.8.0 复现速度属于不同的机器配置及运行证据。</p>
+<h2>4. CAMx 计算与区域边界的分解</h2>
+<p><img src="figures/daily-timings.png" alt="2014 C01 的逐日气象和 CAMx 计时" loading="lazy" /></p>
+<p>表中作业占比以 <strong>39356 的 05:37:42</strong> 为分母，累计占比以 <strong>24:25:38.210</strong> 为分母。每天以最后一份排放或边界日志的时间戳到 CAMx 成功终止日志的时间戳为估算区间。日志记录显示 MPI 未开启，归档 <code>renv-camx.csh</code> 配置 <strong>16 个 OpenMP 线程</strong>，Slurm 分配 <strong>32 核</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>子阶段</th>
+<th style="text-align:right">124 日累计</th>
+<th style="text-align:right">占 39356</th>
+<th style="text-align:right">占可核验累计</th>
+<th style="text-align:right">SYPD</th>
+<th style="text-align:right">日中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>125 km CAMx / OSAT</td>
+<td style="text-align:right">57 分 19 秒</td>
+<td style="text-align:right">16.97%</td>
+<td style="text-align:right">3.91%</td>
+<td style="text-align:right">8.54</td>
+<td style="text-align:right">28 秒</td>
+</tr>
+<tr>
+<td>25 km CAMx / OSAT</td>
+<td style="text-align:right">2 小时 8 分 6 秒</td>
+<td style="text-align:right">37.93%</td>
+<td style="text-align:right">8.74%</td>
+<td style="text-align:right">3.82</td>
+<td style="text-align:right">60 秒</td>
+</tr>
+<tr>
+<td>5 km CAMx / OSAT</td>
+<td style="text-align:right">2 小时 21 分 18 秒</td>
+<td style="text-align:right">41.84%</td>
+<td style="text-align:right">9.64%</td>
+<td style="text-align:right">3.46</td>
+<td style="text-align:right">65 秒</td>
+</tr>
+<tr>
+<td>三域排放合并与格式转换</td>
+<td style="text-align:right">5 分 7 秒</td>
+<td style="text-align:right">1.52%</td>
+<td style="text-align:right">0.35%</td>
+<td style="text-align:right">95.61</td>
+<td style="text-align:right">125 km 约 1 秒，25/5 km 合计约 2 秒</td>
+</tr>
+<tr>
+<td>125→25 km 批量 BNDEXTR</td>
+<td style="text-align:right">约 47 秒</td>
+<td style="text-align:right">0.23%</td>
+<td style="text-align:right">0.05%</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">批量阶段</td>
+</tr>
+<tr>
+<td>25→5 km 边界提取、输出转换与驱动余量</td>
+<td style="text-align:right">约 5 分 5 秒</td>
+<td style="text-align:right">1.51%</td>
+<td style="text-align:right">0.35%</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">含日志与作业外壳交接</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align:right"><strong>5 小时 37 分 42 秒</strong></td>
+<td style="text-align:right"><strong>100%</strong></td>
+<td style="text-align:right"><strong>23.04%</strong></td>
+<td style="text-align:right"><strong>1.45</strong></td>
+<td style="text-align:right">CAMx 三个积分区间合计 <strong>5 小时 26 分 43 秒</strong>，相当于 <strong>1.50 SYPD</strong></td>
+</tr>
+</tbody>
+</table>
+<p>csh 对两个逐日驱动直接计时。125 km 含排放和输出的累计值为 <strong>01:00:03.81</strong>，日中位数 <strong>28.92 秒</strong>。25/5 km 合计 <strong>04:36:48.72</strong>，日中位数 <strong>131.78 秒</strong>。相较秒级文件时间戳，这两个值更适合作为同一脚本版本的运行回归指标。内域每次积分的最小至最大区间为 <strong>53–85 秒</strong>（25 km）和 <strong>48–106 秒</strong>（5 km）。CAMx 内部每个化学、输送、扩散和光解子程序的实际墙钟未单独记录。</p>
+<p>仅统计论文使用的 <strong>JJA 92 日</strong>时，125 km 和 25/5 km 两段 CAMx 逐日驱动合计 <strong>04:01:17.12</strong>，25/5 km 气象与排放逐日驱动合计 <strong>05:12:34.15</strong>。这两项是按模拟日切出的驱动累计，便于与同为 JJA 的复测对齐。</p>
+<h2>5. 其余九个案例与基准适用范围</h2>
+<p>计数依据是逐日 <code>END SIMULATION</code>、日末时次、主网格步数及非空 <code>avrg.grd01</code> 产物。括号内的时长为指定 Slurm 作业的 <code>Elapsed</code>。各行作业分配不同，部分从断点继续。SYPD 按该行作业处理的模拟日数计算，用于定位归档和粗查异常。</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>气象 / 人为排放</th>
+<th>125 km 侧边界</th>
+<th style="text-align:right">125 / 25 / 5 km 成功日</th>
+<th>相关作业、核数和时长</th>
+<th style="text-align:right">作业 SYPD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C01</strong></td>
+<td>2014 / 2014 清单</td>
+<td>2014 GEOS-Chem</td>
+<td style="text-align:right"><strong>124 / 124 / 124</strong></td>
+<td><strong>39356 · 32 核 · 05:37:42</strong>，三域完整化学驱动</td>
+<td style="text-align:right"><strong>1.45</strong></td>
+</tr>
+<tr>
+<td>C02</td>
+<td>2014 / 同 C01</td>
+<td>静态</td>
+<td style="text-align:right">123 / 124 / 124</td>
+<td>39290 · 16 核 · 06:48:18，由 5 月 3 日续跑。5 月 1 日留存的 125 km 日志失败，仍有归档产物</td>
+<td style="text-align:right">1.18</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>2017 / 2017 清单</td>
+<td>2017 GEOS-Chem</td>
+<td style="text-align:right">124 / 124 / 124</td>
+<td>37945 · 8 核 · 19:58:15</td>
+<td style="text-align:right">0.41</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>2017 / 同 C03</td>
+<td>静态</td>
+<td style="text-align:right">124 / 124 / 124</td>
+<td>38162 · 16 核 · 05:51:55</td>
+<td style="text-align:right">1.39</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>2020 / 2020 清单</td>
+<td>2020 GEOS-Chem</td>
+<td style="text-align:right">124 / 124 / 124</td>
+<td>37946 · 8 核 · 20:22:25</td>
+<td style="text-align:right">0.40</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>2020 / 同 C05</td>
+<td>静态</td>
+<td style="text-align:right">124 / 124 / 124</td>
+<td>38161 · 16 核 · 05:56:59</td>
+<td style="text-align:right">1.37</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>2023 / 2023 反演</td>
+<td>2023 GEOS-Chem</td>
+<td style="text-align:right">124 / 124 / —</td>
+<td>332267 与 332268 · 16 核 · 合计 03:41:03，依次为 2 日和 122 日</td>
+<td style="text-align:right">2.21</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>2023 / 同 C07</td>
+<td>静态</td>
+<td style="text-align:right">124 / 124 / 124</td>
+<td>39358 · 17 核 · 05:52:14</td>
+<td style="text-align:right">1.39</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>2014 / 2023 反演</td>
+<td>2014 GEOS-Chem</td>
+<td style="text-align:right">124 / 124 / —</td>
+<td>332506 · 48 核 · 00:27:40，最终续跑 14 日。反演与 2014 MEGAN 排放合并作业 332271 为 00:05:22</td>
+<td style="text-align:right">2.00</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>2023 / 2023 反演</td>
+<td>2014 GEOS-Chem 日期移植</td>
+<td style="text-align:right">124 / 124 / —</td>
+<td>332507 · 48 核 · 00:45:22，最终续跑 20 日</td>
+<td style="text-align:right">1.74</td>
+</tr>
+</tbody>
+</table>
+<p>C07、C09 和 C10 的归档内域 namelist 为 25 km，<code>completed_days</code> 都覆盖 124 个模拟日。三者表中 5 km 用横线表示该套归档未采用这个分辨率。C09 和 C10 的季节结果由多次作业累积。最后一次续跑只反映 14 日或 20 日的增量，早先取消的最长作业 332301 和 332300 均有 <strong>03:26:48</strong> 的运行记录。C02–C10 的气象、TUV、边界或人为排放存在复用，十个案例的 Slurm 时长直接相加会掩盖各自的处理范围。</p>
+<p>归档基准可用于两类复测。<strong>复用冻结输入的区域化学链</strong>可对照 39356 的 <strong>05:37:42/124 日</strong>，同时复核每个网格的日中位数与 124 个终点。<strong>重新生成输入的系统评估</strong>可对照 TUV 的 <strong>11:22:27 累计作业时间</strong>，以及 25/5 km 气象与排放预处理的 <strong>07:01:41</strong>。在相同配置下，优先核对时长占比较大的 TUV、MEGAN、WRF 积分和两个内域 CAMx。补录 geogrid、GEOS2CAMx 及 125 km 气象链的完整起止后，才能固化端到端墙钟和跨模块占比。</p>
+<h2>6. 证据与复算</h2>
+<ul>
+<li><a href="tables/c01-daily.csv">C01 逐日计时与主网格步数</a>包含 124 日的 csh 驱动、各阶段秒数和 CAMx 步数。带 <code>step_s</code> 的 CAMx 列为日志时间戳差。带 <code>main_s</code> 的 WRF 列来自内部计时。125 km 样本缺项保持空值。</li>
+<li><a href="tables/c01-accounted-stages.csv">C01 累计时长与占比</a>采用阶段秒数之和为分母。主表用 Slurm 的总 <code>Elapsed</code>，25/5 km 气象分解用 124 日驱动之和并保留作业外壳差额。 <a href="tables/c01-stage-sypd.csv">各阶段秒数、覆盖日数和 SYPD</a></li>
+<li><a href="tables/case-coverage.csv">十案例证据索引</a>收录完整的 Gallery ID、气象／排放／边界设定及成功日计数。<a href="tables/slurm-jobs.csv">Slurm 作业凭据</a>提供核数、节点、起止、状态及覆盖范围。表中实时时间均采用北京时间，模拟日采用 UTC。</li>
+<li>CAMx 论文仓归档基线为 <code>f8cdf1b</code>。案例及输入来自 <code>run/cases</code>、<code>run/inputs</code> 和 <code>run/_archive/manifest.tsv</code>。原始计时主要来自 <code>bj_125_GC/logs/pipeline/pipe_1439356.out</code>、<code>bj_125_nonGC/logs/d02/d02_step2_submit_39138.out</code>、<code>bj_125_nonGC/logs/pipeline/pipe_13_39137.out</code>、<code>beijing_125/logs/Tuv_d01_39133.out</code>、<code>beijing_125/logs/Tuv_d02_39134.out</code> 和 <code>meic2ctm/logs/history.log</code>。</li>
+<li>日段用 CAMx 归档 namelist 和 <code>END SIMULATION</code> 与 Slurm 起止对应。WRF 用 <code>SUCCESS COMPLETE WRF</code>，TUV 用 <code>Completed calculation 75 of 75</code> 及每域每天的产物，GEOS2CAMx 用 <code>Normal Completion</code>。秒级差分受文件写入点和日志缓冲影响，同一阶段的差分统计可用于复算报告中的估计值。</li>
+</ul>
+</article></main></body></html>

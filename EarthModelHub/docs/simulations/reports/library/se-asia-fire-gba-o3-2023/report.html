@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2023 春季境外火排放与大湾区臭氧 · 108/27 km · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>境外火排放对大湾区地面臭氧的影响</h1>
+<p><strong>2023 年 3 月 24 日至 4 月 16 日，北京时间，108/27 km。</strong> 24 天内，大湾区面积加权的地面臭氧日最大八小时平均浓度（MDA8）基准均值为 <strong>45.60 ppbv</strong>。八个目标区的火排放在基准峰值窗内合计贡献 <strong>2.164 ppbv</strong>（占总 MDA8 的 <strong>4.75%</strong>）。其中老挝、缅甸分别贡献 1.515 和 0.354 ppbv，两者占八区火源标签量的 86.3%。八区标签总量在 <strong>04-03</strong> 达到 5.29 ppbv。当天基准 MDA8 为 41.2 ppbv。整个窗口总 O₃ 最高日在 04-16，其目标火标签为 1.52 ppbv。</p>
+<h2>单情景火排放部门源解析</h2>
+<p>CAMx 6.20 可以同时按区域和排放组标记 O₃。复跑沿用原 BASE 的两组输入。<code>sa_points_group(1)</code> 将 GFAS 点源编入组 001，<code>sa_emiss_group_grid(2,1:2)</code> 将两域 MEIC/MIX 与 MEGAN 面源编入组 002，两组交叉使用 23 个源区。GFAS 火部门包括森林和其他植被火以及农地露天燃烧。本次只积分一个全排放情景，按该情景的峰值窗分配 O₃。原联合关火试验保留为历史净响应对照。</p>
+<p>新案例为 <code>@se_asia_fire_gba_o3/wrfcamx/CAMx_v6.20/gba_event_firesector</code>，Slurm 作业 360923，4 核累计积分 60.5 分钟。逐日 <code>CAMx.in</code> 复用原 BASE，只修改作业描述。新运行目录独立冷启动并续接 35 个日段，沿用 108/27 km、FNL、静态初边值及原排放文件。对照原 BASE 的 840 小时双域 O₃ 浓度和各域 96 个地面 O₃ 标签，共比较 243,289,200 个值。最大绝对差为 <strong>0 ppbv</strong>，差异值有 0 个。新案例受体 MDA8 标签闭合误差最大为 0.000003 ppbv。双域逐小时总 O₃ 数值一致，观测验证中的原 BASE 评分亦适用于复跑。</p>
+<p>全域 GFAS 火部门的标签量占全湾区平均 MDA8 的 <strong>5.31%</strong>，其中 01–08 目标源区占 <strong>4.75%</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>全湾区 MDA8 归因</th>
+<th style="text-align:right">原 BASE（ppbv）</th>
+<th style="text-align:right">单情景复跑（ppbv）</th>
+<th style="text-align:right">复跑减原值（ppbv）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总 O₃</td>
+<td style="text-align:right">45.601</td>
+<td style="text-align:right">45.601</td>
+<td style="text-align:right">+0.000e+00</td>
+</tr>
+<tr>
+<td>GFAS 火排放 · 全部源区</td>
+<td style="text-align:right">2.421</td>
+<td style="text-align:right">2.421</td>
+<td style="text-align:right">+0.000e+00</td>
+</tr>
+<tr>
+<td>其中 01–08 目标火源区</td>
+<td style="text-align:right">2.164</td>
+<td style="text-align:right">2.164</td>
+<td style="text-align:right">+0.000e+00</td>
+</tr>
+<tr>
+<td>非火源</td>
+<td style="text-align:right">23.302</td>
+<td style="text-align:right">23.302</td>
+<td style="text-align:right">+0.000e+00</td>
+</tr>
+<tr>
+<td>初始场与边界</td>
+<td style="text-align:right">19.878</td>
+<td style="text-align:right">19.878</td>
+<td style="text-align:right">+0.000e+00</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/firesector_daily_sources_ppbv.csv">单情景逐日源区与受体贡献</a> · <a href="tables/firesector_grid_comparison.csv">双域逐小时核查</a> · <a href="tables/firesector_closure.csv">单情景闭合</a></p>
+<h2>老挝和缅甸同期火情</h2>
+<p>东盟专业气象中心（ASMC）的卫星监测显示，2023 年 3 月老挝及缅甸东部、中部火势增强。2023 年 4 月，两国的 NOAA-20 火点数均为 2019–2023 年同期最高。4 月 14 日仍观测到缅甸和老挝北部上空的浓烟。 <a href="https://asmc.asean.org/haze-review-of-regional-haze-situation-for-march-2023/">ASMC 3 月回顾</a> · <a href="https://asmc.asean.org/haze-review-of-regional-haze-situation-for-april-2023/">ASMC 4 月回顾，图 2 与图 7</a></p>
+<p>按本实验 GFAS v1.2 清单的原始 0.1° 火格归属，将 3 月 24 日至 4 月 16 日各 UTC 日的 CO 平均排放率乘以 86,400 秒后求和。两国每天都有正火排放。CO 用于描述源区燃烧排放量，清单涵盖植被火灾和农业露天燃烧。 <a href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-fire-emissions-gfas?tab=overview">GFAS v1.2 数据说明</a> · <a href="tables/gfas_fire_co_daily.csv">逐日火排放</a></p>
+<table>
+<thead>
+<tr>
+<th>源区</th>
+<th style="text-align:right">有排放的天数</th>
+<th style="text-align:right">累计 CO（万吨）</th>
+<th>峰值日（UTC）</th>
+<th style="text-align:right">峰值日 CO（万吨）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>老挝</td>
+<td style="text-align:right">24 / 24</td>
+<td style="text-align:right">424.4</td>
+<td>04-06</td>
+<td style="text-align:right">47.89</td>
+</tr>
+<tr>
+<td>缅甸</td>
+<td style="text-align:right">24 / 24</td>
+<td style="text-align:right">263.3</td>
+<td>04-11</td>
+<td style="text-align:right">24.10</td>
+</tr>
+</tbody>
+</table>
+<p>两国的 CO 排放峰值均晚于大湾区八区火源 O₃ 标签最高的 04-03。比较源区排放和湾区受体的日期时，还要考虑输送时滞、沿途化学和地面混合。</p>
+<h2>哪些源区影响大湾区？</h2>
+<table>
+<thead>
+<tr>
+<th>火源区</th>
+<th style="text-align:right">窗口均值（ppbv）</th>
+<th style="text-align:right">占八区火标签</th>
+<th style="text-align:right">单日最高（ppbv，日期）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02 · 老挝</td>
+<td style="text-align:right">1.515</td>
+<td style="text-align:right">70.0%</td>
+<td style="text-align:right">4.240（04-03）</td>
+</tr>
+<tr>
+<td>01 · 缅甸</td>
+<td style="text-align:right">0.354</td>
+<td style="text-align:right">16.3%</td>
+<td style="text-align:right">1.105（04-14）</td>
+</tr>
+<tr>
+<td>04 · 越南</td>
+<td style="text-align:right">0.100</td>
+<td style="text-align:right">4.6%</td>
+<td style="text-align:right">0.315（03-24）</td>
+</tr>
+<tr>
+<td>03 · 泰国</td>
+<td style="text-align:right">0.072</td>
+<td style="text-align:right">3.3%</td>
+<td style="text-align:right">0.217（04-03）</td>
+</tr>
+<tr>
+<td>06 · 印度东北八邦、孟加拉国和不丹</td>
+<td style="text-align:right">0.058</td>
+<td style="text-align:right">2.7%</td>
+<td style="text-align:right">0.344（04-14）</td>
+</tr>
+<tr>
+<td>05 · 柬埔寨</td>
+<td style="text-align:right">0.057</td>
+<td style="text-align:right">2.6%</td>
+<td style="text-align:right">0.248（03-24）</td>
+</tr>
+<tr>
+<td>08 · 印度其余地区</td>
+<td style="text-align:right">0.007</td>
+<td style="text-align:right">0.3%</td>
+<td style="text-align:right">0.024（04-14）</td>
+</tr>
+<tr>
+<td>07 · 尼泊尔和北阿坎德邦</td>
+<td style="text-align:right">0.001</td>
+<td style="text-align:right">0.1%</td>
+<td style="text-align:right">0.005（04-16）</td>
+</tr>
+</tbody>
+</table>
+<p>合并来看，东南亚五个源区贡献 <strong>2.098 ppbv</strong>（占八区火标签的 96.9%），南亚三个源区贡献 <strong>0.066 ppbv</strong>。</p>
+<p>同一批火源同时关闭后，大湾区 MDA8 均值为 <strong>45.23 ppbv</strong>。逐日“基准 − 联合关火”平均 <strong>+0.370 ppbv</strong>，相当于基准的 <strong>0.81%</strong>。最低为 -3.516 ppbv（04-07），最高为 +2.283 ppbv（03-24）。</p>
+<p><strong>OSAT 归因与净响应。</strong> OSAT 把基准情景的臭氧按源区分配。关火则重新积分，火源前体物减少后，其余前体物继续参与臭氧生成和损耗。把 NOFIRE 固定在同一格的基准峰值窗内计算，平均差值为 <strong>+0.395 ppbv</strong>。允许 NOFIRE 自己选峰只使差值减少 <strong>0.025 ppbv</strong>。04-03 的 OSAT 标签量为 5.29 ppbv，同窗关火差值为 +1.35 ppbv。各区排名采用 OSAT，八区净效应由联合试验估计。 <a href="https://www.camx.com/Files/CAMxUsersGuide_v7.30.pdf#page=19">CAMx 手册，源解析与敏感性</a></p>
+<p><img src="figures/event_and_observations.png" alt="逐日火源标签、关火响应和实测验证" loading="lazy" /></p>
+<p><strong>来源收支。</strong> 基准峰值窗中，初始场标签 0.17 ppbv、静态边界标签 19.71 ppbv（占 43.2%），其余火源 0.26 ppbv、全部非火源 23.30 ppbv。在非火源中，广东其余地区为 2.84 ppbv，国内其余地区为 6.49 ppbv，十一市合计 9.54 ppbv，对整个大湾区贡献排在前三的城市源区是广州（1.70 ppbv）、东莞（1.57 ppbv）、惠州（1.30 ppbv）。非火组含人为与生物源排放。地理归属按粗格格心，澳门没有独占的源区格心。边界标签无法细分为具体境外地区。</p>
+<h2>哪些受体受到的影响较大？</h2>
+<p>按行政边界与网格相交面积加权，八区火标签均值最高的受体为 <strong>肇庆</strong>（3.062 ppbv），最低为 <strong>香港</strong>（0.939 ppbv）。相邻城市可能共享 27 km 受体格。</p>
+<p><img src="figures/fire_source_receptors.png" alt="八个火源区对十一市的贡献" loading="lazy" /></p>
+<p>每行以前四项描述该市的受体结果，末列给出该市非火排放对全湾区的 MDA8 标签贡献。</p>
+<table>
+<thead>
+<tr>
+<th>城市受体</th>
+<th style="text-align:right">基准 MDA8（ppbv）</th>
+<th style="text-align:right">八区火标签（ppbv）</th>
+<th>最大火源标签来自</th>
+<th style="text-align:right">联合关火响应（ppbv）</th>
+<th style="text-align:right">该市非火源 → 全湾区（ppbv）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广州</td>
+<td style="text-align:right">50.97</td>
+<td style="text-align:right">2.319</td>
+<td>老挝</td>
+<td style="text-align:right">-0.068</td>
+<td style="text-align:right">1.702</td>
+</tr>
+<tr>
+<td>深圳</td>
+<td style="text-align:right">39.82</td>
+<td style="text-align:right">1.215</td>
+<td>老挝</td>
+<td style="text-align:right">-0.249</td>
+<td style="text-align:right">1.026</td>
+</tr>
+<tr>
+<td>珠海</td>
+<td style="text-align:right">42.61</td>
+<td style="text-align:right">1.249</td>
+<td>老挝</td>
+<td style="text-align:right">-0.040</td>
+<td style="text-align:right">0.114</td>
+</tr>
+<tr>
+<td>佛山</td>
+<td style="text-align:right">48.15</td>
+<td style="text-align:right">2.427</td>
+<td>老挝</td>
+<td style="text-align:right">+0.204</td>
+<td style="text-align:right">1.276</td>
+</tr>
+<tr>
+<td>江门</td>
+<td style="text-align:right">41.70</td>
+<td style="text-align:right">1.689</td>
+<td>老挝</td>
+<td style="text-align:right">+0.111</td>
+<td style="text-align:right">0.749</td>
+</tr>
+<tr>
+<td>肇庆</td>
+<td style="text-align:right">45.59</td>
+<td style="text-align:right">3.062</td>
+<td>老挝</td>
+<td style="text-align:right">+1.193</td>
+<td style="text-align:right">0.705</td>
+</tr>
+<tr>
+<td>惠州</td>
+<td style="text-align:right">46.72</td>
+<td style="text-align:right">1.776</td>
+<td>老挝</td>
+<td style="text-align:right">+0.259</td>
+<td style="text-align:right">1.298</td>
+</tr>
+<tr>
+<td>东莞</td>
+<td style="text-align:right">46.37</td>
+<td style="text-align:right">1.815</td>
+<td>老挝</td>
+<td style="text-align:right">-0.149</td>
+<td style="text-align:right">1.565</td>
+</tr>
+<tr>
+<td>中山</td>
+<td style="text-align:right">43.35</td>
+<td style="text-align:right">1.538</td>
+<td>老挝</td>
+<td style="text-align:right">-0.268</td>
+<td style="text-align:right">0.481</td>
+</tr>
+<tr>
+<td>香港</td>
+<td style="text-align:right">39.87</td>
+<td style="text-align:right">0.939</td>
+<td>老挝</td>
+<td style="text-align:right">-0.086</td>
+<td style="text-align:right">0.626</td>
+</tr>
+<tr>
+<td>澳门</td>
+<td style="text-align:right">42.59</td>
+<td style="text-align:right">1.023</td>
+<td>老挝</td>
+<td style="text-align:right">-0.143</td>
+<td style="text-align:right">0.000</td>
+</tr>
+</tbody>
+</table>
+<h2>实测能否支持这次模拟？</h2>
+<p>ObsHub 国控网在大湾区覆盖内地九市。图 B、C 中的 NOFIRE 关闭八个目标源区的火排放。D02 基准与 NOFIRE 的 MDA8 平均偏差分别为 <strong>+17.1</strong> 和 <strong>+17.2 µg/m³</strong>，RMSE 分别为 <strong>41.1</strong> 和 <strong>40.9 µg/m³</strong>。同一批 1,830 个站点日上，基准减 NOFIRE 的有符号均值为 <strong>-0.087 µg/m³</strong>，逐站逐日取绝对值后平均为 <strong>2.00 µg/m³</strong>。两种平均的差异反映了正负变化的抵消。九市同站日均序列与实测的相关系数分别为 0.76 和 0.76。实测日均最高的 04-16，实测、基准和 NOFIRE 分别为 190.8、150.2 和 149.0 µg/m³。表中浓度、偏差和 RMSE 单位均为 µg/m³，百分偏差为 NMB。两种情景和两层网格使用相同的站点样本。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>网格</th>
+<th>情景</th>
+<th style="text-align:right">站数</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">实测均值</th>
+<th style="text-align:right">模拟均值</th>
+<th style="text-align:right">平均偏差</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">NMB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小时</td>
+<td>D01</td>
+<td>基准</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">44,348</td>
+<td style="text-align:right">49.7</td>
+<td style="text-align:right">63.1</td>
+<td style="text-align:right">+13.5</td>
+<td style="text-align:right">37.0</td>
+<td style="text-align:right">+27.1%</td>
+</tr>
+<tr>
+<td>小时</td>
+<td>D01</td>
+<td>NOFIRE</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">44,348</td>
+<td style="text-align:right">49.7</td>
+<td style="text-align:right">62.5</td>
+<td style="text-align:right">+12.9</td>
+<td style="text-align:right">36.8</td>
+<td style="text-align:right">+25.9%</td>
+</tr>
+<tr>
+<td>小时</td>
+<td>D02</td>
+<td>基准</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">44,348</td>
+<td style="text-align:right">49.7</td>
+<td style="text-align:right">56.4</td>
+<td style="text-align:right">+6.7</td>
+<td style="text-align:right">37.8</td>
+<td style="text-align:right">+13.6%</td>
+</tr>
+<tr>
+<td>小时</td>
+<td>D02</td>
+<td>NOFIRE</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">44,348</td>
+<td style="text-align:right">49.7</td>
+<td style="text-align:right">56.1</td>
+<td style="text-align:right">+6.4</td>
+<td style="text-align:right">37.7</td>
+<td style="text-align:right">+12.9%</td>
+</tr>
+<tr>
+<td>MDA8</td>
+<td>D01</td>
+<td>基准</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">1,830</td>
+<td style="text-align:right">71.3</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right">+19.0</td>
+<td style="text-align:right">40.7</td>
+<td style="text-align:right">+26.6%</td>
+</tr>
+<tr>
+<td>MDA8</td>
+<td>D01</td>
+<td>NOFIRE</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">1,830</td>
+<td style="text-align:right">71.3</td>
+<td style="text-align:right">90.1</td>
+<td style="text-align:right">+18.7</td>
+<td style="text-align:right">40.4</td>
+<td style="text-align:right">+26.3%</td>
+</tr>
+<tr>
+<td>MDA8</td>
+<td>D02</td>
+<td>基准</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">1,830</td>
+<td style="text-align:right">71.3</td>
+<td style="text-align:right">88.5</td>
+<td style="text-align:right">+17.1</td>
+<td style="text-align:right">41.1</td>
+<td style="text-align:right">+24.0%</td>
+</tr>
+<tr>
+<td>MDA8</td>
+<td>D02</td>
+<td>NOFIRE</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">1,830</td>
+<td style="text-align:right">71.3</td>
+<td style="text-align:right">88.6</td>
+<td style="text-align:right">+17.2</td>
+<td style="text-align:right">40.9</td>
+<td style="text-align:right">+24.1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>香港背景站交叉核查。</strong> 用香港环保署历史小时资料评价塔门乡郊站（22.4714°N，114.3607°E），采用 293 K、101325 Pa 的气态污染物参考条件。23 个有效站点日内，D02 基准和 NOFIRE 的 MDA8 平均偏差分别为 <strong>-25.6</strong> 和 <strong>-25.7 µg/m³</strong>，RMSE 分别为 <strong>39.9</strong> 和 <strong>40.0 µg/m³</strong>。图 C 的缺口对应 04-07 的实测未满足 MDA8 有效小时覆盖要求。澳门受体仅报告模拟值。<a href="tables/tap_mun_daily.csv">塔门逐日配对</a> · <a href="https://data.gov.hk/en-data/dataset/hk-epd-airteam-past24hr-pc-of-individual-air-quality-monitoring-stations/resource/d607012f-bb27-410a-b500-d307fe94f0aa">香港环保署数据</a> · <a href="https://www.epd.gov.hk/epd/english/environmentinhk/air/air_quality_objectives/air_quality_objectives.html">气体参考温压</a> · <a href="https://atmosphere.copernicus.eu/sites/default/files/publications/CAMS2_82_bis_2025SC1_D82_bis.1.2.1-2026_observations_v1.pdf#page=21">站点坐标，表 2.6.1</a></p>
+<h2>当前实验设计与复现记录</h2>
+<h3>时段与情景</h3>
+<p>选择 <strong>2023 年 3 月 24 日至 4 月 16 日</strong>作为一个完整的春季火情分析窗，检验老挝、缅甸等目标源区对大湾区地面 O₃ 的归因及八区联合关火响应。正式统计按北京时间。WRF 和两组 CAMx 的积分始末为 <strong>3 月 13 日 00 UTC 至 4 月 17 日 00 UTC</strong>，共 35 天。北京时间 <strong>3 月 14–23 日</strong>为 10 个完整起转日。首尾 UTC 对齐所需的额外小时只用于积分。两组从相同的冷启动化学场出发，CAMx 每 24 小时从各自上一日的物种重启场续接，基准同时续接 OSAT 标签。3 月 10–12 日的 48 小时试跑用于打通流程，正式案例独立冷启动。</p>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th>火排放</th>
+<th>源解析</th>
+<th>情景差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BASE</td>
+<td>启用全部 GFAS 火排放</td>
+<td>OSAT 全程开启，输出双域地面标签</td>
+<td>基准</td>
+</tr>
+<tr>
+<td>NOFIRE</td>
+<td>全程清零 01–08 区的全部火排放物种，保留域内其余火源</td>
+<td>关闭 OSAT</td>
+<td>BASE MDA8 − NOFIRE MDA8</td>
+</tr>
+<tr>
+<td>单情景复跑</td>
+<td>启用全部 GFAS 火排放</td>
+<td>组 001 标记火排放，组 002 标记非火源</td>
+<td>与原 BASE 比较归因和总 O₃</td>
+</tr>
+</tbody>
+</table>
+<p>两组共享 WRF 气象、光解、外边界、初始条件及人为和生物源面排放。关火开关从起转开始生效。</p>
+<h3>WRF 与 CAMx 的网格关系</h3>
+<p>两个模型统一使用 Lambert 等角圆锥投影，中心经纬度为 97°E、25°N，标准纬线 15°N、35°N，球半径 6,370 km。下表的原点为西南格边，单位为 km。外域完整覆盖目标火源国和台湾，内域完整覆盖广东、香港和澳门。</p>
+<table>
+<thead>
+<tr>
+<th>实际网格</th>
+<th>WRF 质量格（WPS 参数）</th>
+<th>WRF 原点</th>
+<th>CAMx 有效格</th>
+<th>CAMx 原点</th>
+<th>WRF 每边外扩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01，108 km</td>
+<td>63 × 43（64 × 44）</td>
+<td>(−3519, −2745)</td>
+<td>53 × 33</td>
+<td>(−2979, −2205)</td>
+<td>5 格 / 540 km</td>
+</tr>
+<tr>
+<td>D02，27 km</td>
+<td>48 × 40（49 × 41）</td>
+<td>(1017, −693)</td>
+<td>32 × 24</td>
+<td>(1233, −477)</td>
+<td>8 格 / 216 km</td>
+</tr>
+</tbody>
+</table>
+<p>两套模型的母子分辨率比均为 4∶1。WRF 单向嵌套（<code>feedback=0</code>），子域从母域 <code>i=43, j=20</code> 起，D01/D02 名义时间步分别为 360/90 秒。CAMx 采用原生双向嵌套，D02 覆盖母域列 40–47、行 17–22，索引从 1 起。带一圈边界的 D02 气象、排放及输出为 34 × 26 格，西南格边为 (1206, −504) km。WRF 质量层转换到 CAMx 14 层时，WRFCAMx 使用层索引 <code>1,2,3,4,5,6,8,10,12,14,16,18,20,23</code>。</p>
+<p>论文生产预留 <strong>36/9 km</strong> 兼容网格，CAMx 两个有效域原点和范围与粗网格相同。D01 为 159 × 99 格，D02 为 96 × 72 格，一个粗格对应 3 × 3 个细格。细网格每边仍留 5 个 D01 和 8 个 D02 WRF 格。粗网格用于完成流程与检验源区结论，细网格方案用于后续生产。 <a href="figures/coarse-fine-domains.png">粗细网格和源区图</a></p>
+<h3>气象、化学和排放</h3>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>本次实际配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>气象</td>
+<td>WRF-ARW 4.8.0，141 帧 NCEP FNL，每 6 小时一帧。WPS 依次运行 geogrid、ungrib、metgrid，WRF 运行 real 和 wrf。双域每小时归档。WRF <code>e_vert=24</code>、模式顶 100 hPa，物理为 Thompson 微物理、RRTMG 长短波、YSU 边界层、Noah 陆面、Kain–Fritsch 积云，更新 SST，关闭格点分析松弛。WRFCAMx 用 OB70 转换小时气象。</td>
+</tr>
+<tr>
+<td>化学与初边值</td>
+<td>CAMx 6.20、CB05、PPM 输送、EBI 化学求解、Zhang 干沉降及湿沉降，最大时间步 15 分钟，气象、排放和输出均为 1 小时。D01 使用 icbcprep 的 <code>tc.default</code> 静态化学场，O₃ 40 ppbv、CO 100 ppbv。D02 化学场由母域嵌套驱动。逐日 OMI 柱臭氧经 O3MAP 与 TUV 4.8 生成光解输入。</td>
+</tr>
+<tr>
+<td>面源</td>
+<td>2023 年 3–4 月 MEIC 与 2017 年同期 MIX，沿用 meic2ctm 的物种、部门和时间分配，在外层适配两套粗网格及 UTC 时间。叠加同日逐小时离线 MEGAN 生物源 VOC，重映射并合成两域 CAMx 面源文件。</td>
+</tr>
+<tr>
+<td>火源</td>
+<td>GFAS v1.2，原始 0.1° 网格，采用日均通量，以每个火格的坐标划源后映射到 CB05，写入 CAMx 点源。可用烟羽顶、底高先扣除 WRF 地形得到离地高度。全积分期目标火源中约 19.8% 的 CO 排放缺有效顶高或底高，这些火格排放置入第一层。</td>
+</tr>
+</tbody>
+</table>
+<h3>源区编号与分析口径</h3>
+<ul>
+<li>OSAT 使用 <strong>23 个区域 × 2 个排放组</strong>，组 001 为火源，组 002 为非火源，另留初始场和边界标签。D01 的 01–08 区沿用上文表格，09 为中国境内、10 为其余陆地及海域。D02 的 11–21 依次为广州、深圳、珠海、佛山、江门、肇庆、惠州、东莞、中山、香港和澳门，22 为广东其余、23 为国内其余。面源按 CAMx 格心归属，火源按原始 GFAS 火格位置归属。澳门在 27 km 网格下没有独占的源区格心，受体仍用与澳门行政边界相交的网格。</li>
+<li>源解析在每格的北京时间 0–23 时之间计算 17 个连续八小时窗，选择 BASE 总 O₃ 最大的窗口，同窗合计每一源区的 O3N 与 O3V，再按各格与行政边界的相交面积汇总到全湾区和十一市。百分比采用时段平均归因量除以时段平均总 O₃。净响应保留两种口径，分别为各情景独立选峰，以及在 BASE 峰值窗内直接比较两情景。</li>
+<li>实测按观测小时末对齐模拟小时初。用同一有效站点样本对比 D01、D02、BASE 和 NOFIRE，站点匹配所在网格的地面 O₃。站点日 MDA8 按已有论文后处理规则计算，八小时窗至少有 6 个有效小时，每日至少 14 个有效窗或峰值超过 160 µg/m³。内地九市按 ObsHub CNEMC 站点记录和 298.15 K、101325 Pa 换算浓度，香港塔门采用香港环保署数据及 293 K、101325 Pa。验证指标为平均偏差、RMSE、NMB 和 Pearson 相关。</li>
+</ul>
+<h3>EMH 案例、产物与核查</h3>
+<table>
+<thead>
+<tr>
+<th>登记的完整案例 ID</th>
+<th style="text-align:right">Slurm 作业</th>
+<th style="text-align:right">耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@se_asia_fire_gba_o3/wrfcamx/WRF_v4.8.0/gba_event_met</code></td>
+<td style="text-align:right">360865</td>
+<td style="text-align:right">48 分 25 秒，含 FNL 前处理和双域转换</td>
+</tr>
+<tr>
+<td><code>@se_asia_fire_gba_o3/wrfcamx/CAMx_v6.20/gba_event_base</code></td>
+<td style="text-align:right">360867</td>
+<td style="text-align:right">60.6 分钟，含 OSAT</td>
+</tr>
+<tr>
+<td><code>@se_asia_fire_gba_o3/wrfcamx/CAMx_v6.20/gba_event_fireoff</code></td>
+<td style="text-align:right">360868</td>
+<td style="text-align:right">38.7 分钟</td>
+</tr>
+<tr>
+<td><code>@se_asia_fire_gba_o3/wrfcamx/CAMx_v6.20/gba_event_firesector</code></td>
+<td style="text-align:right">360923</td>
+<td style="text-align:right">60.5 分钟，含 OSAT</td>
+</tr>
+</tbody>
+</table>
+<p>均使用单节点 4 核，CAMx 耗时为 35 个日段的实际积分耗时。输入核对覆盖 35 对火点文件和 70 个完整日域面源文件，逐小时逐物种确认关火只清零 01–08。两组双域逐小时浓度与沉降、基准双域地面 OSAT 共 <strong>10 个 NetCDF</strong>，每个包含 840 小时。24 天各受体 MDA8 的标签闭合误差最大为 <strong>0.000003 ppbv</strong>。</p>
+<p><strong>项目内复现入口。</strong> <code>src/coarse_event/</code> 保留排放、气象转换、光解、输入检查和 NetCDF 打包脚本。 <code>run/coarse_2023_event/</code> 保留 WPS 设置、实际运行的逐日 <code>CAMx.in</code>、气象转换配置和日志。 <code>analysis/20261211_gba_event/</code> 下的 <code>sources.py</code>、<code>validate.py</code>、<code>report.py</code> 分别生成源解析、观测验证和报告。境外人为排放年份、烟羽高度和静态边界均会限制源区结果的解释。</p>
+<p><a href="tables/daily_sources_ppbv.csv">逐日逐源逐受体结果</a> · <a href="tables/scores.csv">观测评分</a> · <a href="tables/city_scores.csv">按城市评分</a> · <a href="tables/closure.csv">数值闭合</a></p>
+<p>项目归档保有国控站点日配对、CAMx 原始输出和逐小时 NetCDF。Simulation Gallery 按上表案例 ID 关联配置与运行记录。</p>
+</article></main></body></html>

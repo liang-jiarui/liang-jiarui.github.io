@@ -395,7 +395,7 @@ body:has(> .research-nav[data-page="map"]) {
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav data-research-nav class="research-nav" data-page="obshub" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../EarthModelHub/docs/simulations/index.html">Model</a><a href="index.html" aria-current="page">ObsHub</a><a href="../../../map/index.html">Map</a><a href="../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../../research-starter/papers/index.html">Paper</a><a href="../../../research-starter/paper-replicates/index.html">Paper replicates</a><a href="../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+<nav data-research-nav class="research-nav" data-page="obshub" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../../../research-starter/index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="../../../research-starter/projects/index.html">Projects</a><a href="../../../EarthModelHub/docs/simulations/index.html">Model</a><a href="index.html" aria-current="page">ObsHub</a><a href="../../../map/index.html">Map</a><a href="../../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../../../research-starter/papers/index.html">Paper</a><a href="../../../research-starter/paper-replicates/index.html">Paper replicates</a><a href="../../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
 <header class="masthead">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◒</span>ObservationHub</a>
@@ -2599,6 +2599,5471 @@ body:has(> .research-nav[data-page="map"]) {
         "years": "2000–2023"
       },
       "grid_map": "figures/map/index.html?overlay=imerg\u0026networks="
+    },
+    {
+      "id": "noaa_uscrn_monthly",
+      "title": "USCRN climate · NOAA NCEI",
+      "category": "Meteorology and soundings",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "NOAA NCEI",
+      "description": "USCRN and historical USRCRN monthly records. Includes two international sites. Coordinate changes split station histories. Only corrected surface temperatures are shown.",
+      "path": "data/meteorology/noaa_uscrn_monthly",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.ncei.noaa.gov/access/crn/products.html"
+        }
+      ],
+      "listing": {
+        "label": "USCRN climate",
+        "variables": [
+          "Air temperature",
+          "Precipitation",
+          "Solar energy",
+          "Surface temperature"
+        ],
+        "region": "North America and Russia",
+        "years": "2001–2026"
+      },
+      "coverage": "Map snapshot · 238 stations · 2001-07 to 2026-11",
+      "station_map": "figures/map/index.html?networks=uscrn\u0026metric=uscrn-tas\u0026colors=compact\u0026month=2020-04",
+      "monthly_csv": "figures/map/uscrn-monthly.csv.gz"
+    },
+    {
+      "id": "nrcs_snotel_swe",
+      "title": "SNOTEL snow · USDA NRCS",
+      "category": "Cryosphere",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "USDA NRCS",
+      "description": "Start-of-month snow water equivalent at automated snow telemetry stations, converted from inches to millimetres.",
+      "path": "data/cryosphere/nrcs_snotel_swe",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.nrcs.usda.gov/resources/data-and-reports/snow-and-water-interactive-map"
+        }
+      ],
+      "listing": {
+        "label": "SNOTEL snow",
+        "variables": [
+          "SWE"
+        ],
+        "region": "Western US and Alaska",
+        "years": "2015–2026"
+      },
+      "coverage": "Map snapshot · 891 stations · 2015-01 to 2026-11",
+      "station_map": "figures/map/index.html?networks=snotel\u0026metric=snotel-swe\u0026colors=compact\u0026month=2020-04",
+      "monthly_csv": "figures/map/snotel-monthly.csv.gz"
+    },
+    {
+      "id": "dai_river_flow_2025",
+      "title": "Dai river flow · Aiguo Dai",
+      "category": "Hydrology",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Aiguo Dai",
+      "description": "Monthly mean discharge at downstream stations. Some series combine nearby records. Coordinates locate the gauges. Negative values are omitted.",
+      "path": "data/hydrology/dai_river_flow_2025",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://doi.org/10.5281/zenodo.17379716"
+        }
+      ],
+      "listing": {
+        "label": "Dai river flow",
+        "variables": [
+          "Discharge"
+        ],
+        "region": "Global",
+        "years": "1900–2024"
+      },
+      "coverage": "Map snapshot · 933 stations · 1900-01 to 2024-12",
+      "station_map": "figures/map/index.html?networks=dai\u0026metric=dai-flow\u0026colors=compact\u0026month=2020-04",
+      "monthly_csv": "figures/map/dai-monthly.csv.gz"
+    },
+    {
+      "id": "psmsl_rlr_monthly",
+      "title": "PSMSL sea level · Permanent Service for Mean Sea Level",
+      "category": "Ocean",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Permanent Service for Mean Sea Level",
+      "description": "Monthly relative sea level departures from each gauge’s 1991–2020 calendar-month mean. Each month requires 15 valid baseline years. Flagged stations and months are excluded.",
+      "path": "data/ocean/psmsl_rlr_monthly",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://psmsl.org/data/obtaining/complete.php"
+        }
+      ],
+      "listing": {
+        "label": "PSMSL sea level",
+        "variables": [
+          "Sea level departure"
+        ],
+        "region": "Global",
+        "years": "1991–2026"
+      },
+      "coverage": "Map snapshot · 794 stations · 1991-01 to 2026-05",
+      "station_map": "figures/map/index.html?networks=psmsl\u0026metric=psmsl-sla\u0026colors=compact\u0026month=2020-04",
+      "monthly_csv": "figures/map/psmsl-monthly.csv.gz"
+    },
+    {
+      "id": "obs4mips_20CR-V2",
+      "title": "obs4MIPs · 20CR-V2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-ESRL-PSD",
+      "description": "Monthly NOAA-CIRES 20th Century Reanalysis V2 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-ESRL-PSD/20CR-V2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=20CR-V2"
+        }
+      ],
+      "listing": {
+        "label": "20CR-V2",
+        "variables": [
+          "psl",
+          "ts"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_20CR-V3",
+      "title": "obs4MIPs · 20CR-V3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-ESRL-PSD",
+      "description": "Monthly NOAA/CIRES/DOE 20th Century Reanalysis V3 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-ESRL-PSD/20CR-V3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=20CR-V3"
+        }
+      ],
+      "listing": {
+        "label": "20CR-V3",
+        "variables": [
+          "psl",
+          "tas"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_AI-upscaling-0-100cm-cSoil-1-0",
+      "title": "obs4MIPs · AI-upscaling-0-100cm-cSoil-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "EmoryU",
+      "description": "Upscaled 0-100 cm soil organic carbon stock for the United States using multivariate geographic clustering and machine learning · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/EmoryU/AI-upscaling-0-100cm-cSoil-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AI-upscaling-0-100cm-cSoil-1-0"
+        }
+      ],
+      "listing": {
+        "label": "AI-upscaling-0-100cm-cSoil-1-0",
+        "variables": [
+          "cSoil0to100cm"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_AI-upscaling-0-30cm-cSoil-1-0",
+      "title": "obs4MIPs · AI-upscaling-0-30cm-cSoil-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "EmoryU",
+      "description": "Upscaled 0-30 cm soil organic carbon stock for the United States using multivariate geographic clustering and machine learning · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/EmoryU/AI-upscaling-0-30cm-cSoil-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AI-upscaling-0-30cm-cSoil-1-0"
+        }
+      ],
+      "listing": {
+        "label": "AI-upscaling-0-30cm-cSoil-1-0",
+        "variables": [
+          "cSoil0to30cm"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_AI-upscaling-cSoil-1-0",
+      "title": "obs4MIPs · AI-upscaling-cSoil-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "Unconfirmed",
+      "description": "AI-upscaling-cSoil-1-0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/Unconfirmed/AI-upscaling-cSoil-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AI-upscaling-cSoil-1-0"
+        }
+      ],
+      "listing": {
+        "label": "AI-upscaling-cSoil-1-0",
+        "variables": [],
+        "region": "See source"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_AIRS-1-0",
+      "title": "obs4MIPs · AIRS-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "Atmospheric Infrared Sounder · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/AIRS-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AIRS-1-0"
+        }
+      ],
+      "listing": {
+        "label": "AIRS-1-0",
+        "variables": [
+          "hus",
+          "ta"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_AIRS-2-0",
+      "title": "obs4MIPs · AIRS-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "Atmospheric Infrared Sounder · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/AIRS-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AIRS-2-0"
+        }
+      ],
+      "listing": {
+        "label": "AIRS-2-0",
+        "variables": [
+          "hur",
+          "hus",
+          "ta"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_AIRS-2-1",
+      "title": "obs4MIPs · AIRS-2-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "AIRS-2-1 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/AIRS-2-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AIRS-2-1"
+        }
+      ],
+      "listing": {
+        "label": "AIRS-2-1",
+        "variables": [
+          "hur",
+          "hus",
+          "ta"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_AIRX3STM-006",
+      "title": "obs4MIPs · AIRX3STM-006",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "AIRX3STM-006 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/AIRX3STM-006",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AIRX3STM-006"
+        }
+      ],
+      "listing": {
+        "label": "AIRX3STM-006",
+        "variables": [
+          "cl",
+          "clt",
+          "hur",
+          "hus",
+          "prw",
+          "rlut",
+          "rlutcs",
+          "ta",
+          "tas",
+          "zg"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_AMSRE-v7",
+      "title": "obs4MIPs · AMSRE-v7",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Sea Surface Temperature from AMSR-E onboard AQUA · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/AMSRE-v7",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AMSRE-v7"
+        }
+      ],
+      "listing": {
+        "label": "AMSRE-v7",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ARMBE-atm-c1-1-8",
+      "title": "obs4MIPs · ARMBE-atm-c1-1-8",
+      "category": "obs4MIPs",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "DOE-ARM",
+      "description": "DOE ARM Best Estimate Data Products for Atmosphere and Cloud properties · Verified 77/77 files · EMH station catalog",
+      "path": "data/obs4MIPs/DOE-ARM/ARMBE-atm-c1-1-8",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ARMBE-atm-c1-1-8"
+        }
+      ],
+      "listing": {
+        "label": "ARMBE-atm-c1-1-8",
+        "variables": [
+          "hfls",
+          "hfss",
+          "hurs",
+          "pr",
+          "tas",
+          "uas",
+          "vas"
+        ],
+        "region": "north_america",
+        "years": "2013–2023"
+      },
+      "reference_state": "Verified 77/77 files · EMH station catalog",
+      "coverage": "Map snapshot · 1 stations · 2013-01 to 2023-12",
+      "station_map": "figures/map/index.html?networks=arm\u0026metric=arm-tas\u0026colors=compact",
+      "monthly_csv": "figures/map/arm-monthly.csv.gz"
+    },
+    {
+      "id": "obs4mips_ARMBE-cldrad-c1-1-8",
+      "title": "obs4MIPs · ARMBE-cldrad-c1-1-8",
+      "category": "obs4MIPs",
+      "kind": "Station observations",
+      "storage": "Pending",
+      "publisher": "DOE-ARM",
+      "description": "DOE ARM Best Estimate Data Products for Atmosphere and Cloud properties · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DOE-ARM/ARMBE-cldrad-c1-1-8",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ARMBE-cldrad-c1-1-8"
+        }
+      ],
+      "listing": {
+        "label": "ARMBE-cldrad-c1-1-8",
+        "variables": [
+          "cl",
+          "clivi",
+          "clt",
+          "clwvi",
+          "prw",
+          "rlds",
+          "rlus",
+          "rlut",
+          "rsds",
+          "rsdscs",
+          "rsdt",
+          "rsus",
+          "rsut"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_AVISO-1-0",
+      "title": "obs4MIPs · AVISO-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "CNES",
+      "description": "Sea Surface Height Above Geoid · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/CNES/AVISO-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=AVISO-1-0"
+        }
+      ],
+      "listing": {
+        "label": "AVISO-1-0",
+        "variables": [
+          "zos"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_Aura-MLS-v04-2",
+      "title": "obs4MIPs · Aura-MLS-v04-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "EOS Aura Microwave Limb Sounder · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/Aura-MLS-v04-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=Aura-MLS-v04-2"
+        }
+      ],
+      "listing": {
+        "label": "Aura-MLS-v04-2",
+        "variables": [
+          "cli",
+          "hus",
+          "ta"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_BSVertOzone-v1-0",
+      "title": "obs4MIPs · BSVertOzone-v1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DLR-BIRA",
+      "description": "Mole concentration of ozone in air · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DLR-BIRA/BSVertOzone-v1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=BSVertOzone-v1-0"
+        }
+      ],
+      "listing": {
+        "label": "BSVertOzone-v1-0",
+        "variables": [
+          "o3zm"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_C3S-GTO-ECV-9-0",
+      "title": "obs4MIPs · C3S-GTO-ECV-9-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DLR-BIRA",
+      "description": "GOME-type Total Ozone Essential Climate Variable (GTO-ECV), generated by combining measurements from several nadir-viewing satellite sensors (GOME/ERS-2, SCIAMACHY/Envisat, OMI/Aura, GOME-2/MetOp-A, GOME-2/MetOp-B, GOME-2/MetOp-C, and TROPOMI/Sentinel-5p · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DLR-BIRA/C3S-GTO-ECV-9-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=C3S-GTO-ECV-9-0"
+        }
+      ],
+      "listing": {
+        "label": "C3S-GTO-ECV-9-0",
+        "variables": [
+          "o3"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_C3S-XCH4-v4-6",
+      "title": "obs4MIPs · C3S-XCH4-v4-6",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "IUP-UB",
+      "description": "Copernicus Climate Change Service merged satellite-derived column-average dry-air mole fraction of atmospheric methane · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/IUP-UB/C3S-XCH4-v4-6",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=C3S-XCH4-v4-6"
+        }
+      ],
+      "listing": {
+        "label": "C3S-XCH4-v4-6",
+        "variables": [
+          "xch4"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_C3S-XCO2-v4-6",
+      "title": "obs4MIPs · C3S-XCO2-v4-6",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "IUP-UB",
+      "description": "Copernicus Climate Change Service merged satellite-derived column-average dry-air mole fraction of atmospheric carbon dioxide · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/IUP-UB/C3S-XCO2-v4-6",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=C3S-XCO2-v4-6"
+        }
+      ],
+      "listing": {
+        "label": "C3S-XCO2-v4-6",
+        "variables": [
+          "xco2"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CALIPSO-ICECLOUD-1-0",
+      "title": "obs4MIPs · CALIPSO-ICECLOUD-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observation (CALIPSO) Ice cloud · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CALIPSO-ICECLOUD-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CALIPSO-ICECLOUD-1-0"
+        }
+      ],
+      "listing": {
+        "label": "CALIPSO-ICECLOUD-1-0",
+        "variables": [
+          "cli"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CCI-CryoClim-FSC-1",
+      "title": "obs4MIPs · CCI-CryoClim-FSC-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NR",
+      "description": "Fractional Snow Cover CDR v1 from ESA CCI / CryoClim · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NR/CCI-CryoClim-FSC-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CCI-CryoClim-FSC-1"
+        }
+      ],
+      "listing": {
+        "label": "CCI-CryoClim-FSC-1",
+        "variables": [
+          "snc"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CCI-SWE-v4-0",
+      "title": "obs4MIPs · CCI-SWE-v4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "FMI",
+      "description": "Snow Water Equivalent (SWE) from the ESA SNOW CCI Climate Data Record version 4.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/FMI/CCI-SWE-v4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CCI-SWE-v4-0"
+        }
+      ],
+      "listing": {
+        "label": "CCI-SWE-v4-0",
+        "variables": [
+          "sweLut"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CCMP-3-1",
+      "title": "obs4MIPs · CCMP-3-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Cross-Calibrated Multiplatform v3.1 (2023): 10m Surface Wind · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/CCMP-3-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CCMP-3-1"
+        }
+      ],
+      "listing": {
+        "label": "CCMP-3-1",
+        "variables": [
+          "sfcWind"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CERES-EBAF",
+      "title": "obs4MIPs · CERES-EBAF",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "CERES-EBAF · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CERES-EBAF",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CERES-EBAF"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF",
+        "variables": [
+          "rlut",
+          "rlutcs",
+          "rsdt",
+          "rsut",
+          "rsutcs"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_CERES-EBAF-4-0",
+      "title": "obs4MIPs · CERES-EBAF-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "CERES EBAF (Energy Balanced and Filled) TOA Fluxes. Monthly Averages · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CERES-EBAF-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CERES-EBAF-4-0"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF-4-0",
+        "variables": [
+          "rlut",
+          "rlutcs",
+          "rsut",
+          "rsutcs"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CERES-EBAF-4-1",
+      "title": "obs4MIPs · CERES-EBAF-4-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "CERES EBAF (Energy Balanced and Filled) TOA Fluxes. Monthly Averages · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CERES-EBAF-4-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CERES-EBAF-4-1"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF-4-1",
+        "variables": [
+          "rlut",
+          "rlutcs",
+          "rsut",
+          "rsutcs"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CERES-EBAF-4-2",
+      "title": "obs4MIPs · CERES-EBAF-4-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "CERES EBAF (Energy Balanced and Filled) TOA Fluxes. Monthly Averages · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CERES-EBAF-4-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CERES-EBAF-4-2"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF-4-2",
+        "variables": [
+          "rlds",
+          "rldscs",
+          "rltcre",
+          "rlus",
+          "rlut",
+          "rlutcs",
+          "rsds",
+          "rsdscs",
+          "rsdt",
+          "rstcre",
+          "rsus",
+          "rsuscs",
+          "rsut",
+          "rsutcs",
+          "rt"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_CERES-EBAF-4-2-1",
+      "title": "obs4MIPs · CERES-EBAF-4-2-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "CERES EBAF (Energy Balanced and Filled) TOA Fluxes. Monthly Averages · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CERES-EBAF-4-2-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CERES-EBAF-4-2-1"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF-4-2-1",
+        "variables": [
+          "rlds",
+          "rldscs",
+          "rltcre",
+          "rlus",
+          "rlut",
+          "rlutcs",
+          "rsds",
+          "rsdscs",
+          "rsdt",
+          "rstcre",
+          "rsus",
+          "rsuscs",
+          "rsut",
+          "rsutcs",
+          "rt"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_CERES-EBAF_Surface",
+      "title": "obs4MIPs · CERES-EBAF_Surface",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "CERES-EBAF_Surface · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/CERES-EBAF_Surface",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CERES-EBAF_Surface"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF_Surface",
+        "variables": [
+          "rlds",
+          "rldscs",
+          "rlus",
+          "rsds",
+          "rsdscs",
+          "rsus",
+          "rsuscs"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_CHIRPS-V3",
+      "title": "obs4MIPs · CHIRPS-V3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UCSB-CHC",
+      "description": "CHIRPS Version 3.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UCSB-CHC/CHIRPS-V3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CHIRPS-V3"
+        }
+      ],
+      "listing": {
+        "label": "CHIRPS-V3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CMAP-V1902",
+      "title": "obs4MIPs · CMAP-V1902",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "CMAP Precipitation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/CMAP-V1902",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CMAP-V1902"
+        }
+      ],
+      "listing": {
+        "label": "CMAP-V1902",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_CMORPH-1-0",
+      "title": "obs4MIPs · CMORPH-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA",
+      "description": "CMORPH · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA/CMORPH-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CMORPH-1-0"
+        }
+      ],
+      "listing": {
+        "label": "CMORPH-1-0",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_CMORPH-1-0-CRT",
+      "title": "obs4MIPs · CMORPH-1-0-CRT",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA",
+      "description": "NOAA CMORPH prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA/CMORPH-1-0-CRT",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CMORPH-1-0-CRT"
+        }
+      ],
+      "listing": {
+        "label": "CMORPH-1-0-CRT",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CMSAF-CLARA-A-2-1",
+      "title": "obs4MIPs · CMSAF-CLARA-A-2-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "CM SAF cLoud, Albedo and surface RAdiation dataset from AVHRR data · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/CMSAF-CLARA-A-2-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CMSAF-CLARA-A-2-1"
+        }
+      ],
+      "listing": {
+        "label": "CMSAF-CLARA-A-2-1",
+        "variables": [
+          "clCLARA",
+          "clivi",
+          "cltCLARA",
+          "clwCLARA",
+          "clwtCLARA",
+          "clwvi",
+          "pctCLARA",
+          "rsds",
+          "rsdscs"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CMSAF-HOAPS-4-0",
+      "title": "obs4MIPs · CMSAF-HOAPS-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Hamburg Ocean Atmosphere Parameters and fluxes from Satellite data, based on SSM/I and SSMIS aboard DMSP · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/CMSAF-HOAPS-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CMSAF-HOAPS-4-0"
+        }
+      ],
+      "listing": {
+        "label": "CMSAF-HOAPS-4-0",
+        "variables": [
+          "evspsbl",
+          "hfls",
+          "hfss",
+          "huss",
+          "pme",
+          "pr",
+          "prw",
+          "sfcWind"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CMSAF-SARAH-2-0",
+      "title": "obs4MIPs · CMSAF-SARAH-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Surface solAr RAdiation data set - Heliosat, based on MVIRI/SEVIRI aboard METEOSAT · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/CMSAF-SARAH-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CMSAF-SARAH-2-0"
+        }
+      ],
+      "listing": {
+        "label": "CMSAF-SARAH-2-0",
+        "variables": [
+          "rsds"
+        ],
+        "region": "africa, atlantic_ocean, europe"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_CRUTS-4-0-9",
+      "title": "obs4MIPs · CRUTS-4-0-9",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "CRU-UEA",
+      "description": "Climate Research Unit temperature, volume of hydrological precipitation, vapour pressure, wet days, cloud cover-In-situ (gridded) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/CRU-UEA/CRUTS-4-0-9",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=CRUTS-4-0-9"
+        }
+      ],
+      "listing": {
+        "label": "CRUTS-4-0-9",
+        "variables": [
+          "clt",
+          "evspsblpot",
+          "tas",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_DAI-1-0",
+      "title": "obs4MIPs · DAI-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UCAR/NCAR - RDA",
+      "description": "Dai and Trenberth Global River Flow and Continental Discharge Dataset · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UCAR/NCAR - RDA/DAI-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=DAI-1-0"
+        }
+      ],
+      "listing": {
+        "label": "DAI-1-0",
+        "variables": [
+          "mrro"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ERA-20C",
+      "title": "obs4MIPs · ERA-20C",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ECMWF",
+      "description": "ECMWF - ERA-20C (European ReAnalysis 1900-2010) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ECMWF/ERA-20C",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ERA-20C"
+        }
+      ],
+      "listing": {
+        "label": "ERA-20C",
+        "variables": [
+          "psl",
+          "ts"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ERA-40",
+      "title": "obs4MIPs · ERA-40",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ECMWF",
+      "description": "ECMWF - ERA-40 (European ReAnalysis 1957-2002) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ECMWF/ERA-40",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ERA-40"
+        }
+      ],
+      "listing": {
+        "label": "ERA-40",
+        "variables": [
+          "ta",
+          "ua",
+          "va"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ERA-5",
+      "title": "obs4MIPs · ERA-5",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ECMWF",
+      "description": "ECMWF - ERA5 (European ReAnalysis) · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/ECMWF/ERA-5",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ERA-5"
+        }
+      ],
+      "listing": {
+        "label": "ERA-5",
+        "variables": [
+          "hus",
+          "psl",
+          "ta",
+          "tas",
+          "tos",
+          "ua",
+          "uas",
+          "va",
+          "vas",
+          "zg"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_ERA-INT",
+      "title": "obs4MIPs · ERA-INT",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ECMWF",
+      "description": "ECMWF-ERAINT 1.0 (2010): ECMWF - ERAINT (European ReAnalysis 1989-2010) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ECMWF/ERA-INT",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ERA-INT"
+        }
+      ],
+      "listing": {
+        "label": "ERA-INT",
+        "variables": [
+          "ta",
+          "ua",
+          "va",
+          "zg"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ERA-interim",
+      "title": "obs4MIPs · ERA-interim",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ECMWF",
+      "description": "ERA-interim · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/ECMWF/ERA-interim",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ERA-interim"
+        }
+      ],
+      "listing": {
+        "label": "ERA-interim",
+        "variables": [
+          "ua",
+          "va"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESA-CCI-SST-v2-1",
+      "title": "obs4MIPs · ESA-CCI-SST-v2-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UReading",
+      "description": "Sea Surface Temperature (SST) from the European Space Agency Climate Change Initiative (ESA CCI) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UReading/ESA-CCI-SST-v2-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESA-CCI-SST-v2-1"
+        }
+      ],
+      "listing": {
+        "label": "ESA-CCI-SST-v2-1",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESA-CCI-SST-v3-0-1",
+      "title": "obs4MIPs · ESA-CCI-SST-v3-0-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UReading",
+      "description": "Sea Surface Temperature (SST) from the ESA SST CCI Climate Data Record version 3.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UReading/ESA-CCI-SST-v3-0-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESA-CCI-SST-v3-0-1"
+        }
+      ],
+      "listing": {
+        "label": "ESA-CCI-SST-v3-0-1",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-ATSR2-AATSR",
+      "title": "obs4MIPs · ESACCI-CLOUD-ATSR2-AATSR",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from ATSR2 and AATSR (aboard ERS2 and ENVISAT) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets. · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-ATSR2-AATSR",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-ATSR2-AATSR"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-ATSR2-AATSR",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-ATSR2-AATSR-2-0",
+      "title": "obs4MIPs · ESACCI-CLOUD-ATSR2-AATSR-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from ATSR2 and AATSR (aboard ERS2 and ENVISAT) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets. · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-ATSR2-AATSR-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-ATSR2-AATSR-2-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-ATSR2-AATSR-2-0",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-AVHRR-AM",
+      "title": "obs4MIPs · ESACCI-CLOUD-AVHRR-AM",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from AVHRR (aboard NOAA and MetOp AM) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets. · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-AVHRR-AM",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-AVHRR-AM"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-AVHRR-AM",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-AVHRR-AM-2-0",
+      "title": "obs4MIPs · ESACCI-CLOUD-AVHRR-AM-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from AVHRR (aboard NOAA and MetOp AM) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-AVHRR-AM-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-AVHRR-AM-2-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-AVHRR-AM-2-0",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-AVHRR-AMPM-3-0",
+      "title": "obs4MIPs · ESACCI-CLOUD-AVHRR-AMPM-3-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from AVHRR (aboard NOAA and MetOp AM+PM) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-AVHRR-AMPM-3-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-AVHRR-AMPM-3-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-AVHRR-AMPM-3-0",
+        "variables": [
+          "clivi",
+          "clt",
+          "clt_stderr",
+          "clwvi",
+          "lwp",
+          "rlus",
+          "rlut",
+          "rlutcs",
+          "rsdt",
+          "rsus",
+          "rsuscs",
+          "rsut",
+          "rsutcs"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-AVHRR-PM",
+      "title": "obs4MIPs · ESACCI-CLOUD-AVHRR-PM",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from AVHRR (aboard NOAA and MetOp PM) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets. · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-AVHRR-PM",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-AVHRR-PM"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-AVHRR-PM",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-AVHRR-PM-2-0",
+      "title": "obs4MIPs · ESACCI-CLOUD-AVHRR-PM-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from AVHRR (aboard NOAA and MetOp PM) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-AVHRR-PM-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-AVHRR-PM-2-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-AVHRR-PM-2-0",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-CLOUD-MERIS-AATSR-2-0",
+      "title": "obs4MIPs · ESACCI-CLOUD-MERIS-AATSR-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Cloud properties derived from MERIS and AATSR (aboard ENVISAT) measurements. This dataset belongs to the ESA Cloud_cci suite of long-term coherent cloud property datasets. · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DWD/ESACCI-CLOUD-MERIS-AATSR-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-CLOUD-MERIS-AATSR-2-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-MERIS-AATSR-2-0",
+        "variables": [
+          "clCCI",
+          "clivi",
+          "cltCCI",
+          "clwCCI",
+          "clwtCCI",
+          "clwvi",
+          "pctCCI"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-L3-NO2-TROPOMI-2-0",
+      "title": "obs4MIPs · ESACCI-L3-NO2-TROPOMI-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "KNMI-WUR",
+      "description": "Monthly tropospheric nitrogen dioxide (NO2) column number density in the context of ESA CCI+ precursors for aerosols and ozone project · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/KNMI-WUR/ESACCI-L3-NO2-TROPOMI-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-L3-NO2-TROPOMI-2-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-L3-NO2-TROPOMI-2-0",
+        "variables": [
+          "no2"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-LST-AMSR-6-0-4",
+      "title": "obs4MIPs · ESACCI-LST-AMSR-6-0-4",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "Estellus",
+      "description": "ESA Land Surface Temperature Climate Change Initiative AMSR-E and AMSR2 Microwave Low Earth Orbit land surface temperature · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/Estellus/ESACCI-LST-AMSR-6-0-4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-LST-AMSR-6-0-4"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-LST-AMSR-6-0-4",
+        "variables": [
+          "ts",
+          "tsuind"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-LST-IRMGP-3-0-0",
+      "title": "obs4MIPs · ESACCI-LST-IRMGP-3-0-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ULeicester",
+      "description": "ESA Land Surface Temperature Climate Change Initiative Multisensor Infra-Red Low Earth Orbit and Geostationary Earth Orbit land surface temperature · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ULeicester/ESACCI-LST-IRMGP-3-0-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-LST-IRMGP-3-0-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-LST-IRMGP-3-0-0",
+        "variables": [
+          "ts",
+          "tsucom",
+          "tsuind",
+          "tsustr"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-LST-SSMI-6-0-4",
+      "title": "obs4MIPs · ESACCI-LST-SSMI-6-0-4",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "Estellus",
+      "description": "ESA Land Surface Temperature Climate Change Initiative SSM/I and SSMIS Microwave Low Earth Orbit land surface temperature · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/Estellus/ESACCI-LST-SSMI-6-0-4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-LST-SSMI-6-0-4"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-LST-SSMI-6-0-4",
+        "variables": [
+          "ts",
+          "tsuind"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-PREC-L3C-NO2",
+      "title": "obs4MIPs · ESACCI-PREC-L3C-NO2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "Unconfirmed",
+      "description": "ESACCI-PREC-L3C-NO2 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/Unconfirmed/ESACCI-PREC-L3C-NO2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-PREC-L3C-NO2"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-PREC-L3C-NO2",
+        "variables": [],
+        "region": "See source"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_ESACCI-SCFG-MODIS-v4-0",
+      "title": "obs4MIPs · ESACCI-SCFG-MODIS-v4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ENVEO",
+      "description": "Snow Cover Fraction on Ground (SCFG) derived from Terra MODIS data from the ESA SNOW CCI Climate Data Record version 4.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ENVEO/ESACCI-SCFG-MODIS-v4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=ESACCI-SCFG-MODIS-v4-0"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-SCFG-MODIS-v4-0",
+        "variables": [
+          "sncfg",
+          "sncfgsd",
+          "sncfv",
+          "sncfvsd"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_EUMETSAT-CMSAF-GIRAFE-v1",
+      "title": "obs4MIPs · EUMETSAT-CMSAF-GIRAFE-v1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "EUMETSAT-CMSAF",
+      "description": "Satellite-based Global Interpolated RAinFall Estimation (GIRAFE) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/EUMETSAT-CMSAF/EUMETSAT-CMSAF-GIRAFE-v1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=EUMETSAT-CMSAF-GIRAFE-v1"
+        }
+      ],
+      "listing": {
+        "label": "EUMETSAT-CMSAF-GIRAFE-v1",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_FLUXNET2015-1-0",
+      "title": "obs4MIPs · FLUXNET2015-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "FLUXNET",
+      "description": "FLUXNET Community Product · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/FLUXNET/FLUXNET2015-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=FLUXNET2015-1-0"
+        }
+      ],
+      "listing": {
+        "label": "FLUXNET2015-1-0",
+        "variables": [
+          "gpp"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_FireCCI-v5-1",
+      "title": "obs4MIPs · FireCCI-v5-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UAH",
+      "description": "MODIS FireCCI Burned Area product · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UAH/FireCCI-v5-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=FireCCI-v5-1"
+        }
+      ],
+      "listing": {
+        "label": "FireCCI-v5-1",
+        "variables": [
+          "burntFractionAll"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GERB-HR-ED01-1-0",
+      "title": "obs4MIPs · GERB-HR-ED01-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ImperialCollege",
+      "description": "Geostationary Earth Radiation Budget · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ImperialCollege/GERB-HR-ED01-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GERB-HR-ED01-1-0"
+        }
+      ],
+      "listing": {
+        "label": "GERB-HR-ED01-1-0",
+        "variables": [
+          "rlut",
+          "rsut"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GERB-HR-ED01-1-1",
+      "title": "obs4MIPs · GERB-HR-ED01-1-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ImperialCollege",
+      "description": "Geostationary Earth Radiation Budget · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ImperialCollege/GERB-HR-ED01-1-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GERB-HR-ED01-1-1"
+        }
+      ],
+      "listing": {
+        "label": "GERB-HR-ED01-1-1",
+        "variables": [
+          "rlut",
+          "rsut"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GLODAP-2-2016b",
+      "title": "obs4MIPs · GLODAP-2-2016b",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Global Ocean Data Analysis Project Version 2 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/GLODAP-2-2016b",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GLODAP-2-2016b"
+        }
+      ],
+      "listing": {
+        "label": "GLODAP-2-2016b",
+        "variables": [
+          "so",
+          "thetao"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GNSS-RO-1-3",
+      "title": "obs4MIPs · GNSS-RO-1-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "Global Navigation Satellite Systems Radio Occultation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/GNSS-RO-1-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GNSS-RO-1-3"
+        }
+      ],
+      "listing": {
+        "label": "GNSS-RO-1-3",
+        "variables": [
+          "ta",
+          "zg"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-1-3",
+      "title": "obs4MIPs · GPCP-1-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "Merged Precipitation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/GPCP-1-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-1-3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-1-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-1DD",
+      "title": "obs4MIPs · GPCP-1DD",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Global Precipitation Climatology Project One Degree Daily · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-1DD",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-1DD"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-1DD",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-1DD-1-3",
+      "title": "obs4MIPs · GPCP-1DD-1-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Global Precipitation Climatology Project One Degree Daily · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-1DD-1-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-1DD-1-3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-1DD-1-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-1DD-CDR-v1-3",
+      "title": "obs4MIPs · GPCP-1DD-CDR-v1-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Daily GPCP CDR prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-1DD-CDR-v1-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-1DD-CDR-v1-3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-1DD-CDR-v1-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-2-3",
+      "title": "obs4MIPs · GPCP-2-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Merged Precipitation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/GPCP-2-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-2-3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-2-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-3-3",
+      "title": "obs4MIPs · GPCP-3-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "Global Precipitation Climatology Project (GPCP) Merged Precipitation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-LaRC/GPCP-3-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-3-3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-3-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-Daily-3-2",
+      "title": "obs4MIPs · GPCP-Daily-3-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Merged Precipitation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-Daily-3-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-Daily-3-2"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-Daily-3-2",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-IP",
+      "title": "obs4MIPs · GPCP-IP",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA GPCP prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-IP",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-IP"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-IP",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-Monthly-3-2",
+      "title": "obs4MIPs · GPCP-Monthly-3-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Merged Precipitation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-Monthly-3-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-Monthly-3-2"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-Monthly-3-2",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-SG",
+      "title": "obs4MIPs · GPCP-SG",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Global Precipitation Climatology Project Satellite-Gauge · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-SG",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-SG"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-SG",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-SG-2-3",
+      "title": "obs4MIPs · GPCP-SG-2-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Global Precipitation Climatology Project Satellite-Gauge · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-SG-2-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-SG-2-3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-SG-2-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-V1.2",
+      "title": "obs4MIPs · GPCP-V1.2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "GPCP-V1.2 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-V1.2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-V1.2"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-V1.2",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-V1.3",
+      "title": "obs4MIPs · GPCP-V1.3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "GPCP-V1.3 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-V1.3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-V1.3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-V1.3",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-V2.2",
+      "title": "obs4MIPs · GPCP-V2.2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "GPCP-V2.2 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-V2.2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-V2.2"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-V2.2",
+        "variables": [
+          "pr",
+          "prStderr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCP-V2.3",
+      "title": "obs4MIPs · GPCP-V2.3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "GPCP-V2.3 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCP-V2.3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCP-V2.3"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-V2.3",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPCPMON-3-1",
+      "title": "obs4MIPs · GPCPMON-3-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "GPCPMON-3-1 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPCPMON-3-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPCPMON-3-1"
+        }
+      ],
+      "listing": {
+        "label": "GPCPMON-3-1",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GPM_3IMERGM-06",
+      "title": "obs4MIPs · GPM_3IMERGM-06",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "GPM_3IMERGM-06 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/GPM_3IMERGM-06",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GPM_3IMERGM-06"
+        }
+      ],
+      "listing": {
+        "label": "GPM_3IMERGM-06",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_GSMAP-gauges-NRT-v6-0",
+      "title": "obs4MIPs · GSMAP-gauges-NRT-v6-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "JAXA",
+      "description": "JAXA GSMAP prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/JAXA/GSMAP-gauges-NRT-v6-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GSMAP-gauges-NRT-v6-0"
+        }
+      ],
+      "listing": {
+        "label": "GSMAP-gauges-NRT-v6-0",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GSMaP-v4",
+      "title": "obs4MIPs · GSMaP-v4",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "JAXA",
+      "description": "JAXA GSMAP · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/JAXA/GSMaP-v4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GSMaP-v4"
+        }
+      ],
+      "listing": {
+        "label": "GSMaP-v4",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_GSMaP-v5",
+      "title": "obs4MIPs · GSMaP-v5",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "JAXA",
+      "description": "JAXA GSMAP · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/JAXA/GSMaP-v5",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=GSMaP-v5"
+        }
+      ],
+      "listing": {
+        "label": "GSMaP-v5",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_HOFFMAN-1-0",
+      "title": "obs4MIPs · HOFFMAN-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UCI-ORNL",
+      "description": "Carbon Mass Flux Out Of Atmosphere Due To Net Biospheric Production On Land, Surface Downward Mass Flux of Carbon As CO2 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UCI-ORNL/HOFFMAN-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=HOFFMAN-1-0"
+        }
+      ],
+      "listing": {
+        "label": "HOFFMAN-1-0",
+        "variables": [
+          "fgc02",
+          "nbp"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_HWSD-2-0",
+      "title": "obs4MIPs · HWSD-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "FAO",
+      "description": "Harmonized World Soil Database version 2 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/FAO/HWSD-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=HWSD-2-0"
+        }
+      ],
+      "listing": {
+        "label": "HWSD-2-0",
+        "variables": [
+          "cSoil"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_HadCRUT-5-1-0-0-analysis",
+      "title": "obs4MIPs · HadCRUT-5-1-0-0-analysis",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "CRU-UEA",
+      "description": "HadCRUT5 blended air temperature and sea surface temperature anomalies · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/CRU-UEA/HadCRUT-5-1-0-0-analysis",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=HadCRUT-5-1-0-0-analysis"
+        }
+      ],
+      "listing": {
+        "label": "HadCRUT-5-1-0-0-analysis",
+        "variables": [
+          "tastosanom"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_HadCRUT5-0-2-0",
+      "title": "obs4MIPs · HadCRUT5-0-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "CRU-UEA",
+      "description": "HadCRUT5 blended air temperature and sea surface temperature anomalies · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/CRU-UEA/HadCRUT5-0-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=HadCRUT5-0-2-0"
+        }
+      ],
+      "listing": {
+        "label": "HadCRUT5-0-2-0",
+        "variables": [
+          "tastosanom"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_HadISDH-land-4-6-1-2024f",
+      "title": "obs4MIPs · HadISDH-land-4-6-1-2024f",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "MOHC",
+      "description": "HadISDH land near-surface humidity anomalies · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/MOHC/HadISDH-land-4-6-1-2024f",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=HadISDH-land-4-6-1-2024f"
+        }
+      ],
+      "listing": {
+        "label": "HadISDH-land-4-6-1-2024f",
+        "variables": [
+          "hurs",
+          "hursanom",
+          "huss",
+          "hussanom"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_HadISST-1-1",
+      "title": "obs4MIPs · HadISST-1-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "MOHC",
+      "description": "HadISST 1.1 monthly average sea surface temperature · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/MOHC/HadISST-1-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=HadISST-1-1"
+        }
+      ],
+      "listing": {
+        "label": "HadISST-1-1",
+        "variables": [
+          "ts"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_IAP-1-2",
+      "title": "obs4MIPs · IAP-1-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "CAS",
+      "description": "Sea Water Potential Temperature-In-situ (gridded) Chinese Academy of Sciences · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/CAS/IAP-1-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IAP-1-2"
+        }
+      ],
+      "listing": {
+        "label": "IAP-1-2",
+        "variables": [
+          "thetao"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V06-EU",
+      "title": "obs4MIPs · IMERG-V06-EU",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V06-EU",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V06-EU"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V06-EU",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V06-FC",
+      "title": "obs4MIPs · IMERG-V06-FC",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V06-FC",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V06-FC"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V06-FC",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V06-FU",
+      "title": "obs4MIPs · IMERG-V06-FU",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V06-FU",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V06-FU"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V06-FU",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V06-LU",
+      "title": "obs4MIPs · IMERG-V06-LU",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V06-LU",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V06-LU"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V06-LU",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V06B-FINAL",
+      "title": "obs4MIPs · IMERG-V06B-FINAL",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "IMERG blended rain rate product · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/IMERG-V06B-FINAL",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V06B-FINAL"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V06B-FINAL",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V06B-Final-3hr",
+      "title": "obs4MIPs · IMERG-V06B-Final-3hr",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG averaged to 3-hourly maps · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V06B-Final-3hr",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V06B-Final-3hr"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V06B-Final-3hr",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V07-Final",
+      "title": "obs4MIPs · IMERG-V07-Final",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG 30-min, 0.1x0.1 degrees · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V07-Final",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V07-Final"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V07-Final",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V07-Final-3hr",
+      "title": "obs4MIPs · IMERG-V07-Final-3hr",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG averaged to 3-hourly maps · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V07-Final-3hr",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V07-Final-3hr"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V07-Final-3hr",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V07-Final-Daily",
+      "title": "obs4MIPs · IMERG-V07-Final-Daily",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG Daily Averages · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V07-Final-Daily",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V07-Final-Daily"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V07-Final-Daily",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-V07-Final-Monthly",
+      "title": "obs4MIPs · IMERG-V07-Final-Monthly",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA IMERG Monthly Maps · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-V07-Final-Monthly",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-V07-Final-Monthly"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-V07-Final-Monthly",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-v06B-FINAL",
+      "title": "obs4MIPs · IMERG-v06B-FINAL",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GFSC",
+      "description": "IMERG blended rain rate product · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GFSC/IMERG-v06B-FINAL",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-v06B-FINAL"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-v06B-FINAL",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_IMERG-v06B-Final",
+      "title": "obs4MIPs · IMERG-v06B-Final",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Integrated Multi-satellitE Retrievals for Global Precipitation Measurement (IMERG) · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/IMERG-v06B-Final",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=IMERG-v06B-Final"
+        }
+      ],
+      "listing": {
+        "label": "IMERG-v06B-Final",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_JASMES-SNOWCOVER-1-0",
+      "title": "obs4MIPs · JASMES-SNOWCOVER-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "JAXA",
+      "description": "Global daily surface snow area fraction derived from merged satellite observations using a consistent objective snow cover mapping algorithm applied to multiple generations of optical sensors since 1978. · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/JAXA/JASMES-SNOWCOVER-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=JASMES-SNOWCOVER-1-0"
+        }
+      ],
+      "listing": {
+        "label": "JASMES-SNOWCOVER-1-0",
+        "variables": [
+          "snc"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_JRA-3Q",
+      "title": "obs4MIPs · JRA-3Q",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "JMA",
+      "description": "Japanese Reanalysis for Three Quarters of a Century · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/JMA/JRA-3Q",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=JRA-3Q"
+        }
+      ],
+      "listing": {
+        "label": "JRA-3Q",
+        "variables": [
+          "hus",
+          "huss",
+          "psl",
+          "ta",
+          "tas",
+          "ua",
+          "uas",
+          "va",
+          "vas",
+          "zg"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_JRA25",
+      "title": "obs4MIPs · JRA25",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "MRI",
+      "description": "JRA25 1.0 (2002): JRA25 (Japanese ReAnalysis 1957-2002) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/MRI/JRA25",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=JRA25"
+        }
+      ],
+      "listing": {
+        "label": "JRA25",
+        "variables": [
+          "ta",
+          "ua",
+          "va",
+          "zg"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_LAI4g-1-2",
+      "title": "obs4MIPs · LAI4g-1-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "PKU",
+      "description": "The Fourth Generation Global Inventory Modeling and Mapping Studies Leaf Area Index · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/PKU/LAI4g-1-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=LAI4g-1-2"
+        }
+      ],
+      "listing": {
+        "label": "LAI4g-1-2",
+        "variables": [
+          "lai"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_LIVNEH-1-0",
+      "title": "obs4MIPs · LIVNEH-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-ESRL-PSD",
+      "description": "Livneh daily CONUS near-surface gridded meteorological and derived hydrometeorological data data provided by the NOAA PSL · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-ESRL-PSD/LIVNEH-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=LIVNEH-1-0"
+        }
+      ],
+      "listing": {
+        "label": "LIVNEH-1-0",
+        "variables": [
+          "pr",
+          "sfcWind",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_LIVNEH-unsplit-1-0",
+      "title": "obs4MIPs · LIVNEH-unsplit-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UCSD-SIO",
+      "description": "Livneh daily CONUS unsplit · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/UCSD-SIO/LIVNEH-unsplit-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=LIVNEH-unsplit-1-0"
+        }
+      ],
+      "listing": {
+        "label": "LIVNEH-unsplit-1-0",
+        "variables": [
+          "pr",
+          "sfcWind",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_LORA-1-0",
+      "title": "obs4MIPs · LORA-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ARCCSS",
+      "description": "Linear Optimal Runoff Aggregate · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ARCCSS/LORA-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=LORA-1-0"
+        }
+      ],
+      "listing": {
+        "label": "LORA-1-0",
+        "variables": [
+          "mrro"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_LORA-1-1",
+      "title": "obs4MIPs · LORA-1-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ARCCSS",
+      "description": "Linear Optimal Runoff Aggregate · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ARCCSS/LORA-1-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=LORA-1-1"
+        }
+      ],
+      "listing": {
+        "label": "LORA-1-1",
+        "variables": [
+          "mrro"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_MERRA-2",
+      "title": "obs4MIPs · MERRA-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GMAO",
+      "description": "Modern-Era Retrospective analysis for Research and Applications · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GMAO/MERRA-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MERRA-2"
+        }
+      ],
+      "listing": {
+        "label": "MERRA-2",
+        "variables": [
+          "hus",
+          "huss",
+          "psl",
+          "ta",
+          "tas",
+          "ua",
+          "uas",
+          "va",
+          "vas",
+          "zg"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_MGOHCTA-WOA09",
+      "title": "obs4MIPs · MGOHCTA-WOA09",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Monthly Global Ocean Heat Content and Temperature Anomalies in-situ (basin averages) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/MGOHCTA-WOA09",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MGOHCTA-WOA09"
+        }
+      ],
+      "listing": {
+        "label": "MGOHCTA-WOA09",
+        "variables": [
+          "ohcanom"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_MISR",
+      "title": "obs4MIPs · MISR",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "MISR · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/MISR",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MISR"
+        }
+      ],
+      "listing": {
+        "label": "MISR",
+        "variables": [
+          "od550aer",
+          "od550aerNobs",
+          "od550aerStdv"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_MODIS",
+      "title": "obs4MIPs · MODIS",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "MODIS · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/MODIS",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MODIS"
+        }
+      ],
+      "listing": {
+        "label": "MODIS",
+        "variables": [
+          "fpar",
+          "lai",
+          "od550aer",
+          "od550aerNobs",
+          "od550aerStdv"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_MODIS-1-0",
+      "title": "obs4MIPs · MODIS-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Atmospheric Infrared Sounder · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/MODIS-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MODIS-1-0"
+        }
+      ],
+      "listing": {
+        "label": "MODIS-1-0",
+        "variables": [
+          "clt"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_MSWEP-1-0",
+      "title": "obs4MIPs · MSWEP-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "GloH2O",
+      "description": "Multi-Source Weighted-Ensemble Precipitation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/GloH2O/MSWEP-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MSWEP-1-0"
+        }
+      ],
+      "listing": {
+        "label": "MSWEP-1-0",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_MSWEP-V280",
+      "title": "obs4MIPs · MSWEP-V280",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "GloH2O",
+      "description": "Multi-Source Weighted-Ensemble Precipitation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/GloH2O/MSWEP-V280",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MSWEP-V280"
+        }
+      ],
+      "listing": {
+        "label": "MSWEP-V280",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_MSWEP-V280-NRT",
+      "title": "obs4MIPs · MSWEP-V280-NRT",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "GloH2O",
+      "description": "Multi-Source Weighted-Ensemble Precipitation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/GloH2O/MSWEP-V280-NRT",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MSWEP-V280-NRT"
+        }
+      ],
+      "listing": {
+        "label": "MSWEP-V280-NRT",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_MSWEP-V280-Past",
+      "title": "obs4MIPs · MSWEP-V280-Past",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "GloH2O",
+      "description": "Multi-Source Weighted-Ensemble Precipitation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/GloH2O/MSWEP-V280-Past",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MSWEP-V280-Past"
+        }
+      ],
+      "listing": {
+        "label": "MSWEP-V280-Past",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_MSWEP-V280-Past-nogauge",
+      "title": "obs4MIPs · MSWEP-V280-Past-nogauge",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "GloH2O",
+      "description": "Multi-Source Weighted-Ensemble Precipitation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/GloH2O/MSWEP-V280-Past-nogauge",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MSWEP-V280-Past-nogauge"
+        }
+      ],
+      "listing": {
+        "label": "MSWEP-V280-Past-nogauge",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_MUR25-4-2",
+      "title": "obs4MIPs · MUR25-4-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "Multiscale Ultrahigh Resolution L4 Sea-Surface Temperature · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/MUR25-4-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=MUR25-4-2"
+        }
+      ],
+      "listing": {
+        "label": "MUR25-4-2",
+        "variables": [
+          "tos"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NCSCD-2-2",
+      "title": "obs4MIPs · NCSCD-2-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "BCCR",
+      "description": "Northern Circumpolar Soil Carbon Database · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/BCCR/NCSCD-2-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NCSCD-2-2"
+        }
+      ],
+      "listing": {
+        "label": "NCSCD-2-2",
+        "variables": [
+          "cSoil"
+        ],
+        "region": "north_polar"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-AVHRR-NDVI-4-0",
+      "title": "obs4MIPs · NOAA-NCEI-AVHRR-NDVI-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Normalized Difference Vegetation Index · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-AVHRR-NDVI-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-AVHRR-NDVI-4-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-AVHRR-NDVI-4-0",
+        "variables": [
+          "ndvi"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-CDR-OLR-v02r00",
+      "title": "obs4MIPs · NOAA-NCEI-CDR-OLR-v02r00",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "NOAA-NCEI CDR Outgoing Longwave Radiation · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-CDR-OLR-v02r00",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-CDR-OLR-v02r00"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-CDR-OLR-v02r00",
+        "variables": [
+          "rlut"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-ERSST-4-0",
+      "title": "obs4MIPs · NOAA-NCEI-ERSST-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Extended Reconstructed Sea Surface Temperatures · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-ERSST-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-ERSST-4-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-ERSST-4-0",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-ERSST-5-0",
+      "title": "obs4MIPs · NOAA-NCEI-ERSST-5-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Extended Reconstructed Sea Surface Temperatures · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-ERSST-5-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-ERSST-5-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-ERSST-5-0",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-ERSSTv6",
+      "title": "obs4MIPs · NOAA-NCEI-ERSSTv6",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "NOAA-NCEI Extended Reconstructed Sea Surface Temperature (ERSST) · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-ERSSTv6",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-ERSSTv6"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-ERSSTv6",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-FAPAR-4-0",
+      "title": "obs4MIPs · NOAA-NCEI-FAPAR-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "AVHRR Fraction of Absorbed Photosynthetically Active Radiation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-FAPAR-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-FAPAR-4-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-FAPAR-4-0",
+        "variables": [
+          "fapar"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-FAPAR-5-0",
+      "title": "obs4MIPs · NOAA-NCEI-FAPAR-5-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "AVHRR Fraction of Absorbed Photosynthetically Active Radiation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-FAPAR-5-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-FAPAR-5-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-FAPAR-5-0",
+        "variables": [
+          "fapar"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-GridSat-4-0",
+      "title": "obs4MIPs · NOAA-NCEI-GridSat-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Gridded Satellite ISCCP B1 11 Micron Brightness Temperature · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-GridSat-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-GridSat-4-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-GridSat-4-0",
+        "variables": [
+          "ttbr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-HIRS-OLR-1-2",
+      "title": "obs4MIPs · NOAA-NCEI-HIRS-OLR-1-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "HIRS Outgoing Longwave Radiation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-HIRS-OLR-1-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-HIRS-OLR-1-2"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-HIRS-OLR-1-2",
+        "variables": [
+          "rlut"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-LAI-4-0",
+      "title": "obs4MIPs · NOAA-NCEI-LAI-4-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "AVHRR Leaf Area Index · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-LAI-4-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-LAI-4-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-LAI-4-0",
+        "variables": [
+          "lai"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-LAI-5-0",
+      "title": "obs4MIPs · NOAA-NCEI-LAI-5-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "AVHRR Leaf Area Index · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-LAI-5-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-LAI-5-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-LAI-5-0",
+        "variables": [
+          "lai"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-LAI-AVHRR-5-0",
+      "title": "obs4MIPs · NOAA-NCEI-LAI-AVHRR-5-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Monthly Average of Daily Leaf Area Index from AVHRR · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-LAI-AVHRR-5-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-LAI-AVHRR-5-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-LAI-AVHRR-5-0",
+        "variables": [
+          "lai"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-LAI-VIIRS-1-0",
+      "title": "obs4MIPs · NOAA-NCEI-LAI-VIIRS-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Monthly Average of Daily Leaf Area Index from VIIRS · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-LAI-VIIRS-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-LAI-VIIRS-1-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-LAI-VIIRS-1-0",
+        "variables": [
+          "lai"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-NDVI",
+      "title": "obs4MIPs · NOAA-NCEI-NDVI",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Normalized Difference Vegetation Index · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-NDVI",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-NDVI"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-NDVI",
+        "variables": [
+          "ndvi"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-NDVI-5-0",
+      "title": "obs4MIPs · NOAA-NCEI-NDVI-5-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Normalized Difference Vegetation Index · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-NDVI-5-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-NDVI-5-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-NDVI-5-0",
+        "variables": [
+          "ndvi"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-OISST-2-0",
+      "title": "obs4MIPs · NOAA-NCEI-OISST-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Optimal Interpolation Sea Surface Temperature · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-OISST-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-OISST-2-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-OISST-2-0",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-OISST-v2-1",
+      "title": "obs4MIPs · NOAA-NCEI-OISST-v2-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "NOAA-NCEI Optimum Interpolation Sea Surface Temperature (OISST) · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-OISST-v2-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-OISST-v2-1"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-OISST-v2-1",
+        "variables": [
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-PERSIANN-1-1",
+      "title": "obs4MIPs · NOAA-NCEI-PERSIANN-1-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Precipitation Estimation from Remotely Sensed Information using Artificial Neural Network · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-PERSIANN-1-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-PERSIANN-1-1"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-PERSIANN-1-1",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-SSMI-SeaIce-2-0",
+      "title": "obs4MIPs · NOAA-NCEI-SSMI-SeaIce-2-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "SSMI Passive Microwave Sea Ice Area Fraction · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-SSMI-SeaIce-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-SSMI-SeaIce-2-0"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-SSMI-SeaIce-2-0",
+        "variables": [
+          "siconc"
+        ],
+        "region": "arctic_ocean, southern_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-SeaIce-3-1",
+      "title": "obs4MIPs · NOAA-NCEI-SeaIce-3-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "SSMI Passive Microwave Sea Ice Area Fraction · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-SeaIce-3-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-SeaIce-3-1"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-SeaIce-3-1",
+        "variables": [
+          "siconc"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_NOAA-NCEI-SeaWinds-1-2",
+      "title": "obs4MIPs · NOAA-NCEI-SeaWinds-1-2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Blended Sea Surface Winds · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/NOAA-NCEI-SeaWinds-1-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=NOAA-NCEI-SeaWinds-1-2"
+        }
+      ],
+      "listing": {
+        "label": "NOAA-NCEI-SeaWinds-1-2",
+        "variables": [
+          "sfcWind",
+          "uas",
+          "vas"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_OISST-L4-AVHRR-only-v2",
+      "title": "obs4MIPs · OISST-L4-AVHRR-only-v2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "SST-AVHRR_only.v2 2008 NOAA 1/4 Degree Daily Optimum Interpolation Sea Surface Temperature Analysis using AVHRR, Version 2 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/OISST-L4-AVHRR-only-v2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=OISST-L4-AVHRR-only-v2"
+        }
+      ],
+      "listing": {
+        "label": "OISST-L4-AVHRR-only-v2",
+        "variables": [
+          "ts"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_OLC-ORS-V0",
+      "title": "obs4MIPs · OLC-ORS-V0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ORNL",
+      "description": "Optimal Linear Combination of Offline land surface models, Reanalysis, and Satellite soil moisture data constrained by in situ observations · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ORNL/OLC-ORS-V0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=OLC-ORS-V0"
+        }
+      ],
+      "listing": {
+        "label": "OLC-ORS-V0",
+        "variables": [
+          "mrso"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_OSISAF-V3",
+      "title": "obs4MIPs · OSISAF-V3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "MET-Norway",
+      "description": "Sea Ice Concentration (SIC) CDR v3 from EUMETSAT OSI SAF / ESA CCI · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/MET-Norway/OSISAF-V3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=OSISAF-V3"
+        }
+      ],
+      "listing": {
+        "label": "OSISAF-V3",
+        "variables": [
+          "siconc"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_PERSIANN-CDRv1r1",
+      "title": "obs4MIPs · PERSIANN-CDRv1r1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA",
+      "description": "PERSIANN-CDRv1r1 (2019): Precipitation · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA/PERSIANN-CDRv1r1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=PERSIANN-CDRv1r1"
+        }
+      ],
+      "listing": {
+        "label": "PERSIANN-CDRv1r1",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_PRISM-M3",
+      "title": "obs4MIPs · PRISM-M3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "OSU",
+      "description": "PRISM Spatial Climate Datasets for CONUS · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/OSU/PRISM-M3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=PRISM-M3"
+        }
+      ],
+      "listing": {
+        "label": "PRISM-M3",
+        "variables": [
+          "pr",
+          "tas",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_QuikSCAT-v20110531",
+      "title": "obs4MIPs · QuikSCAT-v20110531",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "QuikSCAT winds monthly climatology derived from QuikSCAT L2B using the 2006 model function and processing algorithms. · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/QuikSCAT-v20110531",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=QuikSCAT-v20110531"
+        }
+      ],
+      "listing": {
+        "label": "QuikSCAT-v20110531",
+        "variables": [
+          "sfcWind",
+          "uas",
+          "vas"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_RAPID-v2023-1",
+      "title": "obs4MIPs · RAPID-v2023-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NERC-NSF-NOAA",
+      "description": "Atlantic Meridional Overturning Transport -In-situ · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NERC-NSF-NOAA/RAPID-v2023-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RAPID-v2023-1"
+        }
+      ],
+      "listing": {
+        "label": "RAPID-v2023-1",
+        "variables": [
+          "amoc"
+        ],
+        "region": "atlantic_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-MSU-TLS-4",
+      "title": "obs4MIPs · RSS-MSU-TLS-4",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS MSU Temperature Lower Stratosphere v4.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-MSU-TLS-4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-MSU-TLS-4"
+        }
+      ],
+      "listing": {
+        "label": "RSS-MSU-TLS-4",
+        "variables": [
+          "tls"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-MSU-TLT-4",
+      "title": "obs4MIPs · RSS-MSU-TLT-4",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS MSU Temperature Lower Troposphere v4.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-MSU-TLT-4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-MSU-TLT-4"
+        }
+      ],
+      "listing": {
+        "label": "RSS-MSU-TLT-4",
+        "variables": [
+          "tlt"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-MSU-TMT-4",
+      "title": "obs4MIPs · RSS-MSU-TMT-4",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS MSU Temperature Middle Troposphere v4.0 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-MSU-TMT-4",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-MSU-TMT-4"
+        }
+      ],
+      "listing": {
+        "label": "RSS-MSU-TMT-4",
+        "variables": [
+          "tmt"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-MWIR-SST-5-1",
+      "title": "obs4MIPs · RSS-MWIR-SST-5-1",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS MWIR v5.1 Foundation OISST · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-MWIR-SST-5-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-MWIR-SST-5-1"
+        }
+      ],
+      "listing": {
+        "label": "RSS-MWIR-SST-5-1",
+        "variables": [
+          "tos"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-PRW-6-6-0",
+      "title": "obs4MIPs · RSS-PRW-6-6-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS-PRW 6.6.0 (2017): Water Vapor Path · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-PRW-6-6-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-PRW-6-6-0"
+        }
+      ],
+      "listing": {
+        "label": "RSS-PRW-6-6-0",
+        "variables": [
+          "prw"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-PRW-v07r00",
+      "title": "obs4MIPs · RSS-PRW-v07r00",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS-PRW 7.0 (2018): Water Vapor Path · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-PRW-v07r00",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-PRW-v07r00"
+        }
+      ],
+      "listing": {
+        "label": "RSS-PRW-v07r00",
+        "variables": [
+          "prw"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-PRW-v07r01",
+      "title": "obs4MIPs · RSS-PRW-v07r01",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS-PRW 7.0 (2019): Water Vapor Path · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-PRW-v07r01",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-PRW-v07r01"
+        }
+      ],
+      "listing": {
+        "label": "RSS-PRW-v07r01",
+        "variables": [
+          "prw"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-PRW-v07r02",
+      "title": "obs4MIPs · RSS-PRW-v07r02",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS-PRW 7.2 (2022): Water Vapor Path · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-PRW-v07r02",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-PRW-v07r02"
+        }
+      ],
+      "listing": {
+        "label": "RSS-PRW-v07r02",
+        "variables": [
+          "prw"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-SMAP-SSS-Monthly-5-3",
+      "title": "obs4MIPs · RSS-SMAP-SSS-Monthly-5-3",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Satellite derived SSS produced by RSS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-SMAP-SSS-Monthly-5-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-SMAP-SSS-Monthly-5-3"
+        }
+      ],
+      "listing": {
+        "label": "RSS-SMAP-SSS-Monthly-5-3",
+        "variables": [
+          "sos"
+        ],
+        "region": "global ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-SMAP-SSS-Monthly-v05r03",
+      "title": "obs4MIPs · RSS-SMAP-SSS-Monthly-v05r03",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Satellite derived SSS produced by RSS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-SMAP-SSS-Monthly-v05r03",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-SMAP-SSS-Monthly-v05r03"
+        }
+      ],
+      "listing": {
+        "label": "RSS-SMAP-SSS-Monthly-v05r03",
+        "variables": [
+          "sos"
+        ],
+        "region": "global ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-SMAP-SSS-v05r01",
+      "title": "obs4MIPs · RSS-SMAP-SSS-v05r01",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Satellite derived SSS produced by RSS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-SMAP-SSS-v05r01",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-SMAP-SSS-v05r01"
+        }
+      ],
+      "listing": {
+        "label": "RSS-SMAP-SSS-v05r01",
+        "variables": [
+          "sos"
+        ],
+        "region": "global ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-SMAP-SSS-v05r03",
+      "title": "obs4MIPs · RSS-SMAP-SSS-v05r03",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Satellite derived SSS produced by RSS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-SMAP-SSS-v05r03",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-SMAP-SSS-v05r03"
+        }
+      ],
+      "listing": {
+        "label": "RSS-SMAP-SSS-v05r03",
+        "variables": [
+          "sos"
+        ],
+        "region": "global ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-sfcWind-v07r01",
+      "title": "obs4MIPs · RSS-sfcWind-v07r01",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "RSS-sfcWind 7.0 (2021): 10m Surface Wind · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-sfcWind-v07r01",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-sfcWind-v07r01"
+        }
+      ],
+      "listing": {
+        "label": "RSS-sfcWind-v07r01",
+        "variables": [
+          "wind_speed"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_RSS-v7",
+      "title": "obs4MIPs · RSS-v7",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "RSS",
+      "description": "Satellite derived fields produced by RSS · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/RSS/RSS-v7",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=RSS-v7"
+        }
+      ],
+      "listing": {
+        "label": "RSS-v7",
+        "variables": [
+          "prw",
+          "sfcWind",
+          "tos"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_SAGE-CCI-OMPS-v0008",
+      "title": "obs4MIPs · SAGE-CCI-OMPS-v0008",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "FMI",
+      "description": "Mole concentration of ozone in air · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/FMI/SAGE-CCI-OMPS-v0008",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=SAGE-CCI-OMPS-v0008"
+        }
+      ],
+      "listing": {
+        "label": "SAGE-CCI-OMPS-v0008",
+        "variables": [
+          "o3"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_SGP--ARMBE-atm-c1-1-8",
+      "title": "obs4MIPs · SGP--ARMBE-atm-c1-1-8",
+      "category": "obs4MIPs",
+      "kind": "Station observations",
+      "storage": "Pending",
+      "publisher": "DOE-ARM",
+      "description": "DOE ARM Best Estimate Data Products for Atmosphere and Cloud properties · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DOE-ARM/SGP--ARMBE-atm-c1-1-8",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=SGP--ARMBE-atm-c1-1-8"
+        }
+      ],
+      "listing": {
+        "label": "SGP--ARMBE-atm-c1-1-8",
+        "variables": [
+          "hfls",
+          "hfss",
+          "hur",
+          "pr",
+          "ps",
+          "ta",
+          "tas",
+          "ua",
+          "uas",
+          "va",
+          "vas",
+          "wap"
+        ],
+        "region": "site_data"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_SITE-ARMBE-atm-c1-1-8",
+      "title": "obs4MIPs · SITE-ARMBE-atm-c1-1-8",
+      "category": "obs4MIPs",
+      "kind": "Station observations",
+      "storage": "Pending",
+      "publisher": "DOE-ARM",
+      "description": "DOE ARM Best Estimate Data Products for Atmosphere and Cloud properties · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/DOE-ARM/SITE-ARMBE-atm-c1-1-8",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=SITE-ARMBE-atm-c1-1-8"
+        }
+      ],
+      "listing": {
+        "label": "SITE-ARMBE-atm-c1-1-8",
+        "variables": [
+          "hfls",
+          "hfss",
+          "hur",
+          "pr",
+          "ps",
+          "ta",
+          "tas",
+          "ua",
+          "uas",
+          "va",
+          "vas",
+          "wap"
+        ],
+        "region": "site_data"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TES-1-0",
+      "title": "obs4MIPs · TES-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-JPL",
+      "description": "Mole Fraction of O3 · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-JPL/TES-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TES-1-0"
+        }
+      ],
+      "listing": {
+        "label": "TES-1-0",
+        "variables": [
+          "tro3"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM",
+      "title": "obs4MIPs · TRMM",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "TRMM · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM"
+        }
+      ],
+      "listing": {
+        "label": "TRMM",
+        "variables": [
+          "pr",
+          "prStderr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM-3B42-IR-v7-0",
+      "title": "obs4MIPs · TRMM-3B42-IR-v7-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA-TRMM prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM-3B42-IR-v7-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM-3B42-IR-v7-0"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-3B42-IR-v7-0",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM-3B42-MW-v7-0",
+      "title": "obs4MIPs · TRMM-3B42-MW-v7-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA-TRMM prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM-3B42-MW-v7-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM-3B42-MW-v7-0"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-3B42-MW-v7-0",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM-3B42v-7",
+      "title": "obs4MIPs · TRMM-3B42v-7",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA-TRMM prepared for FROGS · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM-3B42v-7",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM-3B42v-7"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-3B42v-7",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM-3B43v-7",
+      "title": "obs4MIPs · TRMM-3B43v-7",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "NASA-TRMM (observation 2000-2009) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM-3B43v-7",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM-3B43v-7"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-3B43v-7",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM-TMPA-3B42-v7-7A",
+      "title": "obs4MIPs · TRMM-TMPA-3B42-v7-7A",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Tropical Rainfall Measuring Mission Multi-satellite Precipitation Analysis 3B42 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM-TMPA-3B42-v7-7A",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM-TMPA-3B42-v7-7A"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-TMPA-3B42-v7-7A",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TRMM-TMPA-3B43-v7-7A",
+      "title": "obs4MIPs · TRMM-TMPA-3B43-v7-7A",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Tropical Rainfall Measuring Mission Multi-satellite Precipitation Analysis 3B43 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NASA-GSFC/TRMM-TMPA-3B43-v7-7A",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TRMM-TMPA-3B43-v7-7A"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-TMPA-3B43-v7-7A",
+        "variables": [
+          "pr"
+        ],
+        "region": "global"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_TropFlux-1-0",
+      "title": "obs4MIPs · TropFlux-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ESSO",
+      "description": "TropFlux - Air-Sea Fluxes for the Global Tropical Oceans · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/ESSO/TropFlux-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=TropFlux-1-0"
+        }
+      ],
+      "listing": {
+        "label": "TropFlux-1-0",
+        "variables": [
+          "hfls",
+          "hfns",
+          "hfss",
+          "huss",
+          "rls",
+          "rss",
+          "sfcWind",
+          "tas",
+          "tauu",
+          "tauv",
+          "ts"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_WECANN-1-0",
+      "title": "obs4MIPs · WECANN-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ColumbiaU",
+      "description": "Water, Energy, and Carbon with Artificial Neural Networks · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/ColumbiaU/WECANN-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=WECANN-1-0"
+        }
+      ],
+      "listing": {
+        "label": "WECANN-1-0",
+        "variables": [
+          "gpp",
+          "hfls",
+          "hfss"
+        ],
+        "region": "global_land"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_WNCSN-L2-HD-v8",
+      "title": "obs4MIPs · WNCSN-L2-HD-v8",
+      "category": "obs4MIPs",
+      "kind": "Station observations",
+      "storage": "Pending",
+      "publisher": "WEGC",
+      "description": "WegenerNet Climate Station Network level 2 data (hourly aggregates) · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/WEGC/WNCSN-L2-HD-v8",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=WNCSN-L2-HD-v8"
+        }
+      ],
+      "listing": {
+        "label": "WNCSN-L2-HD-v8",
+        "variables": [
+          "hurs",
+          "pr",
+          "tas",
+          "uas",
+          "vas"
+        ],
+        "region": "europe"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_WOA-23",
+      "title": "obs4MIPs · WOA-23",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "World Ocean Atlas · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/WOA-23",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=WOA-23"
+        }
+      ],
+      "listing": {
+        "label": "WOA-23",
+        "variables": [
+          "so",
+          "thetao"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_WOA2023",
+      "title": "obs4MIPs · WOA2023",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "World Ocean Atlas · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/WOA2023",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=WOA2023"
+        }
+      ],
+      "listing": {
+        "label": "WOA2023",
+        "variables": [
+          "so",
+          "thetao"
+        ],
+        "region": "global_ocean"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_livneh-1-0",
+      "title": "obs4MIPs · livneh-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-ESRL-PSD",
+      "description": "Livneh daily CONUS near-surface gridded meteorological and derived hydrometeorological data data provided by the NOAA PSL · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-ESRL-PSD/livneh-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=livneh-1-0"
+        }
+      ],
+      "listing": {
+        "label": "livneh-1-0",
+        "variables": [
+          "pr",
+          "sfcWind",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_livneh-unsplit-1-0",
+      "title": "obs4MIPs · livneh-unsplit-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "UCSD-SIO",
+      "description": "Livneh daily CONUS unsplit · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/UCSD-SIO/livneh-unsplit-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=livneh-unsplit-1-0"
+        }
+      ],
+      "listing": {
+        "label": "livneh-unsplit-1-0",
+        "variables": [
+          "pr",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_nClimGrid-Daily-1-0",
+      "title": "obs4MIPs · nClimGrid-Daily-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "NOAA nClimGrid-Daily · Indexed · download pending · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/nClimGrid-Daily-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=nClimGrid-Daily-1-0"
+        }
+      ],
+      "listing": {
+        "label": "nClimGrid-Daily-1-0",
+        "variables": [
+          "pr",
+          "tas",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4mips_nClimGrid-Monthly-1-0",
+      "title": "obs4MIPs · nClimGrid-Monthly-1-0",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "NOAA nClimGrid-Monthly · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/NOAA-NCEI/nClimGrid-Monthly-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=nClimGrid-Monthly-1-0"
+        }
+      ],
+      "listing": {
+        "label": "nClimGrid-Monthly-1-0",
+        "variables": [
+          "pr",
+          "tas",
+          "tasmax",
+          "tasmin"
+        ],
+        "region": "north_america"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4mips_wang2024-cSoil-v2",
+      "title": "obs4MIPs · wang2024-cSoil-v2",
+      "category": "obs4MIPs",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "Unconfirmed",
+      "description": "wang2024-cSoil-v2 · Registered · publication unconfirmed · EMH pending",
+      "path": "data/obs4MIPs/Unconfirmed/wang2024-cSoil-v2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://esgf-node.llnl.gov/search/obs4mips/?source_id=wang2024-cSoil-v2"
+        }
+      ],
+      "listing": {
+        "label": "wang2024-cSoil-v2",
+        "variables": [],
+        "region": "See source"
+      },
+      "reference_state": "Registered · publication unconfirmed · EMH pending"
+    },
+    {
+      "id": "obs4ref_LORA-1-0",
+      "title": "obs4REF · LORA-1-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ARCCSS",
+      "description": "Climate-REF 0.21.0 · LORA-1-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/ARCCSS/LORA-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "LORA-1-0",
+        "variables": [
+          "mrro"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_LORA-1-1",
+      "title": "obs4REF · LORA-1-1",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ARCCSS",
+      "description": "Climate-REF 0.21.0 · LORA-1-1 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/ARCCSS/LORA-1-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "LORA-1-1",
+        "variables": [
+          "mrro"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_AVISO-1-0",
+      "title": "obs4REF · AVISO-1-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "CNES",
+      "description": "Climate-REF 0.21.0 · AVISO-1-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/CNES/AVISO-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "AVISO-1-0",
+        "variables": [
+          "zos"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_WECANN-1-0",
+      "title": "obs4REF · WECANN-1-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ColumbiaU",
+      "description": "Climate-REF 0.21.0 · WECANN-1-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/ColumbiaU/WECANN-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "WECANN-1-0",
+        "variables": [
+          "gpp",
+          "hfls",
+          "hfss"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_ESACCI-CLOUD-AVHRR-AMPM-3-0",
+      "title": "obs4REF · ESACCI-CLOUD-AVHRR-AMPM-3-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DWD",
+      "description": "Climate-REF 0.21.0 · ESACCI-CLOUD-AVHRR-AMPM-3-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/DWD/ESACCI-CLOUD-AVHRR-AMPM-3-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "ESACCI-CLOUD-AVHRR-AMPM-3-0",
+        "variables": [
+          "clivi",
+          "clt",
+          "cltStderr",
+          "clwvi",
+          "rlus",
+          "rlut",
+          "rlutcs",
+          "rsdt",
+          "rsus",
+          "rsuscs",
+          "rsut",
+          "rsutcs"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_GFED-5-0",
+      "title": "obs4REF · GFED-5-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "DoESS-UCI",
+      "description": "Climate-REF 0.21.0 · GFED-5-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/DoESS-UCI/GFED-5-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "GFED-5-0",
+        "variables": [
+          "burntFractionAll"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_TropFlux-1-0",
+      "title": "obs4REF · TropFlux-1-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "ESSO",
+      "description": "Climate-REF 0.21.0 · TropFlux-1-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/ESSO/TropFlux-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "TropFlux-1-0",
+        "variables": [
+          "hfls",
+          "hfns",
+          "hfss",
+          "tas",
+          "tauu",
+          "tauv",
+          "ts"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_SAGE-CCI-OMPS-v00008",
+      "title": "obs4REF · SAGE-CCI-OMPS-v00008",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Local copy",
+      "publisher": "FMI",
+      "description": "Climate-REF 0.21.0 · SAGE-CCI-OMPS-v00008 · Verified 1/1 files · EMH pending · QC pending: NetCDF valid_min/max mask all ozone values",
+      "path": "data/obs4REF/FMI/SAGE-CCI-OMPS-v00008",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "SAGE-CCI-OMPS-v00008",
+        "variables": [
+          "o3"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 1/1 files · EMH pending · QC pending: NetCDF valid_min/max mask all ozone values"
+    },
+    {
+      "id": "obs4ref_FLUXNET2015-1-0",
+      "title": "obs4REF · FLUXNET2015-1-0",
+      "category": "obs4REF",
+      "kind": "Station observations",
+      "storage": "Local copy",
+      "publisher": "Fluxnet",
+      "description": "Climate-REF 0.21.0 · FLUXNET2015-1-0 · Verified 1/1 files · EMH station catalog",
+      "path": "data/obs4REF/Fluxnet/FLUXNET2015-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "FLUXNET2015-1-0",
+        "variables": [
+          "gpp"
+        ],
+        "region": "See source",
+        "years": "1991–2014"
+      },
+      "reference_state": "Verified 1/1 files · EMH station catalog",
+      "coverage": "Map snapshot · 206 stations · 1991-01 to 2014-12",
+      "station_map": "figures/map/index.html?networks=fluxnet\u0026metric=fluxnet-gpp\u0026colors=compact",
+      "monthly_csv": "figures/map/fluxnet-monthly.csv.gz"
+    },
+    {
+      "id": "obs4ref_HWSD-2-0",
+      "title": "obs4REF · HWSD-2-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Local copy",
+      "publisher": "IIASA-FAO",
+      "description": "Climate-REF 0.21.0 · HWSD-2-0 · Verified 1/1 files · EMH pending",
+      "path": "data/obs4REF/IIASA-FAO/HWSD-2-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "HWSD-2-0",
+        "variables": [
+          "cSoil"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 1/1 files · EMH pending"
+    },
+    {
+      "id": "obs4ref_HadISST-1-1",
+      "title": "obs4REF · HadISST-1-1",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "MOHC",
+      "description": "Climate-REF 0.21.0 · HadISST-1-1 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/MOHC/HadISST-1-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "HadISST-1-1",
+        "variables": [
+          "ts"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_TRMM-3B43v-7",
+      "title": "obs4REF · TRMM-3B43v-7",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-GSFC",
+      "description": "Climate-REF 0.21.0 · TRMM-3B43v-7 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NASA-GSFC/TRMM-3B43v-7",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "TRMM-3B43v-7",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_CERES-EBAF-4-2",
+      "title": "obs4REF · CERES-EBAF-4-2",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA-LaRC",
+      "description": "Climate-REF 0.21.0 · CERES-EBAF-4-2 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NASA-LaRC/CERES-EBAF-4-2",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "CERES-EBAF-4-2",
+        "variables": [
+          "rlds",
+          "rlus",
+          "rsds",
+          "rsus"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_CALIPSO-ICECLOUD-1-0",
+      "title": "obs4REF · CALIPSO-ICECLOUD-1-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NASA_LaRC",
+      "description": "Climate-REF 0.21.0 · CALIPSO-ICECLOUD-1-0 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NASA_LaRC/CALIPSO-ICECLOUD-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "CALIPSO-ICECLOUD-1-0",
+        "variables": [
+          "cli"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_20CR",
+      "title": "obs4REF · 20CR",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-ESRL-PSD",
+      "description": "Climate-REF 0.21.0 · 20CR · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NOAA-ESRL-PSD/20CR",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "20CR",
+        "variables": [
+          "psl",
+          "ts"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_CMAP-V1902",
+      "title": "obs4REF · CMAP-V1902",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Climate-REF 0.21.0 · CMAP-V1902 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NOAA-NCEI/CMAP-V1902",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "CMAP-V1902",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_GPCP-2-3",
+      "title": "obs4REF · GPCP-2-3",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NOAA-NCEI",
+      "description": "Climate-REF 0.21.0 · GPCP-2-3 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NOAA-NCEI/GPCP-2-3",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "GPCP-2-3",
+        "variables": [
+          "pr"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_WOA-23",
+      "title": "obs4REF · WOA-23",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Partial copy",
+      "publisher": "NOAA-NCEO-OCL",
+      "description": "Climate-REF 0.21.0 · WOA-23 · Verified 1/8 files · EMH pending",
+      "path": "data/obs4REF/NOAA-NCEO-OCL/WOA-23",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "WOA-23",
+        "variables": [
+          "no3",
+          "o2",
+          "po4",
+          "si",
+          "so",
+          "thetao",
+          "ohc",
+          "ohcJm2"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 1/8 files · EMH pending"
+    },
+    {
+      "id": "obs4ref_RAPID-2023-1a",
+      "title": "obs4REF · RAPID-2023-1a",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Local copy",
+      "publisher": "NOC",
+      "description": "Climate-REF 0.21.0 · RAPID-2023-1a · Verified 1/1 files · EMH pending",
+      "path": "data/obs4REF/NOC/RAPID-2023-1a",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "RAPID-2023-1a",
+        "variables": [
+          "msftmz"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 1/1 files · EMH pending"
+    },
+    {
+      "id": "obs4ref_RAPID",
+      "title": "obs4REF · RAPID",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Local copy",
+      "publisher": "NOC",
+      "description": "Climate-REF 0.21.0 · RAPID · Verified 1/1 files · EMH pending",
+      "path": "data/obs4REF/NOC/RAPID",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "RAPID",
+        "variables": [
+          "msftmz"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 1/1 files · EMH pending"
+    },
+    {
+      "id": "obs4ref_CCI-CryoClim-FSC-1",
+      "title": "obs4REF · CCI-CryoClim-FSC-1",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Pending",
+      "publisher": "NR",
+      "description": "Climate-REF 0.21.0 · CCI-CryoClim-FSC-1 · Indexed · download pending · EMH pending",
+      "path": "data/obs4REF/NR/CCI-CryoClim-FSC-1",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "CCI-CryoClim-FSC-1",
+        "variables": [
+          "snc"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Indexed · download pending · EMH pending"
+    },
+    {
+      "id": "obs4ref_Hoffman-1-0",
+      "title": "obs4REF · Hoffman-1-0",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Local copy",
+      "publisher": "UCI-ORNL",
+      "description": "Climate-REF 0.21.0 · Hoffman-1-0 · Verified 2/2 files · EMH pending",
+      "path": "data/obs4REF/UCI-ORNL/Hoffman-1-0",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "Hoffman-1-0",
+        "variables": [
+          "fgco2",
+          "nbp"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 2/2 files · EMH pending"
+    },
+    {
+      "id": "obs4ref_Hoffman",
+      "title": "obs4REF · Hoffman",
+      "category": "obs4REF",
+      "kind": "Reference data",
+      "storage": "Local copy",
+      "publisher": "UCI-ORNL",
+      "description": "Climate-REF 0.21.0 · Hoffman · Verified 2/2 files · EMH pending",
+      "path": "data/obs4REF/UCI-ORNL/Hoffman",
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://climate-ref.readthedocs.io/en/latest/reference-data/"
+        }
+      ],
+      "listing": {
+        "label": "Hoffman",
+        "variables": [
+          "fgco2",
+          "nbp"
+        ],
+        "region": "See source"
+      },
+      "reference_state": "Verified 2/2 files · EMH pending"
     }
   ],
   "tasks": [

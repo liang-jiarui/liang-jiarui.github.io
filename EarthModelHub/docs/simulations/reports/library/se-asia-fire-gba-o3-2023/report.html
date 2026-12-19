@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2023 春季境外火排放与大湾区臭氧 · 108/27 km · EarthModelHub</title><style>
+<title>2023 春季境外火排放与大湾区臭氧 · 源解析与分辨率对照 · EarthModelHub</title><style>
   :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
   body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
   header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
@@ -386,7 +386,76 @@
 </tbody>
 </table>
 <p><strong>香港背景站交叉核查。</strong> 用香港环保署历史小时资料评价塔门乡郊站（22.4714°N，114.3607°E），采用 293 K、101325 Pa 的气态污染物参考条件。23 个有效站点日内，D02 基准和 NOFIRE 的 MDA8 平均偏差分别为 <strong>-25.6</strong> 和 <strong>-25.7 µg/m³</strong>，RMSE 分别为 <strong>39.9</strong> 和 <strong>40.0 µg/m³</strong>。图 C 的缺口对应 04-07 的实测未满足 MDA8 有效小时覆盖要求。澳门受体仅报告模拟值。<a href="tables/tap_mun_daily.csv">塔门逐日配对</a> · <a href="https://data.gov.hk/en-data/dataset/hk-epd-airteam-past24hr-pc-of-individual-air-quality-monitoring-stations/resource/d607012f-bb27-410a-b500-d307fe94f0aa">香港环保署数据</a> · <a href="https://www.epd.gov.hk/epd/english/environmentinhk/air/air_quality_objectives/air_quality_objectives.html">气体参考温压</a> · <a href="https://atmosphere.copernicus.eu/sites/default/files/publications/CAMS2_82_bis_2025SC1_D82_bis.1.2.1-2026_observations_v1.pdf#page=21">站点坐标，表 2.6.1</a></p>
-<h2>当前实验设计与复现记录</h2>
+<h2>加密网格和更换边界后，五国火排放对臭氧的影响有多大？</h2>
+<p><strong>24 个情景均已完成。</strong> CAMx 7.32 和 CMAQ 5.3.1 分别使用两套嵌套网格、三种外域侧边界和两种区域火排放。共同分析期为北京时间 2023 年 4 月 13–14 日。实际排放 ACT 减去关闭缅甸、老挝、泰国、越南和柬埔寨区域 GFAS 火排放的 N5，得到净响应 Δ。该差值与前文 CAMx 6.20 的八区 OSAT 标签量在源区、时段和定义上均不同，不能相加。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>外域侧边界</th>
+<th style="text-align:right">108/27 km Δ</th>
+<th style="text-align:right">36/9 km Δ</th>
+<th style="text-align:right">加密效应</th>
+<th style="text-align:right">9 km 高空 Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAMx</td>
+<td>静态</td>
+<td style="text-align:right">−0.388</td>
+<td style="text-align:right">+0.089</td>
+<td style="text-align:right">+0.477</td>
+<td style="text-align:right">+10.511</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>GEOS-Chem</td>
+<td style="text-align:right">−0.599</td>
+<td style="text-align:right">−0.072</td>
+<td style="text-align:right">+0.527</td>
+<td style="text-align:right">+9.712</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>CAM-Chem</td>
+<td style="text-align:right">−0.595</td>
+<td style="text-align:right">−0.047</td>
+<td style="text-align:right">+0.548</td>
+<td style="text-align:right">+10.259</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>静态</td>
+<td style="text-align:right">+0.088</td>
+<td style="text-align:right">+0.374</td>
+<td style="text-align:right">+0.286</td>
+<td style="text-align:right">+10.551</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>GEOS-Chem</td>
+<td style="text-align:right">−0.091</td>
+<td style="text-align:right">+0.217</td>
+<td style="text-align:right">+0.308</td>
+<td style="text-align:right">+10.402</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>CAM-Chem</td>
+<td style="text-align:right">−0.093</td>
+<td style="text-align:right">+0.223</td>
+<td style="text-align:right">+0.316</td>
+<td style="text-align:right">+10.462</td>
+</tr>
+</tbody>
+</table>
+<p>前两列 Δ 及加密效应为地面 MDA8，末列为离地 2–5 km 日均。各列均为大湾区 11 市两日面积加权均值，单位 ppbv，加密效应取未舍入的细网格差值减粗网格差值。</p>
+<p><img src="figures/res5_suite.png" alt="24 情景的实际排放浓度和五国火排放臭氧净响应" loading="lazy" /></p>
+<p><strong>六组对照中，加密均提高地面净响应。</strong> 9 km 逐小时边界下，CAMx 的两日平均响应接近零且略负，CMAQ 略正。相对静态廓线，逐小时边界下的实际排放 MDA8 下降约 5.4–6.4 ppbv，净响应只下降 0.14–0.21 ppbv。肇庆、广州与东莞的地面信号相互抵消，不能把区域平均当作各城市的共同变化。</p>
+<p><strong>目前建议用 108/27 km 做后续回归对照。</strong> 内地九市同一批 153 个站日上，六组细网格实际排放模拟的均方根误差均增加。逐小时边界再现了观测下降的方向，降幅不足实测的一半。仅凭这两天不能确定整个火季的最优配置，也不能用总浓度检验直接证明火源净响应的正确性。</p>
+<p>四线程 CAMx 的部分结果复跑不一致，主分析已将全部 12 个 CAMx 情景改用单线程。粗网格 CAM-Chem 边界的一对排放实验经单线程独立复跑，六种气体五天逐格逐小时一致。详见<a href="../../library/se-asia-fire-gba-o3-res5/report.html">完整对比报告、运行核验与后续 30 组固定排放和气象分离设计</a>。</p>
+<h2>CAMx 6.20 源解析实验设计与复现记录</h2>
 <h3>时段与情景</h3>
 <p>选择 <strong>2023 年 3 月 24 日至 4 月 16 日</strong>作为一个完整的春季火情分析窗，检验老挝、缅甸等目标源区对大湾区地面 O₃ 的归因及八区联合关火响应。正式统计按北京时间。WRF 和两组 CAMx 的积分始末为 <strong>3 月 13 日 00 UTC 至 4 月 17 日 00 UTC</strong>，共 35 天。北京时间 <strong>3 月 14–23 日</strong>为 10 个完整起转日。首尾 UTC 对齐所需的额外小时只用于积分。两组从相同的冷启动化学场出发，CAMx 每 24 小时从各自上一日的物种重启场续接，基准同时续接 OSAT 标签。3 月 10–12 日的 48 小时试跑用于打通流程，正式案例独立冷启动。</p>
 <table>

@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC Adjoint v35n 与 Classic 14.1.1 · 2020 年 12 月排放、全球 Ox 与初始 NOₓ 灵敏度 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>全球 Ox 正向模拟与初始 NOₓ 伴随灵敏度</h1>
+<p><strong>GC Adjoint v35n · 2020 年 12 月</strong>　全球 2° × 2.5°，47 层。v35n 用 GEOS-FP，Classic 14.1.1 用 MERRA-2。报告日期为 2026 年 12 月 14 日。</p>
+<h2>01　先核对两套模拟的全球排放总量</h2>
+<p><strong>两套模型读入的共同清单基本一致。</strong> 计入各自的其他来源后，Classic 的 NOₓ 少 4.83%，NH₃ 少 50.52%，九项可比 VOC 的碳质量多 47.82%。差异集中在土壤和闪电、天然氨及生物源等环节。以下比较 2020 年 <strong>12 月</strong> 全球整层排放，左栏取生成伴随轨迹的正向模拟，右栏取 Classic 正向模拟。</p>
+<table>
+<thead>
+<tr>
+<th>物种或分组</th>
+<th>质量基准</th>
+<th style="text-align:right">Adjoint v35n</th>
+<th style="text-align:right">Classic 14.1.1</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">相对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOₓ</td>
+<td>Tg NO₂ 当量</td>
+<td style="text-align:right">13.9109</td>
+<td style="text-align:right">13.2385</td>
+<td style="text-align:right">−0.6724</td>
+<td style="text-align:right">−4.83%</td>
+</tr>
+<tr>
+<td>CO 直接排放</td>
+<td>Tg CO</td>
+<td style="text-align:right">58.5891</td>
+<td style="text-align:right">58.5891</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>SO₂</td>
+<td>Tg SO₂</td>
+<td style="text-align:right">8.1822</td>
+<td style="text-align:right">8.1822</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>NH₃</td>
+<td>Tg NH₃</td>
+<td style="text-align:right">10.5035</td>
+<td style="text-align:right">5.1974</td>
+<td style="text-align:right">−5.3061</td>
+<td style="text-align:right">−50.52%</td>
+</tr>
+<tr>
+<td>DMS 二甲基硫</td>
+<td>Tg DMS</td>
+<td style="text-align:right">4.2236</td>
+<td style="text-align:right">4.5266</td>
+<td style="text-align:right">+0.3030</td>
+<td style="text-align:right">+7.17%</td>
+</tr>
+<tr>
+<td><strong>九项 VOC 折碳小计</strong></td>
+<td>Tg C</td>
+<td style="text-align:right"><strong>28.3044</strong></td>
+<td style="text-align:right"><strong>41.8403</strong></td>
+<td style="text-align:right"><strong>+13.5359</strong></td>
+<td style="text-align:right"><strong>+47.82%</strong></td>
+</tr>
+<tr>
+<td>ISOP 异戊二烯</td>
+<td>Tg C</td>
+<td style="text-align:right">18.3613</td>
+<td style="text-align:right">26.7862</td>
+<td style="text-align:right">+8.4250</td>
+<td style="text-align:right">+45.88%</td>
+</tr>
+<tr>
+<td>ACET 丙酮</td>
+<td>Tg C</td>
+<td style="text-align:right">4.4291</td>
+<td style="text-align:right">4.4287</td>
+<td style="text-align:right">−0.0004</td>
+<td style="text-align:right">−0.01%</td>
+</tr>
+<tr>
+<td>PRPE 丙烯类</td>
+<td>Tg C</td>
+<td style="text-align:right">0.9408</td>
+<td style="text-align:right">1.8261</td>
+<td style="text-align:right">+0.8853</td>
+<td style="text-align:right">+94.09%</td>
+</tr>
+<tr>
+<td>ALD2 乙醛类</td>
+<td>Tg C</td>
+<td style="text-align:right">0.1610</td>
+<td style="text-align:right">4.3871</td>
+<td style="text-align:right">+4.2261</td>
+<td style="text-align:right">+2625.35%</td>
+</tr>
+<tr>
+<td>CH₂O 甲醛</td>
+<td>Tg CH₂O</td>
+<td style="text-align:right">0.3499</td>
+<td style="text-align:right">0.3499</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>C₂H₆ 乙烷</td>
+<td>Tg C</td>
+<td style="text-align:right">0.4683</td>
+<td style="text-align:right">0.4683</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>C₃H₈ 丙烷</td>
+<td>Tg C</td>
+<td style="text-align:right">0.3478</td>
+<td style="text-align:right">0.3478</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>ALK4 高碳烷烃</td>
+<td>Tg C</td>
+<td style="text-align:right">3.2277</td>
+<td style="text-align:right">3.2277</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>MEK 甲乙酮</td>
+<td>Tg C</td>
+<td style="text-align:right">0.2286</td>
+<td style="text-align:right">0.2286</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>一次硫酸盐</td>
+<td>Gg SO₄</td>
+<td style="text-align:right">0.30662</td>
+<td style="text-align:right">0.30642</td>
+<td style="text-align:right">−0.00019</td>
+<td style="text-align:right">−0.06%</td>
+</tr>
+<tr>
+<td>BC 黑碳</td>
+<td>Tg C</td>
+<td style="text-align:right">0.6273</td>
+<td style="text-align:right">0.6273</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+<tr>
+<td>OC 有机碳，仅共同源</td>
+<td>Tg C</td>
+<td style="text-align:right">1.9474</td>
+<td style="text-align:right">1.9474</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">≈0%</td>
+</tr>
+</tbody>
+</table>
+<p><em>差值为 Classic − v35n，差率以 v35n 为分母，按未舍入数据计算。≈0 表示绝对差小于 0.00005 Tg 且差率绝对值小于 0.001%。1 Tg = 1,000 Gg。</em></p>
+<p>质量按 v35n 标称分子量统一。九项 VOC 小计对应表中 ISOP 至 MEK，甲醛乘 12/30 折碳，未覆盖两套机制中的全部 VOC。不同质量基准不能直接相加。v35n 另有单萜氧化参数化 CO 源 2.6264 Tg，单列为化学生成。v35n 未输出完整的 OC、沙尘及海盐源诊断，缺项保留为空缺。<a href="tables/emission_budget.csv">区域总量与来源拆分</a> · <a href="tables/emission_extras.csv">单侧诊断</a></p>
+<h2>02　共同输入吻合，差额来自哪些排放源</h2>
+<h3>先核对原始清单和实际读入量</h3>
+<p>CEDS v2025-04 的 8 个部门包含船舶。GFED4s 按逐日及三小时权重分配。二者合并进入地表文件，GAIA 航空按高度分配。下表以 v35n 打包预算拆分清单，最后两栏是各自实际输入的共同部分。Classic 已合并地表来源，无法从此输出独立拆回人为和火点。</p>
+<table>
+<thead>
+<tr>
+<th>全球月排放，Tg</th>
+<th style="text-align:right">CEDS 人为</th>
+<th style="text-align:right">GFED4s 火点</th>
+<th style="text-align:right">GAIA 航空¹</th>
+<th style="text-align:right">v35n 共同</th>
+<th style="text-align:right">Classic 共同</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOₓ，NO₂ 当量</td>
+<td style="text-align:right">9.41674</td>
+<td style="text-align:right">1.17535</td>
+<td style="text-align:right">0.19450</td>
+<td style="text-align:right">10.78658</td>
+<td style="text-align:right">10.78652</td>
+</tr>
+<tr>
+<td>CO</td>
+<td style="text-align:right">44.75836</td>
+<td style="text-align:right">13.80976</td>
+<td style="text-align:right">0.02095</td>
+<td style="text-align:right">58.58907</td>
+<td style="text-align:right">58.58906</td>
+</tr>
+<tr>
+<td>SO₂</td>
+<td style="text-align:right">6.24261</td>
+<td style="text-align:right">0.09894</td>
+<td style="text-align:right">0.01533</td>
+<td style="text-align:right">6.35688</td>
+<td style="text-align:right">6.35687</td>
+</tr>
+<tr>
+<td>NH₃</td>
+<td style="text-align:right">3.73513</td>
+<td style="text-align:right">0.13763</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">3.87276</td>
+<td style="text-align:right">3.87276</td>
+</tr>
+<tr>
+<td>BC，碳</td>
+<td style="text-align:right">0.54393</td>
+<td style="text-align:right">0.08258</td>
+<td style="text-align:right">0.00083</td>
+<td style="text-align:right">0.62734</td>
+<td style="text-align:right">0.62734</td>
+</tr>
+<tr>
+<td>OC，碳</td>
+<td style="text-align:right">1.36691</td>
+<td style="text-align:right">0.58021</td>
+<td style="text-align:right">0.00026</td>
+<td style="text-align:right">1.94737</td>
+<td style="text-align:right">1.94737</td>
+</tr>
+</tbody>
+</table>
+<p><em>¹ 航空列为 v35n 值。Classic 航空 NO 的打包换算用 30/46，按物种库还原用 46/30.01，解释了约 65 吨 NO₂ 当量的差别。地表文件按打包面积反算，诊断按 HEMCO 原生 AREA 积分，两者的极区边界处理略有不同。</em></p>
+<h3>三类主要差额</h3>
+<ul>
+<li><strong>NOₓ。</strong> v35n 土壤 1.5748 Tg、闪电 1.5495 Tg，合计 3.1243 Tg。肥料 0.2256 Tg 已在土壤中。Classic 从总量扣除共同源后为 2.4520 Tg。此项解释约 0.6723 Tg 差额。Classic 未分项保存土壤总量和闪电总量，不能再按来源分摊差额。</li>
+<li><strong>NH₃。</strong> v35n 用 v2014-07 天然清单，贡献 6.6307 Tg。Classic 用 v2019-08，单独积分为 1.3246 Tg，与 HEMCO 扣除共同源的余量一致。两版文件实际网格分别为 181 × 360 和 91 × 144。12 月海鸟源为零。应先统一清单再比较铵盐和硝酸盐。</li>
+<li><strong>VOC。</strong> 异戊二烯与 ALD2 合计贡献九项 VOC 增量的 93.5%。Classic 开启 MEGAN 和 SeaFlux 的 ALD2，v35n 可核实的直接 ALD2 仅见共同地表输入。两套机制归类和源覆盖不同，需分开诊断植被与海气交换后才能解释比例。SO₂ 额外来源约 1.8253 Tg，两侧都与火山输入吻合。</li>
+</ul>
+<p><a href="tables/emission_shared.csv">共同清单分项</a> · <a href="tables/emission_checks.csv">24 个通道逐格核查</a> · <a href="tables/emission_daily.csv">Classic 逐日原质量表</a></p>
+<h2>03　长三角 NOₓ 排放接近，浓度却相差明显</h2>
+<p><img src="figures/emission_sources.png" alt="扣除共同地表和航空输入后的 NOx、NH3、异戊二烯排放空间分布" loading="lazy" /></p>
+<p><em>图 A　2020 年 12 月扣除共同排放后的月累计质量。左为 v35n，右为 Classic。每行共用平方根色标，单位为 Gg/格，NOₓ 按 NO₂ 当量、异戊二烯按碳计。标题为全球合计。残差中微小负舍入值仅在制图时置零。</em></p>
+<table>
+<thead>
+<tr>
+<th>长三角中心框，Gg</th>
+<th style="text-align:right">v35n</th>
+<th style="text-align:right">Classic 14.1.1</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">相对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOₓ，NO₂ 当量</td>
+<td style="text-align:right">442.928</td>
+<td style="text-align:right">441.791</td>
+<td style="text-align:right">−1.137</td>
+<td style="text-align:right">−0.26%</td>
+</tr>
+<tr>
+<td>NH₃</td>
+<td style="text-align:right">82.836</td>
+<td style="text-align:right">71.973</td>
+<td style="text-align:right">−10.862</td>
+<td style="text-align:right">−13.11%</td>
+</tr>
+<tr>
+<td>九项 VOC，碳</td>
+<td style="text-align:right">185.849</td>
+<td style="text-align:right">191.767</td>
+<td style="text-align:right">+5.918</td>
+<td style="text-align:right">+3.18%</td>
+</tr>
+<tr>
+<td>其中异戊二烯，碳</td>
+<td style="text-align:right">0.370</td>
+<td style="text-align:right">3.060</td>
+<td style="text-align:right">+2.690</td>
+<td style="text-align:right">+726.22%</td>
+</tr>
+<tr>
+<td>其中 ALD2，碳</td>
+<td style="text-align:right">2.910</td>
+<td style="text-align:right">4.594</td>
+<td style="text-align:right">+1.685</td>
+<td style="text-align:right">+57.90%</td>
+</tr>
+</tbody>
+</table>
+<p>框内 12 格按中心选取，116–123°E、28–34°N。异戊二烯约为 8.3 倍，但绝对增量仅 2.69 Gg C。东亚框内 NOₓ 和九项 VOC 分别相差 −0.44% 和 +3.94%。全球差率不适合直接用于区域解释。</p>
+<p><strong>排放相近，近地面浓度相差 2.34 倍。</strong> 长三角第 1 层 NOₓ 月均为 8.84 与 20.71 ppbv，O₃ 则为 32.12 与 19.62 ppbv。下一节对照垂直剖面、初值和边界层高度。只看区域排放量无法判定臭氧差异有多少来自 NO 滴定。</p>
+<h2>04　长三角近地面 NOₓ 为什么相差 2.34 倍</h2>
+<p><strong>差异延伸到地面以上。</strong> 12 月第 1 层 Classic 比 v35n 高 11.87 ppbv（+134%）。去掉第 1 层后，第 2–10 层仍逐层偏高，等层平均为 6.99 对 3.03 ppbv。单凭地面排放集中在最底层无法解释整个剖面。</p>
+<p><img src="figures/nox_profile.png" alt="长三角 NOx 和硝酸及颗粒硝酸盐垂直剖面与边界层高度日变化" loading="lazy" /></p>
+<p><em>图 B　同一中心框 12 格按面积加权，A、B 展示最低 12 层。C 为两套原始气象输入的 744 个小时均值按北京时间分组，图例为全月平均。层号不代表等厚高度，等层平均也不代表柱总量。</em></p>
+<table>
+<thead>
+<tr>
+<th>区域均值</th>
+<th style="text-align:right">v35n</th>
+<th style="text-align:right">Classic</th>
+<th style="text-align:right">Classic − v35n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起报第 1 层 NOₓ，ppbv</td>
+<td style="text-align:right">0.079</td>
+<td style="text-align:right">0.079</td>
+<td style="text-align:right">≈ 0</td>
+</tr>
+<tr>
+<td>月均第 1 层 NOₓ，ppbv</td>
+<td style="text-align:right">8.84</td>
+<td style="text-align:right">20.71</td>
+<td style="text-align:right">+11.87</td>
+</tr>
+<tr>
+<td>第 1 层 / 第 2 层 NOₓ</td>
+<td style="text-align:right">1.34</td>
+<td style="text-align:right">1.80</td>
+<td style="text-align:right">+0.46</td>
+</tr>
+<tr>
+<td>月均第 1 层 HNO₃，ppbv</td>
+<td style="text-align:right">2.45</td>
+<td style="text-align:right">1.38</td>
+<td style="text-align:right">−1.06</td>
+</tr>
+<tr>
+<td>月均第 1 层 NIT + NITs，ppbv</td>
+<td style="text-align:right">10.53</td>
+<td style="text-align:right">5.93</td>
+<td style="text-align:right">−4.60</td>
+</tr>
+<tr>
+<td>月均第 1 层 CO，ppbv</td>
+<td style="text-align:right">525.41</td>
+<td style="text-align:right">545.63</td>
+<td style="text-align:right">+20.22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先查氮的转化和去向。</strong> Classic 的硝酸与颗粒硝酸盐合计低 5.66 ppbv，CO 仅高 3.85%。应检查白天 NO₂ 与 OH 反应、夜间 N₂O₅ 水解、沉降和区域输送。上述含氮物种相加后，Classic 仍高 6.20 ppbv。这里缺少 PAN 等其他含氮物种和过程收支，无法由月均浓度反推寿命或反应贡献率。</p>
+<p><strong>混合方式可以影响地面峰值。</strong> v35n 将共同地表源分配到边界层各层，昼夜均做完全混合。Classic 通过底部通量和非局地湍流扩散处理排放，最底两层的落差更大。MERRA-2 输入平均高度比 GEOS-FP 高 117 m，不能用平均边界层较浅来解释。原始高度也不等于实际混合强度。</p>
+<p><strong>定义与验证。</strong> v35n 包含 HNO₂，Classic 诊断只加 NO、NO₂、NO₃，补上 HNO₂ 只会扩大差值。下一步先在 Classic 固定气象、初态与排放，仅切换混合方案，并逐时输出上述物种、垂直通量和氮收支。<a href="tables/nox_profile.csv">47 层剖面和初值</a> · <a href="tables/pbl_cycle.csv">输入高度日变化</a></p>
+<h2>05　正向与反向在 744 个小时上逐一吻合</h2>
+<p><strong>整月积分完成。</strong> 全球 Ox 的逐小时平均存量为 <strong>3,302.85 Tg</strong>。逐小时从正向检查点求和，所得目标函数与反向程序记录值的相对差为 <strong>1.42 × 10⁻¹⁵</strong>。这项检查确认了取样时刻和质量求和。梯度是否准确，还要让独立正向运行实际响应初值扰动。</p>
+<p><strong>最值得验证的结果是高空灵敏度。</strong> 第 32–35 层占全球 Ox 存量的 7.77%，却集中了整月初始 NOₓ 绝对梯度的 68.44%。如果问题是地面减排对长三角臭氧的影响，需要同时改变受体目标和排放控制量。</p>
+<p><img src="figures/hourly.png" alt="正向逐时 Ox 存量与反向目标增量" loading="lazy" /></p>
+<p><em>图 1　横轴按检查点的 UTC 标签排列。橙圈取自反向累计值的相邻差，按时间正序还原。下图保留了全部 744 个小时的差值。</em></p>
+<table>
+<thead>
+<tr>
+<th>核查项</th>
+<th style="text-align:right">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正向检查点逐格累加，kg Ox</td>
+<td style="text-align:right">2,457,319,609,199,933.5</td>
+</tr>
+<tr>
+<td>反向目标函数文件，kg Ox</td>
+<td style="text-align:right">2,457,319,609,199,930.0</td>
+</tr>
+<tr>
+<td>正向总和高出 / 单小时最大绝对差</td>
+<td style="text-align:right">3.50 kg / 1.344 kg</td>
+</tr>
+<tr>
+<td>最低存量，12 月 3 日 02 UTC</td>
+<td style="text-align:right">3,293.69 Tg</td>
+</tr>
+<tr>
+<td>最高存量，12 月 31 日 15 UTC</td>
+<td style="text-align:right">3,311.47 Tg</td>
+</tr>
+</tbody>
+</table>
+<p>目标 J 是 744 个时刻各自的全球 Ox 质量之和，J / 744 才是时段平均存量。一个分子可以在多个时刻被计入，因此 J 不能解释为整月净生成量。1 Tg 等于 10⁹ kg。详见<a href="tables/hourly.csv">逐时核查表</a>。</p>
+<h2>06　两套正向模拟在近地面的差异</h2>
+<p>v35n 的正向轨迹与其自身的反向计算配对。另取同月 GEOS-Chem Classic 14.1.1 作背景对照。两者的全球第 1 层月均 Ox 相差 1.38 ppbv，长三角中心框相差 6.32 ppbv。下图使用相同网格、单位和色标。</p>
+<p><img src="figures/surface.png" alt="v35n 与 Classic 近地面月均 Ox" loading="lazy" /></p>
+<p><em>图 2　左图是生成伴随检查点的 v35n，右图是 Classic。两图超过 65 ppbv 的格点使用端点颜色，表中使用原值。</em></p>
+<table>
+<thead>
+<tr>
+<th>第 1 层月均值，ppbv</th>
+<th style="text-align:right">v35n</th>
+<th style="text-align:right">Classic</th>
+<th style="text-align:right">Classic − v35n</th>
+<th style="text-align:right">空间 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球 Ox</td>
+<td style="text-align:right">24.66</td>
+<td style="text-align:right">23.28</td>
+<td style="text-align:right">−1.38</td>
+<td style="text-align:right">2.82</td>
+</tr>
+<tr>
+<td>欧洲 Ox</td>
+<td style="text-align:right">30.45</td>
+<td style="text-align:right">26.73</td>
+<td style="text-align:right">−3.72</td>
+<td style="text-align:right">4.62</td>
+</tr>
+<tr>
+<td>东亚 Ox</td>
+<td style="text-align:right">38.16</td>
+<td style="text-align:right">32.70</td>
+<td style="text-align:right">−5.46</td>
+<td style="text-align:right">6.63</td>
+</tr>
+<tr>
+<td>长三角中心框 Ox</td>
+<td style="text-align:right">37.63</td>
+<td style="text-align:right">31.30</td>
+<td style="text-align:right">−6.32</td>
+<td style="text-align:right">6.69</td>
+</tr>
+<tr>
+<td>全球 O₃</td>
+<td style="text-align:right">24.36</td>
+<td style="text-align:right">22.86</td>
+<td style="text-align:right">−1.49</td>
+<td style="text-align:right">3.12</td>
+</tr>
+<tr>
+<td>长三角中心框 O₃</td>
+<td style="text-align:right">32.12</td>
+<td style="text-align:right">19.62</td>
+<td style="text-align:right">−12.50</td>
+<td style="text-align:right">13.47</td>
+</tr>
+<tr>
+<td>全球 CO</td>
+<td style="text-align:right">72.92</td>
+<td style="text-align:right">76.13</td>
+<td style="text-align:right">+3.22</td>
+<td style="text-align:right">14.10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>长三角的 O₃ 差异大于 Ox 差异。</strong> 在这里，Ox 减 O₃ 的月均差额在 v35n 和 Classic 中分别为 5.51 和 11.69 ppbv。两者相差约 6.18 ppbv，说明只看 O₃ 会混入氧化剂家族内部的分配差异。仅凭月均场无法判定这种差异的成因。</p>
+<p><strong>比较口径。</strong> v35n 使用 ND45 月均值，Classic 使用 31 个日均场的等权平均，Ox 按 O₃ + NO₂ + 2NO₃ 计算。区域均值与 RMSE 均按网格面积加权。附表的 Classic NOₓ 仅含 NO、NO₂ 和 NO₃，缺少 v35n 家族中的 HNO₂。</p>
+<p>两套配置共享部分排放输入，Classic 按种子场比例拆分初始家族，采用 MERRA-2。化学机制、气象、天然源及初始物种分配等因素同时变化。这组差值无法单独归因于某一过程，也不能充当伴随的有限差分验证。见<a href="tables/surface.csv">全部区域和物种</a>。</p>
+<h2>07　整月灵敏度集中在第 32–35 层</h2>
+<p>令每个格点的初始 NOₓ 乘以无量纲系数 s，基准值为 1。伴随输出 g = ∂J/∂s。下图左侧分别按各层的 Ox 质量和 |g| 求占比，右侧对每个时间窗单独归一化。图中的两种百分比各自加总为 100%。</p>
+<p><img src="figures/levels.png" alt="Ox 质量与初始 NOx 绝对梯度的垂直分布" loading="lazy" /></p>
+<p><em>图 3　按模型层统计，层厚不等。根据运行副本 pressure_mod.f 的 47 层混合坐标，第 32–35 层的下边界约为 177 hPa，上边界约为 92 hPa。固定层号不能在全球统一划为对流层或平流层。</em></p>
+<table>
+<thead>
+<tr>
+<th>层段</th>
+<th style="text-align:right">Ox 存量占比</th>
+<th style="text-align:right">绝对梯度占比</th>
+<th style="text-align:right">有符号梯度和，Tg Ox / 单位缩放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–12</td>
+<td style="text-align:right">1.20%</td>
+<td style="text-align:right">2.88%</td>
+<td style="text-align:right">20.94</td>
+</tr>
+<tr>
+<td>13–31</td>
+<td style="text-align:right">7.86%</td>
+<td style="text-align:right">24.75%</td>
+<td style="text-align:right">183.47</td>
+</tr>
+<tr>
+<td>32–35</td>
+<td style="text-align:right">7.77%</td>
+<td style="text-align:right">68.44%</td>
+<td style="text-align:right">507.79</td>
+</tr>
+<tr>
+<td>36–47</td>
+<td style="text-align:right">83.17%</td>
+<td style="text-align:right">3.93%</td>
+<td style="text-align:right">29.15</td>
+</tr>
+</tbody>
+</table>
+<p>正向存量峰值在第 41 层，梯度峰值在第 33 层。第 33 和 34 层合占绝对梯度的 42.08%。高存量描述该层有多少 Ox，梯度还取决于起始 NOₓ 的量以及扰动在后续运输、化学和清除过程中如何传播。</p>
+<p>同一起点的 <strong>2 小时、24 小时、744 小时</strong> 试验中，第 32–35 层绝对梯度占比依次为 <strong>4.38%、7.44%、68.44%</strong>。高空信号随窗口延长而增强。可用分层扰动检验高空扰动能否持续影响后续 Ox，并检查对流层顶附近的化学切换。现有结果无法区分这两种机制。<a href="tables/levels.csv">逐层数据</a> · <a href="tables/windows.csv">时段比较</a> · <a href="tables/groups.csv">分层与纬带</a></p>
+<h2>08　灵敏度的地理分布与符号</h2>
+<p><strong>低纬度集中，近地面符号更复杂。</strong> 南北纬 30° 之间（不含边界）占全球 Ox 存量的 39.59%，占全部绝对梯度的 72.83%。第 32–35 层的绝对梯度有 81.30% 位于这一纬带。</p>
+<p><img src="figures/gradient.png" alt="初始 NOx 和不同高度的伴随梯度" loading="lazy" /></p>
+<p><em>图 4　A 显示起报时的第 1 层 NOₓ。B–D 中红色为正、蓝色为负，使用零附近线性、两侧对数的色标。C、D 共用色标。B 为呈现近地面弱信号单独定标。每格代表该格或指定层段同时调整初始缩放时的导数。</em></p>
+<table>
+<thead>
+<tr>
+<th>控制区</th>
+<th style="text-align:right">全柱梯度和，Tg</th>
+<th style="text-align:right">第 1 层梯度和，百万 kg</th>
+<th style="text-align:right">第 1 层负值格点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球</td>
+<td style="text-align:right">741.36</td>
+<td style="text-align:right">+2,322.34</td>
+<td style="text-align:right">22.89%</td>
+</tr>
+<tr>
+<td>非洲</td>
+<td style="text-align:right">140.03</td>
+<td style="text-align:right">+846.64</td>
+<td style="text-align:right">0.35%</td>
+</tr>
+<tr>
+<td>南亚</td>
+<td style="text-align:right">19.06</td>
+<td style="text-align:right">+156.98</td>
+<td style="text-align:right">5.36%</td>
+</tr>
+<tr>
+<td>东亚</td>
+<td style="text-align:right">19.43</td>
+<td style="text-align:right">+39.39</td>
+<td style="text-align:right">15.20%</td>
+</tr>
+<tr>
+<td>欧洲</td>
+<td style="text-align:right">3.21</td>
+<td style="text-align:right">−6.19</td>
+<td style="text-align:right">71.26%</td>
+</tr>
+<tr>
+<td>长三角中心框</td>
+<td style="text-align:right">1.73</td>
+<td style="text-align:right">−0.079</td>
+<td style="text-align:right">58.33%</td>
+</tr>
+</tbody>
+</table>
+<p>表中均按单位缩放计，控制区按格点中心选取，受体始终是全球全层 Ox。欧洲和长三角中心框的第 1 层与全柱梯度异号。长三角框只有 12 个水平格点，其中 7 个为负，正负抵消明显，不能据此推断本地减排对本地 O₃ 的作用。详见<a href="tables/regions.csv">区域边界及正负抵消量</a>。</p>
+<h2>09　如何读梯度，以及如何独立验证</h2>
+<p>对于指定三维掩膜 d，如果只把掩膜内的初始 NOₓ 同比调高 1%，一阶预测为 <strong>ΔJ ≈ 0.01 × Σ(gᵢ dᵢ)</strong>。每个格点的 g 已含初始量和质量权重，求和时不再乘面积或 NOₓ 浓度。若输入的是百分数，须先换算为小数。</p>
+<table>
+<thead>
+<tr>
+<th>初值增加 1% 的范围</th>
+<th style="text-align:right">预计全球 Ox 时段平均存量变化</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球全部 47 层</td>
+<td style="text-align:right">+9,965 吨</td>
+<td>检验整体符号与缩放单位</td>
+</tr>
+<tr>
+<td>全球第 32–35 层</td>
+<td style="text-align:right">+6,825 吨</td>
+<td>检验整月峰值是否可复现</td>
+</tr>
+<tr>
+<td>全球第 1 层</td>
+<td style="text-align:right">+31.21 吨</td>
+<td>隔离贴地信号</td>
+</tr>
+<tr>
+<td>东亚框全部 47 层</td>
+<td style="text-align:right">+261.12 吨</td>
+<td>检验区域投影</td>
+</tr>
+</tbody>
+</table>
+<p>这些是梯度预测，尚无扰动实跑确认。全球全层的预测仅相当于平均存量的 <strong>0.000302%</strong>。在 615,888 个格点中，63,188 个梯度为负（10.26%），负值绝对量仅占总绝对量的 0.038%。正负格点数量不能代表总体响应。</p>
+<p>最大正值位于 16°N、175°W 第 33 层，约 +1.0773 × 10⁸ kg。最负值位于 30°N、72.5°E 第 1 层，约 −2.256 × 10⁶ kg。两者均按单位缩放计。初始地面 NOₓ 与地面梯度的逐格 Pearson 相关为 0.546，不能用初始浓度直接替代灵敏度。<a href="tables/extremes.csv">极值与所在格点</a></p>
+<h3>建议先验证一个方向，再扩展时段</h3>
+<ol>
+<li><strong>固定基准。</strong> 复用同一 v35n 构建、气象、初态、排放、线程数与时间步。保留原始重启，在读取后按 d 把初始 NOₓ 乘以 1 ± h。只改变这个控制量。先做一次无扰动正向，核对每小时 J 并估计重复运行噪声。</li>
+<li><strong>独立求值。</strong> 在与 CHK_STT 一致的位置用双精度累计逐时 Ox 质量，另存与原检查点精度一致的总和。正向评估无需反向传播。避免把 744 份大文件作为每个扰动的必需输出。核对关闭反向后正向物理过程仍一致。</li>
+<li><strong>中心差分。</strong> 计算 D(h) = [J(1+h d) − J(1−h d)] / (2h)，与 Σ(gᵢ dᵢ) 比较。建议先做 24 小时全球方向，取 h = 5%、2%、1%，共 6 个扰动正向，另加基准。再检验整月第 32–35 层、第 1 层和正负斑块，分别使用对应时窗的梯度。</li>
+<li><strong>预设判断标准。</strong> 建议要求信号高于重复运行噪声 10 倍，至少两个相邻步长同号且相对误差均不超过 5%，同时报告绝对差和步长变化。相对误差分母取两种导数绝对值的较大者。弱信号先扩大掩膜，若仍不可分辨则标为未定。这是拟议工程标准。</li>
+</ol>
+<h2>10　分部门排放伴随可以实现</h2>
+<p><strong>切入点是保留部门维度，并在正向排放注入的对应反向时刻取导数。</strong> 现有程序读取 CEDS 八个部门后立即求和，再混入火源等输入。保留的初始 NOₓ 梯度没有逐时注入信息，不能按排放比例拆成各部门的灵敏度。</p>
+<h3>已完成的离线试验</h3>
+<p>从 CEDS 原始文件重新读取 2020 年 12 月 NO，按面积、秒数和保守重网格恢复每个部门的逐格小时量。八项总量与运行时预算逐项一致。下表按模型的 46/30 换算为 NO₂ 当量，合计 <strong>9.4167 Tg</strong>，仅含 CEDS。</p>
+<table>
+<thead>
+<tr>
+<th>部门</th>
+<th style="text-align:right">12 月 NO₂ 当量，Tg</th>
+<th style="text-align:right">排放占比</th>
+<th>部门</th>
+<th style="text-align:right">12 月 NO₂ 当量，Tg</th>
+<th style="text-align:right">排放占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交通 tra</td>
+<td style="text-align:right">2.9303</td>
+<td style="text-align:right">31.12%</td>
+<td>居民等 rco</td>
+<td style="text-align:right">0.9683</td>
+<td style="text-align:right">10.28%</td>
+</tr>
+<tr>
+<td>能源 ene</td>
+<td style="text-align:right">2.0172</td>
+<td style="text-align:right">21.42%</td>
+<td>农业 agr</td>
+<td style="text-align:right">0.3019</td>
+<td style="text-align:right">3.21%</td>
+</tr>
+<tr>
+<td>船舶 shp</td>
+<td style="text-align:right">1.5663</td>
+<td style="text-align:right">16.63%</td>
+<td>废物 wst</td>
+<td style="text-align:right">0.2068</td>
+<td style="text-align:right">2.20%</td>
+</tr>
+<tr>
+<td>工业 ind</td>
+<td style="text-align:right">1.4260</td>
+<td style="text-align:right">15.14%</td>
+<td>溶剂 slv</td>
+<td style="text-align:right">0.0000</td>
+<td style="text-align:right">0.00%</td>
+</tr>
+</tbody>
+</table>
+<p>用这些真实部门场、合成的五层归一化混合权重、随机伴随场和方向测试单步线性注入。切线点积与转置点积分别为 16,382.781638723007 和 16,382.781638722789。四档中心差分的最大相对误差为 <strong>1.06 × 10⁻¹¹</strong>。这验证了代数和索引思路，尚未测试真实逐时边界层、Fortran 注入或后续大气过程。排放占比也不能给出灵敏度排序。<a href="tables/ceds.csv">部门预算</a> · <a href="tables/operator.csv">离线算子试验</a></p>
+<h3>模型接入顺序</h3>
+<ol>
+<li><strong>保留来源。</strong> 在 emissions.py 的 ceds 与 pack 中输出 Eₛ(t,i,j)，先做 CEDS NOₓ 单物种和每部门一个月缩放系数。用原基准加 Σ(sₛ−1)Eₛ 实施扰动，让全 1 基准保持原值。逐格、逐时核对总量，溶剂 NO 为零可作负对照。</li>
+<li><strong>加入反向累积。</strong> 正向 ADD_PRESCRIBED_FULLCHEM 在化学前按边界层比例 pₗ 加入质量。反向撤销后续化学和原生排放过程后，在质量单位转换之前，累加 <strong>∂J/∂sₛ = Σₜᵢⱼₗ λₗ pₗ Eₛ</strong>。λ 取注入后状态的质量伴随。保存或精确重建该小时的 pₗ，按相同 UTC 索引回读。只打开旧 LADJ_EMS 开关不会自动覆盖这条新路径。</li>
+<li><strong>逐步扩展。</strong> 先对交通、能源做完整模型正负扰动，再检验全部门同增与分项导数和的一致性。GFED4s 保留火源类型与日内权重，航空和火山另用实际高度分配的转置。多物种共同缩放需要逐物种换算并累加，不能沿用单一 NOₓ 系数。</li>
+</ol>
+<h2>11　证据、限制与下一轮试验</h2>
+<h3>优先处理的风险</h3>
+<p>整月日志中的海盐伴随缺失、SO4s 与 NITs 重力沉降伴随缺失、PSO4E 相互作用移除四项警告各出现 744 次。另有 306 条 DEPVEL 中 RA &lt; 0 的记录。记录数不等于独立事件数。这些提示无法直接量化 NOₓ → Ox 梯度偏差，有限差分若不一致，应按时间步和过程定位，尤其避免先把硫酸盐或硝酸盐部门结果用于归因。</p>
+<p>若研究问题是<strong>长三角地表臭氧对分部门减排的响应</strong>，建议另设近地面受体目标，明确区域、面积权重和本地时段。现有长三角中心框为 116–123°E、28–34°N，仅适合粗网格初筛。O₃ 目标还需对 Ox 向 O₃ 的物种分配求导。先以区域 Ox 验证排放路径，再切换至 O₃，并针对新目标重做差分。</p>
+<h3>排放核算与复查</h3>
+<p>v35n 的 744 条地表日志与 744 条高空日志逐时对照规定输入。另用月平均 ND32、ND46 通量乘格点面积和时长，再按分子数或碳原子数折算。ND13 的 DMS 由 kg S 乘 62/32，ND29 的单萜 CO 依 emissdr.f 使用分子通量。Classic 的 31 份 HEMCO 日均通量按 AREA × 86,400 秒积分，Total 已包含 Shared。18 个地表和 6 个航空通道中，月累计文件与诊断的逐格绝对差之和除以文件总量，最大值小于 1.30 × 10⁻⁷。此项核对全柱总量，不能保证逐层、逐小时浓度一致。运行同目录 emission_audit 模块可独立复核排放表。</p>
+<h3>运行凭据与复核路径</h3>
+<table>
+<thead>
+<tr>
+<th>作业</th>
+<th>运行 ID</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>359333</td>
+<td>0f2d9f3f6e0c49dabc64c1721466c3a0</td>
+<td>2 小时</td>
+</tr>
+<tr>
+<td>359338</td>
+<td>e5a1f60e2b3240c1aaa3e6246708959f</td>
+<td>24 小时</td>
+</tr>
+<tr>
+<td>359339</td>
+<td>c542c9f2ffb44ec1ad8937d83d81236e</td>
+<td>744 小时</td>
+</tr>
+<tr>
+<td>359729</td>
+<td>be612fc92cbf4115bc1f7af6a873f3a2</td>
+<td>Classic 正向</td>
+</tr>
+</tbody>
+</table>
+<p>四个作业均正常退出。v35n 整月耗时 25 小时 22 分，Classic 约 5 小时 41 分。两项短测的目标函数与整月前 2 和前 24 个检查点之和的相对差均小于 6 × 10⁻¹⁵。两项整月案例为</p>
+<ul>
+<li><code>@gcadj_v35n_fullchem_2020/gcadj/gcadj_v35n/december_2020</code></li>
+<li><code>@gcadj_v35n_fullchem_2020/geoschem/gc_14_1_1/december_2020_forward</code></li>
+</ul>
+<p><strong>数据处理。</strong> 依据 checkpt_mod.f 的写出顺序，逐个读取 IJ-CHK-$ 中首条编号 9 的 kg/box 记录，防止重复编号误选。以 geos.log 的 COST_FUN 差分对齐，终值核对 OptData/cfn.01。梯度来自 OptData/gctm.gdt.01 的 IJ-GDT-$ 第 1 项。统计使用双精度，地图海岸线来自 Natural Earth 1:110m。</p>
+<p><strong>保存状态。</strong> 2026 年 12 月 14 日 08:34 已提取全部逐时质量和三维累加场。08:37 的工作区清理记录显示，整月 adjtmp 的 3,720 个临时文件已移除，原占约 744 GiB。报告目录的 december_fields.nc 保存逐时总量、三维累加场、初值、梯度和部门场，可复核统计。重新回放需恢复或重算原始检查点。</p>
+<p>在 EarthModelHub 根目录用 hub 环境运行 <code>python ../EMH-report/run.py gcadj/v35n_fullchem_2020/december_audit.py</code>，随后用 ncl 环境运行同目录的 december_figures 模块。前者优先读原检查点，缺失时使用保留的 Ox 汇总与原始日志重新比对。后续试验先登记独立案例与轨迹，沿用 create_cases、构建副本和补丁清单。本报告属于运行分析，完整模型导数仍待验证。</p>
+</article></main></body></html>

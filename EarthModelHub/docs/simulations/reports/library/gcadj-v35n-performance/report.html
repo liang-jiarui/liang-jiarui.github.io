@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GC Adjoint v35n · 32 核性能诊断与 A100 算子测试 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>GC Adjoint v35n 性能诊断与 GPU 迁移评估</h1>
+<p>2026 年 12 月 14 日 · 全球 FullChem · 2° × 2.5° · 47 层 · 2020 年 12 月</p>
+<h2>1　32 个核为什么只用了 12%</h2>
+<p><strong>主因是反向读取小时检查点时的大量小读操作。</strong> 同一台机器上，打开 Intel Fortran 运行时缓冲后，反向从 255.16 秒降至 32.10 秒。减少的 223.06 秒中，222.62 秒来自小时检查点读取，约占 99.8%。43 个正向重启场、Ox 目标函数及初始 NOₓ 梯度均与默认 32 核短测逐值相同。</p>
+<p><img src="figures/reverse.png" alt="同机 32 核反向阶段计时及组成" loading="lazy" /></p>
+<p><em>两行使用不同时间刻度。色段代表各步骤在本组中的占比，数字为秒。KPP 是气相化学积分器，已从其余化学中扣除。</em></p>
+<p><strong>整月作业 359339</strong> 使用 comput3 的 32 核，耗时 25 小时 22 分 11 秒。分配量为 811.83 核时，Slurm 记录实际 CPU 时间 98.17 核时，含用户态 74.39 和系统态 23.78 核时。利用率为 98.17 ÷ 811.83 ≈ <strong>12.09%</strong>，平均等效 3.87 核，其中系统态 0.94 核。线程睡眠不计 CPU 时间，忙等计入。</p>
+<p>按作业开始、BACKWD_met 和 geos.log 的时间戳估计，启动及正向约 53 分 10 秒，反向约 24 小时 29 分，占整月墙钟约 96.5%。原月度运行没有分函数计时。以下归因来自同一模型和输入配置的两小时短测，不能把短测占比当作整月实测值。</p>
+<p><strong>建议先在一天案例验证缓冲读写，再评估整月成本。</strong> GPU 首选成批迁移完整化学积分流程。单独迁移稀疏转置求解并逐批搬运矩阵，在本次 A100 实测中会拖慢计算。</p>
+<h2>2　从文件记录到线程等待</h2>
+<h3>哪一步消耗了时间</h3>
+<p>基准作业 361737 和缓冲作业 361741 顺序运行在 comput27。两者使用相同的 Xeon Gold 6430、32 个物理核、CPU 亲和范围 8–39、相同的 ifort 目标文件及计时器。实验变量为进程环境中的 <code>FORT_BUFFERED=1</code>。默认组没有设置此变量。两个模拟小时均从 2020-12-01 00 UTC 开始。</p>
+<table>
+<thead>
+<tr>
+<th>反向步骤</th>
+<th style="text-align:right">默认秒</th>
+<th style="text-align:right">缓冲秒</th>
+<th style="text-align:right">默认平均核数</th>
+<th style="text-align:right">缓冲平均核数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小时检查点，2 次</td>
+<td style="text-align:right">226.83</td>
+<td style="text-align:right">4.21</td>
+<td style="text-align:right">1.61</td>
+<td style="text-align:right">11.43</td>
+</tr>
+<tr>
+<td>动力检查点，8 次</td>
+<td style="text-align:right">1.40</td>
+<td style="text-align:right">1.17</td>
+<td style="text-align:right">6.30</td>
+<td style="text-align:right">5.04</td>
+</tr>
+<tr>
+<td>全部化学</td>
+<td style="text-align:right">18.17</td>
+<td style="text-align:right">17.33</td>
+<td style="text-align:right">27.52</td>
+<td style="text-align:right">28.44</td>
+</tr>
+<tr>
+<td>其中 KPP，已计入上一行</td>
+<td style="text-align:right">11.76</td>
+<td style="text-align:right">12.37</td>
+<td style="text-align:right">30.91</td>
+<td style="text-align:right">29.86</td>
+</tr>
+<tr>
+<td>平流输送</td>
+<td style="text-align:right">2.12</td>
+<td style="text-align:right">1.80</td>
+<td style="text-align:right">29.94</td>
+<td style="text-align:right">29.79</td>
+</tr>
+<tr>
+<td>对流</td>
+<td style="text-align:right">1.38</td>
+<td style="text-align:right">1.31</td>
+<td style="text-align:right">30.58</td>
+<td style="text-align:right">30.46</td>
+</tr>
+<tr>
+<td>边界层混合</td>
+<td style="text-align:right">1.56</td>
+<td style="text-align:right">1.43</td>
+<td style="text-align:right">30.45</td>
+<td style="text-align:right">30.61</td>
+</tr>
+<tr>
+<td>湿沉降</td>
+<td style="text-align:right">0.23</td>
+<td style="text-align:right">0.23</td>
+<td style="text-align:right">28.16</td>
+<td style="text-align:right">28.10</td>
+</tr>
+<tr>
+<td>干沉降、排放重算及其余步骤</td>
+<td style="text-align:right">3.47</td>
+<td style="text-align:right">4.62</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><strong>反向总计</strong></td>
+<td style="text-align:right"><strong>255.16</strong></td>
+<td style="text-align:right"><strong>32.10</strong></td>
+<td style="text-align:right"><strong>4.41</strong></td>
+<td style="text-align:right"><strong>24.32</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>为什么读取不到 2 GiB 能耗时近四分钟</h3>
+<p><code>adjoint/checkpt_mod.f</code> 第 1306–1355 行通过顺序无格式 READ 和嵌套隐式循环读取 CHK_CSPEC。00 UTC 的 CHK_CSPEC 记录有 409,492 × 200 个四字节数，单条记录 327,593,600 字节。它在文件里连续，内存数组第一维使用预设上限 ITLOOP。打开文件的 <code>modified/bpch2_mod.f</code> 第 137–140 行没有指定缓冲方式。</p>
+<p><a href="https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2024-1/rules-for-unformatted-sequential-read-statements.html">英特尔对顺序无格式读取的说明</a>指出，未启用缓冲时，大记录可能按 I/O 列表元素从文件逐个取值。启用缓冲后，运行库可先读取整条记录，再从内存分发元素。本机实验观察到的行为与这一机制一致。该变量作用于整个进程的读写，实际收益集中在小时检查点。</p>
+<h2>3　如何区分 I/O、内存和并行开销</h2>
+<p><strong>系统调用证据。</strong> 在计算节点用单调时钟约每 0.2 秒采样进程 I/O 计数和线程等待位置。默认反向阶段约有 1.663 亿次读类调用，缓冲组约 1,400 次。两组读入的逻辑数据均约 2 GiB。默认两次小时读取分别约有 8,313 万和 8,312 万次调用。高频区间平均每次约 4.4、4.2 字节。不能据此推算物理磁盘 IOPS，内核缓存和并行文件系统均参与其中。</p>
+<p>两次小时读取共采到 1,086 个时间点，其中 1,061 个时间点有 31 个工作线程在 futex 等待。读取阶段的系统态 CPU 时间从 202.60 秒降至 1.48 秒。默认运行的 KPP、输送、对流平均都能占用约 30 核。长时间串行读与短时间高并行计算交替，拉低了全程平均值。</p>
+<table>
+<thead>
+<tr>
+<th>作业与条件</th>
+<th style="text-align:right">正向秒</th>
+<th style="text-align:right">反向秒</th>
+<th style="text-align:right">小时读取秒</th>
+<th style="text-align:right">KPP 秒</th>
+<th style="text-align:right">反向核利用率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>361737 默认 32 核</td>
+<td style="text-align:right">59.05</td>
+<td style="text-align:right">255.16</td>
+<td style="text-align:right">226.83</td>
+<td style="text-align:right">11.76</td>
+<td style="text-align:right">13.8%</td>
+</tr>
+<tr>
+<td>361736 调整内存分配 32 核</td>
+<td style="text-align:right">57.70</td>
+<td style="text-align:right">258.07</td>
+<td style="text-align:right">231.83</td>
+<td style="text-align:right">11.76</td>
+<td style="text-align:right">12.2%</td>
+</tr>
+<tr>
+<td>361740 缓冲 16 核</td>
+<td style="text-align:right">60.26</td>
+<td style="text-align:right">41.04</td>
+<td style="text-align:right">3.81</td>
+<td style="text-align:right">22.03</td>
+<td style="text-align:right">86.2%</td>
+</tr>
+<tr>
+<td>361741 缓冲 32 核</td>
+<td style="text-align:right">71.30</td>
+<td style="text-align:right">32.10</td>
+<td style="text-align:right">4.21</td>
+<td style="text-align:right">12.37</td>
+<td style="text-align:right">76.0%</td>
+</tr>
+</tbody>
+</table>
+<p>361736 与 361740 运行在 comput26。前者把 glibc 的 mmap 和 trim 阈值分别调至 32 和 64 MiB，未观察到 KPP 耗时改善。该试验不能排除复用线程工作区的收益。缓冲后从 16 核增至 32 核，反向加速比约 1.28，分配成本从 0.182 增至 0.285 核时。两节点负载及文件缓存不同，以上只作选核参考。</p>
+<p><strong>还有哪些 CPU 时间可优化。</strong> perf 以 49 Hz 采集整个模型进程的用户态样本。OpenMP 等待函数占默认组 64.11%、缓冲组 62.18%，包括启动和正向。用户态采样看不到休眠线程，这些比例不代表反向墙钟损失。后续宜分别测试 KMP_BLOCKTIME、线程绑定和网格调度，同时记录墙钟与核时，避免以高利用率代替真实提速。</p>
+<p>缓冲组的用户态样本中，KppDecomp 占 5.87%，稀疏 Jacobian 构造占 4.30%，Hessian 转置向量积占 3.26%，普通求解与转置求解分别占 2.05% 和 1.08%。选择转置求解做原型是为了验证稀疏访存、精度和传输成本。若进入完整移植，分解和导数计算应一并纳入。</p>
+<h2>4　缓冲后，GPU 能加速什么</h2>
+<p>缓冲组的全部化学占反向 54.0%，其中 KPP 为反向的 38.5%。KPP 在两个逆序小时分别用了 1.65 和 10.72 秒。不同小时差异很大，后续应记录每格的步数、拒步次数和精度要求。现有两个样本不足以确定典型月均占比。</p>
+<h3>用真实矩阵在 A100 上回放</h3>
+<p>作业 361742 在 gpu01 上运行同一两小时 CPU 短测。每线程每 128 次调用尝试采样一次，保留最先取得的 32,768 个非零右端项、LU 因子及原求解结果。样本可能集中于早期时段。回放在同一节点比较 16 核 Xeon Gold 6330 与单张 NVIDIA A100 80 GB PCIe。两者均为双精度，预热一次，随后十次取中位数。</p>
+<table>
+<thead>
+<tr>
+<th>每批 32,768 个系统</th>
+<th style="text-align:right">中位毫秒</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU 原始 KppSolveTR</td>
+<td style="text-align:right">3.983</td>
+<td>OpenMP 静态分批</td>
+</tr>
+<tr>
+<td>主机传入矩阵和右端项</td>
+<td style="text-align:right">27.107</td>
+<td>预排布，约 283 MiB</td>
+</tr>
+<tr>
+<td>GPU 转置求解</td>
+<td style="text-align:right">0.699</td>
+<td>数据在显存内，加速比约 5.70</td>
+</tr>
+<tr>
+<td>结果传回主机</td>
+<td style="text-align:right">2.948</td>
+<td>约 22.5 MiB</td>
+</tr>
+<tr>
+<td>GPU 含双向传输</td>
+<td style="text-align:right">30.755</td>
+<td>约为 CPU 用时的 7.72 倍</td>
+</tr>
+</tbody>
+</table>
+<p>各列独立取中位数。计时不含抓样、读文件、主机转置、分配和首次初始化。CPU 回放与原结果逐值一致。GPU 相对 L₂ 误差 1.85 × 10⁻¹⁶，最大绝对误差 5.55 × 10⁻¹⁷。GPU 输出仅供核对，未送回大气模式，尚无完整 GPU 伴随梯度。</p>
+<h3>编译结果解释了实现选择</h3>
+<p>原程序使用展开的转置回代。对这一表达式直接按网格并行的 OpenACC 编译试验，在 SM80 上报告每线程 255 个寄存器、17,584 字节栈帧和明显的寄存器溢出。实测版沿用机制的稀疏行、列、对角索引，按网格连续排列，用循环执行回代，编译报告为 56 个寄存器、无溢出。两种版本的编译结果仅用于方案筛选，未比较两者实机速度。GPU 回放与 CPU 的算法实现及布局有差异。</p>
+<h2>5　迁移方案与收益上限</h2>
+<p><strong>以一次完整的化学时间步为迁移边界。</strong> 全局逆时间步仍按顺序执行。每一时刻可以并行处理大量活跃网格。受体改变时，可在同一轨迹上分别传播不同的伴随向量。当前驱动调用的 NADJ 为 1，多受体批处理需要另外实现。</p>
+<ol>
+<li><strong>先建立 CPU 基线。</strong> 在同节点重复一天的默认和缓冲试验。记录峰值 RSS、每小时读时、KPP 步数及耗时分位数。先测试运行时缓冲，若全局缓冲的内存或输出刷新不满足需求，再只对检查点文件设置 BUFFERED。保留原 BPCH 文件格式和检查点顺序。</li>
+<li><strong>提取完整 KPP 回放。</strong> 从 <code>modified/chemistry_mod.f</code> 的 GCKPP_ADJ_DRIVER 捕获活跃网格的状态、速率、容差、步长和伴随输入。以原 ifort 为参考，用 NVHPC OpenACC 或 CUDA Fortran 将网格索引放在连续维，显式传入工作区，消除对 OpenMP THREADPRIVATE 的依赖。</li>
+<li><strong>使中间量常驻显存。</strong> 在设备内完成 Rodas3 正向重算、Jacobian、稀疏 LU、各级正向与转置求解、Hessian 向量积及速率伴随。每批仅传初值、必要强迫和最终梯度。按实际步数分组，比较每线程一个网格与每个 warp 协作一个网格的吞吐和分支开销。</li>
+<li><strong>控制轨迹存储。</strong> 本机制有 90 个变量、311 个反应、1,042 个 LU 非零槽位。按四级、4,000 步上限，两个阶段数组与时间、步长约需 22 MiB/格。为 32,768 格逐格预留将超过 700 GiB。应按接受步数分配、按块回放并设置溢出回退。先以小批量记录显存峰值，再扩大并行度。</li>
+<li><strong>集成与核验。</strong> 先比较逐格输出、步数、目标函数和完整梯度，再对多个方向和扰动幅度做中心有限差分与梯度点积核对。两小时、一天、整月依次验证。最终用含文件读取、布局重排及主机传输的整段耗时判断是否值得部署。</li>
+</ol>
+<p>按 Amdahl 定律，固定其余耗时，局部占比为 p、局部加速 s 时，总加速为 1 ÷ (1 − p + p/s)。默认短测即使消除全部 KPP 时间，反向也仅快至 1.05 倍。开启缓冲后，若完整 KPP 快 5 倍，反向约快 1.45 倍，理论上限 1.63 倍。若全部化学快 5 倍，对应约 1.76 倍，上限 2.17 倍。这些是情景测算，单算子结果不能代表整个 KPP。</p>
+<h2>6　运行成本、数值回归与复查</h2>
+<h3>如何估算整月</h3>
+<table>
+<thead>
+<tr>
+<th>同节点 32 核口径</th>
+<th style="text-align:right">默认秒</th>
+<th style="text-align:right">缓冲秒</th>
+<th style="text-align:right">加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小时检查点读取</td>
+<td style="text-align:right">226.83</td>
+<td style="text-align:right">4.21</td>
+<td style="text-align:right">53.88 倍</td>
+</tr>
+<tr>
+<td>反向积分</td>
+<td style="text-align:right">255.16</td>
+<td style="text-align:right">32.10</td>
+<td style="text-align:right">7.95 倍</td>
+</tr>
+<tr>
+<td>正反向驱动合计</td>
+<td style="text-align:right">314.21</td>
+<td style="text-align:right">103.41</td>
+<td style="text-align:right">3.04 倍</td>
+</tr>
+<tr>
+<td>整份 Slurm 作业</td>
+<td style="text-align:right">423</td>
+<td style="text-align:right">246</td>
+<td style="text-align:right">1.72 倍</td>
+</tr>
+</tbody>
+</table>
+<p>短作业包含准备目录、核对源文件、重新链接、预读气象场和验证。缓冲组的正向时间较长，不能据此认定它能改善正向。小时读取每组仅测两次，缓存冷热与共享盘竞争均未固定。旧月度节点也不同。若保持 0.89 小时启动及正向不变，反向 24.48 小时假设分别提速 3、5、7.95 倍，则整月约为 9.05、5.79、3.97 小时。后两位精度仅用于复算，不能据此排期。缓冲不改变月度约 744 GiB 的检查点容量。</p>
+<h3>数值一致性与证据</h3>
+<p>默认 32 核、内存对照、两组缓冲以及 GPU 节点的 CPU 主模型，均通过两个逆序检查点、排放、重启与梯度校验。五组之间 43 个重启场、615,888 格初始 NOₓ 梯度和目标函数均逐值相同，目标值为 6,590,583,974,223.7 kg。相对历史未插桩 16 核作业 359333，重启场有 260 个值不同，最大单场相对 L₂ 为 2.74 × 10⁻⁸。梯度有 7 个值不同，相对 L₂ 为 1.06 × 10⁻¹⁰，目标函数一致。此处验证运行一致性，独立有限差分和分部门排放伴随仍未完成。</p>
+<p>脚本位于 EarthModelHub 的 <code>scripts/gcadj/v35n_fullchem_2020</code>。通过 create_cases 创建运行副本，复用与月度可执行文件同哈希的历史构建，链接器包裹例程。单调时钟计墙钟，getrusage 计进程所有线程的用户与系统时间。每个短测独立生成和读取检查点。首次 361734、361735 因计时器对象重名在链接时失败，已保留记录并剔除。部分短作业 Slurm 峰值内存明显漏采，不据此估算显存。</p>
+<ul>
+<li><a href="tables/slurm.csv">Slurm 记录</a> · <a href="tables/io.csv">线程和读调用采样</a> · <a href="tables/perf.csv">用户态热点</a></li>
+<li><a href="tables/361737.json">默认 32 核</a> · <a href="tables/361736.json">内存对照</a> · <a href="tables/361740.json">缓冲 16 核</a> · <a href="tables/361741.json">缓冲 32 核</a></li>
+<li><a href="tables/361742.json">GPU 节点 CPU 主模型</a> · <a href="tables/replay.csv">回放逐次计时</a> · <a href="tables/gpu.json">算子误差及统计</a></li>
+</ul>
+</article></main></body></html>

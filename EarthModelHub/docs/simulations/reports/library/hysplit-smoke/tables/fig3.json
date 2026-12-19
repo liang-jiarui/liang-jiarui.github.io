@@ -1,0 +1,207 @@
+{
+  "maximum_in_panel": 17.306447093190513,
+  "grid_points_over_threshold": 4306,
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    20,
+    22,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "units": "t/km²",
+  "reference": 2388,
+  "intersection": 1596,
+  "union": 5098,
+  "iou": 0.31306394664574344,
+  "runs": [
+    {
+      "case_id": "@stein_2015_hysplit/hysplit/4-r742/caulle_ash_1",
+      "run_id": "e766796fd6d648f688ebf5af181bf858",
+      "passed": true,
+      "actual_period": {
+        "start": "2011-06-04T19:00:00",
+        "end": "2011-06-08T06:00:00"
+      },
+      "output": "cdump",
+      "sha256": "3102cf0fc74f460cc4b704662bf34c5a9672867edf1a799d9beafc448a2d3f87",
+      "inputs": {
+        "version": "4-r742",
+        "distribution": "https://github.com/rich-iannone/splitr",
+        "commit": "44851122514e1296291f0e9b082326717549715f",
+        "executables": {
+          "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+          "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+        },
+        "meteorology": {
+          "file": "gdas1.jun11.w1",
+          "sha256": "40ff01d5478b0e4a1683d2402b085b37fe60a12bbadfafbb964e3282ef669886",
+          "url": "https://www.ready.noaa.gov/data/archives/gdas1/gdas1.jun11.w1"
+        },
+        "more_met": [
+          {
+            "file": "gdas1.jun11.w2",
+            "sha256": "2d3893f2e6d8f5b6b7ca81346d084644977cab44616198222c91391e1d056836",
+            "url": "https://www.ready.noaa.gov/data/archives/gdas1/gdas1.jun11.w2"
+          }
+        ]
+      },
+      "samples": [
+        {
+          "end_utc": "2011-06-08T06:00:00",
+          "positive_cells": {
+            "A006": 8424,
+            "A020": 8538,
+            "A060": 8448,
+            "A200": 7162
+          }
+        }
+      ],
+      "grid": [
+        241,
+        481,
+        0.25,
+        0.25,
+        -65.0,
+        -120.0
+      ],
+      "tracers": [
+        "A006",
+        "A020",
+        "A060",
+        "A200"
+      ]
+    },
+    {
+      "case_id": "@stein_2015_hysplit/hysplit/4-r742/caulle_ash_2",
+      "run_id": "eccdee5f245d44c8914a70cb6de9f5f6",
+      "passed": true,
+      "actual_period": {
+        "start": "2011-06-06T00:00:00",
+        "end": "2011-06-08T06:00:00"
+      },
+      "output": "cdump",
+      "sha256": "8a1f0b23c2553982f4e3a9d7233a17a291f5e2ca3dc2fd7015ae71897f89ac8a",
+      "inputs": {
+        "version": "4-r742",
+        "distribution": "https://github.com/rich-iannone/splitr",
+        "commit": "44851122514e1296291f0e9b082326717549715f",
+        "executables": {
+          "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+          "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+        },
+        "meteorology": {
+          "file": "gdas1.jun11.w1",
+          "sha256": "40ff01d5478b0e4a1683d2402b085b37fe60a12bbadfafbb964e3282ef669886",
+          "url": "https://www.ready.noaa.gov/data/archives/gdas1/gdas1.jun11.w1"
+        },
+        "more_met": [
+          {
+            "file": "gdas1.jun11.w2",
+            "sha256": "2d3893f2e6d8f5b6b7ca81346d084644977cab44616198222c91391e1d056836",
+            "url": "https://www.ready.noaa.gov/data/archives/gdas1/gdas1.jun11.w2"
+          }
+        ]
+      },
+      "samples": [
+        {
+          "end_utc": "2011-06-08T06:00:00",
+          "positive_cells": {
+            "A006": 8278,
+            "A020": 8339,
+            "A060": 8189,
+            "A200": 6892
+          }
+        }
+      ],
+      "grid": [
+        241,
+        481,
+        0.25,
+        0.25,
+        -65.0,
+        -120.0
+      ],
+      "tracers": [
+        "A006",
+        "A020",
+        "A060",
+        "A200"
+      ]
+    },
+    {
+      "case_id": "@stein_2015_hysplit/hysplit/4-r742/caulle_ash_3",
+      "run_id": "313205e589694521a9c47bae61908f59",
+      "passed": true,
+      "actual_period": {
+        "start": "2011-06-07T00:00:00",
+        "end": "2011-06-08T06:00:00"
+      },
+      "output": "cdump",
+      "sha256": "e1dbd1f4ad24f65d0bb8573adf15a202dd5b1b50786ef2ac258fbbdb542ecf84",
+      "inputs": {
+        "version": "4-r742",
+        "distribution": "https://github.com/rich-iannone/splitr",
+        "commit": "44851122514e1296291f0e9b082326717549715f",
+        "executables": {
+          "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+          "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+        },
+        "meteorology": {
+          "file": "gdas1.jun11.w1",
+          "sha256": "40ff01d5478b0e4a1683d2402b085b37fe60a12bbadfafbb964e3282ef669886",
+          "url": "https://www.ready.noaa.gov/data/archives/gdas1/gdas1.jun11.w1"
+        },
+        "more_met": [
+          {
+            "file": "gdas1.jun11.w2",
+            "sha256": "2d3893f2e6d8f5b6b7ca81346d084644977cab44616198222c91391e1d056836",
+            "url": "https://www.ready.noaa.gov/data/archives/gdas1/gdas1.jun11.w2"
+          }
+        ]
+      },
+      "samples": [
+        {
+          "end_utc": "2011-06-08T06:00:00",
+          "positive_cells": {
+            "A006": 3847,
+            "A020": 3881,
+            "A060": 3806,
+            "A200": 3271
+          }
+        }
+      ],
+      "grid": [
+        241,
+        481,
+        0.25,
+        0.25,
+        -65.0,
+        -120.0
+      ],
+      "tracers": [
+        "A006",
+        "A020",
+        "A060",
+        "A200"
+      ]
+    }
+  ]
+}

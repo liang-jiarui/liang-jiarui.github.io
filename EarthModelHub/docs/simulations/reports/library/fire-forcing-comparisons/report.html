@@ -115,9 +115,9 @@ run/tasks/&lt;paper_id&gt;/products/        # 后续诊断和图表
 </tbody>
 </table>
 <p>论文没有给出的 spin-up 时长、restart 和精确生产 namelist 不自行补成“论文设定”。本库 RFMIP 模板选择额外 1 年预热 + 30 年分析，这是本地实施选择，需要看平衡情况延长。论文目标数值的最终容差应在锁定数据和版本后确定。</p>
-<pre><code class="language-bash">python scripts/papers/fire_forcing_assets.py            # 验证已下载文件，重新导出 CSV/文本
-python scripts/papers/fire_forcing_assets.py --download # 仅补下载缺失论文/原始表
-python scripts/papers/fire_forcing_assets.py --download-code # 恢复作者 BrC 源码缓存，校验后解压
+<pre><code class="language-bash">python ../EMH-report/run.py papers/fire_forcing_assets.py            # 验证已下载文件，重新导出 CSV/文本
+python ../EMH-report/run.py papers/fire_forcing_assets.py --download # 仅补下载缺失论文/原始表
+python ../EMH-report/run.py papers/fire_forcing_assets.py --download-code # 恢复作者 BrC 源码缓存，校验后解压
 python -m src.simulations list --task xu_2026_fire_chemistry
 python -m src.simulations check kramer_2026_rfmip2
 python -m src.simulations build

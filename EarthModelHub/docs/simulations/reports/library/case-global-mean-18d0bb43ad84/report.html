@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate-REF · CMIP7 全球年均气温数值回归 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>Climate-REF · CMIP7 全球年均气温数值回归</h1>
+<p><strong>5 个年度均通过。</strong> 2000–2004 年的最大绝对偏差为 5.68e-14 K，低于 1 × 10⁻⁹ K 的容差。案例使用合成数据，仅检验 CMIP7 入库、变量配对及面积加权计算。没有使用观测资料，不能据此判断真实模式表现或认定通过 CMIP7 AFT 评估。</p>
+<p><img src="figures/global-mean.png" alt="左栏为解析值，右栏为 EMH 实跑结果。两栏使用相同的年份和温度刻度。" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>解析值 (K)</th>
+<th>EMH 实跑 (K)</th>
+<th>实跑减解析值 (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2000</td>
+<td>283.00</td>
+<td>283.00</td>
+<td>5.68e-14</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>283.50</td>
+<td>283.50</td>
+<td>5.68e-14</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>282.75</td>
+<td>282.75</td>
+<td>5.68e-14</td>
+</tr>
+<tr>
+<td>2003</td>
+<td>283.75</td>
+<td>283.75</td>
+<td>5.68e-14</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>284.00</td>
+<td>284.00</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/annual.csv">下载逐年结果与偏差 CSV</a></p>
+<h2>如何得到左栏的解析值</h2>
+<p>全球网格由三个等纬宽的纬带和四个等经宽的经度区间组成。三个纬带从南到北的基础气温分别为 272、294、272 K，球面面积之比为 1∶2∶1。基础全球均值为 (272 + 2 × 294 + 272) / 4 = 283 K。若把格点等权平均，会得到 279.33 K，因此这个案例能检出遗漏面积权重的错误。</p>
+<p>每年 12 个月均为 30 天，季节项年均为零。在基础值上依次叠加 0、0.50、−0.25、0.75 和 1.00 K 即得到左栏。两栏均覆盖全球全部 12 个格点，使用相同的近地面高度和 360_day 日历，无缺测、重网格或额外掩码。</p>
+<h2>如何核对右栏</h2>
+<p><a href="https://github.com/Climate-REF/climate-ref/blob/e7df234f1d2eb225288fd96b765ddfc633c6a4eb/packages/climate-ref-example/src/climate_ref_example/example.py">上游 Example 诊断</a> 读取月均 tas 和固定场 areacella，先做年平均，再按格点面积加权。右栏取自原生 annual_mean_global_mean_timeseries.nc。报告另从归档输入先算逐月空间均值，再按年平均，两种顺序均与解析值相符。上游示例在 CMEC 中将均方根误差和平均偏差写成固定的 0。REF 日志提示该占位值未通过受控词表检查。表中的偏差由 NetCDF 实测值减去解析值计算，未使用这些占位分数。</p>
+<h2>复算凭据</h2>
+<ul>
+<li>案例 <code>@climate_ref_cmip7/climate_ref/v0.21.0/global_mean</code></li>
+<li>运行 <code>61c50d6719804b7ab9c23a8824b403b4</code>，诊断完成时间 <code>2026-12-16T01:42:01.437847+00:00</code></li>
+<li>Climate-REF v0.21.0，上游提交 <code>e7df234f1d2eb225288fd96b765ddfc633c6a4eb</code></li>
+<li>诊断 <code>example/global-mean-timeseries</code></li>
+<li>从 EMH 根目录加载站点环境和 EMH-config 后执行 <code>python -m src.simulations reproduce @climate_ref_cmip7/climate_ref/v0.21.0/global_mean --execute</code>。每次运行单独归档。</li>
+</ul>
+<h3>文件 SHA-256</h3>
+<ul>
+<li>areacella.nc  <code>96f124ff0e2594bcd1c87a45df3f1b363f73a3c5f6e1957ffdca25289730383c</code></li>
+<li>tas.nc  <code>7d7893f8f12e9a8b39b53a78ae7f2887267131d6aa2c1ae274f99da3e4eb53e8</code></li>
+<li>年均结果  <code>08b9b7de7216df8b03e01ed9c5a77757fc460476d652e2ce5a10699834b932be</code></li>
+<li>输入生成及运行脚本  <code>308fcb6c83039bf2dac79054793562c8f57926d1faa6d57c102a8c26dd296185</code></li>
+</ul>
+</article></main></body></html>

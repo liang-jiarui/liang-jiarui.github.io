@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大湾区 CAMx 7.32 逐小时三维 OSAT 单日对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>大湾区 CAMx 7.32 逐小时三维 OSAT 单日对照</h1>
+<p><strong>ACTUAL · 2023 年 4 月 13 日 00 UTC 至次日 00 UTC · 北京时间 13 日 08 时至 14 日 08 时，末端不含</strong></p>
+<blockquote>
+<p>同日起转时，7.32 的地面总臭氧比 6.20 高 1.87 ppbv，2–5 km 高 1.66 ppbv。两版地面八区火源归因均不足 0.002 ppbv，远低于此前已连续模拟约一个月的 6.20 结果。首日结果主要用于核验迁移。</p>
+</blockquote>
+<h2>同一批输入得到的 24 小时均值</h2>
+<table>
+<thead>
+<tr>
+<th>大湾区面积加权，ppbv</th>
+<th style="text-align:right">6.20 同日起转</th>
+<th style="text-align:right">7.32 同日起转</th>
+<th style="text-align:right">7.32 减 6.20</th>
+<th style="text-align:right">6.20 原连续模拟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面 O₃</td>
+<td style="text-align:right">35.710</td>
+<td style="text-align:right">37.577</td>
+<td style="text-align:right">+1.867</td>
+<td style="text-align:right">30.752</td>
+</tr>
+<tr>
+<td>0–1 km O₃</td>
+<td style="text-align:right">44.683</td>
+<td style="text-align:right">47.008</td>
+<td style="text-align:right">+2.325</td>
+<td style="text-align:right">47.107</td>
+</tr>
+<tr>
+<td>2–5 km O₃</td>
+<td style="text-align:right">50.322</td>
+<td style="text-align:right">51.984</td>
+<td style="text-align:right">+1.661</td>
+<td style="text-align:right">72.889</td>
+</tr>
+<tr>
+<td>地面 CO</td>
+<td style="text-align:right">156.27</td>
+<td style="text-align:right">151.89</td>
+<td style="text-align:right">−4.38</td>
+<td style="text-align:right">179.09</td>
+</tr>
+<tr>
+<td>地面八区火源 O₃</td>
+<td style="text-align:right">0.001463</td>
+<td style="text-align:right">0.001119</td>
+<td style="text-align:right">−0.000343</td>
+<td style="text-align:right">1.724610</td>
+</tr>
+<tr>
+<td>地面全域火源 O₃</td>
+<td style="text-align:right">0.003665</td>
+<td style="text-align:right">0.003201</td>
+<td style="text-align:right">−0.000465</td>
+<td style="text-align:right">1.944286</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/paired.png" alt="地面逐小时总臭氧与八区火源归因" loading="lazy" /></p>
+<p>右图使用 pptv，1,000 pptv 等于 1 ppbv。两版地面 O₃ 的小时序列相关系数为 0.999，均方根差 1.99 ppbv。新旧版本均沿用原始静态初边界场，同日从零开始累积火源标签。7.32 的地面初始场归因仍有 33.765 ppbv，约占总量的 90%。最后一列包含 3 月 13 日以来的输送与化学历史，仅供判断起转影响。</p>
+<p>本次采用 108/27 km 双域和 14 层。内域匹配 32 × 24 个有效网格，剔除 6.20 文件外圈。大湾区为原 11 市面积权重，地面指最低模式层，高空按离地层顶高度和目标区间重叠厚度加权。这里的 UTC 日均值与北京时间 MDA8 不能直接比较。</p>
+<p>&lt;!-- page --&gt;</p>
+<h2>高空信号先增强，日终仍在增加</h2>
+<p><img src="figures/profiles.png" alt="逐小时总臭氧和 7.32 八区火源归因" loading="lazy" /></p>
+<p>首日 7.32 八区火源归因在 2–5 km 平均为 <strong>0.143 ppbv</strong>，在 0–1 km 为 <strong>0.057 ppbv</strong>。2–5 km 的贡献主要来自老挝 0.061、缅甸 0.036、第 6 区 0.024 和越南 0.022 ppbv。第 6 区包含印度东北八邦、孟加拉国和不丹。末小时 2–5 km 达 1.072 ppbv，地面为 0.00616 ppbv。下左图为非线性色阶，便于显示弱信号。</p>
+<h3>4 月 14 日 08 时的三维瞬时对照</h3>
+<table>
+<thead>
+<tr>
+<th>大湾区，ppbv</th>
+<th style="text-align:right">6.20 同日起转</th>
+<th style="text-align:right">7.32 同日起转</th>
+<th style="text-align:right">6.20 原连续模拟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面总 O₃</td>
+<td style="text-align:right">25.66</td>
+<td style="text-align:right">27.36</td>
+<td style="text-align:right">20.34</td>
+</tr>
+<tr>
+<td>2–5 km 总 O₃</td>
+<td style="text-align:right">53.30</td>
+<td style="text-align:right">55.90</td>
+<td style="text-align:right">73.94</td>
+</tr>
+<tr>
+<td>地面八区火源 O₃</td>
+<td style="text-align:right">0.00862</td>
+<td style="text-align:right">0.00662</td>
+<td style="text-align:right">0.95741</td>
+</tr>
+<tr>
+<td>2–5 km 八区火源 O₃</td>
+<td style="text-align:right">1.188</td>
+<td style="text-align:right">1.282</td>
+<td style="text-align:right">13.953</td>
+</tr>
+</tbody>
+</table>
+<p>6.20 仅有逐小时地面 OSAT，故两版的高空火源比较统一使用日终三维重启场，按同时刻温压换算。两版均有逐小时三维总浓度。OSAT 归因反映实际情景中各源的臭氧份额。异常火排放引起的净响应须另用 ACTUAL 减 EVENT-CLIM 计算，单日不能确定输送滞后峰值。</p>
+<p>&lt;!-- page --&gt;</p>
+<h2>迁移核验与复算依据</h2>
+<p><strong>输入与机制。</strong> 沿用 6.20 的气象、静态初边界、非火网格排放、源区图及 GFAS 点源，共 2,562 个点源记录。沿用火点底顶高和负 KCELL 区号。原核查中八区 CO 约 15.1% 未提供完整烟羽高度，沿用近地注入假设。两版按日志核对了 21 个共同排放物种、双域、24 小时，共 1,008 组记录，网格排放一致，点源相对差低于 0.02%。</p>
+<p>6.20 用 CB05 + CF，7.32 用 CB6r4 + CF3、SOAP3 SIMPLE NoEvap。基于同日 OMI 臭氧柱重算 23 个光解反应，复算文件逐字节相同。旧清单无 I₂ 和 HOI，7.32 采用 Inline_Ix_Emissions = BYPASS。未重建 CB6r4 专用排放清单。版本差值综合了化学、光解及数值处理变化，不能单独解释为某一机制的作用。</p>
+<p><strong>点源映射。</strong> 原版二进制点源读取路径将排放物种序号用于按模式物种排列的 OSAT 系数表。总排放存在，但火源组全部落到数值下限。针对本案例单独编译 .gba 副本，在 rdptgrp.f 和 sumgrps.f 按物种名称匹配。保留标准版本和输入原件。修正后 23 区火源氮氧化物诊断量与 6.20 逐区一致。VOC 的机制分组及系数有差异。单线程修正前后，内域 O₃ 的逐格最大小时差为 0.0111 ppbv，大湾区地面最大小时差为 0.00033 ppbv。</p>
+<p><strong>闭合与复跑。</strong> 逐小时逐层相加 96 项 O₃ 标签，包括初始、边界及两组各 23 区的 O3N 和 O3V。7.32 两域有效单元的最大闭合误差为 0.000023 ppbv。只看闭合无法发现源组错配。两次相同配置的八线程试跑，大湾区地面最大小时差达 3.885 ppbv，故本文采用单线程配对。6.20 和 7.32 配对作业分别为 361808 与 361807，负对照为 361806。修正只在本案例的二进制非压缩点源和臭氧追踪设置下核验。</p>
+<h3>数据表</h3>
+<p><a href="tables/stats.csv">比较指标</a> · <a href="tables/hourly.csv">逐小时分层</a> · <a href="tables/layers.csv">14 个模式层</a> · <a href="tables/profiles.csv">500 m 剖面</a> · <a href="tables/instant.csv">末时瞬时值</a> · <a href="tables/emissions.csv">分区排放诊断</a> · <a href="tables/mass.csv">排放平衡</a> · <a href="tables/regression.csv">复跑差异</a></p>
+<p>浓度列均为 ppbv。620 和 732 为同日冷启动，continuous 为原连续 6.20。fire8 包含第 1–8 区，fire23 为所有地区，area1 至 area8 依次为缅甸、老挝、泰国、越南、柬埔寨、第 6 区、尼泊尔和北阿坎德邦、印度其余地区。留空表示缺少对应输出。</p>
+</article></main></body></html>

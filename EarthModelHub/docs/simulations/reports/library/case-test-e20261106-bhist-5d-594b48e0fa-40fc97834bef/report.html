@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHIST 五天积分：从 1850 年 1 月强迫到海洋结果 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>BHIST 五天积分：从 1850 年 1 月强迫到海洋结果</h1>
+<p>案例 <code>test_e20261106_BHIST_5d</code>，CESM 2.3 alpha17e，compset <code>BHIST</code>，网格 <code>f19_g17</code>。长名是 <code>HIST_CAM60_CLM50%BGC-CROP_CICE_POP2%ECO_MOSART_CISM2%GRIS-NOEVOLVE_WW3_SESP_BGC%BDRD</code>。积分从 1850-01-01 到 1850-01-06，共 5 天，no-leap 日历。作业 <code>328408</code> 在 <code>comput26</code>、32 核上完成，模型执行约 47 分 34 秒。同一次提交前的作业 <code>328369</code> 因 MPI 绑核失败退出，没有产出。</p>
+<p>这是全耦合历史试验，没有 DATM 气象强迫。大气、陆面、海洋、海冰同时积分，海表热盐通量由耦合器每 30 分钟交换。<code>pop_in</code> 里虽然列了气候态热通量和淡水通量文件，对应的 <code>shf_data_type</code> 和 <code>sfwf_data_type</code> 都是 <code>none</code>，<code>lcoupled = .true.</code>，这两份气候态不驱动海表。</p>
+<p>5 天短于月历史的输出周期。大气、陆面、海冰、径流的 <code>hist/</code> 是空的。可分析的模拟结果是 POP 日平均：物理场 <code>pop.h.nday1</code> 和生态场 <code>pop.h.ecosys.nday1</code>，各 5 个日平均。下面先看这 5 天实际读入的边界，再看海洋场。图由 <code>scripts/cesm/bhist_figures.py</code> 从案例 namelist 指向的输入文件和归档历史场算出。排放和碳通量的“年总量”都是把该月速率乘 365 天，用来和全年平均并排，不是模式自己积分出来的年预算。</p>
+<h2>1850 年 1 月读入的边界</h2>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>文件</th>
+<th>这 5 天取的时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO₂、CH₄、N₂O、CFC 下边界</td>
+<td><code>LBC_1750-2015_CMIP6_GlobAnnAvg_c180926.nc</code></td>
+<td>1849-07-02 与 1850-07-02 之间</td>
+</tr>
+<tr>
+<td>太阳光谱和总辐照度</td>
+<td><code>SolarForcingCMIP6_18491230-23000102_c20200615.nc</code></td>
+<td>1850-01-01 至 01-05 逐日</td>
+</tr>
+<tr>
+<td>地面人为和生物质燃烧排放</td>
+<td>CMIP6 1750–2015，1.9°×2.5°</td>
+<td>文件中的 1850 年 1 月</td>
+</tr>
+<tr>
+<td>飞机 CO₂</td>
+<td><code>emissions-cmip6_CO2_anthro_ac_...nc</code></td>
+<td>1850 年 1 月，通量为 0</td>
+</tr>
+<tr>
+<td>平流层臭氧和气溶胶</td>
+<td><code>ozone_strataero_WACCM_L70_zm5day_...nc</code></td>
+<td>1850-01-01 起的 5 日纬向场</td>
+</tr>
+<tr>
+<td>氮沉降</td>
+<td>WACCM 集合平均月资料，1850–2015</td>
+<td>1850 年 1 月</td>
+</tr>
+<tr>
+<td>土地利用</td>
+<td><code>landuse.timeseries_1.9x2.5_SSP2-4.5_1850-2100_...nc</code></td>
+<td>1850 年切片</td>
+</tr>
+<tr>
+<td>人口密度</td>
+<td>HYDE 3.2 / Li 2017，1850–2016</td>
+<td>1850 年</td>
+</tr>
+<tr>
+<td>闪电火源</td>
+<td>NASA LIS 1995–2011 气候态</td>
+<td>整年重复，不随 1850 变化</td>
+</tr>
+</tbody>
+</table>
+<p>大气初值是 <code>b.e20.B1850.f19_g17</code> 第 301 年 1 月 1 日。陆面初值从 <code>0.9×1.25</code> 的 B1850 BGC-Crop 第 161 年插值到 <code>f19</code>。海洋温盐初值是 WOA13 一月气候态。海冰初值来自 <code>b.e15.B1850G.f09_g16</code> 第 41 年 1 月 1 日，源网格和本次 <code>gx1v7</code> 不同。因此这 5 天主要是这些初值在 1850 年边界下的调整。</p>
+<h2>温室气体和太阳</h2>
+<p>下边界在每个纬度上是同一个全球值。1850 年位于历史上升段的起点。</p>
+<p><img src="figures/forcing_ghg.png" alt="CMIP6 温室气体下边界" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>气体</th>
+<th style="text-align:right">1750</th>
+<th style="text-align:right">1850</th>
+<th style="text-align:right">2014</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO₂</td>
+<td style="text-align:right">277.15 ppm</td>
+<td style="text-align:right">284.32 ppm</td>
+<td style="text-align:right">397.55 ppm</td>
+</tr>
+<tr>
+<td>CH₄</td>
+<td style="text-align:right">731.4 ppb</td>
+<td style="text-align:right">808.2 ppb</td>
+<td style="text-align:right">1831 ppb</td>
+</tr>
+<tr>
+<td>N₂O</td>
+<td style="text-align:right">273.86 ppb</td>
+<td style="text-align:right">273.02 ppb</td>
+<td style="text-align:right">326.99 ppb</td>
+</tr>
+<tr>
+<td>CFC-12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">521 ppt</td>
+</tr>
+<tr>
+<td>CFC-11 当量</td>
+<td style="text-align:right">32.11 ppt</td>
+<td style="text-align:right">32.11 ppt</td>
+<td style="text-align:right">809 ppt</td>
+</tr>
+</tbody>
+</table>
+<p>N₂O 在这份文件里于 1850 年附近有一个浅的低值，之后才随 20 世纪上升。CFC-12 在 1850 年是 0。CFC-11 当量从 1750 到 1850 都停在 32.1 ppt，这个底值写在文件里；明显上升从 20 世纪中叶开始，1990 年是 616 ppt。</p>
+<p><img src="figures/forcing_solar.png" alt="太阳总辐照度" loading="lazy" /></p>
+<p>1850 年年平均总辐照度 1360.87 W m⁻²，2014 年 1361.27 W m⁻²。1850 年 1 月 1–5 日逐日为 1360.87、1360.92、1360.76、1360.90、1360.86 W m⁻²，5 日平均 1360.86 W m⁻²。日变化只有 0.16 W m⁻²，下图的纵坐标把 1360 的底值移走了，起伏被放大。年序列上的 11 年周期清楚，1850 年不在后来那些高峰上。</p>
+<h2>地面排放</h2>
+<p>全球曲线把每月速率按 365 天合成年总量。红线是本次积分的年份。1850 年的人为排放还在历史序列的底部。</p>
+<p><img src="figures/forcing_emission_global.png" alt="排放全球总量" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>排放</th>
+<th style="text-align:right">1850 年 1 月折合</th>
+<th style="text-align:right">1850 全年</th>
+<th style="text-align:right">2014 全年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人为地面 CO₂</td>
+<td style="text-align:right">74.2 Tg C yr⁻¹</td>
+<td style="text-align:right">51.3 Tg C yr⁻¹</td>
+<td style="text-align:right">9518 Tg C yr⁻¹</td>
+</tr>
+<tr>
+<td>飞机 CO₂</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">204 Tg C yr⁻¹</td>
+</tr>
+<tr>
+<td>人为黑碳</td>
+<td style="text-align:right">1.50 Tg C yr⁻¹</td>
+<td style="text-align:right">0.94 Tg C yr⁻¹</td>
+<td style="text-align:right">8.01 Tg C yr⁻¹</td>
+</tr>
+<tr>
+<td>生物质燃烧黑碳</td>
+<td style="text-align:right">1.95 Tg C yr⁻¹</td>
+<td style="text-align:right">1.66 Tg C yr⁻¹</td>
+<td style="text-align:right">1.74 Tg C yr⁻¹</td>
+</tr>
+<tr>
+<td>人为有机碳</td>
+<td style="text-align:right">10.2 Tg C yr⁻¹</td>
+<td style="text-align:right">5.98 Tg C yr⁻¹</td>
+<td style="text-align:right">27.6 Tg C yr⁻¹</td>
+</tr>
+<tr>
+<td>生物质燃烧有机碳</td>
+<td style="text-align:right">19.6 Tg C yr⁻¹</td>
+<td style="text-align:right">19.8 Tg C yr⁻¹</td>
+<td style="text-align:right">23.1 Tg C yr⁻¹</td>
+</tr>
+<tr>
+<td>生物质燃烧 SO₂</td>
+<td style="text-align:right">1.11 Tg S yr⁻¹</td>
+<td style="text-align:right">1.02 Tg S yr⁻¹</td>
+<td style="text-align:right">1.09 Tg S yr⁻¹</td>
+</tr>
+<tr>
+<td>农业、船舶、居民 SO₂</td>
+<td style="text-align:right">0.87 Tg S yr⁻¹</td>
+<td style="text-align:right">0.51 Tg S yr⁻¹</td>
+<td style="text-align:right">10.2 Tg S yr⁻¹</td>
+</tr>
+<tr>
+<td>能源和工业 SO₂</td>
+<td style="text-align:right">0.84 Tg S yr⁻¹</td>
+<td style="text-align:right">0.70 Tg S yr⁻¹</td>
+<td style="text-align:right">44.3 Tg S yr⁻¹</td>
+</tr>
+</tbody>
+</table>
+<p>1850 年人为 CO₂ 全年 0.051 Pg C，和 19 世纪中叶的化石排放同一量级；2014 年 9.52 Pg C。1 月折合 0.074 Pg C yr⁻¹，高于全年，对应北半球取暖季。飞机 CO₂ 在 1850 年整年为 0，2014 年 0.204 Pg C yr⁻¹。</p>
+<p>生物质燃烧黑碳从 1850 到 2014 几乎不涨，年际起伏来自清单里的火灾年。人为黑碳和两类人为 SO₂ 则在 20 世纪明显上升。能源和工业是 2014 年人为 SO₂ 的大头；上图右下角只画了农业、船舶和居民，所以 2014 年停在约 10 Tg S，没有包含 44 Tg S 的能源工业源。两类地面人为 SO₂ 在 1850 年差不多，加在一起约 1.2 Tg S yr⁻¹。连续火山的 SO₂ 是另一条垂直排放，这次没有折进上表。</p>
+<p><img src="figures/forcing_emission_maps.png" alt="1850 年 1 月地面排放" loading="lazy" /></p>
+<p>1850 年 1 月的人为 CO₂ 集中在西欧、美国东部和东亚，热带和大洋基本是空的。生物质燃烧黑碳和有机碳集中在热带非洲、东南亚和澳大利亚北部，符合这份清单里年初的火季。左下角的 SO₂ 是农业、船舶和居民，高值在欧洲、美国东部和东亚；能源工业源的分布没有画在这张图上，总量见上表。</p>
+<h2>陆面、人口、氮沉降和臭氧</h2>
+<p><img src="figures/forcing_land.png" alt="陆面边界" loading="lazy" /></p>
+<p>1850 年土地利用时间序列给出的陆地面积是 1.490×10⁸ km²。作物占陆地 4.95%，约 7.37×10⁶ km²，高值在印度、东亚、欧洲和美国东部。城市占陆地 0.72%，湖泊占 1.80%。同一年的 HYDE 人口密度合计 13.4 亿人，陆地平均 8.2 人 km⁻²，和作物带重合。这份土地利用文件名带 SSP2-4.5，情景分叉在 2015 年之后；1850 年切片仍是历史起点。</p>
+<p>火模块的闪电用的是 1995–2011 年 LIS 气候态，1850 年也重复这份现代气候态。</p>
+<p>氮沉降 <code>NDEP_month</code> 的单位是 g N m⁻² s⁻¹。1850 年 1 月的速率若维持全年，全球为 30.6 Tg N yr⁻¹。图上的高值在热带非洲、印度和东亚，1 月的海洋大部接近空白。这个量级和工业化前活性氮沉降同一档，空间型也和当时的生物质燃烧、农业区一致。</p>
+<p><img src="figures/forcing_ozone.png" alt="1850 年 1 月 1 日纬向臭氧" loading="lazy" /></p>
+<p>规定臭氧取 1850-01-01 的 5 日纬向场。色标是对数，才能同时看见平流层和近地面。整层最大约 9.5 ppm，在平流层上层。最底层（约 993 hPa）纬向平均 16.0 ppb，50°S–50°N 为 14.3 ppb。100 hPa 以下各层按气压加权的平均是 51 ppb，这一层范围含有低平流层，所以高于近地面。</p>
+<h2>五天海洋结果</h2>
+<p>日平均从 1850-01-01 到 01-05。图把 <code>gx1v7</code> 分到 2°×1° 上，只用于显示；下面的全球和分区数字在原生网格上按 <code>TAREA</code> 加权，海洋面积 3.605×10¹⁴ m²。温盐的第一天紧挨 WOA13 一月初值，随后 4 天是耦合调整。</p>
+<p><img src="figures/ocean_physical.png" alt="海洋物理场" loading="lazy" /></p>
+<p>海表温度具有一月的结构：暖池和副热带偏暖，北半球高纬和南大洋偏冷，海冰边缘接近冰点。5 天里全球平均从 18.13°C 到 18.14°C。30°S–30°N 维持在 25.89–25.91°C。50°N 以北从 1.69°C 降到 1.50°C，50°S 以南在 2.5–2.6°C。全场范围 −1.93°C 到 31.0°C。</p>
+<p>1 月 5 日减 1 月 1 日的面积平均只有 +0.007°C，均方根 0.33°C。局地极值是 −4.8°C 和 +3.7°C，出现在南大洋锋面、湾流和黑潮一带。这是初值和对耦合器通量的调整，对应不了 1850 年那 0.05 Pg C 的化石排放。</p>
+<p>海表盐度全球从 34.625 g kg⁻¹ 升到 34.641 g kg⁻¹，5 天增加 0.017 g kg⁻¹。副热带和地中海偏咸、高纬偏淡的结构保持着。密度混合层从 35 m 加深到 43 m；50°N 以北从 59 m 到 75 m，北半球一月的对流加深能看出来。</p>
+<p><img src="figures/ocean_ecosystem.png" alt="海洋生态" loading="lazy" /></p>
+<p>表层叶绿素全球从 0.211 升到 0.270 mg m⁻³。50°S 以南从 0.60 升到 0.70 mg m⁻³，50°N 以北只有 0.024–0.028 mg m⁻³。一月是南半球生长季、北半球冬季，这个对比和季节一致，也和 WOA 温盐初值上的生态初值一致。三种浮游植物的固碳全球从 0.417 升到 0.466 g C m⁻² day⁻¹。把这 5 天平均乘 365 天得到 58 Pg C yr⁻¹，落在观测估计的海洋净初级生产附近，但它是一月速率的外推，南半球夏季占得偏重。</p>
+<p>海气 (p)CO₂ 差（海洋减大气）全球为 −9.3 到 −7.3 ppmv，热带从 +3.2 升到 +5.4 ppmv。对应的 CO₂ 通量全球为 +0.54 到 +0.39 mol m⁻² yr⁻¹，正值进入海洋。热带接近 0 并略有释放，50°N 以北吸收约 1–2 mol m⁻² yr⁻¹。5 日平均换算的全球吸收是 1.84 Pg C yr⁻¹。这是一月冷水吸收偏强时的速率，而且碳库来自初值、大气 CO₂ 只有 284 ppm，不能当成 1850 年的全年海气碳收支。</p>
+<p><img src="figures/ocean_timeseries.png" alt="海洋日序列" loading="lazy" /></p>
+<p>生态模块用的海冰覆盖率全球从 0.062 降到 0.056。50°N 以北从 0.489 降到 0.471，50°S 以南从 0.199 降到 0.160，热带为 0。南半球一月海冰退后符合季节；北半球在隆冬略退，和海冰初值来自另一套网格有关，前几天是在重新贴合耦合器。</p>
+<p>盐度图的纵坐标只跨了 0.02 g kg⁻¹，所以每天的上升看起来陡，实际变化是 0.017 g kg⁻¹。</p>
+<h2>这 5 天说明什么</h2>
+<p>边界处于 CMIP6 历史的起点：CO₂ 284.3 ppm，人为 CO₂ 全年 0.051 Pg C，飞机为零，人为 SO₂ 约 1.2 Tg S yr⁻¹，生物质燃烧已经和 2014 年同一量级。太阳总辐照度稳定在 1360.9 W m⁻² 附近。陆地上 1850 年的作物、人口和氮沉降分布彼此一致。</p>
+<p>海洋场在这套边界上是完整、有限、具有一月气候结构的。温度、盐度、混合层、南半球高叶绿素、热带偏正的 (p)CO₂ 差和高纬吸收，都和初值及季节对得上。全球温度 5 天只漂移了千分之几度。</p>
+<p>大气和陆面没有月历史，所以排放和臭氧没有直接的大气响应可画。日志里有 51 条 MARBL 警告，都是个别副热带格点上碎屑磷收支超过内部阈值，积分仍然正常结束并写出了 1850-01-06 的各分量重启。按 5 天耗时线性外推约 58 小时每个模拟年，初始化占的比例在短测里偏高。</p>
+</article></main></body></html>

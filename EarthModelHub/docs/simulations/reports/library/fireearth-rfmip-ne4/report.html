@@ -319,7 +319,7 @@
 <h2>可复算数据</h2>
 <p><a href="tables/annual-global.csv">全球逐年辐射诊断 CSV</a> · <a href="tables/diagnostics.json">完整验收与统计量 JSON</a> · <a href="tables/cmip6-rfmip-smith2020.csv">CMIP6 多模型 ERF CSV</a></p>
 <p>从 EarthModelHub 根目录运行分析脚本。按两份 ESGF 清单将 CESM2 数据放入 <code>CESM2_DIR</code>，将 IPSL-CM6A-LR、MIROC6 和 NorESM2-LM 数据放入 <code>CMIP6_SPATIAL_DIR</code>。<code>COASTLINE_GEOJSON</code> 为 Natural Earth 1:110m 海岸线文件。<a href="tables/cesm2-files.json">CESM2 文件清单</a> · <a href="tables/cmip6-spatial-files.json">其余模式文件清单</a> · <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/">Natural Earth 海岸线</a></p>
-<pre><code class="language-bash">python scripts/e3sm/analyze_rfmip_ne4.py \
+<pre><code class="language-bash">python ../EMH-report/run.py e3sm/analyze_rfmip_ne4.py \
   --cesm2 &quot;$CESM2_DIR&quot; --cmip6-spatial &quot;$CMIP6_SPATIAL_DIR&quot; \
   --coastline &quot;$COASTLINE_GEOJSON&quot;
 </code></pre>

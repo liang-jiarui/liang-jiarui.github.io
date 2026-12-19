@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYSPLIT · Stein 2015 · 全文图表与 SI 对照（部分复现） · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Paper reproduction</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>HYSPLIT · Stein 2015 论文复现</h1>
+<p><a href="../../library/stein-2015-hysplit/report.pdf">论文 PDF</a> · <a href="../../library/stein-2015-hysplit-si/report.pdf">SI 原文</a> · <a href="tables/table3.csv">表 3 数值</a> · <a href="https://doi.org/10.1175/BAMS-D-14-00110.1">正文 DOI</a></p>
+<p><a href="#%E8%A1%A8-3--%E5%85%AD%E6%AC%A1-captex-%E7%9A%84-rank">表 3</a> · <a href="#%E5%9B%BE-3--cord%C3%B3n-caulle-%E7%81%AB%E5%B1%B1%E7%81%B0">图 3</a> · <a href="#%E5%9B%BE-4--%E7%A6%8F%E5%B2%9B%E5%8E%86%E5%8F%B2%E7%8E%AF%E5%A2%83%E7%A4%BA%E8%B8%AA">图 4</a> · <a href="#%E5%9B%BE-2--%E5%90%8C%E4%B8%80%E9%87%8A%E6%94%BE%E7%9A%84%E5%85%B6%E4%BB%96%E9%A9%B1%E5%8A%A8%E4%B8%8E%E6%B7%B7%E5%90%88%E6%96%B9%E6%A1%88">图 2 其他方案</a> · <a href="#%E5%9B%BE-1%E8%A1%A8-1-%E5%92%8C%E8%A1%A8-2--%E8%B5%84%E6%96%99%E9%87%8D%E5%BB%BA">图 1 与表 1–2</a> · <a href="#%E6%AD%A3%E6%96%87%E5%85%AC%E5%BC%8F-14">正文公式</a> · <a href="#si--es1es34-%E9%80%90%E5%BC%8F%E6%A3%80%E6%9F%A5">SI 公式</a> · <a href="#%E9%99%84%E5%BD%95--%E5%9B%9B%E9%A1%B9%E7%8B%AC%E7%AB%8B%E7%9F%AD%E6%B5%8B">短测</a></p>
+<p><strong>部分复现 · 待核查。</strong> 左栏固定为原文，右栏为 EMH 实跑或明确标出的资料重建。图 2 底色为 PMCH，圆点为实测，单位 pg/m³。点击任一面板查看并排大图。</p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · Dayton · WRF 9 km · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-wrf09_kc-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-wrf09_kc-paired.png"><img src="figures/fig2a-wrf09_kc-right.png" alt="EMH Dayton · WRF 9 km · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>91.6%</strong>。测站 r 为 0.734，平均偏差 +104.4，RMSE 1860.6 pg/m³。 同窗 Rank 2.63。 <strong>部分粒子移出驱动范围。</strong> <a href="figures/fig2a-wrf09_kc-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-wrf09_kc-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-wrf09_kc-footprint.csv">图面交集 793 点，并集 866 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2b · CAPTEX-7</th>
+<th>EMH · Sudbury · NARR 32 km · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2b-narr_kc-paired.png"><img src="figures/fig2b-left.png" alt="原文 Fig. 2b · CAPTEX-7" loading="lazy" /></a></td>
+<td><a href="figures/fig2b-narr_kc-paired.png"><img src="figures/fig2b-narr_kc-right.png" alt="EMH Sudbury · NARR 32 km · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-10-29 06 UTC · Sudbury · 183 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>76.1%</strong>。测站 r 为 0.479，平均偏差 -156.4，RMSE 1084.6 pg/m³。 同窗 Rank 1.42。 <a href="figures/fig2b-narr_kc-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2b-narr_kc-pairs.csv">57 站 · 266 条配对</a> · <a href="tables/fig2b-narr_kc-footprint.csv">图面交集 521 点，并集 685 点</a></p>
+<p>两图统一展示 Kantha–Clayson（KC）方案。Dayton 采用公开教程的 WRF 9 km，Sudbury 采用可获得的 NARR 32 km。论文没有明确图 2 各分图对应表 3 的哪一列。图面交并比衡量着色区域重叠程度，测站指标来自独立观测。</p>
+<p><strong>固定 48 小时窗口。</strong> Dayton 与 Sudbury 分别有 329 和 266 条有效站次。逐条核对同一次释放各方案的站号、坐标、起止时间及观测值后，按同一套 NOAA 程序评分。旧版 RP 的 Rank 分别为 2.54 与 1.27。<a href="tables/rank48.csv">全部 11 组同窗结果与分项</a>可与下方逐图配对表交叉核对。表 3 各组使用各自可用的时段，不能直接互换。</p>
+<h2 id="表-3--六次-captex-的-rank">表 3 · 六次 CAPTEX 的 Rank</h2>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Table 3 · WRF 9 km</th>
+<th>EMH · 相同列序 · 评分与差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/table3-paired.png"><img src="figures/table3-left.png" alt="原文 Table 3 · WRF 9 km" loading="lazy" /></a></td>
+<td><a href="figures/table3-paired.png"><img src="figures/table3-right.png" alt="EMH 相同列序 · 评分与差值" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>顺序为瞬时风 TKE、瞬时风 KC、平均风 KC、平均风 TKE。原文共 24 个 Rank。</td>
+<td>括号为模拟减论文。横线表示无对应输出。不同驱动与配对窗口仅供诊断。 <a href="figures/table3-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>论文 · 对应列的 Rank</th>
+<th>EMH · 实跑 Rank、差值与原始配对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAPTEX-1 · 瞬时 KC · 2.49</td>
+<td>RP · <strong>1.06</strong> （-1.43） · <a href="tables/captex1_ct_kc-pairs.csv">395 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 瞬时 KC · 3.11</td>
+<td>RP · <strong>2.58</strong> （-0.53） · <a href="tables/captex2_ct_kc-pairs.csv">400 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 瞬时 KC · 3.11</td>
+<td>NARR · <strong>2.48</strong> （-0.63） · <a href="tables/captex2_narr_kc-pairs.csv">329 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 瞬时 TKE · 2.79</td>
+<td>NARR · <strong>2.39</strong> （-0.40） · <a href="tables/captex2_narr_tke-pairs.csv">329 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 瞬时 KC · 3.11</td>
+<td>WRF09 · <strong>2.63</strong> （-0.48） · <a href="tables/captex2_wrf09_kc-pairs.csv">329 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 瞬时 KC · 3.11</td>
+<td>WRF27 UW · <strong>2.46</strong> （-0.65） · <a href="tables/captex2_wrf27uw_kc-pairs.csv">395 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 瞬时 TKE · 2.79</td>
+<td>WRF27 UW · <strong>2.47</strong> （-0.32） · <a href="tables/captex2_wrf27uw_tke-pairs.csv">395 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 平均 KC · 3.24</td>
+<td>WRF27 MC · <strong>1.87</strong> （-1.37） · <a href="tables/captex2_wrf27mc_kc-pairs.csv">395 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-2 · 平均 TKE · 2.90</td>
+<td>WRF27 MC · <strong>2.31</strong> （-0.59） · <a href="tables/captex2_wrf27mc_tke-pairs.csv">395 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-3 · 瞬时 KC · 1.91</td>
+<td>RP · <strong>0.97</strong> （-0.94） · <a href="tables/captex3_ct_kc-pairs.csv">404 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-4 · 瞬时 KC · 2.31</td>
+<td>RP · <strong>0.97</strong> （-1.34） · <a href="tables/captex4_ct_kc-pairs.csv">367 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-5 · 瞬时 KC · 2.62</td>
+<td>RP · <strong>0.86</strong> （-1.76） · <a href="tables/captex5_ct_kc-pairs.csv">318 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-7 · 瞬时 KC · 2.36</td>
+<td>RP · <strong>1.25</strong> （-1.11） · <a href="tables/captex7_ct_kc-pairs.csv">267 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-7 · 瞬时 KC · 2.36</td>
+<td>NARR · <strong>1.42</strong> （-0.94） · <a href="tables/captex7_narr_kc-pairs.csv">266 站次</a></td>
+</tr>
+<tr>
+<td>CAPTEX-7 · 瞬时 TKE · 2.37</td>
+<td>NARR · <strong>1.44</strong> （-0.93） · <a href="tables/captex7_narr_tke-pairs.csv">266 站次</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 3 覆盖 10/24 个位置，均为替代输入。</strong> 同一位置的不同驱动在上表逐行展示。六次 RP 的 KC 结果相对原文瞬时风 KC 的差值为 -1.76 至 -0.53。其余 14 个位置缺少相应驱动，保留空缺。</p>
+<p><a href="tables/table3-panel.csv">10 个有值位置与差值</a> · <a href="tables/table3.csv">15 组评分分项和论文全 24 项</a> · <a href="tables/table3.json">运行 ID、输入校验和、终点与统计记录</a> · <a href="https://www.ready.noaa.gov/data/web/datem/mdl_stat/captex/gbl1_001.txt">NOAA 官方对照样例</a></p>
+<p>按正文式 (4) 计算，R、FB、FMS 和 KSP 由 <a href="https://www.ready.noaa.gov/data/web/datem/stat_pgm/statmain/">NOAA DATEM statmain</a> 输出。仅修复两处 Fortran 变量名，保留统计逻辑。计算用未舍入的中间量。下表用 NOAA 分发的模式和观测配对文件验证统计程序。该核查不代表论文模拟结果通过验收。</p>
+<table>
+<thead>
+<tr>
+<th>NOAA DATEM 官方样例</th>
+<th>EMH · 重编译后复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R = 0.47</td>
+<td>0.47</td>
+</tr>
+<tr>
+<td>FB = 0.51</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>FMS = 36.74%</td>
+<td>36.74%</td>
+</tr>
+<tr>
+<td>KSP = 71%</td>
+<td>71%</td>
+</tr>
+<tr>
+<td>Rank = 1.63</td>
+<td><strong>1.63</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>驱动和样本窗口影响可比性。</strong> RP 为 2.5°、6 小时再分析，六次分别覆盖 67、70、71、59、53、54 小时，共 2151 个唯一站次。NARR 约 32 km、3 小时，采用 48 小时。两者用风温廓线估计稳定度。NOAA 教程 WRF09 为 48 小时，WRF27 两套均取 64 小时，配对 395 条相同教学观测，全部可在 DATEM 中定位。WRF27 UW 与 MC 的区域和场变量不同，不能把评分差异单独归因于风场平均方法。</p>
+<p><strong>严格复现的缺口</strong>包括原文 WRF 3.5、MYJ、9 km、27 层的逐时归档、表 3 逐次掩码和对应版本。教程 WRF09 头为 158×131，记录 25 个层索引，有热通量和摩擦速度，缺少 TKE。WRF27 UW 与 MC 都记录 34 个层索引，后者有质量耦合通量，原生日志确认读取了时间平均风。部分 WRF 模拟有粒子越出驱动域，域外不再跟踪，可能影响远端浓度。NARR 有 TKE。原文层数与 ARL 层索引不能直接等同，不能据此认定原始驱动一致。<a href="https://www.ready.noaa.gov/documents/Tutorial/html/meteo_data.html">NOAA 教程数据说明</a> · <a href="https://www.ready.noaa.gov/data/web/workshop/2023/Tutorial.zip">教程分发包</a></p>
+<h2 id="图-3--cordón-caulle-火山灰">图 3 · Cordón Caulle 火山灰</h2>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 3 · 2011-06-08 06 UTC</th>
+<th>EMH · GDAS1 · 05–06 UTC 平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig3-paired.png"><img src="figures/fig3-left.png" alt="原文 Fig. 3 · 2011-06-08 06 UTC" loading="lazy" /></a></td>
+<td><a href="figures/fig3-paired.png"><img src="figures/fig3-right.png" alt="EMH GDAS1 · 05–06 UTC 平均" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>灰柱负荷，吨/平方公里。论文在 6 月 4–20 日共释放 2500 万粒子，图示 8 日 06 UTC。</td>
+<td>南部和大西洋上的分支偏长。图内最大值 17.31 t/km²，≥1 t/km² 图面交并比约 <strong>31.3%</strong>。 <a href="figures/fig3-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig3-field.csv">图 3 格点值</a> · <a href="tables/fig3-footprint.csv">着色掩码</a> · <a href="tables/fig3.json">三段运行记录</a></p>
+<p>从原文时刻截断，不模拟未来释放。采用 GDAS 1°、3 小时和 0.25° 浓度网格，0–20 km 平均浓度乘层厚后换算为 t/km²。三段分别从 6 月 4 日 19、6 日 00 和 7 日 00 UTC 开始释放，持续 29、24、30 小时，各设 12 万粒子。三个独立输出的终点、层厚、网格一致后相加。</p>
+<p>依据 <a href="https://doi.org/10.1002/2014JB011478">Bonadonna 等表 1 引述的高度范围</a>取三个代表高度 10.35、9.60、6.15 km，在模型中近似作为离地高度。采用 <a href="https://doi.org/10.1016/j.jvolgeores.2009.01.008">Mastin 高度关系</a>和设定的 2500 kg/m³、5% 细灰比例。四档直径为 0.6、2、6、20 µm，质量占比为 0.8%、6.8%、25.4%、67%（<a href="https://repository.library.noaa.gov/view/noaa/24509/noaa_24509_DS1.pdf">HYSPLIT 灰粒谱</a>）。缺逐时原始柱高和源码对应的排放文件。原图约 2388 点，模拟 4306 点，交集 1596，并集 5098。灰柱达到图示时刻，数值一致性待核查。</p>
+<h2 id="图-4--福岛历史环境示踪">图 4 · 福岛历史环境示踪</h2>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 4 · 原图时间不详</th>
+<th>EMH · 敏感性试验 · 2011-03-20 18–24 UTC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig4-paired.png"><img src="figures/fig4-left.png" alt="原文 Fig. 4 · 原图时间不详" loading="lazy" /></a></td>
+<td><a href="figures/fig4-paired.png"><img src="figures/fig4-right.png" alt="EMH 敏感性试验 · 2011-03-20 18–24 UTC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>颗粒态 Cs-137，0–100 m，mBq/m³，GHDA。图示最大值 5500，正文没有给出图示时刻。</td>
+<td>GDAS1 · 同层同单位，图框内最大值 28636.97。时间与源项未对齐，<strong>不计算匹配分数</strong>。 <a href="figures/fig4-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig4-field.csv">图 4 末时段非零格点</a> · <a href="tables/fig4.json">逐时段核查和运行记录</a></p>
+<p>预先固定末时段，未按图形选择最相似的快照。2011 年 3 月 11 日 18 UTC 至 21 日 00 UTC 共 222 小时，每 6 小时输出。采用 <a href="https://jopss.jaea.go.jp/pdfdata/AA2013-0245.pdf">JAEA 表 15.1</a>的历史排放时序，JST 转 UTC 后按重叠时长积分，6 小时内取活动量加权高度，体源近似为点源。驱动为 GDAS1，1° 全球浓度网格。采用 1 µm 颗粒和沉降近似，TBq/m³ 乘 10¹⁵ 换算为 mBq/m³。正文所引 <a href="https://doi.org/10.1029/2011JD017205">Draxler 与 Rolph 2012</a>采用 0.5° 气象、500 m 浓度层和传输系数矩阵。右图按图 4 印刷层厚运行，未复现该矩阵反演，也不用于实际暴露评估。</p>
+<h2 id="图-2--同一释放的其他驱动与混合方案">图 2 · 同一释放的其他驱动与混合方案</h2>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · WRF27UW · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-wrf27uw_kc-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-wrf27uw_kc-paired.png"><img src="figures/fig2a-wrf27uw_kc-right.png" alt="EMH WRF27UW · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>87.4%</strong>。测站 r 为 0.725，平均偏差 -232.3，RMSE 1881.3 pg/m³。 同窗 Rank 2.42。 <strong>部分粒子移出驱动范围。</strong> <a href="figures/fig2a-wrf27uw_kc-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-wrf27uw_kc-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-wrf27uw_kc-footprint.csv">图面交集 772 点，并集 883 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · WRF27UW · TKE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-wrf27uw_tke-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-wrf27uw_tke-paired.png"><img src="figures/fig2a-wrf27uw_tke-right.png" alt="EMH WRF27UW · TKE" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>87.2%</strong>。测站 r 为 0.575，平均偏差 +52.8，RMSE 2458.1 pg/m³。 同窗 Rank 2.45。 <strong>部分粒子移出驱动范围。</strong> <a href="figures/fig2a-wrf27uw_tke-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-wrf27uw_tke-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-wrf27uw_tke-footprint.csv">图面交集 761 点，并集 873 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · WRF27MC · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-wrf27mc_kc-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-wrf27mc_kc-paired.png"><img src="figures/fig2a-wrf27mc_kc-right.png" alt="EMH WRF27MC · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>71.5%</strong>。测站 r 为 0.296，平均偏差 -327.5，RMSE 2262.3 pg/m³。 同窗 Rank 1.80。 <strong>部分粒子移出驱动范围。</strong> <a href="figures/fig2a-wrf27mc_kc-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-wrf27mc_kc-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-wrf27mc_kc-footprint.csv">图面交集 628 点，并集 878 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · WRF27MC · TKE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-wrf27mc_tke-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-wrf27mc_tke-paired.png"><img src="figures/fig2a-wrf27mc_tke-right.png" alt="EMH WRF27MC · TKE" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>77.4%</strong>。测站 r 为 0.356，平均偏差 +19.8，RMSE 2880.3 pg/m³。 同窗 Rank 2.27。 <strong>部分粒子移出驱动范围。</strong> <a href="figures/fig2a-wrf27mc_tke-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-wrf27mc_tke-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-wrf27mc_tke-footprint.csv">图面交集 665 点，并集 859 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · NARR · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-narr_kc-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-narr_kc-paired.png"><img src="figures/fig2a-narr_kc-right.png" alt="EMH NARR · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>61.0%</strong>。测站 r 为 0.768，平均偏差 -205.3，RMSE 1668.0 pg/m³。 同窗 Rank 2.48。 <a href="figures/fig2a-narr_kc-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-narr_kc-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-narr_kc-footprint.csv">图面交集 581 点，并集 953 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · NARR · TKE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-narr_tke-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-narr_tke-paired.png"><img src="figures/fig2a-narr_tke-right.png" alt="EMH NARR · TKE" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>59.7%</strong>。测站 r 为 0.567，平均偏差 +73.9，RMSE 2480.0 pg/m³。 同窗 Rank 2.39。 <a href="figures/fig2a-narr_tke-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-narr_tke-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-narr_tke-footprint.csv">图面交集 547 点，并集 917 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2a · CAPTEX-2</th>
+<th>EMH · NCEP/NCAR · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2a-paired.png"><img src="figures/fig2a-left.png" alt="原文 Fig. 2a · CAPTEX-2" loading="lazy" /></a></td>
+<td><a href="figures/fig2a-paired.png"><img src="figures/fig2a-right.png" alt="EMH NCEP/NCAR · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-09-25 17 UTC · Dayton · 201 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>65.4%</strong>。测站 r 为 0.682，平均偏差 +37.7，RMSE 1818.2 pg/m³。 同窗 Rank 2.54。 <a href="figures/fig2a-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2a-pairs.csv">68 站 · 329 条配对</a> · <a href="tables/fig2a-footprint.csv">图面交集 660 点，并集 1009 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2b · CAPTEX-7</th>
+<th>EMH · NARR · TKE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2b-narr_tke-paired.png"><img src="figures/fig2b-left.png" alt="原文 Fig. 2b · CAPTEX-7" loading="lazy" /></a></td>
+<td><a href="figures/fig2b-narr_tke-paired.png"><img src="figures/fig2b-narr_tke-right.png" alt="EMH NARR · TKE" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-10-29 06 UTC · Sudbury · 183 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>69.3%</strong>。测站 r 为 0.380，平均偏差 -143.6，RMSE 1305.9 pg/m³。 同窗 Rank 1.44。 <a href="figures/fig2b-narr_tke-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2b-narr_tke-pairs.csv">57 站 · 266 条配对</a> · <a href="tables/fig2b-narr_tke-footprint.csv">图面交集 406 点，并集 586 点</a></p>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 2b · CAPTEX-7</th>
+<th>EMH · NCEP/NCAR · KC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig2b-paired.png"><img src="figures/fig2b-left.png" alt="原文 Fig. 2b · CAPTEX-7" loading="lazy" /></a></td>
+<td><a href="figures/fig2b-paired.png"><img src="figures/fig2b-right.png" alt="EMH NCEP/NCAR · KC" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>1983-10-29 06 UTC · Sudbury · 183 kg。释放 3 小时，近地 100 m，0.25°，48 小时平均。</td>
+<td>图面交并比约 <strong>51.4%</strong>。测站 r 为 -0.012，平均偏差 +107.2，RMSE 3347.2 pg/m³。 同窗 Rank 1.27。 <a href="figures/fig2b-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/fig2b-pairs.csv">57 站 · 266 条配对</a> · <a href="tables/fig2b-footprint.csv">图面交集 339 点，并集 659 点</a></p>
+<p><a href="tables/narr.json">新增 48 小时场的运行与数值记录</a> · <a href="tables/figure2.json">初版 RP 记录</a> · <a href="https://www.ready.noaa.gov/data/web/datem/exp_data/captex/meas-t1.txt">DATEM 原始观测</a></p>
+<p><strong>图 2 取样。</strong> 由 <a href="https://www.ready.noaa.gov/data/web/datem/exp_data/captex/emit-t1.txt">DATEM 释放记录</a>确定起点，10 m AGL，3 小时均匀释放，50000 个三维粒子，稳定与不稳定时间尺度 5 和 200 秒。每个场只取释放后最初 48 个小时平均，g/m³ 乘 10¹²。DATEM 的 Sudbury 48 小时窗含 287 条记录，其中 21 条的站号、坐标、时段和观测值与另一条完全相同，去重后为 266 条。逐站保留落在窗口内的完整 3 或 6 小时样本，保留零值，剔除负值，不补缺测。圆点为有效时长加权均值 ≥10 的站点，误差按站次等权，模拟值经双线性插值和观测窗口平均。图 2 误差保留全精度，表 3 送入 statmain 前按 DATEM 格式保留一位小数。原文的站点缺测规则和运算时段起点待核查。</p>
+<p><strong>图面核查。</strong> 论文原图直接提取自 PDF。图 2a、2b 按各自原图使用 10–4000 和 10–9000 pg/m³ 刻度，最高档饱和。以 15 个站点拟合近似墨卡托投影，控制点拟合残差 0.26 像素。图 3、4 各自按海岸线拟合近似墨卡托和圆锥投影，底图为 Natural Earth。图 2 和图 3 以模拟格点投到原图，取 3×3 像素，至少 5 个像素的归一化 RGB 通道极差超过 0.13 即计为着色。去除边框，图 2 另去除站点 4 像素内的点，图 3 去除定位小图。按每行的最低刻度二值化模拟场，用交集点数除以并集点数。该估计受压缩、图例分级、原图掩码及配准误差影响，不是原始浓度格点误差或表 3 的 FMS。</p>
+<h2 id="图-1表-1-和表-2--资料重建">图 1、表 1 和表 2 · 资料重建</h2>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Fig. 1</th>
+<th>EMH · 模型沿革</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/fig1-paired.png"><img src="figures/fig1-left.png" alt="原文 Fig. 1" loading="lazy" /></a></td>
+<td><a href="figures/fig1-paired.png"><img src="figures/fig1-right.png" alt="EMH 模型沿革" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>文献资料，无可评分模拟场。</td>
+<td>按事件或引用年份重建 15 个节点，早期近似年份与原图位置并非逐点等同。 <a href="tables/fig1.csv">CSV</a> <a href="figures/fig1-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Table 1 · p. 2060</th>
+<th>EMH · 应用目录上半</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/table1a-paired.png"><img src="figures/table1a-left.png" alt="原文 Table 1 · p. 2060" loading="lazy" /></a></td>
+<td><a href="figures/table1a-paired.png"><img src="figures/table1a-right.png" alt="EMH 应用目录上半" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>文献资料，无可评分模拟场。</td>
+<td>按原序索引 16 条，保留类别、地点、研究内容和代表性文献。 <a href="tables/table1a.csv">CSV</a> <a href="figures/table1a-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Table 1 · p. 2061</th>
+<th>EMH · 应用目录下半</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/table1b-paired.png"><img src="figures/table1b-left.png" alt="原文 Table 1 · p. 2061" loading="lazy" /></a></td>
+<td><a href="figures/table1b-paired.png"><img src="figures/table1b-right.png" alt="EMH 应用目录下半" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>文献资料，无可评分模拟场。</td>
+<td>续表 8 条，合计 24 条，未逐项重跑所引论文。 <a href="tables/table1b.csv">CSV</a> <a href="figures/table1b-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>论文原图 · Table 2</th>
+<th>EMH · 气象目录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="figures/table2-paired.png"><img src="figures/table2-left.png" alt="原文 Table 2" loading="lazy" /></a></td>
+<td><a href="figures/table2-paired.png"><img src="figures/table2-right.png" alt="EMH 气象目录" loading="lazy" /></a></td>
+</tr>
+<tr>
+<td>文献资料，无可评分模拟场。</td>
+<td>按发表时点整理 8 行数据集、分辨率、起止时间、频率、覆盖范围和参考文献。 <a href="tables/table2.csv">CSV</a> <a href="figures/table2-paired.png">并排放大</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="正文公式-14">正文公式 1–4</h2>
+<table>
+<thead>
+<tr>
+<th>原文公式</th>
+<th>EMH 独立数值例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1) <img src="figures/eq1a.png" alt="预测校正前半" loading="lazy" /> <img src="figures/eq1b.png" alt="预测校正后半" loading="lazy" /></td>
+<td>初始位置 0 m，步长 10 s，首尾速度分别为 1、2 m/s，预测位置 10 m，校正位置 15 m。</td>
+</tr>
+<tr>
+<td>(2) <img src="figures/eq2.png" alt="水平位移" loading="lazy" /></td>
+<td>平均位置 15 m，水平扰动速度 0.2 m/s，10 s 后得到 17 m。</td>
+</tr>
+<tr>
+<td>(3) <img src="figures/eq3.png" alt="垂直位移" loading="lazy" /></td>
+<td>平均位置 100 m，垂直扰动速度 0.1 m/s，10 s 后得到 101 m。</td>
+</tr>
+<tr>
+<td>(4) <img src="figures/eq4.png" alt="Rank" loading="lazy" /></td>
+<td>NOAA 样例 1.63，复算 1.63，差 0.00。见表 3 配对与评分分项。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="si--es1es34-逐式检查">SI · ES1–ES34 逐式检查</h2>
+<p><a href="../../library/stein-2015-hysplit-si/report.pdf">本机 SI 原文</a> · <a href="https://doi.org/10.1175/BAMS-D-14-00110.2">AMS DOI</a> · <a href="tables/supplement.csv">计算表</a></p>
+<p>SI 共五页，没有独立编号的图表。下列左栏是 ES203、ES204、ES206 页中的全部 34 个公式，右栏是独立计算示例。原文没有给出这些示例的标准输出，不能据此判定模型内部实现通过。ES205 另述混合层高度、粒子分裂与合并，ES207 为文献页。</p>
+<p>示例使用 SI 单位。步长 10 s，垂直间距 100 m，水平和垂直时间尺度 10800 和 200 s，初始水平和垂直脉动 0.2 和 0.1，σu、σw 为 0.125 和 0.5，σw 梯度 0.001，随机样本固定 0.3。Kw 取 50，u* 取 0.4，w* 取 1.5，z 和 zi 取 10 和 1000，L 为 −100，热通量比 0.2。ES18 三个方差取 1、1、0.5。</p>
+<p>沙尘面积 10000，阈值 0.28，K 为 0.002。抬升热释放量 10⁷，风速取 4（静风支路取 0），SSP 取 0.001。足迹用 4 个样本，驻留 10、20、30、0 秒，h 为 100，空气密度 1.2，摩尔质量 0.02897。云内清除示例中 C 取 100，A 为 0.00008，B 为 0.79，降水率 2。</p>
+<table>
+<thead>
+<tr>
+<th>SI 原式</th>
+<th>EMH 独立计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ES1 · <img src="figures/es01.png" alt="ES1" loading="lazy" /></td>
+<td>水平随机速度 0.2014279</td>
+</tr>
+<tr>
+<td>ES2 · <img src="figures/es02.png" alt="ES2" loading="lazy" /></td>
+<td>垂直位移上限，严格小于 50</td>
+</tr>
+<tr>
+<td>ES3 · <img src="figures/es03.png" alt="ES3" loading="lazy" /></td>
+<td>时间步长 25</td>
+</tr>
+<tr>
+<td>ES4 · <img src="figures/es04.png" alt="ES4" loading="lazy" /></td>
+<td>垂直标准化速度 0.2925453</td>
+</tr>
+<tr>
+<td>ES5 · <img src="figures/es05.png" alt="ES5" loading="lazy" /></td>
+<td>更新后的垂直标准差 0.501</td>
+</tr>
+<tr>
+<td>ES6 · <img src="figures/es06.png" alt="ES6" loading="lazy" /></td>
+<td>垂直速度自相关 0.9512294</td>
+</tr>
+<tr>
+<td>ES7 · <img src="figures/es07.png" alt="ES7" loading="lazy" /></td>
+<td>扩散系数换算 σw 0.5</td>
+</tr>
+<tr>
+<td>ES8 · <img src="figures/es08.png" alt="ES8" loading="lazy" /></td>
+<td>σu 0.125</td>
+</tr>
+<tr>
+<td>ES9 · <img src="figures/es09.png" alt="ES9" loading="lazy" /></td>
+<td>稳定边界层 σw² 0.2679302</td>
+</tr>
+<tr>
+<td>ES10 · <img src="figures/es10.png" alt="ES10" loading="lazy" /></td>
+<td>稳定边界层 σu² 0.630424</td>
+</tr>
+<tr>
+<td>ES11 · <img src="figures/es11.png" alt="ES11" loading="lazy" /></td>
+<td>稳定边界层 σv² 0.7880301</td>
+</tr>
+<tr>
+<td>ES12 · <img src="figures/es12.png" alt="ES12" loading="lazy" /></td>
+<td>稳定表层 σw² 0.272</td>
+</tr>
+<tr>
+<td>ES13 · <img src="figures/es13.png" alt="ES13" loading="lazy" /></td>
+<td>稳定表层 σu² 0.64</td>
+</tr>
+<tr>
+<td>ES14 · <img src="figures/es14.png" alt="ES14" loading="lazy" /></td>
+<td>稳定表层 σv² 0.8</td>
+</tr>
+<tr>
+<td>ES15 · <img src="figures/es15.png" alt="ES15" loading="lazy" /></td>
+<td>不稳定边界层 σw² 0.1214774</td>
+</tr>
+<tr>
+<td>ES16 · <img src="figures/es16.png" alt="ES16" loading="lazy" /></td>
+<td>对流水平速度方差 0.81</td>
+</tr>
+<tr>
+<td>ES17 · <img src="figures/es17.png" alt="ES17" loading="lazy" /></td>
+<td>不稳定表层 σw² 0.3316129</td>
+</tr>
+<tr>
+<td>ES18 · <img src="figures/es18.png" alt="ES18" loading="lazy" /></td>
+<td>湍动能 E 1.25</td>
+</tr>
+<tr>
+<td>ES19 · <img src="figures/es19.png" alt="ES19" loading="lazy" /></td>
+<td>稳定 TKE 方案 σw² 0.4</td>
+</tr>
+<tr>
+<td>ES20 · <img src="figures/es20.png" alt="ES20" loading="lazy" /></td>
+<td>稳定 TKE 方案 σu² 0.925</td>
+</tr>
+<tr>
+<td>ES21 · <img src="figures/es21.png" alt="ES21" loading="lazy" /></td>
+<td>稳定 TKE 方案 σv² 1.0625</td>
+</tr>
+<tr>
+<td>ES22 · <img src="figures/es22.png" alt="ES22" loading="lazy" /></td>
+<td>按 ES25 的 G 计算 σw² 0.1743884</td>
+</tr>
+<tr>
+<td>ES23 · <img src="figures/es23.png" alt="ES23" loading="lazy" /></td>
+<td>按 ES25 的 G 计算 σu²、σv² 1.162806</td>
+</tr>
+<tr>
+<td>ES24 · <img src="figures/es24.png" alt="ES24" loading="lazy" /></td>
+<td>不稳定表层 G 4.840432</td>
+</tr>
+<tr>
+<td>ES25 · <img src="figures/es25.png" alt="ES25" loading="lazy" /></td>
+<td>不稳定边界层 G 13.33582</td>
+</tr>
+<tr>
+<td>ES26 · <img src="figures/es26.png" alt="ES26" loading="lazy" /></td>
+<td>旧沙尘通量 2.56</td>
+</tr>
+<tr>
+<td>ES27 · <img src="figures/es27.png" alt="ES27" loading="lazy" /></td>
+<td>新沙尘通量 2.4</td>
+</tr>
+<tr>
+<td>ES28 · <img src="figures/es28.png" alt="ES28" loading="lazy" /></td>
+<td>不稳定抬升 15.4375</td>
+</tr>
+<tr>
+<td>ES29 · <img src="figures/es29.png" alt="ES29" loading="lazy" /></td>
+<td>浮力通量 7.6</td>
+</tr>
+<tr>
+<td>ES30 · <img src="figures/es30.png" alt="ES30" loading="lazy" /></td>
+<td>稳定抬升，按原图仅分母取立方根 124.4802</td>
+</tr>
+<tr>
+<td>ES31 · <img src="figures/es31.png" alt="ES31" loading="lazy" /></td>
+<td>静风抬升 117.349</td>
+</tr>
+<tr>
+<td>ES32 · <img src="figures/es32.png" alt="ES32" loading="lazy" /></td>
+<td>足迹 0.00362125</td>
+</tr>
+<tr>
+<td>ES33 · <img src="figures/es33.png" alt="ES33" loading="lazy" /></td>
+<td>按印刷式计算的正清除量 0.0138326</td>
+</tr>
+<tr>
+<td>ES34 · <img src="figures/es34.png" alt="ES34" loading="lazy" /></td>
+<td>云内清除系数 0.000138326</td>
+</tr>
+</tbody>
+</table>
+<p>ES19–21 的印刷系数相加为 1.91，代回 ES18 得到 0.955 E，低于输入 4.5%。这里保留原系数。ES22–23 代回 ES18 能闭合。ES30 按印刷分式计算，ES33 正值仅表示清除量，未将其当作浓度增长率。</p>
+<h2 id="附录--四项独立短测">附录 · 四项独立短测</h2>
+<p><a href="figures/transport.png">查看短测图</a> · 1983 年 9 月 25 日 17 UTC 至 26 日 17 UTC。前向从 Dayton 出发，后向从 Buffalo 回溯。两者均为 10 m AGL。底色表示 0–3000 m 单位示踪物响应，四项仅验证程序运行和输出。</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>终点或最后一个采样时段</th>
+<th>核查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>forward_trajectory</td>
+<td>+24 h，42.314°N，81.184°W，27.5 m AGL</td>
+<td>25 个逐小时位置</td>
+</tr>
+<tr>
+<td>backward_trajectory</td>
+<td>−24 h，40.141°N，81.173°W，4.1 m AGL</td>
+<td>25 个逐小时位置</td>
+</tr>
+<tr>
+<td>forward_dispersion</td>
+<td>26 日 14 → 17 UTC，184 个正值格点</td>
+<td>8 个三小时平均场</td>
+</tr>
+<tr>
+<td>backward_dispersion</td>
+<td>25 日 20 → 17 UTC，171 个正值格点</td>
+<td>8 个三小时平均场</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/tracks.csv">轨迹 CSV</a> · <a href="tables/fields.csv">逐时段非零网格 CSV</a> · <a href="tables/validation.json">四次运行 ID、输入版本、输出摘要和核查结果</a></p>
+<ul>
+<li>两个原生程序均输出 Complete Hysplit。轨迹核对方向、时间、起点、气压与每个位置；扩散逐条解码 <a href="https://www.ready.noaa.gov/hysplitusersguide/S363.htm">cdump</a>，检查时段、层顶、物种、格点和有限正值。</li>
+<li>扩散采用单位惰性示踪物，释放 1 小时，NUMPAR 设为 2500，积分步长 5 分钟，网格 0.25°，不含沉降。后向积分和采样均按<a href="https://www.ready.noaa.gov/hysplitusersguide/S441.htm">上游计算</a>设置。</li>
+<li><a href="https://github.com/rich-iannone/splitr/tree/44851122514e1296291f0e9b082326717549715f/inst/linux-amd64">SplitR 固定提交</a>提供 Linux 程序，日志确认 HYSPLIT4 Rev. 742（2015-04-02）。气象取自 <a href="https://www.ready.noaa.gov/data/archives/reanalysis/RP198309.gbl">NOAA RP198309.gbl</a> 的 8 个完整时次，分辨率 2.5°、6 小时。四次均提示缺少地表通量，模型启用 KBLS=2，改用风温廓线。地表采用统一默认参数。只验证运行和输出，不作观测精度结论。</li>
+</ul>
+</article></main></body></html>

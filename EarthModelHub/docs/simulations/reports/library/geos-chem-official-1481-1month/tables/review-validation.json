@@ -1,0 +1,58 @@
+{
+  "case_id": "@gcclassic_official_1month/geoschem/gc_14_8_1/benchmark_4x5_merra2_201907",
+  "run_id": "dccc8442712e4ac7a77e7c728ee569e8",
+  "reference_id": "gcc-4x5-1Mon-14.8.1",
+  "passed": true,
+  "checks": [
+    {
+      "field": "O3 surface monthly",
+      "metric": "normalized RMSE",
+      "value": 1.7684945371492212e-05,
+      "limit": 0.001,
+      "mask_differences": 0,
+      "samples": 3312
+    },
+    {
+      "field": "CO surface monthly",
+      "metric": "normalized RMSE",
+      "value": 2.3951978889421826e-06,
+      "limit": 0.001,
+      "mask_differences": 0,
+      "samples": 3312
+    },
+    {
+      "field": "NO2 surface monthly",
+      "metric": "normalized RMSE",
+      "value": 3.181609880378179e-05,
+      "limit": 0.001,
+      "mask_differences": 0,
+      "samples": 3312
+    },
+    {
+      "field": "O3 3-D final restart",
+      "metric": "normalized RMSE",
+      "value": 2.7591543471863107e-06,
+      "limit": 0.001,
+      "mask_differences": 0,
+      "samples": 238464
+    },
+    {
+      "field": "CO 3-D final restart",
+      "metric": "normalized RMSE",
+      "value": 1.4278936612394074e-05,
+      "limit": 0.001,
+      "mask_differences": 0,
+      "samples": 238464
+    },
+    {
+      "field": "NO2 3-D final restart",
+      "metric": "normalized RMSE",
+      "value": 6.385499530247069e-05,
+      "limit": 0.001,
+      "mask_differences": 0,
+      "samples": 238464
+    }
+  ],
+  "slurm_job_id": "362648",
+  "initial_restart_sha256": "259a2a0e50e6e49c10b7015921b259ee130eed1e1d24baf5aade19869c5d9788"
+}

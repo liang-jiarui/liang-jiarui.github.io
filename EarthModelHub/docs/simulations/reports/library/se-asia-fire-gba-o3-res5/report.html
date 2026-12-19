@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大湾区臭氧 · CAMx 与 CMAQ 24 情景对照、九市观测及粗网格基准设计 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>东南亚五国火排放如何影响大湾区臭氧？CAMx 与 CMAQ 分辨率、边界和站点对比</h1>
+<p><strong>24 / 24 个区域情景已完成，形成 12 对排放实验。</strong> 北京时间 2023 年 4 月 13–14 日，CAMx 7.32 与 CMAQ 5.3.1。更新于北京时间 2026-12-16 20:01。主结果已用 CAMx 单线程重新计算，取代此前四线程阶段结果。</p>
+<h2>关键结论</h2>
+<p>五国火排放净响应 Δ 为实际排放 ACT 减去关闭五国火排放的 N5。地面日最大八小时平均臭氧记为 MDA8。下列区域结果均为大湾区 11 市面积加权的两日均值。</p>
+<p><strong>加密后地面 MDA8 的净响应在六组对比中全部升高，但符号仍取决于模式和边界。</strong> 外域与内域从 108/27 km 加密为 36/9 km 后，CAMx 的 Δ 增加 0.477–0.548 ppbv，CMAQ 增加 0.286–0.316 ppbv。9 km 下，GC 和 CAM-Chem 分别给出 CAMx −0.072、−0.047 ppbv，CMAQ +0.217、+0.223 ppbv。不能据此断言五国火排放普遍抬升地面峰值。</p>
+<p><img src="figures/suite.png" alt="两套网格在不同模式和边界下的实际排放浓度、地面净响应和高空净响应" loading="lazy" /></p>
+<p><strong>更换边界对总臭氧的影响远大于对火排放差值的影响。</strong> 相对静态廓线，逐小时边界使实际排放情景的地面 MDA8 下降约 5.4–6.4 ppbv，五国火排放净响应下降约 0.14–0.21 ppbv。两种逐小时边界之间的地面 MDA8 净响应差异均小于 0.026 ppbv。</p>
+<p><strong>高空和地面需分开判断。</strong> 2–5 km 日均净响应在全部组合中为 +9.71 至 +11.67 ppbv。9 km 下肇庆的地面净响应约 +2.0 至 +2.6 ppbv，广州约 −2.0 至 −1.7 ppbv。区域均值受到强烈的空间抵消。</p>
+<p><strong>用作后续回归基准，建议保留粗网格。</strong> 153 个共同站日下，六组 9 km 总臭氧的均方根误差均高于 27 km。用 108/27 km 固定边界检验气象与排放分离，另保留 GC 粗网格检查逐小时边界。两日样本不支持全季最优网格或最佳边界的判断。</p>
+<h2>实验矩阵</h2>
+<p>每行是一对关火实验。ACT 使用实际 GFAS 火排放，N5 仅关闭缅甸、老挝、泰国、越南和柬埔寨的区域 GFAS 排放。南亚及其他火源保留。GFAS 同时包含植被火和农地露天燃烧，无法单独识别森林野火。五国净响应 Δ = ACT − N5。两组共用同一全球边界，全球排放中的火源保留。该差值只描述区域模式内五国排放改变后的净效应。</p>
+<table>
+<thead>
+<tr>
+<th>D01 边界</th>
+<th>模式</th>
+<th>外域 / 内域</th>
+<th>ACT 作业</th>
+<th>N5 作业</th>
+<th>配对状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>108/27 km</td>
+<td>364656</td>
+<td>364655</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>36/9 km</td>
+<td>364662</td>
+<td>364661</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>108/27 km</td>
+<td>364550</td>
+<td>364549</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>36/9 km</td>
+<td>364554</td>
+<td>364555</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>108/27 km</td>
+<td>364687</td>
+<td>364688</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>36/9 km</td>
+<td>364685</td>
+<td>364686</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>108/27 km</td>
+<td>364569</td>
+<td>364571</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>36/9 km</td>
+<td>364573</td>
+<td>364575</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>108/27 km</td>
+<td>364654</td>
+<td>364653</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>36/9 km</td>
+<td>364660</td>
+<td>364658</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>108/27 km</td>
+<td>364588</td>
+<td>364590</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>36/9 km</td>
+<td>364592</td>
+<td>364594</td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<h2>两日平均与分辨率效应</h2>
+<p>下表均为北京时间 2023 年 4 月 13–14 日大湾区 11 市面积加权的 O₃ 净响应，单位为 ppbv。末列取细网格减粗网格。各项均从未舍入的浓度计算。</p>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>模式</th>
+<th>O₃ 指标</th>
+<th>27 km Δ</th>
+<th>9 km Δ</th>
+<th>9 − 27 km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>地面均值</td>
+<td>−0.046</td>
+<td>+0.211</td>
+<td>+0.257</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>地面 MDA8</td>
+<td>−0.388</td>
+<td>+0.089</td>
+<td>+0.477</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>2–5 km 均值</td>
+<td>+11.675</td>
+<td>+10.511</td>
+<td>−1.163</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>地面均值</td>
+<td>+0.255</td>
+<td>+0.426</td>
+<td>+0.171</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>地面 MDA8</td>
+<td>+0.088</td>
+<td>+0.374</td>
+<td>+0.286</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>2–5 km 均值</td>
+<td>+11.614</td>
+<td>+10.551</td>
+<td>−1.063</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>地面均值</td>
+<td>−0.252</td>
+<td>+0.027</td>
+<td>+0.279</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>地面 MDA8</td>
+<td>−0.599</td>
+<td>−0.072</td>
+<td>+0.527</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>2–5 km 均值</td>
+<td>+11.118</td>
+<td>+9.712</td>
+<td>−1.406</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>地面均值</td>
+<td>+0.087</td>
+<td>+0.247</td>
+<td>+0.161</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>地面 MDA8</td>
+<td>−0.091</td>
+<td>+0.217</td>
+<td>+0.308</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>2–5 km 均值</td>
+<td>+11.560</td>
+<td>+10.402</td>
+<td>−1.157</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>地面均值</td>
+<td>−0.249</td>
+<td>+0.046</td>
+<td>+0.295</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>地面 MDA8</td>
+<td>−0.595</td>
+<td>−0.047</td>
+<td>+0.548</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>2–5 km 均值</td>
+<td>+11.528</td>
+<td>+10.259</td>
+<td>−1.269</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>地面均值</td>
+<td>+0.087</td>
+<td>+0.253</td>
+<td>+0.166</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>地面 MDA8</td>
+<td>−0.093</td>
+<td>+0.223</td>
+<td>+0.316</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>2–5 km 均值</td>
+<td>+11.585</td>
+<td>+10.462</td>
+<td>−1.123</td>
+</tr>
+</tbody>
+</table>
+<p><strong>13 日决定高空的两日变化。</strong> 加密后，13 日各组离地 2–5 km 净响应降低 2.60–3.00 ppbv，14 日则增加约 0.004–0.57 ppbv。两日平均下降 1.06–1.41 ppbv。两种逐小时边界对 CAMx 高空增量的影响比对地面 MDA8 差值更大。以 9 km 为例，CAM-Chem 与 GC 的高空响应相差 0.55 ppbv，地面仅相差 0.025 ppbv。</p>
+<h2>逐日浓度与净响应</h2>
+<p>两种情景各自选取峰值窗。MDA8 的 ACT、N5 列为绝对浓度，后三列为同日的浓度差，单位均为 ppbv。</p>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>模式</th>
+<th>内域 km</th>
+<th>北京日</th>
+<th>ACT MDA8</th>
+<th>N5 MDA8</th>
+<th>Δ MDA8</th>
+<th>Δ 地面均值</th>
+<th>Δ 2–5 km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>27</td>
+<td>04-13</td>
+<td>46.21</td>
+<td>46.83</td>
+<td>−0.617</td>
+<td>−0.164</td>
+<td>+13.743</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>27</td>
+<td>04-14</td>
+<td>46.35</td>
+<td>46.51</td>
+<td>−0.159</td>
+<td>+0.072</td>
+<td>+9.607</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>9</td>
+<td>04-13</td>
+<td>44.92</td>
+<td>45.01</td>
+<td>−0.091</td>
+<td>+0.075</td>
+<td>+10.847</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>9</td>
+<td>04-14</td>
+<td>46.35</td>
+<td>46.08</td>
+<td>+0.269</td>
+<td>+0.347</td>
+<td>+10.175</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>04-13</td>
+<td>47.70</td>
+<td>48.47</td>
+<td>−0.771</td>
+<td>−0.312</td>
+<td>+13.467</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>04-14</td>
+<td>50.01</td>
+<td>49.06</td>
+<td>+0.947</td>
+<td>+0.822</td>
+<td>+9.762</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>04-13</td>
+<td>46.58</td>
+<td>46.88</td>
+<td>−0.300</td>
+<td>−0.115</td>
+<td>+10.868</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>04-14</td>
+<td>49.43</td>
+<td>48.38</td>
+<td>+1.047</td>
+<td>+0.968</td>
+<td>+10.234</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>27</td>
+<td>04-13</td>
+<td>42.44</td>
+<td>43.21</td>
+<td>−0.774</td>
+<td>−0.307</td>
+<td>+13.263</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>27</td>
+<td>04-14</td>
+<td>37.76</td>
+<td>38.19</td>
+<td>−0.424</td>
+<td>−0.197</td>
+<td>+8.973</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>9</td>
+<td>04-13</td>
+<td>41.87</td>
+<td>42.04</td>
+<td>−0.177</td>
+<td>−0.013</td>
+<td>+10.447</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>9</td>
+<td>04-14</td>
+<td>37.80</td>
+<td>37.77</td>
+<td>+0.033</td>
+<td>+0.067</td>
+<td>+8.978</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>04-13</td>
+<td>44.45</td>
+<td>45.30</td>
+<td>−0.853</td>
+<td>−0.375</td>
+<td>+13.436</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>04-14</td>
+<td>41.20</td>
+<td>40.53</td>
+<td>+0.671</td>
+<td>+0.549</td>
+<td>+9.684</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>04-13</td>
+<td>43.43</td>
+<td>43.80</td>
+<td>−0.378</td>
+<td>−0.161</td>
+<td>+10.815</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>04-14</td>
+<td>39.69</td>
+<td>38.88</td>
+<td>+0.812</td>
+<td>+0.655</td>
+<td>+9.989</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>27</td>
+<td>04-13</td>
+<td>43.09</td>
+<td>43.85</td>
+<td>−0.755</td>
+<td>−0.292</td>
+<td>+13.649</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>27</td>
+<td>04-14</td>
+<td>36.96</td>
+<td>37.39</td>
+<td>−0.434</td>
+<td>−0.207</td>
+<td>+9.407</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>9</td>
+<td>04-13</td>
+<td>43.35</td>
+<td>43.49</td>
+<td>−0.138</td>
+<td>+0.017</td>
+<td>+10.649</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>9</td>
+<td>04-14</td>
+<td>37.07</td>
+<td>37.03</td>
+<td>+0.045</td>
+<td>+0.075</td>
+<td>+9.869</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>04-13</td>
+<td>45.38</td>
+<td>46.21</td>
+<td>−0.838</td>
+<td>−0.357</td>
+<td>+13.415</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>04-14</td>
+<td>40.26</td>
+<td>39.61</td>
+<td>+0.651</td>
+<td>+0.531</td>
+<td>+9.755</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>04-13</td>
+<td>45.03</td>
+<td>45.38</td>
+<td>−0.350</td>
+<td>−0.136</td>
+<td>+10.805</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>04-14</td>
+<td>38.58</td>
+<td>37.79</td>
+<td>+0.795</td>
+<td>+0.642</td>
+<td>+10.120</td>
+</tr>
+</tbody>
+</table>
+<h2>更换侧边界是否改变分辨率结论？</h2>
+<p>在固定模式与网格下，分别计算新边界减去静态边界的 ACT、N5 和 Δ。前两项给出绝对浓度对边界的响应，第三项给出五国火排放净响应对边界的敏感性。最后一列为 9 km 与 27 km 的边界效应之差，在同一模式、同一边界的两套网格均齐备后列于 9 km 行。</p>
+<p><strong>GEOS-Chem · CAMx</strong> 的 MDA8 净响应加密后变化 +0.527 ppbv，较静态边界下的加密效应改变 +0.050 ppbv。</p>
+<p><strong>GEOS-Chem · CMAQ</strong> 的 MDA8 净响应加密后变化 +0.308 ppbv，较静态边界下的加密效应改变 +0.022 ppbv。</p>
+<p><strong>CAM-Chem · CAMx</strong> 的 MDA8 净响应加密后变化 +0.548 ppbv，较静态边界下的加密效应改变 +0.071 ppbv。</p>
+<p><strong>CAM-Chem · CMAQ</strong> 的 MDA8 净响应加密后变化 +0.316 ppbv，较静态边界下的加密效应改变 +0.030 ppbv。</p>
+<table>
+<thead>
+<tr>
+<th>新边界</th>
+<th>模式</th>
+<th>内域 km</th>
+<th>ACT 变化</th>
+<th>N5 变化</th>
+<th>Δ 变化</th>
+<th>交互效应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>27</td>
+<td>−6.182</td>
+<td>−5.971</td>
+<td>−0.211</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>9</td>
+<td>−5.801</td>
+<td>−5.641</td>
+<td>−0.161</td>
+<td>+0.050</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>−6.027</td>
+<td>−5.848</td>
+<td>−0.179</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>−6.446</td>
+<td>−6.290</td>
+<td>−0.157</td>
+<td>+0.022</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>27</td>
+<td>−6.260</td>
+<td>−6.053</td>
+<td>−0.207</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>9</td>
+<td>−5.424</td>
+<td>−5.288</td>
+<td>−0.136</td>
+<td>+0.071</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>27</td>
+<td>−6.038</td>
+<td>−5.857</td>
+<td>−0.181</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>9</td>
+<td>−6.196</td>
+<td>−6.045</td>
+<td>−0.151</td>
+<td>+0.030</td>
+</tr>
+</tbody>
+</table>
+<p><strong>切换到逐小时边界后，总浓度降幅与排放差值的变化有明显区别。</strong> 例如 CMAQ 的 9 km GC 组，ACT 降低 6.446 ppbv，N5 同时降低 6.290 ppbv，两者相减后净响应只降低 0.157 ppbv。对 CMAQ 粗网格，这已经足以令净响应从 +0.088 降至 −0.091 ppbv。</p>
+<p><strong>交互效应较小。</strong> 相比静态边界，两种逐小时边界使 CAMx 的加密效应再增加 0.050–0.071 ppbv，CMAQ 再增加 0.022–0.030 ppbv。它们都没有改变加密效应的方向。GC 和 CAM-Chem 共用同一区域排放与气象，全球初值、化学和映射方法仍有差异，不能将两者的近似结果视为独立观测验证。</p>
+<h2>实际使用的外域边界是什么？</h2>
+<p>下表统一按 D01 不重复周界格的最低层 O₃ 求算术平均，单位 ppbv。粗细网格分别含 168 和 512 个周界格。五日统计各取 120 个 UTC 小时，分析期另取共同的 48 小时。</p>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>D01 km</th>
+<th>五天均值</th>
+<th>最小小时均值</th>
+<th>最大小时均值</th>
+<th>分析期均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态廓线</td>
+<td>108</td>
+<td>40.00</td>
+<td>40.00</td>
+<td>40.00</td>
+<td>40.00</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>36</td>
+<td>40.00</td>
+<td>40.00</td>
+<td>40.00</td>
+<td>40.00</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>108</td>
+<td>38.64</td>
+<td>33.93</td>
+<td>44.52</td>
+<td>37.46</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>36</td>
+<td>38.17</td>
+<td>33.68</td>
+<td>43.78</td>
+<td>36.90</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>108</td>
+<td>42.93</td>
+<td>35.94</td>
+<td>52.20</td>
+<td>41.51</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>36</td>
+<td>42.73</td>
+<td>35.43</td>
+<td>51.27</td>
+<td>41.36</td>
+</tr>
+</tbody>
+</table>
+<p>GC 的分析期周界均值低于静态廓线，CAM-Chem 高于静态廓线，区域 ACT 却在两组都降低。只看外域最低层的平均 O₃ 不能推断受体变化。入流方向、时段、高度和其他物种同时变化。两套逐时边界已经逐格对照 CAMx 与 CMAQ 的最低层 O₃，跨日重复零点的最大差均为零。</p>
+<p><a href="tables/bc_surface.csv">外域边界核验表</a></p>
+<h2>同网格复算</h2>
+<p>先将 9 km 逐时地面 O₃ 按 3 × 3 完整细格做算术平均，再在 27 km 格上重算 MDA8 与行政区面积加权。这样可检查空间平滑和取峰顺序能否解释原格差异。</p>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>模式</th>
+<th>27 km Δ</th>
+<th>9 km Δ</th>
+<th>聚合后 Δ</th>
+<th>聚合后 − 27 km</th>
+<th>最大日偏移绝对值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态廓线</td>
+<td>CAMx</td>
+<td>−0.388</td>
+<td>+0.089</td>
+<td>+0.091</td>
+<td>+0.479</td>
+<td>0.0029</td>
+</tr>
+<tr>
+<td>静态廓线</td>
+<td>CMAQ</td>
+<td>+0.088</td>
+<td>+0.374</td>
+<td>+0.373</td>
+<td>+0.285</td>
+<td>0.0066</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CAMx</td>
+<td>−0.599</td>
+<td>−0.072</td>
+<td>−0.067</td>
+<td>+0.531</td>
+<td>0.0113</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td>CMAQ</td>
+<td>−0.091</td>
+<td>+0.217</td>
+<td>+0.201</td>
+<td>+0.292</td>
+<td>0.0234</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td>−0.595</td>
+<td>−0.047</td>
+<td>−0.040</td>
+<td>+0.554</td>
+<td>0.0134</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td>−0.093</td>
+<td>+0.223</td>
+<td>+0.202</td>
+<td>+0.296</td>
+<td>0.0309</td>
+</tr>
+</tbody>
+</table>
+<p>所有 12 个模式、边界与日期组合中，聚合前后的最大偏移为 0.031 ppbv。先按完整粗格聚合再求峰，六组加密效应仍为正。五天共 8,333 个五国火格日，全部位于内域之外。外域气象、输送、排放离散化和内域分辨率均随网格变化，无法单独归因于内域。五国 CO 火排放中约 17.85% 缺少成对注入高度，沿用地面释放处理。</p>
+<p><strong>固定峰窗检验。</strong> 将 N5 放在各格 ACT 的八小时峰值窗内比较，六组加密效应仍为正，范围为 +0.287 至 +0.562 ppbv。CAM-Chem 边界、CAMx 9 km 的两日响应则从 −0.047 变为 +0.006 ppbv。接近零的符号对取峰定义敏感。</p>
+<h2>逐小时变化与两套模式的分歧</h2>
+<p><img src="figures/suite_hours.png" alt="9 km 下三种边界的 48 小时净响应" loading="lazy" /></p>
+<p><strong>13 日各组地面 MDA8 净响应均为负，14 日则由模式和网格共同决定。</strong> GC 边界下，9 km 的 CAMx 与 CMAQ 在 13 日分别为 −0.177 和 −0.378 ppbv，14 日分别为 +0.033 和 +0.812 ppbv。后一天两模式相差 0.779 ppbv，比当天任一模式的加密效应都大。CAM-Chem 边界下，同一天也相差 0.750 ppbv。</p>
+<p>下表取 9 km 的 4 月 14 日，按北京时间列出 11 市面积加权的逐时 O₃ 净响应，单位 ppbv。08–19 时包括 12 个整点起始的小时。</p>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>模式</th>
+<th style="text-align:right">逐小时最低值</th>
+<th style="text-align:right">逐小时最高值</th>
+<th style="text-align:right">08–19 时平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态</td>
+<td>CAMx</td>
+<td style="text-align:right">−1.44（10 时）</td>
+<td style="text-align:right">+1.39（17 时）</td>
+<td style="text-align:right">+0.161</td>
+</tr>
+<tr>
+<td>GC</td>
+<td>CAMx</td>
+<td style="text-align:right">−1.85（11 时）</td>
+<td style="text-align:right">+1.11（16 时）</td>
+<td style="text-align:right">−0.173</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CAMx</td>
+<td style="text-align:right">−1.84（11 时）</td>
+<td style="text-align:right">+1.09（16 时）</td>
+<td style="text-align:right">−0.174</td>
+</tr>
+<tr>
+<td>静态</td>
+<td>CMAQ</td>
+<td style="text-align:right">−1.69（10 时）</td>
+<td style="text-align:right">+2.80（15 时）</td>
+<td style="text-align:right">+0.972</td>
+</tr>
+<tr>
+<td>GC</td>
+<td>CMAQ</td>
+<td style="text-align:right">−2.01（10 时）</td>
+<td style="text-align:right">+2.37（15 时）</td>
+<td style="text-align:right">+0.556</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>CMAQ</td>
+<td style="text-align:right">−2.01（10 时）</td>
+<td style="text-align:right">+2.34（15 时）</td>
+<td style="text-align:right">+0.532</td>
+</tr>
+</tbody>
+</table>
+<p>两套模式均呈现上午下降、下午升高的变化。CMAQ 在 14 日午后更早达到峰值，幅度也更大。区域逐时曲线先按面积求平均，MDA8 则先逐格分别求 ACT 和 N5 峰值，再作差并按面积求平均。因此不能直接从图中读出 MDA8 净响应。</p>
+<p><strong>高空强响应并不保证地面同步增加。</strong> 13 日全部 9 km 情景的 2–5 km 日均响应为 +10.45 至 +10.87 ppbv，地面 MDA8 均为负。14 日对应高空响应减至 +8.98 至 +10.23 ppbv，地面 MDA8 全部转正。要判断输送与化学过程各占多少，应优先核对 14 日午后边界层高度、垂直风、O₃ 和 CO 剖面及化学收支。这两天的浓度差无法直接给出向地面输送的通量。</p>
+<p><a href="tables/static_hour.csv">静态逐时表</a> · <a href="tables/gc_hour.csv">GC 逐时表</a> · <a href="tables/cc_hour.csv">CAM-Chem 逐时表</a></p>
+<h2>11 市怎样共同决定大湾区均值？</h2>
+<p><img src="figures/suite_cities.png" alt="11 市及大湾区两日平均地面 MDA8 净响应" loading="lazy" /></p>
+<p><strong>肇庆在 12 对模拟中均为正，广州和东莞均为负。</strong> 9 km 下，三种边界和两套模式给出的肇庆净响应为 +1.98 至 +2.57 ppbv，广州为 −2.02 至 −1.70 ppbv，东莞为 −1.71 至 −1.41 ppbv。深圳、珠海、惠州、中山和澳门的两日平均值也在所有配对中为负。江门、佛山和香港的符号随配置而变。澳门的权重折算有效格数仅约 1.72，难以据此推断城区内部差异。</p>
+<p><strong>单独检验肇庆的面积权重。</strong> 肇庆占本次行政区相交面积的 26.83%。在 GC、9 km 下，它对区域平均的加权项为 CAMx +0.532、CMAQ +0.670 ppbv。去除肇庆并把其余十市的权重重新归一，两套模式分别从 −0.072、+0.217 变成 −0.825、−0.618 ppbv。全部 12 对情景按其余十市重算的两日 MDA8 净响应均为负。该检验仅改变受体统计范围，五国排放开关不变。主结果仍取完整 11 市。</p>
+<p>区域面积均值不能用于估计人口暴露。单个城市的符号也不能直接归因于某条化学反应。尤其需要核对肇庆的高正响应与广州、东莞的负响应是否能在更长事件中同时出现。</p>
+<p><a href="tables/cities_summary.csv">城市矩阵</a> · <a href="tables/static_city.csv">静态逐城明细</a> · <a href="tables/gc_city.csv">GC 逐城明细</a> · <a href="tables/cc_city.csv">CAM-Chem 逐城明细</a></p>
+<h2>总臭氧是否更接近观测？</h2>
+<p><img src="figures/suite_skill.png" alt="内地九市 153 个共同站日以及 75 个两日均有记录的站点对照" loading="lazy" /></p>
+<p><strong>网格加密后，六组模型与边界组合的站日均方根误差全部增加。</strong> 以 78 个站的 153 个有效站日等权比较，观测 MDA8 均值为 87.32 μg/m³。表中平均偏差 MB 为模拟减观测，RMSE 为均方根误差。浓度和误差单位均为 μg/m³。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>边界</th>
+<th style="text-align:right">27 km MB</th>
+<th style="text-align:right">9 km MB</th>
+<th style="text-align:right">27 km RMSE</th>
+<th style="text-align:right">9 km RMSE</th>
+<th style="text-align:right">RMSE 增量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAMx</td>
+<td>静态</td>
+<td style="text-align:right">+1.77</td>
+<td style="text-align:right">−1.87</td>
+<td style="text-align:right">32.18</td>
+<td style="text-align:right">35.71</td>
+<td style="text-align:right">+3.53</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>GC</td>
+<td style="text-align:right">−13.38</td>
+<td style="text-align:right">−16.38</td>
+<td style="text-align:right">35.26</td>
+<td style="text-align:right">39.63</td>
+<td style="text-align:right">+4.37</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>CAM-Chem</td>
+<td style="text-align:right">−13.66</td>
+<td style="text-align:right">−15.58</td>
+<td style="text-align:right">34.95</td>
+<td style="text-align:right">38.17</td>
+<td style="text-align:right">+3.21</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>静态</td>
+<td style="text-align:right">+9.90</td>
+<td style="text-align:right">+5.88</td>
+<td style="text-align:right">33.32</td>
+<td style="text-align:right">35.15</td>
+<td style="text-align:right">+1.83</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>GC</td>
+<td style="text-align:right">−5.20</td>
+<td style="text-align:right">−10.71</td>
+<td style="text-align:right">32.29</td>
+<td style="text-align:right">36.14</td>
+<td style="text-align:right">+3.84</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>CAM-Chem</td>
+<td style="text-align:right">−5.36</td>
+<td style="text-align:right">−10.20</td>
+<td style="text-align:right">31.53</td>
+<td style="text-align:right">34.52</td>
+<td style="text-align:right">+2.99</td>
+</tr>
+</tbody>
+</table>
+<p><strong>更换边界有助于再现下降方向，但绝对误差的变化取决于模式。</strong> 固定两天共有的 75 站，73 站观测下降，均值下降 40.31 μg/m³。静态组 14 日减 13 日的变化为 −1.96 至 +5.55，逐小时组均转为下降，幅度为 10.78 至 18.08，仍小于观测的一半。CAMx 换为逐小时边界后，14 日高估明显缓解，但 13 日低估加重。CMAQ 27 km 配 CAM-Chem 的样本 RMSE 最小，仍低估 13 日 17.43、高估 14 日 7.20 μg/m³。仅两天不足以确立长期优劣。</p>
+<p><strong>完整性检验。</strong> 仅取全天 24 小时无缺测的 125 个站日，六组 RMSE 的加密增量仍均为正。27 和 9 km 分别覆盖 33 和 61 个有站内域格，多站可共享同一格。未将 153 个站日视为 153 次独立气象过程。</p>
+<p>沿用<a href="../../library/gba-cmaq-isam-actual/report.html">项目站点验证</a>的内地九市实测日值、站号、经纬度和有效小时，重新提取每套 ACT 内域站点所在格的最低层浓度。香港、澳门未纳入站点评估。观测单窗至少 6 个有效小时，保留至少 14 个有效窗或峰值超过 160 μg/m³ 的站日。模拟使用完整 17 窗，按 298.15 K、101325 Pa 和 O₃ 摩尔质量 48 g/mol 换算。观测没有对应的关火反事实，不能直接验证五国火排放响应或高空增量。</p>
+<p><a href="tables/static_sites.csv">静态站日</a> · <a href="tables/gc_sites.csv">GC 站日</a> · <a href="tables/cc_sites.csv">CAM-Chem 站日</a> · <a href="tables/static_skill.csv">静态误差</a> · <a href="tables/gc_skill.csv">GC 误差</a> · <a href="tables/cc_skill.csv">CAM-Chem 误差</a></p>
+<h2>CAMx 复跑与数据取舍</h2>
+<p><strong>主结果的 12 个 CAMx 情景统一采用单线程。</strong> 12 个 CMAQ 情景沿用原并行配置。另有 12 个初始四线程 CAMx、2 个四线程复跑和 2 个单线程复跑用于核验。共 40 次成功积分，按 24 个独立情景统计。初始四线程与复跑对照均保留，未按结果大小挑选作业。</p>
+<table>
+<thead>
+<tr>
+<th>CAMx 粗网格，CAM-Chem 边界</th>
+<th>ACT 作业</th>
+<th>N5 作业</th>
+<th style="text-align:right">13 日 Δ</th>
+<th style="text-align:right">14 日 Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四线程首跑</td>
+<td>364587</td>
+<td>364589</td>
+<td style="text-align:right">−10.443</td>
+<td style="text-align:right">−0.593</td>
+</tr>
+<tr>
+<td>四线程复跑</td>
+<td>364651</td>
+<td>364652</td>
+<td style="text-align:right">+4.204</td>
+<td style="text-align:right">+2.083</td>
+</tr>
+<tr>
+<td>单线程主分析</td>
+<td>364654</td>
+<td>364653</td>
+<td style="text-align:right">−0.755</td>
+<td style="text-align:right">−0.434</td>
+</tr>
+<tr>
+<td>单线程独立复跑</td>
+<td>364659</td>
+<td>364657</td>
+<td style="text-align:right">−0.755</td>
+<td style="text-align:right">−0.434</td>
+</tr>
+</tbody>
+</table>
+<p>表内为 11 市地面 MDA8 净响应，单位 ppbv。四线程下同一个 N5 情景两次运行，地面 O₃ 单小时最大面积加权绝对差为 23.22 ppbv，逐格逐层最大差为 94.35 ppbv。相同输入、可执行文件和节点并未保证结果可重复。单线程下该对情景分别复跑，两次逐小时内域三维 O₃、CO、NO、NO₂、甲醛、异戊二烯的最大差值均为零，覆盖完整五天。该检验只在这一对情景上做了独立重复，尚未定位四线程差异的具体代码原因。</p>
+<p><strong>该问题会改变科学判断。</strong> GC 粗网格的 CAMx 两日净响应从四线程的 −10.810 修正为 −0.599 ppbv。CAM-Chem 细网格从 −6.936 修正为 −0.047 ppbv。两组原异常值都不能解释为火排放的物理效应。前一版静态组 CAMx 粗网格的 −0.378 也同步更新为 −0.388 ppbv。</p>
+<p>逐日核对 Slurm 成功状态、输入及构建指纹、ACT 与 N5 的边界和火排放开关、CAMx 前一日重启指向、CMAQ 父子域运行日志与完成标志。主分析还检查 O₃ 单位、时间标识、有效值和垂直层厚，并由小时浓度独立复算逐日 MDA8。每个配对保留两天、三种指标的 ACT、N5 和差值。</p>
+<p><a href="tables/verification.csv">40 次成功积分</a> · <a href="tables/thread_effect.csv">线程配置对照</a> · <a href="tables/repeat_cc.csv">四线程逐日偏差</a> · <a href="tables/repeat_cc_serial.csv">单线程逐日偏差</a> · <a href="tables/trace_cc.csv">首轮逐时气体差</a> · <a href="tables/trace_cc_serial.csv">单线程逐时气体差</a></p>
+<h2>驱动、时间窗与局限</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>网格</th>
+<th>起始 UTC</th>
+<th>结束 UTC</th>
+<th>作业</th>
+<th>快照状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WRF 4.8.0</td>
+<td>108/27 km</td>
+<td>04-10 00</td>
+<td>04-15 00</td>
+<td>364535</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>WRF 4.8.0</td>
+<td>36/9 km</td>
+<td>04-10 00</td>
+<td>04-15 00</td>
+<td>364534</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>GC 13.2.0</td>
+<td>全球 2° × 2.5°</td>
+<td>04-01 00</td>
+<td>04-15 03</td>
+<td>364551</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>geos2camx</td>
+<td>108、36 km</td>
+<td>04-10 00</td>
+<td>04-15 00</td>
+<td>364567</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>CAM-Chem</td>
+<td>全球 1.9° × 2.5°</td>
+<td>04-01 00</td>
+<td>04-15 03</td>
+<td>364585</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>CAM-Chem 转换</td>
+<td>108、36 km</td>
+<td>04-10 00</td>
+<td>04-15 00</td>
+<td>364586</td>
+<td>完成</td>
+</tr>
+</tbody>
+</table>
+<p>WRF 4.8.0 使用 FNL。区域模拟至 4 月 15 日 00 UTC。CAMx 7.32（CB6r4，14 层）从 4 月 10 日 00 UTC 积分，CMAQ 5.3.1（CB6r3，23 层）因 MCIP 可用时次晚一小时启动。共同分析期从 12 日 16 UTC 到 14 日 16 UTC，分别舍弃 64 和 63 小时。区内取行政区与网格相交面积加权。地面为模式最低层，2–5 km 按离地高度重叠厚度平均。MDA8 在每个北京时间自然日内取 17 个完整八小时窗，逐格、逐情景求最大值后再作差。未覆盖 16 日高值。</p>
+<p><strong>GEOS-Chem 13.2.0</strong> 使用 MERRA-2 全球 2° × 2.5°、47 层全化学，GFED4 火排放。人为源 CEDSv2 截至 2019 年。2023 年 4 月 1 日的旧版对流层重启场缺 103 个物种及 3 个辅助场，使用 2019 年 7 月 2 日同网格全化学归档补齐。139 种映射输入齐全。geos2camx 构建副本修正了逐小时层高索引和地形坐标下的第一层底高。区域边界更新 18 种气体，乙烯 ETH 固定。</p>
+<p><strong>CAM-Chem</strong> 使用 CESM 2.3 alpha17e 的 FCSD 指定气象配置，MERRA-2 全球 1.9° × 2.5°、56 层，GFED5 火排放。采用标准化学启动场，缺项由模式初始化。高空 SO₂ 以原文件的日期、秒数和排放值截取覆盖 3–5 月的 11 个时次。按最近全球格点和海拔层中心插值到区域模式。17 种气体采用简化 CB6 摩尔映射，ETH 和 HONO 固定。两套全球场均提前 9 天积分，缺少同年完整化学重启，边界差异含初值、排放和物种转换影响。</p>
+<p>两种全球边界均只更新外域气体侧边界，区域初值不变。内域由对应父域驱动。CAMx 使用每日 24 条边界，CMAQ 含次日零点共 25 条，按 WRF 合层对应关系将 14 层值展开至 23 层，同一合层内的垂直差异无法恢复。</p>
+<p><strong>转换核验。</strong> 4 月 1 日 01、02、03 UTC，以同期 WRF 层高试转的粗网格外域最低层 O₃ 边界均值分别为 GEOS-Chem 38.13、38.43、38.67 ppbv，CAM-Chem 41.35、41.84、42.79 ppbv。前者按四边、后者按不重复周界格点统计。它们用于核对量级和逐时变化，不参与 4 月 13–14 日的净响应或两套边界的效应对比。</p>
+<h2>后续粗分辨率基准试验设计</h2>
+<p><strong>目标是分开估计火排放、气象以及两者交互的效应。</strong> 采用 CAMx 7.32 和 CMAQ 5.3.1、108/27 km 嵌套、静态外边界。先固定气象换排放，再固定同一套排放换气象。以下 30 个组合属于下一阶段设计，未作为本轮 24 个情景的结果，也尚未作正式 benchmark 验收。</p>
+<h3>每套模式各 15 个组合</h3>
+<p>表内为气象与五国 GFAS 的组合编号，前缀加 CAMx 或 CMAQ 可定位到单个设计。按同月同日和 UTC 时次配对，各气象年都取 4 月 10 日 00 时至 15 日 00 时。共同评价窗为北京时间 13、14 日。E0 只关闭五国火排放，EC 使用 2013–2022 年同期逐格平均。E21、E23 和 E24 分别取相应年份的排放通量。</p>
+<table>
+<thead>
+<tr>
+<th>气象</th>
+<th>关火</th>
+<th>2021 火</th>
+<th>2023 火</th>
+<th>2024 火</th>
+<th>十年同期火</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023 年 M23</td>
+<td>M23_E0</td>
+<td>M23_E21</td>
+<td>M23_E23</td>
+<td>M23_E24</td>
+<td>M23_EC</td>
+</tr>
+<tr>
+<td>2024 年 M24</td>
+<td>M24_E0</td>
+<td>M24_E21</td>
+<td>M24_E23</td>
+<td>M24_E24</td>
+<td>M24_EC</td>
+</tr>
+<tr>
+<td>2021 年 M21</td>
+<td>M21_E0</td>
+<td>M21_E21</td>
+<td>M21_E23</td>
+<td>M21_E24</td>
+<td>M21_EC</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A 组，12 个。</strong> 先做 M23、M24 与 E0、E23、E24 的全交叉，两个模式各 6 个。M23_E23 与 M23_E0 在两模式中合计 4 个可复用候选，分别对应 CAMx 364656、364655 和 CMAQ 364550、364549。核对排放、注入层、初值、边界、模式版本与时间轴后再决定复用。若全部通过，首批只需新跑 8 个。</li>
+<li><strong>B 组，12 个。</strong> 补足 M21 对四种非气候态排放的响应，以及 M23、M24 对 E21 的响应，检查首批结论能否跨年重复。</li>
+<li><strong>C 组，6 个。</strong> 三套气象都使用 EC，量化相对平均火情的异常。三批合计最多 30 个区域组合，若 4 个候选均可复用，需新增 26 个。每个模式都独立保留关火基准。</li>
+</ul>
+<h3>哪些输入保持不变？</h3>
+<p>以 2023 年为区域化学参考日历。WRF 分别按三个真实年份积分，再将气象按月、日、UTC 小时对齐到参考日历，统一检查跨日终点、IOAPI 时间标识及 CAMx 日期字段。2024 年为闰年，不按相同年积日配对。每套天气内共享同一批 WRF、MCIP 和 WRFCAMx 文件。气象效应包括输送、混合、湿清除和随天气变化的光化学，无法仅凭本矩阵拆出单一过程。</p>
+<p>固定 2023 年的非五国火源、人为及离线生物源面排放、土地利用、区域初值、静态外域侧边界和 OMI 柱臭氧。禁止因切换气象年重新计算生物源排放。内域边界仍由各自父域生成。输送到内域的污染变化正是待测效应的一部分。将动态全球边界固定到另一个年份会引入额外的不一致，因此首批采用静态边界。</p>
+<p><strong>排放注入高度单独控制。</strong> 2021 年的候选 GFAS 表缺少烟羽底高。对所有排放年，在相同经纬度和月份日期共用 2023 年参考顶底高。2023 年无排放记录的格点采用同期气候态表的 2023 年参考高度，仍不成对则按地面释放，并保留 2023 年原有的回退规则。不同火源分布得到的回退比例依然有差异。保持相同离地高度范围后，按各天气的层高重新分层并核对通量守恒，不能直接把某一年的层号当作固定高度。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th style="text-align:right">五国火格日数</th>
+<th style="text-align:right">CO（kt）</th>
+<th style="text-align:right">NOₓ 按 NO 计（kt）</th>
+<th style="text-align:right">NMHC（kt）</th>
+<th style="text-align:right">缺成对高度的 CO 占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E21</td>
+<td style="text-align:right">3,179</td>
+<td style="text-align:right">734.17</td>
+<td style="text-align:right">16.55</td>
+<td style="text-align:right">51.02</td>
+<td style="text-align:right">29.10%</td>
+</tr>
+<tr>
+<td>E23</td>
+<td style="text-align:right">8,333</td>
+<td style="text-align:right">1,691.00</td>
+<td style="text-align:right">38.13</td>
+<td style="text-align:right">117.11</td>
+<td style="text-align:right">17.85%</td>
+</tr>
+<tr>
+<td>E24</td>
+<td style="text-align:right">4,816</td>
+<td style="text-align:right">847.15</td>
+<td style="text-align:right">19.15</td>
+<td style="text-align:right">58.67</td>
+<td style="text-align:right">38.02%</td>
+</tr>
+<tr>
+<td>EC</td>
+<td style="text-align:right">26,085</td>
+<td style="text-align:right">1,412.24</td>
+<td style="text-align:right">31.83</td>
+<td style="text-align:right">98.02</td>
+<td style="text-align:right">31.90%</td>
+</tr>
+</tbody>
+</table>
+<p>表内为 5 个 UTC 日的排放输入积分，格日数不代表火灾次数。EC 包含多个年份的空间并集。E23 的 CO 约为 E24 的两倍，但浓度响应还取决于源区分布、输送路径和化学环境。已核对 3 年 × 2 域 × 21 个 FNL 插值时次的坐标、投影与日期，已生成 20 份统一注入规则的逐日排放候选表。正式运行前仍须转换为模式输入并独立核查。</p>
+<h3>差分、闭合与后续验收</h3>
+<p>记 Y(M,E) 为同一模式、同一指标的浓度，F(M,E) = Y(M,E) − Y(M,E0) 为该气象下的五国火排放净响应。按逐日、两日平均、11 市及全区分别计算。下表以 2023 对 2024 为例，第三个年份按同一规则计算。</p>
+<table>
+<thead>
+<tr>
+<th>待回答问题</th>
+<th>保持不变</th>
+<th>计算量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>火情改变对总浓度的影响</td>
+<td>M23</td>
+<td>Y(M23,E23) − Y(M23,E24)</td>
+</tr>
+<tr>
+<td>无五国火时气象对背景的影响</td>
+<td>E0</td>
+<td>Y(M23,E0) − Y(M24,E0)</td>
+</tr>
+<tr>
+<td>气象对总浓度的影响</td>
+<td>E23</td>
+<td>Y(M23,E23) − Y(M24,E23)</td>
+</tr>
+<tr>
+<td>气象对火响应的调制</td>
+<td>E23 及配套 E0</td>
+<td>F(M23,E23) − F(M24,E23)</td>
+</tr>
+<tr>
+<td>火情与天气的交互</td>
+<td>两组固定气象差的差</td>
+<td>[Y(M23,E23) − Y(M23,E24)] − [Y(M24,E23) − Y(M24,E24)]</td>
+</tr>
+<tr>
+<td>超出常年火情的效应</td>
+<td>任一 M</td>
+<td>Y(M,E23) − Y(M,EC)</td>
+</tr>
+</tbody>
+</table>
+<p>联合变化用 M24_E24 作为共同起点，分别加上 M24 下的排放效应、E24 下的气象效应和交互项，应闭合到 M23_E23。若要把交互项均分给气象和排放，则分别取两条固定路径的平均，再核对两项之和等于联合变化。两种口径不能重复计入交互项。</p>
+<p>每个实验需留存源文件校验值、运行编号、模式构建信息、逐小时完整性、五国及其他源的质量核对、分层注入及重启衔接记录。对比地面日均、地面 MDA8 和离地 2–5 km 日均，并复核同峰窗和城市加权结果。观测只用于与观测年份及真实配置相匹配的情景。跨年组合是反事实试验。正式验收还需独立、可追溯的参照结果，在统一网格、区域、日期、层次、单位及色标下左右对照并给出数值偏差。当前仅具备内部回归基准候选。</p>
+<p><a href="tables/benchmark_matrix.csv">30 组设计及复用候选</a> · <a href="tables/benchmark_fire.csv">逐日排放量</a> · <a href="tables/benchmark_files.csv">186 份输入与 SHA256 清单</a></p>
+<h2>数据与复查</h2>
+<p><a href="tables/comparison.csv">12 对综合结果</a> · <a href="tables/verification.csv">40 次运行核查</a> · <a href="tables/cities_summary.csv">城市对比</a> · <a href="tables/bc_surface.csv">三种边界诊断</a></p>
+<p><a href="tables/matrix.csv">24 个区域案例</a> · <a href="tables/drivers.csv">驱动及转换</a> · <a href="tables/lineage.csv">案例与运行 ID</a> · <a href="tables/metrics.csv">逐日浓度</a> · <a href="tables/contrast.csv">分辨率效应</a> · <a href="tables/boundary.csv">边界效应</a> · <a href="tables/matched27.csv">同网格检验</a> · <a href="tables/gc_20230401_preview.csv">GC 首日试转</a> · <a href="tables/camchem_20230401_preview.csv">CAM-Chem 首日试转</a></p>
+</article></main></body></html>

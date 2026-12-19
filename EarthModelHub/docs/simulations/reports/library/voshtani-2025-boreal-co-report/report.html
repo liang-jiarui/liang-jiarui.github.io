@@ -125,9 +125,9 @@
 </table>
 <p>两组均检查了 384 个正向小时、384 个反向小时的原生 CEDS 和火排放日志，核对了六组气象、终点重启、逐格伴随梯度及各 24 个目标时刻原生检查点文件。原始日志和哈希在对应案例 <code>attempts/&lt;运行 ID&gt;/validation.json</code>。计算时使用已有模型构建，新增代码用于登记运行及读取观测和诊断。</p>
 <p>在仓库根目录执行以下命令。飞机匹配使用装有 NumPy、netCDF4、Matplotlib 和 PyYAML 的环境。</p>
-<pre><code class="language-bash">prefix/mamba/envs/hub/bin/python -m scripts.gcadj.canada_co_validation.byrne_reference
+<pre><code class="language-bash">prefix/mamba/envs/hub/bin/python ../EMH-report/run.py gcadj/canada_co_validation/byrne_reference.py
 case_root=cases/gcadj/gcadj_hemco_tang_2023
-python -m scripts.gcadj.canada_co_validation.collocate \
+python ../EMH-report/run.py gcadj/canada_co_validation/collocate.py \
     --gfed4 &quot;$case_root/etl_202307_gfed4/attempts/695a25ff837444b9966b7c8d33813f3d&quot; \
     --gfed5 &quot;$case_root/etl_202307_gfed5/attempts/a90f20bdd8f848e897ac2bae1df4b338&quot;
 </code></pre>

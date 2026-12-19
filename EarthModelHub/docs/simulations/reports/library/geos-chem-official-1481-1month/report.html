@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOS-Chem Classic 14.8.1 · 官方月基准左右对照与同机性能 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark evidence</p><article><h1>GEOS-Chem Classic 14.8.1 官方 benchmark 复现</h1>
+<p><strong>通过 EMH 官方月基准验收。</strong> Slurm 作业 <code>362648</code> 在 2019-08-01 00 UTC 正常结束。9 份月度诊断、2 份终点重启完成结构与字段核查。三种物质的月均地表场和三维重启场均通过。最大 NRMSE 为 NO₂ 终点重启的 0.00639%，低于 0.1% 阈值，六项掩码差异均为零。</p>
+<p><strong>同机三轮均加快。</strong> 与 14.8.0 相比，14.8.1 的整月耗时中位数从 2:15:46 降至 2:04:18，节省 11 分 28 秒（48 核约 9.17 核时）。配对耗时降幅中位数 <strong>8.45%</strong>，吞吐增幅中位数 <strong>9.22%</strong>。三轮均未达到 12%。详见<a href="#%E5%90%8C%E6%9C%BA%E6%80%A7%E8%83%BD%E5%AE%9E%E6%B5%8B">同机性能实测</a>。</p>
+<p>案例 <code>@gcclassic_official_1month/geoschem/gc_14_8_1/benchmark_4x5_merra2_201907</code>，运行 <code>dccc8442712e4ac7a77e7c728ee569e8</code>。</p>
+<table>
+<thead>
+<tr>
+<th>左栏 · GEOS-Chem 官方 AWS</th>
+<th>右栏 · EarthModelHub Slurm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gcc-4x5-1Mon-14.8.1</code></td>
+<td>GCClassic <code>14.8.1</code>，同一 FullChem Benchmark 配置</td>
+</tr>
+<tr>
+<td>全球 4°×5°、72 层，MERRA-2</td>
+<td>全球 4°×5°、72 层，MERRA-2</td>
+</tr>
+<tr>
+<td>输送 600 s，化学与排放 1200 s</td>
+<td>输送 600 s，化学与排放 1200 s</td>
+</tr>
+<tr>
+<td>沙尘、生物源 VOC、海盐及土壤 NOₓ 在线计算</td>
+<td>沿用同一 HEMCO 在线开关</td>
+</tr>
+<tr>
+<td>初始重启 2019-07-01 00:00 UTC</td>
+<td>同一官方初始重启</td>
+</tr>
+<tr>
+<td>终点 2019-08-01 00:00 UTC</td>
+<td>终点 2019-08-01 00:00 UTC</td>
+</tr>
+<tr>
+<td>积分耗时 2:28:37</td>
+<td>积分耗时 2:05:26</td>
+</tr>
+<tr>
+<td>GNU Fortran 12.2.0</td>
+<td>GNU Fortran (conda-forge gcc 15.2.0-19) 15.2.0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.1/RunGCC.txt">官方运行日志</a> · <a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.1/SetupRunDirectory_RunDirectory.tar.gz">官方运行目录</a> · <a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.1/RunGCC_OutputDir.tar.gz">官方参考输出</a></p>
+<p>EMH 从官方运行目录提取配置和初始重启，将 ExtData 指向本站输入。初始重启的 SHA-256 与官方归档一致。
+经 <a href="https://github.com/geoschem/GCClassic/releases/tag/14.8.1">GCClassic 14.8.1 发布版本</a>和<a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.1/SetupRunDirectory.txt">官方构建记录</a>核对，本站采用 GCClassic <code>0ea0d93</code>、科学代码 <code>19ffd90</code>、HEMCO 3.13.1、Cloud-J <code>35b5425</code>。官方包已核验 S3 ETag 和 SHA-256。两版共用 474 项输入，预检无必需输入缺失。</p>
+<p>本站 14.8.0 对照案例为 <code>@gcclassic_official_1month/geoschem/gc_14_8_0/benchmark_4x5_merra2_201907</code>，首组运行 <code>ea76fa8bae534ccd88138d5c26ea7547</code>。两版初始重启、时间控制、气象设置和诊断配置的 SHA-256 相同。模板差异仅涉及未开启的 GFED4 气候态排放项和物种库的四处 Is_DryAlt 标记。首次配对期间作业脚本迁至 EMH-config，经复核案例配置仅脚本路径变化，运行指纹和现行配置指纹分别留存。</p>
+<h2>2019 年 7 月全球地表月均浓度</h2>
+<p>各图采用原生 4°×5° 网格最低模式层，Plate Carrée 投影，全球经度 −180° 至 180°、纬度 −90° 至 90°。干空气摩尔分数统一乘以 10⁹ 转为 ppb。左右图共享色标，超出部分在色条端点标记，统计保留原值。色标上限取官方场的第 99 百分位，全球均值按官方输出的格点面积加权。</p>
+<h3>地表 O₃ · 月均</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/o3-official.png" alt="地表 O₃ · 月均 官方" loading="lazy" /></td>
+<td><img src="figures/o3-emh.png" alt="地表 O₃ · 月均 EMH" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 29.1755 ppb</td>
+<td>全球均值 29.1756 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>地表月均逐格平均偏差（EMH − 官方）+1.4059e-05 ppb，RMSE 0.00054628 ppb，最大绝对差 0.017554 ppb。NRMSE 0.00177%，掩码差异 0 格，<strong>通过</strong>。</p>
+<p><a href="figures/o3-pair.png">左右合成图</a> · <a href="figures/o3-difference.png">地表差值图</a></p>
+<h3>地表 CO · 月均</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/co-official.png" alt="地表 CO · 月均 官方" loading="lazy" /></td>
+<td><img src="figures/co-emh.png" alt="地表 CO · 月均 EMH" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 77.1943 ppb</td>
+<td>全球均值 77.1943 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>地表月均逐格平均偏差（EMH − 官方）-1.7728e-05 ppb，RMSE 0.00020179 ppb，最大绝对差 0.0070486 ppb。NRMSE 0.00024%，掩码差异 0 格，<strong>通过</strong>。</p>
+<p><a href="figures/co-pair.png">左右合成图</a> · <a href="figures/co-difference.png">地表差值图</a></p>
+<h3>地表 NO₂ · 月均</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/no2-official.png" alt="地表 NO₂ · 月均 官方" loading="lazy" /></td>
+<td><img src="figures/no2-emh.png" alt="地表 NO₂ · 月均 EMH" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 0.235436 ppb</td>
+<td>全球均值 0.235437 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>地表月均逐格平均偏差（EMH − 官方）+3.5313e-07 ppb，RMSE 1.6659e-05 ppb，最大绝对差 0.00070011 ppb。NRMSE 0.00318%，掩码差异 0 格，<strong>通过</strong>。</p>
+<p><a href="figures/no2-pair.png">左右合成图</a> · <a href="figures/no2-difference.png">地表差值图</a></p>
+<h2>2019-08-01 00 UTC 终点重启</h2>
+<p>地图和面积加权均值取最低模式层。误差统计覆盖全部 72 层，每个有效格点等权。</p>
+<h3>地表 O₃ · 终点</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/o3-restart-official.png" alt="地表 O₃ · 终点 官方" loading="lazy" /></td>
+<td><img src="figures/o3-restart-emh.png" alt="地表 O₃ · 终点 EMH" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 28.8875 ppb</td>
+<td>全球均值 28.8876 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>三维重启逐格平均偏差（EMH − 官方）+8.9769e-05 ppb，RMSE 0.0081863 ppb，最大绝对差 0.65211 ppb。NRMSE 0.00028%，掩码差异 0 格，<strong>通过</strong>。</p>
+<p><a href="figures/o3-restart-pair.png">左右合成图</a> · <a href="figures/o3-restart-difference.png">地表差值图</a></p>
+<h3>地表 CO · 终点</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/co-restart-official.png" alt="地表 CO · 终点 官方" loading="lazy" /></td>
+<td><img src="figures/co-restart-emh.png" alt="地表 CO · 终点 EMH" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 83.3374 ppb</td>
+<td>全球均值 83.3373 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>三维重启逐格平均偏差（EMH − 官方）-5.7579e-05 ppb，RMSE 0.00077237 ppb，最大绝对差 0.10371 ppb。NRMSE 0.00143%，掩码差异 0 格，<strong>通过</strong>。</p>
+<p><a href="figures/co-restart-pair.png">左右合成图</a> · <a href="figures/co-restart-difference.png">地表差值图</a></p>
+<h3>地表 NO₂ · 终点</h3>
+<table>
+<thead>
+<tr>
+<th>官方 AWS</th>
+<th>EarthModelHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/no2-restart-official.png" alt="地表 NO₂ · 终点 官方" loading="lazy" /></td>
+<td><img src="figures/no2-restart-emh.png" alt="地表 NO₂ · 终点 EMH" loading="lazy" /></td>
+</tr>
+<tr>
+<td>全球均值 0.29215 ppb</td>
+<td>全球均值 0.292147 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>三维重启逐格平均偏差（EMH − 官方）-1.7632e-07 ppb，RMSE 0.0002481 ppb，最大绝对差 0.048732 ppb。NRMSE 0.00639%，掩码差异 0 格，<strong>通过</strong>。</p>
+<p><a href="figures/no2-restart-pair.png">左右合成图</a> · <a href="figures/no2-restart-difference.png">地表差值图</a></p>
+<p><a href="tables/figure-pairs.json">图件来源和配对数据</a></p>
+<h2>验收</h2>
+<p>验收先核对诊断文件、维度、变量、坐标和单位，再对照 O₃、CO、NO₂ 的地表月均场与三维终点重启。EMH 采用相对 RMSE（以官方场的 RMS 归一化）≤ 0.1% 且有限值掩膜一致，作为这六项的验收阈值。</p>
+<p><strong>独立核查通过。</strong> 从对应运行的归档重新读取原始浓度，以差值向量的二范数除以官方场的二范数，与绘图程序的逐格 RMSE / RMS 结果相符。地表月均每项 3,312 格，终点重启每项 238,464 格。已逐对检查地图方向、范围和色标。见<a href="tables/review-validation.json">独立重算记录</a>。</p>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th style="text-align:right">相对 RMSE</th>
+<th style="text-align:right">掩膜差异格点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O3 surface monthly</td>
+<td style="text-align:right">0.0018%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>CO surface monthly</td>
+<td style="text-align:right">0.0002%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NO2 surface monthly</td>
+<td style="text-align:right">0.0032%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O3 3-D final restart</td>
+<td style="text-align:right">0.0003%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>CO 3-D final restart</td>
+<td style="text-align:right">0.0014%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NO2 3-D final restart</td>
+<td style="text-align:right">0.0064%</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/field-comparison.csv">全部 2006 个含经纬度的变量对照表</a></p>
+<h2>其余字段的偏差</h2>
+<p>在 2,006 个含经纬度的字段中，14.8.1 本站与官方的有限值掩码全部一致。以同样的 0.1% 作排查线，有 93 项高于此值，其中 80 项来自终点重启。14.8.0 同版对照有 100 项，两个版本中有 86 项重合。这些扩展字段不在六项正式判据内。</p>
+<p>首组同机跨版本复算表明，EMH 两版本全部 2,006 个字段的有效值 NRMSE 均为零。两份 AWS 发布结果之间有 94 项高于 0.1%。因此首组没有检测到本站升级引起的场值变化。跨环境差异的具体成因仍待核查，不能据此认定全部变量都复现到了 0.1% 以内。</p>
+<table>
+<thead>
+<tr>
+<th>左栏 · AWS 14.8.1 终点场 RMS</th>
+<th>右栏 · EMH 14.8.1 终点场 RMS</th>
+<th style="text-align:right">三维 NRMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chem_KPPHvalue，980.1732（单位 1）</td>
+<td>980.1813（单位 1）</td>
+<td style="text-align:right">14.9393%</td>
+</tr>
+<tr>
+<td>SpeciesRst_NIT，1.977342 × 10⁻¹⁰ mol/mol dry</td>
+<td>1.977300 × 10⁻¹⁰ mol/mol dry</td>
+<td style="text-align:right">1.5158%</td>
+</tr>
+<tr>
+<td>SpeciesRst_SO4s，3.55536 × 10⁻¹³ mol/mol dry</td>
+<td>3.55713 × 10⁻¹³ mol/mol dry</td>
+<td style="text-align:right">1.2676%</td>
+</tr>
+</tbody>
+</table>
+<p>上表列出偏差最大的三项，均取全球 72 层同网格有效格点。Chem_KPPHvalue 保存 Rosenbrock 积分器的步长状态。NO₂ 等物种的验收结果不能外推到硝酸盐专项。参见<a href="tables/field-sensitivity.csv">全部字段左右 RMS 和四组误差</a>、<a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/RunGCC_OutputDir.tar.gz">14.8.0 官方参照</a>。</p>
+<h2 id="同机性能实测">同机性能实测</h2>
+<p>2026 年 12 月 15 至 16 日，按旧→新、新→旧、旧→新顺序在 amd01 串行运行。两版编译、链接环境和输入相同，六次均分配 CPU 0–7、16–23、48–79。每次使用 48 个 OpenMP 线程，固定 spread 和 cores，实际分配的 CPU 编号见<a href="tables/speed.csv">逐次记录</a>。计时仅覆盖模型进程，含初始化及模型读写，排除排队、预检、绘图和归档。</p>
+<table>
+<thead>
+<tr>
+<th>配对</th>
+<th>14.8.0 作业及耗时</th>
+<th>14.8.1 作业及耗时</th>
+<th style="text-align:right">耗时减少</th>
+<th style="text-align:right">吞吐增加</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>362609 · 2:15:05</td>
+<td>362648 · 2:05:26</td>
+<td style="text-align:right">+7.14%</td>
+<td style="text-align:right">+7.69%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>362878 · 2:15:46</td>
+<td>362818 · 2:04:18</td>
+<td style="text-align:right">+8.45%</td>
+<td style="text-align:right">+9.22%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>363223 · 2:16:44</td>
+<td>363439 · 2:03:53</td>
+<td style="text-align:right">+9.40%</td>
+<td style="text-align:right">+10.37%</td>
+</tr>
+</tbody>
+</table>
+<p>按各对耗时计算，耗时降幅（1 − 新 / 旧）中位数 <strong>+8.45%</strong>，范围 +7.14% 至 +9.40%。吞吐增幅（旧 / 新 − 1）中位数 <strong>+9.22%</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th style="text-align:right">14.8.0 中位秒数</th>
+<th style="text-align:right">14.8.1 中位秒数</th>
+<th style="text-align:right">配对耗时降幅中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convection</td>
+<td style="text-align:right">501.00</td>
+<td style="text-align:right">287.12</td>
+<td style="text-align:right">+43.17%</td>
+</tr>
+<tr>
+<td>Photolysis</td>
+<td style="text-align:right">358.00</td>
+<td style="text-align:right">283.25</td>
+<td style="text-align:right">+20.57%</td>
+</tr>
+<tr>
+<td>Gas-phase chem</td>
+<td style="text-align:right">1469.88</td>
+<td style="text-align:right">1439.00</td>
+<td style="text-align:right">+1.91%</td>
+</tr>
+<tr>
+<td>Aerosol chem</td>
+<td style="text-align:right">859.88</td>
+<td style="text-align:right">767.12</td>
+<td style="text-align:right">+11.05%</td>
+</tr>
+<tr>
+<td>HEMCO</td>
+<td style="text-align:right">1228.62</td>
+<td style="text-align:right">1105.12</td>
+<td style="text-align:right">+8.87%</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td style="text-align:right">914.00</td>
+<td style="text-align:right">876.88</td>
+<td style="text-align:right">+4.56%</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td style="text-align:right">776.12</td>
+<td style="text-align:right">740.62</td>
+<td style="text-align:right">+4.91%</td>
+</tr>
+<tr>
+<td>GEOS-Chem</td>
+<td style="text-align:right">8142.88</td>
+<td style="text-align:right">7456.00</td>
+<td style="text-align:right">+8.44%</td>
+</tr>
+</tbody>
+</table>
+<h3>官方记录与本站实测</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">左栏 · AWS 单次运行</th>
+<th style="text-align:right">右栏 · EMH 中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14.8.0 耗时</td>
+<td style="text-align:right"><a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.0/RunGCC.txt">11022 秒</a></td>
+<td style="text-align:right">8146 秒</td>
+</tr>
+<tr>
+<td>14.8.1 耗时</td>
+<td style="text-align:right"><a href="https://benchmarks-cloud.s3.amazonaws.com/benchmarks/1Mon/gcc/gcc-4x5-1Mon-14.8.1/RunGCC.txt">8917 秒</a></td>
+<td style="text-align:right">7458 秒</td>
+</tr>
+<tr>
+<td>耗时减少</td>
+<td style="text-align:right">+19.10%</td>
+<td style="text-align:right">+8.45%</td>
+</tr>
+<tr>
+<td>吞吐增加</td>
+<td style="text-align:right">+23.61%</td>
+<td style="text-align:right">+9.22%</td>
+</tr>
+</tbody>
+</table>
+<p>两栏均取 2019 年 7 月整月模型进程的实际耗时。各栏只在本环境内计算版本差异。AWS 每版仅一条公开记录，无法确认运行时机器负载相同。本站百分比取逐对变化的中位数。</p>
+<h3>结果解读和复核范围</h3>
+<p>对流耗时降幅最大，中位数从 501.00 秒降至 287.12 秒。光解耗时也明显缩短。模块耗时来自程序内部计时器，存在嵌套，不能直接相加。本站三对均比旧版快，吞吐增幅在 7.69% 至 10.37% 之间。12% 仅作比较参考。三对样本只覆盖本站 48 线程的这一个 GCClassic 官方月例，不能据此推断其他网格、季节或 GCHP 的提速幅度。</p>
+<p><a href="tables/repeat-validation.json">六次归档独立复核</a>逐项记录运行 ID、作业号、掩码、有效样本数和误差。每次都使用对应版本的官方参照，36 项检查均通过。同一版本三次重算的六项 NRMSE 在报告精度内一致（无量纲差值均小于 10⁻¹⁸）。正式签核对应新版首轮运行，其余复跑用于性能和数值回归。</p>
+<p>两次未进入正式积分的尝试保留在 Gallery，均已排除在计时之外。旧版作业 <code>362602</code> 预检发现缺少 12 个跨月输入，补齐后重跑。新版运行 <code>a331f3f15bd249dab383aa29f11f2107</code> 在工作流迁移后因旧脚本路径失效未提交到 Slurm，改用案例目录中的脚本后重新提交。</p>
+</article></main></body></html>

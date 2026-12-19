@@ -1,0 +1,115 @@
+{
+  "case_id": "@ilamb_landtest/ilamb/v2.7.3/official",
+  "run_id": "e0c645941bf846cbb5b05c8ca368d328",
+  "reference_id": "ILAMB-v2.7.3-Test-Data-LandTest",
+  "checks": [
+    {
+      "field": "Gross Primary Productivity",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Global Net Ecosystem Carbon Balance",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Net Ecosystem Exchange",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Runoff",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Terrestrial Water Storage Anomaly",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Permafrost",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Albedo",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "Surface Air Temperature",
+      "metric": "abs(EMH - gold) / gold",
+      "value": 0.0,
+      "limit": 1e-12
+    }
+  ],
+  "passed": true,
+  "log_errors": true,
+  "scope": "Eight global scores only",
+  "nbp_components": [
+    0.9771587372701468,
+    0.7820447438216699,
+    0.7677042225641512
+  ],
+  "nbp_plot_exception": "ConfNBP.SpaceLabels failed for one model, replotted offline",
+  "native_outputs": 9,
+  "input_count": 27,
+  "case_sha256": "b9730f298b17d6a41e610dbd9155bcbedfbd3acefbe45a0d5e730293fcb33f39",
+  "command": [
+    "mpirun",
+    "-n",
+    "1",
+    "ilamb-run",
+    "--define_regions",
+    "Test-Data/Whittaker.nc",
+    "--df_errs",
+    "quantiles_Whittaker_cmip5v6.parquet",
+    "--config",
+    "test.cfg",
+    "--model_root",
+    "./Test-Data/MODELS/",
+    "--regions",
+    "global",
+    "shsa",
+    "--title",
+    "ILAMB Benchmark: test runs"
+  ],
+  "packages": {
+    "ILAMB": "2.7.3",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "netCDF4": "1.7.5",
+    "pandas": "2.2.3",
+    "pyarrow": "25.0.1",
+    "mpi4py": "4.1.2"
+  },
+  "source": {
+    "kind": "git",
+    "url": "https://github.com/rubisco-sfa/ILAMB.git",
+    "revision": "06e0c1afc3b40e3268afc768ce7aa57ce4261cca",
+    "archive": "input/raw/ilamb/v2.7.3/ILAMB.tar.gz",
+    "sha256": "4b1b4ad6acc68716aa16be8e4edf324ce152139f8a7d9160b6db9835b7c0d607"
+  },
+  "worker_sha256": "df6c1ec93dc018ce5e6958368330e5ad4f8c47692c4a3d8003a71ea4655d6f0f",
+  "audit_sha256": "27f2048e52fb46ad5a499520078d65748281cbeab11dd5599ae79d930ba26b7d",
+  "manifest_sha256": "1755c2c9525a8e2e9105a683636b1c7e9e60f18732a997bea7cc74567e880334",
+  "test_sha256": {
+    "makefile": "9629e5650f971560eeeefafcd00e895f2eae8ebd032cd3fdea083b4497291bcf",
+    "test.cfg": "f4250f17acb75917fd7888b472a73314b321190d3c1e26d4b5e0210d07333576",
+    "score_diff.py": "3fb559e9e67f7d721c2e2fcef62df4c1e95abbb9c665f656c347903b4d81bcd7",
+    "scores_test.csv.gold": "3a7a98c4e1c55fe25e1b408a9cc16732c0ece8dbb8488baec50e927d72cffb48"
+  },
+  "quantiles_sha256": "6014e854ce00a653b7217220a951e7d150f5299f3f7f112d0e0ccba69020f682",
+  "log_sha256": "878dedabebd356c6703efb97b0e1915a1f1983713ad7c6c90150e157e5a0403b",
+  "native_log_sha256": "bdb5df15766d50c3f8c69663b725356f8ebbd6be90a0512aad325fe04a4a816c",
+  "date": "2026-12-15"
+}

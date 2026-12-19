@@ -1,0 +1,213 @@
+{
+  "forward_s": 57.702134,
+  "reverse_s": 258.068057,
+  "threads": 32,
+  "read_chk_dyn_file": {
+    "wall": 1.065895,
+    "user": 9.634398,
+    "system": 0.235613,
+    "cores": 9.26,
+    "seconds": [
+      0.049225,
+      0.006179,
+      0.006204,
+      0.364268,
+      0.104587,
+      0.34102,
+      0.072609,
+      0.121803
+    ],
+    "percent": 0.413
+  },
+  "do_wetdep_adj": {
+    "wall": 0.259604,
+    "user": 7.21097,
+    "system": 0.121878,
+    "cores": 28.246,
+    "seconds": [
+      0.031606,
+      0.03783,
+      0.029234,
+      0.032932,
+      0.026629,
+      0.037987,
+      0.025245,
+      0.038141
+    ],
+    "percent": 0.101
+  },
+  "do_convection_adj": {
+    "wall": 1.400371,
+    "user": 40.093236,
+    "system": 1.116735,
+    "cores": 29.428,
+    "seconds": [
+      0.160911,
+      0.159356,
+      0.158568,
+      0.170132,
+      0.233124,
+      0.168429,
+      0.161457,
+      0.188394
+    ],
+    "percent": 0.543
+  },
+  "do_pbl_mix_adj": {
+    "wall": 1.402632,
+    "user": 41.487138,
+    "system": 0.771871,
+    "cores": 30.128,
+    "seconds": [
+      0.172243,
+      0.171246,
+      0.17049,
+      0.188238,
+      0.175787,
+      0.17589,
+      0.175357,
+      0.173381
+    ],
+    "percent": 0.544
+  },
+  "do_transport_adj": {
+    "wall": 1.443491,
+    "user": 43.039072,
+    "system": 0.447267,
+    "cores": 30.126,
+    "seconds": [
+      0.165566,
+      0.166856,
+      0.166109,
+      0.193983,
+      0.185135,
+      0.185003,
+      0.187604,
+      0.193235
+    ],
+    "percent": 0.559
+  },
+  "read_checkpt_file": {
+    "wall": 231.833509,
+    "user": 100.311635,
+    "system": 202.021523,
+    "cores": 1.304,
+    "seconds": [
+      109.8532,
+      121.980309
+    ],
+    "percent": 89.834
+  },
+  "do_drydep": {
+    "wall": 0.15618,
+    "user": 0.810879,
+    "system": 0.636488,
+    "cores": 9.267,
+    "seconds": [
+      0.064887,
+      0.091293
+    ],
+    "percent": 0.061
+  },
+  "do_emissions": {
+    "wall": 0.066741,
+    "user": 1.80101,
+    "system": 0.184093,
+    "cores": 29.743,
+    "seconds": [
+      0.029675,
+      0.037066
+    ],
+    "percent": 0.026
+  },
+  "do_rpmares_adj": {
+    "wall": 0.54272,
+    "user": 14.65147,
+    "system": 0.23902,
+    "cores": 27.437,
+    "seconds": [
+      0.270623,
+      0.272097
+    ],
+    "percent": 0.21
+  },
+  "chemsulfate_adj": {
+    "wall": 0.038845,
+    "user": 1.040752,
+    "system": 0.016333,
+    "cores": 27.213,
+    "seconds": [
+      0.02381,
+      0.015035
+    ],
+    "percent": 0.015
+  },
+  "gckpp_adj_driver": {
+    "wall": 11.764944,
+    "user": 356.38772,
+    "system": 6.930165,
+    "cores": 30.881,
+    "seconds": [
+      1.643858,
+      10.121086
+    ],
+    "percent": 4.559
+  },
+  "chemdr_adj": {
+    "wall": 15.758568,
+    "user": 446.166331,
+    "system": 8.583589,
+    "cores": 28.857,
+    "seconds": [
+      3.231198,
+      12.52737
+    ],
+    "percent": 6.106
+  },
+  "do_chemistry_adj": {
+    "wall": 16.525662,
+    "user": 467.209914,
+    "system": 8.975825,
+    "cores": 28.815,
+    "seconds": [
+      3.622063,
+      12.903599
+    ],
+    "percent": 6.404
+  },
+  "do_geos_chem_adj": {
+    "wall": 258.068057,
+    "user": 793.598514,
+    "system": 217.344752,
+    "cores": 3.917,
+    "seconds": [
+      258.068057
+    ],
+    "percent": 100.0
+  },
+  "residual_s": 3.913972,
+  "comparison": {
+    "reference": "0f2d9f3f6e0c49dabc64c1721466c3a0",
+    "trial": "1c5a086ee3444e10aa5e7b71a711be91",
+    "delta_J_kg": 0.0,
+    "restart_different": 260,
+    "restart_max_field_rel_l2": 2.7421036543521103e-08,
+    "gradient": {
+      "different": 7,
+      "max_abs": 0.00022125244140625,
+      "relative_l2": 1.0601845069020095e-10
+    }
+  },
+  "vs_base": {
+    "reference": "2420d14745004af1b1d5dd45d44e6fdd",
+    "trial": "1c5a086ee3444e10aa5e7b71a711be91",
+    "delta_J_kg": 0.0,
+    "restart_different": 0,
+    "restart_max_field_rel_l2": 0.0,
+    "gradient": {
+      "different": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  }
+}

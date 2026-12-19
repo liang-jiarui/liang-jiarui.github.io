@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ILAMB 2.7.3 · 教程算例与 ELM 站点诊断 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Diagnostic</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>ILAMB 2.7.3 离线基准 · 官方评分复算与 ELM 站点 GPP</h1>
+<p>两组教程汇总分均与公布值一致。1997–2014 年站点样本中，ELM 平均 GPP 偏差为 -82.48%，综合评分 0.5021。正式复算范围仅含教程加权，ELM 的科学表现与 LandTest 均待核查。</p>
+<p>离线 PDF · <a href="tables/review-validation.json">数值核查</a> · <a href="tables/provenance.json">运行与数据来源</a></p>
+<h2>1  短波辐射评分复现到官方公布的两位小数</h2>
+<p>地表向上短波辐射（rsus）  ·  仅核查教程的加权汇总步骤，分数无量纲。</p>
+<table>
+<thead>
+<tr>
+<th>官方教程  ·  CLM40cn</th>
+<th>EMH  ·  ILAMB 2.7.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/weights-left.png" alt="参照" loading="lazy" /></td>
+<td><img src="figures/weights-right.png" alt="实跑" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/weights-pair.png">查看并排图</a></p>
+<table>
+<thead>
+<tr>
+<th>CERES / BSRN</th>
+<th>官方分数</th>
+<th>EMH 复算</th>
+<th>显示差</th>
+<th>CERES 权重</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 / 1</td>
+<td>0.77</td>
+<td>0.76500000</td>
+<td>0.00</td>
+<td>50.0%</td>
+<td>显示一致</td>
+</tr>
+<tr>
+<td>5 / 1</td>
+<td>0.78</td>
+<td>0.78166667</td>
+<td>0.00</td>
+<td>83.3%</td>
+<td>显示一致</td>
+</tr>
+</tbody>
+</table>
+<p>教程给出 CERES 0.79、WRMC.BSRN 0.74。EMH 把两个子分数写入临时评分缓存，运行官方 CompositeScores。</p>
+<p>按公布的子分数加权，未舍入结果减去表中分数为 −0.005000 和 +0.001667。原始全精度子分数未知。</p>
+<p>两栏按教程显示精度比较。未重算 CLM40cn 辐射场和两个子分数，空间范围、时段、投影与掩码不适用于汇总表。</p>
+<h2>2  站点平均 GPP 峰值提前一个月，全年各月均偏低</h2>
+<p>总初级生产力（GPP）  ·  两栏采用相同的站点和有效月份，先逐站计算各月气候态，再对站点等权平均。</p>
+<table>
+<thead>
+<tr>
+<th>官方数据  ·  FLUXNET2015</th>
+<th>EMH  ·  E3SM / ELM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/cycle-left.png" alt="参照" loading="lazy" /></td>
+<td><img src="figures/cycle-right.png" alt="实跑" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/cycle-pair.png">查看并排图</a></p>
+<table>
+<thead>
+<tr>
+<th>站点平均</th>
+<th>FLUXNET2015</th>
+<th>ELM</th>
+<th>ELM − 观测</th>
+<th>相对偏差</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多年均值</td>
+<td>3.3433</td>
+<td>0.5858</td>
+<td>-2.7574</td>
+<td>-82.48%</td>
+<td>g C / m² / d</td>
+</tr>
+<tr>
+<td>7 月</td>
+<td>6.3086</td>
+<td>1.1324</td>
+<td>-5.1762</td>
+<td>-82.05%</td>
+<td>g C / m² / d</td>
+</tr>
+</tbody>
+</table>
+<p>观测在 7 月达到 6.309，ELM 在 6 月达到 1.191。各站点峰值的平均绝对相位差为 1.125 个月。</p>
+<p>两侧均为陆面通量。ELM 月平均值由 g C / m² / s 乘 86,400 转为日均值，使用相同的 365 天历和逐月边界。</p>
+<p>1997–2014 年内仅保留双方全年 12 个月均有效的站年。多年均值先在站内按月天数加权，再对站点等权平均。</p>
+<h2>3  193 个站点的模拟均值低于观测</h2>
+<p>每个点对应一个站点的多年均值。两栏使用相同站点纬度和纵轴。下表按匹配距离上限逐步扩大样本。</p>
+<table>
+<thead>
+<tr>
+<th>官方数据  ·  FLUXNET2015</th>
+<th>EMH  ·  E3SM / ELM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/sites-left.png" alt="参照" loading="lazy" /></td>
+<td><img src="figures/sites-right.png" alt="实跑" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/sites-pair.png">查看并排图</a></p>
+<table>
+<thead>
+<tr>
+<th>距离上限</th>
+<th>站点 / 网格</th>
+<th>FLUXNET2015</th>
+<th>ELM</th>
+<th>平均偏差</th>
+<th>相对偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>250 km</td>
+<td>33 / 11</td>
+<td>3.442</td>
+<td>0.662</td>
+<td>-2.780</td>
+<td>-80.78%</td>
+</tr>
+<tr>
+<td>500 km</td>
+<td>111 / 32</td>
+<td>3.291</td>
+<td>0.577</td>
+<td>-2.714</td>
+<td>-82.46%</td>
+</tr>
+<tr>
+<td>800 km</td>
+<td>206 / 54</td>
+<td>3.343</td>
+<td>0.586</td>
+<td>-2.757</td>
+<td>-82.48%</td>
+</tr>
+</tbody>
+</table>
+<p>按球面距离匹配 ne4pg2 最近网格中心，要求陆地掩码为 1、距离不超过 800 km。中位距离 480 km，最大 747 km。</p>
+<p>206 个站点共用 54 个网格。缩小距离上限后低偏仍明显，但站点组成也发生了变化，无法据此确定偏差成因。</p>
+<p>该统计量描述这组站点，不能当作全球面积平均或独立样本。站点与粗网格的代表性差异仍需核查。</p>
+<h2>4  数值复核与验收范围</h2>
+<p>下表在同一批输入上对照 ILAMB 原生结果与独立 NumPy 计算。两者一致只能验证计算过程。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>ILAMB 原生</th>
+<th>独立计算</th>
+<th>绝对差</th>
+<th>单位</th>
+<th>核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观测均值</td>
+<td>3.343276</td>
+<td>3.343276</td>
+<td>0.0e+00</td>
+<td>g C / m² / d</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>ELM 均值</td>
+<td>0.585834</td>
+<td>0.585834</td>
+<td>0.0e+00</td>
+<td>g C / m² / d</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>偏差</td>
+<td>-2.757442</td>
+<td>-2.757442</td>
+<td>0.0e+00</td>
+<td>g C / m² / d</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>3.789201</td>
+<td>3.789201</td>
+<td>0.0e+00</td>
+<td>g C / m² / d</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>绝对相位差</td>
+<td>1.124757</td>
+<td>1.124757</td>
+<td>4.4e-16</td>
+<td>月</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>偏差分</td>
+<td>0.321562</td>
+<td>0.321562</td>
+<td>5.6e-17</td>
+<td>1</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>RMSE 分</td>
+<td>0.408430</td>
+<td>0.408430</td>
+<td>0.0e+00</td>
+<td>1</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>季节循环分</td>
+<td>0.870015</td>
+<td>0.870015</td>
+<td>2.2e-16</td>
+<td>1</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>总分</td>
+<td>0.502109</td>
+<td>0.502109</td>
+<td>0.0e+00</td>
+<td>1</td>
+<td>一致</td>
+</tr>
+</tbody>
+</table>
+<p>站点均值和逐月曲线最大绝对差 3.55e-15，九项标量最大绝对差 4.44e-16。容差 1e−10，掩码差异 0。</p>
+<p>RMSE 为逐站均方根误差的平均。偏差分与去均值 RMSE 分按观测波动归一化，相位分采用年内最短峰值间隔。</p>
+<p>分项按观测站均值加权，保留 2 个均值为负的站点。总分按偏差、RMSE、季节循环的 1∶2∶1 加权，未评年际变率。</p>
+<p>216 个 ELM 月文件，1,415 个完整站年，16,980 个站月。逐年有效站点 15–111 个。18 个上游作业均有结束日志。</p>
+<p>本次仅复用 EMH 的 GFED5 ALL 归档，核对至 2015-01-01 重启文件。评估在计算节点离线执行，无新增模式积分。</p>
+<p>官方 LandTest 仅有答案表，缺原始测试输入。八项分数均待核查，不能用这次 ELM 站点评分替代。</p>
+<h2>数据、归档与复查</h2>
+<ul>
+<li><a href="https://github.com/rubisco-sfa/ILAMB/blob/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/doc/add_data.rst#L90-L152">ILAMB 官方教程 · Weighting Datasets</a>，提交 <code>06e0c1afc3b40e3268afc768ce7aa57ce4261cca</code>。</li>
+<li><a href="https://www.ilamb.org/DATA/ILAMB-Data/gpp/FLUXNET2015/gpp.nc">ILAMB 发布的 FLUXNET2015 月度站点 GPP</a>，只取观测与模拟重叠的 1997–2014 年。</li>
+<li><a href="https://github.com/rubisco-sfa/ILAMB/blob/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test/scores_test.csv.gold">LandTest 官方答案表</a>。原始测试目录和配套观测不全，未计算跨案例分数差。</li>
+<li>案例 <code>@ilamb_offline/ilamb/v2.7.3/gpp_elm_ne4</code>，运行 <code>cea83994432b4b17a402e78bb703004d</code>。</li>
+<li>上游 <code>@gfed5_fire_1997_2026/e3sm/E3SM_v3_0_2/eam_ne4_all</code>。</li>
+<li>归档 <code>archive/ilamb/v2.7.3/ilamb_gpp_elm_ne4/runs/cea83994432b4b17a402e78bb703004d/</code>。</li>
+<li>复算步骤见 EarthModelHub 的 <code>docs/tutorial/ILAMB.md</code>。输入和产物 SHA-256 见来源清单。</li>
+</ul>
+<p><a href="tables/cycle.csv">逐月气候态</a> · <a href="tables/coverage.csv">年度覆盖与作业号</a> · <a href="tables/distance.csv">距离敏感性</a> · <a href="tables/scores.csv">独立复算表</a></p>
+</article></main></body></html>

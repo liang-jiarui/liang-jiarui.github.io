@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ILAMB 2.7.3 · LandTest 八项空间分布与时间序列对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>ILAMB 2.7.3 · LandTest 八项空间分布与时间序列对照</h1>
+<p>八项指标分九组展示，GPP 分网格和站点。左栏为官方 Test-Data 观测，右栏为 EMH 离线运行的 LandTest 结果。七项有空间参照，七项有时间参照。Hoffman 缺空间场，NSIDC 缺时间序列，这两处仅展示模式诊断，待核查。</p>
+<p>离线 PDF · <a href="figures/fields-cover.png">GPP 图页</a> · <a href="tables/field-metrics.csv">偏差与 RMSE</a> · <a href="tables/field-series.csv">逐期序列</a> · <a href="tables/field-sources.json">数据来源与校验值</a></p>
+<p><a href="https://www.ilamb.org/results/">官网结果目录</a>和<a href="https://github.com/rubisco-sfa/ILAMB/tree/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test/">锁定版测试目录</a>中未找到同版 LandTest 标准图。以下两栏由归档数据和同批输入重绘。图中偏差为模式减观测，文末另列评分复现误差。</p>
+<h2>空间分布与时间序列</h2>
+<h3>总初级生产力 · 网格  ·  1982–2008</h3>
+<p><img src="figures/gpp-map-pair.png" alt="总初级生产力 · 网格 空间分布" loading="lazy" /></p>
+<p>空间对照    64,672 个共同有效网格，平均偏差 +0.1955，RMSE 1.1787 g C / m² / d。</p>
+<p><img src="figures/gpp-series-pair.png" alt="总初级生产力 · 网格 时间序列" loading="lazy" /></p>
+<p>时间对照    324 个月，参照均值 2.5156，模式均值 2.7104，偏差 +0.1948，RMSE 0.3476 g C / m² / d。</p>
+<p>GBAF 是 GPP 的网格参照。下一页单列 Fluxnet 站点，两个来源的观测范围和时段不同。</p>
+<h3>总初级生产力 · 站点  ·  1996–2005</h3>
+<p><img src="figures/sites-map-pair.png" alt="总初级生产力 · 站点 空间分布" loading="lazy" /></p>
+<p>空间对照    95 个站点，平均偏差 -0.3507，RMSE 1.4059 g C / m² / d。</p>
+<p><img src="figures/sites-series-pair.png" alt="总初级生产力 · 站点 时间序列" loading="lazy" /></p>
+<p>时间对照    120 个月，参照均值 3.3369，模式均值 2.8460，偏差 -0.4908，RMSE 0.9211 g C / m² / d。</p>
+<p>站点图显示期间均值有效的共同站点。月曲线逐月选择双方均有效的站点，按站等权，样本数随时间变化。</p>
+<h3>全球生态系统净碳平衡  ·  1850–2010</h3>
+<p><img src="figures/nbp-map-pair.png" alt="全球生态系统净碳平衡 空间分布" loading="lazy" /></p>
+<p>空间核查待补参照。官方指标为全球积分，左栏没有可对齐的分布图。</p>
+<p><img src="figures/nbp-series-pair.png" alt="全球生态系统净碳平衡 时间序列" loading="lazy" /></p>
+<p>时间对照    161 年，参照均值 0.0500，模式均值 0.0288，偏差 -0.0212，RMSE 0.7032 Pg C / yr。</p>
+<p>两栏采用 ConfNBP 的通量符号。模式空间图由同批 nbp 原件按月天数加权重算，年曲线取自两份归档。</p>
+<h3>净生态系统交换  ·  1982–2008</h3>
+<p><img src="figures/nee-map-pair.png" alt="净生态系统交换 空间分布" loading="lazy" /></p>
+<p>空间对照    64,657 个共同有效网格，平均偏差 -0.2065，RMSE 0.6089 g C / m² / d。</p>
+<p><img src="figures/nee-series-pair.png" alt="净生态系统交换 时间序列" loading="lazy" /></p>
+<p>时间对照    324 个月，参照均值 0.3564，模式均值 0.1502，偏差 -0.2062，RMSE 0.2410 g C / m² / d。</p>
+<p>LandTest 按配置使用 gpp − ra − rh。两栏沿用 ILAMB 的符号约定。蓝色为负，红色为正。</p>
+<h3>径流  ·  1980–2010</h3>
+<p><img src="figures/runoff-map-pair.png" alt="径流 空间分布" loading="lazy" /></p>
+<p>空间对照    25,055 个共同有效网格，平均偏差 -0.0236，RMSE 0.2665 mm / d。</p>
+<p><img src="figures/runoff-series-pair.png" alt="径流 时间序列" loading="lazy" /></p>
+<p>时间对照    31 年，参照均值 0.8297，模式均值 0.7562，偏差 -0.0735，RMSE 0.0847 mm / d。</p>
+<p>Dai 的 50 个流域内使用同一掩码。曲线为当年共同有效流域等权平均，不等于全球总径流。</p>
+<h3>陆地水储量异常  ·  2002–2010</h3>
+<p><img src="figures/twsa-map-pair.png" alt="陆地水储量异常 空间分布" loading="lazy" /></p>
+<p>空间对照    21,941 个共同有效网格，平均偏差 -0.7458，RMSE 2.0256 cm。</p>
+<p><img src="figures/twsa-series-pair.png" alt="陆地水储量异常 时间序列" loading="lazy" /></p>
+<p>时间对照    102 个月，参照均值 0.0075，模式均值 0.0155，偏差 +0.0080，RMSE 0.9219 cm。</p>
+<p>30 个流域的空间图显示水储量异常的均方根，曲线显示同月有效流域的等权平均。缺月留空。</p>
+<h3>多年冻土  ·  1970–2000</h3>
+<p><img src="figures/permafrost-map-pair.png" alt="多年冻土 空间分布" loading="lazy" /></p>
+<p>双方识别的面积占并集的 52.1%。共同网格面积为 15.48 和 12.01 百万 km²，模式减参照 -3.47 百万 km²。</p>
+<p><img src="figures/permafrost-series-pair.png" alt="多年冻土 时间序列" loading="lazy" /></p>
+<p>时间核查待补参照。右图按同批土壤温度计算相邻两年的冻土面积，横轴标记后一年。</p>
+<p>原生总面积为 19.89 和 11.96 百万 km²。图中合并两类冻土，在并集上比较。浅色表示仅另一侧识别。</p>
+<p>原生 bias 图将 853 个模式掩码已排除的比较网格归为重叠。图中按有效范围重建，保留原版评分。</p>
+<h3>地表反照率  ·  2000–2005</h3>
+<p><img src="figures/albedo-map-pair.png" alt="地表反照率 空间分布" loading="lazy" /></p>
+<p>空间对照    107,867 个共同有效网格，平均偏差 +0.0329，RMSE 0.0830。</p>
+<p><img src="figures/albedo-series-pair.png" alt="地表反照率 时间序列" loading="lazy" /></p>
+<p>时间对照    71 个月，参照均值 0.2465，模式均值 0.2711，偏差 +0.0247，RMSE 0.0286。</p>
+<p>反照率按 rsus / rsds 计算。只在观测和模式同月均有效的网格取平均，缺测月份留空。</p>
+<h3>近地面气温  ·  1979–2010</h3>
+<p><img src="figures/tas-map-pair.png" alt="近地面气温 空间分布" loading="lazy" /></p>
+<p>空间对照    73,433 个共同有效网格，平均偏差 -0.1381，RMSE 2.3009 °C。</p>
+<p><img src="figures/tas-series-pair.png" alt="近地面气温 时间序列" loading="lazy" /></p>
+<p>时间对照    384 个月，参照均值 13.2336，模式均值 13.0944，偏差 -0.1392，RMSE 0.1998 °C。</p>
+<p>两栏从 K 同步换算成 °C。模型与观测只比较共同覆盖的月份，未延伸到 CRU 文件最后两年。</p>
+<h2>核查口径</h2>
+<h3>参照的来源</h3>
+<p>ILAMB 结果页列有 CLM 和 CMIP 的图件。未找到该版本 LandTest 的独立官方图集。官方测试以八项全球分数为对照。</p>
+<p>左栏由官方 Test-Data 的观测产品生成，右栏来自 EMH 运行及其同批模式输入的补充诊断。两栏均在本地重绘。</p>
+<p>物理场偏差衡量模式与观测的差异。评分复现误差单独核查，二者含义不同。</p>
+<h3>空间分布</h3>
+<p>经纬度等距圆柱投影，冻土为北极正射投影。网格图按 ILAMB 原生分区边界最近邻匹配，双方只绘共同有效范围。</p>
+<p>每对图共用同一色标。NEE、NBP 使用两侧绝对值合并后的第 99 百分位向上取整定标，三角端表示越界值饱和。</p>
+<p>地图平均偏差与 RMSE 按球面网格面积加权，站点等权。空间分布是期间均值，水储量显示均方根，冻土显示覆盖。</p>
+<h3>时间序列</h3>
+<p>用官方配置重新提取 GPP、NEE、气温和反照率，在每月共同有效格点按面积加权。站点与流域按当期共同样本等权。</p>
+<p>缺测留空，各时刻等权计算序列偏差与 RMSE。气温换算为 °C。时间表附有重新配对前的 ILAMB 原生区域均值。</p>
+<p>Hoffman 缺少网格参照。NSIDC 缺少逐年参照。两处仅给出模式诊断，不能据此验收其空间或时间表现。</p>
+<h3>多年冻土的口径</h3>
+<p>1970 年初至 2000 年初，深度上限 3.5 m，同层连续两年的最高温均低于 273.15 K。29 个滑动窗口的并集与原生范围一致。</p>
+<p>原生分类有 853 个重叠网格被模式有效范围掩码排除。这里按两侧实际有效范围作二元图，统一在并集上统计。</p>
+<p>原生观测积分包含冻土类别码。图中每格只计一次，面积按共同网格及地球半径 6371 km 计算，原版评分保持不变。</p>
+<h2>官方评分复现</h2>
+<p>用上游 Test-Data 离线重跑，8/8 项符合 EMH 的相对误差标准，最大相对误差为 0.000e+00。左栏来自锁定版本的官方答案表，右栏来自本次运行。比较对象为全球变量汇总分，单位为 1。</p>
+<p>离线 PDF · <a href="figures/overview.png">总览图</a> · <a href="tables/official.csv">官方原表</a> · <a href="tables/emh.csv">EMH 原表</a> · <a href="tables/comparison.csv">完整偏差表</a> · <a href="tables/review-validation.json">数值核查</a></p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">官方参考分</th>
+<th style="text-align:right">EMH 实跑分</th>
+<th style="text-align:right">EMH − 官方</th>
+<th style="text-align:right">相对误差</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总初级生产力</td>
+<td style="text-align:right">0.6039912337134902</td>
+<td style="text-align:right">0.6039912337134902</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>全球生态系统净碳平衡</td>
+<td style="text-align:right">0.8423025678853225</td>
+<td style="text-align:right">0.8423025678853225</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>净生态系统交换</td>
+<td style="text-align:right">0.5985197585260537</td>
+<td style="text-align:right">0.5985197585260537</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>径流</td>
+<td style="text-align:right">0.7901860304657061</td>
+<td style="text-align:right">0.7901860304657061</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>陆地水储量异常</td>
+<td style="text-align:right">0.7083454686605437</td>
+<td style="text-align:right">0.7083454686605437</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>多年冻土</td>
+<td style="text-align:right">0.6579544780741425</td>
+<td style="text-align:right">0.6579544780741425</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>地表反照率</td>
+<td style="text-align:right">0.6501163692443033</td>
+<td style="text-align:right">0.6501163692443033</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>近地面气温</td>
+<td style="text-align:right">0.8185415516662414</td>
+<td style="text-align:right">0.8185415516662414</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000e+00</td>
+<td>一致</td>
+</tr>
+</tbody>
+</table>
+<h2>1  总初级生产力  ·  Gross Primary Productivity</h2>
+<p>站点 Fluxnet 与网格 GBAF 各自评分，权重为 9 和 15。使用官方质量加权设置。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/gpp-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/gpp-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/gpp-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>2  全球生态系统净碳平衡  ·  Global Net Ecosystem Carbon Balance</h2>
+<p>Hoffman 全球碳收支序列与模型 nbp 由 ConfNBP 对照。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/nbp-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/nbp-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/nbp-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>3  净生态系统交换  ·  Net Ecosystem Exchange</h2>
+<p>模型侧按 test.cfg 用 gpp − ra − rh 计算净生态系统交换，与 GBAF 对照。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/nee-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/nee-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/nee-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>4  径流  ·  Runoff</h2>
+<p>ConfRunoff 读取 Dai 径流和配套流域掩码，模型变量采用 mrro。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/runoff-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/runoff-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/runoff-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>5  陆地水储量异常  ·  Terrestrial Water Storage Anomaly</h2>
+<p>ConfTWSA 用 GRACE 水储量异常评估模型 tws，按官方方法处理异常量。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/twsa-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/twsa-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/twsa-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>6  多年冻土  ·  Permafrost</h2>
+<p>NSIDC 与土壤温度诊断对照。配置起止年 1970、2000，深度上限 3.5 m，阈值 273.15 K。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/permafrost-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/permafrost-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/permafrost-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>7  地表反照率  ·  Albedo</h2>
+<p>按官方表达式用向上与向下短波辐射的比值 rsus / rsds 对照 MODIS。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/albedo-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/albedo-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/albedo-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>8  近地面气温  ·  Surface Air Temperature</h2>
+<p>CRU 与模型近地面气温 tas 对照。GBAF 的 GPP 与 CRU 的关系分析沿用官方设置。</p>
+<table>
+<thead>
+<tr>
+<th>官方参考分</th>
+<th>EMH 实跑分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="figures/tas-left.png" alt="官方" loading="lazy" /></td>
+<td><img src="figures/tas-right.png" alt="EMH" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
+<p><a href="figures/tas-pair.png">并排图</a>　差值 0，相对误差 0.000e+00，一致。</p>
+<h2>九项原生诊断</h2>
+<p>逐一从 MeanState / scalars 提取 Overall Score global。只有总初级生产力需要合并两个来源。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>来源</th>
+<th>输入时间坐标</th>
+<th>空间采样</th>
+<th>权重</th>
+<th>原生全球分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总初级生产力</td>
+<td>Fluxnet</td>
+<td>1996-01 – 2005-12</td>
+<td>104 个站点</td>
+<td>9</td>
+<td>0.4655601047</td>
+</tr>
+<tr>
+<td>总初级生产力</td>
+<td>GBAF</td>
+<td>1982-01 – 2008-12</td>
+<td>360 × 720</td>
+<td>15</td>
+<td>0.6870499111</td>
+</tr>
+<tr>
+<td>全球生态系统净碳平衡</td>
+<td>Hoffman</td>
+<td>1850-07 – 2010-07</td>
+<td>全球序列</td>
+<td>20</td>
+<td>0.8423025679</td>
+</tr>
+<tr>
+<td>净生态系统交换</td>
+<td>GBAF</td>
+<td>1982-01 – 2008-12</td>
+<td>360 × 720</td>
+<td>4</td>
+<td>0.5985197585</td>
+</tr>
+<tr>
+<td>径流</td>
+<td>Dai</td>
+<td>1980-01 – 2010-12</td>
+<td>50 个流域</td>
+<td>15</td>
+<td>0.7901860305</td>
+</tr>
+<tr>
+<td>陆地水储量异常</td>
+<td>GRACE</td>
+<td>2002-01 – 2014-12</td>
+<td>360 × 720</td>
+<td>25</td>
+<td>0.7083454687</td>
+</tr>
+<tr>
+<td>多年冻土</td>
+<td>NSIDC</td>
+<td>静态空间分布</td>
+<td>225 × 1440</td>
+<td>1</td>
+<td>0.6579544781</td>
+</tr>
+<tr>
+<td>地表反照率</td>
+<td>MODIS</td>
+<td>2000-01 – 2005-12</td>
+<td>360 × 720</td>
+<td>20</td>
+<td>0.6501163692</td>
+</tr>
+<tr>
+<td>近地面气温</td>
+<td>CRU</td>
+<td>1979-01 – 2012-12</td>
+<td>360 × 720</td>
+<td>25</td>
+<td>0.8185415517</td>
+</tr>
+</tbody>
+</table>
+<h2>净碳平衡累计量补充诊断</h2>
+<p><img src="figures/nbp-series.png" alt="Hoffman 和 LandTest 的累计净碳平衡" loading="lazy" /></p>
+<p>1850 年初至 2011 年初，累计量终值分别为 8.0447 和 4.6392 Pg C，LandTest 减 Hoffman 为 -3.4055 Pg C。</p>
+<p>两侧均为全球积分，时间边界与有效掩码一致。按原生单位折算 161 年通量并核对每个累计增量，绝对误差均小于 1e−10 Pg C。</p>
+<p>差值分 0.97715874，轨迹分 0.78204474，时间分布分 0.76770422。三项平均 0.842302567885，与原表一致。</p>
+<p>原版 ConfNBP 的合成图没有生成。单模型只有一个标签，SpaceLabels 对空的标签间距数组取最小值时报错。</p>
+<p>EMH 从已保存的 NetCDF 补绘本页，保留上游代码、原始日志和评分结果。该补图不参与分数验收。</p>
+<p><a href="tables/nbp.csv">累计量序列</a></p>
+<h2>运行起点</h2>
+<p>ILAMB  06e0c1afc3b40e3268afc768ce7aa57ce4261cca   /   test/makefile</p>
+<p>原始清单 SHA1SUM_Test-Data 包含 27 个 NetCDF 文件，其中 13 个为 LandTest 模式输出。逐文件核对 SHA-1。</p>
+<p>模式网格 48 × 72，土壤温度 12 层。nbp 有 1,932 个时间步，其余模式文件各 613 步。新目录离线运行，无旧缓存。</p>
+<h2>评分对齐方法</h2>
+<p>原版 test.cfg、Whittaker.nc、官方 CMIP5/6 误差分位数表和单进程 MPI。请求区域为 global 和 shsa。</p>
+<p>参考 CSV 仅含 global 汇总。网格、站点、时段、层次及有效值掩码随官方诊断处理，不另行插值、裁剪或换算。</p>
+<p>标量无地图投影。分数表未提供逐格参考值或 shsa 分数，无法独立核验这两类结果。</p>
+<h2>独立核查</h2>
+<p>从锁定的原始源码包读取 test/scores_test.csv.gold，与 _build/scores.csv 按完整指标名配对。</p>
+<p>上游 score_diff.py 通过条件为相对误差 &lt; 1e12。EMH 另以 1e−12 核查，并从九份 NetCDF 重算八项汇总。</p>
+<p>上游脚本已执行。上游 NBP 合成图报错，补图与分项复核见第 15 页。  数值通过表示与原表一致，不代表物理误差为零。</p>
+<h2>追溯信息</h2>
+<p>@ilamb_landtest/ilamb/v2.7.3/official</p>
+<p>Python 环境    ILAMB 2.7.3    NumPy 1.26.4    pandas 2.2.3    netCDF4 1.7.5    mpi4py 4.1.2</p>
+<p>https://www.ilamb.org/DATA/SHA1SUM_Test-Data    /    github.com/rubisco-sfa/ILAMB    /    test/</p>
+<h2>可追溯材料</h2>
+<p><a href="https://github.com/rubisco-sfa/ILAMB/blob/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test/makefile">官方运行命令</a> · <a href="https://github.com/rubisco-sfa/ILAMB/blob/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test/test.cfg">官方配置</a> · <a href="https://github.com/rubisco-sfa/ILAMB/blob/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test/scores_test.csv.gold">官方参考分</a> · <a href="https://github.com/rubisco-sfa/ILAMB/blob/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test/score_diff.py">上游判定脚本</a> · <a href="https://www.ilamb.org/DATA/SHA1SUM_Test-Data">官方清单</a></p>
+<p><a href="tables/inputs.csv">原始输入的网格、时间坐标与校验值</a> · <a href="tables/native.csv">九个原生结果及其校验值</a></p>
+<p>输入表中的起止值为文件内首末时间坐标。各诊断的实际配对时段由 ILAMB 结合观测覆盖和配置确定。</p>
+<p>运行归档位于 <code>archive/ilamb/v2.7.3/ilamb_landtest_official/runs/e0c645941bf846cbb5b05c8ca368d328/output/_build/</code>。离线复算步骤见 EarthModelHub 的 <code>docs/tutorial/ILAMB.md</code>。</p>
+</article></main></body></html>

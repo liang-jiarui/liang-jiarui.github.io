@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大湾区臭氧与平均态火排放 · CMAQ 与 CAMx 的两组对照试验 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>火排放换成十年同期平均，大湾区臭氧如何变化？</h1>
+<p><strong>WRF–CMAQ 5.3.1 ISAM 与 WRF–CAMx 7.32 OSAT　｜　2023 年 4 月 5–24 日</strong></p>
+<p>CMAQ 在全域平均态下把地面 MDA8 的 <strong>5.21%</strong> 归给东南亚五国火源，加入南亚三区后为 <strong>5.48%</strong>。只替换事件期间的八区排放时，相应占比为 <strong>2.39% 和 2.64%</strong>，接近实际排放的 2.23% 和 2.53%。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>火排放</th>
+<th style="text-align:right">总 MDA8</th>
+<th style="text-align:right">五国贡献</th>
+<th style="text-align:right">五国占比</th>
+<th style="text-align:right">八区贡献</th>
+<th style="text-align:right">八区占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMAQ</td>
+<td>实际</td>
+<td style="text-align:right">60.89</td>
+<td style="text-align:right">1.36</td>
+<td style="text-align:right">2.23%</td>
+<td style="text-align:right">1.54</td>
+<td style="text-align:right">2.53%</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>全域平均态</td>
+<td style="text-align:right">61.33</td>
+<td style="text-align:right">3.20</td>
+<td style="text-align:right">5.21%</td>
+<td style="text-align:right">3.36</td>
+<td style="text-align:right">5.48%</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>事件平均态</td>
+<td style="text-align:right">60.82</td>
+<td style="text-align:right">1.45</td>
+<td style="text-align:right">2.39%</td>
+<td style="text-align:right">1.60</td>
+<td style="text-align:right">2.64%</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>实际</td>
+<td style="text-align:right">49.83</td>
+<td style="text-align:right">1.91</td>
+<td style="text-align:right">3.83%</td>
+<td style="text-align:right">2.13</td>
+<td style="text-align:right">4.27%</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>全域平均态</td>
+<td style="text-align:right">50.30</td>
+<td style="text-align:right">1.90</td>
+<td style="text-align:right">3.77%</td>
+<td style="text-align:right">2.04</td>
+<td style="text-align:right">4.06%</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>事件平均态</td>
+<td style="text-align:right">49.90</td>
+<td style="text-align:right">1.78</td>
+<td style="text-align:right">3.57%</td>
+<td style="text-align:right">1.91</td>
+<td style="text-align:right">3.83%</td>
+</tr>
+</tbody>
+</table>
+<p>浓度单位为 ppbv。每格每天先选总臭氧最高的连续 8 小时，取同窗火源标签，按大湾区 11 市相交面积加权。占比用 20 天的贡献均值除以总 MDA8 均值。各表均按未舍入值计算。</p>
+<p><img src="figures/tags.png" alt="实际、全域平均态和事件平均态的八区火源贡献" loading="lazy" /></p>
+<p>图中浅色底为北京时间 4 月 5–14 日。五国指缅甸、老挝、泰国、越南、柬埔寨，八区另含南亚三区。GFAS 记录开放燃烧，可能包含农业燃烧。观测只能验证总浓度，地面和高空的观测对照见第 04、05 节。</p>
+<blockquote>
+<p><strong>两模型对总臭氧变化的判断比对火源占比的判断更接近。</strong> 全域换成平均态后，两模型总 MDA8 均升高约 0.45 ppbv。CMAQ 八区占比增加 2.95 个百分点，CAMx 下降 0.21 个百分点。</p>
+</blockquote>
+<h2>01　地面差异集中在后期，高空贡献在两模型中都下降</h2>
+<p><strong>全域平均态（FIRE-CLIM）</strong> 从 3 月 13 日起，整个模拟域的火排放都换成 2013–2022 年逐格、同月同日平均。<strong>事件平均态（EVENT-CLIM）</strong> 仅替换 4 月 5–14 日八区的火排放，其余时空保持实际排放（ACTUAL）。气象和非火排放均用实际年份。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>火排放</th>
+<th style="text-align:right">地面日均五国</th>
+<th style="text-align:right">地面日均八区</th>
+<th style="text-align:right">高空总臭氧</th>
+<th style="text-align:right">高空五国</th>
+<th style="text-align:right">高空八区</th>
+<th style="text-align:right">高空八区占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMAQ</td>
+<td>实际</td>
+<td style="text-align:right">1.02</td>
+<td style="text-align:right">1.16</td>
+<td style="text-align:right">65.64</td>
+<td style="text-align:right">1.76</td>
+<td style="text-align:right">2.45</td>
+<td style="text-align:right">3.73%</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>全域平均态</td>
+<td style="text-align:right">2.02</td>
+<td style="text-align:right">2.16</td>
+<td style="text-align:right">63.91</td>
+<td style="text-align:right">1.50</td>
+<td style="text-align:right">2.17</td>
+<td style="text-align:right">3.39%</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>事件平均态</td>
+<td style="text-align:right">1.06</td>
+<td style="text-align:right">1.18</td>
+<td style="text-align:right">64.14</td>
+<td style="text-align:right">1.48</td>
+<td style="text-align:right">2.11</td>
+<td style="text-align:right">3.28%</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>实际</td>
+<td style="text-align:right">1.34</td>
+<td style="text-align:right">1.50</td>
+<td style="text-align:right">68.76</td>
+<td style="text-align:right">6.37</td>
+<td style="text-align:right">7.89</td>
+<td style="text-align:right">11.47%</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>全域平均态</td>
+<td style="text-align:right">1.35</td>
+<td style="text-align:right">1.45</td>
+<td style="text-align:right">67.28</td>
+<td style="text-align:right">5.38</td>
+<td style="text-align:right">6.34</td>
+<td style="text-align:right">9.43%</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>事件平均态</td>
+<td style="text-align:right">1.25</td>
+<td style="text-align:right">1.34</td>
+<td style="text-align:right">67.43</td>
+<td style="text-align:right">5.48</td>
+<td style="text-align:right">6.37</td>
+<td style="text-align:right">9.45%</td>
+</tr>
+</tbody>
+</table>
+<p>表中为 24 小时平均，单位 ppbv。地面取模式第一层，高空取离地 2–5 km，按层厚加权。</p>
+<p><img src="figures/sea.png" alt="三种情景的东南亚五国火源贡献" loading="lazy" /></p>
+<p>CMAQ 全域平均态的地面八区峰值窗贡献在前十天为 1.36 ppbv，后十天为 5.36 ppbv。22–24 日分别达到 6.89、7.78、14.61 ppbv，合占 20 天标签总和的 <strong>43.55%</strong>。截至 21 日，八区占比为 3.63%，计入最后三天才升至 5.48%。CAMx 全域平均态最后三天仅占 8.7%。</p>
+<p>CMAQ 全域平均态在地面的增幅主要来自五国。高空两种平均态下，五国贡献均低于实际排放。CAMx 的高空五国贡献始终更大，约为同情景 CMAQ 的 3.6–3.7 倍。</p>
+<h2>02　实际火情相对平均态改变了多少臭氧？</h2>
+<p><strong>下表与图均计算实际排放减平均态，单位为 ppbv。</strong> 总臭氧差衡量改变火排放后的净响应。标签差衡量两套模拟分给该来源的臭氧相差多少。其他来源的分配也会变化，两者不必同号。</p>
+<table>
+<thead>
+<tr>
+<th>对照与时段</th>
+<th>模型</th>
+<th style="text-align:right">总 MDA8 差</th>
+<th style="text-align:right">峰值窗八区差</th>
+<th style="text-align:right">高空总臭氧差</th>
+<th style="text-align:right">高空八区差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全域平均态，5–24 日</td>
+<td>CMAQ</td>
+<td style="text-align:right">−0.437</td>
+<td style="text-align:right">−1.818</td>
+<td style="text-align:right">+1.734</td>
+<td style="text-align:right">+0.283</td>
+</tr>
+<tr>
+<td>全域平均态，5–24 日</td>
+<td>CAMx</td>
+<td style="text-align:right">−0.471</td>
+<td style="text-align:right">+0.084</td>
+<td style="text-align:right">+1.483</td>
+<td style="text-align:right">+1.544</td>
+</tr>
+<tr>
+<td>事件平均态，5–24 日</td>
+<td>CMAQ</td>
+<td style="text-align:right">+0.074</td>
+<td style="text-align:right">−0.062</td>
+<td style="text-align:right">+1.502</td>
+<td style="text-align:right">+0.342</td>
+</tr>
+<tr>
+<td>事件平均态，5–24 日</td>
+<td>CAMx</td>
+<td style="text-align:right">−0.075</td>
+<td style="text-align:right">+0.218</td>
+<td style="text-align:right">+1.333</td>
+<td style="text-align:right">+1.516</td>
+</tr>
+<tr>
+<td>事件平均态，5–14 日</td>
+<td>CMAQ</td>
+<td style="text-align:right">−0.149</td>
+<td style="text-align:right">+0.473</td>
+<td style="text-align:right">+2.552</td>
+<td style="text-align:right">+0.662</td>
+</tr>
+<tr>
+<td>事件平均态，5–14 日</td>
+<td>CAMx</td>
+<td style="text-align:right">−0.246</td>
+<td style="text-align:right">+0.173</td>
+<td style="text-align:right">+2.190</td>
+<td style="text-align:right">+2.298</td>
+</tr>
+<tr>
+<td>事件平均态，15–24 日</td>
+<td>CMAQ</td>
+<td style="text-align:right">+0.296</td>
+<td style="text-align:right">−0.596</td>
+<td style="text-align:right">+0.453</td>
+<td style="text-align:right">+0.022</td>
+</tr>
+<tr>
+<td>事件平均态，15–24 日</td>
+<td>CAMx</td>
+<td style="text-align:right">+0.097</td>
+<td style="text-align:right">+0.264</td>
+<td style="text-align:right">+0.476</td>
+<td style="text-align:right">+0.734</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/changes.png" alt="实际减平均态的地面和高空逐日差值" loading="lazy" /></p>
+<p>两模型对事件平均态的地面总 MDA8 响应均为前十天负、后十天正，最大正响应均出现在 18 日。20 天平均后，净变化绝对值都小于 0.08 ppbv。高空总臭氧在实际排放下高出 1.33–1.50 ppbv。要讨论指定十天八区异常排放的影响，优先使用事件对照。全域对照还包含前期积累和其他地区的变化。</p>
+<h2>03　为什么 CMAQ 的事件平均态占比反而略高？</h2>
+<p>4 月 5–14 日，CMAQ 在实际排放下的八区峰值窗贡献是 1.330 ppbv，事件平均态为 0.857 ppbv。后十天两者分别为 1.755 和 2.352 ppbv。<strong>后十天的平均差主要受 24 日影响，不能据此判断实际火情减弱了地面火源贡献。</strong></p>
+<table>
+<thead>
+<tr>
+<th>实际减事件平均态，八区贡献</th>
+<th style="text-align:right">CAMx</th>
+<th style="text-align:right">CMAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 天均值</td>
+<td style="text-align:right">+0.218</td>
+<td style="text-align:right">−0.062</td>
+</tr>
+<tr>
+<td>日差值中位数</td>
+<td style="text-align:right">+0.230</td>
+<td style="text-align:right">+0.134</td>
+</tr>
+<tr>
+<td>实际排放贡献较高的天数</td>
+<td style="text-align:right">18 / 20</td>
+<td style="text-align:right">15 / 20</td>
+</tr>
+<tr>
+<td>固定实际排放的峰值窗</td>
+<td style="text-align:right">+0.216</td>
+<td style="text-align:right">−0.063</td>
+</tr>
+<tr>
+<td>逐次去掉一天后，19 天均值范围</td>
+<td style="text-align:right">+0.198 至 +0.230</td>
+<td style="text-align:right">−0.146 至 +0.225</td>
+</tr>
+<tr>
+<td>仅去掉 24 日</td>
+<td style="text-align:right">+0.229</td>
+<td style="text-align:right">+0.225</td>
+</tr>
+</tbody>
+</table>
+<p>以上差值均为 ppbv。全部日期都保留在主结果中。固定时窗几乎不改变均值。逐次去掉一天的结果只反映个别日期对均值的影响，不能当作置信区间。</p>
+<h3>4 月 24 日的逐格复算</h3>
+<p>直接读取 CMAQ 两天的 UTC 原始文件，拼出 24 日北京时间的 24 小时。逐格重新计算总臭氧峰值窗，再提取相同时窗的各来源。两组的 14 个相交格均选中相同的峰值窗。</p>
+<table>
+<thead>
+<tr>
+<th>CMAQ 大湾区峰值窗，ppbv</th>
+<th style="text-align:right">实际排放</th>
+<th style="text-align:right">事件平均态</th>
+<th style="text-align:right">实际减平均态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总 O₃</td>
+<td style="text-align:right">66.753</td>
+<td style="text-align:right">66.800</td>
+<td style="text-align:right">−0.047</td>
+</tr>
+<tr>
+<td>八区火源</td>
+<td style="text-align:right">1.394</td>
+<td style="text-align:right">6.914</td>
+<td style="text-align:right">−5.519</td>
+</tr>
+<tr>
+<td>边界条件标签</td>
+<td style="text-align:right">31.495</td>
+<td style="text-align:right">19.703</td>
+<td style="text-align:right">+11.791</td>
+</tr>
+<tr>
+<td>初始条件标签</td>
+<td style="text-align:right">1.862</td>
+<td style="text-align:right">9.987</td>
+<td style="text-align:right">−8.125</td>
+</tr>
+<tr>
+<td>其余来源</td>
+<td style="text-align:right">31.739</td>
+<td style="text-align:right">29.601</td>
+<td style="text-align:right">+2.139</td>
+</tr>
+<tr>
+<td>各标签合计减总 O₃</td>
+<td style="text-align:right">−0.263</td>
+<td style="text-align:right">−0.595</td>
+<td style="text-align:right">+0.332</td>
+</tr>
+</tbody>
+</table>
+<p>有效网格中从零计数的第 17 行、第 41 列占大湾区相交面积的 17.9%。该格八区标签从实际排放的 1.27 变到事件平均态的 23.21 ppbv，折合区域差值 −3.92 ppbv，约占当天净差的 71%。</p>
+<blockquote>
+<p>当天总臭氧几乎相同，标签之间却有很大的补偿，尤其是初始和边界标签。重启检查通过只能确认标签在切换点连续。现有结果无法判断这些变化有多少来自化学反应、输送或 ISAM 的来源分配。也不能仅凭 24 日的标签解释前十天火情的输送时间。</p>
+</blockquote>
+<h2>04　九市地面观测能区分三种火排放吗？</h2>
+<p>80 个内地国控站共提供 1,542 个有效站日，覆盖 7 个外域格。六套模拟使用完全相同的站日，观测 MDA8 平均为 <strong>97.87 μg/m³</strong>。下图对每天有效站点取平均，曲线重叠说明换排放造成的变化相对于站点误差很小。</p>
+<p><img src="figures/sites.png" alt="大湾区内地九市国控站观测和各模拟的同站日最大八小时平均臭氧" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>火排放</th>
+<th style="text-align:right">模拟均值</th>
+<th style="text-align:right">平均偏差</th>
+<th style="text-align:right">均方根误差</th>
+<th style="text-align:right">相关系数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMAQ</td>
+<td>实际</td>
+<td style="text-align:right">126.96</td>
+<td style="text-align:right">+29.08</td>
+<td style="text-align:right">54.89</td>
+<td style="text-align:right">0.194</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>全域平均态</td>
+<td style="text-align:right">128.13</td>
+<td style="text-align:right">+30.26</td>
+<td style="text-align:right">55.83</td>
+<td style="text-align:right">0.186</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>事件平均态</td>
+<td style="text-align:right">127.05</td>
+<td style="text-align:right">+29.18</td>
+<td style="text-align:right">55.09</td>
+<td style="text-align:right">0.190</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>实际</td>
+<td style="text-align:right">99.38</td>
+<td style="text-align:right">+1.51</td>
+<td style="text-align:right">39.43</td>
+<td style="text-align:right">0.437</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>全域平均态</td>
+<td style="text-align:right">100.45</td>
+<td style="text-align:right">+2.57</td>
+<td style="text-align:right">39.40</td>
+<td style="text-align:right">0.440</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>事件平均态</td>
+<td style="text-align:right">99.63</td>
+<td style="text-align:right">+1.76</td>
+<td style="text-align:right">39.51</td>
+<td style="text-align:right">0.436</td>
+</tr>
+</tbody>
+</table>
+<p>表中每个有效站日等权，浓度和误差单位为 μg/m³。观测采用 CNEMC 小时记录，报时回移一小时。8 小时窗至少有 6 小时观测，每天至少 14 个有效窗或有效峰值超过 160 μg/m³。模拟使用所在格完整 24 小时，按 298.15 K、101,325 Pa 换算。</p>
+<p><strong>三种排放都没有改变模型间的主要差异。</strong> 两模型都抓住 16 日的高值，也都低估 20 日的观测峰值。CAMx 在这批站日上的平均偏差和均方根误差较小。改用两种平均态后，CMAQ 的均方根误差变化小于 1 μg/m³，CAMx 小于 0.1 μg/m³。</p>
+<p>这里的观测对应真实的 2023 年。用相同站日比较平均态模拟可以检验总浓度对排放的敏感程度，无法直接判定哪一种来源分配更接近真实情况。</p>
+<h2>05　换排放没有消除香港 2–5 km 的低估</h2>
+<p>香港 4 月 6 日和 12 日两次探空，海拔 2–5 km 的 20 个配对层次观测均值为 <strong>95.23 ppbv</strong>。三种排放下 CMAQ 为 62.23–62.90 ppbv，CAMx 为 63.95–64.91 ppbv。两模型间的差距远小于对观测的偏差。</p>
+<p><img src="figures/sondes.png" alt="香港两次和河内一次探空观测与三种排放下的逐层模拟" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>火排放</th>
+<th style="text-align:right">香港模拟</th>
+<th style="text-align:right">香港偏差</th>
+<th style="text-align:right">香港 RMSE</th>
+<th style="text-align:right">河内模拟</th>
+<th style="text-align:right">河内 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMAQ</td>
+<td>实际</td>
+<td style="text-align:right">62.90</td>
+<td style="text-align:right">−32.33</td>
+<td style="text-align:right">38.32</td>
+<td style="text-align:right">84.52</td>
+<td style="text-align:right">21.78</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>全域平均态</td>
+<td style="text-align:right">62.65</td>
+<td style="text-align:right">−32.57</td>
+<td style="text-align:right">38.55</td>
+<td style="text-align:right">76.95</td>
+<td style="text-align:right">21.19</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td>事件平均态</td>
+<td style="text-align:right">62.23</td>
+<td style="text-align:right">−32.99</td>
+<td style="text-align:right">38.80</td>
+<td style="text-align:right">76.76</td>
+<td style="text-align:right">21.44</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>实际</td>
+<td style="text-align:right">64.91</td>
+<td style="text-align:right">−30.31</td>
+<td style="text-align:right">36.88</td>
+<td style="text-align:right">90.37</td>
+<td style="text-align:right">13.81</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>全域平均态</td>
+<td style="text-align:right">64.34</td>
+<td style="text-align:right">−30.88</td>
+<td style="text-align:right">37.28</td>
+<td style="text-align:right">77.77</td>
+<td style="text-align:right">19.27</td>
+</tr>
+<tr>
+<td>CAMx</td>
+<td>事件平均态</td>
+<td style="text-align:right">63.95</td>
+<td style="text-align:right">−31.27</td>
+<td style="text-align:right">37.57</td>
+<td style="text-align:right">77.26</td>
+<td style="text-align:right">19.70</td>
+</tr>
+</tbody>
+</table>
+<p>河内 4 月 7 日 SHADOZ V06 探空在同高度带的 10 层观测均值为 92.56 ppbv。换成平均态后，两模型在河内的模拟均值下降约 8–13 ppbv，比香港敏感得多。</p>
+<p>图中浅色底为海拔 2–5 km。逐层按气球时间、漂移网格与观测气压配对，500–1,000 hPa 每 25 hPa 选最近观测，允许偏差 2 hPa，模拟按气压线性插值。三次探空样本有限，不能外推为整月或全区域的偏差。</p>
+<h2>06　实验记录与可复核数据</h2>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>CMAQ 5.3.1</th>
+<th>CAMx 7.32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实际、全域、事件作业号</td>
+<td>364423、364531、364532</td>
+<td>361813、361814、361815</td>
+</tr>
+<tr>
+<td>气象驱动</td>
+<td>WRF 4.8.0 经 MCIP 5.1</td>
+<td>同一批 WRF 经 WRFCAMx</td>
+</tr>
+<tr>
+<td>网格</td>
+<td>108 km 单域，23 层</td>
+<td>108/27 km 双向嵌套，取外域 14 层</td>
+</tr>
+<tr>
+<td>化学与标记</td>
+<td>CB6r3 AE7 AQ，ISAM</td>
+<td>CB6r4 CF3 SIMPLE NoEvap，OSAT</td>
+</tr>
+<tr>
+<td>五国与南亚</td>
+<td>O3_SEA、O3_SAS</td>
+<td>火源组 1–5 区、6–8 区的 O3N 与 O3V</td>
+</tr>
+</tbody>
+</table>
+<p>同一 Lambert 投影下，取 51 × 31 个共同有效格和 11 市覆盖的 14 个相交格。比较时段为北京时间 4 月 5 日零时至 25 日零时，右端不含，共 480 小时。这里不混入以往 27 km 内域、不同日期或全域火源占比。</p>
+<h3>输入和续算</h3>
+<p>CMAQ 全域模拟从 3 月 13 日 01 时 UTC 起算，共 1,031 小时。与实际排放逐日核对非火面源、边界和 OMI，沿用同一初始场、气象、可执行文件及标记设置。事件模拟承接实际排放 4 月 3 日末重启场，运行 504 小时。在 4 月 4 日和 14 日 UTC 16 时分段，替换恰好 240 小时。五个臭氧标签在所有续算点逐格连续。</p>
+<p>按共同有效格统计，事件期八区火源 NO 排放由平均态的 70.51 kt 增至实际的 101.49 kt，高 43.95%，按 NO 质量计。CMAQ 按 CAMx 火点和烟羽上下限分配到 MCIP 层。平均态优先用 2023 年同格同日烟羽高度，缺测按当月同格 CO 加权高度补充，仍缺则落入第一层。试验同时涉及排放量、分布和注入高度。两模型仍有嵌套、垂直分层和化学机制差异。</p>
+<h3>标签闭合</h3>
+<p>CMAQ 实际、全域、事件模拟的相交网格逐层逐小时标签和与总臭氧的最大绝对差分别为 6.31、9.84、8.22 ppbv。地面和高空区域日均绝对差均小于 0.60 ppbv。逐格逐小时将各地面标签按比例缩放到总量，八区峰值窗 20 天均值最大改变 0.0034 ppbv。CAMx 各格层最大绝对差小于 0.00003 ppbv。报告保留原始标签。</p>
+<h3>数据下载</h3>
+<ul>
+<li>区域统计　<a href="tables/summary.csv">总体与分段</a> · <a href="tables/daily.csv">逐日</a> · <a href="tables/hourly.csv">逐时</a> · <a href="tables/delta_summary.csv">差值汇总</a> · <a href="tables/delta_daily.csv">逐日差</a> · <a href="tables/sensitivity.csv">单日敏感性</a> · <a href="tables/cells24.csv">24 日逐格</a></li>
+<li>观测配对　<a href="tables/station_days.csv">站日</a> · <a href="tables/network.csv">站均时间序列</a> · <a href="tables/scores.csv">地面评分</a> · <a href="tables/sondes.csv">探空逐层</a> · <a href="tables/sonde_scores.csv">探空评分</a></li>
+<li>运行检查　<a href="tables/inputs.csv">排放</a> · <a href="tables/switch.json">切换时次</a> · <a href="tables/before.csv">切换前差值</a> · <a href="tables/checks_fireclim.csv">全域积分</a> · <a href="tables/checks_eventclim.csv">事件积分</a> · <a href="tables/staged_fireclim.csv">全域输入哈希</a> · <a href="tables/staged_eventclim.csv">事件输入哈希</a></li>
+<li>相关报告　<a href="../../library/gba-cmaq-isam-actual/report.html">实际排放的时空分布、观测和来源验证</a> · <a href="../../library/gba-camx732-osat-lag/report.html">CAMx 内域与版本对照</a></li>
+</ul>
+<p>表内 sfc、peak8、aloft 分别指第一层日均、总 MDA8 时窗和离地 2–5 km。fixed8 固定实际排放峰值窗，scaled8 表示比例校正。SEA 为五国，SAS 为南亚三区，eight 为两者之和。</p>
+</article></main></body></html>

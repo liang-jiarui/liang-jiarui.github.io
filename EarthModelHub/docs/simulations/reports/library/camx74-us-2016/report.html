@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMx 7.40 美国双域官方基准与 7.4.1 版本差异 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>CAMx 7.40 双域基准与 7.4.1 版本差异</h1>
+<p>2026 年 12 月 14 日 · EMH 任务 <code>camx74_us_2016</code> · 2016 年 6 月 10–11 日 UTC</p>
+<p><strong>两版均完成 48 小时，7.40 未通过正式基准验收。</strong> 按官方文件的分区复现时，两天的 .diag 均逐字节一致。234 个地表输出场中 21 个满足预设误差限值，主要偏差出现在有机气溶胶。升级到 7.4.1 后，两域夜间地表 HNO₃ 的平均浓度均下降约 32%。结果适用于这个两天案例。</p>
+<p>官方与 EMH 逐项图表 · 版本逐项图表 · 昼夜对照 · 11 次作业及归档记录</p>
+<h2>WRF 50 层到 CAMx 20 层的双日回归</h2>
+<p>2026 年 12 月 15 日 · <a href="../../library/camx740-wrf50/report.html">完整图表及运行记录</a> · 层高和地表 O₃ · 逐小时统计</p>
+<p>WRF 作业 362480 和 CAMx 作业 362518 均完成。对照组为 362060，与本次使用相同的 v7.40 混合并行构建和逐日控制文件。两组均为 20 层。以下比较去除 D01 的一圈边界，与原基准报告包含外圈的统计范围有区别。</p>
+<table>
+<thead>
+<tr>
+<th>地表 O₃，ppbv</th>
+<th style="text-align:right">官方均值</th>
+<th style="text-align:right">EMH 官方气象均值</th>
+<th style="text-align:right">EMH WRF 均值</th>
+<th style="text-align:right">官方气象对官方 RMSE</th>
+<th style="text-align:right">WRF 对官方 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01，36 km</td>
+<td style="text-align:right">38.789</td>
+<td style="text-align:right">38.789</td>
+<td style="text-align:right">38.333</td>
+<td style="text-align:right">0.00102</td>
+<td style="text-align:right">4.128</td>
+</tr>
+<tr>
+<td>D02，12 km</td>
+<td style="text-align:right">46.286</td>
+<td style="text-align:right">46.286</td>
+<td style="text-align:right">44.914</td>
+<td style="text-align:right">0.00205</td>
+<td style="text-align:right">5.684</td>
+</tr>
+</tbody>
+</table>
+<p>改用本地气象后，两个域共 234 项相对官方输出的 RMSE 全部增大。用 SciPy 重新读入原生文件，分日累计样本量、左右均值、平均偏差与平方误差，两组对照共 468 行与 NetCDF4 统计一致。两域第 20 层的平均层顶分别高出约 966 m 和 1,149 m。正式迁移前应核实垂直网格、化学初边界与淡水掩码。这次试验用于检查 WRF 到 CAMx 的处理过程，尚未开展同条件 14 层对比或观测评估。</p>
+<h2>选用的运行</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>完整 Gallery ID</th>
+<th>Slurm 主作业 / 归档</th>
+<th>运行 ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复现</td>
+<td><code>@camx74_us_2016/wrfcamx/CAMx_v7.40/camx740_mpi16_48h</code></td>
+<td>362051 / 362053</td>
+<td><code>c3988dccdd69447aa11da7d2f4baadb5</code></td>
+</tr>
+<tr>
+<td>版本差异</td>
+<td><code>@camx74_us_2016/wrfcamx/CAMx_v7.4.1/camx741_mpi16_48h</code></td>
+<td>362052 / 362054</td>
+<td><code>cd6515210d004f03b003ce3398246786</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.camx.com/download/camx-test-case/">Ramboll 官方案例</a>的<a href="https://www.camx.com/getmedia/CAMx7-40-test_run-outputs-260801.tgz">7.40 输出包</a>含两日的浓度、沉降、质量收支、运行与诊断文件。其 SHA-256 为 <code>dc807394938f86bc0e91007c831dc6ec75419ca71c46ea5230df4733850fee56</code>。官方 .diag 每个域列出 15 个计算分区，故主分析使用 16 个 MPI 进程，含 1 个主进程。两日分区边界与诊断摘要均核对过。官方示例 MPICH3.job 使用 9 进程 × 4 线程，未提供生成参考数据时的完整编译环境或实际线程数。</p>
+<p>本站使用 GNU Fortran 7.3.1、Intel MPI 2021.3 和 GNU NetCDF 4.7.4。链接器提示 NetCDF Fortran 和编译器分别依赖 libgfortran.so.3 和 .4，两版均完成 I/O，独立读取结果见下文。两版使用同一套官方输入、相同的每日 CAMx.in 和并行配置，均未修改上游科学代码。按 .out 文件首部辨认版本，文件前缀均保留 CAMx.v7.40。第 2 天读取第 1 天主域和嵌套域重启文件，终点为 6 月 12 日 00 UTC。</p>
+<h2>7.40 与官方输出</h2>
+<p>模拟为 20 层。官方发布的小时平均浓度只有地表层，沉降和其他二维量按原文件核查。D01 为 36 km，158 × 91。D02 为 12 km，150 × 147。全部格点与小时等权，含 D01 外圈。先核对投影、坐标与时间戳、单位、掩码，再对每个域的每个变量计算 48 小时相对 L₂。每个域有 23 个浓度场和 94 个沉降文件内的场。分子为逐格逐时差值的二范数，分母为左栏同一场的二范数。两侧全零记零。右栏减左栏得到偏差。</p>
+<p>官方 README 提到浓度相对误差约 10⁻⁵，未规定汇总范数。本次 EMH 在模拟前选定逐场相对 L₂ ≤ 10⁻⁵，并将此限值扩展至沉降文件。下表为本地核查，未取得正式签核。各行链接提供所有变量的左右对照图、差值图和数值核查记录。</p>
+<table>
+<thead>
+<tr>
+<th>编译器与进程 × 线程</th>
+<th>主作业</th>
+<th style="text-align:right">浓度</th>
+<th style="text-align:right">沉降文件</th>
+<th style="text-align:right">合计</th>
+<th style="text-align:right">D01 O₃ 相对 L₂</th>
+<th style="text-align:right">D01 AOA2 相对 L₂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GNU · 16 × 1</td>
+<td>362051</td>
+<td style="text-align:right">6/46</td>
+<td style="text-align:right">15/188</td>
+<td style="text-align:right">21/234</td>
+<td style="text-align:right">2.517e-05</td>
+<td style="text-align:right">0.3939</td>
+</tr>
+<tr>
+<td>GNU · 16 × 4</td>
+<td>362060</td>
+<td style="text-align:right">6/46</td>
+<td style="text-align:right">15/188</td>
+<td style="text-align:right">21/234</td>
+<td style="text-align:right">2.517e-05</td>
+<td style="text-align:right">0.3939</td>
+</tr>
+<tr>
+<td>PGI · 33 × 1</td>
+<td>362046</td>
+<td style="text-align:right">14/46</td>
+<td style="text-align:right">18/188</td>
+<td style="text-align:right">32/234</td>
+<td style="text-align:right">9.943e-06</td>
+<td style="text-align:right">0.3939</td>
+</tr>
+<tr>
+<td>PGI · 1 × 12</td>
+<td>361997</td>
+<td style="text-align:right">4/46</td>
+<td style="text-align:right">3/188</td>
+<td style="text-align:right">7/234</td>
+<td style="text-align:right">0.00054</td>
+<td style="text-align:right">495.3</td>
+</tr>
+<tr>
+<td>Intel · 1 × 12</td>
+<td>361979</td>
+<td style="text-align:right">4/46</td>
+<td style="text-align:right">0/188</td>
+<td style="text-align:right">4/234</td>
+<td style="text-align:right">0.001041</td>
+<td style="text-align:right">8935</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>场</th>
+<th>单位</th>
+<th style="text-align:right">官方 7.40</th>
+<th style="text-align:right">EMH 7.40</th>
+<th style="text-align:right">平均偏差</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">相对 L₂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01-O3</td>
+<td>ppbv</td>
+<td style="text-align:right">37.45585</td>
+<td style="text-align:right">37.45587</td>
+<td style="text-align:right">1.950118e-05</td>
+<td style="text-align:right">0.00100169</td>
+<td style="text-align:right">2.517e-05</td>
+</tr>
+<tr>
+<td>D01-HNO3</td>
+<td>ppbv</td>
+<td style="text-align:right">0.3591758</td>
+<td style="text-align:right">0.3591732</td>
+<td style="text-align:right">-2.67912e-06</td>
+<td style="text-align:right">0.000159812</td>
+<td style="text-align:right">0.0002978</td>
+</tr>
+<tr>
+<td>D01-PNO3</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.1263504</td>
+<td style="text-align:right">0.1263486</td>
+<td style="text-align:right">-1.800122e-06</td>
+<td style="text-align:right">3.474158e-05</td>
+<td style="text-align:right">8.478e-05</td>
+</tr>
+<tr>
+<td>D01-PNH4</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.2378424</td>
+<td style="text-align:right">0.237842</td>
+<td style="text-align:right">-4.096371e-07</td>
+<td style="text-align:right">1.261927e-05</td>
+<td style="text-align:right">3.527e-05</td>
+</tr>
+<tr>
+<td>D01-R_HNO3</td>
+<td>m/s</td>
+<td style="text-align:right">0.01942604</td>
+<td style="text-align:right">0.01942593</td>
+<td style="text-align:right">-1.093441e-07</td>
+<td style="text-align:right">5.483734e-05</td>
+<td style="text-align:right">0.001789</td>
+</tr>
+<tr>
+<td>D01-D_HNO3</td>
+<td>mol/ha</td>
+<td style="text-align:right">0.008582376</td>
+<td style="text-align:right">0.008582304</td>
+<td style="text-align:right">-7.260868e-08</td>
+<td style="text-align:right">1.202828e-05</td>
+<td style="text-align:right">0.0006986</td>
+</tr>
+<tr>
+<td>D02-O3</td>
+<td>ppbv</td>
+<td style="text-align:right">46.28638</td>
+<td style="text-align:right">46.28638</td>
+<td style="text-align:right">1.558357e-07</td>
+<td style="text-align:right">0.002046743</td>
+<td style="text-align:right">4.293e-05</td>
+</tr>
+<tr>
+<td>D02-HNO3</td>
+<td>ppbv</td>
+<td style="text-align:right">0.773964</td>
+<td style="text-align:right">0.7739648</td>
+<td style="text-align:right">7.878151e-07</td>
+<td style="text-align:right">0.0004066294</td>
+<td style="text-align:right">0.0004351</td>
+</tr>
+<tr>
+<td>D02-PNO3</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.1301963</td>
+<td style="text-align:right">0.130196</td>
+<td style="text-align:right">-3.571336e-07</td>
+<td style="text-align:right">0.0001283346</td>
+<td style="text-align:right">0.0001921</td>
+</tr>
+<tr>
+<td>D02-PNH4</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.4565254</td>
+<td style="text-align:right">0.4565245</td>
+<td style="text-align:right">-8.448105e-07</td>
+<td style="text-align:right">4.063268e-05</td>
+<td style="text-align:right">7.046e-05</td>
+</tr>
+<tr>
+<td>D02-R_HNO3</td>
+<td>m/s</td>
+<td style="text-align:right">0.01810275</td>
+<td style="text-align:right">0.01810279</td>
+<td style="text-align:right">3.300467e-08</td>
+<td style="text-align:right">9.125865e-05</td>
+<td style="text-align:right">0.00311</td>
+</tr>
+<tr>
+<td>D02-D_HNO3</td>
+<td>mol/ha</td>
+<td style="text-align:right">0.016013</td>
+<td style="text-align:right">0.01601299</td>
+<td style="text-align:right">-1.604985e-08</td>
+<td style="text-align:right">3.301479e-05</td>
+<td style="text-align:right">0.001167</td>
+</tr>
+<tr>
+<td>D01-AOA2</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.001131828</td>
+<td style="text-align:right">0.000833896</td>
+<td style="text-align:right">-0.0002979324</td>
+<td style="text-align:right">0.001704589</td>
+<td style="text-align:right">0.3939</td>
+</tr>
+<tr>
+<td>D02-AOA2</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.003022538</td>
+<td style="text-align:right">0.002995856</td>
+<td style="text-align:right">-2.668258e-05</td>
+<td style="text-align:right">0.000187935</td>
+<td style="text-align:right">0.02127</td>
+</tr>
+</tbody>
+</table>
+<p>官方与 EMH 主域 AOA2 地表平均浓度</p>
+<p>AOA2 差值图 · 逐小时偏差 · 逐场偏差 · 独立复算</p>
+<p>分区统计显示，D01 第 9 个计算分区（i 72–134，j 28–61，编号从 1 开始）占全域 14.90% 的格点，贡献地表 AOA2 平方误差的 71.85%。该分区内官方与 EMH 平均浓度分别为 0.003392 和 0.002595 µg/m³。这个空间分布用于定位偏差，尚不足以认定分区本身是成因。</p>
+<p>首小时的质量收支表已显示差异。D01 的 AOA2 在官方和 EMH 初始均为 192.72 g，化学项分别为 1,235,500 和 249,830 g，小时末分别为 1,264,100 和 294,900 g。33 进程与混合并行的小时末质量分别为 294,090 和 294,100 g。分区一致不能保证气溶胶结果一致。</p>
+<p>两版 CAMx/chemdriv.f 的 CB6 分支在 711–722 行设置 SOAP 前体，其中未见对 <code>con_prec(ISOAP_IVC1)</code> 的显式赋值。SOAP/soachem.f 约 673 行会读取它。另有 <code>con(nspec+1)</code> 在 OpenMP 并行区外赋零，而 con 在并行区列为 private。所用 CB6r5 参数表未列 IVC1 和 IVC2。这是排查初值与并行敏感性的线索，不能凭这次对照判定根因。保留了原版源码和失败记录。</p>
+<h2>7.4.1 相对 7.40</h2>
+<p>以 EMH 7.40 实跑为左栏、7.4.1 为右栏，百分比为两栏均值之差除以左栏均值。昼夜按各小时中点的天顶角划分，大于 88° 为夜间，两侧共用掩码。R_HNO3 是干沉降速度，D_HNO3 是每小时干沉降量的平均值。最后一列为另一对同配置运行的结果。</p>
+<table>
+<thead>
+<tr>
+<th>场</th>
+<th>单位</th>
+<th style="text-align:right">EMH 7.40</th>
+<th style="text-align:right">EMH 7.4.1</th>
+<th style="text-align:right">全天变化</th>
+<th style="text-align:right">白天变化</th>
+<th style="text-align:right">夜间变化</th>
+<th style="text-align:right">33 进程夜间变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01-O3</td>
+<td>ppbv</td>
+<td style="text-align:right">37.45587</td>
+<td style="text-align:right">36.52744</td>
+<td style="text-align:right">-2.48%</td>
+<td style="text-align:right">-1.71%</td>
+<td style="text-align:right">-3.67%</td>
+<td style="text-align:right">-3.67%</td>
+</tr>
+<tr>
+<td>D01-HNO3</td>
+<td>ppbv</td>
+<td style="text-align:right">0.3591732</td>
+<td style="text-align:right">0.2938278</td>
+<td style="text-align:right">-18.19%</td>
+<td style="text-align:right">-8.47%</td>
+<td style="text-align:right">-31.80%</td>
+<td style="text-align:right">-31.80%</td>
+</tr>
+<tr>
+<td>D01-PNO3</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.1263486</td>
+<td style="text-align:right">0.1075593</td>
+<td style="text-align:right">-14.87%</td>
+<td style="text-align:right">-13.48%</td>
+<td style="text-align:right">-16.31%</td>
+<td style="text-align:right">-16.31%</td>
+</tr>
+<tr>
+<td>D01-PNH4</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.237842</td>
+<td style="text-align:right">0.2274925</td>
+<td style="text-align:right">-4.35%</td>
+<td style="text-align:right">-3.46%</td>
+<td style="text-align:right">-5.78%</td>
+<td style="text-align:right">-5.78%</td>
+</tr>
+<tr>
+<td>D01-R_HNO3</td>
+<td>m/s</td>
+<td style="text-align:right">0.01942593</td>
+<td style="text-align:right">0.02171871</td>
+<td style="text-align:right">+11.80%</td>
+<td style="text-align:right">-2.12%</td>
+<td style="text-align:right">+81.80%</td>
+<td style="text-align:right">+81.79%</td>
+</tr>
+<tr>
+<td>D01-D_HNO3</td>
+<td>mol/ha</td>
+<td style="text-align:right">0.008582304</td>
+<td style="text-align:right">0.008363357</td>
+<td style="text-align:right">-2.55%</td>
+<td style="text-align:right">-7.48%</td>
+<td style="text-align:right">+26.85%</td>
+<td style="text-align:right">+26.85%</td>
+</tr>
+<tr>
+<td>D02-O3</td>
+<td>ppbv</td>
+<td style="text-align:right">46.28638</td>
+<td style="text-align:right">45.129</td>
+<td style="text-align:right">-2.50%</td>
+<td style="text-align:right">-1.96%</td>
+<td style="text-align:right">-3.34%</td>
+<td style="text-align:right">-3.34%</td>
+</tr>
+<tr>
+<td>D02-HNO3</td>
+<td>ppbv</td>
+<td style="text-align:right">0.7739648</td>
+<td style="text-align:right">0.607658</td>
+<td style="text-align:right">-21.49%</td>
+<td style="text-align:right">-13.15%</td>
+<td style="text-align:right">-32.15%</td>
+<td style="text-align:right">-32.15%</td>
+</tr>
+<tr>
+<td>D02-PNO3</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.130196</td>
+<td style="text-align:right">0.06158317</td>
+<td style="text-align:right">-52.70%</td>
+<td style="text-align:right">-48.32%</td>
+<td style="text-align:right">-58.16%</td>
+<td style="text-align:right">-58.16%</td>
+</tr>
+<tr>
+<td>D02-PNH4</td>
+<td>µg/m³</td>
+<td style="text-align:right">0.4565245</td>
+<td style="text-align:right">0.4267712</td>
+<td style="text-align:right">-6.52%</td>
+<td style="text-align:right">-5.65%</td>
+<td style="text-align:right">-7.92%</td>
+<td style="text-align:right">-7.92%</td>
+</tr>
+<tr>
+<td>D02-R_HNO3</td>
+<td>m/s</td>
+<td style="text-align:right">0.01810279</td>
+<td style="text-align:right">0.02213764</td>
+<td style="text-align:right">+22.29%</td>
+<td style="text-align:right">+4.98%</td>
+<td style="text-align:right">+190.03%</td>
+<td style="text-align:right">+190.04%</td>
+</tr>
+<tr>
+<td>D02-D_HNO3</td>
+<td>mol/ha</td>
+<td style="text-align:right">0.01601299</td>
+<td style="text-align:right">0.01618396</td>
+<td style="text-align:right">+1.07%</td>
+<td style="text-align:right">-4.38%</td>
+<td style="text-align:right">+42.43%</td>
+<td style="text-align:right">+42.43%</td>
+</tr>
+</tbody>
+</table>
+<p>夜间 D02 地表 HNO₃ 版本对照</p>
+<p>夜间 HNO₃ 差值图 · 昼夜数据 · 33 进程全时段对照 · 33 进程昼夜对照</p>
+<p>两个域的 HNO₃ 和 O₃ 夜间变化率在两组 MPI 运行之间最大相差 0.00005 个百分点。<a href="https://www.camx.com/Files/Release_notes.v7.4.1.txt">7.4.1 发布说明</a>指出，修复涉及干沉降的空气动力阻力。实际源文件 CAMx/drydep.f 第 316–318 行在新版本将 zl 限制到 [−5, 5]，旧版的上下限方向相反。另一变化为移除 SAT 点源处理中的两次 flush，本例未开启 SAT。夜间 HNO₃ 变化在官方举例的 25%–35% 范围内，各物种、各域响应不同。白天浓度还会受前夜留存量、混合和化学过程影响，本次对照未分离这些贡献。</p>
+<h2>核查记录</h2>
+<p>每份对照包含 234 组图、11,232 条逐小时统计和 183,456 个质量收支数值对。统计独立复算使用 SciPy，核对样本量、掩码差、平均偏差、RMSE、最大绝对差和相对 L₂，重读昼夜分组核对均值及变化率。质量收支使用原文件印刷精度。左图和右图按相同范围及色标绘制。拼接图与左右原图逐像素核对。没有官方三维逐层浓度或 7.4.1 独立参考输出，二者均不作验收声明。</p>
+<p>共 11 次提交，7 次完成归档。361964、361965、361978 因 VRTSLV 负浓度退出，361998 在 6 月 11 日 22:14 UTC 左右发生 SOAP 求解错误。4 次失败均保留在 运行记录 中，依赖归档任务取消，未将未完成的结果混入对照。单进程的两次 7.40 虽正常结束，AOA2 偏差异常大，只用作诊断。</p>
+</article></main></body></html>

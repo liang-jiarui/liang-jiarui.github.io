@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GCHP 14.1.1 smoke：2019 年 7 月 1 日三小时 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Smoke test</p><article><h1>GCHP 14.1.1 smoke：2019 年 7 月 1 日三小时</h1>
+<p>案例 <code>cases/gchp/gchp_14_1_1/smoke</code>，C24 全化学，MERRA-2，24 个进程。积分从 2019-07-01 00:00 到 03:00。归档在 <code>archive/gchp/gchp_14_1_1/smoke/20190701_000000-20190701_030000/</code>。下面的图用该目录 <code>OutputDir</code> 里三份 <code>GEOSChem.SpeciesConc</code> 的原生立方球面格子画成，没有插值到经纬网格。图由 <code>scripts/gchp/smoke_figures.py</code> 生成。混合比从 mol mol⁻¹ dry 换成 ppbv，平均是 3456 个格子的等权平均。</p>
+<p>三小时很短，场的形态主要来自初值 <code>inputdata/gchp/gchp_14_1_1/GEOSChem.Restart.fullchem.20190701_0000z.c24.nc4</code>。这段积分本身是干净的：三个时次的地面 O₃、CO、NO₂、SO₂ 都没有缺测，也没有负值。</p>
+<h2>球面网格</h2>
+<p>C24 是六个面，每面 24×24。在立方体上每个面是 90°×90°，格子近乎等大，面心附近大约 3.8°。画到经纬度上以后，赤道四个面是鼓起的方块，南北极两个面被拉开，贴着地图上下缘。</p>
+<p><img src="figures/c24_grid.png" alt="C24 立方球面网格" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>面</th>
+<th>位置</th>
+<th>面心</th>
+<th>在图上的样子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>赤道</td>
+<td>8°W，2°N</td>
+<td>跨过 0° 经线，所以左右两边各有一块</td>
+</tr>
+<tr>
+<td>2</td>
+<td>赤道</td>
+<td>82°E，2°N</td>
+<td>印度洋到东亚</td>
+</tr>
+<tr>
+<td>4</td>
+<td>赤道</td>
+<td>172°E，2°S</td>
+<td>西太平洋</td>
+</tr>
+<tr>
+<td>5</td>
+<td>赤道</td>
+<td>98°W，2°S</td>
+<td>美洲</td>
+</tr>
+<tr>
+<td>3</td>
+<td>北极</td>
+<td>145°W，87°N</td>
+<td>铺在整张图的上方</td>
+</tr>
+<tr>
+<td>6</td>
+<td>南极</td>
+<td>35°E，87°S</td>
+<td>铺在整张图的下方</td>
+</tr>
+</tbody>
+</table>
+<p>赤道四面自西向东是 1、2、4、5，然后回到 1。面 3 和面 6 各自和四个赤道面相接。</p>
+<h2>地面浓度</h2>
+<p>第一小时（00:00–01:00 UTC）的地面场如下。色标在高值处截断，格子仍按原值上色到顶端：臭氧超过 65 ppbv、一氧化碳超过 220 ppbv 的格子用最深的颜色。</p>
+<p><img src="figures/surface_o3.png" alt="地面臭氧" loading="lazy" /></p>
+<p><img src="figures/surface_co.png" alt="地面一氧化碳" loading="lazy" /></p>
+<p><img src="figures/surface_no2.png" alt="地面二氧化氮" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th style="text-align:right">O₃ (ppbv)</th>
+<th style="text-align:right">CO (ppbv)</th>
+<th style="text-align:right">NO₂ (ppbv)</th>
+<th style="text-align:right">格子数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球</td>
+<td style="text-align:right">29.0</td>
+<td style="text-align:right">82.4</td>
+<td style="text-align:right">0.34</td>
+<td style="text-align:right">3456</td>
+</tr>
+<tr>
+<td>热带，15°S–15°N</td>
+<td style="text-align:right">22.4</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">816</td>
+</tr>
+<tr>
+<td>北半球中纬度，30–60°N</td>
+<td style="text-align:right">36.2</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">724</td>
+</tr>
+<tr>
+<td>东亚，20–45°N，100–125°E</td>
+<td style="text-align:right">53.5</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">1.90</td>
+<td style="text-align:right">52</td>
+</tr>
+<tr>
+<td>单格最大值</td>
+<td style="text-align:right">91.4</td>
+<td style="text-align:right">754</td>
+<td style="text-align:right">20.0</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p>臭氧在赤道最低，北半球中纬度有两条高值带，落在东亚、欧洲和北美东岸。一氧化碳的高值在中部非洲、东亚和欧洲，南大洋接近 50 ppbv。二氧化氮用了对数色标，高值同样贴着这几块大陆，海洋上低一个量级以上。东亚这块在 00 UTC 大约是当地早上 8 点，臭氧、一氧化碳和二氧化氮都明显高于全球平均，是这份粗网格上能看到的大陆源信号。中部非洲的一氧化碳高值对应 7 月初的火季。</p>
+<p>单格一氧化碳最大 754 ppbv，到 02–03 UTC 升到 939 ppbv；二氧化氮单格最大从 20 ppbv 升到 28 ppbv。全球平均几乎不动，所以这是源区个别格子在变，不是整层数值发散。</p>
+<h2>纬向分布和垂直廓线</h2>
+<p><img src="figures/zonal_profile.png" alt="纬向平均与臭氧廓线" loading="lazy" /></p>
+<p>地面臭氧的纬向平均在赤道带是 17.6 ppbv，在 35°N 是 40.6 ppbv，南半球 30°S 以南停在 26–30 ppbv。一氧化碳从南半球的大约 53 ppbv 升到北半球 90–120 ppbv，65°N 一带最高。</p>
+<p>全球平均臭氧在第 49 层达到 7.70 ppmv，到模式顶第 72 层降到 0.05 ppmv。地面只有 0.029 ppmv。这是平流层臭氧层的形状，不是地面场被垂直铺开。</p>
+<h2>三小时变化</h2>
+<p>小时文件盖的是窗口起点，所以只有 00z、01z、02z 三份，03:00 是这段的结束时刻，写在 <code>cap_restart</code> 里，没有第四份浓度文件。</p>
+<p><img src="figures/hourly.png" alt="三小时全球地面平均" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>时段 (UTC)</th>
+<th style="text-align:right">O₃</th>
+<th style="text-align:right">CO</th>
+<th style="text-align:right">NO₂</th>
+<th style="text-align:right">SO₂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00–01</td>
+<td style="text-align:right">29.015</td>
+<td style="text-align:right">82.379</td>
+<td style="text-align:right">0.339</td>
+<td style="text-align:right">0.196</td>
+</tr>
+<tr>
+<td>01–02</td>
+<td style="text-align:right">29.065</td>
+<td style="text-align:right">82.604</td>
+<td style="text-align:right">0.337</td>
+<td style="text-align:right">0.191</td>
+</tr>
+<tr>
+<td>02–03</td>
+<td style="text-align:right">29.148</td>
+<td style="text-align:right">82.856</td>
+<td style="text-align:right">0.332</td>
+<td style="text-align:right">0.183</td>
+</tr>
+<tr>
+<td>三小时变化</td>
+<td style="text-align:right">+0.133</td>
+<td style="text-align:right">+0.477</td>
+<td style="text-align:right">−0.007</td>
+<td style="text-align:right">−0.013</td>
+</tr>
+</tbody>
+</table>
+<p>单位都是 ppbv。臭氧和一氧化碳缓升，二氧化氮和二氧化硫缓降，四条线都是单调的。</p>
+</article></main></body></html>

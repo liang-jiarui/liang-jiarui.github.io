@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>境外火排放增强后，大湾区地面臭氧何时响应？ · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>境外火排放增强后，大湾区地面臭氧何时响应？</h1>
+<p><strong>2023 年 4 月 5–24 日　｜　中南半岛与南亚八个火源区　｜　108/27 km 双域模拟</strong></p>
+<blockquote>
+<p><strong>只看排放高峰的十天，会漏掉大部分后续归因增量。</strong> 在只改变八区、只改变指定十天的实验中，地面 MDA8 的八区火源归因增量有 <strong>62.4%</strong> 出现在 4 月 15–24 日。4 月 18 日归因增量和总臭氧正响应均达到日峰值。前期臭氧下降抵消了后期上升，20 天总 MDA8 平均变化为 <strong>−0.046 ppbv</strong>。</p>
+</blockquote>
+<h3>原问题为何需要重新计算</h3>
+<p>4 月 5–14 日是原 24 天内八区燃烧干物质增量最大的连续十天。与 2013–2022 年同期平均相比，实际燃烧量增加 43.72%，NOₓ 由 70.52 增至 101.52 kt（以 NO 计），增加 43.94%。原来的 fireclim 同时替换了整个模拟域和整个积分期的火排放，窗口前的排放及其他地区的火情也会改变湾区臭氧。</p>
+<p>新增的 EVENT-CLIM 仅在北京时间 4 月 5–14 日用平均态火点替换八区实际火点。前后时段和八区以外均保持实际排放。下表为 <strong>ACTUAL 减 EVENT-CLIM</strong>，单位 ppbv，正值表示实际情景较高。</p>
+<table>
+<thead>
+<tr>
+<th>受体时段</th>
+<th style="text-align:right">实际八区归因</th>
+<th style="text-align:right">对照八区归因</th>
+<th style="text-align:right">归因增量</th>
+<th style="text-align:right">总 MDA8 变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 月 5–14 日，排放期</td>
+<td style="text-align:right">1.826</td>
+<td style="text-align:right">1.707</td>
+<td style="text-align:right">+0.118</td>
+<td style="text-align:right">−0.208</td>
+</tr>
+<tr>
+<td>4 月 15–24 日，后续期</td>
+<td style="text-align:right">2.619</td>
+<td style="text-align:right">2.423</td>
+<td style="text-align:right">+0.196</td>
+<td style="text-align:right">+0.116</td>
+</tr>
+<tr>
+<td>4 月 5–24 日，全观察期</td>
+<td style="text-align:right">2.222</td>
+<td style="text-align:right">2.065</td>
+<td style="text-align:right">+0.157</td>
+<td style="text-align:right">−0.046</td>
+</tr>
+</tbody>
+</table>
+<p>归因增量的逐日代数和为 3.144 ppbv·日，其中后续期为 1.960 ppbv·日。该占比只描述本次 20 天的归因增量。4 月 24 日仍有 +0.019 ppbv 的归因差，因此无法保证此时所有影响都已消失。表格按未取整值计算差值。</p>
+<h3>三个时间尺度分别回答什么问题</h3>
+<ul>
+<li><strong>高空输送</strong>　异常烟羽的 CO 和臭氧信号在 4 月 6 日晚已到达大湾区 2–5 km，约为排放替换开始后两天。高空相交轨迹的中位回溯时间为 35 小时。</li>
+<li><strong>地面响应</strong>　4 月 7 日出现最强负响应，4 月 14–22 日连续九天为正，18 日最强。高空出现富臭氧气团时，地面臭氧可以同时降低。</li>
+<li><strong>窗口选择</strong>　十天平均八区归因绝对增量在后移 7 天时最大，十天平均总 MDA8 正响应在后移 9 天时最大。两者都不能直接当作气团旅行时间。</li>
+</ul>
+<p><strong>研究建议</strong>　把源区排放期和受体观察期分别预先规定。本例保留 4 月 5–14 日的排放期，同时报告 4 月 5–24 日全部响应及前后两段结果。滑动窗口用于检查敏感性，避免仅用结果最大的窗口代表整次事件。</p>
+<h2>受体窗口后移，结论怎样变化？</h2>
+<p><img src="figures/response.png" alt="逐日变化与滞后窗口比较" loading="lazy" /></p>
+<p><strong>图 1</strong>　A 和 B 比较同一天的两种对照。C 的每个点都是十天均值，相邻点共享九天。横轴对应受体窗口起点相对 4 月 5 日的后移天数。</p>
+<h3>排放窗口与对照设置都影响结论</h3>
+<p>原全域对照在同期只有 +0.004 ppbv（+0.23%）的八区归因差，后移 4 天增至 +0.148 ppbv（+6.82%）。只改变指定排放事件后，同期已达 +0.118 ppbv（+6.93%），后移 7 天达到 +0.271 ppbv（+9.24%）。相对增幅最大为后移 4 天的 +10.55%，因为分母随窗口变化。</p>
+<p>在 4 月 15–24 日，全域对照的八区归因差为 −0.067 ppbv，限时限区对照为 +0.196 ppbv。前者同时包含其他日期和地区的火情变化，不能单独用于估算这次事件的后续影响。</p>
+<p>固定在 ACTUAL 的峰值窗，后移 7 天的归因增量为 +0.267 ppbv，与各自选峰的 +0.271 接近。20 天总 MDA8 差从 −0.046 变为 −0.045 ppbv，选峰变化对核心结论影响较小。</p>
+<h2>高空烟羽与地面臭氧没有同步变化</h2>
+<p><img src="figures/profiles.png" alt="高空与地面 CO 和臭氧的响应" loading="lazy" /></p>
+<p><strong>图 2</strong>　实际减 EVENT-CLIM。按原生 14 层与每 500 m 高度带的重叠厚度加权，黑线为区域平均边界层高度。虚线标记排放恢复一致的时刻。色标截于绝对值的第 99.2 百分位。下图地面为模式第一层。剖面是总浓度差，只有地面保存了 OSAT 来源标签。</p>
+<table>
+<thead>
+<tr>
+<th>6 小时平均正增量</th>
+<th>首达各自正峰 20%</th>
+<th>正峰时刻</th>
+<th style="text-align:right">峰值（ppbv）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2–5 km CO</td>
+<td>4 月 6 日 21 时</td>
+<td>4 月 13 日 13 时</td>
+<td style="text-align:right">+57.43</td>
+</tr>
+<tr>
+<td>2–5 km O₃</td>
+<td>4 月 6 日 21 时</td>
+<td>4 月 13 日 12 时</td>
+<td style="text-align:right">+6.43</td>
+</tr>
+<tr>
+<td>地面 CO</td>
+<td>4 月 12 日 15 时</td>
+<td>4 月 18 日 20 时</td>
+<td style="text-align:right">+7.17</td>
+</tr>
+<tr>
+<td>地面 O₃</td>
+<td>4 月 13 日 02 时</td>
+<td>4 月 18 日 22 时</td>
+<td style="text-align:right">+0.545</td>
+</tr>
+</tbody>
+</table>
+<p>时刻取六小时窗末。阈值用于描述正信号何时变强，不能定义首次物理抵达。改用 10%–30% 时，高空 CO 在 4 月 6 日 18 时至 7 日 00 时跨阈，地面 CO 在 10 日 17 时至 12 日 18 时跨阈。地面臭氧在此之前已有负响应。</p>
+<p>4 月 7 日 13–14 时，高空 CO 增加 53.37、O₃ 增加 4.17 ppbv，地面 CO 仅增加 0.13、O₃ 降低 1.98 ppbv，边界层约 1.11 km。4 月 18 日 15–16 时，地面 CO 和 O₃ 分别增加 7.29 和 0.53 ppbv。不同气团可能先后抵达，两个高度的峰值不能直接配成同一烟羽。</p>
+<h2>回溯气团路径，区分上空和低层</h2>
+<p>三地上空的气团更常经过增排区，路径多沿中南半岛北部向华南延伸。低层气团中，有的经南海绕行，有的经过华南内陆。两组对应不同的气团和天气过程。</p>
+<p><img src="figures/trajectories.png" alt="春季三地后向轨迹与相交数" loading="lazy" /></p>
+<p><strong>图 3</strong>　星号为肇庆、广州、香港的起算点。曲线颜色表示从受体回溯的时间，统计日按抵达日期划分。相交表示轨迹在排放事件期间进入八区任一源区 NOₓ 增排的 108 km 格，且当时离地不超过 4 km。只计沿回溯方向第一次相交。浅黄色为排放替换期。</p>
+<table>
+<thead>
+<tr>
+<th>筛选条件</th>
+<th style="text-align:right">低层相交数 / 720</th>
+<th style="text-align:right">中位回溯时间</th>
+<th style="text-align:right">高空相交数 / 720</th>
+<th style="text-align:right">中位回溯时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主分析，回溯至多 10 天</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">157.5 h</td>
+<td style="text-align:right">372</td>
+<td style="text-align:right">35 h</td>
+</tr>
+<tr>
+<td>数值步长减半</td>
+<td style="text-align:right">117</td>
+<td style="text-align:right">160 h</td>
+<td style="text-align:right">372</td>
+<td style="text-align:right">35 h</td>
+</tr>
+<tr>
+<td>限定在当地 WRF 边界层内相交</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">162 h</td>
+<td style="text-align:right">233</td>
+<td style="text-align:right">46 h</td>
+</tr>
+<tr>
+<td>限定回溯至多 7 天</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">122 h</td>
+<td style="text-align:right">332</td>
+<td style="text-align:right">34 h</td>
+</tr>
+</tbody>
+</table>
+<p>每天北京时间 09、12、15、18 时从三地各 6 个高度出发，20 天共 1,440 条轨迹。用 WRF D01 逐小时三维风和位势高度，网格风去交错并校正地图比例因子，水平双线性、垂直和时间线性插值，以 15 分钟步长做二阶中点积分。触地或出域即停。没有另加湍流随机运动。</p>
+<p><strong>解释限制</strong>　高空相交轨迹的中间 50% 为 29–86 小时，低层为 118–186 小时。低层结果依赖回溯上限，且靠近地面的路径更容易提前结束。相交只说明气流有机会接触增排区，不能确认实际吸入烟羽。两组中位数之差也不能当作垂直下沉时间。</p>
+<h2>哪些源区带来后续影响？</h2>
+<p>表内为 ACTUAL 相对 EVENT-CLIM 的地面 MDA8 火源归因变化，受体为大湾区整体，单位 ppbv。各源区的贡献在同一次八区扰动中读取，无法据此推断单独关闭该区的净效应。</p>
+<table>
+<thead>
+<tr>
+<th>源区</th>
+<th style="text-align:right">4 月 5–14 日</th>
+<th style="text-align:right">4 月 15–24 日</th>
+<th style="text-align:right">20 天均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缅甸</td>
+<td style="text-align:right">+0.008</td>
+<td style="text-align:right">+0.075</td>
+<td style="text-align:right">+0.042</td>
+</tr>
+<tr>
+<td>老挝</td>
+<td style="text-align:right">+0.137</td>
+<td style="text-align:right">+0.094</td>
+<td style="text-align:right">+0.115</td>
+</tr>
+<tr>
+<td>泰国</td>
+<td style="text-align:right">+0.003</td>
+<td style="text-align:right">+0.002</td>
+<td style="text-align:right">+0.003</td>
+</tr>
+<tr>
+<td>越南</td>
+<td style="text-align:right">−0.033</td>
+<td style="text-align:right">−0.046</td>
+<td style="text-align:right">−0.039</td>
+</tr>
+<tr>
+<td>柬埔寨</td>
+<td style="text-align:right">−0.007</td>
+<td style="text-align:right">−0.020</td>
+<td style="text-align:right">−0.013</td>
+</tr>
+<tr>
+<td>印度东北八邦、孟加拉国和不丹</td>
+<td style="text-align:right">+0.016</td>
+<td style="text-align:right">+0.099</td>
+<td style="text-align:right">+0.057</td>
+</tr>
+<tr>
+<td>尼泊尔和北阿坎德邦</td>
+<td style="text-align:right">−0.002</td>
+<td style="text-align:right">−0.003</td>
+<td style="text-align:right">−0.003</td>
+</tr>
+<tr>
+<td>印度其余地区</td>
+<td style="text-align:right">−0.004</td>
+<td style="text-align:right">−0.005</td>
+<td style="text-align:right">−0.004</td>
+</tr>
+<tr>
+<td><strong>八区合计</strong></td>
+<td style="text-align:right"><strong>+0.118</strong></td>
+<td style="text-align:right"><strong>+0.196</strong></td>
+<td style="text-align:right"><strong>+0.157</strong></td>
+</tr>
+</tbody>
+</table>
+<p>老挝贡献的增量在排放期最大，后续期则以印度东北部等第六区略高。缅甸和第六区的后续增量合计为 +0.174 ppbv。越南和柬埔寨的归因量在两段均减少，抵消部分正增量。因此，将八区排放总量乘以同一个系数，无法准确预测湾区臭氧贡献。</p>
+<h3>如何理解地面臭氧的正负变化</h3>
+<p><strong>4 月 7 日影响了全窗的符号。</strong> 当天八区归因增加 0.051 ppbv，总 MDA8 降低 1.216 ppbv。20 天总 MDA8 逐日差的代数和为 −0.925 ppbv·日，绝对值之和为 3.740 ppbv·日。作为敏感性检查，去掉 7 日后其余 19 天均值为 +0.015 ppbv，主分析仍保留该日。整个过程的平均净变化很小，不能据此断言强火普遍降低臭氧。</p>
+<p><strong>4 月 18 日出现最强正响应。</strong> 当天八区归因增加 0.507 ppbv，地面总 MDA8 增加 0.480 ppbv。老挝、第六区和缅甸分别增加 0.297、0.246 和 0.176 ppbv，越南减少 0.145 ppbv，其余源区还有抵消。当天 36 条低层轨迹中有 16 条与增排格相交。</p>
+<p><strong>归因和净响应采用不同指标。</strong> 20 天平均的八区火标签增加 0.157 ppbv，其他火源标签减少 0.001 ppbv，非火、边界和初始场等合计减少 0.202 ppbv，合起来为 −0.046 ppbv。后两项包含化学作用和来源分配的变化，不能解释成相应排放量发生变化。确定光解、滴定或垂直混合各自的作用还需过程分析。</p>
+<h3>十一市的空间差异</h3>
+<p>排放期十一市总 MDA8 平均响应均为负，后续期均为正，后续期范围约 +0.078 至 +0.129 ppbv。20 天八区归因增量以肇庆最高（+0.198），香港最低（+0.084）。27 km 格会跨越市界，受体差异仅用于粗网格比较。</p>
+<h2>实验配置与复核</h2>
+<p>使用 WRF 4.8.0、FNL 六小时气象驱动与 CAMx 6.20，108/27 km 双域，14 个化学层，CB05 化学机制和地面 OSAT。人为源沿用 MEIC 2023 和 MIX 2017，生物源为逐小时离线 MEGAN，光解沿用 OMI 柱臭氧及 TUV。气象与化学初边界沿用原有设置。全程按北京时间报告，作业按 UTC 日运行。</p>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th>接续时刻（UTC）</th>
+<th>火排放设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACTUAL</td>
+<td>4 月 17 日 00 时</td>
+<td>全域 2023 年实际 GFAS</td>
+</tr>
+<tr>
+<td>fireclim</td>
+<td>4 月 17 日 00 时</td>
+<td>全域 2013–2022 年逐格同月同日平均 GFAS</td>
+</tr>
+<tr>
+<td>EVENT-CLIM</td>
+<td>4 月 4 日 00 时</td>
+<td>由 ACTUAL 接续，限时限区替换，随后恢复实际排放</td>
+</tr>
+</tbody>
+</table>
+<p>目标区包括缅甸、老挝、泰国、越南、柬埔寨及三个南亚分区。南亚分区依次为印度东北八邦与孟加拉国、不丹，尼泊尔与北阿坎德邦，以及印度其余地区。替换自 4 月 4 日 16 UTC 起，止于 4 月 14 日 16 UTC 前，全程不重置化学场或标签场。</p>
+<h3>检查结果</h3>
+<ul>
+<li><strong>排放</strong>　回读跨越 11 个 UTC 日的 264 小时、20 个物种，确认 240 小时切换。逐个核对有效火点的坐标、标签、注入高度和通量。窗外及八区外与 ACTUAL 相同，窗内八区与 fireclim 相同。续算 8 天两套火点均通过高度、区域及 CO 质量检查。</li>
+<li><strong>重启</strong>　4 月 17 日交界时刻 WRF 母域所查气象场逐值相同，子域水平风最大差小于 0.000004 m/s。EVENT-CLIM 切换前 16 小时，两个域三维浓度记录均与 ACTUAL 逐字节相同。地面 OSAT 单标签最大差为外域 0.00332、内域 0.000054 ppbv，微小差值不作物理解释。</li>
+<li><strong>统计</strong>　各受体格按当地日内 17 个八小时窗独立选峰，同窗汇总 O3N 和 O3V，再按十一市边界相交面积加权。三情景共 720 个受体日。全部标签和与总 MDA8 的最大误差为 0.00000337 ppbv。原 4 月 5–16 日两组结果复算误差小于 0.0000001 ppbv。</li>
+<li><strong>作业</strong>　WRF 361706、ACTUAL 361711、fireclim 361714、EVENT-CLIM 361710。首次 EVENT-CLIM 作业 361709 在打开化学参数文件时停止，修正路径后重新提交。三组有效 CAMx 积分共 37 个 UTC 日段，终点均为 4 月 25 日 00 UTC。</li>
+</ul>
+<h3>结论适用范围</h3>
+<p>平均态按原规则优先用 2023 年同格同日烟羽高度，新增火格缺值时以同格当月有效火日的 CO 加权高度补充，仍缺则落入第一层。主窗八区 CO 对应的缺高度比例为实际 18.70%、平均态 35.73%。事件试验隔离的是这套注入假设下的源区和日期变化，无法进一步分离排放量、空间布局和注入高度。粗网格、静态化学边界和地面臭氧模拟偏差也限制了结果向其他年份或具体站点的外推。</p>
+<h3>数据下载</h3>
+<p><a href="tables/daily.csv">逐日结果</a> · <a href="tables/difference.csv">情景差</a> · <a href="tables/lag.csv">窗口统计</a> · <a href="tables/hourly.csv">逐小时剖面</a> · <a href="tables/path_sensitivity.csv">相交统计</a> · <a href="tables/completed.csv">运行记录</a> · <a href="tables/summary.csv">时段汇总</a> · <a href="tables/thresholds.csv">高度与时间阈值</a> · <a href="tables/trajectory_daily_counts.csv">逐日轨迹数</a> · <a href="tables/correlation.csv">探索性滞后相关</a></p>
+</article></main></body></html>

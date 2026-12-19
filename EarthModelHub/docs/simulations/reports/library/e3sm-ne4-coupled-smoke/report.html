@@ -323,8 +323,8 @@ ls &quot;$archive&quot;/rest/0002-01-01-00000/
 <p><img src="figures/ssh-timing.png" alt="一月和一年 SSH 运行耗时与耦合器进度" loading="lazy" /></p>
 <p>图 13。用耦合器记录的日进度算，两次运行都约为每个模型日 8.8 秒。节点和计时范围见原始运行数据。 <a href="tables/daily-progress.csv">逐日进度</a></p>
 <p>在 EarthModelHub 根目录运行下面三条命令可重画。脚本使用现成的 CaseDocs、归档日志和输出，需要 NumPy、netCDF4、Matplotlib 和可用的中文字体，例如文泉驿微米黑。</p>
-<pre><code class="language-bash">python scripts/e3sm/analyze_coupled_smoke.py
-python scripts/e3sm/explain_ne4_coupling.py
-python scripts/e3sm/visualize_ne4_coupling.py
+<pre><code class="language-bash">python ../EMH-report/run.py e3sm/analyze_coupled_smoke.py
+python ../EMH-report/run.py e3sm/explain_ne4_coupling.py
+python ../EMH-report/run.py e3sm/visualize_ne4_coupling.py
 </code></pre>
 </article></main></body></html>

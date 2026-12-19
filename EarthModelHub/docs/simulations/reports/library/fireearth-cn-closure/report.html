@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FireEarth · CLM 与 ELM 火源氮沉降扰动的四日碳氮收支检验 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Smoke test</p><article><h1>火源氮沉降与陆地碳氮收支：CLM 和 ELM 的四日闭合检验</h1>
+<p>四次短模拟均正常结束。两个模式的 ALL、NoFIRE 及 ALL − NoFIRE 各有碳、氮两项检验，<strong>12 项全部通过</strong>。最大全格点日残差为 1.21 × 10⁻⁹ g C/m² 和 4.29 × 10⁻¹¹ g N/m²，均低于本次设定的 10⁻⁶ g 元素/m² 日累计容差。用独立的土地面积、收支通量和瞬时库完成核算，没有按库存差校准任何通量。</p>
+<p>本次保留原有模式可执行文件，通过增加历史输出和统一核算边界，重建了四个算例的短期总收支。2014–2023 年原始归档仍缺少部分诊断量，长期闭合尚待检验。</p>
+<p><img src="figures/closure.png" alt="火源氮沉降扰动下四日累计氮、碳收支和独立库存变化" loading="lazy" /></p>
+<p><a href="figures/closure.pdf">矢量图</a> · <a href="tables/closure.csv">12 项闭合结果和通量分项</a> · <a href="tables/jobs.csv">作业与可执行文件记录</a></p>
+<h2>图中数字的含义</h2>
+<p>每个模式沿用各情景自己的历史初态和氮沉降文件。先在各情景内计算四日累计外部净输入与库存变化，再取 ALL − NoFIRE。NoFIRE 表示更换火源氮沉降强迫，陆面仍模拟火烧。各过程差值含历史状态的影响，不能直接作为这四天新增氮的去向比例。</p>
+<ul>
+<li>CLM 从 2000 年 1 月 1 日起算。相对 NoFIRE，ALL 的有效沉降多 86.093 Gg N，固氮少 13.136 Gg N，气态损失多 39.006 Gg N。计入其余外部收支后，库存变化差为 <strong>+26.549 Gg N</strong>。碳库存分别下降 42.187 与 44.415 Tg C，ALL 少损失 <strong>2.228 Tg C</strong>。</li>
+<li>ELM 从 1901 年 1 月 1 日起算。有效沉降增加 71.908 Gg N，固氮增加 2.496 Gg N，气态损失增加 26.645 Gg N。库存变化差为 <strong>+42.610 Gg N</strong>。碳库存分别下降 106.337 与 110.579 Tg C，ALL 少损失 <strong>4.243 Tg C</strong>。</li>
+</ul>
+<p>两套模式选用各自已有的可运行初态，年份不同。不能据此比较模式的长期施氮效率或把短期变化年化。图中火损失为氮的外部损失。碳的火损失已进入原生碳交换量，CSV 中另列供诊断，未重复扣除。</p>
+<h2>闭合结果</h2>
+<p>以下总量单位为 Tg C 或 Tg N，均为全球陆地四日累计。逐格列给出所有格点和所有单日的最大绝对残差，单位为 g C/m² 或 g N/m²。CSV 另存先取绝对值再求和的结果，以检查空间抵消。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>实验</th>
+<th style="text-align:right">C 净输入</th>
+<th style="text-align:right">C 库变化</th>
+<th style="text-align:right">逐格 C 最大值</th>
+<th style="text-align:right">N 净输入</th>
+<th style="text-align:right">N 库变化</th>
+<th style="text-align:right">逐格 N 最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLM</td>
+<td>ALL</td>
+<td style="text-align:right">−42.187372</td>
+<td style="text-align:right">−42.187372</td>
+<td style="text-align:right">3.38e−10</td>
+<td style="text-align:right">+0.685196</td>
+<td style="text-align:right">+0.685196</td>
+<td style="text-align:right">4.23e−11</td>
+</tr>
+<tr>
+<td>CLM</td>
+<td>NoFIRE</td>
+<td style="text-align:right">−44.415038</td>
+<td style="text-align:right">−44.415038</td>
+<td style="text-align:right">2.93e−10</td>
+<td style="text-align:right">+0.658648</td>
+<td style="text-align:right">+0.658648</td>
+<td style="text-align:right">3.09e−11</td>
+</tr>
+<tr>
+<td>CLM</td>
+<td>差值</td>
+<td style="text-align:right">+2.227666</td>
+<td style="text-align:right">+2.227666</td>
+<td style="text-align:right">5.38e−10</td>
+<td style="text-align:right">+0.026549</td>
+<td style="text-align:right">+0.026549</td>
+<td style="text-align:right">4.29e−11</td>
+</tr>
+<tr>
+<td>ELM</td>
+<td>ALL</td>
+<td style="text-align:right">−106.336628</td>
+<td style="text-align:right">−106.336628</td>
+<td style="text-align:right">7.27e−10</td>
+<td style="text-align:right">−0.915426</td>
+<td style="text-align:right">−0.915426</td>
+<td style="text-align:right">1.97e−11</td>
+</tr>
+<tr>
+<td>ELM</td>
+<td>NoFIRE</td>
+<td style="text-align:right">−110.579446</td>
+<td style="text-align:right">−110.579446</td>
+<td style="text-align:right">9.13e−10</td>
+<td style="text-align:right">−0.958037</td>
+<td style="text-align:right">−0.958037</td>
+<td style="text-align:right">1.94e−11</td>
+</tr>
+<tr>
+<td>ELM</td>
+<td>差值</td>
+<td style="text-align:right">+4.242818</td>
+<td style="text-align:right">+4.242818</td>
+<td style="text-align:right">1.21e−9</td>
+<td style="text-align:right">+0.042610</td>
+<td style="text-align:right">+0.042610</td>
+<td style="text-align:right">3.16e−11</td>
+</tr>
+</tbody>
+</table>
+<h3>哪些调整决定了闭合</h3>
+<p>下表为 ALL 先后采用不同方法时的最大日绝对残差。每一步都使用同一组短测输出。NoFIRE 直接应用相同公式。最终检查额外运行缺项对照，故意去掉有效沉降或碳边界调整，12 项均超限。对应最大值见 CSV 的 omission_max。</p>
+<table>
+<thead>
+<tr>
+<th>模式和元素</th>
+<th>初始算法</th>
+<th style="text-align:right">初始残差</th>
+<th>修正依据</th>
+<th style="text-align:right">最终残差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLM C</td>
+<td>直接积分 NBP</td>
+<td style="text-align:right">9.62</td>
+<td>将按年摊分的采伐量放回年初，核对转换与淋失</td>
+<td style="text-align:right">3.38e−10</td>
+</tr>
+<tr>
+<td>CLM N</td>
+<td>整格沉降</td>
+<td style="text-align:right">2.40e−3</td>
+<td>用原始重启权重后为 2.99e−5，改用初始化插值后的自然和作物面积</td>
+<td style="text-align:right">4.23e−11</td>
+</tr>
+<tr>
+<td>ELM C</td>
+<td>直接积分 −NEE</td>
+<td style="text-align:right">1.74e−2</td>
+<td>用网格转换替换列转换，加入播种和淋失</td>
+<td style="text-align:right">7.27e−10</td>
+</tr>
+<tr>
+<td>ELM N</td>
+<td>整格沉降</td>
+<td style="text-align:right">1.05e−3</td>
+<td>使用重启文件中的自然土壤面积比例</td>
+<td style="text-align:right">1.97e−11</td>
+</tr>
+</tbody>
+</table>
+<p>CLM 原始重启权重仍有 3 个格点超限。例如零起算行列 (69, 18) 的湖泊比例由 3% 变为 4%。初始化后自然和作物面积合计由 95.47% 变为 94.47%。本次保留所有陆地格点，未剔除这些格点。</p>
+<h2>收支边界和可复核公式</h2>
+<p>每个格点每天计算「外部净通量积分 − 当日末库存 + 前一日末库存」。日均通量乘 86,400 秒，瞬时库相邻作差。首条记录只取零时刻库存，舍去其初始化通量。两模式都使用双精度输出，检查时间边界、精度、非缺测陆地覆盖和情景间面积一致性。全球总量使用 area × landfrac，面积由 km² 转换为 m²，质量由 g 转换为 Tg。</p>
+<p><strong>库存。</strong> 核算边界包括产品。CLM 取 TOTCOLC/N，加 TOT_WOODPRODC/N 与 CROPPROD1C/N。ELM 的 ColumnDataType.F90 在 TOTCOLC/N 内已计入产品，变量说明与计算式存在出入，不能再加一次。两模式的 TOTECOSYSC/N 均不直接用作守恒总库。</p>
+<p><strong>氮。</strong> 土壤有效沉降为 NDEP_TO_SMINN 乘土地单元占陆地面积比例。CLM 读取初始化后的 finidat_interp_dest.nc，按 land1d_ityplun 为 1、2 汇总 land1d_wtxy。ELM 未开作物，读取 1901 年初重启中的类型 1。只对沉降作此修正。其余通量按各自历史场定义使用。</p>
+<ul>
+<li>外部输入包括有效沉降、NFIX_TO_SMINN、SUPPLEMENT_TO_SMINN，CLM 另计 FFIX_TO_SMINN 和 FERT_TO_SMINN。该 CLM 算例启用 FUN，未单独注册 SOYFIXN_TO_SMINN。NFIX 不重复计入。</li>
+<li>损失包括 DENIT、F_N2O_NIT、硝酸盐淋失与径流、COL_FIRE_NLOSS 和产品损失。SOM_N_LEACHED 按原符号加回。反硝化产生的 N₂O 已计入 DENIT。内部矿化、固持、植物吸收和再转运均不进入外部收支。</li>
+<li>两种元素都计入土地调整 L，定义为转入叶与死茎的种子输入之和减即时转换损失。ELM 使用带 _GRC 后缀的网格项。</li>
+</ul>
+<p><strong>碳。</strong> 下式中的通量均已按天积分。CLM 在该算例中将年初采伐相关的超额维持呼吸池通量摊入全年。由 CNVegCarbonFluxType.F90 的 NEE 定义，令 H = NEE + NEP − COL_FIRE_CLOSS。四天内 H 相同，数值核对误差小于 10⁻¹⁰ g C/m²。依据 AnnualFluxDribbler 的无闰年算法，每天的重建量为 NBP + DWT_CONV_CFLUX_DRIBBLED + L + SOM_C_LEACHED + H，第一个完整日再减 365 × H。ELM 使用 −NEE + DWT_CONV_CFLUX + L + SOM_C_LEACHED。所有调整项都从通量取得，库存仅用于最后的独立比较。核算参考 CLM 的 CNBalanceCheckMod.F90 和 ELM 的 EcosystemBalanceCheckMod.F90。</p>
+<h2>历史实验可以回答什么</h2>
+<p><img src="figures/history.png" alt="2014–2023 年全球陆地碳氮通量响应和原始归档缺项" loading="lazy" /></p>
+<p><a href="tables/history.csv">历史通量差表</a></p>
+<p>历史图使用原归档的网格沉降诊断，CLM 与 ELM 的增量分别为 7.64 和 7.62 Tg N/年。它们对应整格陆地，不能直接代替上面短测中的土壤有效沉降。历史图保留原生通量定义。ELM 的 NPP − HR 与 NEP 的扰动相差 −1.65 Tg C/年，CLM 的 FUN 总获氮含固氮和再转运。比较植物吸收应先统一定义。</p>
+<p>若继续做历史闭合，建议保留每月平均外部通量、月末瞬时总库、各产品库和随时间变化的土地单元比例，另存每年边界时刻的初态。跨年需逐年处理采伐和土地调整。本次四日公式仅核验了从 1 月 1 日开始的窗口，未覆盖完整生长季或下一次跨年。</p>
+<h2>运行记录</h2>
+<p>本次在 FireEarth 独立目录使用原有可执行文件，未修改模式源码、添加源码补丁或重新编译。每个作业 32 个 MPI 进程、单线程，网格为 1.9° × 2.5°。运行脚本和检验位于 FireEarth 的 <code>tests/cn_budget</code>，运行输出在 <code>output/test_cn_20261215</code>。初次启动 362798、362799 因计算节点未加载 MPI 退出，362803 因缺初始化输出目录退出。随后复用原运行环境、建立独立初始化目录并按已注册变量修订输出。完成的四次作业及其输入案例见下表。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>历史输入案例</th>
+<th style="text-align:right">作业号</th>
+<th style="text-align:right">用时</th>
+<th>结果目录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLM</td>
+<td>e1_lnd_all_20260724</td>
+<td style="text-align:right">362814</td>
+<td style="text-align:right">7 分 34 秒</td>
+<td>r3_CLM_ALL</td>
+</tr>
+<tr>
+<td>CLM</td>
+<td>e3_lnd_nofire_20260724</td>
+<td style="text-align:right">362815</td>
+<td style="text-align:right">6 分 38 秒</td>
+<td>r3_CLM_NoFIRE</td>
+</tr>
+<tr>
+<td>ELM</td>
+<td>v20261104_e1_elm_all_1901_2023</td>
+<td style="text-align:right">362804</td>
+<td style="text-align:right">4 分 23 秒</td>
+<td>r2_ELM_ALL</td>
+</tr>
+<tr>
+<td>ELM</td>
+<td>v20261104_e3_elm_nofire_1901_2023</td>
+<td style="text-align:right">362816</td>
+<td style="text-align:right">3 分 46 秒</td>
+<td>r3_ELM_NoFIRE</td>
+</tr>
+</tbody>
+</table>
+<p>CLM 复用历史字段短测的同一可执行文件。ELM 沿用两个对应历史实验各自已有的可执行文件，两者散列不同。本次仅验证各自守恒及差分，未做二进制等价性检验。Gallery 关联原始输入与模板案例，短测以表中 Slurm 作业号区分。工作区基线为 FireEarth d50bd87、EMH 180f4ec、EMH-config f7a7eec、EMH-report fd64b0c。</p>
+</article></main></body></html>

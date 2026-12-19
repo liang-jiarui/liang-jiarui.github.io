@@ -2286,9 +2286,9 @@
 <p>现有诊断可重算这份报告的散点统计与论文表格核对。在 EarthModelHub 根目录用包含 NumPy、Matplotlib、Pillow 和 netCDF4 的分析环境执行。绘图和核对程序读取已完成案例的原生 BPCH、诊断记录和论文 XML。</p>
 <pre><code class="language-bash">report=../EMH-report/docs/papers/models/geoschem/tang_2023_gcadj_hemco
 curl -fL https://gmd.copernicus.org/articles/16/6377/2023/gmd-16-6377-2023.xml -o tang-2023.xml
-python -m scripts.gcadj.tang_2023.plot_comparisons cases/gcadj/gcadj_hemco_tang_2023 &quot;$report&quot;
-python -m scripts.gcadj.tang_2023.audit_paper tang-2023.xml &quot;$report/tables&quot;
-python -m scripts.gcadj.tang_2023.panel_audit --report &quot;$report&quot;
-python -m scripts.gcadj.tang_2023.strict_figure_audit tang-2023.xml --report &quot;$report&quot;
+python ../EMH-report/run.py gcadj/tang_2023/plot_comparisons.py cases/gcadj/gcadj_hemco_tang_2023 &quot;$report&quot;
+python ../EMH-report/run.py gcadj/tang_2023/audit_paper.py tang-2023.xml &quot;$report/tables&quot;
+python ../EMH-report/run.py gcadj/tang_2023/panel_audit.py --report &quot;$report&quot;
+python ../EMH-report/run.py gcadj/tang_2023/strict_figure_audit.py tang-2023.xml --report &quot;$report&quot;
 </code></pre>
 </article></main></body></html>

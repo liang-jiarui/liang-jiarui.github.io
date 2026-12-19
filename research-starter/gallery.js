@@ -60,7 +60,8 @@ function galleryEntries(rows) {
     }
     try {
       const href = new URL(row.url, location.href);
-      return href.origin === location.origin && ["http:", "https:"].includes(href.protocol)
+      const desktop = location.protocol === "file:" && href.href.startsWith(new URL(".", location).href);
+      return desktop || (href.origin === location.origin && ["http:", "https:"].includes(href.protocol))
         ? [{ ...row, href: href.href }] : [];
     } catch {
       return [];
@@ -201,6 +202,12 @@ function startGalleryIndex() {
   status.hidden = false;
   recentStatus.hidden = false;
   const updateSearch = enableGallerySearch(status);
+  const portfolio = document.getElementById("portfolio-index");
+  if (portfolio) {
+    updateSearch(galleryEntries(JSON.parse(portfolio.textContent)));
+    recentStatus.textContent = "Browse the shared ResearchStarter site for live Hub updates.";
+    if (location.protocol === "file:") return;
+  }
   let previousBody;
   let loading = false;
 
@@ -216,11 +223,12 @@ function startGalleryIndex() {
       if (index.schema_version !== 1 || !Array.isArray(index.entries) || !Array.isArray(index.recent)) {
         throw new Error("Unsupported gallery index");
       }
-      updateSearch(galleryEntries(index.entries));
+      const extra = portfolio ? JSON.parse(portfolio.textContent) : [];
+      updateSearch(galleryEntries([...extra, ...index.entries]));
       showRecentChanges(galleryEntries(index.recent), recentStatus);
       previousBody = body;
     } catch {
-      if (previousBody === undefined) {
+      if (previousBody === undefined && !portfolio) {
         status.textContent = "Gallery search is unavailable. Open a gallery from the submodule directory.";
         recentStatus.textContent = "Recent gallery updates are unavailable.";
       }

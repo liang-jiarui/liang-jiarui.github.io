@@ -1783,7 +1783,7 @@
       raw_resolution: {Hourly: "hour", Daily: "day", Monthly: "month", Annual: "year", Yearly: "year"}[row.frequency],
       raw_connect: row.frequency === "Monthly",
       raw_timeline: row.frequency === "Monthly",
-      raw_period_label: row.frequency !== "Monthly" ? "Observation time (UTC)" : network.id === "ndep" ? "Month" : "Month (UTC)",
+      raw_period_label: row.frequency !== "Monthly" ? "Observation time (UTC)" : network.period_label || (network.id === "ndep" ? "Month" : "Month (UTC)"),
       raw_note: [network.id === "noaa" ? row.frequency : row.method, sampleCount,
         years ? `Through ${end}` : ""].filter(Boolean).join(" · "),
       onTimeSelection: timeline => { exportCsv.disabled = Boolean(timeline && !timeline.rows.length); },

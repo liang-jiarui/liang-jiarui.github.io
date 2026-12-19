@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMx 7.32 · 美国双域首小时气象对照 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>CAMx v7.32 美国双域首小时气象对照</h1>
+<p>2016-06-10 00–01 UTC · 36 / 12 km · CB6r4_CF3_COMPLX · 20 层</p>
+<p><strong>建议在这套首小时测试中使用预热 6 小时的 50→20 层配置。</strong> 相对本机官方气象对照，预热使 D01 和 D02 首小时地表 O₃ 的网格 RMSE 从 2.04 和 2.23 ppbv 降到 0.98 和 1.14 ppbv。两域平均偏差分别为 −0.044 和 −0.249 ppbv。预热和冷启动均完成双域 WRF、转换和 CAMx 化学积分。结论限于本案例和首小时，不能证明该预热时长对其他区域最优。</p>
+<h2>对照依据</h2>
+<table>
+<thead>
+<tr>
+<th>左栏参照</th>
+<th>右栏实跑</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ramboll v7.32 原始 20 层 LU、MET2D、MET3D、Kv</td>
+<td>WPS 4.7.0 → WRF 4.8.0 → WRFCAMx 5.2 生成的同域气象场</td>
+<td>可直接对照整点、地形、2 m 温度、边界层高度与层界面。不同物理高度上的三维场只作同层号诊断。</td>
+</tr>
+<tr>
+<td>EMH 直接使用官方气象的单线程结果</td>
+<td>EMH 换用 WRF 气象的单线程结果</td>
+<td>同机气象敏感性短测。初边条件按层号原样使用，等高化学比较待核查。</td>
+</tr>
+<tr>
+<td>官方 v7.32 原生输出</td>
+<td>EMH 使用官方输入的首小时结果</td>
+<td><strong>待核查</strong>。<a href="https://www.camx.com/download/camx-test-case/">官方测试页面</a>提供 v7.40 输出，旧版须申请。本次未取得官方 v7.32 浓度与沉降输出，没有使用其他版本替代，不作两日 benchmark 签核。</td>
+</tr>
+</tbody>
+</table>
+<h2>浓度与气象差异</h2>
+<p>地表浓度取第一层首小时平均。气象取 UTC 整点。差值均为右栏减左栏，RMSE 在同一域内逐格计算，两域各自等格点加权。下表每个数字对应同一网格掩码。完整表格可点击各指标查看左右同色标图。</p>
+<h3>官方气象原件与 EMH</h3>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>指标</th>
+<th style="text-align:right">左栏参照</th>
+<th style="text-align:right">右栏冷启动</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">右栏预热 6 h</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>00 时 PBLH (m)</td>
+<td style="text-align:right">1092.0018</td>
+<td style="text-align:right">21.7502</td>
+<td style="text-align:right">-1070.2516</td>
+<td style="text-align:right">1480.9989</td>
+<td style="text-align:right">954.9327</td>
+<td style="text-align:right">-137.0691</td>
+<td style="text-align:right">652.7179</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>01 时 PBLH (m)</td>
+<td style="text-align:right">795.5148</td>
+<td style="text-align:right">727.6817</td>
+<td style="text-align:right">-67.8331</td>
+<td style="text-align:right">548.4417</td>
+<td style="text-align:right">744.7312</td>
+<td style="text-align:right">-50.7836</td>
+<td style="text-align:right">525.6626</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>00 时 L1 Kv (m²/s)</td>
+<td style="text-align:right">5.1198</td>
+<td style="text-align:right">0.1000</td>
+<td style="text-align:right">-5.0198</td>
+<td style="text-align:right">6.9847</td>
+<td style="text-align:right">5.6792</td>
+<td style="text-align:right">+0.5593</td>
+<td style="text-align:right">2.9292</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>01 时 L1 Kv (m²/s)</td>
+<td style="text-align:right">3.7363</td>
+<td style="text-align:right">3.6059</td>
+<td style="text-align:right">-0.1304</td>
+<td style="text-align:right">2.2531</td>
+<td style="text-align:right">4.0982</td>
+<td style="text-align:right">+0.3619</td>
+<td style="text-align:right">2.2431</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>00 时 2 m 气温 (K)</td>
+<td style="text-align:right">297.1125</td>
+<td style="text-align:right">296.3510</td>
+<td style="text-align:right">-0.7616</td>
+<td style="text-align:right">2.1746</td>
+<td style="text-align:right">296.3921</td>
+<td style="text-align:right">-0.7204</td>
+<td style="text-align:right">1.7259</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>00 时 L1 顶 (m AGL)</td>
+<td style="text-align:right">20.8993</td>
+<td style="text-align:right">21.7502</td>
+<td style="text-align:right">+0.8509</td>
+<td style="text-align:right">0.9323</td>
+<td style="text-align:right">21.7476</td>
+<td style="text-align:right">+0.8483</td>
+<td style="text-align:right">0.9330</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>00 时 L20 顶 (m AGL)</td>
+<td style="text-align:right">10834.2783</td>
+<td style="text-align:right">11784.3538</td>
+<td style="text-align:right">+950.0755</td>
+<td style="text-align:right">1034.4061</td>
+<td style="text-align:right">11783.4293</td>
+<td style="text-align:right">+949.1510</td>
+<td style="text-align:right">1032.8215</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>00 时 PBLH (m)</td>
+<td style="text-align:right">530.4062</td>
+<td style="text-align:right">21.8110</td>
+<td style="text-align:right">-508.5952</td>
+<td style="text-align:right">725.5884</td>
+<td style="text-align:right">565.7535</td>
+<td style="text-align:right">+35.3473</td>
+<td style="text-align:right">365.3487</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>01 时 PBLH (m)</td>
+<td style="text-align:right">373.5345</td>
+<td style="text-align:right">269.0297</td>
+<td style="text-align:right">-104.5049</td>
+<td style="text-align:right">305.5918</td>
+<td style="text-align:right">345.8003</td>
+<td style="text-align:right">-27.7343</td>
+<td style="text-align:right">256.7498</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>00 时 L1 Kv (m²/s)</td>
+<td style="text-align:right">1.8211</td>
+<td style="text-align:right">0.1000</td>
+<td style="text-align:right">-1.7211</td>
+<td style="text-align:right">2.7935</td>
+<td style="text-align:right">1.4758</td>
+<td style="text-align:right">-0.3453</td>
+<td style="text-align:right">1.9115</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>01 时 L1 Kv (m²/s)</td>
+<td style="text-align:right">1.2233</td>
+<td style="text-align:right">0.9263</td>
+<td style="text-align:right">-0.2970</td>
+<td style="text-align:right">1.1557</td>
+<td style="text-align:right">1.0627</td>
+<td style="text-align:right">-0.1607</td>
+<td style="text-align:right">1.0982</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>00 时 2 m 气温 (K)</td>
+<td style="text-align:right">296.2305</td>
+<td style="text-align:right">293.8338</td>
+<td style="text-align:right">-2.3967</td>
+<td style="text-align:right">3.1903</td>
+<td style="text-align:right">295.1110</td>
+<td style="text-align:right">-1.1195</td>
+<td style="text-align:right">1.9344</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>00 时 L1 顶 (m AGL)</td>
+<td style="text-align:right">20.8987</td>
+<td style="text-align:right">21.8110</td>
+<td style="text-align:right">+0.9123</td>
+<td style="text-align:right">0.9348</td>
+<td style="text-align:right">21.8865</td>
+<td style="text-align:right">+0.9879</td>
+<td style="text-align:right">0.9992</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>00 时 L20 顶 (m AGL)</td>
+<td style="text-align:right">10903.9692</td>
+<td style="text-align:right">12033.2183</td>
+<td style="text-align:right">+1129.2491</td>
+<td style="text-align:right">1135.5744</td>
+<td style="text-align:right">12031.3252</td>
+<td style="text-align:right">+1127.3560</td>
+<td style="text-align:right">1133.7742</td>
+</tr>
+</tbody>
+</table>
+<h3>本机官方气象组与 EMH 换气象组</h3>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>指标</th>
+<th style="text-align:right">左栏参照</th>
+<th style="text-align:right">右栏冷启动</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">右栏预热 6 h</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>O₃ (ppbv)</td>
+<td style="text-align:right">45.4102</td>
+<td style="text-align:right">44.3869</td>
+<td style="text-align:right">-1.0233</td>
+<td style="text-align:right">2.0386</td>
+<td style="text-align:right">45.3663</td>
+<td style="text-align:right">-0.0439</td>
+<td style="text-align:right">0.9773</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>NO₂ (ppbv)</td>
+<td style="text-align:right">0.7179</td>
+<td style="text-align:right">0.8157</td>
+<td style="text-align:right">+0.0977</td>
+<td style="text-align:right">0.3403</td>
+<td style="text-align:right">0.7039</td>
+<td style="text-align:right">-0.0140</td>
+<td style="text-align:right">0.2289</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PSO₄ (µg/m³)</td>
+<td style="text-align:right">1.0323</td>
+<td style="text-align:right">1.0348</td>
+<td style="text-align:right">+0.0026</td>
+<td style="text-align:right">0.0390</td>
+<td style="text-align:right">1.0346</td>
+<td style="text-align:right">+0.0023</td>
+<td style="text-align:right">0.0323</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>O₃ (ppbv)</td>
+<td style="text-align:right">52.8752</td>
+<td style="text-align:right">51.6582</td>
+<td style="text-align:right">-1.2170</td>
+<td style="text-align:right">2.2348</td>
+<td style="text-align:right">52.6261</td>
+<td style="text-align:right">-0.2491</td>
+<td style="text-align:right">1.1382</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>NO₂ (ppbv)</td>
+<td style="text-align:right">1.9242</td>
+<td style="text-align:right">2.1128</td>
+<td style="text-align:right">+0.1886</td>
+<td style="text-align:right">0.7768</td>
+<td style="text-align:right">1.9218</td>
+<td style="text-align:right">-0.0024</td>
+<td style="text-align:right">0.5883</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>PSO₄ (µg/m³)</td>
+<td style="text-align:right">1.2503</td>
+<td style="text-align:right">1.2501</td>
+<td style="text-align:right">-0.0002</td>
+<td style="text-align:right">0.0473</td>
+<td style="text-align:right">1.2511</td>
+<td style="text-align:right">+0.0008</td>
+<td style="text-align:right">0.0252</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎样解读差异</strong></p>
+<ol>
+<li><strong>冷启动影响明显。</strong> 官方气象 00 UTC 的两域平均边界层高度分别为 1092 和 530 m。冷启动时接近第一层顶，约 22 m，第一层 Kv 为下限 0.1 m²/s。预热后边界层高度变为 955 和 566 m。Kv 的区域均值也更接近官方，但 D01 的 00 时 Kv 网格 RMSE 从 2.79 增至 2.93 m²/s，改善并不一致。</li>
+<li><strong>分层转换自检通过，垂直坐标仍有明显差异。</strong> 两个 WRF 组各自核对 80 组层顶与气压，即两个域、两个时刻、20 层。双精度重算的最大层顶绝对差小于 0.002 m，最大气压绝对差小于 0.00041 hPa。预热组 00 UTC 的第 20 层平均层顶仍比官方气象高约 949 m 和 1127 m。正式应用应重新准备与实际层高相配的初边值并检查高空排放。此次为减少改动保留 benchmark 初边值以做短测。</li>
+<li><strong>域均值掩盖局地差异。</strong> D02 预热组 O₃ 最大绝对差 30.31 ppbv，高于冷启动的 21.78 ppbv。最大差位于一基索引 (58, 30)，约 84.427°W、33.693°N。同一格点，O₃ 从 31.66 增至 61.97 ppbv，NO₂ 从 50.01 降至 17.55 ppbv。D02 预热组 O₃ 绝对差的第 95 百分位只有 2.08 ppbv。局地极值的成因待核查。</li>
+<li><strong>共同警告。</strong> 三组均报告两个网格的 LU 文件没有可识别的淡水覆盖，使用在线卤素排放时可能把所有水体计入。保留上游设置，未修改模型源码或原输入。</li>
+</ol>
+<h3>地表臭氧</h3>
+<p>D01 左侧为本机官方气象组，右侧为预热组</p>
+<p>D02 左侧为本机官方气象组，右侧为预热组</p>
+<h3>逐项证据</h3>
+<ul>
+<li>冷启动　564 项左右对照 · 指标表 · 独立垂直核查 · CAMx 差异 · WRFCAMx D01 差异 · D02 差异</li>
+<li>预热 6 小时　564 项左右对照 · 指标表 · 独立垂直核查 · CAMx 差异 · WRFCAMx D01 差异 · D02 差异</li>
+</ul>
+<h2>对齐与核验方法</h2>
+<ul>
+<li>Lambert 正形圆锥投影，中央经线 −97°，原点纬度 40°，标准纬线 33° 和 45°。D01 去掉原输出外围一圈 494 个边界格点，156×89 共 13,884 格，范围 X [−2520, 3096]、Y [−1836, 1368] km。D02 去掉气象缓冲圈，浓度和沉降直接用全部 150×147 共 22,050 格，范围 X [468, 2268]、Y [−972, 792] km。两域分开统计，不合并嵌套区域。</li>
+<li>逐文件检查投影、坐标、时标、维度和单位。每幅左右图使用同一色标和坐标范围。原生 ppmv 乘 1000 得 ppbv。气象比较覆盖地形、2 m 温度、WRF 边界层高度、20 层层顶、气压、气温和 Kv，浓度和沉降覆盖两域输出中的所有数据变量。经纬度与 X/Y 轴、层号、时间标记、地形和高度元数据不计入化学变量。</li>
+<li><a href="https://www.camx.com/download/support-software/">WRFCAMx 5.2</a> 通用样例的层顶索引为 <code>1,2,4,6,8,11,14,17,20,23,26,29,32,35,38,41,44,46,48,50</code>。基准未附原始 WRF 50 层。EMH 为这次短测选取 51 个 η 界面、200 hPa 模式顶、地形跟随坐标和 YSU 边界层。首层与第二层保留，随后按上述界面分组合并。官方包不能证明原场使用了同一方案。</li>
+<li>对每个时次每个格点，独立以 (PH + PHB) / 9.81 减去地面位势高度求离地层顶。按 ZNW 的相邻 η 差对 (P + PB) / 100 加权，在本例非混合坐标下各层干柱质量因子相消。比对含 D02 缓冲格的全场。D01 的 WRF 水平偏移为 (25, 8)，D02 为 (17, 17)。本次转换自检容差为 0.01 m 和 0.001 hPa，仅用于检查单精度聚合与独立重算的一致性。</li>
+<li>CAMx 原始控制脚本为 <a href="https://www.camx.com/download/source/">v7.32 专用输入</a>中的 <code>CAMx_v7.32.36.12.20160610-11.noMPI.job</code>。第一天仅改 End_Date_Hour 为 0100，保留原输出列表、化学、输送、沉降、光解、排放和初边值。配置原件和差异保存在每次归档的 <code>outputs/controls</code>，独立的 WRF 预热差异保存在对应案例的两个 namelist 补丁中。转换脚本将 .nc.YSU 文件改名为 .YSU.nc，不改数据。</li>
+<li>直接由 v7.32 官方源码包编译 Intel noMPI，未加载源码补丁。原脚本设定 12 线程。本机同一无补丁可执行文件使用官方气象时，12 线程作业 362394 的 D01 和 D02 颗粒硫酸盐峰值达到 15,039.78 和 78,073.85 µg/m³，单线程作业 362414 分别为 4.04 和 4.15 µg/m³。根因待核查。主对照只使用单线程 CAMx，WRF 使用 12 进程。旧 OSAT 容量构建的试跑 362389 不进入对照。</li>
+<li>WRF 预热从 6 月 9 日 18 UTC 起算，使用连续 6 小时一次的 FNL 边界，设置一小时降水累计并只保留 00、01 UTC 的 WRF 历史输出。冷启动从 6 月 10 日 00 UTC 开始。两种输入同时改变动力、热力、降水和混合等场。首小时结果不能用于推断单独的分层效应、区域模拟准确度或长期性能。</li>
+</ul>
+<h2>复查与追溯</h2>
+<p>全部运行记录 包含作业号、归档任务和排错过程。失败作业的依赖归档由调度器取消。按模型案例和运行 ID 在 <code>archive/wrfcamx/CAMx_v7.32/&lt;案例&gt;/runs/&lt;运行ID&gt;/</code> 核对 checks.json、CAMx 日志、两域浓度与沉降、inst 与 finst。WRF 组另有 outputs/wrf 和 outputs/met。</p>
+<p>冷启动作业提交后，新增预热组时将原有 WPS、WRF 和 WRFCAMx 模板移到 EMH-config 的共享目录。冷启动 case.yaml 增加 wrf_template 引用。已逐字核对三组当前渲染的模型控制文件和归档版本，内容一致。预热组 WRF 重启文件按原布局保存在对应归档的 work 目录。</p>
+<p>在主仓库根目录执行，命令读取已归档结果。</p>
+<pre><code class="language-bash">prefix/mamba/envs/oscar/bin/python ../EMH-report/run.py benchmarks/camx732_standard.py 26604ed271d8441c801b828dd85a9d1d 0d58328bb9ac42c1ad0aa432f09fdc93
+prefix/mamba/envs/oscar/bin/python ../EMH-report/run.py benchmarks/camx732_standard.py 26604ed271d8441c801b828dd85a9d1d 232be6f0b6a24e58b135af1470a3dc52 --spinup
+</code></pre>
+<p>原始 CAMx 源码包 SHA-256 为 <code>b8425618d5b179ff72d65a4e0b8be3cbf1fb67f6c870118c9f891a9f21b5c125</code>，独立可执行文件为 <code>cf3bf691e7ae18f241cfdaa5c4b8cb589decfe46d1210bf4a2933d08e576f787</code>，对照用 CAMx.in 为 <code>2ee4b400acd3e8807d31c947bb1f023606b558d6369fdb492e9b4c0cb4ef865a</code>。原始测试包按主仓库 scripts/wrfcamx/camx732_test.sha256 校验，三项通过。旧 WRFCAMx 4.2 的 14 层补丁前后校验值相同，为 <code>46d9ca20bcb8dde33bf65946e99c027c94435fa86468e50991f994dfb945241c</code>。</p>
+</article></main></body></html>

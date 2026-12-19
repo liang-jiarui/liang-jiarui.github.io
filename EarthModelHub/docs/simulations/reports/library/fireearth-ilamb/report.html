@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FireEarth · ELM 与 CLM5 六组历史实验的 ILAMB 评估 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Benchmark</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>FireEarth  ·  ELM 与 CLM5 的 ILAMB 评估</h1>
+<p>在相同年份和年尺度下，比较 ELM 与 CLM5 的历史强迫实验 E1，并以 E2、E3 检查两套模型对火源氮沉降情景的响应。六套实验都来自 FireEarth 已有历史输出。左栏使用 ILAMB Test-Data 的参照产品，中栏为 ELM，右栏为 CLM5。</p>
+<p>下载完整图册（26 页） · <a href="tables/comparison.csv">偏差与相关</a> · <a href="tables/annual.csv">年序列</a> · <a href="tables/scores.csv">原生分项分数</a> · <a href="tables/responses.csv">情景响应</a></p>
+<h2>E1 与观测的差异</h2>
+<p><strong>GPP</strong>　ELM 的年序列平均偏差为 +0.9197 g C / m² / d。CLM5 的年序列平均偏差为 +0.6926 g C / m² / d。</p>
+<p><strong>NEE</strong>　ELM 的年序列平均偏差为 -0.1999 g C / m² / d。CLM5 的年序列平均偏差为 -0.2126 g C / m² / d。</p>
+<p><strong>NBP</strong>　ELM 的累计通量偏差为 -15.82 Pg C。CLM5 的累计通量偏差为 +8.54 Pg C。</p>
+<p><strong>RUNOFF</strong>　ELM 的年序列平均偏差为 -0.0935 mm / d。CLM5 的年序列平均偏差为 -0.0619 mm / d。</p>
+<p><strong>TWSA</strong>　ELM 的空间异常幅度偏差为 -1.268 cm，年序列相关为 0.64。CLM5 的空间异常幅度偏差为 -0.885 cm，年序列相关为 0.69。</p>
+<h2>空间偏差与纬度带</h2>
+<p>热带 GPP 平均偏差为 ELM +1.770、CLM5 +0.665。北纬 60° 以北分别为 +0.336 和 +0.785 g C / m² / d。</p>
+<p><img src="figures/bias.png" alt="E1 模式减参照" loading="lazy" /></p>
+<p><img src="figures/bands.png" alt="碳通量纬度带" loading="lazy" /></p>
+<p><a href="tables/bands.csv">分纬度带均值与有效面积</a></p>
+<h2>六组全球评分</h2>
+<p><img src="figures/summary.png" alt="ILAMB 全球评分矩阵" loading="lazy" /></p>
+<p>同一行的分数可以横向比较。不同变量各自有独立时段、有效范围和计分方法。E2 和 E3 是敏感性实验，不能据此确定某种历史情景更真实。</p>
+<p><img src="figures/findings.png" alt="E1 偏差与情景响应" loading="lazy" /></p>
+<h2>火源氮沉降情景改变了多少</h2>
+<p>E1 使用全部来源，E2 将火源固定在 1850 年情景，E3 去掉火源。三者描述氮沉降输入。下表列出各自观测时段内年序列差值的平均数。TWSA 已去均值，单独列差值的均方根。NBP 负差表示净吸收增强。</p>
+<table>
+<thead>
+<tr>
+<th>指标与单位</th>
+<th style="text-align:right">ELM E1−E2</th>
+<th style="text-align:right">ELM E1−E3</th>
+<th style="text-align:right">CLM5 E1−E2</th>
+<th style="text-align:right">CLM5 E1−E3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPP （g C / m² / d）</td>
+<td style="text-align:right">+0.00040</td>
+<td style="text-align:right">+0.01192</td>
+<td style="text-align:right">+0.00031</td>
+<td style="text-align:right">+0.01102</td>
+</tr>
+<tr>
+<td>NEE （g C / m² / d）</td>
+<td style="text-align:right">+0.00016</td>
+<td style="text-align:right">+0.00396</td>
+<td style="text-align:right">+0.00017</td>
+<td style="text-align:right">+0.00196</td>
+</tr>
+<tr>
+<td>NBP （Pg C / yr）</td>
+<td style="text-align:right">-0.00054</td>
+<td style="text-align:right">-0.04115</td>
+<td style="text-align:right">-0.00382</td>
+<td style="text-align:right">-0.02899</td>
+</tr>
+<tr>
+<td>RUNOFF （mm / d）</td>
+<td style="text-align:right">-0.00002</td>
+<td style="text-align:right">-0.00101</td>
+<td style="text-align:right">+0.00007</td>
+<td style="text-align:right">-0.00093</td>
+</tr>
+<tr>
+<td>TWSA （cm）</td>
+<td style="text-align:right">0.00456</td>
+<td style="text-align:right">0.00580</td>
+<td style="text-align:right">0.00382</td>
+<td style="text-align:right">0.00455</td>
+</tr>
+</tbody>
+</table>
+<p>在 GBAF 对照的 27 年里，ELM 有 27 年、CLM5 有 27 年的 E1 平均 GPP 高于 E3。两者的平均增量相当于 GBAF 均值的 0.47% 和 0.43%。这个比例描述全球共同覆盖区域的平均变化，局地差异见各指标的情景差分图。</p>
+<h2>如何读图</h2>
+<p>每项依次列出 E1、E2、E3 的参照与模式图，最后展示同一模型内的情景差分。Δ 和 RMSE 的单位与该图物理量相同。时间统计使用配对年序列，空间统计使用共同网格。三列地图共用色标，时间轴和纵轴范围一致。NBP 只有全球参照，图中改列累计量和逐年通量，空间核查待补参照。</p>
+<h2>NBP 的差异有多少来自积分面积</h2>
+<p>1980–2010 年，E1 的全球累计 NBP 为 ELM -40.58、CLM5 -16.22 Pg C。以格点为单位，取六组均有完整记录的最小有效陆地面积作为相同权重，合计 136.46 百万 km²。重算后分别为 -40.54 和 -16.14 Pg C，两者之差从 -24.36 变为 -24.40 Pg C。在这个检验中，统一面积权重后两模式差距仍然存在。格点内陆地的实际重合范围未知。Hoffman 未提供可同步裁切的空间场，这项检验只用于模式间对照，不参与 ILAMB 计分。<a href="tables/nbp_common.csv">逐年同权重积分（Pg C/年）</a></p>
+<h2>1　总初级生产力 · GPP</h2>
+<p>GBAF，1982–2008 年，g C / m² / d。GBAF 网格产品。曲线按当年共同有效面积加权，空间分布为期间平均日生产力。正偏差表示模式生产力偏高。</p>
+<p>观测均值 2.5476，ELM 偏差 +0.9197，RMSE 0.9233。CLM5 偏差 +0.6926，RMSE 0.6952，单位均为 g C / m² / d。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align:right">全球评分</th>
+<th style="text-align:right">年均值</th>
+<th style="text-align:right">时间偏差</th>
+<th style="text-align:right">时间 RMSE</th>
+<th style="text-align:right">时间 r</th>
+<th style="text-align:right">空间偏差</th>
+<th style="text-align:right">空间 RMSE</th>
+<th style="text-align:right">空间 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELM_E1</td>
+<td style="text-align:right">0.28902</td>
+<td style="text-align:right">3.46729</td>
+<td style="text-align:right">0.91966</td>
+<td style="text-align:right">0.92327</td>
+<td style="text-align:right">0.53199</td>
+<td style="text-align:right">0.91986</td>
+<td style="text-align:right">1.79473</td>
+<td style="text-align:right">0.89726</td>
+</tr>
+<tr>
+<td>ELM_E2</td>
+<td style="text-align:right">0.28904</td>
+<td style="text-align:right">3.46688</td>
+<td style="text-align:right">0.91926</td>
+<td style="text-align:right">0.92284</td>
+<td style="text-align:right">0.53307</td>
+<td style="text-align:right">0.91946</td>
+<td style="text-align:right">1.79427</td>
+<td style="text-align:right">0.89725</td>
+</tr>
+<tr>
+<td>ELM_E3</td>
+<td style="text-align:right">0.28973</td>
+<td style="text-align:right">3.45537</td>
+<td style="text-align:right">0.90774</td>
+<td style="text-align:right">0.91135</td>
+<td style="text-align:right">0.53049</td>
+<td style="text-align:right">0.90794</td>
+<td style="text-align:right">1.78484</td>
+<td style="text-align:right">0.89707</td>
+</tr>
+<tr>
+<td>CLM5_E1</td>
+<td style="text-align:right">0.33505</td>
+<td style="text-align:right">3.24028</td>
+<td style="text-align:right">0.69265</td>
+<td style="text-align:right">0.69518</td>
+<td style="text-align:right">0.54492</td>
+<td style="text-align:right">0.69283</td>
+<td style="text-align:right">1.53213</td>
+<td style="text-align:right">0.85547</td>
+</tr>
+<tr>
+<td>CLM5_E2</td>
+<td style="text-align:right">0.33506</td>
+<td style="text-align:right">3.23997</td>
+<td style="text-align:right">0.69234</td>
+<td style="text-align:right">0.69486</td>
+<td style="text-align:right">0.54611</td>
+<td style="text-align:right">0.69252</td>
+<td style="text-align:right">1.53200</td>
+<td style="text-align:right">0.85545</td>
+</tr>
+<tr>
+<td>CLM5_E3</td>
+<td style="text-align:right">0.33540</td>
+<td style="text-align:right">3.22926</td>
+<td style="text-align:right">0.68163</td>
+<td style="text-align:right">0.68414</td>
+<td style="text-align:right">0.54688</td>
+<td style="text-align:right">0.68181</td>
+<td style="text-align:right">1.52672</td>
+<td style="text-align:right">0.85509</td>
+</tr>
+</tbody>
+</table>
+<h3>E1  /  ALL</h3>
+<p><img src="figures/gpp-e1.png" alt="总初级生产力 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/gpp-e1-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/gpp-e1-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E2  /  1850fire</h3>
+<p><img src="figures/gpp-e2.png" alt="总初级生产力 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/gpp-e2-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/gpp-e2-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E3  /  NoFire</h3>
+<p><img src="figures/gpp-e3.png" alt="总初级生产力 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/gpp-e3-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/gpp-e3-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>氮沉降情景差分</h3>
+<p>ELM 的 E1−E3 年差值均方根为 0.012011 g C / m² / d，相当于 E1 对照 RMSE 的 1.30%。CLM5 的 E1−E3 年差值均方根为 0.011063 g C / m² / d，相当于 E1 对照 RMSE 的 1.59%。此比例仅比较量级。</p>
+<p><img src="figures/gpp-response.png" alt="总初级生产力 E1 减 E2 及 E1 减 E3" loading="lazy" /></p>
+<h2>2　净生态系统交换 · NEE</h2>
+<p>GBAF，1982–2008 年，g C / m² / d。按上游 test.cfg 用 GPP − 自养呼吸 − 异养呼吸。两模式原生 NEE 的火灾和土地利用项定义不同，均未直接使用。</p>
+<p>观测均值 0.3669，ELM 偏差 -0.1999，RMSE 0.2014。CLM5 偏差 -0.2126，RMSE 0.2133，单位均为 g C / m² / d。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align:right">全球评分</th>
+<th style="text-align:right">年均值</th>
+<th style="text-align:right">时间偏差</th>
+<th style="text-align:right">时间 RMSE</th>
+<th style="text-align:right">时间 r</th>
+<th style="text-align:right">空间偏差</th>
+<th style="text-align:right">空间 RMSE</th>
+<th style="text-align:right">空间 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELM_E1</td>
+<td style="text-align:right">0.12770</td>
+<td style="text-align:right">0.16702</td>
+<td style="text-align:right">-0.19990</td>
+<td style="text-align:right">0.20144</td>
+<td style="text-align:right">0.33979</td>
+<td style="text-align:right">-0.19990</td>
+<td style="text-align:right">0.58947</td>
+<td style="text-align:right">0.57000</td>
+</tr>
+<tr>
+<td>ELM_E2</td>
+<td style="text-align:right">0.12742</td>
+<td style="text-align:right">0.16686</td>
+<td style="text-align:right">-0.20006</td>
+<td style="text-align:right">0.20160</td>
+<td style="text-align:right">0.34186</td>
+<td style="text-align:right">-0.20006</td>
+<td style="text-align:right">0.58959</td>
+<td style="text-align:right">0.57066</td>
+</tr>
+<tr>
+<td>ELM_E3</td>
+<td style="text-align:right">0.12333</td>
+<td style="text-align:right">0.16305</td>
+<td style="text-align:right">-0.20386</td>
+<td style="text-align:right">0.20539</td>
+<td style="text-align:right">0.33056</td>
+<td style="text-align:right">-0.20386</td>
+<td style="text-align:right">0.59297</td>
+<td style="text-align:right">0.57422</td>
+</tr>
+<tr>
+<td>CLM5_E1</td>
+<td style="text-align:right">0.14879</td>
+<td style="text-align:right">0.15428</td>
+<td style="text-align:right">-0.21264</td>
+<td style="text-align:right">0.21326</td>
+<td style="text-align:right">0.15965</td>
+<td style="text-align:right">-0.21264</td>
+<td style="text-align:right">0.60075</td>
+<td style="text-align:right">0.58118</td>
+</tr>
+<tr>
+<td>CLM5_E2</td>
+<td style="text-align:right">0.14867</td>
+<td style="text-align:right">0.15411</td>
+<td style="text-align:right">-0.21281</td>
+<td style="text-align:right">0.21343</td>
+<td style="text-align:right">0.16856</td>
+<td style="text-align:right">-0.21281</td>
+<td style="text-align:right">0.60092</td>
+<td style="text-align:right">0.58105</td>
+</tr>
+<tr>
+<td>CLM5_E3</td>
+<td style="text-align:right">0.14800</td>
+<td style="text-align:right">0.15231</td>
+<td style="text-align:right">-0.21460</td>
+<td style="text-align:right">0.21522</td>
+<td style="text-align:right">0.16544</td>
+<td style="text-align:right">-0.21460</td>
+<td style="text-align:right">0.60273</td>
+<td style="text-align:right">0.57852</td>
+</tr>
+</tbody>
+</table>
+<h3>E1  /  ALL</h3>
+<p><img src="figures/nee-e1.png" alt="净生态系统交换 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/nee-e1-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/nee-e1-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E2  /  1850fire</h3>
+<p><img src="figures/nee-e2.png" alt="净生态系统交换 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/nee-e2-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/nee-e2-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E3  /  NoFire</h3>
+<p><img src="figures/nee-e3.png" alt="净生态系统交换 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/nee-e3-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/nee-e3-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>氮沉降情景差分</h3>
+<p>ELM 的 E1−E3 年差值均方根为 0.0041121 g C / m² / d，相当于 E1 对照 RMSE 的 2.04%。CLM5 的 E1−E3 年差值均方根为 0.0019881 g C / m² / d，相当于 E1 对照 RMSE 的 0.93%。此比例仅比较量级。</p>
+<p><img src="figures/nee-response.png" alt="净生态系统交换 E1 减 E2 及 E1 减 E3" loading="lazy" /></p>
+<h2>3　全球净生物群区生产力 · NBP</h2>
+<p>Hoffman，1980–2010 年，Pg C / yr。Hoffman 仅给全球总量。沿用 ConfNBP 符号，负值表示陆地净吸收。模式按各自有效陆地积分，覆盖差异见方法页。</p>
+<p>观测均值 -0.7985，ELM 偏差 -0.5104，RMSE 1.6411。CLM5 偏差 +0.2753，RMSE 0.8814，单位均为 Pg C / yr。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align:right">全球评分</th>
+<th style="text-align:right">年均值</th>
+<th style="text-align:right">时间偏差</th>
+<th style="text-align:right">时间 RMSE</th>
+<th style="text-align:right">时间 r</th>
+<th style="text-align:right">空间偏差</th>
+<th style="text-align:right">空间 RMSE</th>
+<th style="text-align:right">空间 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELM_E1</td>
+<td style="text-align:right">0.73914</td>
+<td style="text-align:right">-1.30898</td>
+<td style="text-align:right">-0.51045</td>
+<td style="text-align:right">1.64113</td>
+<td style="text-align:right">0.28502</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+</tr>
+<tr>
+<td>ELM_E2</td>
+<td style="text-align:right">0.73969</td>
+<td style="text-align:right">-1.30844</td>
+<td style="text-align:right">-0.50991</td>
+<td style="text-align:right">1.63887</td>
+<td style="text-align:right">0.28431</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+</tr>
+<tr>
+<td>ELM_E3</td>
+<td style="text-align:right">0.74203</td>
+<td style="text-align:right">-1.26783</td>
+<td style="text-align:right">-0.46930</td>
+<td style="text-align:right">1.61572</td>
+<td style="text-align:right">0.27640</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+</tr>
+<tr>
+<td>CLM5_E1</td>
+<td style="text-align:right">0.84623</td>
+<td style="text-align:right">-0.52320</td>
+<td style="text-align:right">0.27533</td>
+<td style="text-align:right">0.88141</td>
+<td style="text-align:right">0.37380</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+</tr>
+<tr>
+<td>CLM5_E2</td>
+<td style="text-align:right">0.84604</td>
+<td style="text-align:right">-0.51938</td>
+<td style="text-align:right">0.27915</td>
+<td style="text-align:right">0.88126</td>
+<td style="text-align:right">0.37593</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+</tr>
+<tr>
+<td>CLM5_E3</td>
+<td style="text-align:right">0.83836</td>
+<td style="text-align:right">-0.49421</td>
+<td style="text-align:right">0.30432</td>
+<td style="text-align:right">0.88986</td>
+<td style="text-align:right">0.37241</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+<td style="text-align:right">待核查</td>
+</tr>
+</tbody>
+</table>
+<h3>E1  /  ALL</h3>
+<p><img src="figures/nbp-e1.png" alt="全球净生物群区生产力 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/nbp-e1-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/nbp-e1-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E2  /  1850fire</h3>
+<p><img src="figures/nbp-e2.png" alt="全球净生物群区生产力 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/nbp-e2-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/nbp-e2-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E3  /  NoFire</h3>
+<p><img src="figures/nbp-e3.png" alt="全球净生物群区生产力 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/nbp-e3-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/nbp-e3-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>氮沉降情景差分</h3>
+<p>ELM 的 E1−E3 年差值均方根为 0.084968 Pg C / yr，相当于 E1 对照 RMSE 的 5.18%。CLM5 的 E1−E3 年差值均方根为 0.032426 Pg C / yr，相当于 E1 对照 RMSE 的 3.68%。此比例仅比较量级。</p>
+<p><img src="figures/nbp-response.png" alt="全球净生物群区生产力 E1 减 E2 及 E1 减 E3" loading="lazy" /></p>
+<h2>4　径流 · RUNOFF</h2>
+<p>Dai，1980–2010 年，mm / d。空间图表示 50 个流域的多年平均径流深，时间序列按共同有效流域等权。模型输入为 QRUNOFF，不代表河道流量。</p>
+<p>观测均值 0.8297，ELM 偏差 -0.0935，RMSE 0.0981。CLM5 偏差 -0.0619，RMSE 0.0707，单位均为 mm / d。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align:right">全球评分</th>
+<th style="text-align:right">年均值</th>
+<th style="text-align:right">时间偏差</th>
+<th style="text-align:right">时间 RMSE</th>
+<th style="text-align:right">时间 r</th>
+<th style="text-align:right">空间偏差</th>
+<th style="text-align:right">空间 RMSE</th>
+<th style="text-align:right">空间 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELM_E1</td>
+<td style="text-align:right">0.78864</td>
+<td style="text-align:right">0.73622</td>
+<td style="text-align:right">-0.09346</td>
+<td style="text-align:right">0.09805</td>
+<td style="text-align:right">0.72340</td>
+<td style="text-align:right">-0.04730</td>
+<td style="text-align:right">0.24424</td>
+<td style="text-align:right">0.97177</td>
+</tr>
+<tr>
+<td>ELM_E2</td>
+<td style="text-align:right">0.78858</td>
+<td style="text-align:right">0.73624</td>
+<td style="text-align:right">-0.09344</td>
+<td style="text-align:right">0.09803</td>
+<td style="text-align:right">0.72381</td>
+<td style="text-align:right">-0.04722</td>
+<td style="text-align:right">0.24433</td>
+<td style="text-align:right">0.97174</td>
+</tr>
+<tr>
+<td>ELM_E3</td>
+<td style="text-align:right">0.78843</td>
+<td style="text-align:right">0.73723</td>
+<td style="text-align:right">-0.09245</td>
+<td style="text-align:right">0.09710</td>
+<td style="text-align:right">0.72273</td>
+<td style="text-align:right">-0.04504</td>
+<td style="text-align:right">0.24477</td>
+<td style="text-align:right">0.97150</td>
+</tr>
+<tr>
+<td>CLM5_E1</td>
+<td style="text-align:right">0.77392</td>
+<td style="text-align:right">0.76773</td>
+<td style="text-align:right">-0.06195</td>
+<td style="text-align:right">0.07073</td>
+<td style="text-align:right">0.65076</td>
+<td style="text-align:right">0.00636</td>
+<td style="text-align:right">0.26934</td>
+<td style="text-align:right">0.96392</td>
+</tr>
+<tr>
+<td>CLM5_E2</td>
+<td style="text-align:right">0.77389</td>
+<td style="text-align:right">0.76766</td>
+<td style="text-align:right">-0.06202</td>
+<td style="text-align:right">0.07082</td>
+<td style="text-align:right">0.65021</td>
+<td style="text-align:right">0.00637</td>
+<td style="text-align:right">0.26943</td>
+<td style="text-align:right">0.96389</td>
+</tr>
+<tr>
+<td>CLM5_E3</td>
+<td style="text-align:right">0.77361</td>
+<td style="text-align:right">0.76866</td>
+<td style="text-align:right">-0.06102</td>
+<td style="text-align:right">0.07000</td>
+<td style="text-align:right">0.64905</td>
+<td style="text-align:right">0.00781</td>
+<td style="text-align:right">0.27034</td>
+<td style="text-align:right">0.96362</td>
+</tr>
+</tbody>
+</table>
+<h3>E1  /  ALL</h3>
+<p><img src="figures/runoff-e1.png" alt="径流 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/runoff-e1-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/runoff-e1-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E2  /  1850fire</h3>
+<p><img src="figures/runoff-e2.png" alt="径流 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/runoff-e2-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/runoff-e2-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E3  /  NoFire</h3>
+<p><img src="figures/runoff-e3.png" alt="径流 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/runoff-e3-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/runoff-e3-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>氮沉降情景差分</h3>
+<p>ELM 的 E1−E3 年差值均方根为 0.0010333 mm / d，相当于 E1 对照 RMSE 的 1.05%。CLM5 的 E1−E3 年差值均方根为 0.00099822 mm / d，相当于 E1 对照 RMSE 的 1.41%。此比例仅比较量级。</p>
+<p><img src="figures/runoff-response.png" alt="径流 E1 减 E2 及 E1 减 E3" loading="lazy" /></p>
+<h2>5　陆地水储量异常 · TWSA</h2>
+<p>GRACE，2002–2014 年，cm。空间图为 30 个流域年异常的均方根，曲线为共同流域等权年异常。GRACE 缺月影响年均值，不能诊断季节振幅。</p>
+<p>年异常已去均值。ELM 时间 RMSE 0.4862 cm，r 0.64。CLM5 时间 RMSE 0.4240 cm，r 0.69。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th style="text-align:right">全球评分</th>
+<th style="text-align:right">年均值</th>
+<th style="text-align:right">时间偏差</th>
+<th style="text-align:right">时间 RMSE</th>
+<th style="text-align:right">时间 r</th>
+<th style="text-align:right">空间偏差</th>
+<th style="text-align:right">空间 RMSE</th>
+<th style="text-align:right">空间 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELM_E1</td>
+<td style="text-align:right">0.51887</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.48616</td>
+<td style="text-align:right">0.63959</td>
+<td style="text-align:right">-1.26807</td>
+<td style="text-align:right">2.15468</td>
+<td style="text-align:right">-0.03753</td>
+</tr>
+<tr>
+<td>ELM_E2</td>
+<td style="text-align:right">0.51883</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.48374</td>
+<td style="text-align:right">0.64079</td>
+<td style="text-align:right">-1.26956</td>
+<td style="text-align:right">2.15488</td>
+<td style="text-align:right">-0.03472</td>
+</tr>
+<tr>
+<td>ELM_E3</td>
+<td style="text-align:right">0.51976</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.48413</td>
+<td style="text-align:right">0.64337</td>
+<td style="text-align:right">-1.27677</td>
+<td style="text-align:right">2.15806</td>
+<td style="text-align:right">-0.02996</td>
+</tr>
+<tr>
+<td>CLM5_E1</td>
+<td style="text-align:right">0.55614</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.42398</td>
+<td style="text-align:right">0.68615</td>
+<td style="text-align:right">-0.88502</td>
+<td style="text-align:right">1.66975</td>
+<td style="text-align:right">0.36087</td>
+</tr>
+<tr>
+<td>CLM5_E2</td>
+<td style="text-align:right">0.55599</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.00000</td>
+<td style="text-align:right">0.42298</td>
+<td style="text-align:right">0.68669</td>
+<td style="text-align:right">-0.88605</td>
+<td style="text-align:right">1.66979</td>
+<td style="text-align:right">0.36098</td>
+</tr>
+<tr>
+<td>CLM5_E3</td>
+<td style="text-align:right">0.55576</td>
+<td style="text-align:right">-0.00000</td>
+<td style="text-align:right">-0.00000</td>
+<td style="text-align:right">0.42330</td>
+<td style="text-align:right">0.68852</td>
+<td style="text-align:right">-0.88481</td>
+<td style="text-align:right">1.67164</td>
+<td style="text-align:right">0.35844</td>
+</tr>
+</tbody>
+</table>
+<h3>E1  /  ALL</h3>
+<p><img src="figures/twsa-e1.png" alt="陆地水储量异常 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/twsa-e1-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/twsa-e1-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E2  /  1850fire</h3>
+<p><img src="figures/twsa-e2.png" alt="陆地水储量异常 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/twsa-e2-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/twsa-e2-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>E3  /  NoFire</h3>
+<p><img src="figures/twsa-e3.png" alt="陆地水储量异常 观测与两模式对照" loading="lazy" /></p>
+<p><a href="figures/twsa-e3-elm-pair.png">参照与 ELM 左右对照</a> · <a href="figures/twsa-e3-clm5-pair.png">参照与 CLM5 左右对照</a></p>
+<h3>氮沉降情景差分</h3>
+<p>ELM 的 E1−E3 年差值均方根为 0.0057967 cm，相当于 E1 对照 RMSE 的 1.19%。CLM5 的 E1−E3 年差值均方根为 0.0045476 cm，相当于 E1 对照 RMSE 的 1.07%。此比例仅比较量级。</p>
+<p><img src="figures/twsa-response.png" alt="陆地水储量异常 E1 减 E2 及 E1 减 E3" loading="lazy" /></p>
+<h2>运行与数值核查</h2>
+<p>ConfTWSA 使用 NumPy 掩码数组做除法时，极小数乘法会触发浮点下溢。仅在运行副本的这一处用局部 errstate 处理下溢，保留原公式、掩码和观测值。</p>
+<p>30 项全球评分从各分项独立重算，最大绝对误差 0。GRACE 各流域参照均方根最小为 1.0561 cm。由 13 年、30 个流域的序列独立重算六项 RMSE 评分，最大绝对差 0。</p>
+<p>历史运行 <code>0b4cff3021824d938c7d2a86a7bf48ad</code> 记录了GRACE ELM E2 浮点下溢，保留了 25 个完整评分。与本次全量重算的对应评分相比，最大绝对差为 0。</p>
+<p>历史运行 <code>eb2dce9e6e0e48f4a43b7975bae8bb84</code> 记录了进程以状态码 143 中断，保留了 26 个完整评分。与本次全量重算的对应评分相比，最大绝对差为 0。</p>
+<h2>数据处理与限制</h2>
+<h3>时段与网格</h3>
+<p>全球 96 × 144，365 天历。取 ELM 归档的年均量，按实际月天数加权合成 CLM5 年均。仅使用 1980–2014 年的完整年份。</p>
+<p>GBAF 采用 ILAMB 合并网格边界，按最近邻配对。图中按球面面积加权。年序列逐年使用观测及六组均有效的网格。</p>
+<p>地图为等距圆柱投影。各情景共享色标和年轴，色标尖端表示越界饱和。响应图按同一指标绝对差的第 99 百分位对称定标。</p>
+<h3>碳循环</h3>
+<p>GPP、NEE 用 ILAMB Confrontation。RMSE 以完整年序列为基准，关闭季节循环，GPP 启用质量加权。图中面积均值另算。</p>
+<p>NEE 遵循 LandTest 的 GPP − AR − HR，正值表示净吸收。NBP 由 ConfNBP 取负号，正值表示向大气释放。累计从共同起点清零。</p>
+<p>NBP 有效面积约为 ELM 136.48、CLM5 149.45 百万 km²。保留原生积分，未把缺测补成零。Hoffman 无空间场，待核查。</p>
+<h3>水文</h3>
+<p>ConfRunoff 使用 Dai 流域。QRUNOFF 从 mm/s 换算至 mm/d。ConfTWSA 在同一时段去均值后计算 GRACE 陆地水储量异常。</p>
+<p>流域序列逐年等权，地图按网格面积加权。TWSA 图是年异常的均方根，曲线的时间均值接近零，误差应结合 RMSE、相关和空间图解读。</p>
+<p>月资料聚合到年尺度时只使用有效样本。年均无法恢复季节循环，GRACE 有缺月。各流域的逐年对照见 basins.csv。</p>
+<h3>解读范围</h3>
+<p>E1 是 ALL 强迫下的观测对照。E2 和 E3 改用固定 1850 年火源或无火源情景的氮沉降。NoFire 标签不能证明陆面火过程已关闭。</p>
+<p>每项的 Overall Score global 来自 ILAMB 原生 NetCDF。空间和时间偏差按模式减观测计算。响应图中两列分别代表 ELM 与 CLM5。</p>
+<p>这是 FireEarth 的模式评估。官方未提供这六组模拟的标准分数。结果待独立核查，未签核为官方 benchmark 复现。</p>
+<h2>核查与复算</h2>
+<p>本次运行使用 ILAMB 原生的 Confrontation、ConfNBP、ConfRunoff 和 ConfTWSA 计算分项，调用 computeOverallScore 生成全球评分。逐项重算分项加权平均并核对归档校验值。图中的物理量偏差独立计算。未使用 LandTest 的标准分数作为 FireEarth 目标。</p>
+<p>评估案例 <code>@fireearth_ilamb/ilamb/v2.7.3/annual</code>，运行 <code>dd14a147476840d6aba097770d16edc5</code>。历史来源与作业号见下图。</p>
+<p><img src="figures/provenance.png" alt="六组来源和作业证据" loading="lazy" /></p>
+<p>六组实验的 CaseDocs/lnd_in 与用户 namelist 中的氮沉降输入文件名逐一匹配。CLM5 E3 的文件名包含 e2_atm_nofire，按实际 nofire 强迫记录。两套模式的氮沉降文件预处理和输入分辨率不同。情景响应为各自实验差分，不能仅凭差值判定跨模式差异由单一过程造成。<a href="tables/forcing.csv">氮沉降配置与校验值</a></p>
+<p>共核对 1,269 个历史文件，1,266 个参加年均计算。ELM 文件以记录的结束时间命名。3 个文件名带 1961 的文件实际覆盖 1960–1979 年，仅核对边界与网格，在清单中标为 boundary_only。参与计算的 ELM 文件由运行 ID、作业号、耦合日志、NetCDF 的 case 属性与创建时间关联。CLM5 登记名含 1850–1873，实际归档包含多次续跑。逐文件选择已经核实的 1980–1999 与 2000–2014 两段，未将整个目录归给一次作业。</p>
+<p><a href="figures/methods.png">方法图页</a> · <a href="tables/history.csv">原始文件清单</a> · <a href="tables/sources.json">源码、观测与作业日志校验值</a> · <a href="tables/audit.json">评分复核</a> · <a href="tables/basins.csv">逐流域年度数据</a> · <a href="tables/coverage.csv">NBP 有效面积（百万 km²）</a></p>
+<p>年度表按 Benchmark、ELM E1–E3、CLM5 E1–E3 排序。流域序号沿用 ILAMB 的内部顺序，从 1 开始，同一指标内可配对。响应表以 E1 为被减数，maps 表示多年地图，lines 表示年序列。TWSA 地图的响应是两组异常均方根之差。</p>
+<p><a href="https://github.com/rubisco-sfa/ILAMB/tree/06e0c1afc3b40e3268afc768ce7aa57ce4261cca/test">ILAMB 代码与配置</a> · <a href="https://www.ilamb.org/DATA/SHA1SUM_Test-Data">Test-Data 清单</a>。离线复算见 EarthModelHub 的 <code>docs/tutorial/ILAMB.md</code>。</p>
+</article></main></body></html>

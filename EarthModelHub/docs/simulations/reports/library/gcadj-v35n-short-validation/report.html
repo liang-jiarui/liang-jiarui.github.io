@@ -92,7 +92,7 @@
 </tr>
 </tbody>
 </table>
-<p>时段均值的误差均在原生三维网格上计算。<a href="../../library/case-benchmark-learning-forward-4dc8006a5eec/report.html">逐示踪物记录与 JSON</a></p>
+<p>时段均值的误差均在原生三维网格上计算。逐示踪物记录与 JSON</p>
 <h2>伴随梯度与有限差分</h2>
 <p>在 115–122.5°E、28–34°N 的最底三层，对 <strong>48 个格点</strong>的初始 NOₓ 同时乘以 <code>1 + ε</code> 或 <code>1 − ε</code>。其余初值、气象和过程开关保持一致。目标函数 J 是 <strong>02:00 与 03:00 UTC 两次全球 Ox 质量之和</strong>。用模式的 Ox 采样重算未扰动 J，与伴随作业的原生 J 仅相差 <strong>0.10 kg</strong>，原生 J 为 <strong>6.839 × 10¹² kg</strong>。</p>
 <p>把控制区域内对初始 NOₓ 缩放因子的伴随梯度求和，得到同一扰动方向的导数。有限差分用 <code>[J(1 + ε) − J(1 − ε)] / (2ε)</code>，误差以伴随方向导数的绝对值为分母。</p>
@@ -120,7 +120,7 @@
 </tr>
 </tbody>
 </table>
-<p>两档中心差分均为正，并略高于伴随值。该方向上，提高初始 NOₓ 会增加本实验定义的全球 Ox 质量指标。两档误差均低于本次 <strong>5%</strong> 阈值。<a href="../../library/case-benchmark-learning-gradient-0dc5d275009b/report.html">逐时 Ox 采样与 JSON</a> · <a href="https://acp.copernicus.org/articles/7/2413/2007/">Henze 等的伴随验证方法</a></p>
+<p>两档中心差分均为正，并略高于伴随值。该方向上，提高初始 NOₓ 会增加本实验定义的全球 Ox 质量指标。两档误差均低于本次 <strong>5%</strong> 阈值。逐时 Ox 采样与 JSON · <a href="https://acp.copernicus.org/articles/7/2413/2007/">Henze 等的伴随验证方法</a></p>
 <h2>适用范围</h2>
 <p>这组结果验证了指定两小时窗口内的正向一致性，以及一个局地初始 NOₓ 扰动方向上的伴随灵敏度。整月积分、东亚嵌套、排放缩放因子，以及长三角地表 MDA8 O₃ 或 PM₂.₅ 受体指标需要各自的对照试验。</p>
 </article></main></body></html>

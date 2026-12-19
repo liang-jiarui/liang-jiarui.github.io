@@ -348,8 +348,8 @@ sbatch --array=0-3 -o &quot;$work/elevated/slurm-%A_%a.log&quot; &quot;$p/run.sb
 sbatch --array=0-6%6 -o &quot;$work/paper-probes/slurm-%A_%a.log&quot; &quot;$p/run.sbatch&quot; &quot;$repo&quot; &quot;$work/paper-probes&quot;
 
 # Slurm 作业结束后
-OPENBLAS_NUM_THREADS=1 &quot;$py&quot; &quot;$p/validate.py&quot; &quot;$work/surface&quot; &quot;$work/elevated&quot;
-OPENBLAS_NUM_THREADS=1 &quot;$py&quot; &quot;$p/paper_comparison.py&quot; &quot;$work/surface&quot; &quot;$work/paper-probes&quot;
+OPENBLAS_NUM_THREADS=1 &quot;$py&quot; ../EMH-report/run.py gcadj/geosfp_2x25/validate_response.py &quot;$work/surface&quot; &quot;$work/elevated&quot;
+OPENBLAS_NUM_THREADS=1 &quot;$py&quot; ../EMH-report/run.py gcadj/geosfp_2x25/paper_comparison.py &quot;$work/surface&quot; &quot;$work/paper-probes&quot;
 </code></pre>
 <p>现有每例的 <code>input.geos</code>、<code>input.gcadj</code>、校验和、日志和重启保存在EarthModelHub 的 <code>run/tasks/gcadj_geosfp_2x25_bench/</code> 下的 <code>20261127_reference</code>、<code>20261127_elevated</code> 和 <code>20261127_paper_probes</code>。调试日志为前者的 <code>adjoint_debug/debugger.log</code>。准备脚本将前向 <code>ITER</code> 的停止迭代值设为 0。早期尝试使用了 1，驱动程序退出但未积分，验收依据排除了该批输出。运行准备脚本 · Slurm 脚本 · 数值验证脚本 · 论文逐图对照脚本</p>
 </article></main></body></html>

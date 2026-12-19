@@ -1,0 +1,213 @@
+{
+  "forward_s": 71.304023,
+  "reverse_s": 32.103866,
+  "threads": 32,
+  "read_chk_dyn_file": {
+    "wall": 1.167716,
+    "user": 5.737798,
+    "system": 0.145585,
+    "cores": 5.038,
+    "seconds": [
+      0.01579,
+      0.006367,
+      0.00786,
+      0.012819,
+      0.112625,
+      0.748625,
+      0.096478,
+      0.167152
+    ],
+    "percent": 3.637
+  },
+  "do_wetdep_adj": {
+    "wall": 0.233193,
+    "user": 6.369612,
+    "system": 0.182116,
+    "cores": 28.096,
+    "seconds": [
+      0.03423,
+      0.024117,
+      0.023778,
+      0.030309,
+      0.041437,
+      0.025986,
+      0.020848,
+      0.032488
+    ],
+    "percent": 0.726
+  },
+  "do_convection_adj": {
+    "wall": 1.311357,
+    "user": 39.094019,
+    "system": 0.84823,
+    "cores": 30.459,
+    "seconds": [
+      0.17086,
+      0.158608,
+      0.15895,
+      0.162727,
+      0.163381,
+      0.158399,
+      0.160348,
+      0.178084
+    ],
+    "percent": 4.085
+  },
+  "do_pbl_mix_adj": {
+    "wall": 1.429455,
+    "user": 42.938166,
+    "system": 0.81905,
+    "cores": 30.611,
+    "seconds": [
+      0.278195,
+      0.163913,
+      0.162544,
+      0.156118,
+      0.161199,
+      0.163378,
+      0.161363,
+      0.182745
+    ],
+    "percent": 4.453
+  },
+  "do_transport_adj": {
+    "wall": 1.801646,
+    "user": 53.027747,
+    "system": 0.644141,
+    "cores": 29.79,
+    "seconds": [
+      0.330776,
+      0.167061,
+      0.167379,
+      0.192216,
+      0.187195,
+      0.187245,
+      0.188414,
+      0.38136
+    ],
+    "percent": 5.612
+  },
+  "read_checkpt_file": {
+    "wall": 4.210002,
+    "user": 46.642053,
+    "system": 1.480622,
+    "cores": 11.431,
+    "seconds": [
+      1.332106,
+      2.877896
+    ],
+    "percent": 13.114
+  },
+  "do_drydep": {
+    "wall": 0.027672,
+    "user": 0.775633,
+    "system": 0.065447,
+    "cores": 30.395,
+    "seconds": [
+      0.014157,
+      0.013515
+    ],
+    "percent": 0.086
+  },
+  "do_emissions": {
+    "wall": 0.355349,
+    "user": 6.590724,
+    "system": 0.316298,
+    "cores": 19.437,
+    "seconds": [
+      0.048783,
+      0.306566
+    ],
+    "percent": 1.107
+  },
+  "do_rpmares_adj": {
+    "wall": 0.525884,
+    "user": 14.799268,
+    "system": 0.241331,
+    "cores": 28.601,
+    "seconds": [
+      0.254335,
+      0.271549
+    ],
+    "percent": 1.638
+  },
+  "chemsulfate_adj": {
+    "wall": 0.035876,
+    "user": 1.000243,
+    "system": 0.029521,
+    "cores": 28.703,
+    "seconds": [
+      0.022156,
+      0.01372
+    ],
+    "percent": 0.112
+  },
+  "gckpp_adj_driver": {
+    "wall": 12.368455,
+    "user": 357.31483,
+    "system": 11.966705,
+    "cores": 29.857,
+    "seconds": [
+      1.650012,
+      10.718443
+    ],
+    "percent": 38.526
+  },
+  "chemdr_adj": {
+    "wall": 16.512024,
+    "user": 455.292814,
+    "system": 13.720108,
+    "cores": 28.404,
+    "seconds": [
+      3.276075,
+      13.235949
+    ],
+    "percent": 51.433
+  },
+  "do_chemistry_adj": {
+    "wall": 17.326939,
+    "user": 478.502682,
+    "system": 14.180806,
+    "cores": 28.435,
+    "seconds": [
+      3.649415,
+      13.677524
+    ],
+    "percent": 53.972
+  },
+  "do_geos_chem_adj": {
+    "wall": 32.103866,
+    "user": 758.664407,
+    "system": 22.071631,
+    "cores": 24.319,
+    "seconds": [
+      32.103866
+    ],
+    "percent": 100.0
+  },
+  "residual_s": 4.240537,
+  "comparison": {
+    "reference": "0f2d9f3f6e0c49dabc64c1721466c3a0",
+    "trial": "61af9bd2a1c34326a2a41b08994aaecd",
+    "delta_J_kg": 0.0,
+    "restart_different": 260,
+    "restart_max_field_rel_l2": 2.7421036543521103e-08,
+    "gradient": {
+      "different": 7,
+      "max_abs": 0.00022125244140625,
+      "relative_l2": 1.0601845069020095e-10
+    }
+  },
+  "vs_base": {
+    "reference": "2420d14745004af1b1d5dd45d44e6fdd",
+    "trial": "61af9bd2a1c34326a2a41b08994aaecd",
+    "delta_J_kg": 0.0,
+    "restart_different": 0,
+    "restart_max_field_rel_l2": 0.0,
+    "gradient": {
+      "different": 0,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  }
+}

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMIP-2 · E3SM MARBL 240 km 十年、480 km 对照与多模式六圈比较 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>OMIP-2 六圈对比与 E3SM 240 km 十年试验</h1>
+<p><strong>1958–1967 年，240 km 的海洋中层降温明显放缓，北半球海冰仍然过厚，最后两个月出现局地负氧。</strong> 与同样开启海表盐度恢复和年度淡水平衡的 480 km 试验相比，<strong>15 项中有 11 项更接近三模式首圈同期均值</strong>。其中海温 6 项、盐度 4 项、海冰 1 项。两项改善最大的是 500 m 海温和 100 m 盐度，逐年均方根误差（RMSE）分别下降 68.2% 和 67.1%。</p>
+<p>2026 年 12 月 17 日更新。comput21 已完成十年积分，终点为 1968 年 1 月 1 日。图中保留 480 km 原首圈 61 年及联合试验 20 年，下方仍可查看两份长时段分析。</p>
+<p><a href="#%E5%85%AD%E5%9C%88%E4%B8%8E%E5%8D%81%E5%B9%B4%E8%AF%95%E9%AA%8C">六圈总图</a> · <a href="#%E5%89%8D%E5%90%8E%E4%BA%94%E5%B9%B4%E5%AF%B9%E6%AF%94">分段变化</a> · <a href="#%E5%8D%81%E5%B9%B4%E9%80%90%E9%A1%B9%E6%AF%94%E8%BE%83">逐项评分</a> · <a href="#%E4%B8%AD%E5%B1%82%E9%99%8D%E6%B8%A9%E4%B8%8E%E5%8D%97%E5%A4%A7%E6%B4%8B">海温收支</a> · <a href="#%E4%B8%A4%E6%9E%81%E6%B5%B7%E5%86%B0">海冰</a> · <a href="#%E6%B5%B7%E8%A1%A8%E8%A1%A5%E5%85%85%E6%AF%94%E8%BE%83">海表</a> · <a href="#%E7%94%9F%E6%80%81%E4%B8%8E%E8%B4%9F%E6%B0%A7">生态与负氧</a> · <a href="#%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%8F%AF%E6%AF%94%E6%80%A7">运行核查</a> · <a href="#480-km-%E4%B8%A4%E7%BB%84%E4%BA%8C%E5%8D%81%E5%B9%B4%E8%AF%95%E9%AA%8C">480 km 二十年</a> · <a href="#%E5%8E%9F%E9%A6%96%E5%9C%88-61-%E5%B9%B4%E8%AF%8A%E6%96%AD">原首圈</a></p>
+<h2 id="六圈与十年试验">六圈与十年试验</h2>
+<p>沿用 Tsujino 等（2020）配套的 MRI.COM、CESM-POP 和 Kiel-NEMO 年序列，每圈 1958–2018 年，共 366 年。灰虚线表示关闭盐度恢复和年度淡水平衡的 480 km 原首圈。橙色、绿色分别表示同时开启两项设置的 480 km、240 km 试验。<strong>绿色圆点标出 1967 年</strong>。E3SM 只画实际积分年份。放大后的同期曲线见下方左右栏对照图。</p>
+<p><img src="figures/qu240-10y-six-cycles.png" alt="六圈总图，三套参照各六圈与三组 E3SM 的 61 年、20 年和 10 年" loading="lazy" /></p>
+<p><a href="tables/qu240-10y-cycles.csv">六圈和实跑年值</a> · <a href="tables/sources.csv">参照来源与校验值</a></p>
+<h2 id="前后五年对比">前后五年对比</h2>
+<p><strong>前五年 8 项改善，后五年 11 项改善。</strong> 其中 7 项在两个时段都改善，包括全深平均海温、2,000 m 以下平均海温、500 m 海温、全深平均盐度及 100、500、1,000 m 盐度。每个时段均以参照模式首圈相同五年为准。</p>
+<p><img src="figures/qu240-10y-windows.png" alt="同一参照圈次下前五年与后五年的误差降幅" loading="lazy" /></p>
+<ul>
+<li><strong>上层海温的相对表现发生反转。</strong> 0–700 m 海温的 RMSE 在前五年增加 11.3%，后五年下降 76.8%。后五年参照均温为 10.191°C，480 km 降到 9.887°C，240 km 为 10.130°C。0–2,000 m 和 1,000 m 海温也由误差增大转为减小。</li>
+<li><strong>500 m 降温持续，但速度减慢。</strong> 240 km 的 RMSE 降幅由前五年的 72.9% 变为后五年的 67.9%。后五年平均仍比参照低 0.145°C。到 1967 年，参照为 7.287°C，480 km 为 6.699°C，240 km 为 7.087°C。</li>
+<li><strong>南半球冰量在后五年接近参照。</strong> 后五年 RMSE 下降 92.5%，早期偏差较大，十年合算只下降 1.7%。3,000 m 盐度则由前五年误差较小转为后五年较大。</li>
+<li><strong>3,000 m 海温的百分比对基准很敏感。</strong> 后五年 480 km 的 RMSE 仅 0.00257°C，240 km 为 0.01687°C。图中 −557.3% 对应误差增加约 0.0143°C。</li>
+</ul>
+<p><a href="tables/qu240-10y-windows.csv">前五年、后五年与完整十年的均值、偏差和 RMSE</a></p>
+<h2 id="十年逐项比较">十年逐项比较</h2>
+<p>以三模式逐年等权平均为参照，对每个试验的十个年差求 RMSE。降幅等于 1 减去 240 km 与 480 km 联合试验的 RMSE 之比。<strong>正数表示改善，负数表示退化。</strong> 下表中温度单位为 °C，盐度为 10⁻³，冰体积为 10³ km³。偏差是 240 km 十年均值减去参照均值。</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align:right">参照均值</th>
+<th style="text-align:right">联合 480 km 均值</th>
+<th style="text-align:right">联合 240 km 均值</th>
+<th style="text-align:right">240 km 偏差</th>
+<th style="text-align:right">480 km RMSE</th>
+<th style="text-align:right">240 km RMSE</th>
+<th style="text-align:right">RMSE 降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全深平均海温</td>
+<td style="text-align:right">3.60756</td>
+<td style="text-align:right">3.51466</td>
+<td style="text-align:right">3.54644</td>
+<td style="text-align:right">-0.06112</td>
+<td style="text-align:right">0.10097</td>
+<td style="text-align:right">0.06312</td>
+<td style="text-align:right">+37.5%</td>
+</tr>
+<tr>
+<td>0–700 m 海温</td>
+<td style="text-align:right">10.19186</td>
+<td style="text-align:right">10.04568</td>
+<td style="text-align:right">10.20253</td>
+<td style="text-align:right">+0.01067</td>
+<td style="text-align:right">0.22868</td>
+<td style="text-align:right">0.08169</td>
+<td style="text-align:right">+64.3%</td>
+</tr>
+<tr>
+<td>0–2,000 m 海温</td>
+<td style="text-align:right">5.78979</td>
+<td style="text-align:right">5.76079</td>
+<td style="text-align:right">5.83766</td>
+<td style="text-align:right">+0.04787</td>
+<td style="text-align:right">0.08888</td>
+<td style="text-align:right">0.05721</td>
+<td style="text-align:right">+35.6%</td>
+</tr>
+<tr>
+<td>2,000 m 以下海温</td>
+<td style="text-align:right">1.39914</td>
+<td style="text-align:right">1.41937</td>
+<td style="text-align:right">1.41481</td>
+<td style="text-align:right">+0.01567</td>
+<td style="text-align:right">0.02033</td>
+<td style="text-align:right">0.01576</td>
+<td style="text-align:right">+22.5%</td>
+</tr>
+<tr>
+<td>100 m 海温</td>
+<td style="text-align:right">15.40435</td>
+<td style="text-align:right">15.00002</td>
+<td style="text-align:right">14.99822</td>
+<td style="text-align:right">-0.40614</td>
+<td style="text-align:right">0.41266</td>
+<td style="text-align:right">0.41862</td>
+<td style="text-align:right">-1.4%</td>
+</tr>
+<tr>
+<td>500 m 海温</td>
+<td style="text-align:right">7.32106</td>
+<td style="text-align:right">7.04479</td>
+<td style="text-align:right">7.23834</td>
+<td style="text-align:right">-0.08272</td>
+<td style="text-align:right">0.34225</td>
+<td style="text-align:right">0.10883</td>
+<td style="text-align:right">+68.2%</td>
+</tr>
+<tr>
+<td>1,000 m 海温</td>
+<td style="text-align:right">4.15418</td>
+<td style="text-align:right">4.04026</td>
+<td style="text-align:right">4.07541</td>
+<td style="text-align:right">-0.07878</td>
+<td style="text-align:right">0.13052</td>
+<td style="text-align:right">0.08068</td>
+<td style="text-align:right">+38.2%</td>
+</tr>
+<tr>
+<td>3,000 m 海温</td>
+<td style="text-align:right">1.49718</td>
+<td style="text-align:right">1.49365</td>
+<td style="text-align:right">1.48334</td>
+<td style="text-align:right">-0.01384</td>
+<td style="text-align:right">0.00569</td>
+<td style="text-align:right">0.01429</td>
+<td style="text-align:right">-151.0%</td>
+</tr>
+<tr>
+<td>全深平均盐度</td>
+<td style="text-align:right">34.71981</td>
+<td style="text-align:right">34.71642</td>
+<td style="text-align:right">34.71683</td>
+<td style="text-align:right">-0.00299</td>
+<td style="text-align:right">0.00346</td>
+<td style="text-align:right">0.00303</td>
+<td style="text-align:right">+12.3%</td>
+</tr>
+<tr>
+<td>100 m 盐度</td>
+<td style="text-align:right">35.01662</td>
+<td style="text-align:right">35.08349</td>
+<td style="text-align:right">35.03360</td>
+<td style="text-align:right">+0.01698</td>
+<td style="text-align:right">0.08100</td>
+<td style="text-align:right">0.02669</td>
+<td style="text-align:right">+67.1%</td>
+</tr>
+<tr>
+<td>500 m 盐度</td>
+<td style="text-align:right">34.65247</td>
+<td style="text-align:right">34.63108</td>
+<td style="text-align:right">34.63841</td>
+<td style="text-align:right">-0.01407</td>
+<td style="text-align:right">0.02547</td>
+<td style="text-align:right">0.01727</td>
+<td style="text-align:right">+32.2%</td>
+</tr>
+<tr>
+<td>1,000 m 盐度</td>
+<td style="text-align:right">34.59592</td>
+<td style="text-align:right">34.58854</td>
+<td style="text-align:right">34.59106</td>
+<td style="text-align:right">-0.00486</td>
+<td style="text-align:right">0.00756</td>
+<td style="text-align:right">0.00487</td>
+<td style="text-align:right">+35.6%</td>
+</tr>
+<tr>
+<td>3,000 m 盐度</td>
+<td style="text-align:right">34.74301</td>
+<td style="text-align:right">34.74089</td>
+<td style="text-align:right">34.74051</td>
+<td style="text-align:right">-0.00250</td>
+<td style="text-align:right">0.00228</td>
+<td style="text-align:right">0.00250</td>
+<td style="text-align:right">-9.7%</td>
+</tr>
+<tr>
+<td>北半球海冰体积</td>
+<td style="text-align:right">25.223</td>
+<td style="text-align:right">29.842</td>
+<td style="text-align:right">38.819</td>
+<td style="text-align:right">+13.595</td>
+<td style="text-align:right">5.125</td>
+<td style="text-align:right">14.437</td>
+<td style="text-align:right">-181.7%</td>
+</tr>
+<tr>
+<td>南半球海冰体积</td>
+<td style="text-align:right">6.872</td>
+<td style="text-align:right">6.511</td>
+<td style="text-align:right">8.845</td>
+<td style="text-align:right">+1.973</td>
+<td style="text-align:right">4.451</td>
+<td style="text-align:right">4.376</td>
+<td style="text-align:right">+1.7%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/qu240-10y-scores.png" alt="十五项指标相对第一圈的 RMSE 及换用各圈相同十年参照的敏感性" loading="lazy" /></p>
+<p><strong>主结论读 C1 列。</strong> C2–C6 保持 E3SM 首圈十年不变，仅替换参照圈次。全深、0–700 m、0–2,000 m、2,000 m 以下、500 m 和 1,000 m 海温在六个窗口中都改善，北半球海冰体积在六个窗口中都退化。100 m 盐度对首圈三个模式分别都有改善，改用第四至六圈平均后优势消失。若各序列先减去自身 1958 年值，再比较 1959–1967 年变化，13 项误差减小，例外为 100 m 海温和北半球海冰体积。</p>
+<p><a href="tables/qu240-10y-scores.csv">逐模式及逐圈评分</a> · <a href="tables/qu240-10y-annual.csv">三组年值与过程量</a> · <a href="tables/qu240-10y-monthly.csv">240 km 月值及三组输热和中层温度倾向</a></p>
+<h3>海温同期对照</h3>
+<p><img src="figures/qu240-10y-temperature.png" alt="左栏论文参照与右栏 EMH 实跑的八项海温，同期同纵轴" loading="lazy" /></p>
+<h3>盐度与海冰同期对照</h3>
+<p><img src="figures/qu240-10y-salt-ice.png" alt="首圈同期五项盐度与南北半球海冰体积" loading="lazy" /></p>
+<h2 id="中层降温与南大洋">中层降温与南大洋</h2>
+<p>从 1958 到 1967 年，500 m 年均温降幅由 0.666°C 缩小到 0.298°C，减少 <strong>55.2%</strong>。全深平均降幅从 0.130°C 缩小到 0.061°C。<strong>海洋仍在失热，十年结果尚不能证明已达到平衡。</strong></p>
+<p>将 MPAS-Ocean 的月均温度倾向插值到与温度相同的 500 m 深度，按有效海域面积加权，再按月积分。表中是 1967 年均减 1958 年均的温度变化贡献，正值为增温。</p>
+<table>
+<thead>
+<tr>
+<th>500 m 过程（°C）</th>
+<th style="text-align:right">联合 480 km</th>
+<th style="text-align:right">联合 240 km</th>
+<th style="text-align:right">240 减 480</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>垂向平流</td>
+<td style="text-align:right">−0.5357</td>
+<td style="text-align:right">−0.0876</td>
+<td style="text-align:right">+0.4481</td>
+</tr>
+<tr>
+<td>垂向混合</td>
+<td style="text-align:right">−0.0321</td>
+<td style="text-align:right">+0.0418</td>
+<td style="text-align:right">+0.0740</td>
+</tr>
+<tr>
+<td>水平平流</td>
+<td style="text-align:right">−0.0191</td>
+<td style="text-align:right">−0.1804</td>
+<td style="text-align:right">−0.1613</td>
+</tr>
+<tr>
+<td>水平混合</td>
+<td style="text-align:right">−0.0769</td>
+<td style="text-align:right">−0.0723</td>
+<td style="text-align:right">+0.0045</td>
+</tr>
+<tr>
+<td>非局地混合</td>
+<td style="text-align:right">−0.0022</td>
+<td style="text-align:right">−0.0001</td>
+<td style="text-align:right">+0.0021</td>
+</tr>
+<tr>
+<td>实际变化</td>
+<td style="text-align:right">−0.6659</td>
+<td style="text-align:right">−0.2984</td>
+<td style="text-align:right">+0.3674</td>
+</tr>
+</tbody>
+</table>
+<p>垂向平流带来的冷却显著减弱，垂向混合转为增温。水平平流的冷却增强，抵消了部分改善。计入表面通量和短波后，两组联合试验的残差都小于 0.0002°C。<a href="tables/qu240-10y-T500-budget.csv">三组完整收支表</a></p>
+<p>十年平均穿过 60°S 的向南输热由 0.904 降到 0.558 PW，南纬 60° 以南 6–9 月混合层深度由 222 降到 120 m。该区六项海表热通量由 −55.37 变为 −24.91 W/m²，全球由 −5.79 变为 −2.31 W/m²。以入海为正，六项包括潜热、感热、上下行长波、短波和海冰热通量。它们仅覆盖部分热收支，区域变化与中层降温的因果关系仍待核查。</p>
+<p><img src="figures/qu240-10y-process.png" alt="三组 E3SM 海温、热量和淡水收支、南大洋混合、海冰面积与等效冰厚" loading="lazy" /></p>
+<h2 id="两极海冰">两极海冰</h2>
+<p><strong>北半球冰体积仍偏高，主要差别在冰厚。</strong> 1967 年参照均值为 26.39 千 km³，480 km 和 240 km 分别为 35.05、44.60 千 km³。240 km 的冰面积比 480 km 大 8.1%，体积大 27.3%。按年均体积除以年均面积计算，等效冰厚分别为 3.28 和 3.87 m。北半球月场积分与逐日区域统计的年均体积差均小于 0.007 千 km³。冰增长、融化和动力输出各自的贡献仍待核查。</p>
+<p><strong>南半球后五年冰量明显改善。</strong> 1963–1967 年参照、480 km、240 km 的均值分别为 6.77、4.21、6.69 千 km³，后五年 RMSE 从 2.567 降到 0.192 千 km³。1967 年 240 km 为 6.64 千 km³，接近当年参照的 6.61 千 km³。首年冰量高达 20.07 千 km³，仍显著影响十年评分。</p>
+<h2 id="海表补充比较">海表补充比较</h2>
+<p>MRI.COM 和 CESM-POP 的海表温盐和海冰面积资料仅提供第六圈。下图按 1958–1967 强迫年对齐，<strong>圈次不同，未计入上面 15 项评分</strong>。全球平均 SST 从 18.681 降至 18.594°C，两模式参照为 18.229°C。RMSE 由 0.463 降至 0.372°C，240 km 仍偏暖约 0.365°C。与此同时，100 m 海温比首圈三模式参照偏冷 0.406°C。</p>
+<p>相对两模式第六圈均值，全球海表盐度 RMSE 由 0.106 增至 0.176。相对各自网格的 WOA13v2 恢复目标，年空间 RMSE 的十年均值也由 0.577 增至 0.592 g/kg。虽然平均净失水由 10.63 减至 8.49 mm/年，海表盐度仍须单独核查。</p>
+<p><img src="figures/qu240-10y-surface.png" alt="两模式第六圈海表温盐和海冰面积与 E3SM 首圈同期对照" loading="lazy" /></p>
+<p><a href="tables/qu240-10y-surface.csv">海表补充对照年值</a></p>
+<h2 id="生态与负氧">生态与负氧</h2>
+<p><strong>240 km 的前 118 个月未发现月均负氧。1967 年 11 月开始，负氧集中在加勒比海南部的三个网格柱。</strong> 范围为 11.66–11.93°N、78.09–73.64°W。480 km 联合试验同期前十年的月均场没有负氧。以下同时列出月均场和终点瞬时重启场，统计对象为 362,012 个有效海洋格点层。</p>
+<table>
+<thead>
+<tr>
+<th>240 km 时刻</th>
+<th style="text-align:right">负氧格点层数</th>
+<th style="text-align:right">最低溶解氧（mmol O₂/m³）</th>
+<th style="text-align:right">层中心深度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1967 年 11 月均值</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">−0.674</td>
+<td style="text-align:right">125–210 m</td>
+</tr>
+<tr>
+<td>1967 年 12 月均值</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">−0.816</td>
+<td style="text-align:right">105–198 m</td>
+</tr>
+<tr>
+<td>1968 年元旦瞬时重启</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">−0.948</td>
+<td style="text-align:right">105–210 m</td>
+</tr>
+</tbody>
+</table>
+<p>月均硝酸盐负值比例的十年均值由联合 480 km 的 0.199% 下降至 240 km 的 0.112%，小型浮游植物叶绿素负值比例由 22.21% 增至 25.09%。比例按有效格点层数量统计。终点 240 km 硝酸盐最低 −0.573 mmol N/m³，叶绿素最低 −0.00139 mg/m³。保留原始负值，未裁剪。缺少可直接对齐的同圈 MARBL 参照，生态结果及局地负氧成因待核查。</p>
+<p><img src="figures/qu240-10y-ecology.png" alt="两套网格的 MARBL 表层浓度与全深负值比例" loading="lazy" /></p>
+<p><a href="tables/qu240-10y-negative-O2.csv">负氧格点位置、层次和原值</a> · <a href="tables/qu240-10y-endpoints.csv">十次年重启的温盐、示踪剂范围与负值数</a></p>
+<h2 id="运行与可比性">运行与可比性</h2>
+<ul>
+<li>240 km 案例为 <code>@e3sm_omip/e3sm/E3SM_v3_0_2/omip2_jra55do16_oqu240_1958_1967_sss_epbal</code>，运行号 <code>d036f0d5931a49a7ba83bd5739ff4664</code>。2026 年 12 月 15 日 19 时 52 分在 comput21 完成。核对模型和耦合日志、120 对海洋和海冰月场及内部起止时间、海冰逐日统计、盐度恢复、十次降水调整因子与耦合器重启，以及海洋和海冰各年重启时标。与上次五年版附表重叠的六年年值逐项一致。</li>
+<li>两组联合试验使用 E3SM v3.0.2、JRA55-do v1.6.0、315 ppm CO₂、60 层、WOA13v2 盐度恢复（50 m/年，含海冰下）和年度淡水平衡。网格从 1,791 变为 7,153 个单元，海洋步长从 2 小时变为 1 小时，正压步长从 5 分钟变为 3 分钟，四阶动量黏性系数从 2×10¹⁵ 变为 2×10¹⁴ m⁴/s。改进包含网格、地形、初值插值和配套参数的共同影响。</li>
+<li>月值按无闰历天数加权。分层温度按实际层厚和面积加权，固定深度按月层中心插值并按有效海域面积加权。三模式年值衡量模式间一致程度。各模式网格、掩码、强迫版本及深度处理未完全统一，正式同尺度 benchmark <strong>待核查</strong>。</li>
+<li>复算使用 EMH-config 中本案例的 <code>workflow/</code>，依次执行 <code>analyze_oqu240_omip2.py</code>、<code>plot_oqu240_omip2.py</code> 和 <code>check_oqu240_oxygen.py</code>。下方保留 480 km 二十年与原首圈分析，图例按各节说明。</li>
+</ul>
+<hr />
+<h2 id="480-km-两组二十年试验">480 km 两组二十年试验</h2>
+<p><strong>联合试验大幅减轻了失水和南大洋深混合，海洋内部仍在降温。</strong> 1958–1977 年平均净失水减少 94.4%。全深平均海温末五年相对最初五年的降幅只缩小了 23.2%。相对三套模式首圈同期的逐年均值，15 项指标中有 12 项的均方根误差（RMSE）减小。500 m 盐度偏差扩大，末年还出现局地负溶解氧。</p>
+<p>两次 E3SM v3.0.2 oQU480 MARBL 试验从相同初态开始，均采用 JRA55-do v1.6.0、固定 315 ppm CO₂ 和无闰历。原首圈关闭盐度恢复和年度淡水平衡，取其前 20 年作为对照。联合试验同时开启两项设置，于 1978-01-01 正常结束。<strong>这组对照可以评估联合效果，不能分离两项改动各自的贡献。</strong></p>
+<h2>六圈总览</h2>
+<p>每一圈都从 1958 年强迫开始。蓝、紫、金线分别为 MRI.COM、CESM-POP、Kiel-NEMO 的 366 个年值。橙色虚线为原 E3SM 首圈的 61 年，绿线为联合试验的 20 年。两条 E3SM 曲线都从第一圈起点开始，未补齐或重复未模拟的年份。</p>
+<p><img src="figures/epbal-six-cycles.png" alt="三套模式六圈与 E3SM 原首圈、20 年联合试验，15 项指标" loading="lazy" /></p>
+<p><a href="tables/epbal-cycles.csv">六圈及两次 E3SM 实跑年值</a> · <a href="tables/sources.csv">论文数据来源及校验值</a></p>
+<h2>20 年同期对照</h2>
+<p>首五年为 1958–1962 年，末五年为 1973–1977 年。表中变化量均为末五年均值减去首五年均值。热量及淡水通量以入海为正。南大洋统计范围为南纬 60° 以南。</p>
+<table>
+<thead>
+<tr>
+<th>指标与时段</th>
+<th style="text-align:right">原首圈</th>
+<th style="text-align:right">联合试验</th>
+<th>对照结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球净淡水输入，20 年平均（mm/年）</td>
+<td style="text-align:right">−103.87</td>
+<td style="text-align:right">−5.86</td>
+<td>净失水减少 94.4%</td>
+</tr>
+<tr>
+<td>全球平均海面高度变化（m）</td>
+<td style="text-align:right">−1.672</td>
+<td style="text-align:right">−0.072</td>
+<td>长期水量漂移显著减弱</td>
+</tr>
+<tr>
+<td>全深盐度变化（10⁻³）</td>
+<td style="text-align:right">+0.01574</td>
+<td style="text-align:right">+0.00066</td>
+<td>持续变咸明显减弱</td>
+</tr>
+<tr>
+<td>海表盐度相对 WOA13v2 的时空 RMSE（g/kg）</td>
+<td style="text-align:right">1.153</td>
+<td style="text-align:right">0.587</td>
+<td>更接近所用恢复目标</td>
+</tr>
+<tr>
+<td>全球六项海表净热通量，20 年平均（W/m²）</td>
+<td style="text-align:right">−7.27</td>
+<td style="text-align:right">−5.41</td>
+<td>整体仍失热</td>
+</tr>
+<tr>
+<td>全深平均海温变化（°C）</td>
+<td style="text-align:right">−0.275</td>
+<td style="text-align:right">−0.211</td>
+<td>降温减弱，仍有漂移</td>
+</tr>
+<tr>
+<td>500 m 海温变化（°C）</td>
+<td style="text-align:right">−1.070</td>
+<td style="text-align:right">−0.908</td>
+<td>中层冷却仍明显</td>
+</tr>
+<tr>
+<td>2,000 m 以下海温变化（°C）</td>
+<td style="text-align:right">−0.081</td>
+<td style="text-align:right">−0.027</td>
+<td>深层降温减弱</td>
+</tr>
+<tr>
+<td>南大洋混合层深度，末五年（m）</td>
+<td style="text-align:right">453.2</td>
+<td style="text-align:right">152.8</td>
+<td>深度减少 66.3%</td>
+</tr>
+<tr>
+<td>南大洋 6–9 月混合层深度，末五年（m）</td>
+<td style="text-align:right">847.4</td>
+<td style="text-align:right">266.9</td>
+<td>冬季深混合减弱</td>
+</tr>
+<tr>
+<td>南大洋混合层深度超过 500 m 的面积占比，末五年</td>
+<td style="text-align:right">25.34%</td>
+<td style="text-align:right">5.53%</td>
+<td>下降 19.81 个百分点</td>
+</tr>
+<tr>
+<td>南大洋海表净热通量，末五年（W/m²）</td>
+<td style="text-align:right">−115.8</td>
+<td style="text-align:right">−54.3</td>
+<td>向外散热减弱</td>
+</tr>
+<tr>
+<td>南半球海冰体积，末五年（10³ km³）</td>
+<td style="text-align:right">2.51</td>
+<td style="text-align:right">4.36</td>
+<td>保留更多海冰</td>
+</tr>
+<tr>
+<td>北半球海冰体积，末五年（10³ km³）</td>
+<td style="text-align:right">40.44</td>
+<td style="text-align:right">37.79</td>
+<td>冰量略低，仍高于参照同期平均</td>
+</tr>
+</tbody>
+</table>
+<p><img src="figures/epbal-balance.png" alt="水量、盐度、深混合和热通量逐年变化" loading="lazy" /></p>
+<h3>最初几年与末五年有何不同</h3>
+<p>首五年联合试验的南大洋混合层反而略深，平均为 104 m，原首圈为 95 m。约从 1963 年起，两组开始分开。原首圈南大洋表层盐度从首五年的 33.68 升至末五年的 34.48 g/kg，联合试验从 33.90 升至 34.18 g/kg。后者的深混合面积缩小，海表散热减少，南半球海冰也保留得更多。区域输送、海冰和混合的因果关系仍需进一步核算。</p>
+<p>下图按相同网格和色标比较。灰色为海洋网格外区域。盐度图展现各格点的有符号平均差，表中的 RMSE 则先逐月逐格平方，再按海洋面积和月天数加权，最后开方。WOA13v2 是恢复目标，不能作为独立观测验证。</p>
+<p><img src="figures/epbal-maps.png" alt="末五年海表盐度差、混合层深度和海表净热通量的同尺度空间对比" loading="lazy" /></p>
+<p><a href="tables/epbal-monthly.csv">两组逐月结果</a> · <a href="tables/epbal-annual.csv">年度诊断</a> · <a href="tables/epbal-factors.csv">年度淡水平衡校正与重启核查</a></p>
+<h2>与论文参照逐项核对</h2>
+<p>以下两张图的左栏是 <a href="https://gmd.copernicus.org/articles/13/3643/2020/">Tsujino 等（2020）</a> 配套的<a href="https://doi.org/10.26300/g2a0-5x34">公开模式数据</a>，右栏是两套 EMH 实跑结果。每行共用 1958–1977 年首圈时段、纵轴范围和单位。RMSE 按 20 个年值计算，先对三套参照逐年等权平均，再计算 E3SM 与该平均的年际差值。原始网格、海陆掩膜、垂向取样和强迫版本不能完全统一。这里比较已汇总的全球或半球量，严格同网格复现仍待核查。</p>
+<p><strong>海温。</strong> 联合试验全深平均海温为 3.444°C，三套参照平均为 3.604°C，仍低 0.160°C。500 m 的冷偏差从 0.611°C 缩小至 0.567°C。100 m 海温的 RMSE 却从 0.502°C 升至 0.522°C。较深处的改善不能代表整个上层海洋。</p>
+<p><img src="figures/epbal-temperature.png" alt="左栏为三模式参照，右栏为两组 E3SM，首圈前 20 年八项海温对比" loading="lazy" /></p>
+<p><strong>盐度与海冰。</strong> 全深盐度 RMSE 从 0.0074 降至 0.0032。500 m 盐度 RMSE 从 0.0252 升至 0.0429，1,000 m 也从 0.0078 略升至 0.0081。北半球海冰体积的 20 年均值仍比参照高 8.34 × 10³ km³，南半球低 1.23 × 10³ km³。冰量初始差异大，不能仅凭末年判定已稳定。</p>
+<p><img src="figures/epbal-salt-ice.png" alt="左栏为三模式参照，右栏为两组 E3SM，首圈前 20 年盐度与海冰对比" loading="lazy" /></p>
+<h3>结论对参照圈次是否敏感</h3>
+<p>主比较采用首圈对首圈。下图更换参照的圈次，始终只取每圈强迫的前 20 年。全深温盐、500 m 海温和两极冰量相对六个参照时期都有改善。100 m 海温和 500 m 盐度的 RMSE 在六列中均增大。2,000 m 以下的海温相对第一圈更接近参照，换用后五圈时结果相反。后五列含有圈次差异，不能据此推断 E3SM 后续五圈的实际结果。</p>
+<p><img src="figures/epbal-skill.png" alt="15 项指标针对六个参照圈次的均方根误差降幅" loading="lazy" /></p>
+<p><a href="tables/epbal-scores.csv">各参照模式及三模式平均的逐项偏差与 RMSE，共 360 组</a></p>
+<h2>运行与数值核查</h2>
+<ul>
+<li>原首圈运行 <code>9387b534c1f243d79e571002b60e1424</code>，联合试验运行 <code>be942af73dee48748a22d389ac3b2272</code>。重新读取两次归档各 240 对海洋和海冰月文件，核对内部起止时间。两组 1978-01-01 终点重启均通过日期检查。原首圈前 20 年的 15 项年序列与已有报告逐值一致。</li>
+<li>联合试验按 50 m/年恢复海表盐度，含冰区。案例驱动按上年液态海洋体积变化调整下一年降水和径流，首年系数 1，1959 年为 0.9247，1960 年为 1.0547，末五年平均为 1.0830。20 个年末日志的更新值均与耦合器重启记录相符。由七项淡水通量积分重建的年均海面高度相对 1958 年变化，两组与模型输出的最大差均小于 1.6 mm。该校正含海冰储水影响，无法独立判定原来失水的来源。</li>
+<li>1978 年元旦的 90,211 个有效海洋格点层中，硝酸盐负值由 187 个降至 117 个，小型浮游植物叶绿素负值由 36,843 个增至 38,652 个。联合试验的月均溶解氧从 1977 年 6 月起出现负值，终点为 15 个格点层，最低 −2.193 mmol O₂/m³。原首圈同期终点没有负氧。异常位于北太平洋约 53.3°N、171.6°E 和 56.0°N、177.9°E 两个网格柱，层中心深度约 176–268 m。</li>
+<li><strong>核查结论为部分改善，尚未通过正式验收。</strong> 在决定长积分前，建议先检查这两个水柱的耗氧、垂向通气和时间步长，再核算 100–1,000 m 的热盐输送。现有结果不能判定长期平衡，也不能把所有偏差归于 spin-up。</li>
+</ul>
+<p><a href="tables/epbal-endpoints.csv">两组终点温盐与 MARBL 数值核查</a></p>
+<h2 id="原首圈-61-年诊断">原首圈 61 年诊断</h2>
+<p>以下保留原首圈的完整分析。除明确说明外，其图表均采用原配置，时间窗口与上述 20 年对照不同。</p>
+<p><strong>首圈有明显的初始调整，但持续失水和降温一直延伸到第 61 年。</strong> 1958 年 E3SM 在 500 m 的全球平均海温与三套参照相差不到 0.013 °C。到 2009–2018 年，E3SM 比自己的首十年低 2.243 °C，同期三套参照均升温。末十年相对前一个十年，全深平均海温仍下降 0.173 °C。</p>
+<p>海冰的起点差异更大。南半球首年冰量为 20.11 × 10³ km³，三套参照为 5.41–9.53 × 10³ km³。最初几年的冰量下降包含初始化影响。剔除最初十年后，冰量继续减少，伴随南大洋表层变咸和混合层加深。<strong>本报告用于诊断，尚未通过基准验收。</strong></p>
+<h2>1　六圈对比与首圈变化</h2>
+<p>每圈重复 1958–2018 年的强迫。下图中 MRI.COM、CESM-POP、Kiel-NEMO 各有 366 个年值。橙红线只画已归档的 E3SM 第一圈，覆盖第 1–61 年。每个色带对应一圈。15 项指标涵盖 8 项温度、5 项盐度及两极海冰体积。分层平均与固定深度的水平平均分别标注。</p>
+<p><img src="figures/cycles.png" alt="15 项指标的六圈对比，E3SM 只画第一圈" loading="lazy" /></p>
+<h3>其他模型也做了 spin-up 吗</h3>
+<p>做了。<a href="https://gmd.copernicus.org/articles/13/3643/2020/">Tsujino 等（2020）第 2–3 节及附录 A</a> 把反复施加强迫的过程本身用于考察 spin-up。文中有八套模式完成了两种协议的完整六圈，本文选取其中三套。论文用各模式从起始年开始的演变分析漂移，也评估末圈表现。六圈共计 366 年，前几圈用于调整。论文没有要求所有模式在记录第一圈前再统一预跑一套六圈，也不能据此断定各组都没有额外初态处理。</p>
+<p>本例采用 E3SM v3.0.2、T62_oQU480、MPAS-Ocean、MPAS-Seaice 和 MARBL。首圈为 startup，使用海洋初值文件和 cice_default 海冰初始化。大气 CO₂ 固定 315 ppm。各组初始场插值、海底地形和初始海冰不同。为削弱起点差异，下图将每套模式第一圈减去它自己 1958–1967 的均值。论文部分图用首年作为基线，这里选择十年均值以降低首年冰量异常的影响。</p>
+<p><img src="figures/anomalies.png" alt="15 项指标的第一圈距平，各自减去各自的首十年均值" loading="lazy" /></p>
+<h3>去掉最初十年，差异仍然存在吗</h3>
+<p>下表均取 2009–2018 年平均减去所列基准期的平均。每行都只比较第一圈，参照范围是三个模式的最小值到最大值。最后一行显示首圈结束前的变化速度。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>基准期</th>
+<th style="text-align:right">E3SM</th>
+<th style="text-align:right">三套参照范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全深海温（°C）</td>
+<td>1958–1967</td>
+<td style="text-align:right">−0.939</td>
+<td style="text-align:right">−0.035 至 +0.102</td>
+</tr>
+<tr>
+<td>0–700 m 海温（°C）</td>
+<td>1958–1967</td>
+<td style="text-align:right">−1.665</td>
+<td style="text-align:right">+0.127 至 +0.498</td>
+</tr>
+<tr>
+<td>500 m 海温（°C）</td>
+<td>1958–1967</td>
+<td style="text-align:right">−2.243</td>
+<td style="text-align:right">+0.037 至 +0.456</td>
+</tr>
+<tr>
+<td>2,000 m 以下海温（°C）</td>
+<td>1958–1967</td>
+<td style="text-align:right">−0.695</td>
+<td style="text-align:right">−0.079 至 +0.012</td>
+</tr>
+<tr>
+<td>全深盐度（10⁻³）</td>
+<td>1958–1967</td>
+<td style="text-align:right">+0.05595</td>
+<td style="text-align:right">−0.00269 至 −0.00016</td>
+</tr>
+<tr>
+<td>南半球冰量（10³ km³）</td>
+<td>1968–1977</td>
+<td style="text-align:right">−2.420</td>
+<td style="text-align:right">+0.034 至 +0.660</td>
+</tr>
+<tr>
+<td>全深海温（°C）</td>
+<td>1968–1977</td>
+<td style="text-align:right">−0.754</td>
+<td style="text-align:right">−0.016 至 +0.093</td>
+</tr>
+<tr>
+<td>全深海温（°C）</td>
+<td>1999–2008</td>
+<td style="text-align:right">−0.173</td>
+<td style="text-align:right">+0.003 至 +0.026</td>
+</tr>
+</tbody>
+</table>
+<p>南半球冰量在最后两个十年之间只变化 −0.009 × 10³ km³，已经维持在偏低水平。深海仍在冷却。不同指标的调整时间并不相同，单凭海冰曲线变平不能判断整个系统收敛。</p>
+<p>全深体积平均海温的逐圈均值（°C）如下。Kiel-NEMO 的第六圈与首圈相差约 0.002 °C，CESM-POP 逐圈降温，MRI.COM 在第四圈附近达到最高值。用单一模式的第六圈代替同圈参照会混入模式自身的调整。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th style="text-align:right">C1</th>
+<th style="text-align:right">C2</th>
+<th style="text-align:right">C3</th>
+<th style="text-align:right">C4</th>
+<th style="text-align:right">C5</th>
+<th style="text-align:right">C6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MRI.COM</td>
+<td style="text-align:right">3.655</td>
+<td style="text-align:right">3.746</td>
+<td style="text-align:right">3.784</td>
+<td style="text-align:right">3.785</td>
+<td style="text-align:right">3.757</td>
+<td style="text-align:right">3.715</td>
+</tr>
+<tr>
+<td>CESM-POP</td>
+<td style="text-align:right">3.601</td>
+<td style="text-align:right">3.550</td>
+<td style="text-align:right">3.481</td>
+<td style="text-align:right">3.399</td>
+<td style="text-align:right">3.321</td>
+<td style="text-align:right">3.252</td>
+</tr>
+<tr>
+<td>Kiel-NEMO</td>
+<td style="text-align:right">3.579</td>
+<td style="text-align:right">3.588</td>
+<td style="text-align:right">3.605</td>
+<td style="text-align:right">3.602</td>
+<td style="text-align:right">3.591</td>
+<td style="text-align:right">3.581</td>
+</tr>
+<tr>
+<td>E3SM</td>
+<td style="text-align:right">3.037</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tables/cycles.csv">逐圈年度数据</a> · <a href="tables/drift.csv">各圈首末十年和变化量</a></p>
+<h2>2　相同强迫年份的第一圈差异</h2>
+<p>各格给出 <strong>均差 / RMSE</strong>。先按强迫年配对，再对 61 个年值等权统计。均差取 E3SM 减参照。温度单位是 °C，海冰体积单位是 10³ km³。Kiel-NEMO 采用 20190927 目录中的分层海温和海冰体积，下表列出五项代表指标。完整的 15 项指标、270 组配对统计见表后下载链接。</p>
+<table>
+<thead>
+<tr>
+<th>第一圈指标</th>
+<th style="text-align:right">MRI.COM</th>
+<th style="text-align:right">CESM-POP</th>
+<th style="text-align:right">Kiel-NEMO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全深海温</td>
+<td style="text-align:right">−0.618 / 0.716</td>
+<td style="text-align:right">−0.565 / 0.646</td>
+<td style="text-align:right">−0.542 / 0.633</td>
+</tr>
+<tr>
+<td>0–700 m</td>
+<td style="text-align:right">−1.428 / 1.605</td>
+<td style="text-align:right">−1.495 / 1.635</td>
+<td style="text-align:right">−0.665 / 0.898</td>
+</tr>
+<tr>
+<td>0–2000 m</td>
+<td style="text-align:right">−0.914 / 1.032</td>
+<td style="text-align:right">−0.676 / 0.792</td>
+<td style="text-align:right">−0.535 / 0.674</td>
+</tr>
+<tr>
+<td>北半球海冰体积</td>
+<td style="text-align:right">+11.787 / 12.387</td>
+<td style="text-align:right">+14.810 / 15.435</td>
+<td style="text-align:right">+11.159 / 12.327</td>
+</tr>
+<tr>
+<td>南半球海冰体积</td>
+<td style="text-align:right">−4.038 / 5.112</td>
+<td style="text-align:right">−5.133 / 5.874</td>
+<td style="text-align:right">−4.331 / 5.371</td>
+</tr>
+</tbody>
+</table>
+<p>E3SM 首末十年的 0–700 m 海温由 10.061 降到 8.396 °C，0–2000 m 由 5.764 降到 4.559 °C。全深海温同期变化在三套参照中介于 −0.035 至 +0.102 °C，E3SM 的降幅显著大于这个范围。三套参照均给出相同方向的两极差异，E3SM 在北半球冰量较多，在南半球较少。</p>
+<p><a href="tables/paired.csv">下载配对统计，含按相同强迫年对齐的各圈均差、RMSE 和相关系数</a>。跨圈配对仅用于查看参照圈次的影响。</p>
+<h2>3　淡水与热量收支能解释哪些差异</h2>
+<p><img src="figures/budget.png" alt="全球淡水通量、海面高度、盐度、热通量、两极混合和逐日冰量核查" loading="lazy" /></p>
+<h3>全球变咸与海水体积减少吻合</h3>
+<p>按整个首圈海洋面积加权，雨雪合计 +1,145.0 mm/年，河流和冰川径流合计 +110.8 mm/年，海冰与新生冰净交换 +13.5 mm/年，蒸发 −1,382.4 mm/年。总计 <strong>−113.2 mm/年</strong>，正号表示进入液态海洋。这里的毫米是淡水当量，积分为模式海面高度时使用配置中的参考密度 1,026 kg/m³。</p>
+<table>
+<thead>
+<tr>
+<th>独立核算</th>
+<th style="text-align:right">计算值</th>
+<th style="text-align:right">模式输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>末十年相对首十年的全球平均海面高度变化</td>
+<td style="text-align:right">逐月通量积分 −5.923 m</td>
+<td style="text-align:right">SSH −5.924 m</td>
+</tr>
+<tr>
+<td>末十年全深盐度（10⁻³）</td>
+<td style="text-align:right">保持首十年盐量、按体积缩放 34.77456</td>
+<td style="text-align:right">34.77459</td>
+</tr>
+<tr>
+<td>首末十年全深海温变化</td>
+<td style="text-align:right">月均温度乘实际层体积 −0.93920 °C</td>
+<td style="text-align:right">MPAS 全球统计 −0.93919 °C</td>
+</tr>
+</tbody>
+</table>
+<p>通量按月天数积分，月中值用当月增量的一半估计。以首年年均值为零点，两条海面高度年序列最大偏差约 0.003 m。此处 SSH 表示模拟液态海洋的体积变化，不能当作现实全球海平面趋势。收支可以解释水量去了哪里，但还无法判断降水、蒸发、径流映射或通量平衡设置各自贡献多少。</p>
+<h3>热量主要从哪里流失</h3>
+<p>六项热通量包括短波、上行和下行长波、潜热、感热及海冰热交换，取入海为正。61 年全球平均为 <strong>−7.54 W/m²</strong>。南纬 60° 以南占海洋网格面积 6.09%，区域平均 −124.08 W/m²，折算到全球海洋面积为 −7.56 W/m²。其余海域净贡献接近零，内部仍有大幅正负抵消。按零摄氏度基准、参考密度和比热重建的首末十年热含量差，除以两个时段中心相隔的 51 年，约为 −8.86 W/m²。两者时间窗口与计入项不同，六项之和没有包括所有随水量输送的热量和新生冰等过程，不能据此声称热量预算已闭合。</p>
+<table>
+<thead>
+<tr>
+<th>南纬 60° 以南</th>
+<th style="text-align:right">1958–1967</th>
+<th style="text-align:right">2009–2018</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海表温度（°C）</td>
+<td style="text-align:right">0.18</td>
+<td style="text-align:right">1.47</td>
+</tr>
+<tr>
+<td>海表盐度（10⁻³）</td>
+<td style="text-align:right">33.94</td>
+<td style="text-align:right">34.88</td>
+</tr>
+<tr>
+<td>年均混合层深度（m）</td>
+<td style="text-align:right">177</td>
+<td style="text-align:right">905</td>
+</tr>
+<tr>
+<td>月平均混合层超过 500 m 的面积占比，按天数年均</td>
+<td style="text-align:right">6.5%</td>
+<td style="text-align:right">41.5%</td>
+</tr>
+<tr>
+<td>六项海表净热通量（W/m²）</td>
+<td style="text-align:right">−62.8</td>
+<td style="text-align:right">−147.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个需要验证的机制</strong>是南大洋表层变咸削弱密度分层，深混合把次表层热量带到表面，海冰减少又扩大了直接向大气散热的开阔水面。这与海表升温、海洋内部降温并存的现象一致。横向输送、海冰变化和混合之间的因果顺序仍需要区域热盐收支或控制试验来区分。北纬 60° 以北同时出现相反变化，海表盐度从 31.38 降到 24.71，混合层从 49 m 变浅到 26 m。</p>
+<h3>和发表试验的关键配置差别</h3>
+<p><a href="https://gmd.copernicus.org/articles/13/3643/2020/">论文附录 A3、A8、A10</a> 记录，CESM-POP、Kiel-NEMO、MRI.COM 都使用约 50 m/年的海表盐度恢复强度，海冰和径流区的掩膜不同。论文强迫为 JRA55-do v1.4.0。本例使用 v1.6.0，首圈归档的 mpaso_in 中 <code>config_use_surface_salinity_monthly_restoring</code> 和 <code>config_use_activetracers_surface_restoring</code> 均关闭，drv_in 中 <code>flux_epbal</code> 为 <code>off</code>。全球淡水收支和局地盐度恢复需要分别检查，盐度恢复能改变盐分分布，不能假定它会补回缺失的水量。</p>
+<p><strong>新增 20 年联合试验（1958–1977）。</strong> 与原首圈前 240 个月共用初态、JRA55-do v1.6.0 强迫和固定 315 ppm CO₂。新配置开启 WOA13v2 月盐度恢复（CESM-POP 月场映射到 oQU480，含冰区，50 m/年）和年度淡水平衡。案例专用的海洋驱动补丁从系数 1 开始，根据上一年液态海洋体积变化调整下一年降水和径流。该方法含海冰储水变化的影响，有一年滞后。比较全球平均 SSH、海表温盐与南大洋混合层深度，可以评估两项设置的联合响应，无法拆分各自贡献。本节及后续章节沿用原首圈的 61 年诊断，联合试验的同期结果见报告开头。</p>
+<p><a href="tables/budget.csv">原首圈逐年收支、分区统计与交叉核查数据</a></p>
+<h2>4　海冰变化集中在哪个季节</h2>
+<p><img src="figures/seasonal.png" alt="两个半球的月气候态，体积和范围分开显示" loading="lazy" /></p>
+<p>南半球海冰年均体积在 1980 年第一次低于 1,000 km³。末十年体积仅为最初十年的 9.6%，海冰范围从 9.81 降到 1.48 百万 km²。图中南半球冬末的峰值也大幅降低，说明差异不只出现在夏季融冰期。北半球末十年海冰范围约为 11.30 百万 km²，最初十年约 11.81 百万 km²，差异集中在夏末。</p>
+<p>MPAS-Seaice 逐日区域总量独立计算出的南半球首末十年均值为 7.325 和 0.705 × 10³ km³，与月场积分 7.318 和 0.705 接近。逐日值在每日零点采样，与连续月均场存在小差异。</p>
+<p>体积由网格面积乘以网格平均有效冰厚后求和，不再乘一次冰浓度。范围按月平均冰浓度至少 15% 的网格面积求和。1980–2009 与末十年共享 2009 年，三个窗口只用于显示季节形状。</p>
+<h2>5　海表与海洋内部变化方向不同</h2>
+<h3>海表补充对照</h3>
+<p>下图另列六项海表指标。MRI.COM 和 CESM-POP 这批月文件只覆盖第六圈，E3SM 为第一圈。因此这里的差异包含圈次效应，不能用来估计同圈偏差。E3SM 海冰面积采用逐日区域总量，范围采用月平均冰浓度的 15% 阈值。末十年 E3SM 南半球海冰面积为 1.02 百万 km²，两套参照第六圈为 8.07–8.58 百万 km²。</p>
+<p><img src="figures/surface.png" alt="海表温盐、两极冰面积与范围。两套参照为 C6，E3SM 为 C1" loading="lazy" /></p>
+<p><a href="tables/surface.csv">六项海表年序列，含模式和圈次</a></p>
+<h3>与 MRI.COM 的专项对照</h3>
+<p>以下两张图沿用 MRI.COM 专项对照。<strong>只有 SST 使用 MRI.COM 第六圈</strong>，其全球序列和格点场各只有 732 个月。其余年序列都比较第一圈。按强迫年份配对的全球平均 SST 均差为 +0.468 °C，年序列 RMSE 为 0.471 °C。</p>
+<p><img src="figures/global-series.png" alt="E3SM 和 MRI.COM 分层温度、海表温度与两极冰量年序列" loading="lazy" /></p>
+<p><img src="figures/sst-maps.png" alt="1980–2009 海表温度。左为 MRI.COM 第六圈，中为 E3SM 第一圈，右为两者之差" loading="lazy" /></p>
+<p>1980–2009 年气候态在 1,791 个 oQU480 海洋单元上配对。采用球面最近湿格点，最大允许角距为 2°。左、中两幅温度场共用色标，差值以零为中心。按 E3SM 单元面积加权的均差为 +0.467 °C，空间 RMSE 为 1.098 °C。空间 RMSE 保留区域冷暖差异，全球序列 RMSE 则会抵消部分区域差异。</p>
+<h2>6　混合层、碳循环和数值检查</h2>
+<p><img src="figures/marbl.png" alt="E3SM 首圈的物理和生物地球化学指标。深色为年均值，浅色为当年十二个月的最小至最大值" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>E3SM 指标</th>
+<th style="text-align:right">1958–1967</th>
+<th style="text-align:right">2009–2018</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海表温度（°C）</td>
+<td style="text-align:right">18.679</td>
+<td style="text-align:right">19.006</td>
+</tr>
+<tr>
+<td>海表盐度（g/kg）</td>
+<td style="text-align:right">34.726</td>
+<td style="text-align:right">34.397</td>
+</tr>
+<tr>
+<td>密度阈值混合层深度（m）</td>
+<td style="text-align:right">55.76</td>
+<td style="text-align:right">106.96</td>
+</tr>
+<tr>
+<td>表层溶解无机碳（mmol C/m³）</td>
+<td style="text-align:right">1984.63</td>
+<td style="text-align:right">1994.17</td>
+</tr>
+</tbody>
+</table>
+<p>混合层明显加深，海表同时淡化。本次联合试验已同时开启两项设置。若要拆分各自贡献，还应分别做单项试验。CO₂ 通量沿用模式符号，图中把 mmol C m⁻² s⁻¹ 乘 1,000 转为 µmol C m⁻² s⁻¹。固定 CO₂ 设置下的结果不能直接解释为历史人为碳吸收。</p>
+<p><strong>负值需要单独检查。</strong> 月均文件中，硝酸盐和小型浮游植物叶绿素的负值比例最高分别达到 0.68% 和 55.24%。图中分母是正层厚的海洋格点层数，按数量计数。首圈终点瞬时重启的 90,211 个有效格点层中，硝酸盐有 297 个负值，最低 −0.293 mmol N/m³，其中 32 个负值位于表层。小型浮游植物叶绿素有 49,208 个负值，最低 −0.00257 mg/m³，低于 −0.001 mg/m³ 的有 19 个，表层没有负值。未裁剪这些值。解读生态结果时应同时考虑负值的幅度和空间分布。</p>
+<p><a href="tables/monthly.csv">首圈逐月诊断</a> · <a href="tables/annual.csv">年度数据与 MRI.COM 对照</a></p>
+<h2>7　覆盖、计算方法和数据来源</h2>
+<ul>
+<li>E3SM 首圈归档运行 ID 为 <code>9387b534c1f243d79e571002b60e1424</code>。海洋和海冰各 732 个月，均核对月起止时间。1958 年 1 月海洋从 06 时、海冰从 02 时开始，年均仍按无闰历日历月天数加权。海温按单元面积与当月层厚加权，700 m 和 2,000 m 边界只计入相交部分。表层诊断按海洋单元面积加权。</li>
+<li>100、500、1,000、3,000 m 的 E3SM 温盐采用当月层中心深度线性插值，只保留能夹住目标深度的水柱，对有效单元按面积加权。参照直接读取各模式提供的 33 层水平平均场。二者湿格点和垂向处理存在差别。Kiel-NEMO 的 so 和 thetao 剖面未写单位，依照论文标准层、变量定义及数值范围按深度 m、盐度 10⁻³、温度 °C 解读，原单位缺失已标在来源表。全深与分层积分分别使用独立的 soga 和 thetaoga 序列。</li>
+<li>本次第 2–6 圈分支从 2019-01-01 重启，重复 1958–2018 强迫，原计划积分至 2324-01-01，已于模式日期 2021-06-10 主动停止，月均输出截至 2021 年 5 月。另一个 1958–2023 的 66 年扩展案例不参与本文统计。</li>
+<li><a href="https://doi.org/10.26300/g2a0-5x34">Brown University 模式数据集</a> 提供 <a href="https://repository.library.brown.edu/studio/item/bdr:1105017/">MRI.COM 第二版</a>、<a href="https://repository.library.brown.edu/studio/item/bdr:1067063/">CESM-POP</a> 和 <a href="https://repository.library.brown.edu/studio/item/bdr:1067056/">Kiel-NEMO</a>。六圈按文件记录顺序分段，Kiel-NEMO 按文件名中的圈号拼接。CESM-POP 分层海温采用文件名标明的第 1–366 年顺序，其时间坐标相对全深序列有偏移，未按绝对日期插值。</li>
+<li>Kiel-NEMO 的海冰体积文件将 valid_min 和 valid_max 同时设为 0。读取时忽略这组范围属性，逐值核实 366 个年值均有限且大于零，排除填充值 0。原单位 10⁹ m³，除以 1,000 后得到 10³ km³。该项处理只适用于上述文件。</li>
+<li><a href="tables/sources.csv">参照变量、单位、记录数与 SHA-256</a> · <a href="../../library/e3sm-omip2-jra55-do-versions/report.html">JRA55-do 强迫版本与试验配置</a></li>
+</ul>
+<p>这些结果用于诊断首圈调整。后续判断是否趋于稳定时，应比较相邻两圈相同强迫年，分别检查全深热量变化、南半球海冰和示踪剂负值。</p>
+</article></main></body></html>

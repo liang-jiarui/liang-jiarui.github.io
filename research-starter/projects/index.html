@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · ResearchStarter</title>
+  <style data-research-nav>
+.research-nav {
+  --nav-accent: #344354;
+  --nav-selected: #e9eef4;
+  --nav-selected-border: #d4dde8;
+  flex: none;
+  background: #fff;
+  border-bottom: 1px solid #dce2e9;
+  color: #233140;
+  font: .875rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.research-nav[data-page="obshub"] {
+  --nav-accent: #225c89;
+  --nav-selected: #eaf3fc;
+  --nav-selected-border: #d4e4f3;
+}
+
+.research-nav[data-page="mlhub"] {
+  --nav-accent: #583b84;
+  --nav-selected: #f1ebf9;
+  --nav-selected-border: #e2d8ef;
+}
+
+body:has(> .research-nav[data-page="map"]) {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.research-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: .3125rem clamp(.5rem, 2vw, 1.25rem);
+}
+
+.research-nav__hubs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .125rem;
+}
+
+.research-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: .25rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #455366;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+.research-nav .research-nav__home {
+  color: #233140;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.research-nav a:hover {
+  color: var(--nav-accent);
+  text-decoration: underline;
+}
+
+.research-nav a[aria-current="page"] {
+  border-color: var(--nav-selected-border);
+  background: var(--nav-selected);
+  color: var(--nav-accent);
+  font-weight: 700;
+}
+
+.research-nav a:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 1px;
+}
+
+.research-nav ~ header #hubs {
+  display: none;
+}
+
+@media (max-width: 25rem) {
+  .research-nav {
+    font-size: .75rem;
+  }
+
+  .research-nav a {
+    padding-inline: .25rem;
+  }
+}
+</style><style>:root {
+  --ink:#192e4b; --muted:#526782; --paper:#e6eef9; --line:#cedbed; --accent:#2157ab;
+  --head:#f0f5fd; --hover:#eaf2ff; --selected:#dceaff; --tree-surface:#f7faff;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html,body {height:100%}
+body {margin:0; display:flex; flex-direction:column; background:var(--paper); color:var(--ink);
+  font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea {color:inherit; font:inherit; min-width:0}
+button {cursor:pointer}
+button,a {touch-action:manipulation}
+a {color:var(--accent); text-decoration:none; text-underline-offset:2px}
+a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid #669cea; outline-offset:1px}
+.skip:not(:focus) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+h1,h2,h3,p {margin:0}
+main {flex:1; min-height:0; display:flex; padding:12px 16px}
+.workspace {flex:1; min-width:0; display:flex; background:white; border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 10px 30px #163f7a14; overflow:hidden}
+.tree {width:clamp(175px,16vw,228px); flex:none; display:flex; flex-direction:column;
+  border-right:1px solid var(--line); background:var(--tree-surface)}
+.tree h1,.tree h2 {padding:15px 14px 10px; font-size:15px; color:var(--accent); border-bottom:1px solid var(--line)}
+#folders,#idea-list {overflow:auto; padding:8px; display:flex; flex-direction:column; gap:6px}
+.folder {color:var(--ink); display:flex; align-items:center; gap:8px; min-height:36px;
+  padding:7px 8px; border-radius:6px; line-height:1.35; font-weight:550}
+.folder:hover {background:var(--hover); text-decoration:none}
+.folder[aria-current] {background:var(--selected); color:#123e84; box-shadow:inset 3px 0 var(--accent); font-weight:700}
+.folder span {flex:1; min-width:0; overflow-wrap:anywhere}
+.folder small {font-size:12px; font-variant-numeric:tabular-nums; font-weight:450; color:var(--muted)}
+.folder svg {width:17px; height:17px; flex:none; color:#527abd}
+.folder[data-topic="Carbon cycle"] svg {color:#317b68}
+.folder[data-topic="Air quality"] svg {color:#7762a0}
+.folder[data-topic="Emissions"] svg {color:#aa7628}
+#idea-pane {width:clamp(196px,18vw,268px); background:#fcfdff}
+#idea-list {gap:2px}
+#topics-tree .folder {min-height:30px; font-size:12px; color:var(--accent); margin-top:5px}
+.question {display:block; font-size:12px; color:var(--ink); padding:5px 8px 5px 12px;
+  border-left:1px solid var(--line); margin-left:14px; overflow-wrap:anywhere; line-height:1.35}
+.question:hover {background:var(--hover); text-decoration:none}
+#idea-pane h2 {display:flex; align-items:center; justify-content:space-between; gap:6px}
+#new-project-idea {font-size:11px; padding:2px 6px; margin:-3px 0}
+.no-ideas {font-size:12px; color:var(--muted); padding:6px 8px}
+.model-links {display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px; margin:10px 0}
+.model-links strong {margin-right:3px}
+.model-links span {color:var(--muted); margin:0 4px; font-variant-numeric:tabular-nums}
+.question[aria-current] {background:var(--selected); border-left:3px solid var(--accent); font-weight:650}
+.sheet {flex:1; min-width:0; min-height:0; display:flex; flex-direction:column}
+.toolbar {padding:10px 12px 8px; border-bottom:1px solid var(--line); display:grid; gap:7px}
+.bar,.pair,.labels,#actions {display:flex; flex-wrap:wrap; gap:7px; align-items:center}
+.bar {gap:10px}
+#heading {font-size:15px; letter-spacing:-.2px; color:var(--accent)}
+.search {flex:1; display:flex; min-width:150px; gap:8px; padding:0 10px; align-items:center;
+  border:1px solid var(--line); border-radius:8px}
+.search:focus-within {outline:2px solid #669cea}
+.search input {width:100%; padding:7px 0; border:0; outline:none; background:transparent}
+kbd {padding:0 5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px;
+  font:11px ui-monospace,monospace; color:var(--muted)}
+#options,#foot,.summary,.models,.note {font-size:12px; color:var(--muted)}
+#count {margin-right:auto}
+#actions {gap:5px}
+button,select,.action,textarea,dialog input {border:1px solid var(--line); border-radius:6px; background:white; padding:5px 8px; max-width:100%}
+button,.action {font-weight:600}
+button:disabled {opacity:.48; cursor:default}
+button:enabled:hover,.action:hover {background:var(--head); text-decoration:none}
+.ghost {padding:7px 12px; border-radius:8px}
+.primary {background:var(--accent); border-color:var(--accent); color:white}
+.primary:enabled:hover,.action.primary:hover {background:#173f82}
+.cards {min-height:0; overflow:auto; display:grid; align-content:start; grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));
+  grid-auto-rows:max-content; gap:12px; padding:12px}
+.card {min-width:0; display:flex; flex-direction:column; border:1px solid var(--line);
+  border-radius:8px; overflow:hidden; background:white; overflow-wrap:anywhere}
+.card:hover {border-color:#96b2d9}
+.card.focus {grid-column:1/-1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  border-color:var(--accent); box-shadow:0 0 0 2px var(--selected)}
+.cover {height:clamp(130px,12vw,165px); display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--line)}
+.cover img {width:100%; height:100%; object-fit:contain; padding:5px}
+.card-body {display:flex; flex-direction:column; gap:7px; padding:12px; flex:1}
+h3 {font-size:14px; line-height:1.35}
+h3 a {color:inherit}
+.tag,.format {border-radius:5px; background:var(--head); color:var(--muted); padding:2px 6px; font-size:11px; font-weight:650}
+.tag {background:#e7efff; color:#2456a0}
+.tag[data-topic="Air quality"] {background:#f2eef8; color:#674d87}
+.tag[data-topic="Carbon cycle"] {background:#e4f3ed; color:#226656}
+.tag[data-topic="Emissions"] {background:#faf1df; color:#855818}
+.models {font-weight:600}
+.resource {display:flex; align-items:center; gap:8px; padding:8px 0; border-top:1px solid #e3ebf6; font-size:12px}
+.resource span {flex:1}
+.resource .format {flex:none}
+.resources {margin:2px 0 -5px}
+.card-actions {display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:auto; padding-top:5px; font-size:12px}
+.card-actions .note {margin-left:auto}
+.links {display:flex; gap:4px 10px; flex-wrap:wrap; font-size:12px}
+.idea p {font-size:12px}
+.idea b {display:block; margin-bottom:2px}
+.idea .labels {justify-content:space-between}
+.idea details {font-size:12px; border-top:1px solid var(--line); padding-top:8px}
+summary {cursor:pointer; font-weight:600; color:var(--accent)}
+textarea {width:100%; resize:vertical; display:block; margin-top:6px}
+.wide {grid-column:1/-1}
+.empty {text-align:center; padding:40px 16px; color:var(--muted)}
+dialog {max-width:min(95%,550px); width:100%; border:1px solid var(--line); border-radius:12px; padding:20px; color:var(--ink)}
+dialog::backdrop {background:#142c4e70}
+dialog label {display:block; flex:1; min-width:0; margin-top:12px; font-weight:600}
+dialog input,dialog select,dialog textarea {width:100%; margin-top:5px; font-weight:400}
+dialog p {margin:12px 0; color:var(--muted)}
+dialog .pair {justify-content:flex-end}
+.simulation {display:grid; gap:6px; margin:3px 0; font-size:12px; color:var(--muted)}
+.simulation .bar {gap:6px}
+.emh {color:var(--accent); font-size:12px; background:var(--tree-surface)}
+.focus>.card-body,.focus>.simulation {padding:16px; gap:12px; margin:0; align-content:start; min-width:0}
+.focus>.simulation {background:var(--tree-surface)}
+.focus>.simulation .bar {gap:10px}
+.focus h3 {font-size:17px}
+.focus p,.focus .case-preview {font-size:13px}
+.case-preview {border-top:1px solid var(--line); padding:5px 0}
+.case-preview a {overflow-wrap:anywhere}
+#experiments {max-width:min(95%,780px)}
+#experiment-title {font-size:17px; margin-right:auto}
+#case-status {width:auto}
+#find-case {flex:1; min-width:min(225px,100%)}
+#case-info {font-size:12px; color:var(--muted); margin:12px 0}
+#case-list {max-height:53vh; overflow:auto}
+.case-row {display:flex; align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--line)}
+.case-row a {flex:1; overflow-wrap:anywhere; font-size:12px}
+.case-row .format,.case-row button {flex:none; font-size:11px}
+.case-row .format {max-width:25%; overflow-wrap:anywhere}
+.case-row [data-state="completed"],.case-row [data-state="archived"] {background:#e4f3ed; color:#226656}
+.case-row [data-state="failed"] {color:#982c29; background:#fff1ef}
+#more-cases {margin-top:8px}
+@media(max-width:760px) {
+  html,body {height:auto}
+  main {padding:8px}
+  .workspace {display:block}
+  .tree {width:auto; border-right:0; border-bottom:1px solid var(--line)}
+  .tree h1,.tree h2 {font-size:13px; padding:7px 12px}
+  #folders {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-height:190px; gap:3px}
+  .folder {font-size:12px; min-height:42px; gap:5px}
+  #idea-pane {width:auto}
+  #idea-list {max-height:195px}
+  #topics-tree {flex:none; columns:2; column-gap:5px}
+  #topics-tree a {break-inside:avoid}
+  .question {margin-left:6px; padding:6px}
+  #heading {width:100%}
+  .toolbar,.cards {padding:10px}
+  .cards {overflow:visible}
+  .search kbd {display:none}
+  .search input,textarea,select,dialog input {font-size:16px}
+  .bar {gap:6px}
+  .action,button {min-height:36px; display:inline-flex; align-items:center}
+  #project {max-width:100%}
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Projects</a>
+  <nav data-research-nav class="research-nav" data-page="projects" aria-label="Research galleries"><div class="research-nav__inner"><a class="research-nav__home" href="../index.html">ResearchStarter</a><div class="research-nav__hubs"><a href="index.html" aria-current="page">Projects</a><a href="../../EarthModelHub/docs/simulations/index.html">Model</a><a href="../../ObservationHub/docs/observations/index.html">ObsHub</a><a href="../../map/index.html">Map</a><a href="../../MachineLearningHub/docs/gallery/index.html">MLHub</a><a href="../papers/index.html">Paper</a><a href="../paper-replicates/index.html">Paper replicates</a><a href="../../EarthModelHub/docs/simulations/reports/index.html">Reports</a></div></div></nav>
+  <main id="main">
+    <div class="workspace">
+      <aside class="tree">
+        <h1>Projects</h1>
+        <nav id="folders" aria-label="Project folders"></nav>
+      </aside>
+      <aside class="tree" id="idea-pane" hidden>
+        <h2>Ideas<button hidden class="ghost" id="new-project-idea">+ New idea</button></h2>
+        <nav id="idea-list" aria-label="Ideas by topic"></nav>
+      </aside>
+      <section class="sheet" aria-labelledby="heading">
+        <div class="toolbar">
+          <div class="bar">
+            <h2 id="heading">Projects</h2>
+            <label class="search">
+              <input id="search" type="search" aria-label="Search the current folder" autocomplete="off">
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <button class="ghost" id="clear">Reset</button>
+          </div>
+          <div class="bar" id="options">
+            <span id="count" role="status"></span>
+            <a id="directory" hidden>Open project folder ↗</a>
+            <select id="project" aria-label="Related project" hidden><option value="">Any project</option></select>
+            <select id="stage" aria-label="Stage" hidden><option value="">Any stage</option></select>
+            <div id="actions" hidden>
+              <button class="primary" id="add">+ New idea</button>
+              <button id="import">Import</button>
+              <button id="export">Export</button>
+              <input hidden id="upload" type="file" accept="application/json">
+            </div>
+          </div>
+          <p id="foot" role="status" hidden></p>
+        </div>
+        <noscript>Enable JavaScript to browse projects.</noscript>
+        <div id="view" class="cards"></div>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="editor-title">
+    <form id="editor">
+      <h2 id="editor-title">New idea</h2>
+      <label>Research question<textarea required name="question" maxlength="450" rows="2"></textarea></label>
+      <div class="pair">
+        <label>Topic<input name="topic" maxlength="60" list="topics" required></label>
+        <label>Related project<select name="project"><option value="">Independent</option></select></label>
+      </div>
+      <datalist id="topics"></datalist>
+      <label>First experiment<textarea name="test" rows="3" maxlength="1500"></textarea></label>
+      <label>What would you measure?<textarea name="measure" rows="2" maxlength="1500"></textarea></label>
+      <p>Saved in this browser. Export the notebook to keep a backup.</p>
+      <div class="pair"><button type="button" id="cancel">Cancel</button><button class="primary">Save idea</button></div>
+    </form>
+  </dialog>
+  <dialog id="experiments" aria-labelledby="experiment-title">
+    <div class="bar">
+      <h2 id="experiment-title">EMH experiments</h2>
+      <button id="close-cases">Close</button>
+    </div>
+    <p id="case-context"></p>
+    <div class="bar">
+      <input type="search" id="find-case" aria-label="Search EMH cases" placeholder="Search by task, model, version or case ID">
+      <select id="case-status" aria-label="Local EMH status"></select>
+    </div>
+    <div class="bar" id="case-info"></div>
+    <div id="case-list"></div>
+    <button id="more-cases">Show more</button>
+  </dialog>
+  <script type="application/json" id="inventory">{"local": false, "projects": [{"id": "fireearth", "title": "FireEarth", "topic": "Earth system", "summary": "Trace fire emissions through the atmosphere and land surface in the FireEarth PhD thesis.", "tools": "CESM · E3SM · GEOS-Chem", "entries": {"Reports": [["Land spinup", "../../EarthModelHub/docs/simulations/reports/library/fireearth-land-spinup/report.html", "EMH"], ["Transient land simulations", "../../EarthModelHub/docs/simulations/reports/library/fireearth-land-transient/report.html", "EMH"], ["One year of CAM-chem with GFED5 NRT", "../../EarthModelHub/docs/simulations/reports/library/fireearth-gfed5nrt-camchem-one-year/report.html", "EMH"]], "Experiments": [["Simulation Gallery", "../../EarthModelHub/docs/simulations/index.html?project=fireearth", "EMH"]], "Results": [], "Figures": []}, "missing": []}, {"id": "adjoint", "title": "GEOS-Chem Adjoint", "topic": "Air quality", "summary": "Compare July 2023 carbon monoxide columns and sensitivities across fire emission inventories.", "tools": "GC-adjoint · GFED4 · GFED5", "entries": {"Reports": [["Fire CO columns and gradients", "../../EarthModelHub/docs/simulations/reports/library/gcadj-modern-co-fire/report.html", "EMH"]], "Experiments": [["Simulation Gallery", "../../EarthModelHub/docs/simulations/index.html?q=gcadj_modern_co_fire", "EMH"]], "Results": [], "Figures": []}, "missing": []}], "ideas": [{"id": "fire-fe-ocean", "topic": "Ocean", "question": "Can iron from wildfires raise Southern Ocean productivity?", "test": "Replay the 2019–20 Australian fires with and without soluble iron deposition under identical ocean forcing.", "measure": "Compare bloom timing, chlorophyll a and primary production downwind.", "models": "CAM-Chem + CESM2-MARBL", "references": [["Tang et al. (2021)", "https://doi.org/10.1038/s41586-021-03805-8"], ["Weis et al. (2022)", "https://doi.org/10.1029/2021GL097538"], ["MARBL", "https://doi.org/10.1029/2021MS002647"]], "project": "fireearth", "short": "Fire iron and ocean blooms", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-fe-ocean"}, {"id": "wrf-camx-ml-gfs", "topic": "Air quality", "question": "Can machine learning improve regional ozone forecasts driven by GFS?", "test": "Hindcast one warm season. Hold out whole pollution episodes and stations and compare raw CAMx, simple bias correction and boosted trees.", "measure": "Measure MDA8 error and peak ozone bias at each forecast lead time.", "models": "GFS + WRF-CAMx + gradient-boosted trees", "references": [["CMAQ-CNN", "https://doi.org/10.1016/j.atmosenv.2022.118961"], ["Staehle et al. (2024)", "https://doi.org/10.5194/acp-24-5953-2024"], ["CAMx", "https://www.camx.com/download/source/"]], "short": "GFS ozone forecasts", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/wrf-camx-ml-gfs"}, {"id": "fire-air-pollution-inequality", "topic": "Air quality", "question": "Who loses air quality benefits when wildfire smoke crosses borders?", "test": "Choose one receptor region and check adjoint sensitivities with a forward fire emissions perturbation.", "measure": "Compare changes in population-weighted PM₂.₅ exposure by source country.", "models": "GEOS-Chem Adjoint", "references": [["Nawaz and Henze (2026)", "https://doi.org/10.1038/s41467-026-68827-0"], ["Henze et al. (2007)", "https://doi.org/10.5194/acp-7-2413-2007"], ["Johnston et al. (2012)", "https://doi.org/10.1289/ehp.1104422"]], "project": "adjoint", "short": "Smoke exposure inequality", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-air-pollution-inequality"}, {"id": "fire-o3-latitude", "topic": "Air quality", "question": "How do opposing fire and human emission trends shape ozone across latitudes?", "test": "Use the same weather in four runs that combine early and late fire and anthropogenic inventories.", "measure": "Separate seasonal ozone responses and their interaction in tropical and high-latitude bands.", "models": "CAM-Chem", "references": [["Wang et al. (2022)", "https://doi.org/10.5194/acp-22-13753-2022"], ["Palmo et al. (2025)", "https://doi.org/10.5194/acp-25-17107-2025"], ["GFED5", "https://doi.org/10.1038/s41597-025-06127-w"]], "project": "fireearth", "short": "O₃ by latitude", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-o3-latitude"}, {"id": "global-fire-o3", "topic": "Carbon cycle", "question": "Where and when does fire-related ozone cause the largest productivity loss?", "test": "Validate downscaled ozone at independent sites in one region, then drive CLM5 with paired fire and no-fire fields.", "measure": "Map monthly changes in gross primary production (GPP) before and after downscaling.", "models": "CAM-Chem + ML downscaling + CLM5", "references": [["Yue and Unger (2018)", "https://doi.org/10.1038/s41467-018-07921-4"], ["Palmo et al. (2025)", "https://doi.org/10.5194/acp-25-17107-2025"], ["Emmons et al. (2020)", "https://doi.org/10.1029/2019MS001882"], ["Staehle et al. (2024)", "https://doi.org/10.5194/acp-24-5953-2024"]], "project": "fireearth", "short": "Global fire O₃ and GPP", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/global-fire-o3"}, {"id": "southeast-asia-fire-gba-o3", "topic": "Air quality", "question": "How much ozone in the Greater Bay Area comes from Southeast Asian fires?", "test": "Choose an episode with satellite and ground observations. Compare CAMx runs with CAM-chem fire and no-fire boundaries.", "measure": "Check surface ozone changes, arrival time and observed station peaks.", "models": "CAM-Chem + WRF-CAMx", "references": [["Pearl River Delta", "https://doi.org/10.1016/j.atmosenv.2008.08.013"], ["South China", "https://doi.org/10.1016/j.envint.2025.110023"], ["Mainland Southeast Asia", "https://doi.org/10.1038/s44407-026-00101-5"]], "short": "Fire O₃ in the Greater Bay Area", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/southeast-asia-fire-gba-o3"}, {"id": "el-nino-earth-system", "topic": "Climate", "question": "How does a strong El Niño link drought, fire and power generation to carbon fluxes?", "test": "Match satellite drought and fire records with electricity generation in one event and a reference year.", "measure": "Compare monthly anomalies in land carbon uptake, wetland CH₄ and power-sector emissions.", "models": "CAM-Chem + CLM5", "references": [["Yin et al. (2016)", "https://doi.org/10.1002/2016GL070971"], ["Liu et al. (2017)", "https://doi.org/10.1126/science.aam5690"], ["Qiu et al. (2023)", "https://doi.org/10.1073/pnas.2300395120"], ["GOSAT", "https://doi.org/10.1016/j.rse.2018.02.011"]], "short": "El Niño and carbon fluxes", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/el-nino-earth-system"}, {"id": "southeast-asia-fire-ocean-color", "topic": "Ocean", "question": "Did seas near Southeast Asia turn bluer in 2026, and what might explain it?", "test": "Check satellite color and chlorophyll anomalies first. Then compare control, iron, phosphorus and combined deposition under fixed ocean forcing.", "measure": "Test whether the sign, timing and location of the anomaly agree across products and simulations.", "models": "CAM-Chem + CESM2-MARBL", "references": [["Liu et al. (2025)", "https://doi.org/10.1029/2024JC022070"], ["Siswanto et al. (2020)", "https://doi.org/10.1016/j.jmarsys.2020.103451"], ["Clow et al. (2025)", "https://doi.org/10.1029/2024MS004908"]], "project": "fireearth", "short": "SE Asian ocean color", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/southeast-asia-fire-ocean-color"}, {"id": "fire-o3-vegetation-gpp", "topic": "Carbon cycle", "question": "Which vegetation types are most sensitive to ozone from fires?", "test": "At flux sites, drive the land model with paired ozone fields and stratify by soil moisture and vegetation type.", "measure": "Compare stomatal ozone uptake, GPP loss and recovery time.", "models": "CAM-Chem + CLM5 with O3 damage", "references": [["Lawrence et al. (2019)", "https://doi.org/10.1029/2018MS001583"], ["Brown et al. (2026)", "https://doi.org/10.1038/s43247-026-04047-0"]], "short": "O₃ sensitivity by vegetation", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-o3-vegetation-gpp"}, {"id": "fire-aerosol-carbon-sink", "topic": "Carbon cycle", "question": "How does smoke change carbon uptake through direct and diffuse light?", "test": "Exchange radiation forcing between fire and no-fire simulations with the same meteorology.", "measure": "Compare diffuse light, total radiation, GPP and net carbon uptake at flux sites.", "models": "CAM-Chem + CLM5", "references": [["Rastogi et al. (2022)", "https://doi.org/10.1029/2022GL097959"], ["CESM", "https://doi.org/10.1080/16742834.2020.1740580"], ["Yue and Unger (2018)", "https://doi.org/10.1038/s41467-018-07921-4"]], "project": "fireearth", "short": "Smoke and carbon uptake", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-aerosol-carbon-sink"}, {"id": "fire-np-terrestrial-carbon", "topic": "Carbon cycle", "question": "How do fire-derived nitrogen and phosphorus change nutrient limitation?", "test": "In an unburned downwind region, compare background, nitrogen, phosphorus and joint additions. Vary phosphorus bioavailability.", "measure": "Quantify changes in plant growth, soil carbon and the interaction between nutrients.", "models": "E3SM ELM-CNP", "references": [["Wang et al. (2015)", "https://doi.org/10.1038/ngeo2324"], ["Yang et al. (2023)", "https://doi.org/10.5194/bg-20-2813-2023"]], "short": "Fire nutrients on land", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-np-terrestrial-carbon"}, {"id": "fire-o3-carbon-sink", "topic": "Carbon cycle", "question": "How much does ozone from fires weaken the land carbon sink?", "test": "Run one growing season with paired ozone fields and matched weather in the Amazon.", "measure": "Separate GPP and ecosystem respiration changes to explain net ecosystem production.", "models": "CAM-Chem + CLM5 with O3 damage", "references": [["Brown et al. (2026)", "https://doi.org/10.1038/s43247-026-04047-0"], ["Global wildfires", "https://doi.org/10.5194/acp-21-11531-2021"], ["Lawrence et al. (2019)", "https://doi.org/10.1029/2018MS001583"]], "short": "O₃ and the land sink", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-o3-carbon-sink"}, {"id": "fire-black-carbon-storage", "topic": "Carbon cycle", "question": "How much carbon stays on land as char or returns as deposited soot?", "test": "Track retained char and atmospheric deposition separately. Isolate the land response to radiative forcing.", "measure": "Close the pyrogenic carbon budget without counting the same carbon twice.", "models": "CAM-Chem + CLM5 + char budget", "references": [["Santín et al. (2015)", "https://doi.org/10.1111/gcb.12800"], ["Jones et al. (2019)", "https://doi.org/10.1038/s41561-019-0403-x"], ["Southeast Asia", "https://doi.org/10.1038/s43247-026-03431-0"]], "project": "fireearth", "short": "Black carbon storage", "source": "EMH", "emh": "../../EarthModelHub/docs/simulations/index.html?project=ideas/fire-black-carbon-storage"}]}</script>
+  <script>"use strict";
+
+const $ = id => document.getElementById(id);
+const { projects, ideas, local, ideasEnabled = true, catalog = {}, model } = JSON.parse($("inventory").textContent);
+const projectById = new Map(projects.map(p => [p.id, p]));
+const stages = ["Inbox", "Exploring", "Ready to test", "Testing", "On hold", "Archived"];
+const key = "researchstarter.notebook.v1";
+const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const link = (url, text, css = "") => '<a class="' + css + '" href="' + esc(url) + '">' + esc(text) + '</a>';
+const norm = s => s.normalize("NFKC").toLowerCase();
+const controls = [$("search"), $("stage")];
+let book = { version: 1, drafts: [], updates: {} };
+let editing;
+
+
+function clearFilters() {
+  controls.forEach(control => control.value = "");
+}
+
+function ideasPath(project) {
+  return (project ? project.id + "/" : "") + "ideas";
+}
+
+function route() {
+  const parts = location.hash.slice(1).split("/");
+  const project = projectById.get(parts[0]);
+  const [id, sub, topic] = project ? parts.slice(1) : parts;
+  const notebook = ideasEnabled && (id === "ideas" || !projects.length);
+  const resource = !project && Object.keys(projects[0]?.entries || {}).find(k => k.toLowerCase() === id);
+  return {project, notebook, resource, sub, topic};
+}
+
+function projectIdeas(project) {
+  return allIdeas().filter(i => !project || i.project === project.id);
+}
+
+const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+function folder(id, text, total, active, topic = "") {
+  return '<a class="folder" href="#' + esc(id) + '" data-topic="' + esc(topic) + '"' +
+    (active ? ' aria-current="page"' : "") + '>' + (id.includes("ideas/topic/") ? "" : icon) +
+    '<span>' + esc(text) + '</span><small>' + total + '</small></a>';
+}
+
+function tree() {
+  const {project, notebook, sub, topic} = route();
+  let html = projects.length ? folder("projects", "All projects", projects.length, !project && !notebook) : "";
+  if (ideasEnabled) {
+    const list = projectIdeas(project);
+    const path = ideasPath(project);
+    $("idea-pane").hidden = false;
+    $("new-project-idea").hidden = !local || !project || notebook;
+    const branches = [...new Set(list.map(i => i.topic))].sort().map(t => {
+      const group = list.filter(i => i.topic === t);
+      return folder(path + "/topic/" + encodeURIComponent(t), t, group.length, notebook && topic === encodeURIComponent(t)) +
+        group.map(i => '<a class="question" href="#' + path + '/' + esc(i.id) + '" title="' + esc(i.question) + '"' +
+          (notebook && sub === i.id ? ' aria-current="page"' : '') + '>' + esc(i.short || i.question) + '</a>').join("");
+    }).join("");
+    $("idea-list").innerHTML = folder(path, project ? "Project ideas" : "All ideas", list.length, notebook && !sub) +
+      '<div id="topics-tree">' + branches + '</div>' +
+      (list.length ? "" : '<p class="no-ideas">No ideas for this project yet.</p>');
+    $("topics").innerHTML = [...new Set(allIdeas().map(i => i.topic))].sort()
+      .map(t => '<option value="' + esc(t) + '"></option>').join("");
+  }
+  for (const p of projects) {
+    const count = Object.values(p.entries).flat().length;
+    html += folder(p.id, p.title, count, p === project, p.topic);
+  }
+  $("folders").innerHTML = html;
+}
+
+function cover([title, url]) {
+  return '<a class="cover" href="' + esc(url) + '"><img loading="lazy" alt="' + esc(title) +
+    '" src="' + esc(url) + '"></a>';
+}
+
+function tag(text) {
+  return '<span class="tag" data-topic="' + esc(text) + '">' + esc(text) + '</span>';
+}
+
+function fileLink([name, url, format]) {
+  return '<a class="resource" href="' + esc(url) + '"><span>' + esc(name) +
+    '</span><small class="format">' + esc(format) + '</small></a>';
+}
+
+const statusName = state => ({run_success_recorded: "Run recorded", review_pending: "Benchmark review pending"})[state]
+  || state[0].toUpperCase() + state.slice(1).replaceAll("_", " ");
+const caseUrl = id => model + "?case=" + encodeURIComponent(id);
+const registered = Object.keys(catalog).sort();
+const personal = i => book.updates[i.id]?.cases || [];
+const caseIds = (item, idea) => [...new Set([...(idea ? personal(item) : []), ...(item.simulations?.cases || [])])];
+let browsing;
+
+function casePreview(ids, limit, models = []) {
+  return ids.length ? '<strong>Local EMH status · ' +
+    (ids.length > limit ? "First " + limit + " of " : "") + ids.length + '</strong>' +
+    ids.slice(0, limit).map(id => {
+      const code = id.split("/")[1];
+      const name = models.find(m => m.code === code)?.title || code;
+      return '<div class="case-preview" title="' + esc(id) + '">' +
+        (models.length > 1 ? '<strong>' + esc(name) + '</strong> · ' : "") +
+        link(caseUrl(id), id.split("/").pop() + " ↗") + ' · ' + esc(statusName(catalog[id])) + '</div>';
+    }).join("") : "";
+}
+
+function simulations(item, idea = false, expand = false) {
+  if (!registered.length) return "";
+  const ids = caseIds(item, idea).filter(id => Object.hasOwn(catalog, id));
+  const group = item.simulations;
+  const label = group?.label || "My links";
+  const kind = idea ? "idea" : "project";
+  const attrs = ' data-kind="' + kind + '" data-key="' + esc(item.id) + '"';
+  const action = ids.length ? '<button class="emh" data-browse' + attrs + '>EMH · ' + ids.length +
+    (ids.length === 1 ? " case" : " cases") + '</button>' : "";
+  const add = idea ? '<button class="emh" data-bind' + attrs + '>Link EMH case</button>' : "";
+  const missing = [...(group?.missing || []), ...(idea ? personal(item).filter(id => !Object.hasOwn(catalog, id)) : [])];
+  const preview = expand ? casePreview(ids, 8) : "";
+  if (!idea && !ids.length && !missing.length) return "";
+  return '<div class="simulation"><div class="bar">' + action + (ids.length ? esc(label) : "No EMH case linked") +
+    add + '</div>' + (missing.length ? '<span>Unavailable in EMH · ' + esc(missing.join(", ")) + '</span>' : "") +
+    preview + '</div>';
+}
+
+function openCases(button) {
+  const idea = button.dataset.kind === "idea";
+  const item = (idea ? allIdeas() : projects).find(i => i.id === button.dataset.key);
+  const bind = button.hasAttribute("data-bind");
+  const ids = bind ? registered : caseIds(item, idea).filter(id => Object.hasOwn(catalog, id));
+  browsing = {item, bind, ids};
+  $("experiment-title").textContent = bind ? "Link EMH case" : "EMH experiments";
+  $("case-context").textContent = (item.title || item.question) + " · " +
+    (bind ? "Links are saved with this browser’s notebook." : "Local status at the last gallery build.");
+  $("find-case").value = "";
+  $("case-status").replaceChildren(new Option("All local states", ""));
+  for (const status of [...new Set(ids.map(id => catalog[id]))].sort())
+    $("case-status").add(new Option(statusName(status), status));
+  listCases();
+  $("experiments").showModal();
+  $("find-case").focus();
+}
+
+function listCases(limit = 50) {
+  const {item, bind, ids} = browsing;
+  const words = norm($("find-case").value.trim()).split(/\s+/);
+  const status = $("case-status").value;
+  const results = ids.filter(id => (!status || catalog[id] === status) && words.every(w => norm(id).includes(w)));
+  const tasks = item.simulations?.tasks || [];
+  $("case-info").innerHTML = '<span role="status">' + results.length + ' of ' + ids.length + ' cases</span>' +
+    (!bind && tasks.length ? link(model + "?task=" + encodeURIComponent(tasks.join("|")), "Open tasks in EMH ↗") : "");
+  const linked = personal(item);
+  const predefined = new Set(item.simulations?.cases);
+  $("case-list").innerHTML = results.slice(0, limit).map(id => {
+    const toggle = '<button data-case="' + esc(id) + '">' + (linked.includes(id) ? "Unlink" : "Link") + '</button>';
+    const label = predefined.has(id) ? (bind ? "Included" : "") : linked.includes(id) ? "My link" : "";
+    return '<div class="case-row">' + link(caseUrl(id), id + " ↗") +
+      '<span class="format" data-state="' + esc(catalog[id]) + '">' + esc(statusName(catalog[id])) + '</span>' +
+      (bind && !predefined.has(id) ? toggle : esc(label)) + '</div>';
+  }).join("") || "<p>No cases match these filters.</p>";
+  if (limit === 50) $("case-list").scrollTop = 0;
+  $("more-cases").hidden = results.length <= limit;
+  $("more-cases").onclick = () => listCases(limit + 50);
+}
+
+$("find-case").oninput = $("case-status").onchange = () => listCases();
+$("close-cases").onclick = () => $("experiments").close();
+$("case-list").onclick = event => {
+  const id = event.target.dataset.case;
+  if (!browsing.bind || !id || !Object.hasOwn(catalog, id)) return;
+  const item = browsing.item;
+  const update = book.updates[item.id] ||= {stage: "Inbox", note: ""};
+  const ids = new Set(personal(item));
+  if (ids.has(id)) ids.delete(id);
+  else ids.add(id);
+  update.cases = [...ids];
+  event.target.textContent = ids.has(id) ? "Unlink" : "Link";
+  save();
+  render();
+};
+$("view").addEventListener("click", event => {
+  if (event.target.matches("[data-browse],[data-bind]")) openCases(event.target);
+});
+
+
+function projectCard(p) {
+  const {Figures, Reports, Experiments, Results} = p.entries;
+  const first = Reports[0] || Experiments[0] || Results[0];
+  const total = Object.values(p.entries).flat().length;
+  return '<article class="card">' + (Figures.length ? cover(Figures[0]) : "") +
+    '<div class="card-body"><div class="labels">' + tag(p.topic) + '</div><h3>' +
+    link("#" + p.id, p.title) + '</h3><p class="summary">' + esc(p.summary) + '</p><p class="models">' +
+    esc(p.tools) + '</p>' + simulations(p) + '<div class="card-actions">' + link("#" + p.id, "Open project", "action primary") +
+    (first ? link(first[1], Reports.length ? "Open report" : Experiments.length ? "Experiment" : "Result", "action") : "") +
+    '<span class="note">' + (total ? total + (total === 1 ? " link" : " links") : "Inputs only") +
+    '</span></div></div></article>';
+}
+
+function resourceCards(p, type, rows, crossProject) {
+  const parent = crossProject ? link("#" + p.id, p.title, "models") : "";
+  if (type === "Figures") return rows.map(row => '<article class="card">' + cover(row) +
+    '<div class="card-body">' + parent + '<h3>' + link(row[1], row[0] + " ↗") + '</h3></div></article>');
+  const preview = type === "Experiments" && !crossProject && p.simulations?.cases.length
+    ? '<div class="simulation">' + casePreview(p.simulations.cases, 3, p.models) + '</div>' : "";
+  return ['<article class="card"><div class="card-body">' + parent + '<h3>' + type +
+    '</h3><div class="resources">' + rows.map(fileLink).join("") + '</div>' + preview + '</div></article>'];
+}
+
+function modelLinks(project) {
+  if (!project.models?.length) return "";
+  return '<div class="model-links"><strong>Models in EMH</strong>' +
+    project.models.map(m => '<a class="action" href="' + esc(m.url) + '">' + esc(m.title) +
+      (m.count == null ? "" : ' <span>' + m.count + '</span>') + ' ↗</a>').join("") + '</div>';
+}
+
+function showProjects(matches) {
+  const {project, resource} = route();
+  const cards = [];
+  let intro = "";
+  for (const p of project ? [project] : projects) {
+    const terms = [p.id, p.title, p.topic, p.summary, p.tools, p.models?.map(m => m.title).join(" "), p.simulations?.cases.join(" ")].join(" ");
+    if (!project && !resource) {
+      if (matches(terms + " " + Object.values(p.entries).flat().map(r => r[0]).join(" "))) cards.push(projectCard(p));
+      continue;
+    }
+    for (const kind of ["Experiments", "Reports", "Results", "Figures"]) {
+      const rows = p.entries[kind];
+      if (resource && kind !== resource) continue;
+      const visible = rows.filter(r => matches([terms, kind, r[0], r[2]].join(" ")));
+      if (visible.length) cards.push(...resourceCards(p, kind, visible, !!resource));
+    }
+  }
+  if (project) {
+    intro = '<div class="wide"><p>' + esc(project.summary) + '</p><p class="models">' + esc(project.tools) +
+      '</p>' + modelLinks(project) + simulations(project) + (project.missing.length ? '<p>Unavailable locally · ' + esc(project.missing.join(" · ")) + '</p>' : "") + '</div>';
+  }
+  $("directory").hidden = !project?.directory;
+  if (project?.directory) $("directory").href = project.directory;
+  $("heading").textContent = project?.title || resource || "Research projects";
+  $("count").textContent = project ? project.topic : resource ? "Across projects" :
+    cards.length + " of " + projects.length + " projects";
+  const empty = project && !Object.values(project.entries).flat().length ? "No resources linked yet." : "No matches in this folder.";
+  $("view").innerHTML = intro + (cards.join("") || '<p class="empty wide">' + empty + '</p>');
+}
+function validate(data) {
+  if (data?.version !== 1 || !Array.isArray(data.drafts) || !data.updates || typeof data.updates !== "object")
+    throw Error("Invalid notebook");
+  const ids = new Set(ideas.map(i => i.id));
+  for (const d of data.drafts) {
+    if (!/^draft-[a-z0-9-]+$/.test(d.id) || ids.has(d.id) ||
+        !["id", "topic", "question", "project", "test", "measure"].every(k => typeof d[k] === "string") ||
+        !d.topic.trim() || !d.question.trim()) throw Error("Invalid draft");
+    ids.add(d.id);
+  }
+  for (const [id, u] of Object.entries(data.updates)) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id) || !u || !stages.includes(u.stage) || typeof u.note !== "string" ||
+        (u.cases !== undefined && (!Array.isArray(u.cases) || !u.cases.every(v => typeof v === "string" && v.startsWith("@")))))
+      throw Error("Invalid idea update");
+  }
+  return data;
+}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(book));
+  } catch {
+    $("foot").hidden = false;
+    $("foot").textContent = "Browser storage unavailable. Export your notebook before leaving this page.";
+  }
+}
+
+function allIdeas() {
+  return [...book.drafts.map(({id, topic, question, project, test, measure}) =>
+      ({id, topic, question, project, test, measure, source: "My idea"})), ...ideas];
+}
+
+function stageOf(i) {
+  return book.updates[i.id]?.stage || "Inbox";
+}
+
+function ideaCard(i, selected) {
+  const p = projectById.get(i.project);
+  const refs = (i.references || []).map(([title, url]) => link(url, title + " ↗"));
+  if (i.emh) refs.push(link(i.emh, "Idea source ↗"));
+  const note = book.updates[i.id]?.note;
+  const stage = stages.map(s => '<option' + (s === stageOf(i) ? " selected" : "") + '>' + s + '</option>').join("");
+  return '<article class="card idea' + (selected ? " focus" : "") + '" data-id="' + esc(i.id) + '">' +
+    '<div class="card-body"><div class="labels">' + tag(i.topic) + '<span class="format">' + esc(i.source) +
+    '</span></div><h3>' + link("#" + ideasPath(route().project) + "/" + i.id, i.question) + '</h3>' +
+    (p ? link("#" + p.id, p.title + " →", "models") : "") +
+    (i.models ? '<p class="models">' + esc(i.models) + '</p>' : "") +
+    '<p><b>First experiment</b>' + esc(i.test || "To be designed") + '</p><p><b>What to measure</b>' +
+    esc(i.measure || "To be defined") + '</p>' +
+    (selected ? "" : simulations(i, true)) +
+    (refs.length ? '<div class="links">' + refs.join("") + '</div>' : "") +
+    (local ? '<div class="card-actions"><label>Stage <select class="status">' + stage + '</select></label>' +
+      (i.source === "My idea" ? '<button class="edit">Edit idea</button>' : "") +
+      '</div><details' + (selected ? " open" : "") + '><summary>Research notes' + (note ? " · Saved" : "") +
+      '</summary><textarea aria-label="Research notes" rows="3" placeholder="A hypothesis, dataset or next step">' +
+      esc(note) + '</textarea></details>' : "") + '</div>' +
+    (selected ? simulations(i, true, true) : "") + '</article>';
+}
+
+function showIdeas(matches) {
+  const {project, sub, topic} = route();
+  const list = projectIdeas(project);
+  const focused = !topic && !controls.some(c => c.value) && list.find(i => i.id === sub);
+  const filtered = list.filter(i => (!focused || i === focused) && (!topic || encodeURIComponent(i.topic) === topic)
+    && (!$("stage").value || $("stage").value === stageOf(i))
+    && matches([i.question, i.topic, i.models, i.test, i.measure, i.source, projectById.get(i.project)?.title,
+      book.updates[i.id]?.note, i.short, caseIds(i, true).join(" "), i.references?.flat().join(" ")].join(" ")));
+  const label = focused?.topic || (topic && filtered[0]?.topic);
+  $("heading").textContent = label ? "Ideas / " + label : "Ideas";
+  $("count").textContent = filtered.length + " of " + list.length + " ideas";
+  $("directory").hidden = true;
+  $("view").innerHTML = filtered.map(i => ideaCard(i, i === focused)).join("") ||
+    '<p class="empty wide">No ideas match these filters.</p>';
+}
+
+function render() {
+  const {project, notebook} = route();
+  $("project").value = project?.id || "";
+  $("actions").hidden = $("stage").hidden = !(local && notebook);
+  $("project").hidden = !notebook || !projects.length;
+  $("search").placeholder = notebook ? "Search questions, models or references" : "Search projects, methods or files";
+  $("clear").disabled = !controls.some(c => c.value);
+  const words = norm($("search").value.trim()).split(/\s+/);
+  const matches = text => words.every(word => norm(text).includes(word));
+  if (notebook) showIdeas(matches);
+  else showProjects(matches);
+  document.title = $("heading").textContent + " · ResearchStarter";
+}
+
+function navigate() {
+  clearFilters();
+  tree();
+  const current = document.querySelector("#idea-list [aria-current]");
+  if (current) current.scrollIntoView({block: "nearest"});
+  else $("idea-list").scrollTop = 0;
+  render();
+  $("view").scrollTop = 0;
+  const selected = document.querySelector(".idea.focus");
+  if (selected) selected.scrollIntoView({block:"nearest"});
+  else if (location.hash && matchMedia("(max-width:760px)").matches)
+    document.querySelector(".sheet").scrollIntoView({block:"start"});
+}
+
+function updateIdea(event) {
+  const card = event.target.closest(".idea");
+  if (!card) return;
+  const note = card.querySelector("textarea").value;
+  book.updates[card.dataset.id] = {...book.updates[card.dataset.id], stage: card.querySelector(".status").value, note};
+  card.querySelector("summary").textContent = "Research notes" + (note ? " · Saved" : "");
+  save();
+  if (event.target.matches("select") && $("stage").value) render();
+}
+
+function openEditor(row) {
+  editing = row?.id;
+  $("editor-title").textContent = row ? "Edit idea" : "New idea";
+  for (const name of ["question", "topic", "project", "test", "measure"])
+    $("editor").elements[name].value = row?.[name] || "";
+  if (!row) $("editor").elements.project.value = route().project?.id || "";
+  document.querySelector("dialog").showModal();
+}
+
+function enableNotebook() {
+  for (const s of stages) $("stage").add(new Option(s, s));
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored) book = validate(JSON.parse(stored));
+  } catch {
+    $("foot").hidden = false;
+    $("foot").textContent = "Could not read this browser’s notebook. Import a backup to restore it.";
+  }
+  $("add").onclick = $("new-project-idea").onclick = () => openEditor();
+  $("cancel").onclick = () => document.querySelector("dialog").close();
+  $("editor").onsubmit = event => {
+    event.preventDefault();
+    const draft = Object.fromEntries(new FormData($("editor")));
+    if (!draft.question.trim() || !draft.topic.trim()) {
+      alert("Enter a question and a topic.");
+      return;
+    }
+    draft.id = editing || "draft-" + crypto.randomUUID();
+    if (editing) book.drafts = book.drafts.map(d => d.id === editing ? draft : d);
+    else book.drafts.unshift(draft);
+    document.querySelector("dialog").close();
+    save();
+    clearFilters();
+    location.hash = ideasPath(projectById.get(draft.project)) + "/" + draft.id;
+    navigate();
+  };
+  $("export").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(book, null, 2)], {type: "application/json"}));
+    a.download = "research-notebook.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("import").onclick = () => $("upload").click();
+  $("upload").onchange = async () => {
+    const file = $("upload").files[0];
+    if (!file) return;
+    try {
+      const incoming = validate(JSON.parse(await file.text()));
+      if (!confirm("Merge this notebook? Imported entries replace matching drafts, stages, case links and notes.")) return;
+      const drafts = new Map(book.drafts.map(d => [d.id, d]));
+      for (const d of incoming.drafts) drafts.set(d.id, d);
+      book.drafts = [...drafts.values()];
+      book.updates = {...book.updates, ...incoming.updates};
+      save();
+      clearFilters();
+      navigate();
+    } catch {
+      alert("Could not import this notebook. Select a ResearchStarter notebook JSON file.");
+    } finally {
+      $("upload").value = "";
+    }
+  };
+}
+
+for (const p of projects) {
+  $("project").add(new Option(p.title, p.id));
+  $("editor").elements.project.add(new Option(p.title, p.id));
+}
+if (local && ideasEnabled) {
+  enableNotebook();
+  $("view").addEventListener("input", updateIdea);
+  $("view").addEventListener("click", event => {
+    if (event.target.matches(".edit")) openEditor(book.drafts.find(d => d.id === event.target.closest(".idea").dataset.id));
+  });
+}
+for (const pane of [$("folders"), $("idea-list")]) pane.addEventListener("click", event => {
+  if (event.target.closest("a")?.hash === location.hash) navigate();
+});
+$("project").onchange = () => { location.hash = ideasPath(projectById.get($("project").value)); };
+for (const control of controls) control.addEventListener("input", () => {render(); $("view").scrollTop = 0;});
+$("clear").onclick = () => {clearFilters(); render();};
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !event.target.matches("input,select,textarea") && !document.querySelector("dialog[open]")) {
+    event.preventDefault();
+    $("search").focus();
+  }
+});
+window.addEventListener("hashchange", navigate);
+navigate();
+</script>
+</body>
+</html>

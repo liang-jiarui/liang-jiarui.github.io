@@ -1,0 +1,68 @@
+{
+  "case_id": "@ilamb_offline/ilamb/v2.7.3/gpp_elm_ne4",
+  "run_id": "cea83994432b4b17a402e78bb703004d",
+  "reference_id": "ILAMB-v2.7.3-Weighting-Datasets",
+  "passed": true,
+  "checks": [
+    {
+      "field": "rsus",
+      "metric": "1:1 two-decimal display",
+      "value": 0.0,
+      "limit": 0
+    },
+    {
+      "field": "rsus",
+      "metric": "1:1 weighted average",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "rsus",
+      "metric": "1:1 CERES weight",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "rsus",
+      "metric": "5:1 two-decimal display",
+      "value": 0.0,
+      "limit": 0
+    },
+    {
+      "field": "rsus",
+      "metric": "5:1 weighted average",
+      "value": 0.0,
+      "limit": 1e-12
+    },
+    {
+      "field": "rsus",
+      "metric": "5:1 CERES weight",
+      "value": 0.0,
+      "limit": 1e-12
+    }
+  ],
+  "scope": "Tutorial score aggregation only, at published precision",
+  "diagnostic": {
+    "scalar_abs_error": {
+      "obs": 0.0,
+      "elm": 0.0,
+      "bias": 0.0,
+      "rmse": 0.0,
+      "shift": 4.440892098500626e-16,
+      "sb": 5.551115123125783e-17,
+      "sr": 0.0,
+      "sc": 2.220446049250313e-16,
+      "overall": 0.0
+    },
+    "max_abs_error": {
+      "Benchmark_cycle_of_gpp_over_global": 2.6645352591003757e-15,
+      "Benchmark_timeint_of_gpp": 3.552713678800501e-15,
+      "ELM_cycle_of_gpp_over_global": 4.440892098500626e-16,
+      "ELM_timeint_of_gpp": 3.3306690738754696e-16
+    },
+    "mask_differences": 0,
+    "tolerance": 1e-10,
+    "model_fit": "unverified",
+    "LandTest": "pending"
+  }
+}

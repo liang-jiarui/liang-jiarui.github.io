@@ -1,0 +1,228 @@
+[
+  {
+    "case_id": "@hysplit_smoke/hysplit/4-r742/forward_dispersion",
+    "run_id": "61c30dba1ff6489cb4ae3578eed05f94",
+    "passed": true,
+    "actual_period": {
+      "start": "1983-09-25T17:00:00",
+      "end": "1983-09-26T17:00:00"
+    },
+    "output": "cdump",
+    "sha256": "04760806b13d48136fe6bfc590e7cadf7d76d45b2262598eccf495893d16c603",
+    "inputs": {
+      "version": "4-r742",
+      "distribution": "https://github.com/rich-iannone/splitr",
+      "commit": "44851122514e1296291f0e9b082326717549715f",
+      "executables": {
+        "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+        "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+      },
+      "meteorology": {
+        "url": "https://www.ready.noaa.gov/data/archives/reanalysis/RP198309.gbl",
+        "file": "RP198309_25-27.gbl",
+        "byte_range": [
+          96304316,
+          104246939
+        ],
+        "sha256": "bafb05bf972725628523182a81c547fe2dfba3d99c7a63ec8dd96633d8472fa0"
+      }
+    },
+    "samples": [
+      {
+        "end_utc": "1983-09-25T20:00:00",
+        "positive_cells": 9,
+        "maximum": 1.5612381179530566e-13
+      },
+      {
+        "end_utc": "1983-09-25T23:00:00",
+        "positive_cells": 26,
+        "maximum": 1.0490318059748829e-13
+      },
+      {
+        "end_utc": "1983-09-26T02:00:00",
+        "positive_cells": 42,
+        "maximum": 8.154325874471305e-14
+      },
+      {
+        "end_utc": "1983-09-26T05:00:00",
+        "positive_cells": 59,
+        "maximum": 5.375049499456788e-14
+      },
+      {
+        "end_utc": "1983-09-26T08:00:00",
+        "positive_cells": 77,
+        "maximum": 4.343930542962532e-14
+      },
+      {
+        "end_utc": "1983-09-26T11:00:00",
+        "positive_cells": 89,
+        "maximum": 4.607890403875853e-14
+      },
+      {
+        "end_utc": "1983-09-26T14:00:00",
+        "positive_cells": 128,
+        "maximum": 3.1233103261899334e-14
+      },
+      {
+        "end_utc": "1983-09-26T17:00:00",
+        "positive_cells": 184,
+        "maximum": 2.0709892879929546e-14
+      }
+    ],
+    "grid": [
+      121,
+      201,
+      0.25,
+      0.25,
+      27.0,
+      -105.0
+    ]
+  },
+  {
+    "case_id": "@hysplit_smoke/hysplit/4-r742/forward_trajectory",
+    "run_id": "14c30840d3e5435a9eff8876414f5a75",
+    "passed": true,
+    "actual_period": {
+      "start": "1983-09-25T17:00:00",
+      "end": "1983-09-26T17:00:00"
+    },
+    "output": "tdump",
+    "sha256": "57d2536807602d077a208cc918180cc49c4e55664a8cb1bcccff1f6cc4971593",
+    "inputs": {
+      "version": "4-r742",
+      "distribution": "https://github.com/rich-iannone/splitr",
+      "commit": "44851122514e1296291f0e9b082326717549715f",
+      "executables": {
+        "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+        "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+      },
+      "meteorology": {
+        "url": "https://www.ready.noaa.gov/data/archives/reanalysis/RP198309.gbl",
+        "file": "RP198309_25-27.gbl",
+        "byte_range": [
+          96304316,
+          104246939
+        ],
+        "sha256": "bafb05bf972725628523182a81c547fe2dfba3d99c7a63ec8dd96633d8472fa0"
+      }
+    },
+    "positions": 25,
+    "age_hours": 24.0,
+    "latitude": 42.314,
+    "longitude": -81.184,
+    "agl_m": 27.5
+  },
+  {
+    "case_id": "@hysplit_smoke/hysplit/4-r742/backward_dispersion",
+    "run_id": "801e2fdd6ba74388ac7651a3b1ee023a",
+    "passed": true,
+    "actual_period": {
+      "start": "1983-09-26T17:00:00",
+      "end": "1983-09-25T17:00:00"
+    },
+    "output": "cdump",
+    "sha256": "93828b611dc7a4d22b958ea600b17a0c10b69a6b99f712ed0a1c6974c77fc353",
+    "inputs": {
+      "version": "4-r742",
+      "distribution": "https://github.com/rich-iannone/splitr",
+      "commit": "44851122514e1296291f0e9b082326717549715f",
+      "executables": {
+        "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+        "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+      },
+      "meteorology": {
+        "url": "https://www.ready.noaa.gov/data/archives/reanalysis/RP198309.gbl",
+        "file": "RP198309_25-27.gbl",
+        "byte_range": [
+          96304316,
+          104246939
+        ],
+        "sha256": "bafb05bf972725628523182a81c547fe2dfba3d99c7a63ec8dd96633d8472fa0"
+      }
+    },
+    "samples": [
+      {
+        "end_utc": "1983-09-26T14:00:00",
+        "positive_cells": 13,
+        "maximum": 1.5767291985935294e-13
+      },
+      {
+        "end_utc": "1983-09-26T11:00:00",
+        "positive_cells": 36,
+        "maximum": 7.568765899397187e-14
+      },
+      {
+        "end_utc": "1983-09-26T08:00:00",
+        "positive_cells": 54,
+        "maximum": 3.900693448257407e-14
+      },
+      {
+        "end_utc": "1983-09-26T05:00:00",
+        "positive_cells": 72,
+        "maximum": 3.0666065525689415e-14
+      },
+      {
+        "end_utc": "1983-09-26T02:00:00",
+        "positive_cells": 97,
+        "maximum": 2.5987335045929254e-14
+      },
+      {
+        "end_utc": "1983-09-25T23:00:00",
+        "positive_cells": 116,
+        "maximum": 2.2268191251454544e-14
+      },
+      {
+        "end_utc": "1983-09-25T20:00:00",
+        "positive_cells": 150,
+        "maximum": 1.719367615676034e-14
+      },
+      {
+        "end_utc": "1983-09-25T17:00:00",
+        "positive_cells": 171,
+        "maximum": 1.2987930568812873e-14
+      }
+    ],
+    "grid": [
+      121,
+      201,
+      0.25,
+      0.25,
+      27.0,
+      -105.0
+    ]
+  },
+  {
+    "case_id": "@hysplit_smoke/hysplit/4-r742/backward_trajectory",
+    "run_id": "774cc5dc258a4de59ced65e3f6553b96",
+    "passed": true,
+    "actual_period": {
+      "start": "1983-09-26T17:00:00",
+      "end": "1983-09-25T17:00:00"
+    },
+    "output": "tdump",
+    "sha256": "9545d6df3f51e6f8359669ddc4096947e230dcd39c8de469ce7750f808724a97",
+    "inputs": {
+      "version": "4-r742",
+      "distribution": "https://github.com/rich-iannone/splitr",
+      "commit": "44851122514e1296291f0e9b082326717549715f",
+      "executables": {
+        "hyts_std": "1909222f4f3b5b3c273be612f6df050914a2719baff063b96c97015b501fe1e2",
+        "hycs_std": "34c0e3b9203be1cfe9b0b595bcc47bf4797ae7a4d77aac6c118b42ca34bfa85f"
+      },
+      "meteorology": {
+        "url": "https://www.ready.noaa.gov/data/archives/reanalysis/RP198309.gbl",
+        "file": "RP198309_25-27.gbl",
+        "byte_range": [
+          96304316,
+          104246939
+        ],
+        "sha256": "bafb05bf972725628523182a81c547fe2dfba3d99c7a63ec8dd96633d8472fa0"
+      }
+    },
+    "positions": 25,
+    "age_hours": -24.0,
+    "latitude": 40.141,
+    "longitude": -81.173,
+    "agl_m": 4.1
+  }
+]

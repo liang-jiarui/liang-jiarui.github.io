@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大湾区臭氧与东南亚火源 · CAMx 和 CMAQ 观测验证与源解析对比 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p> <a class="action" href="report.pdf">Download PDF</a><article><h1>大湾区臭氧与东南亚火源的跨模型对比</h1>
+<p><strong>WRF–CAMx 7.32 OSAT 与 WRF–CMAQ 5.3.1 ISAM　｜　2023 年 4 月 5–24 日</strong></p>
+<p><strong>两模型给出的总臭氧变化相近，也都低估了香港高空的臭氧增强。</strong> 香港两次探空中，2–5 km 的模型间均方根差只有 3.50 ppbv，各自对观测的误差却达 36.88 / 38.32 ppbv。地面两模型都抓住了 16 日峰值、漏掉了 20 日高值，CAMx 的九市平均误差较小。五国火源的高空贡献量级和地面峰日仍有分歧。</p>
+<p><img src="figures/overview.png" alt="九市观测与两模型同站日MDA8及大湾区五国贡献" loading="lazy" /></p>
+<p>上图上半部按九市当日有效观测站配对，单位为 μg/m³。下半部与下表按 11 市相交面积加权，单位为 ppbv。观测提供总浓度，不能分离火源标签。</p>
+<table>
+<thead>
+<tr>
+<th>大湾区面积加权指标</th>
+<th style="text-align:right">CAMx</th>
+<th style="text-align:right">CMAQ</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">日相关 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面总 O₃ 日均</td>
+<td style="text-align:right">35.86</td>
+<td style="text-align:right">42.55</td>
+<td style="text-align:right">+6.69</td>
+<td style="text-align:right">0.86</td>
+</tr>
+<tr>
+<td>地面总 O₃ 日最大 8 小时平均值（MDA8）</td>
+<td style="text-align:right">49.83</td>
+<td style="text-align:right">60.89</td>
+<td style="text-align:right">+11.06</td>
+<td style="text-align:right">0.82</td>
+</tr>
+<tr>
+<td>2–5 km 总 O₃</td>
+<td style="text-align:right">68.76</td>
+<td style="text-align:right">65.64</td>
+<td style="text-align:right">−3.12</td>
+<td style="text-align:right">0.97</td>
+</tr>
+<tr>
+<td>地面五国火源日均贡献</td>
+<td style="text-align:right">1.34</td>
+<td style="text-align:right">1.02</td>
+<td style="text-align:right">−0.33</td>
+<td style="text-align:right">0.07</td>
+</tr>
+<tr>
+<td>MDA8 时窗内五国火源贡献</td>
+<td style="text-align:right">1.91</td>
+<td style="text-align:right">1.36</td>
+<td style="text-align:right">−0.55</td>
+<td style="text-align:right">0.07</td>
+</tr>
+<tr>
+<td>2–5 km 五国火源贡献</td>
+<td style="text-align:right">6.37</td>
+<td style="text-align:right">1.76</td>
+<td style="text-align:right">−4.61</td>
+<td style="text-align:right">0.69</td>
+</tr>
+</tbody>
+</table>
+<p>全篇模型差值为 CMAQ 减 CAMx，按未舍入值计算。区域浓度用 ppbv，时间用北京时间。站点评估另用观测原单位。除探空外，高度均指离地高度。</p>
+<blockquote>
+<p><strong>4 月 16 日尤其值得注意。</strong> 两模型的总 MDA8 同时达峰，但五国火源只占当天对应峰值窗臭氧的 1.68% 和 1.21%。两套标记结果都不支持把这一天的区域最高值主要归给五国火源。</p>
+</blockquote>
+<h2>01　比较边界与输入一致性</h2>
+<p>两套模拟均使用实际排放 ACTUAL。五国包括缅甸、老挝、泰国、越南、柬埔寨。本文的“火源”指 GFAS 记录的开放燃烧，其中可能包含农业燃烧。结论不覆盖整个东南亚，也不单指森林野火。</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>CAMx 7.32</th>
+<th>CMAQ 5.3.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>气象</td>
+<td>WRF 4.8.0 经 WRFCAMx</td>
+<td>同一批 WRF 文件经 MCIP 5.1</td>
+</tr>
+<tr>
+<td>水平网格</td>
+<td>108/27 km 双向嵌套，取外域</td>
+<td>108 km 单域</td>
+</tr>
+<tr>
+<td>垂直网格</td>
+<td>合并为 14 层</td>
+<td>保留 23 层</td>
+</tr>
+<tr>
+<td>化学机制</td>
+<td>CB6r4_CF3_SIMPLE_NoEvap</td>
+<td>CB6r3_AE7_AQ</td>
+</tr>
+<tr>
+<td>源解析</td>
+<td>OSAT 火源组各区 O3N 与 O3V 之和</td>
+<td>ISAM 的 O3_SEA、O3_SAS</td>
+</tr>
+<tr>
+<td>五国及南亚</td>
+<td>火源组第 1–5 区、第 6–8 区</td>
+<td>从原火点按区号拆为两个排放流</td>
+</tr>
+<tr>
+<td>起报与终点（UTC）</td>
+<td>3 月 13 日 00 时至 4 月 25 日 00 时</td>
+<td>同期，首个起报时刻为 01 时</td>
+</tr>
+<tr>
+<td>作业</td>
+<td>361813</td>
+<td>364423，43 个模拟日</td>
+</tr>
+</tbody>
+</table>
+<h3>对齐到同一空间和时间</h3>
+<p>裁去 CAMx 边界圈，两个外域均为 51 × 31 个有效格，格距 108 km。两者使用同一 Lambert 投影。原 27 km 网格上大湾区 11 市并集的相交面积按 4 × 4 合并，得到 14 个有权重的外域格。分析期为连续 480 小时。地面取各模型第一层，高空按各层与目标高度带的重叠厚度加权。</p>
+<p>CMAQ 当前版本在小域侧边界把输入归入边界标签，来自外域的五国身份会丢失。采用共同外域可保留从火点到受体的标签。CAMx 仍含内域反馈，两者的水平混合和地形表示不可能完全一致。</p>
+<h3>排放对齐到什么程度</h3>
+<ul>
+<li>两模型复用同一份非火源清单、GFAS 点源及烟羽上下限、OMI 柱臭氧和初边界静态廓线。CMAQ 从原 CAMx 文件转换通量，按 MCIP 逐时层顶分配火排放。初边界 O₃ 为 40 ppbv、CO 为 100 ppbv。</li>
+<li>逐层求和与原火源通量的相对差小于 2 × 10⁻⁷。按日对照 CAMx 分区 NO 排放诊断，五国及南亚最大相对差为 0.117% 和 0.059%。个别差别超出诊断舍入量，原因尚未完全查清。</li>
+<li>物种映射、半小时插值、烟羽实际落层、光解、湍流混合、沉降及化学分配仍不同。比较能发现差异出现在哪里，尚不能把差异全部归给 OSAT 或 ISAM。</li>
+</ul>
+<p>运行日志中，平均与沉降文件初始化有时间和 netCDF −57 提示，气溶胶硝酸盐有 SA_IRR_INIT 提示。本次另行核验了气态 O₃ 输出时间、单位、数值和重启衔接。结论限于所分析的气态污染物。</p>
+<h2>02　站点验证与两次主要污染过程</h2>
+<p>内地九市名录中 85 站有 80 站提供可配对 O₃，覆盖 7 个外域格。香港塔门单列，未纳入九市统计。澳门未纳入站点验证。日值先逐站计算，再对当日有效站等权平均。下图虚线为 160 μg/m³，方便识别高值过程。</p>
+<p><img src="figures/network.png" alt="九市及香港塔门的观测与模拟日最大八小时臭氧" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>站点配对指标</th>
+<th style="text-align:right">样本数</th>
+<th style="text-align:right">观测均值</th>
+<th style="text-align:right">CAMx 均值</th>
+<th style="text-align:right">CMAQ 均值</th>
+<th style="text-align:right">RMSE 两模型</th>
+<th style="text-align:right">r 两模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>九市逐小时</td>
+<td style="text-align:right">37,240</td>
+<td style="text-align:right">66.95</td>
+<td style="text-align:right">68.29</td>
+<td style="text-align:right">84.38</td>
+<td style="text-align:right">37.46 / 48.33</td>
+<td style="text-align:right">0.54 / 0.46</td>
+</tr>
+<tr>
+<td>九市 MDA8</td>
+<td style="text-align:right">1,542</td>
+<td style="text-align:right">97.87</td>
+<td style="text-align:right">99.38</td>
+<td style="text-align:right">126.96</td>
+<td style="text-align:right">39.43 / 54.89</td>
+<td style="text-align:right">0.44 / 0.19</td>
+</tr>
+<tr>
+<td>塔门逐小时</td>
+<td style="text-align:right">455</td>
+<td style="text-align:right">89.78</td>
+<td style="text-align:right">71.06</td>
+<td style="text-align:right">94.46</td>
+<td style="text-align:right">44.01 / 55.80</td>
+<td style="text-align:right">0.34 / 0.38</td>
+</tr>
+<tr>
+<td>塔门 MDA8</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">114.74</td>
+<td style="text-align:right">84.43</td>
+<td style="text-align:right">137.44</td>
+<td style="text-align:right">47.10 / 68.02</td>
+<td style="text-align:right">0.38 / 0.16</td>
+</tr>
+</tbody>
+</table>
+<p>浓度和均方根误差（RMSE）为 μg/m³。并列数值均按 CAMx / CMAQ 排列。表中每个有效站时或站日权重相同。若先求九市站均再比较 20 个日值，观测与模型的 r 为 0.55 / 0.29，低于两模型区域总 MDA8 之间的 0.82。</p>
+<p><strong>16 日抓到峰值，20 日漏掉另一次高值。</strong> 16 日九市站均观测为 190.85，模型为 156.60 / 166.98 μg/m³。20 日观测为 160.34，模型仅为 76.60 / 105.63 μg/m³。相反，6 日观测只有 37.43，模型达到 77.57 / 144.61 μg/m³。强过程低估与清洁日高估可以互相抵消。</p>
+<p>塔门 15 日观测为 142.05，CMAQ 达到 336.03 μg/m³。该异常高值保留在评估中。沿海单站与大范围陆海混合网格的差别很大，塔门小时均值较接近观测的 CMAQ 仍有更大的 RMSE。</p>
+<h2>03　城市差异和高值识别</h2>
+<p>下表按站点所在城市汇总有效站日。平均偏差 MB 为模拟减观测，浓度及误差单位为 μg/m³。九市仅占 7 个网格，多个站点甚至不同城市会共用同一模拟序列。这里衡量粗网格与当地观测的吻合度，无法解析城市内部梯度。</p>
+<table>
+<thead>
+<tr>
+<th>城市</th>
+<th style="text-align:right">站数</th>
+<th style="text-align:right">站日</th>
+<th style="text-align:right">观测 MDA8</th>
+<th style="text-align:right">CAMx MB</th>
+<th style="text-align:right">CMAQ MB</th>
+<th style="text-align:right">CAMx RMSE</th>
+<th style="text-align:right">CMAQ RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广州</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">407</td>
+<td style="text-align:right">97.1</td>
+<td style="text-align:right">+10.6</td>
+<td style="text-align:right">+36.3</td>
+<td style="text-align:right">40.8</td>
+<td style="text-align:right">57.5</td>
+</tr>
+<tr>
+<td>深圳</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">297</td>
+<td style="text-align:right">92.5</td>
+<td style="text-align:right">+0.1</td>
+<td style="text-align:right">+37.5</td>
+<td style="text-align:right">32.8</td>
+<td style="text-align:right">59.8</td>
+</tr>
+<tr>
+<td>佛山</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">158</td>
+<td style="text-align:right">93.0</td>
+<td style="text-align:right">+15.8</td>
+<td style="text-align:right">+42.6</td>
+<td style="text-align:right">44.3</td>
+<td style="text-align:right">62.4</td>
+</tr>
+<tr>
+<td>惠州</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">136</td>
+<td style="text-align:right">98.9</td>
+<td style="text-align:right">+1.9</td>
+<td style="text-align:right">+22.5</td>
+<td style="text-align:right">27.1</td>
+<td style="text-align:right">38.0</td>
+</tr>
+<tr>
+<td>东莞</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">114.2</td>
+<td style="text-align:right">−11.1</td>
+<td style="text-align:right">+9.8</td>
+<td style="text-align:right">44.0</td>
+<td style="text-align:right">46.7</td>
+</tr>
+<tr>
+<td>江门</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">104.5</td>
+<td style="text-align:right">−15.3</td>
+<td style="text-align:right">+7.2</td>
+<td style="text-align:right">49.9</td>
+<td style="text-align:right">53.4</td>
+</tr>
+<tr>
+<td>珠海</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">103.0</td>
+<td style="text-align:right">−16.6</td>
+<td style="text-align:right">+24.8</td>
+<td style="text-align:right">39.6</td>
+<td style="text-align:right">57.8</td>
+</tr>
+<tr>
+<td>肇庆</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">88.0</td>
+<td style="text-align:right">+12.6</td>
+<td style="text-align:right">+33.5</td>
+<td style="text-align:right">37.6</td>
+<td style="text-align:right">52.8</td>
+</tr>
+<tr>
+<td>中山</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">100.2</td>
+<td style="text-align:right">−10.8</td>
+<td style="text-align:right">+11.4</td>
+<td style="text-align:right">39.0</td>
+<td style="text-align:right">46.1</td>
+</tr>
+</tbody>
+</table>
+<p>CAMx 在广州、佛山和肇庆偏高，在珠海、江门、东莞和中山偏低，九市合并后平均偏差只有 +1.51。CMAQ 在九市均偏高，尤其是佛山、深圳、广州。<strong>CAMx 在九市各自的 RMSE 均较小，但江门的平均值更接近 CMAQ。</strong></p>
+<h3>报对了多少个高值站日</h3>
+<p>以未舍入 MDA8 严格大于 160 μg/m³ 做过程诊断。1,542 个有效站日中观测高值有 135 个。命中率为命中数除以观测高值数，空报比例为空报数除以模拟高值数。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align:right">模拟高值</th>
+<th style="text-align:right">命中</th>
+<th style="text-align:right">漏报</th>
+<th style="text-align:right">空报</th>
+<th style="text-align:right">命中率</th>
+<th style="text-align:right">空报比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAMx</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">33.3%</td>
+<td style="text-align:right">46.4%</td>
+</tr>
+<tr>
+<td>CMAQ</td>
+<td style="text-align:right">143</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">92</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">31.9%</td>
+<td style="text-align:right">69.9%</td>
+</tr>
+</tbody>
+</table>
+<p>CMAQ 模拟高值总数接近观测，但只有 43 个在同站同日命中。20 日观测有 43 个高值站日，两模型全部漏报。6 日观测无一超过阈值，CMAQ 有 25 个空报。去掉 16 日和 20 日后，两模型站日 RMSE 仍为 33.06 / 54.30 μg/m³。结果并非由这两天单独决定。</p>
+<p>这些计数用于诊断本过程，不用于合规评价。共享网格和连续天气过程使样本彼此相关，不能把 1,542 个站日视为相互独立的重复实验。</p>
+<h2>04　日变化、NO₂ 和 CO</h2>
+<p>九市小时臭氧偏差在白天拉开。按北京时间的小时起点分组，08–19 时 CAMx 和 CMAQ 的平均偏差为 +3.65 / +28.34 μg/m³，其余时段为 −0.98 / +6.52 μg/m³。<strong>CMAQ 的高估主要在日间增强，夜间也存在偏高。</strong></p>
+<p><img src="figures/diurnal.png" alt="九市臭氧二氧化氮和一氧化碳的逐小时合成曲线" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>污染物与分组</th>
+<th style="text-align:right">站时</th>
+<th style="text-align:right">观测</th>
+<th style="text-align:right">CAMx</th>
+<th style="text-align:right">CMAQ</th>
+<th style="text-align:right">归一化偏差 NMB</th>
+<th style="text-align:right">小时 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O₃，08–19 时</td>
+<td style="text-align:right">18,623</td>
+<td style="text-align:right">83.50</td>
+<td style="text-align:right">87.15</td>
+<td style="text-align:right">111.85</td>
+<td style="text-align:right">+4% / +34%</td>
+<td style="text-align:right">0.50 / 0.36</td>
+</tr>
+<tr>
+<td>O₃，20–07 时</td>
+<td style="text-align:right">18,617</td>
+<td style="text-align:right">50.39</td>
+<td style="text-align:right">49.41</td>
+<td style="text-align:right">56.91</td>
+<td style="text-align:right">−2% / +13%</td>
+<td style="text-align:right">0.29 / 0.19</td>
+</tr>
+<tr>
+<td>NO₂，全时段</td>
+<td style="text-align:right">37,328</td>
+<td style="text-align:right">25.17</td>
+<td style="text-align:right">16.28</td>
+<td style="text-align:right">18.04</td>
+<td style="text-align:right">−35% / −28%</td>
+<td style="text-align:right">0.15 / 0.04</td>
+</tr>
+<tr>
+<td>CO，全时段</td>
+<td style="text-align:right">37,356</td>
+<td style="text-align:right">0.643</td>
+<td style="text-align:right">0.250</td>
+<td style="text-align:right">0.276</td>
+<td style="text-align:right">−61% / −57%</td>
+<td style="text-align:right">0.18 / 0.07</td>
+</tr>
+</tbody>
+</table>
+<p>O₃ 和 NO₂ 用 μg/m³，CO 用 mg/m³。NMB 为偏差总和除以观测总和。各物种独立选取有效记录，两模型使用相同记录。</p>
+<h3>午后高估和低值背景</h3>
+<p>九市观测的平均日变化在 14 时达到 103.25 μg/m³。CAMx 在 13 时达 110.65，CMAQ 在 14 时达 134.59。CMAQ 的平均峰时接近观测，但从上午开始增长过快，到 20 时仍比观测高约 28 μg/m³。</p>
+<p>两模型在站点均低估 NO₂ 和 CO。108 km 网格会稀释城市局地排放，排放清单和边界层混合也可能造成偏差。CO 低估不能直接换算为五国火源漏排比例，因为站点 CO 还包含其他排放与输送背景。</p>
+<p>在大湾区面积加权的各自臭氧峰值窗内，NO 为 0.66 / 0.32 ppbv，NO₂ 为 2.94 / 1.70 ppbv。CMAQ 较低的 NO 与较高的臭氧同时出现，值得检查 NO 滴定和混合。仅凭这些浓度无法区分滴定减弱、净光化学生成增强及背景输送变化。</p>
+<h2>05　香港与河内臭氧探空</h2>
+<p>三次放球共得到 62 个共同气压层样本。图中浅色带为海拔 2–5 km。按放球后经过时间和探空气球实际经纬度取所在小时与网格，将模型浓度插值到观测气压。表中每次放球各有 10 个带内样本。</p>
+<p><img src="figures/sondes.png" alt="香港两次和河内一次探空的观测与模式臭氧廓线" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>2–5 km 海拔</th>
+<th style="text-align:right">观测</th>
+<th style="text-align:right">CAMx</th>
+<th style="text-align:right">CMAQ</th>
+<th style="text-align:right">MB 两模型</th>
+<th style="text-align:right">RMSE 两模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 月 6 日香港</td>
+<td style="text-align:right">98.78</td>
+<td style="text-align:right">61.90</td>
+<td style="text-align:right">60.23</td>
+<td style="text-align:right">−36.88 / −38.55</td>
+<td style="text-align:right">44.20 / 45.70</td>
+</tr>
+<tr>
+<td>4 月 7 日河内</td>
+<td style="text-align:right">92.56</td>
+<td style="text-align:right">90.37</td>
+<td style="text-align:right">84.52</td>
+<td style="text-align:right">−2.19 / −8.04</td>
+<td style="text-align:right">13.81 / 21.78</td>
+</tr>
+<tr>
+<td>4 月 12 日香港</td>
+<td style="text-align:right">91.67</td>
+<td style="text-align:right">67.93</td>
+<td style="text-align:right">65.56</td>
+<td style="text-align:right">−23.74 / −26.12</td>
+<td style="text-align:right">27.71 / 29.11</td>
+</tr>
+</tbody>
+</table>
+<p>单位为 ppbv。沿气压取样的单次探空均值与区域全天按厚度加权的 2–5 km 均值不同，二者不直接相减。</p>
+<p><strong>香港两次均有高空低估。</strong> 6 日约 4.07 km 处观测为 134.48 ppbv，CAMx 和 CMAQ 仅有 63.70 和 60.95 ppbv。12 日两模型在高空的均值仍低约 24–26 ppbv。两模型之间只有几 ppbv 的差别，远小于各自与观测的差距。</p>
+<p>河内 7 日 CAMx 的层均值接近观测，层内 RMSE 仍达 13.81 ppbv。三次剖面都提示需关注垂直结构。探空测得总 O₃，没有五国火源身份信息。放球时次也没有覆盖两模型的全部火源峰值日，无法单独验证任一标签的绝对量。</p>
+<h2>06　两模型有多接近，离观测又有多远</h2>
+<p>把同一条观测放在横轴，两模型各画一个点。灰色竖线越短，两模型越接近。点越靠近虚线，模拟越接近观测。香港高臭氧层的两种颜色常常贴在一起，却同时落在虚线下方。</p>
+<p><img src="figures/paired.png" alt="同一观测下的两模型浓度，九市站均及香港和河内探空" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>共同样本</th>
+<th style="text-align:right">数量</th>
+<th style="text-align:right">模型间均方根差</th>
+<th style="text-align:right">CAMx 对观测 RMSE</th>
+<th style="text-align:right">CMAQ 对观测 RMSE</th>
+<th style="text-align:right">同向偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>九市 O₃ 站时</td>
+<td style="text-align:right">37,240</td>
+<td style="text-align:right">28.76</td>
+<td style="text-align:right">37.46</td>
+<td style="text-align:right">48.33</td>
+<td style="text-align:right">79%</td>
+</tr>
+<tr>
+<td>九市 MDA8 站日</td>
+<td style="text-align:right">1,542</td>
+<td style="text-align:right">35.71</td>
+<td style="text-align:right">39.43</td>
+<td style="text-align:right">54.89</td>
+<td style="text-align:right">76%</td>
+</tr>
+<tr>
+<td>九市站均 MDA8</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">30.78</td>
+<td style="text-align:right">30.33</td>
+<td style="text-align:right">46.09</td>
+<td style="text-align:right">80%</td>
+</tr>
+<tr>
+<td>香港 6 日探空</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">2.11</td>
+<td style="text-align:right">44.20</td>
+<td style="text-align:right">45.70</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>香港 12 日探空</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">4.48</td>
+<td style="text-align:right">27.71</td>
+<td style="text-align:right">29.11</td>
+<td style="text-align:right">90%</td>
+</tr>
+<tr>
+<td>香港两次合并</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">3.50</td>
+<td style="text-align:right">36.88</td>
+<td style="text-align:right">38.32</td>
+<td style="text-align:right">95%</td>
+</tr>
+<tr>
+<td>河内 7 日探空</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">9.67</td>
+<td style="text-align:right">13.81</td>
+<td style="text-align:right">21.78</td>
+<td style="text-align:right">80%</td>
+</tr>
+</tbody>
+</table>
+<p>地面为 μg/m³，探空为海拔 2–5 km 的 ppbv。模型间均方根差取两模型配对差值的平方均值再开方。同向偏差为两者均高于或均低于同一观测的样本比例。不同高度的样本来自同一条剖面，不能视为独立放球。</p>
+<p><strong>香港高空的共同误差远大于模式间差异。</strong> 两次探空共 20 个配对层次，19 个两模型均偏低。平均偏差为 −30.31 / −32.33 ppbv，模型间均方根差约为各自观测 RMSE 的十分之一。河内有 5 个层次共同偏低，误差随高度改变方向。三次放球合并的 RMSE 为 31.15 / 33.72 ppbv，只有三条剖面，不能据此判断长期表现。</p>
+<p><strong>地面趋势相似，误差大小仍有区别。</strong> 九市站均 MDA8 的模型间 r 为 0.83，20 天中有 16 天同向偏离观测。逐站逐日比较，CAMx 有 67.3% 的绝对误差较小。两模型共同漏掉的高值过程和 CMAQ 的日间正偏差都值得保留在结论中。</p>
+<h2>07　总臭氧的空间分布</h2>
+<p>两个模式给出的 20 日平均空间格局相似，偏差随高度改变方向。大湾区 14 个相交格中，CMAQ 的地面 MDA8 全部高于 CAMx，2–5 km 总 O₃ 全部低于 CAMx。按日比较面积均值，20 天的差值也分别始终为正和为负。</p>
+<p><img src="figures/map_O3.png" alt="地面与高空臭氧模拟及实测参照，站点观测分布与同站模拟偏差" loading="lazy" /></p>
+<p>前两行单位 ppbv，同一行前两图共用色标，右列为模型差。白框为观测参照，含九市站日均值及香港两次、河内一次探空的 2–5 km 海拔均值。探空取样时间和高度与地图不同，逐层配对见第 05 节。星号示意大湾区，圆点示意河内。底图来自 Natural Earth。</p>
+<p>末行放大九市与塔门，依次为各站有效日观测均值、CAMx 和 CMAQ 的同站平均偏差（μg/m³）。三角形为不足 15 个有效日的站点。下表的空间 r 使用全域 1,581 格的 20 日均值。</p>
+<table>
+<thead>
+<tr>
+<th>总 O₃ 指标</th>
+<th style="text-align:right">全域空间 r</th>
+<th style="text-align:right">CMAQ 较高的格数</th>
+<th style="text-align:right">大湾区日峰 CAMx</th>
+<th style="text-align:right">大湾区日峰 CMAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面日均</td>
+<td style="text-align:right">0.89</td>
+<td style="text-align:right">1,021</td>
+<td style="text-align:right">52.18，16 日</td>
+<td style="text-align:right">53.19，8 日</td>
+</tr>
+<tr>
+<td>地面 MDA8</td>
+<td style="text-align:right">0.96</td>
+<td style="text-align:right">1,088</td>
+<td style="text-align:right">75.37，16 日</td>
+<td style="text-align:right">76.29，16 日</td>
+</tr>
+<tr>
+<td>2–5 km 日均</td>
+<td style="text-align:right">0.95</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">78.91，13 日</td>
+<td style="text-align:right">76.00，13 日</td>
+</tr>
+</tbody>
+</table>
+<h3>从中南半岛到华南沿海</h3>
+<p>16–23°N、96–102°E 内，地面 MDA8 的两模型平均差只有 +0.86 ppbv。18–24°N、108–114°E 内，差值扩大到 +8.03 ppbv。按大湾区城市边界加权后为 +11.06 ppbv。相应高空差值为 −5.31、−4.00、−3.12 ppbv。</p>
+<p>地面全天均值差 +6.69 ppbv，小于 MDA8 的差值。这与站点日间偏差比夜间大的特征吻合。地面全天日均峰值日期也不同，说明“峰值日期一致”的判断应限定到具体指标。</p>
+<h2>08　五国火源贡献的空间分布</h2>
+<p><strong>2–5 km 五国火源贡献的全域空间 r 达 0.97，但全部 1,581 格的时段均值都由 CAMx 给出更高数值。</strong> 两模型对高值区位置有较好共识，对贡献量级分歧很大。地面空间 r 为 0.87，CMAQ 在 163 格较高，其中包括大湾区的 4 个相交格。</p>
+<p><img src="figures/map_SEA.png" alt="五国火源在地面和高空的平均臭氧贡献及模型差值地图" loading="lazy" /></p>
+<p>上排为地面全天均值，下排为 2–5 km 全天均值。单位、差值方向和图上标志同前页。色标三角端表示超出显示范围的值，统计使用完整数值。</p>
+<table>
+<thead>
+<tr>
+<th>经纬度范围</th>
+<th style="text-align:right">格数</th>
+<th style="text-align:right">地面 CAMx / CMAQ</th>
+<th style="text-align:right">高空 CAMx / CMAQ</th>
+<th style="text-align:right">高空差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96–102°E，16–23°N</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">10.45 / 3.45</td>
+<td style="text-align:right">10.82 / 2.58</td>
+<td style="text-align:right">−8.24</td>
+</tr>
+<tr>
+<td>102–108°E，16–23°N</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right">10.65 / 4.20</td>
+<td style="text-align:right">15.66 / 4.34</td>
+<td style="text-align:right">−11.32</td>
+</tr>
+<tr>
+<td>108–114°E，18–24°N</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right">2.45 / 1.43</td>
+<td style="text-align:right">10.13 / 2.67</td>
+<td style="text-align:right">−7.45</td>
+</tr>
+<tr>
+<td>114–120°E，18–24°N</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">0.50 / 0.61</td>
+<td style="text-align:right">6.10 / 1.61</td>
+<td style="text-align:right">−4.49</td>
+</tr>
+<tr>
+<td>大湾区 11 市相交面积</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">1.34 / 1.02</td>
+<td style="text-align:right">6.37 / 1.76</td>
+<td style="text-align:right">−4.61</td>
+</tr>
+</tbody>
+</table>
+<p>经纬度框按格心落入、下界含上界不含、各格等权统计，包含海面。它们用于描述地理梯度，不能当作烟羽连续经过的输送路径。</p>
+<p>102–108°E 一带的高空差值已经超过 11 ppbv，明显大于大湾区。因而只在大湾区排查近地混合，会忽略源区附近已经出现的差异。应同时核实火点注入后的分层、源区臭氧生成及标签分配。</p>
+<h2>09　垂直结构与逐日演变</h2>
+<p>左列为大湾区 20 天平均廓线。上排中图为香港 6 日和 12 日探空及同时同地模拟，按气压层对两次剖面取平均，纵轴为海拔。右侧色块为区域每 500 m 离地高度带的逐日差值，红色代表 CMAQ 较高，蓝色代表 CAMx 较高，色标限于 ±15 ppbv。</p>
+<p><img src="figures/vertical.png" alt="香港两次实测与配对模拟廓线及大湾区总臭氧和火源贡献时高差值" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>离地高度</th>
+<th style="text-align:right">总 O₃ 两模型</th>
+<th style="text-align:right">总 O₃ 差值</th>
+<th style="text-align:right">五国贡献两模型</th>
+<th style="text-align:right">五国贡献差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–0.5 km</td>
+<td style="text-align:right">42.01 / 48.49</td>
+<td style="text-align:right">+6.48</td>
+<td style="text-align:right">1.80 / 1.19</td>
+<td style="text-align:right">−0.62</td>
+</tr>
+<tr>
+<td>1.0–1.5 km</td>
+<td style="text-align:right">59.33 / 61.52</td>
+<td style="text-align:right">+2.19</td>
+<td style="text-align:right">8.38 / 3.18</td>
+<td style="text-align:right">−5.20</td>
+</tr>
+<tr>
+<td>1.5–2.0 km</td>
+<td style="text-align:right">63.65 / 65.26</td>
+<td style="text-align:right">+1.61</td>
+<td style="text-align:right">11.04 / 3.70</td>
+<td style="text-align:right">−7.33</td>
+</tr>
+<tr>
+<td>2.0–2.5 km</td>
+<td style="text-align:right">66.40 / 67.22</td>
+<td style="text-align:right">+0.82</td>
+<td style="text-align:right">11.09 / 3.41</td>
+<td style="text-align:right">−7.68</td>
+</tr>
+<tr>
+<td>3.0–3.5 km</td>
+<td style="text-align:right">67.01 / 65.53</td>
+<td style="text-align:right">−1.48</td>
+<td style="text-align:right">6.63 / 1.82</td>
+<td style="text-align:right">−4.81</td>
+</tr>
+<tr>
+<td>4.5–5.0 km</td>
+<td style="text-align:right">72.74 / 64.79</td>
+<td style="text-align:right">−7.95</td>
+<td style="text-align:right">2.61 / 0.70</td>
+<td style="text-align:right">−1.92</td>
+</tr>
+</tbody>
+</table>
+<p>浓度为 ppbv，表中数值由显示精度舍入。首行代表 500 m 厚度平均，与模型第一层地面值不同。重复分带不能恢复原垂直网格没有解析的细层。</p>
+<p><strong>两模型的火源增强层相邻。</strong> CAMx 的最大带均贡献在 2.0–2.5 km，CMAQ 在 1.5–2.0 km。即便向下考察 1.5–2.0 km，贡献仍相差约三倍。总臭氧在 2.0–2.5 km 只差约 0.8 ppbv，同一高度的五国标签却相差约 7.7 ppbv，说明其他来源的分配抵消了部分标签差异。</p>
+<h2>10　把南亚加入后，哪些结论改变了</h2>
+<p>五国以外的南亚三区为印度东北八邦及孟加拉国和不丹、尼泊尔及印度北阿坎德邦、印度其余地区。下图将五国和原八区分别统计。地面峰值窗按各模型各格点总 O₃ 的最大 8 小时窗选取。</p>
+<p><img src="tagged.png" alt="东南亚五国和包含南亚三区的八区逐日标签对照" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>火源范围及指标</th>
+<th style="text-align:right">均值 CAMx / CMAQ</th>
+<th style="text-align:right">CAMx 峰值及日期</th>
+<th style="text-align:right">CMAQ 峰值及日期</th>
+<th style="text-align:right">日 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五国，2–5 km</td>
+<td style="text-align:right">6.37 / 1.76</td>
+<td style="text-align:right">11.45，7 日</td>
+<td style="text-align:right">3.66，14 日</td>
+<td style="text-align:right">0.69</td>
+</tr>
+<tr>
+<td>五国，地面</td>
+<td style="text-align:right">1.34 / 1.02</td>
+<td style="text-align:right">2.74，18 日</td>
+<td style="text-align:right">2.48，21 日</td>
+<td style="text-align:right">0.07</td>
+</tr>
+<tr>
+<td>五国，峰值窗</td>
+<td style="text-align:right">1.91 / 1.36</td>
+<td style="text-align:right">3.87，18 日</td>
+<td style="text-align:right">3.79，21 日</td>
+<td style="text-align:right">0.07</td>
+</tr>
+<tr>
+<td>八区，2–5 km</td>
+<td style="text-align:right">7.89 / 2.45</td>
+<td style="text-align:right">16.04，13 日</td>
+<td style="text-align:right">4.93，14 日</td>
+<td style="text-align:right">0.69</td>
+</tr>
+<tr>
+<td>八区，地面</td>
+<td style="text-align:right">1.50 / 1.16</td>
+<td style="text-align:right">3.33，18 日</td>
+<td style="text-align:right">2.67，21 日</td>
+<td style="text-align:right">0.06</td>
+</tr>
+<tr>
+<td>八区，峰值窗</td>
+<td style="text-align:right">2.13 / 1.54</td>
+<td style="text-align:right">4.72，18 日</td>
+<td style="text-align:right">4.01，21 日</td>
+<td style="text-align:right">0.06</td>
+</tr>
+</tbody>
+</table>
+<p>贡献单位为 ppbv。CAMx 13 日高空五国贡献为 10.19，南亚增加 5.86，推动八区合计超过 7 日。CMAQ 的两种范围都在 14 日达峰。原 CAMx 27 km 结果中，五国和八区的高空峰值也分别在 7 日和 13 日，地面均在 18 日。</p>
+<p><strong>两模式共同支持高空贡献较大且先达峰。</strong> 五国高空日均贡献超过地面的天数为 19 / 16 天，时段均值为地面的 4.74 / 1.73 倍。两个峰相隔 11 / 7 天，无法从两个极值认定是同一团空气，也不能把这个间隔解释为下沉时间。</p>
+<h2>11　总浓度差异主要记在哪些来源</h2>
+<p>首行以九市有效站日对照观测与两模型。下方两图叠加大湾区面积加权的地面 MDA8 窗内标签。其他来源包括非火源和八区以外火源。两种方法对反应产物的分配有别，尤其需要谨慎解释初始条件和外边界标签。</p>
+<p><img src="figures/sources.png" alt="九市观测与模拟的MDA8及大湾区对应窗口各类来源逐日堆叠" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>20 天平均，ppbv</th>
+<th style="text-align:right">峰值窗 CAMx</th>
+<th style="text-align:right">峰值窗 CMAQ</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">2–5 km CAMx</th>
+<th style="text-align:right">2–5 km CMAQ</th>
+<th style="text-align:right">差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>东南亚五国火源</td>
+<td style="text-align:right">1.91</td>
+<td style="text-align:right">1.36</td>
+<td style="text-align:right">−0.55</td>
+<td style="text-align:right">6.37</td>
+<td style="text-align:right">1.76</td>
+<td style="text-align:right">−4.61</td>
+</tr>
+<tr>
+<td>南亚三区火源</td>
+<td style="text-align:right">0.22</td>
+<td style="text-align:right">0.19</td>
+<td style="text-align:right">−0.03</td>
+<td style="text-align:right">1.52</td>
+<td style="text-align:right">0.69</td>
+<td style="text-align:right">−0.83</td>
+</tr>
+<tr>
+<td>其他来源</td>
+<td style="text-align:right">27.47</td>
+<td style="text-align:right">25.56</td>
+<td style="text-align:right">−1.91</td>
+<td style="text-align:right">15.91</td>
+<td style="text-align:right">15.70</td>
+<td style="text-align:right">−0.21</td>
+</tr>
+<tr>
+<td>外边界 BC</td>
+<td style="text-align:right">20.22</td>
+<td style="text-align:right">26.78</td>
+<td style="text-align:right">+6.56</td>
+<td style="text-align:right">44.95</td>
+<td style="text-align:right">43.77</td>
+<td style="text-align:right">−1.18</td>
+</tr>
+<tr>
+<td>初始条件 IC</td>
+<td style="text-align:right">0.004</td>
+<td style="text-align:right">6.98</td>
+<td style="text-align:right">+6.98</td>
+<td style="text-align:right">0.008</td>
+<td style="text-align:right">3.66</td>
+<td style="text-align:right">+3.66</td>
+</tr>
+<tr>
+<td>标签合计减总量</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">−0.024</td>
+<td style="text-align:right">−0.024</td>
+<td style="text-align:right">≈0</td>
+<td style="text-align:right">−0.049</td>
+<td style="text-align:right">−0.049</td>
+</tr>
+<tr>
+<td>总 O₃</td>
+<td style="text-align:right">49.83</td>
+<td style="text-align:right">60.89</td>
+<td style="text-align:right">+11.06</td>
+<td style="text-align:right">68.76</td>
+<td style="text-align:right">65.64</td>
+<td style="text-align:right">−3.12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CMAQ 地面峰值窗总量高 11.06 ppbv，五国火源反而少 0.55 ppbv。</strong> IC 与 BC 合计多约 13.54 ppbv，抵消了其他分项的负差。高空八区标签少 5.44 ppbv，但总臭氧只少 3.12 ppbv，部分差距被较高的 IC 标签抵消。</p>
+<p>CMAQ 的峰值窗 IC 从前十天的 11.45 降到后十天的 2.52 ppbv。同期 BC 从 23.85 升到 29.71，CAMx 的 BC 则从 24.57 降到 15.87。两模型后十天的总 MDA8 仍差 11.44 ppbv。这个变化提示需追查初始化和边界追踪，不能简单扣掉 IC 来“校正”结果。以上是标签的算术分解，不能解释为改动边界条件会使臭氧等量变化。</p>
+<h2>12　换时窗、分时段后，判断是否稳定</h2>
+<h3>固定同一个 8 小时时窗</h3>
+<p>先按两模型各自逐格逐日的总 O₃ 找到峰值窗，再分别强制两模型共用 CAMx 或 CMAQ 选出的窗。按大湾区面积与日期加权，两模型仅 50.2% 的格日选中同一窗，起始时刻平均相差 0.90 小时。</p>
+<table>
+<thead>
+<tr>
+<th>时窗选择</th>
+<th style="text-align:right">总 O₃ 两模型</th>
+<th style="text-align:right">五国贡献两模型</th>
+<th style="text-align:right">贡献日 r</th>
+<th>五国贡献峰日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>各自选窗</td>
+<td style="text-align:right">49.83 / 60.89</td>
+<td style="text-align:right">1.91 / 1.36</td>
+<td style="text-align:right">0.072</td>
+<td>18 日 / 21 日</td>
+</tr>
+<tr>
+<td>共用 CAMx 窗</td>
+<td style="text-align:right">49.83 / 60.09</td>
+<td style="text-align:right">1.91 / 1.33</td>
+<td style="text-align:right">0.082</td>
+<td>18 日 / 21 日</td>
+</tr>
+<tr>
+<td>共用 CMAQ 窗</td>
+<td style="text-align:right">49.34 / 60.89</td>
+<td style="text-align:right">1.89 / 1.36</td>
+<td style="text-align:right">0.045</td>
+<td>18 日 / 21 日</td>
+</tr>
+</tbody>
+</table>
+<p>浓度单位为 ppbv。共用时窗时，另一模型的 8 小时平均值未必是其当日最大值。换窗后相关仍很低，峰日不变。地面标签不同步不能主要归因于选窗。</p>
+<h3>前后十天并不相同</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">5–14 日两模型</th>
+<th style="text-align:right">日 r</th>
+<th style="text-align:right">15–24 日两模型</th>
+<th style="text-align:right">日 r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总 O₃ MDA8</td>
+<td style="text-align:right">51.05 / 61.73</td>
+<td style="text-align:right">0.52</td>
+<td style="text-align:right">48.61 / 60.05</td>
+<td style="text-align:right">0.94</td>
+</tr>
+<tr>
+<td>五国，2–5 km</td>
+<td style="text-align:right">6.81 / 1.78</td>
+<td style="text-align:right">0.53</td>
+<td style="text-align:right">5.93 / 1.74</td>
+<td style="text-align:right">0.85</td>
+</tr>
+<tr>
+<td>五国，地面</td>
+<td style="text-align:right">1.11 / 0.87</td>
+<td style="text-align:right">−0.71</td>
+<td style="text-align:right">1.58 / 1.17</td>
+<td style="text-align:right">0.47</td>
+</tr>
+<tr>
+<td>五国，地面峰值窗</td>
+<td style="text-align:right">1.69 / 1.20</td>
+<td style="text-align:right">−0.77</td>
+<td style="text-align:right">2.12 / 1.51</td>
+<td style="text-align:right">0.45</td>
+</tr>
+</tbody>
+</table>
+<p>两模型均显示后十天地面五国贡献升高。前十天峰值窗贡献的变化方向多相反，例如 12 日为 3.42 / 0.71 ppbv。后十天部分同步，但 18 日仍是 3.87 / 1.14 ppbv，21 日则是 3.13 / 3.79 ppbv。每段只有十天，相关仅描述本次过程。</p>
+<h3>观测样本和标签闭合检查</h3>
+<table>
+<thead>
+<tr>
+<th>九市 MDA8 取样方式</th>
+<th style="text-align:right">样本数</th>
+<th style="text-align:right">MB 两模型，μg/m³</th>
+<th style="text-align:right">RMSE 两模型，μg/m³</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部有效站日</td>
+<td style="text-align:right">1,542</td>
+<td style="text-align:right">+1.51 / +29.08</td>
+<td style="text-align:right">39.43 / 54.89</td>
+</tr>
+<tr>
+<td>仅 24 小时完整站日</td>
+<td style="text-align:right">1,269</td>
+<td style="text-align:right">+1.18 / +28.96</td>
+<td style="text-align:right">38.98 / 54.85</td>
+</tr>
+<tr>
+<td>模拟同步屏蔽观测缺时</td>
+<td style="text-align:right">1,541</td>
+<td style="text-align:right">+1.64 / +29.19</td>
+<td style="text-align:right">39.35 / 54.89</td>
+</tr>
+<tr>
+<td>先在同格平均，再按有效格日等权</td>
+<td style="text-align:right">138</td>
+<td style="text-align:right">+0.49 / +24.48</td>
+<td style="text-align:right">35.06 / 48.20</td>
+</tr>
+</tbody>
+</table>
+<p>CMAQ 42 次跨日重启的五个 O₃ 标签逐格衔接。相交格各层逐小时的标签合计与总 O₃ 最大绝对偏差为 6.306 ppbv，区域地面和高空日均最大绝对偏差为 0.591 / 0.483 ppbv。将各格层标签按比例缩放至总 O₃ 后，五国和八区共六项均值变化均小于 0.001 ppbv，峰日不变。正文保留原标签。</p>
+<h2>13　可用于论文的结论与后续检验</h2>
+<h3>哪些结论有两套模型支持</h3>
+<blockquote>
+<p>两套模型再现了相近的区域总臭氧演变，但均明显低估了香港两次探空中的 2–5 km 高臭氧层。地面总臭氧的主要峰日一致，九市配对验证中 CAMx 的 RMSE 较小。在 2023 年 4 月 5–24 日的实际排放模拟中，东南亚五国开放燃烧对大湾区臭氧的标记贡献主要在低对流层增强。两套模型给出的 2–5 km 平均贡献为 1.76–6.37 ppbv，均高于各自地面平均贡献。地面总臭氧 MDA8 时窗内，五国火源贡献均值为 1.36–1.91 ppbv，相当于相应总 MDA8 均值的 2.23%–3.83%。两模型对地面总臭氧峰值日期的判断一致，但对火源贡献峰值的日期及高空贡献强度存在明显分歧。</p>
+</blockquote>
+<p>以上范围仅表示两套配置的结果跨度，不能解释为统计置信区间。平均占比用贡献均值除以总量均值。CAMx 高空五国贡献约为 CMAQ 的 3.62 倍，两者绝对差 4.61 ppbv。地面峰值窗的时段平均值较接近，逐日相关性却很弱。建议在正文并列给出两套结果和各自峰日，避免用单一倍数或单一滞后天数代表整个过程。</p>
+<h3>哪些推论证据不足</h3>
+<ul>
+<li>不能将 4 月 13 日 CAMx 八区高空峰值直接归为东南亚五国峰值。加入南亚改变了高空峰值日期。</li>
+<li>不能因 CAMx 的九市站点总臭氧误差较小，就把其高空火源标签作为真值。香港两次高空臭氧低估是两套模拟共有的问题。</li>
+<li>两套实际排放标记均可直接回答各自方法下的来源贡献。本次没有新增关火情景。若问题换成异常火情相对常年使臭氧增加还是减少，需要另用<a href="../../library/gba-camx732-osat-lag/report.html">原研究的反事实模拟</a>。不能将这里的正标签直接解释为净增量。</li>
+</ul>
+<h3>最有辨别力的后续核查</h3>
+<ol>
+<li><strong>追踪 IC 和 BC。</strong> 首先核对 CMAQ 初始化和输送、化学步骤中的标签分配，比较延长预热后的 IC 衰减。分别检查 6 日高估和 20 日漏报时的边界输入、风向和混合层高度。</li>
+<li><strong>沿源区到受体检查烟羽。</strong> 对照 7、13、14 日五国火点的分层排放、CO、含氮物种和臭氧，在 1.5–2.5 km 重点比较源区附近与华南沿岸。结合探空判断模式能否保持实际高值层的高度与厚度。</li>
+<li><strong>隔离结构差异。</strong> 先用单域、尽可能一致的垂直分层和排放插值检查嵌套与层厚效应，再对照生成、损失和沉降诊断。现有对比不支持把全部差异归因于某一个化学机制或某一种标记算法。</li>
+</ol>
+<h2>14　计算口径与数据索引</h2>
+<h3>时间、单位与观测配对</h3>
+<p>分析区间为北京时间 4 月 5 日 00 时至 25 日 00 时，右端不含。逐小时模拟以区间起点标时。内地采用 ObservationHub 保存的 CNEMC 逐站小时表和 2022 年 2 月 13 日起的站表，香港采用 EPD 2023 年 4 月逐时 XML 中的 Tap Mun。按项目口径把站点报时作为区间终点，回移一小时。剔除负值和缺测，不对观测补值。按经纬度取共同投影下所在格，不按拟合优度挑站。</p>
+<p>模型 ppmv 先乘 1,000 转 ppbv，再按理想气体关系换算质量浓度。采用 101,325 Pa，内地按 298.15 K、塔门按 293 K 换算。O₃、NO₂ 和 CO 摩尔质量分别取 48、46.01 和 28.01 g/mol。塔门仅评估 O₃。Pearson r 反映同步程度，MB、MAE、RMSE 分别为平均偏差、平均绝对误差、均方根误差。</p>
+<p>逐个本地日有 17 个日内完整的 8 小时窗。观测每窗至少 6 个有效小时，每日至少 14 个有效窗或有效窗峰值超过 160 μg/m³。主表在有效站日使用模拟完整 24 小时，另列按观测时次屏蔽结果。区域计算先逐日逐格选总 O₃ 峰值窗，再取同窗标签，最后按面积平均。</p>
+<p>香港 4 月 6、12 日探空按臭氧分压和总压换算体积混合比，河内 4 月 7 日采用 SHADOZ V06。每 25 hPa 在 500–1,000 hPa 间取最近观测，容差 2 hPa，两模型均覆盖时才保留。逐个配对柱检查气压单调性，线性插值且不外推。4 月 20 日 CAMx 北缘一格有两个逐小时气压柱局部非单调，位于大湾区外且不涉及探空。区域分层采用已核查的层顶高度。</p>
+<h3>配套数据</h3>
+<p>可从 Reports 同名网页的本节下载下列图表数据与核验记录。</p>
+<ul>
+<li><strong>观测验证</strong>　<a href="tables/coverage.csv">站点覆盖</a> · <a href="tables/station_days.csv">站日配对</a> · <a href="tables/station_map.csv">站点空间偏差</a> · <a href="tables/scores.csv">完整评分</a> · <a href="tables/paired_errors.csv">共同偏差</a> · <a href="tables/cities.csv">城市</a> · <a href="tables/high_days.csv">高值命中</a> · <a href="tables/network.csv">逐时与逐日站均</a> · <a href="tables/diurnal.csv">日变化</a></li>
+<li><strong>垂直验证</strong>　<a href="tables/sondes.csv">探空逐层配对</a> · <a href="tables/sonde_scores.csv">探空评分</a> · <a href="tables/obs_hashes.json">地面文件摘要</a> · <a href="tables/sonde_hashes.json">探空文件摘要</a></li>
+<li><strong>时空分布</strong>　<a href="tables/maps.csv">共同网格均值与权重</a> · <a href="tables/boxes.csv">经纬度框</a> · <a href="tables/profiles.csv">逐日廓线</a> · <a href="tables/area_daily.csv">区域逐日分项</a> · <a href="tables/periods.csv">前后十天</a></li>
+<li><strong>源解析</strong>　<a href="tables/summary.csv">统计汇总</a> · <a href="tables/partition.csv">标签分项</a> · <a href="tables/windows.csv">固定时窗</a> · <a href="tables/timing.csv">时窗错位</a> · <a href="tables/camx_daily.csv">CAMx 日值</a> · <a href="tables/364423_daily.csv">CMAQ 日值</a> · <a href="tables/camx_hourly.csv">CAMx 小时值</a> · <a href="tables/364423_hourly.csv">CMAQ 小时值</a></li>
+<li><strong>模拟核验</strong>　<a href="tables/inputs.csv">排放收支</a> · <a href="tables/364423_checks.csv">积分检查</a> · <a href="tables/sources.json">作业与文件摘要</a></li>
+</ul>
+<p>表中 sfc 为第一层，mid 和 aloft 为离地 2–5 km，peak8 为地面总臭氧峰值窗。SEA、SAS、BC、IC、rest 依次表示五国火源、南亚火源、边界、初始条件和其他来源。GBA9 表示内地九市，TM 表示塔门。</p>
+</article></main></body></html>

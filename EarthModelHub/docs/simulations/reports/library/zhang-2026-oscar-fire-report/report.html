@@ -447,11 +447,11 @@ python -m src.simulations reproduce zhang_2026_oscar_fire --execute
   --steps create_case,case_submit -y
 </code></pre>
 <p>等三项运行归档后，复算 GFED 参考并重新生成报告右栏。<code>GDAL_PYTHON</code> 指向带 GDAL Python 绑定的解释器，<code>GFED51_ECOSYSTEM</code> 指向官方 GFED5.1 的 <code>Ecosystem</code> 目录。GFED4.1s 默认为 EMH 的原始归档目录，也可用 <code>--gfed41s</code> 指定。区域映射脚本下载并校验所用的 Natural Earth 边界。</p>
-<pre><code class="language-bash">&quot;$GDAL_PYTHON&quot; scripts/papers/oscar_fire_regions.py
-prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_gfed.py --gfed51 &quot;$GFED51_ECOSYSTEM&quot; \
+<pre><code class="language-bash">&quot;$GDAL_PYTHON&quot; ../EMH-report/run.py papers/oscar_fire_regions.py
+prefix/mamba/envs/oscar/bin/python ../EMH-report/run.py papers/oscar_fire_gfed.py --gfed51 &quot;$GFED51_ECOSYSTEM&quot; \
   --oscar-mask input/papers/zhang_2026_oscar_fire/oscar-region-weights.npz
-prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_figures.py
-prefix/mamba/envs/oscar/bin/python scripts/papers/oscar_fire_audit.py
+prefix/mamba/envs/oscar/bin/python ../EMH-report/run.py papers/oscar_fire_figures.py
+prefix/mamba/envs/oscar/bin/python ../EMH-report/run.py papers/oscar_fire_audit.py
 </code></pre>
 <p>论文级复现仍需要 2,000 个配对的驱动和参数成员、原始历史运行和制图脚本、256 区域的格点映射以及图 6 卫星恢复轨迹。当前状态为部分复现。</p>
 </article></main></body></html>

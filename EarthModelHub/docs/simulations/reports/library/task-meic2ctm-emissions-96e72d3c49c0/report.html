@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEIC2CTM 大湾区双域排放数值回归 · EarthModelHub</title><style>
+  :root{font:16px/1.6 system-ui,sans-serif;color:#172d36;background:#f4f7f7}*{box-sizing:border-box}
+  body{margin:0}header{background:#143b4b;color:white;padding:14px clamp(20px,5vw,64px)}
+  header a{color:white;font-weight:650;margin-right:1.25rem}main{width:min(1080px,100% - 36px);margin:28px auto 60px}
+  h1,h2,h3{line-height:1.25;color:#162e3a}h1{font-size:clamp(1.7rem,4vw,2.35rem);margin:.15em 0 .6em}
+  h2{margin-top:1.65em}a{color:#125b86;text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid #297cb0;outline-offset:3px}
+  .tag,.action{display:inline-block;border-radius:5px;font-size:.82rem;font-weight:650;padding:3px 8px}
+  .tag{color:#24566c;background:#e1eef3}.action{color:white;background:#155985;text-decoration:none;padding:6px 11px}
+  article{background:white;border:1px solid #d7e2e7;border-radius:8px;padding:clamp(14px,3vw,34px)}
+  article{overflow:auto}article>h1:first-child{margin-top:0}img{max-width:100%;height:auto}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))){table-layout:fixed}
+  table:has(td img):has(th:nth-child(2)):not(:has(th:nth-child(3))) td{width:50%;vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:7px 10px;text-align:left;border:1px solid #d6e0e6}
+  th{background:#eaf0f3}tr:nth-child(even){background:#f8fafb}pre{overflow:auto;background:#edf3f5;padding:14px;border-radius:6px}
+  [hidden]{display:none}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><nav aria-label="EarthModelHub"><a href="../../../index.html">Simulation Gallery</a><a href="../../index.html">Reports</a></nav></header>
+<main><p class="tag">Simulation report</p><article><h1>MEIC2CTM 大湾区双域排放数值回归</h1>
+<p>EMH 在 comput18 上用 WRF_CAMx_ML 提交 <code>44d0af350515259496fb4793fd585bf071d1c2a0</code> 的 MEIC2CTM 重新生成 2023 年 3 月 13 日的排放。两个域、42 个物种和 25 个 UTC 时次共 2,764,650 个排放值与大湾区项目历史文件逐格一致。</p>
+<h2>参照和实跑结果</h2>
+<p>左栏取 SE_Asia_Fire_GBA_O3 的 <code>run/coarse_2023_event/emissions/&lt;域&gt;/hourly/2023/EM_China_d01_20230313.nc</code>，右栏取 EMH 归档的同域文件。下表先在每个时次对全域唯一一层求和，再对 00–23 UTC 的 24 个时次取算术平均，保留六位小数。次日零点仅用于端点检查。两域覆盖范围有重叠，分别统计。</p>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>物种</th>
+<th>单位</th>
+<th style="text-align:right">项目历史值</th>
+<th style="text-align:right">EMH 实跑值</th>
+<th style="text-align:right">绝对偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d01</td>
+<td>CO</td>
+<td>mol/s</td>
+<td style="text-align:right">194010.272706</td>
+<td style="text-align:right">194010.272706</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d01</td>
+<td>NO</td>
+<td>mol/s</td>
+<td style="text-align:right">15167.183389</td>
+<td style="text-align:right">15167.183389</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d01</td>
+<td>NO₂</td>
+<td>mol/s</td>
+<td style="text-align:right">1685.242672</td>
+<td style="text-align:right">1685.242672</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d01</td>
+<td>SO₂</td>
+<td>mol/s</td>
+<td style="text-align:right">11867.176809</td>
+<td style="text-align:right">11867.176809</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d01</td>
+<td>PEC</td>
+<td>g/s</td>
+<td style="text-align:right">59657.314532</td>
+<td style="text-align:right">59657.314532</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d02</td>
+<td>CO</td>
+<td>mol/s</td>
+<td style="text-align:right">9136.028184</td>
+<td style="text-align:right">9136.028184</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d02</td>
+<td>NO</td>
+<td>mol/s</td>
+<td style="text-align:right">933.038608</td>
+<td style="text-align:right">933.038608</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d02</td>
+<td>NO₂</td>
+<td>mol/s</td>
+<td style="text-align:right">103.670961</td>
+<td style="text-align:right">103.670961</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d02</td>
+<td>SO₂</td>
+<td>mol/s</td>
+<td style="text-align:right">267.214688</td>
+<td style="text-align:right">267.214688</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>d02</td>
+<td>PEC</td>
+<td>g/s</td>
+<td style="text-align:right">1654.130124</td>
+<td style="text-align:right">1654.130124</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>d01 为 108 km、53 × 33 格，核对 1,836,450 个值。d02 为 27 km、34 × 26 格，核对 928,200 个值。逐格比较包含 3 月 14 日 00 UTC，两个域最大绝对差均为零。检查了投影、网格、垂直层、物种、单位、缺测及时间标志。历史文件与本次生成文件的全局属性中仅创建日期 CDATE 和写入日期 WDATE 不同。</p>
+<h2>可重放的起点</h2>
+<ul>
+<li>案例为 <code>@meic2ctm_emissions/meic2ctm/WRF_CAMx_ML_44d0af3/gba_cb05_24h</code>，步骤见 EMH 的 <code>docs/tutorial/MEIC2CTM_INSTALL.md</code>。</li>
+<li>从大湾区项目的 MEIC 2023 年 3 月 CB05 ASC、MIX v2.3 2017 年 3 月及项目因子文件开始，沿用原项目的 4 × 4 子格采样和逐小时分配。各次归档中的 <code>inputs.sha256</code>、<code>factor.sha256</code> 和 <code>validation.json</code> 记录输入、源码及产物校验值。</li>
+<li>首次运行 <code>cfd3aa90e64144a9bf30497ba3e01336</code> 因省界文件的原外部链接不可用而失败。按项目因子清单挂接省界数据后，<code>0bba7323318a4c05a63c52448333b2a4</code> 完成并归档。该次日志和原项目日志均有 PROJ 数据目录打开错误，已单独核对省界和投影中心。</li>
+<li>显式配置 PROJ 和 GDAL 数据目录后，运行 <code>5cb91995e7224ad6af6629d716a1749c</code> 的两份日志均无错误。两域 NetCDF 的 SHA-256 分别与前次成功运行完全相同。</li>
+</ul>
+<p>本次回归检查迁移前后的数值一致性。原始清单获取、ASC 制作、排放的观测准确性和下游化学模拟尚未核验。该结果不作为正式 benchmark 验收。</p>
+</article></main></body></html>

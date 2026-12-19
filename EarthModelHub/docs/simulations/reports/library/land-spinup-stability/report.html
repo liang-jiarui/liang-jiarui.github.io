@@ -222,7 +222,7 @@
 </ul>
 <p>诊断基于 Keith Oleson 的 FireEarth 版 SpinupStability_BGC_v10，采用 EMH 站点的 NCL 6.6.2。 <a href="https://escomp.github.io/CTSM/users_guide/running-special-cases/Spinning-up-the-biogeochemistry-Bgc-spinup.html">CTSM Spinup 指南</a></p>
 <pre><code class="language-bash">python -m src.setup_mamba ncl
-scripts/land/run_spinup_stability.sh --case-name fireearth_elm_cn_crop_rainfed_f19_ad \
+../EMH-report/scripts/land/run_spinup_stability.sh --case-name fireearth_elm_cn_crop_rainfed_f19_ad \
   --component elm --history archive/e3sm/E3SM_v3_0_2/fireearth_elm_cn_crop_rainfed_f19_ad/lnd/hist \
   --cycle 20 --cycle-start-year 1 --output run/analysis/rainfed-ad-stability
 </code></pre>

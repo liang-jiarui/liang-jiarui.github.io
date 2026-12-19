@@ -1,0 +1,234 @@
+{
+  "case_id": "@fireearth_ilamb/ilamb/v2.7.3/annual",
+  "run_id": "dd14a147476840d6aba097770d16edc5",
+  "source": {
+    "kind": "git",
+    "url": "https://github.com/rubisco-sfa/ILAMB.git",
+    "revision": "06e0c1afc3b40e3268afc768ce7aa57ce4261cca",
+    "archive": "input/raw/ilamb/v2.7.3/ILAMB.tar.gz",
+    "sha256": "4b1b4ad6acc68716aa16be8e4edf324ce152139f8a7d9160b6db9835b7c0d607"
+  },
+  "packages": {
+    "ILAMB": "2.7.3",
+    "netCDF4": "1.7.5",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "experiments": [
+    {
+      "label": "ELM_E1",
+      "name": "v20261104_e1_elm_all_1901_2023",
+      "system": "e3sm",
+      "case_id": "@fireearth_completed/e3sm/E3SM_v3_0_2/v20261104_e1_elm_all_1901_2023_5034027799",
+      "segments": [
+        {
+          "first": 1980,
+          "last": 2014,
+          "run_id": "imported-80042414ee8f1ed8ffc25813",
+          "job": "326348",
+          "log": "cpl.log.326348.261106-073459.gz",
+          "log_sha256": "617330c850948e8500f02bd92c3ea32d12ab4d15b90a852cf85e80d5a27668ce",
+          "start": [
+            "19010102",
+            "2026-11-06 07:38:24"
+          ],
+          "end": [
+            "20240101",
+            "2026-11-07 09:17:26"
+          ]
+        }
+      ],
+      "annual_sha256": "b328e535a010d39027ce1338236ba9c1be6e4373ab9ba21c98a14168b0bec407"
+    },
+    {
+      "label": "ELM_E2",
+      "name": "v20261104_e2_elm_1850fire_1901_2023",
+      "system": "e3sm",
+      "case_id": "@fireearth_completed/e3sm/E3SM_v3_0_2/v20261104_e2_elm_1850fire_1901_2023_c94f67beef",
+      "segments": [
+        {
+          "first": 1980,
+          "last": 2014,
+          "run_id": "imported-e96961bbc12a50702058e41d",
+          "job": "318312",
+          "log": "cpl.log.318312.261106-010417.gz",
+          "log_sha256": "25f3578e760039423ba499895210fb3ac8cf563955b8507b6f6b6ff503c1bbc5",
+          "start": [
+            "19010102",
+            "2026-11-06 01:07:43"
+          ],
+          "end": [
+            "20240101",
+            "2026-11-07 03:23:58"
+          ]
+        }
+      ],
+      "annual_sha256": "fb03749bb3b32805c0c9d5fb8ea48ba20908c9ce7023dfa9fd77592b740a0c99"
+    },
+    {
+      "label": "ELM_E3",
+      "name": "v20261104_e3_elm_nofire_1901_2023",
+      "system": "e3sm",
+      "case_id": "@fireearth_completed/e3sm/E3SM_v3_0_2/v20261104_e3_elm_nofire_1901_2023_4513dd1b99",
+      "segments": [
+        {
+          "first": 1980,
+          "last": 2014,
+          "run_id": "imported-59f683f2b2f5f97e2d7aa63b",
+          "job": "318183",
+          "log": "cpl.log.318183.261105-050938.gz",
+          "log_sha256": "bc414d4542b173b13167636d02985f643cadac938070a410e16a1636cefdc6a3",
+          "start": [
+            "19010102",
+            "2026-11-05 05:13:04"
+          ],
+          "end": [
+            "20240101",
+            "2026-11-06 06:36:08"
+          ]
+        }
+      ],
+      "annual_sha256": "758514ed59f02cc0426174abfb8ed031a48588a072aa8bbce4a58dffb1871926"
+    },
+    {
+      "label": "CLM5_E1",
+      "name": "e1_lnd_all_20260724",
+      "system": "cesm",
+      "case_id": "@fireearth_test/cesm/cesm2_3_alpha17e/e36_e1_lnd_all_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
+      "segments": [
+        {
+          "first": 1980,
+          "last": 1999,
+          "run_id": "fireearth-slurm-160990",
+          "job": "160990",
+          "log": "med.log.160990.260729-081748.gz",
+          "log_sha256": "6bc169e336e7b3f88d28890c9dabab68f4e4ff4b3d263dc3eae8043e28258a5b",
+          "start": [
+            "1901-01-02",
+            "2026-07-29T08:18:32"
+          ],
+          "end": [
+            "2000-01-01",
+            "2026-08-01T21:37:30"
+          ]
+        },
+        {
+          "first": 2000,
+          "last": 2014,
+          "run_id": "imported-04073b28ce5b99d9e729ff2f",
+          "job": "162812",
+          "log": "med.log.162812.260804-092802.gz",
+          "log_sha256": "78b8662046030ad3f93b6d7da19830e3d980387f335ccd343b8ceb70832e3b08",
+          "start": [
+            "2000-01-02",
+            "2026-08-04T09:28:53"
+          ],
+          "end": [
+            "2024-01-01",
+            "2026-08-05T08:31:10"
+          ]
+        }
+      ],
+      "annual_sha256": "519c18d8e33c4c40a1b6c698e37d9431a6f97d008cb945e92d74e271a1e6544d"
+    },
+    {
+      "label": "CLM5_E2",
+      "name": "e2_lnd_1850fire_20260724",
+      "system": "cesm",
+      "case_id": "@fireearth_test/cesm/cesm2_3_alpha17e/e37_e2_lnd_1850fire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
+      "segments": [
+        {
+          "first": 1980,
+          "last": 1999,
+          "run_id": "fireearth-slurm-160992",
+          "job": "160992",
+          "log": "med.log.160992.260729-152512.gz",
+          "log_sha256": "88b55e9d41c205f015f108d7a834f4ae861292825ac6a2a1c2f5336a6e3d09aa",
+          "start": [
+            "1901-01-02",
+            "2026-07-29T15:26:05"
+          ],
+          "end": [
+            "2000-01-01",
+            "2026-08-02T09:42:05"
+          ]
+        },
+        {
+          "first": 2000,
+          "last": 2014,
+          "run_id": "imported-fecae22a0d88e8fa5a82e658",
+          "job": "162814",
+          "log": "med.log.162814.260804-092808.gz",
+          "log_sha256": "21c8f206822f6a220328bf662439f195d8dabef7b4bae860faa0270d510395b9",
+          "start": [
+            "2000-01-02",
+            "2026-08-04T09:28:52"
+          ],
+          "end": [
+            "2024-01-01",
+            "2026-08-05T06:53:25"
+          ]
+        }
+      ],
+      "annual_sha256": "8df1287ae8328678fd11e02cd6a7159b0801d9b1615373f82e5f4471d0afd544"
+    },
+    {
+      "label": "CLM5_E3",
+      "name": "e3_lnd_nofire_20260724",
+      "system": "cesm",
+      "case_id": "@fireearth_test/cesm/cesm2_3_alpha17e/e38_e3_lnd_nofire_20260724_IHistClm50BgcCrop_f19_f19_mg17_1850-1873",
+      "segments": [
+        {
+          "first": 1980,
+          "last": 1999,
+          "run_id": "fireearth-slurm-160994",
+          "job": "160994",
+          "log": "med.log.160994.260729-152524.gz",
+          "log_sha256": "ff820b29754dde276bb36c1e8d5401305263a84ee7ad9925e3248acfc21281eb",
+          "start": [
+            "1901-01-02",
+            "2026-07-29T15:26:04"
+          ],
+          "end": [
+            "2000-01-01",
+            "2026-08-02T04:48:19"
+          ]
+        },
+        {
+          "first": 2000,
+          "last": 2014,
+          "run_id": "imported-780213794d6ada9923a9dd7a",
+          "job": "162816",
+          "log": "med.log.162816.260804-092817.gz",
+          "log_sha256": "03c5bd3389d3dcf8725dd6d75788088f8273130e07d51a39194afa7433efbdab",
+          "start": [
+            "2000-01-02",
+            "2026-08-04T09:28:51"
+          ],
+          "end": [
+            "2024-01-01",
+            "2026-08-05T06:56:53"
+          ]
+        }
+      ],
+      "annual_sha256": "d56e128ad4885a003d01ea887dc5d3dd27f45dc3b44fa8870891fda98be5f9ac"
+    }
+  ],
+  "references": {
+    "Test-Data/Whittaker.nc": "573766a7010e7fde317741e23bd780dfb3350afcf9cdf8ed9ef18029a246feaf",
+    "Test-Data/mrro/Dai/basins_0.5x0.5.nc": "dd7362539cdec512717fcd59dd56324e7e09ecc352b769401578f5527e34d1fc",
+    "Test-Data/DATA/co2.nc": "221f43c31e70ad91bf9cf7b32ef35d15a3eb5cc6402ef5036f1a057a695dfdd4",
+    "Test-Data/DATA/twsa_0.5x0.5.nc": "e6fb5efde4086e763ef20733c1354111f0e31d820822c1505baaf91f4000b7a2",
+    "Test-Data/DATA/nee_0.5x0.5.nc": "74253b3d51e53401ef0b29cbd2e11c9d8b16e133c761be4cf03e12340d5e5789",
+    "Test-Data/DATA/EvapFrac_0.5x0.5.nc": "8337548791287cb6990444957a19b2005fa0d3fe1259e30159cb6f2ee3b5cced",
+    "Test-Data/DATA/Brown2002.nc": "05db132192ce5de40d01146d53206d2ae24ae8a09919c66624b8c26158bcd612",
+    "Test-Data/DATA/albedo_0.5x0.5.nc": "3bc6a62a1a984b09aa559e5e0b2cee6a9c528a6f16274f494b46b2878c0cce14",
+    "Test-Data/DATA/tas_0.5x0.5.nc": "1b4bcbb9ee7d01f45c2013b9c428dc5519a73d34c955a15795f037bd6145178c",
+    "Test-Data/DATA/gpp_0.5x0.5.nc": "71578d3edbe208bee6329bc528a27c6ed254fef0ef89c50d46535389557a56ab",
+    "Test-Data/DATA/gpp.nc": "2a3c309aceefe9951fad0694ff6b8cc4980a01990b9e4fd8137c1b72a0df6f5d",
+    "Test-Data/DATA/nbp_1850-2010.nc": "a5a191bd580153f1b609533a40000686d768a00732a36f480aa0661191c07b8d",
+    "Test-Data/DATA/runoff.nc": "726ada6bc3183239d65e113b9575e9b2d8834f02ff05da6a6a75b15e74eb7719",
+    "Test-Data/DATA/basins_0.5x0.5.nc": "dd7362539cdec512717fcd59dd56324e7e09ecc352b769401578f5527e34d1fc"
+  },
+  "manifest_sha256": "1755c2c9525a8e2e9105a683636b1c7e9e60f18732a997bea7cc74567e880334"
+}

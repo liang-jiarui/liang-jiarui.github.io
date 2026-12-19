@@ -43,7 +43,7 @@
     return segments;
   }
 
-  window.createObservationMapTools = ({map, registry, motion, getSelections, getViewLink, networkOnMap,
+  window.createObservationMapTools = ({map, globe, registry, motion, getSelections, getViewLink, networkOnMap,
     getFrame, focusStation, selectStation, downloadCsv, stationKey, frameObservation, scope}) => {
     const byId = id => document.getElementById(id);
     function element(tag, label, className) {
@@ -63,6 +63,7 @@
     const measurePair = byId("measure-pair");
     const measureClear = byId("measure-clear");
     const locationOf = site => L.latLng(site.lat, site.lon);
+    const surface = () => globe.active() ? globe.orbit : map.getContainer();
     const activeNetworks = () => [...registry.values()].filter(networkOnMap);
     const menus = [byId("map-layer-picker"), byId("region-shortcuts")];
     document.addEventListener("pointerdown", event => {
@@ -87,6 +88,7 @@
     let doubleClickZoom;
 
     function fit(points) {
+      if (points.length && globe.active()) return globe.fit(points);
       if (points.length) map.fitBounds(L.latLngBounds(points), {
         paddingTopLeft: [28, 90], paddingBottomRight: [28, 44], maxZoom: 5, animate: motion,
       });
@@ -97,13 +99,13 @@
       const [station] = selections;
       if (selections.length === 1 && station.network.visible) focusStation(station.network, station.code, true);
       else fit(selections.map(({site}) => locationOf(site)));
-      map.getContainer().focus({preventScroll: true});
-      map.getContainer().scrollIntoView({block: "nearest"});
+      surface().focus({preventScroll: true});
+      surface().scrollIntoView({block: "nearest"});
     });
     fitNetworks.addEventListener("click", () => {
       fit(activeNetworks().flatMap(network => [...network.markers.values()].map(marker => marker.getLatLng())));
-      map.getContainer().focus({preventScroll: true});
-      map.getContainer().scrollIntoView({block: "nearest"});
+      surface().focus({preventScroll: true});
+      surface().scrollIntoView({block: "nearest"});
     });
 
     function renderStationList() {
@@ -127,7 +129,7 @@
           setVisible(false);
           selectStation(network, code);
           focusStation(network, code, true);
-          map.getContainer().focus({preventScroll: true});
+          surface().focus({preventScroll: true});
         });
         row.append(button);
         return row;
@@ -140,9 +142,9 @@
     }
 
     function refreshVisible() {
-      const bounds = scope.bounds();
-      const area = scope.regions().find(region => region.id === scope.active());
-      const center = map.getCenter();
+      const bounds = globe.active() ? globe.bounds() : scope.bounds();
+      const area = !globe.active() && scope.regions().find(region => region.id === scope.active());
+      const center = globe.active() ? globe.center() : map.getCenter();
       const frame = getFrame();
       const networks = activeNetworks();
       const counts = networks.map(network => [network, [...network.markers].filter(([, marker]) =>
@@ -187,7 +189,7 @@
       if (open) {
         page = 0;
         setMeasure(false);
-        map.getContainer().scrollIntoView({block: "nearest"});
+        surface().scrollIntoView({block: "nearest"});
         refreshVisible();
         byId("close-visible").focus({preventScroll: true});
       }
@@ -196,14 +198,14 @@
     showVisible.addEventListener("click", () => setVisible(flyout.hidden));
     byId("close-visible").addEventListener("click", () => {
       setVisible(false);
-      map.getContainer().focus({preventScroll: true});
+      surface().focus({preventScroll: true});
     });
     sort.addEventListener("change", () => { page = 0; refreshVisible(); });
     byId("visible-prev").addEventListener("click", () => { page -= 1; renderStationList(); });
     byId("visible-next").addEventListener("click", () => { page += 1; renderStationList(); });
     byId("visible-csv").addEventListener("click", () => {
       const identified = scope.regions().length === 2 || scope.active() === "B";
-      const label = identified ? `area-${scope.active().toLowerCase()}` : scope.isFixed() ? "area" : "view";
+      const label = globe.active() ? "globe" : identified ? `area-${scope.active().toLowerCase()}` : scope.isFixed() ? "area" : "view";
       const filename = `obshub-stations-in-${label}.csv`;
       downloadCsv(filename, ["station_id", "station_name", "network", "location", "latitude", "longitude"],
         visible.map(({network, code, site}) => [stationKey({network, code}), site.name, network.label, site.country, site.lat, site.lon]));
@@ -238,8 +240,8 @@
         setVisible(false);
         doubleClickZoom = map.doubleClickZoom.enabled();
         map.doubleClickZoom.disable();
-        map.getContainer().scrollIntoView({block: "nearest"});
-        map.getContainer().focus({preventScroll: true});
+        surface().scrollIntoView({block: "nearest"});
+        surface().focus({preventScroll: true});
       } else {
         endpoints = [];
         if (doubleClickZoom) map.doubleClickZoom.enable();
@@ -268,7 +270,7 @@
     measureClear.addEventListener("click", () => { endpoints = []; renderMeasure(); });
     byId("measure-done").addEventListener("click", () => {
       setMeasure(false);
-      map.getContainer().focus({preventScroll: true});
+      surface().focus({preventScroll: true});
     });
     map.on("click", event => measurePoint(event.latlng));
     map.on("studyareastart regionpickstart", () => setMeasure(false));
@@ -333,6 +335,12 @@
           scale: Math.min(window.devicePixelRatio || 1, 2),
           onclone(document) {
             document.getElementById("map").style.zIndex = "0";
+            if (document.body.hasAttribute("data-globe")) {
+              document.getElementById("map-controls").hidden = true;
+              document.querySelector(".map-toolbar").hidden = true;
+              document.getElementById("globe-time").hidden = true;
+              document.getElementById("globe-hint").textContent = "ObservationHub";
+            }
             for (const child of document.querySelectorAll(".map-stage details:not([open]) > :not(summary)")) {
               child.style.display = "none";
             }
@@ -352,7 +360,7 @@
       try {
         if (document.fullscreenElement) await document.exitFullscreen();
         else await document.documentElement.requestFullscreen();
-        map.getContainer().focus({preventScroll: true});
+        surface().focus({preventScroll: true});
       } catch (error) {
         byId("share-result").hidden = false;
         byId("share-status").textContent = "Full screen is unavailable in this browser.";
@@ -368,7 +376,7 @@
       else if (!flyout.hidden) setVisible(false);
       else return;
       event.preventDefault();
-      map.getContainer().focus({preventScroll: true});
+      surface().focus({preventScroll: true});
     });
 
     function refresh() {
@@ -376,7 +384,8 @@
       fitSelection.disabled = !selections.length;
       fitNetworks.disabled = !activeNetworks().some(network => network.markers.size);
       measurePair.hidden = selections.length !== 2;
-      const label = scope.regions().length === 2 || scope.active() === "B" ? `Stations in Area ${scope.active()}`
+      const label = globe.active() ? "Stations in view"
+        : scope.regions().length === 2 || scope.active() === "B" ? `Stations in Area ${scope.active()}`
         : scope.isFixed() ? "Stations in area" : "Stations in view";
       showVisible.textContent = byId("visible-title").textContent = label;
       if (!flyout.hidden) refreshVisible();

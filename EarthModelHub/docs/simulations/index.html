@@ -487,6 +487,7 @@ body:has(> .research-nav[data-page="map"]) {
   <div class="brand"><span class="mark" aria-hidden="true">◒</span>EarthModelHub <span class="quiet">/ SIMULATIONS</span></div>
   <nav class="site-nav" aria-label="EarthModelHub">
     <a href="index.html" aria-current="page">Gallery</a>
+    <a href="planetarium/index.html" title="Wildfire Earth">Planetarium</a>
     <a href="https://liang-jiarui.github.io/research-starter/papers/" data-paper-library aria-label="Paper library · Zotero">Paper</a>
   </nav>
   <div class="stats">
@@ -2712,6 +2713,7 @@ function detail(id) {
   $('detailbody').innerHTML = `<div class="kicker">${esc(familyOf(row))} ${esc(versionLabel(row.version))} · ${esc(paperLabel(row.task))}</div>
     <h2 id="detail-title">${esc(row.title)}</h2>
     ${about}${desc}
+    ${['fireearth','gcadj_modern_co_fire','byrne_2024_canada_fire','gfed5_fire_1997_2026'].includes(row.task) ? `<p><a href="planetarium/index.html?case=${encodeURIComponent(row.id)}">Explore Wildfire Earth ↗</a></p>` : ''}
     ${row.tutorial_link ? `<p><a href="${esc(row.tutorial_link)}">运行与验收教程</a></p>` : ''}
     ${row.validation_link ? `<p><a href="${esc(row.validation_link)}">最近一次通过的验证结果</a></p>` : ''}
     ${row.comparison_link ? `<p><a href="${esc(row.comparison_link)}">MPI 布局数值对照</a></p>` : ''}

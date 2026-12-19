@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b15">
+  <meta name="description" content="Explore fire sources and atmospheric transport in EarthModelHub. Rotate the globe, compare inventories and inspect model fields.">
+  <title>Wildfire Earth · EarthModelHub Planetarium</title>
+  <link rel="stylesheet" href="planetarium.css">
+  <script defer src="fields.js"></script>
+  <script defer src="terrain.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="globe.js"></script>
+  <script defer src="figure.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c1 6-6 7-4 12-2-1-3-2-3-4-5 9 4 13 8 11 7-2 7-9 3-14 0 2-.5 3-1.5 4C16 6 14 3 13 2Z"/><path d="M10 21c-2-4 3-5 3-8 3 3 4 6 1 8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M3 13c-3-4 2-9 6-6 2-7 12-4 11 2 4 2 2 7-1 7h-5M2 17h7c3 0 3-4 1-4-1 0-1.5.4-2 1M5 21h10"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h8a2.8 2.8 0 1 0-2.8-3M2 12h17a2.8 2.8 0 1 0-2.8-3M4 16h9a2.8 2.8 0 1 1-2.8 3"/></symbol>
+  <symbol id="i-ocean" viewBox="0 0 24 24"><path d="M2 7q3 3 6 0t6 0 7 0M2 12q3 3 6 0t6 0 7 0M2 17q3 3 6 0t6 0 7 0"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M21 3c-4 2-9 .2-14 4-4 3-3 9-1 11 3 2 9 2 12-2 2-3 1-8 3-13ZM3 21l12-11"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 6a6 6 0 0 1 0 12Z" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13l5-5m-5 5-5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="9"/><path d="M20 9q6 3-2 6C9 18-4 13 4 9m10 4 3 2-2 3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M9 5H4v14h5M15 5h5v14h-5M12 2v20M9 10l-2 2 2 2m6-4 2 2-2 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+<div id="app">
+  <header>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M2 16 Q8 9 17 16 T32 16 A15 15 0 0 1 2 16Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.5 11Q9 5 18 12T31 12"/></svg>
+      <span>EarthModelHub</span><span class="product">Planetarium</span>
+    </div>
+    <a class="gallery" id="gallery" href="../index.html"><svg><use href="#i-back"/></svg>Gallery</a>
+    <nav class="actions" aria-label="Data and export">
+      <button id="sources" title="Data sources and methods" aria-label="Data sources and methods"><svg><use href="#i-info"/></svg><span>Sources</span></button>
+      <button id="import" title="Load a local data package" aria-label="Load data"><svg><use href="#i-up"/></svg><span>Load data</span></button>
+      <button id="export" title="Export figures and values" aria-label="Export"><svg><use href="#i-down"/></svg><span>Export</span></button>
+    </nav>
+  </header>
+  <main id="scene">
+    <div id="stage">
+      <div id="halo" aria-hidden="true"></div>
+      <div id="orbit" tabindex="0" role="group" aria-label="Interactive Earth. Drag to rotate, scroll to zoom and select a location to inspect. Use arrow keys to rotate and Enter to inspect the center.">
+        <canvas id="earth"></canvas>
+        <canvas id="flow" aria-hidden="true"></canvas>
+        <div id="swipe" hidden>
+          <span id="left-label"></span><span id="right-label"></span>
+          <div id="seam"><b>‹ ›</b></div>
+          <input type="range" aria-label="Comparison divider" min="6" max="94" value="50">
+        </div>
+      </div>
+      <p id="loading" role="status">Preparing Earth…</p>
+    </div>
+    <section class="intro" aria-labelledby="title">
+      <div class="eyebrow"><span class="dot"></span><span id="category">Fire inventory</span></div>
+      <h1 id="title">Wildfire Earth</h1>
+      <div class="meta" id="meta"></div>
+      <label for="layers" id="choose" hidden><span class="sr">Field and experiment</span><select id="layers"></select></label>
+      <div class="metric">
+        <div id="metric-label" class="quiet"></div>
+        <div class="amount"><strong id="metric"></strong> <span id="metric-unit"></span></div>
+        <button id="breakdown" class="link" hidden>By fire type <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="legend">
+        <div class="legend-label"><span id="variable"></span><span id="unit"></span></div>
+        <div id="ramp"></div><div id="ticks"></div>
+        <div id="scale-note"></div>
+      </div>
+      <div class="quick">
+        <button id="mobile-total" hidden title="Global total by fire type"></button>
+        <button class="pill" id="compare" aria-pressed="false"><svg><use href="#i-compare"/></svg><span>Compare</span></button>
+        <button class="pill" id="wind-overlay" hidden aria-pressed="false" title="Lowest-level wind at the same model time"><svg><use href="#i-wind"/></svg>Wind</button>
+        <button class="pill" id="peak" aria-label="Peak" title="Center on the largest magnitude"><svg><use href="#i-target"/></svg><span>Peak</span></button>
+      </div>
+      <div id="choices" hidden>
+        <label>Left<select id="reference" aria-label="Left comparison"></select></label>
+        <label>Right<select id="current" aria-label="Right comparison"></select></label>
+      </div>
+    </section>
+    <aside class="tools" aria-label="Map controls">
+      <div class="stack">
+        <button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg><use href="#i-plus"/></svg></button>
+        <button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)"><svg><use href="#i-minus"/></svg></button>
+      </div>
+      <button id="reset" aria-label="Reset view" title="Reset view (R)"><svg><use href="#i-target"/></svg></button>
+      <button id="rotate" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg><use href="#i-spin"/></svg></button>
+      <button id="grid" aria-pressed="false" aria-label="Show graticule" title="Latitude and longitude grid (G)"><svg><use href="#i-grid"/></svg></button>
+    </aside>
+    <div id="hint"><svg><use href="#i-target"/></svg><span>Drag to rotate · Select to inspect</span></div>
+    <section id="probe" hidden aria-label="Grid cell values">
+      <button class="close" id="unpin" title="Clear selection" aria-label="Clear selection"><svg><use href="#i-cross"/></svg></button>
+      <div id="position"></div><div id="reading"></div>
+      <canvas id="series" width="420" height="74" aria-label="Selected cell time series"></canvas>
+    </section>
+    <div id="view-position" aria-hidden="true"></div>
+  </main>
+  <footer>
+    <section class="timebar" aria-label="Playback">
+      <div class="transport">
+        <button id="previous" aria-label="Previous frame" title="Previous frame"><svg><use href="#i-prev"/></svg></button>
+        <button id="play" aria-label="Play" title="Play (Space)"><svg><use href="#i-play"/></svg></button>
+        <button id="next" aria-label="Next frame" title="Next frame"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <div class="clock"><strong id="time"></strong><span id="cadence"></span></div>
+      <div id="timeline">
+        <div id="trend" hidden></div>
+        <output id="timeline-note" for="slider" hidden></output>
+        <div id="track"><div id="progress"></div></div>
+        <input id="slider" type="range" min="0" max="11" value="6" aria-label="Time">
+        <div id="dates" aria-hidden="true"></div>
+      </div>
+      <div id="fixed" hidden></div>
+      <button id="load-series" class="pill" hidden><svg><use href="#i-up"/></svg>Load series</button>
+      <button id="speed" title="Playback speed" aria-label="Change playback speed">1×</button>
+    </section>
+    <nav id="modes" aria-label="Earth layers">
+      <button data-mode="fire" aria-pressed="true"><svg><use href="#i-fire"/></svg><span>Fire sources</span></button>
+      <button data-mode="co" aria-pressed="false"><svg><use href="#i-cloud"/></svg><span>CO transport</span></button>
+      <button data-mode="wind" aria-pressed="false"><svg><use href="#i-wind"/></svg><span>Wind</span></button>
+      <button data-mode="ocean" aria-pressed="false"><svg><use href="#i-ocean"/></svg><span>Ocean</span></button>
+      <button data-mode="leaf" aria-pressed="false"><svg><use href="#i-leaf"/></svg><span>Land carbon</span></button>
+      <button data-mode="sun" aria-pressed="false"><svg><use href="#i-sun"/></svg><span>Day &amp; night</span></button>
+    </nav>
+  </footer>
+</div>
+<div id="overlay" hidden>
+  <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+    <button class="close" id="close" aria-label="Close"><svg><use href="#i-cross"/></svg></button>
+    <div class="eyebrow">EarthModelHub · Planetarium</div>
+    <h2 id="panel-title"></h2>
+    <div id="panel-body"></div>
+  </section>
+</div>
+<input type="file" hidden id="file" accept="application/json,.json">
+<div id="toast" hidden role="status"></div>
+<noscript>Enable JavaScript to explore Wildfire Earth.</noscript>
+</body>
+</html>

@@ -50,6 +50,7 @@
   let histogramTraces = [];
   let chartMode = ["seasonal", "distribution"].includes(params.get("chart")) ? params.get("chart") : "";
   let activeFrame;
+  let globe;
   let renderedStationGrowth;
 
   function node(tag, label, className) {
@@ -135,7 +136,12 @@
   }
 
   setSidebarVisible(!narrowMap.matches);
-  narrowMap.addEventListener("change", event => setSidebarVisible(!event.matches));
+  narrowMap.addEventListener("change", event => {
+    if (globe?.active()) {
+      flatSidebar = !event.matches;
+      if (event.matches) setSidebarVisible(false);
+    } else setSidebarVisible(!event.matches);
+  });
   sidebarToggle.addEventListener("click", () => setSidebarVisible(sidebar.hidden));
   chartsToggle.addEventListener("click", toggleCharts);
   document.addEventListener("keydown", event => {
@@ -224,6 +230,7 @@
   }, {passive: false});
 
   function fit(bounds, animate) {
+    if (globe?.active()) return globe.fit(bounds);
     map.fitBounds(bounds, {padding: [16, 16], animate});
   }
 
@@ -240,10 +247,10 @@
 
   const camera = params.get("view")?.split(",");
   const [lat, lon, zoom] = camera?.map(Number) || [];
-  const linkedView = camera?.length === 3 && camera.every(part => part.trim()) &&
+  const linkedMap = camera?.length === 3 && camera.every(part => part.trim()) &&
     [lat, lon, zoom].every(Number.isFinite) && Math.abs(lat) <= 120 && Math.abs(lon) <= 215 &&
     zoom >= map.getMinZoom() && zoom <= map.getMaxZoom();
-  if (linkedView) map.setView([lat, lon], zoom, {animate: false});
+  if (linkedMap) map.setView([lat, lon], zoom, {animate: false});
   else fit(world, false);
   const studyArea = window.createStudyArea({
     map, motion, initial: params.get("area"), initialB: params.get("areaB"), initialBox: params.get("box"),
@@ -496,9 +503,11 @@
     },
   });
   function syncStationDots() {
-    if (pointView !== "all") return;
-    stationDots.setStations([...registry.values()].filter(networkOnMap).flatMap(network =>
-      [...network.markers].map(([code, marker]) => ({network, code, marker}))));
+    if (pointView !== "all" && !globe.active()) return;
+    const records = [...registry.values()].filter(networkOnMap).flatMap(network =>
+      [...network.markers].map(([code, marker]) => ({network, code, marker})));
+    if (globe.active()) globe.setStations(records);
+    if (pointView === "all") stationDots.setStations(records);
   }
 
   function paintStation(network, code, marker) {
@@ -518,6 +527,7 @@
 
   function markSelected(network, code) {
     stationDots.refresh();
+    globe.refresh();
     const active = sameStation(selectedStation, {network, code});
     const marker = network.markers.get(code);
     marker?.setZIndexOffset(active ? 1000 : 0);
@@ -881,10 +891,11 @@
       low_south: L.latLngBounds([[-30, -180], [0, 180]]), high_south: L.latLngBounds([[-90, -180], [-30, 180]]),
     },
     showLatitudeLines(show) {
+      globe?.latitudeBands(show);
       if (show && !map.hasLayer(latitudeLines)) latitudeLines.addTo(map);
       if (!show && map.hasLayer(latitudeLines)) latitudeLines.removeFrom(map);
     },
-    viewBounds: () => map.getBounds(),
+    viewBounds: () => globe?.active() ? globe.bounds() : map.getBounds(),
     onSettings: saveSelection,
     showMapCharts,
     datasetSummary,
@@ -926,6 +937,7 @@
     onFrame(frame) {
       const switchedLayer = activeFrame?.metric.network !== frame?.metric.network;
       activeFrame = frame;
+      globe.describe();
       if (pointView === "all") {
         stationDots.refresh();
       } else {
@@ -1167,7 +1179,7 @@
           const polygons = feature.geometry.type === "MultiPolygon" ? feature.geometry.coordinates : [feature.geometry.coordinates];
           const lon = anchor[1];
           for (const [x, y] of polygons.flatMap(rings => rings[0])) bounds.extend([y, L.Util.wrapNum(x, [lon - 180, lon + 180])]);
-          enableRegionLayer("gfed");
+          if (!globe.active()) enableRegionLayer("gfed");
           zoomToRegion(bounds);
         });
         gfedViews.append(button);
@@ -1199,6 +1211,7 @@
   function focusStation(network, code, reveal = false) {
     const marker = network.markers.get(code);
     if (!marker) return;
+    if (globe.active()) return globe.focus(marker.getLatLng());
     const zoom = network.url ? (reveal ? map.getMaxZoom() : individualZoom) : stationZoom;
     const point = map.project(marker.getLatLng(), zoom);
     const center = map.unproject(point.add([0, map.getSize().y * 0.18]), zoom);
@@ -1332,6 +1345,7 @@
 
   function selectionUrl() {
     const url = new URL(location.href);
+    globe.writeUrl(url);
     if (basemap === coloring.default) url.searchParams.delete("basemap");
     else url.searchParams.set("basemap", basemap);
     if (pointView === "all") url.searchParams.set("points", pointView);
@@ -1967,8 +1981,24 @@
     }
   }
 
+  globe = window.createObservationGlobe({
+    params, fetchJSON, coastline: () => loadLayer(layers.find(layer => layer.id === "world-areas")),
+    getFrame: () => activeFrame, fill: stationFill, pause: replay.pause,
+    selected: record => sameStation(selectedStation, record),
+    reference: record => sameStation(reference, record),
+    label({network, marker, code}) {
+      const value = activeFrame?.metric.network === network.id ? frameObservation(activeFrame, code) : "";
+      return [marker.options.title, network.label, value].filter(Boolean).join(" · ");
+    },
+    select: ({network, code}) => selectStation(network, code),
+    changed() {
+      mapTools.refresh();
+      replay.updateRegion();
+      saveSelection();
+    },
+  });
   const mapTools = window.createObservationMapTools({
-    map, registry, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
+    map, globe, registry, motion, getViewLink, getFrame: () => activeFrame, focusStation, selectStation,
     downloadCsv, stationKey, frameObservation, scope: studyArea, networkOnMap,
     getSelections() {
       const selections = sameStation(selectedStation, reference) ? [selectedStation] : [selectedStation, reference];
@@ -1978,7 +2008,60 @@
       });
     },
   });
+  const globeNetworks = byId("globe-networks");
+  function showGlobeNetworks(open) {
+    mapControls.hidden = globe.active() && !open;
+    globeNetworks.setAttribute("aria-expanded", String(open));
+  }
+  globeNetworks.addEventListener("click", () => showGlobeNetworks(mapControls.hidden));
+  document.addEventListener("pointerdown", event => {
+    if (globe.active() && !mapControls.contains(event.target) && !globeNetworks.contains(event.target)) showGlobeNetworks(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && globe.active() && !mapControls.hidden) {
+      showGlobeNetworks(false);
+      globeNetworks.focus();
+    }
+  });
+  mapControls.addEventListener("click", event => {
+    if (!globe.active()) return;
+    if (event.target.closest(".network-name, #show-all-networks, #fit-selection, #fit-networks, #show-visible, #fullscreen-map")) {
+      showGlobeNetworks(false);
+    }
+  });
+  let flatCharts, flatSidebar;
+  function setGlobe(enabled) {
+    if (enabled === globe.active()) return;
+    if (enabled) {
+      flatCharts = !mapStage.hasAttribute("data-charts-hidden");
+      flatSidebar = !sidebar.hidden;
+      map.closePopup();
+      if (studyArea.isDrawing()) byId("cancel-area").click();
+      if (regionPicker.active()) byId("cancel-region-pick").click();
+      if (!byId("measure-strip").hidden) byId("measure-done").click();
+    }
+    for (const menu of mapStage.querySelectorAll(".map-toolbar details")) menu.open = false;
+    document.body.toggleAttribute("data-globe", enabled);
+    byId("flat-view").setAttribute("aria-pressed", String(!enabled));
+    byId("globe-view").setAttribute("aria-pressed", String(enabled));
+    mapContainer.inert = enabled;
+    globeNetworks.hidden = !enabled;
+    setChartsVisible(!enabled && flatCharts);
+    setSidebarVisible(!enabled && flatSidebar);
+    globe.show(enabled);
+    showGlobeNetworks(false);
+    syncStationDots();
+    mapTools.refresh();
+    replay.updateRegion();
+    saveSelection();
+  }
+  byId("globe-view").addEventListener("click", () => setGlobe(true));
+  byId("flat-view").addEventListener("click", () => setGlobe(false));
+  // Rectangle and boundary editing tools work in Leaflet coordinates.
+  map.on("studyareastart regionpickstart measurestart", () => setGlobe(false));
   setPointView(pointView);
+  if (params.get("projection") === "globe") setGlobe(true);
+  const linkedView = linkedMap || (globe.active() && globe.linked);
 
   async function openInitialStation() {
     const {network: linkedNetwork, code: linkedCode} = linkedStation(params.get("station") || "");

@@ -15,30 +15,37 @@
   <link rel="stylesheet" href="markercluster.css?v=614dea0a98ff">
   <link rel="stylesheet" href="../../gallery-analysis.css?v=b9d396aaf385">
   <link rel="stylesheet" href="map.css?v=3f56e3ad1061">
+  <link rel="stylesheet" href="globe.css?v=650ee6d3e64f">
   <script defer src="leaflet.js?v=18613e64617d"></script>
   <script defer src="markercluster.js?v=c63de0618342"></script>
   <script defer src="../../gallery-chart-save.js?v=0c91d235831c"></script>
   <script defer src="../../gallery-analysis.js?v=1df5fd67a47c"></script>
   <script defer src="discover.js?v=e585393cbe6b"></script>
   <script defer src="replay.js?v=bc74248646f3"></script>
-  <script defer src="tools.js?v=86e8afb4b9d5"></script>
+  <script defer src="tools.js?v=fabe450c3ce4"></script>
   <script defer src="area.js?v=0e657fa16708"></script>
   <script defer src="regions.js?v=3b805cbf5607"></script>
   <script defer src="dots.js?v=0ec2a13146d0"></script>
-  <script defer src="map.js?v=52f19abb9489"></script>
+  <script defer src="globe.js?v=5a3d6c5c1990"></script>
+  <script defer src="map.js?v=fe222bb0209e"></script>
   <script defer src="hover.js?v=9628d358238f"></script>
-<style data-research-map>
-.masthead nav a, #station-archive, .map-data-links { display: none !important; }
-</style>
 </head>
 <body>
   <a class="skip" href="/map/index.html#main">Skip to map</a>
   <header class="masthead">
-    <span class="brand"><span aria-hidden="true">◒</span>ObservationHub</span>
+    <a class="brand" href="../../index.html"><span aria-hidden="true">◒</span>ObservationHub</a>
     <h1>Station map</h1>
+    <div class="projection" role="group" aria-label="Map projection">
+      <button type="button" id="flat-view" aria-controls="map" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6 3V6"/></svg>Map
+      </button>
+      <button type="button" id="globe-view" aria-controls="globe" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Globe
+      </button>
+    </div>
     <nav aria-label="Gallery views">
       <a href="../../index.html">Gallery</a>
-      <a href="../noaa-stations/index.html">NOAA archive</a>
+      <a href="../noaa-stations/index.html">NOAA<span> archive</span></a>
       <button type="button" id="toggle-map-charts" aria-controls="map-analysis time-series climate-analysis" aria-expanded="true"
               aria-keyshortcuts="Meta+H Alt+Shift+H" title="⌘H or Alt+Shift+H">Hide charts</button>
       <button type="button" id="toggle-map-sidebar" aria-controls="map-sidebar" aria-expanded="true">Hide sidebar</button>
@@ -48,7 +55,47 @@
   <main class="map-workspace" id="main">
     <div class="map-stage">
       <div id="map" role="region" aria-label="Interactive observation station map" aria-describedby="map-help"></div>
+      <section id="globe" aria-label="Earth observation globe" data-terrain="terrain.json?v=e7417b09f2aa" hidden>
+        <canvas id="globe-sky" aria-hidden="true"></canvas>
+        <div class="globe-info">
+          <p id="globe-network"></p>
+          <h2 id="globe-title"></h2>
+          <p id="globe-date"></p>
+          <div id="globe-scale"></div>
+          <button type="button" id="globe-count" aria-controls="visible-stations">
+            <strong>0</strong> stations in view <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div id="globe-orbit" role="group" tabindex="0" aria-label="Drag or use the arrow keys to rotate Earth. Scroll, pinch or use plus and minus to zoom. Select a station to inspect its records.">
+          <div id="globe-frame" aria-hidden="true"></div>
+          <canvas id="globe-earth" aria-hidden="true"></canvas>
+          <canvas id="globe-stations" aria-hidden="true"></canvas>
+          <div id="globe-tooltip" hidden></div>
+          <div id="globe-picker" class="nearby-stations" role="group" aria-label="Nearby stations" hidden></div>
+        </div>
+        <div class="globe-tools" role="group" aria-label="Globe controls" data-html2canvas-ignore>
+          <div>
+            <button type="button" id="globe-plus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+            <button type="button" id="globe-minus" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+          </div>
+          <button type="button" id="globe-reset" title="Reset view (R)" aria-label="Reset globe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+          </button>
+          <button type="button" id="globe-spin" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="9"/><path d="M20 9q6 3-2 6C9 18-4 13 4 9m10 4 3 2-2 3"/></svg>
+          </button>
+          <button type="button" id="globe-grid" title="Latitude and longitude grid (G)" aria-label="Show graticule" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>
+          </button>
+        </div>
+        <footer class="globe-footer">
+          <p id="globe-hint" role="status">Drag to rotate · Select a station</p>
+          <div id="globe-time"></div>
+          <span id="globe-position"></span>
+        </footer>
+      </section>
       <div class="map-toolbar">
+        <button type="button" id="globe-networks" aria-controls="map-controls" aria-expanded="false" hidden>Networks<span> &amp; tools</span></button>
         <div class="station-view" role="group" aria-label="Station map view">
           <button type="button" data-point-view="all" aria-pressed="false">All stations</button>
           <button type="button" data-point-view="clusters" aria-pressed="true">Clusters</button>

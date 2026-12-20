@@ -7,6 +7,9 @@
   const pad = n => String(n).padStart(2, '0');
   const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   const colors = {
+    temperature: ['#36225c', '#4e4098', '#335cbe', '#148aca', '#44bfde', '#9be0ec',
+      '#e4f4ed', '#f5de95', '#faab59', '#ee593d', '#991636'],
+    pressure: ['#3c256d', '#405eae', '#3aa7ce', '#b7e1dd', '#f2dda1', '#ed9550', '#bd4240'],
     fire: ['#152338', '#592e40', '#a52e39', '#e84526', '#ff802c', '#ffc353', '#fff6bf'],
     column: ['#0b1a37', '#243671', '#296e9b', '#31a6ac', '#8bcd99', '#e7db83', '#fff2c1'],
     balance: ['#ccf6ff', '#44b7ed', '#245eaf', '#102237', '#a2382c', '#ff8039', '#ffebab'],
@@ -64,7 +67,9 @@
         values[i] = Math.hypot(a[i], b[i]);
       }
       if (!Number.isFinite(values[i])) continue;
-      if (!count || Math.abs(values[i]) > Math.abs(values[peak])) peak = i;
+      const higher = layer.palette === 'temperature' ? values[i] > max :
+        Math.abs(values[i]) > Math.abs(values[peak]);
+      if (!count || higher) peak = i;
       min = Math.min(min, values[i]);
       max = Math.max(max, values[i]);
       count++;
@@ -301,6 +306,20 @@
       Math.asin(clamp(y * Math.cos(b) + z * Math.sin(b), -1, 1)) / DEG];
   }
 
+  // Keep a geographic point under the pointer as the orthographic radius changes.
+  function anchoredCamera(point, x, y, camera) {
+    const z2 = 1 - x * x - y * y;
+    if (!point || z2 <= 0) return camera;
+    const z = Math.sqrt(z2), tilt = Math.atan2(y, z);
+    const angle = Math.asin(clamp(Math.sin(point[1] * DEG) / Math.hypot(y, z), -1, 1));
+    // Either side of the pole can be visible. Stay on the current side.
+    const far = Math.cos((point[0] - camera.lon) * DEG) < 0;
+    const pitch = far ? Math.sign(angle) * Math.PI - angle : angle;
+    const lat = clamp((pitch - tilt) / DEG, -90, 90);
+    const lon = wrap(point[0] - unproject(x, y, {lon: 0, lat})[0]);
+    return {lon, lat};
+  }
+
   function ramp(palette, custom) {
     const stops = (custom || colors[palette]).map(s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)));
     const bytes = new Uint8ClampedArray(256 * 3);
@@ -363,7 +382,7 @@
   }
 
   const fields = {DEG, clamp, wrap, pad, colors, months, number, decode, read, clock, validate, validateAsync, coordinate,
-    cell, nearest, location, interpolate, project, unproject, ramp, scale, marks, comparable, matchingFrame, section, dateLabel};
+    cell, nearest, location, interpolate, project, unproject, anchoredCamera, ramp, scale, marks, comparable, matchingFrame, section, dateLabel};
   if (typeof module !== 'undefined' && module.exports) module.exports = fields;
   else root.EarthFields = fields;
 })(this);

@@ -132,8 +132,10 @@ input[type=range] { margin: 0; padding: 0; width: 100%; opacity: 0; cursor: ew-r
 .tools {
   position: absolute; top: 49%; right: var(--gutter); transform: translateY(-50%); display: flex; flex-direction: column;
 }
-.stack, .tools > button { display: flex; flex-direction: column; background: #0c1827c7; border: 1px solid #283b50; border-radius: 25px; margin: 5px 0 }
+.stack, .tools > button, #rotate { display: flex; flex-direction: column; background: #0c1827c7; border: 1px solid #283b50; border-radius: 25px; margin: 5px 0 }
 .tools button, .close { width: 43px; height: 43px; border-radius: 50%; color: #bfd1de }
+.spin-control { position: relative; display: flex; align-items: center }
+#spin-rate { position: absolute; right: calc(100% + 7px); width: 73px; padding: 6px; border-radius: 18px; font-size: 12px }
 .stack button { width: 41px; height: 42px }
 .stack button:first-child { position: relative }
 .stack button:first-child::after { content: ""; height: 1px; position: absolute; bottom: 0; left: 9px; right: 9px; background: var(--line) }
@@ -181,7 +183,7 @@ footer { position: relative; z-index: 2; background: #050e19ed; border-top: 1px 
 #fixed { margin-left: auto }
 #modes { justify-content: center; border-top: 1px solid var(--line); min-height: 63px }
 #modes button {
-  position: relative; color: #9fb5c8; font-size: 14px; min-height: 63px; white-space: nowrap; padding: 0 2.3vw;
+  position: relative; color: #9fb5c8; font-size: 14px; min-height: 63px; white-space: nowrap; padding: 0 1.7vw;
 }
 #modes button:hover { color: #fff }
 #modes button.related::after {
@@ -248,7 +250,7 @@ h2 { font-size: 31px; font-weight: 500; letter-spacing: -.035em; margin: 10px 0 
   #scene { --globe-x: 59.5% }
   .actions button { margin-left: 16px }
   .gallery { margin-left: 22px }
-  #modes button { padding: 0 1.6vw; font-size: 13px }
+  #modes button { padding: 0 1.1vw; font-size: 13px }
   #modes svg { margin-right: 6px }
   #view-position { display: none }
   .legend-label { font-size: 12px }
@@ -302,13 +304,14 @@ h2 { font-size: 31px; font-weight: 500; letter-spacing: -.035em; margin: 10px 0 
   #scene.comparing { --globe-y: calc(50% + 69px) }
   .tools { transform: none; top: auto; bottom: 6px; flex-direction: row; align-items: center }
   .stack { flex-direction: row }
+  .spin-control { margin-left: 6px }
+  #spin-rate { position: static; width: 62px; margin-right: 3px; font-size: 11px; padding: 5px 2px }
+  #hint { display: none }
   .stack button, .tools button { width: 36px; height: 36px }
   .stack button { height: 34px }
   .tools > button { margin-left: 6px }
   .stack button:first-child::after { bottom: 6px; top: 6px; right: 0; left: auto; width: 1px; height: auto }
   .tools svg { width: 17px; height: 17px }
-  #hint { font-size: 11px; max-width: calc(90% - 210px); bottom: 16px; line-height: 1.3 }
-  #hint svg { display: none }
   #probe { bottom: 57px; padding: 9px 13px; font-size: 12px; width: auto; right: auto; left: var(--gutter) }
   #reading { font-size: 13px }
   #series { height: 23px }
@@ -346,13 +349,12 @@ h2 { font-size: 31px; font-weight: 500; letter-spacing: -.035em; margin: 10px 0 
   .clock strong { font-size: 12px }
   .pill { font-size: 11px; padding: 7px 9px }
   .meta, #variable { font-size: 11px }
-  .tools > button { margin-left: 3px }
+  .tools > button, .spin-control { margin-left: 3px }
   .tools button { width: 33px; height: 33px }
   .stack button { height: 31px }
-  #hint { max-width: calc(90% - 185px); bottom: 13px }
 }
 @media (max-height: 750px) and (max-width: 760px) {
-  #app { min-height: 642px; grid-template-rows: 48px minmax(0, 1fr) auto }
+  #app { min-height: 640px; grid-template-rows: 48px minmax(0, 1fr) auto }
   .intro { height: 110px }
   .timebar { padding-top: 4px }
   #scene { --globe-y: calc(50% + 35px) }

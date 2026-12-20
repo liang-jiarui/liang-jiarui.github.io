@@ -112,6 +112,7 @@
       const f = v.frame;
       item.frame = {time: f.time, min: f.min, max: f.max, count: f.count, total: f.total,
         maxError: f.a.maxError + (f.b ? f.b.maxError : 0)};
+      if (f.sampleHours) item.frame.sampleHoursUTC = f.sampleHours;
       return item;
     });
     const info = {

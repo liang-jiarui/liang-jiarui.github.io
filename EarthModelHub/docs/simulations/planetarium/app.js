@@ -11,11 +11,14 @@
   const requested = params.get('case');
   const scene = $('scene'), orbit = $('orbit'), slider = $('slider');
   const globe = G.create($('earth'), $('flow'), window.EMH_TERRAIN, params.get('renderer') === 'canvas');
-  const original = window.EMH_SAMPLE;
+  const original = window.EMH_SAMPLE, era = window.EMH_ERA;
+  const isEra = l => era && era.layers.includes(l);
+  const spinRate = $('spin-rate');
   const nav = Array.from($('modes').querySelectorAll('button'));
-  const modeOf = l => l.variable === 'Fire CO emissions difference' ? 'fire' :
-    ({balance: 'co', column: 'co', current: 'ocean', sunlight: 'sun'})[l.palette] || l.palette;
+  const modeOf = l => isEra(l) ? 'era' : l.variable === 'Fire CO emissions difference' ? 'fire' :
+    ({temperature: 'era', pressure: 'era', balance: 'co', column: 'co', current: 'ocean', sunlight: 'sun'})[l.palette] || l.palette;
   const modes = {
+    era: ['ERA5', '#83d8ff', 103, 24],
     fire: ['Wildfire Earth', '#ffa56b', 22, 4],
     co: ['Carbon monoxide', '#f0c98b', -69, 48],
     wind: ['Global wind', '#7cead8', 144, 30],
@@ -48,7 +51,7 @@
   }
 
   function flatLayers() {
-    return (imported ? imported.layers : []).concat(original.layers, [solar]);
+    return (imported ? imported.layers : []).concat(era ? era.layers : [], original.layers, [solar]);
   }
   function aerosolKind(l) {
     const alias = l.id.split('-')[0].toUpperCase();
@@ -57,6 +60,7 @@
   }
   function label(l) {
     if (l === solar) return l.label;
+    if (isEra(l)) return l.variable;
     if (l.id === 'wind') return 'CESM · Snapshot';
     if (l.id === 'cam-co') return 'Total column';
     if (l.id === 'cam-co-low') return 'Lowest level';
@@ -138,14 +142,14 @@
       el.style.left = (frac * 100) + '%';
       $('ticks').appendChild(el);
     }
-    text('scale-note', layer.soft ? 'Nonlinear scale · asinh' : 'Linear scale');
+    if (!isEra(layer)) text('scale-note', layer.soft ? 'Nonlinear scale · asinh' : 'Linear scale');
   }
 
   function updateMetric() {
     const f = frames[index];
     const total = !!layer.totalUnit, negative = layer.palette === 'balance';
     const value = negative && Math.abs(f.min) > Math.abs(f.max) ? f.min : f.max;
-    text('metric-label', total ? 'Global total this ' + (layer.cadence === 'monthly' ? 'month' : 'day') :
+    text('metric-label', isEra(layer) ? 'Display grid maximum' : total ? 'Global total this ' + (layer.cadence === 'monthly' ? 'month' : 'day') :
       (mode === 'sun' ? 'Subsolar point' : negative ? 'Largest absolute change' : 'Global maximum'));
     text('metric', mode === 'sun' ? '23.44°N' : F.number(total ? f.total : value, 4));
     text('metric-unit', mode === 'sun' ? Math.abs(camera.sun[0]).toFixed(1) + '°' + (camera.sun[0] < 0 ? 'W' : 'E') :
@@ -167,6 +171,9 @@
     const gap = index + 1 < frames.length && layer.cadence === 'instant' ?
       (F.clock(frames[index + 1].time, layer.calendar).seconds - F.clock(stamp, layer.calendar).seconds) / 3600 : 0;
     text('cadence', gap > 6 ? 'Next frame in ' + F.number(gap) + ' model hours' : desc);
+    if (isEra(layer)) {
+      text('scale-note', frames[index].sampleHours ? 'Monthly mean · 6-hourly samples' : 'Monthly mean · CDS');
+    }
     text('fixed', movingField() ? 'Flow speed is illustrative' : 'One model field');
     const loadSeries = frames.length === 1 && mode === 'co' && !movingField();
     show('fixed', frames.length === 1 && !loadSeries);
@@ -321,7 +328,7 @@
     layer = l;
     mode = modeOf(l);
     lastLayer[mode] = l;
-    source = imported && imported.layers.includes(l) ? imported : original;
+    source = imported && imported.layers.includes(l) ? imported : isEra(l) ? era : original;
     const description = modes[mode];
     document.documentElement.style.setProperty('--accent', description[1]);
     const aerosol = aerosolKind(l), pm = aerosol === 'PM₂.₅';
@@ -330,7 +337,7 @@
     text('title', aerosol ? (pm ? (l.palette === 'balance' ? 'PM₂.₅ change' : 'Surface PM₂.₅') :
       (l.palette === 'balance' ? 'AOD difference' : 'Aerosol depth')) :
       mode === 'co' && l.palette === 'balance' ? 'CO difference' : description[0]);
-    text('category', mode === 'fire' ? (l.components ? 'Fire inventory' : 'Fire emissions') :
+    text('category', isEra(l) ? 'Reanalysis' : mode === 'fire' ? (l.components ? 'Fire inventory' : 'Fire emissions') :
       mode === 'co' ? (l.palette === 'balance' ? 'Paired experiments' : 'Atmospheric tracer') :
       mode === 'wind' ? 'Atmosphere' : mode === 'ocean' ? (l.palette === 'current' ? 'Circulation' : 'Boundary input') :
       mode === 'leaf' ? 'Land carbon' : 'Solar cycle');
@@ -338,7 +345,8 @@
     const detail = mode === 'sun' ? 'June solstice' : l.id === 'merra-wind' ? '3-hourly input' : sample ?
       (l.cadence === 'monthly' ? 'Monthly · 2000' : 'One-day test') :
       l.frames[0].time.slice(0, 4);
-    text('meta', l.label + ' · ' + detail);
+    text('meta', isEra(l) ? F.dateLabel(l.frames[0].time, true) + ' – ' +
+      F.dateLabel(l.frames[l.frames.length - 1].time) : l.label + ' · ' + detail);
     const companion = source.layers.find(v => v.id === l.companion);
     nav.forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
@@ -372,8 +380,9 @@
     show('swipe', false);
     show('compare', l !== solar && (frames.length > 1 || paired().length > 0));
     show('peak', l !== solar);
+    $('peak').title = l.palette === 'temperature' ? 'Center on the warmest cell' : 'Center on the largest magnitude';
     windOverlay = source === original && l.id === 'cam-co-low' && !reduced;
-    playing = !reduced && (!!frames[0].b || mode === 'sun' || windOverlay);
+    playing = !reduced && !isEra(l) && (!!frames[0].b || mode === 'sun' || windOverlay);
     elapsed = 0;
     if (!keepView || (oldMode !== mode && !matched)) {
       camera.lon = description[2];
@@ -383,13 +392,13 @@
       zoom = 1;
     }
     const first = frameMemory.has(l) ? frameMemory.get(l) :
-      (mode === 'sun' ? 28 : frames.length === 12 && sample ? 6 : 0);
+      (isEra(l) ? frames.length - 1 : mode === 'sun' ? 28 : frames.length === 12 && sample ? 6 : 0);
     trend();
     setFrame(first);
     resize();
   }
 
-  function resize() {
+  function resize(zoomOnly = false) {
     if (!layer || scene.offsetWidth < 1 || scene.offsetHeight < 1) return;
     const w = scene.clientWidth, h = scene.clientHeight;
     const mobile = small(), compact = window.innerHeight <= 750;
@@ -398,9 +407,11 @@
     size = Math.max(130, Math.min(width, mobile ? h - reserved : h * 1.015)) * zoom;
     $('stage').style.setProperty('--size', size + 'px');
     globe.resize(size);
-    G.stars($('stars'));
-    makeLegend();
-    ticks();
+    if (!zoomOnly) {
+      G.stars($('stars'));
+      makeLegend();
+      ticks();
+    }
     $('zoom-in').disabled = zoom >= 3.8;
     $('zoom-out').disabled = zoom <= .7;
     draw(0);
@@ -494,9 +505,18 @@
     pin(point);
   }
 
-  function changeZoom(value) {
-    zoom = F.clamp(value, .7, 3.8);
-    resize();
+  function changeZoom(value, x, y, anchor) {
+    const next = F.clamp(value, .7, 3.8);
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      const rect = orbit.getBoundingClientRect();
+      const ratio = zoom / next;
+      const px = ((x - rect.left) / rect.width - .5) / G.radius;
+      const py = (.5 - (y - rect.top) / rect.height) / G.radius;
+      const point = anchor === undefined ? F.unproject(px, py, camera) : anchor;
+      Object.assign(camera, F.anchoredCamera(point, px * ratio, py * ratio, camera));
+    }
+    zoom = next;
+    resize(true);
   }
 
   function reset() {
@@ -566,6 +586,7 @@
   $('reset').onclick = reset;
   $('grid').onclick = () => { camera.lines = !camera.lines; updatePlay(); dirty = true; };
   $('rotate').onclick = () => { spinning = !spinning; updatePlay(); };
+  spinRate.onchange = () => { spinning = true; updatePlay(); };
   $('unpin').onclick = () => pin(null);
   $('peak').onclick = focusPeak;
   $('wind-overlay').onclick = () => {
@@ -594,15 +615,36 @@
     return F.unproject(((x - r.left) / r.width - .5) / G.radius, (.5 - (y - r.top) / r.height) / G.radius, camera);
   }
   const pointers = new Map();
-  let drag, pinch;
+  let drag, pinch, hover, resumeAt = 0;
+  function pan(dx, dy) {
+    const factor = 1 / (G.radius * size * F.DEG);
+    camera.lon = F.wrap(camera.lon - dx * factor);
+    camera.lat = F.clamp(camera.lat + dy * factor, -90, 90);
+    dirty = true;
+  }
+  function mouseMove(e) {
+    if (pointers.size || e.buttons || e.target !== orbit) { hover = null; return; }
+    const {clientX: x, clientY: y} = e;
+    if (hover) {
+      const dx = x - hover.x, dy = y - hover.y;
+      if (dx || dy) {
+        pan(dx * .55, dy * .55);
+        resumeAt = performance.now() + 1600;
+      }
+    }
+    hover = {x, y};
+  }
+  orbit.onmouseleave = () => { hover = null; };
   function start(x, y, id) {
+    hover = null;
     pointers.set(id, [x, y]);
     stopMotion();
     orbit.classList.add('dragging');
     if (pointers.size === 1) drag = {x, y, lon: camera.lon, lat: camera.lat, moved: false};
     else {
       const a = Array.from(pointers.values());
-      pinch = {distance: Math.max(1, Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1])), zoom};
+      pinch = {point: pick((a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2),
+        distance: Math.max(1, Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1])), zoom};
       drag = null;
     }
   }
@@ -611,7 +653,8 @@
     pointers.set(id, [x, y]);
     if (pinch && pointers.size === 2) {
       const a = Array.from(pointers.values());
-      changeZoom(pinch.zoom * Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / pinch.distance);
+      changeZoom(pinch.zoom * Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / pinch.distance,
+        (a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2, pinch.point);
     } else if (drag) {
       if (Math.hypot(x - drag.x, y - drag.y) > 3) drag.moved = true;
       const factor = 1 / (G.radius * size * F.DEG);
@@ -623,6 +666,11 @@
   function end(x, y, id, cancel) {
     if (!pointers.has(id)) return;
     pointers.delete(id);
+    if (pinch && pointers.size === 1) {
+      const [px, py] = pointers.values().next().value;
+      drag = {x: px, y: py, lon: camera.lon, lat: camera.lat, moved: true};
+      pinch = null;
+    }
     if (!pointers.size) {
       if (!cancel && drag && !drag.moved) pin(pick(x, y));
       drag = pinch = null;
@@ -635,10 +683,14 @@
       orbit.setPointerCapture(e.pointerId);
       start(e.clientX, e.clientY, e.pointerId);
     };
-    orbit.onpointermove = e => move(e.clientX, e.clientY, e.pointerId);
+    orbit.onpointermove = e => {
+      if (e.pointerType === 'mouse' && !pointers.size) mouseMove(e);
+      else move(e.clientX, e.clientY, e.pointerId);
+    };
     orbit.onpointerup = e => end(e.clientX, e.clientY, e.pointerId);
     orbit.onpointercancel = e => end(0, 0, e.pointerId, true);
   } else {
+    orbit.onmousemove = mouseMove;
     orbit.onmousedown = e => { if (e.target.tagName !== 'INPUT') start(e.clientX, e.clientY, 0); };
     window.addEventListener('mousemove', e => move(e.clientX, e.clientY, 0));
     window.addEventListener('mouseup', e => end(e.clientX, e.clientY, 0));
@@ -653,11 +705,38 @@
       }, {passive: false});
     }
   }
+  // Safari reports trackpad pinches as gesture events. Touch pinches use the
+  // pointer midpoint above, while Chromium and Firefox send a Ctrl-wheel.
+  let gesture;
+  orbit.addEventListener('gesturestart', e => {
+    e.preventDefault();
+    if (pointers.size) return;
+    stopMotion();
+    gesture = {zoom, rotation: 0};
+  });
+  orbit.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    if (!gesture || pointers.size) return;
+    const rotation = e.rotation || 0;
+    camera.lon = F.wrap(camera.lon - (rotation - gesture.rotation));
+    gesture.rotation = rotation;
+    changeZoom(gesture.zoom * (e.scale || 1), e.clientX, e.clientY);
+  });
+  orbit.addEventListener('gestureend', () => { gesture = null; });
   orbit.addEventListener('wheel', e => {
     e.preventDefault();
-    changeZoom(zoom * Math.exp(-F.clamp(e.deltaY, -150, 150) * .0018));
+    if (gesture) return;
+    stopMotion();
+    hover = null;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size : 1;
+    if (!e.ctrlKey && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) {
+      pan(-(e.deltaX || e.deltaY) * unit, 0);
+    } else {
+      const sensitivity = e.ctrlKey ? .01 : .0025;
+      changeZoom(zoom * Math.exp(-F.clamp(e.deltaY * unit, -150, 150) * sensitivity), e.clientX, e.clientY);
+    }
   }, {passive: false});
-  orbit.ondblclick = e => { if (e.target.tagName !== 'INPUT') changeZoom(zoom * 1.45); };
+  orbit.ondblclick = e => { if (e.target.tagName !== 'INPUT') changeZoom(zoom * 1.45, e.clientX, e.clientY); };
 
   window.addEventListener('keydown', e => {
     if (!$('overlay').hidden) {
@@ -782,7 +861,7 @@
       }
     };
     add('h3', 'Controls');
-    add('p', 'Drag or use arrow keys to rotate. Scroll or pinch to zoom. Select a point or press Enter on the globe to inspect it. Space controls playback. G shows the grid, R resets the camera and Esc clears the selection.');
+    add('p', 'Move the mouse over Earth, swipe horizontally, Shift-scroll or use arrow keys to rotate. Scroll vertically or pinch to zoom at the pointer. Drag with one finger on touchscreens. The °/s menu controls rotation independently of playback. Select a point or press Enter on the globe to inspect it. Space controls playback. G shows the grid, R resets the camera and Esc clears the selection.');
     add('p', 'Renderer · ' + (globe.gpu ? 'WebGL' : 'Canvas fallback') + ' · Offline processing');
   }
   function breakdown() {
@@ -814,7 +893,7 @@
         closePanel();
         imported = null;
         Object.keys(lastLayer).forEach(k => delete lastLayer[k]);
-        select(original.layers[0]);
+        select(flatLayers()[0]);
       });
     }
     if (requested && /^@[\w.-]+(?:\/[\w.-]+){3}$/.test(requested)) {
@@ -975,14 +1054,17 @@
       }
     }
     const flow = !!(movingField() && playing);
-    if (spinning) { camera.lon = F.wrap(camera.lon + dt * 1.15); dirty = true; }
+    if (spinning && time >= resumeAt) {
+      camera.lon = F.wrap(camera.lon + dt * Number(spinRate.value));
+      dirty = true;
+    }
     if ((dirty || flow) && time - lastDraw >= (globe.gpu ? 16 : 42)) {
       draw(flow ? Math.min(.12, (time - lastDraw) / 1000) * speed : 0, !dirty);
       lastDraw = time;
     }
   }
 
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => resize());
   async function startViewer() {
     const attached = document.getElementById('attached-fields');
     if (attached) {
@@ -998,7 +1080,8 @@
       }
     }
     const selected = flatLayers().find(l => l.cases.includes(requested));
-    select(selected || flatLayers()[0]);
+    const initial = params.get('mode') === 'fire' || !era ? original.layers[0] : era.layers[0];
+    select(selected || (imported ? imported.layers[0] : initial));
     show('loading', false);
     if (requested && !selected) importPanel();
     requestAnimationFrame(tick);

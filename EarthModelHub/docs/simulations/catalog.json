@@ -6121,6 +6121,254 @@
     }
   },
   {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/fhs94_1d",
+    "task": "cesm_simpler",
+    "name": "simple_fhs94_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "FHS94 · 干 Held–Suarez · 1 天",
+    "description": "核对六小时风温场及终点重启。",
+    "compset": "FHS94",
+    "meteorology": "",
+    "res": "T42z30_T42_mg17",
+    "group": "干动力",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:12:22Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/fhs94_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/fdabip04_1d",
+    "task": "cesm_simpler",
+    "name": "simple_fdabip04_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "FDABIP04 · 绝热斜压波 · 1 天",
+    "description": "检查斜压波初值、气压和风温日快照。",
+    "compset": "FDABIP04",
+    "meteorology": "",
+    "res": "T42z30_T42_mg17",
+    "group": "干动力",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:13:08Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/fdabip04_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/ftj16_1d",
+    "task": "cesm_simpler",
+    "name": "simple_ftj16_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "FTJ16 · 湿 Held–Suarez · 1 天",
+    "description": "检查水汽、凝结降水和潜热通量。",
+    "compset": "FTJ16",
+    "meteorology": "",
+    "res": "T42z30_T42_mg17",
+    "group": "湿动力",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:13:41Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/ftj16_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/fgrayrad_1d",
+    "task": "cesm_simpler",
+    "name": "simple_fgrayrad_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "FGRAYRAD · 灰体辐射水球 · 1 天",
+    "description": "检查灰体长波通量、降水和混合层温度。无显式烟霾辐射过程。",
+    "compset": "FGRAYRAD",
+    "meteorology": "",
+    "res": "f19_f19_mg17",
+    "group": "湿动力",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:14:19Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/fgrayrad_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/qpc6_1d",
+    "task": "cesm_simpler",
+    "name": "simple_qpc6_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "QPC6 · 固定海温水球 · 1 天",
+    "description": "指定海温，检查 CAM6 云、降水和辐射输出。",
+    "compset": "QPC6",
+    "meteorology": "",
+    "res": "f19_f19_mg17",
+    "group": "CAM6 水球",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:15:04Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/qpc6_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/qsc6_1d",
+    "task": "cesm_simpler",
+    "name": "simple_qsc6_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "QSC6 · 混合层海洋水球 · 1 天",
+    "description": "检查海表热通量和混合层海温，为与 QPC6 比较做准备。",
+    "compset": "QSC6",
+    "meteorology": "",
+    "res": "f19_f19_mg17",
+    "group": "CAM6 水球",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:15:56Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/qsc6_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/qprcemip_1d",
+    "task": "cesm_simpler",
+    "name": "simple_qprcemip_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "QPRCEMIP · 辐射对流平衡 · 1 天",
+    "description": "均一海温，无自转。检查辐射与对流输出，单日积分未达到平衡。",
+    "compset": "QPRCEMIP",
+    "meteorology": "",
+    "res": "ne30_ne30_mg17",
+    "group": "CAM6 水球",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "0001-01-01",
+      "end": "0001-01-02",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:17:06Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/qprcemip_1d"
+    }
+  },
+  {
+    "id": "@cesm_simpler/cesm/cesm2_3_alpha17e/fscam_1d",
+    "task": "cesm_simpler",
+    "name": "simple_fscam_1d",
+    "model": "cesm",
+    "version": "cesm2_3_alpha17e",
+    "task_title": "CESM Simpler Models · 理想化短测",
+    "task_about": "CESM2 的干湿动力、水球与单柱案例。一天短测检查配置、输出及适用的重启流程，不用于气候统计或火排放归因。",
+    "title": "FSCAM · ARM95 单柱大气 · 1 天",
+    "description": "使用 ARM95 观测强迫，检查单柱物理逐步输出。单进程，无重启。",
+    "compset": "FSCAM",
+    "meteorology": "",
+    "res": "T42_T42",
+    "group": "单柱",
+    "role": "smoke",
+    "category": "smoke",
+    "period": {
+      "start": "1995-07-18",
+      "end": "1995-07-19",
+      "end_exclusive": true
+    },
+    "source_actual_period": {},
+    "source_success": false,
+    "created_at": "2026-12-20T03:18:14Z",
+    "created_at_kind": "creation",
+    "controls_summary": {},
+    "links": [],
+    "commands": {
+      "check": "python -m src.simulations check @cesm_simpler/cesm/cesm2_3_alpha17e/fscam_1d"
+    }
+  },
+  {
     "id": "@classic_history/geoschem/gc_13_2_0/gc_13_2_0__gc_merra2_fullchem",
     "task": "classic_history",
     "name": "classic_history__gc_13_2_0__gc_merra2_fullchem",
